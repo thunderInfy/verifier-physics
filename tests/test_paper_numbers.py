@@ -26,11 +26,18 @@ def _functions(path: Path) -> set[str]:
 
 
 def _tex_sources() -> dict[str, str]:
-    """main.tex and every .tex file it inputs (recursively), with comments dropped."""
+    """main.tex and every .tex file it inputs (recursively), with comments dropped. The paper's audit records
+    (the reproduction index, the Lean runs, the full record of where we were wrong, the history of the development
+    half) moved to companion.tex in the editorial pass; the entry "main.tex" is main.tex followed by the body of
+    companion.tex (from its \\begin{document}), so a sentence pinned here may stand in either file. The companion's
+    preamble, with its own \\input{numbers.tex}, is not part of the entry."""
     out, todo = {}, ["main.tex"]
     while todo:
         name = todo.pop()
         out[name] = re.sub(r"(?<!\\)%.*", "", (PAPER / name).read_text())
+        if name == "main.tex":
+            companion = re.sub(r"(?<!\\)%.*", "", (PAPER / "companion.tex").read_text())
+            out[name] += "\n" + companion[companion.index("\\begin{document}"):]
         todo += [n for n in re.findall(r"\\input\{([^}]+\.tex)\}", out[name]) if n not in out and n not in todo]
     return out
 
@@ -505,7 +512,8 @@ def test_v4_is_read_and_scored_and_decides_nothing_as_printed():
                  "either way."):
         assert said in confirm, said
     body = _body()
-    abstract = body[:body.index("\\section{Introduction}")]
+    # editorial pass: the abstract is ~200 words; the old abstract's sentences stand in the introduction
+    abstract = body[:body.index("\\section{One claim from its wording to a verdict}")]
     assert ("In outside set 4, the confirmatory set, the primary reader decides \\rn{v4.r1.printed} of \\rn{v4.fields} "
             "fields as printed: our lookup from a reading to a claim kind gives a kind to \\rn{v4.r1.kinded} of its "
             "\\rn{v4.r1.claims} claims") in abstract
@@ -793,7 +801,7 @@ def test_generated_tables_match_their_sources():
     assert (PAPER / "iv_fault_figure.tex").read_text() == pn._iv_fault_tex(), hint
     assert (PAPER / "timeline_table.tex").read_text() == pn._timeline_tex(_out("timeline")), hint
     assert (PAPER / "rusanov_excerpt.tex").read_text() == pn._rusanov_excerpt_tex(_out("rusanov_excerpt")), hint
-    tex = (PAPER / "main.tex").read_text()
+    tex = _tex_sources()["main.tex"]    # the paper and its companion (lean_measured_table is input there)
     for name in ("bench_table", "bench_counts_table", "lean_measured_table", "outside_property_table",
                  "v2_topic_table", "outside_example_sentence", "outside_example_table", "funnel_figure", "lw_tv_figure", "rusanov_c1_figure", "rusanov_sharp_figure",
                  "iv_fault_figure", "units_sentence", "units_table", "policy_reading_table", "verdict_words_table",
@@ -1902,7 +1910,8 @@ def test_vocabulary_and_the_five_overclaims():
                  "sabotage testing", "neither changes a verdict that this paper reports", "expression fields",
                  "at the level of the printed sentence the checker decided"):
         assert gone not in tex, gone
-    abstract = body[:body.index("\\section{Introduction}")]
+    # editorial pass: the abstract is ~200 words; the old abstract's sentences stand in the introduction
+    abstract = body[:body.index("\\section{One claim from its wording to a verdict}")]
     for said in ("an exact refutation prints a counterexample in rational numbers",
                  "The other verifications rest on our exact computation alone",
                  "theorems that our code wrote from the certificates"):
@@ -1928,7 +1937,8 @@ def _section(label: str) -> str:
     """The text of the (sub)section with this label, whitespace squeezed, up to the next (sub)section."""
     tex = _tex_sources()["main.tex"]
     a = tex.index("\\label{" + label + "}")
-    return " ".join(tex[a:min(tex.index("\\section{", a), tex.index("\\subsection{", a))].split())
+    ends = [i for i in (tex.find("\\section{", a), tex.find("\\subsection{", a), tex.find("\\end{document}", a)) if i >= 0]
+    return " ".join(tex[a:min(ends)].split())
 
 
 def _pilot() -> str:
@@ -2319,7 +2329,8 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     each count of the introduction and the results names one unit; and four corrections from our own list."""
     tex = " ".join(_tex_sources()["main.tex"].split())
     body = _body()
-    abstract = body[:body.index("\\section{Introduction}")]
+    # editorial pass: the abstract is ~200 words; the old abstract's sentences stand in the introduction
+    abstract = body[:body.index("\\section{One claim from its wording to a verdict}")]
     appendix = tex[tex.index("\\appendix"):]
     # (a) certifying, and where not; (b) what replays a counterexample today; (d) "correctly"; (e) Lean's caveats
     # pass 7: what a second program can check is restricted to what the paper shows; the replay module and what it
@@ -2613,7 +2624,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     tex = " ".join(_tex_sources()["main.tex"].split())
     body = _body()
     appendix = tex[tex.index("\\appendix"):]
-    for said in ("we know of \\rn{faults.told} faults in the checking itself",                       # abstract, introduction
+    for said in ("the \\rn{faults.told} faults we know of in the checking itself, one not fixed",     # introduction
                  "with the \\rn{faults.told} faults we know of in the checking itself: four fixed (one of them "
                  "latent), one closed by a deny-list for the forms we tried, one padded and not proven, one not fixed.",
                  "\\paragraph{The faults we know of in the checking itself.} There are \\rn{faults.told}, "
@@ -2640,7 +2651,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
                  "The measurement behind every Lean number of this paper already runs one file per theorem "
                  "(\\code{measure\\_lean.py}), so those counts never depended on the filter."):
         assert said in appendix, said
-    assert body.count("we know of \\rn{faults.told} faults in the checking itself") == 1       # pass 7: the abstract
+    assert body.count("faults we know of in the checking itself, one not fixed") == 1       # editorial pass: the introduction
     assert ("the first wrong verdict the replay caught, and a wrong \\R{} where fault 1 is a wrong \\V") in appendix
     assert "No scheme check uses the interval library." in appendix
     trust = _section("sec:trust")
@@ -2859,7 +2870,8 @@ def test_the_zero_as_printed_is_a_result_only_where_a_quantifier_is_on_record():
     assert "0 decided \\\\" not in units and "we have not marked it" in units
     tex = " ".join(_tex_sources()["main.tex"].split())
     body = _body()
-    abstract = body[:body.index("\\section{Introduction}")]
+    # editorial pass: the abstract is ~200 words; the old abstract's sentences stand in the introduction
+    abstract = body[:body.index("\\section{One claim from its wording to a verdict}")]
     conclusions = _section("sec:outlook")
     assert (val("nd.readings"), dev[8]["decided readings"]) == ("33", 26)
     # pass 7: the zero in one sentence and what is not determined in another, each count with its unit; who
@@ -3088,7 +3100,8 @@ def test_pass6_the_third_outside_read():
                  "nor for the splitting into cells: the code that writes the Lean statements splits again with the same "
                  "functions"):
         assert said in body, said
-    method = body[body.index("\\section{Method}"):body.index("\\section{Results}")]
+    # editorial pass: the worked example, Method's first subsection before, is Section 2 just before Method
+    method = body[body.index("\\section{One claim from its wording to a verdict}"):body.index("\\section{The test against two SMT solvers}")]
     for word in ("reconstruction layer", "linear program", "splitting into cells"):
         assert word in method, word
     assert "registry entry" not in body
@@ -3108,11 +3121,12 @@ def test_pass6_the_third_outside_read():
         assert word not in judge and word in appendix, word
     # the printed statements: a subsection of their own, the last of the results
     assert body.index("\\label{sec:corrected}") < body.index("\\subsection{Literal readings with a counterexample (not a score)}\\label{sec:printed}") < body.index("\\label{sec:trust}")
-    # the abstract (rewritten by the restructure) ends with one sentence on Lean and one on the faults
-    abstract = body[:body.index("\\section{Introduction}")]
-    tail = abstract[abstract.index("no specialist read any reading.") + len("no specialist read any reading."):]
-    assert tail.strip().startswith("Lean accepted") and tail.count(". ") <= 2 and "\\end{abstract}" in tail
-    assert "Besides these tests we know of \\rn{faults.told} faults in the checking itself" in " ".join(tail.split())
+    # editorial pass: the abstract (about 200 words) ends with the frame; its old closing sentences, on Lean and on
+    # the faults, stand in the introduction's "What we claim"
+    real = body[:body.index("\\end{abstract}")]
+    assert real.rstrip().endswith("no specialist read any reading.")
+    claim = body[body.index("\\paragraph{What we claim.}"):body.index("\\label{par:who}")]
+    assert "Lean accepted \\rn{lean.pin.accepted}" in claim and "faults we know of in the checking itself" in claim
 
 
 def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
@@ -3430,19 +3444,19 @@ def test_pass7_the_fourth_outside_read():
     tex = " ".join(_tex_sources()["main.tex"].split())
     body = _body()
     appendix = tex[tex.index("\\appendix"):]
-    intro = body[body.index("\\section{Introduction}"):body.index("\\section{Method}")]
-    # what a reader gets: after the result, three things and no more (rewritten by the restructure: the checker, the
-    # test against two SMT solvers with where it stops, and the pilot)
-    got = intro[intro.index("\\paragraph{What a reader gets.}"):intro.index("\\label{par:who}")]
-    assert intro.index("\\paragraph{The test against two SMT solvers.}") < intro.index("\\paragraph{What a reader gets.}")
-    for said in ("An exact checker for the claim kinds of Table~\\ref{tab:families}, whose exact \\R{} prints a "
-                 "counterexample in rational numbers and whose \\V{} prints an identity or a Farkas combination "
-                 "(Section~\\ref{sec:example}) where one exists.",
-                 "A test of its answers against two SMT solvers on generated cases, with the places where it stops",
-                 "and the \\rn{faults.told} faults we know of in the checking itself, one not fixed (Section~\\ref{sec:trust}).",
+    intro = body[body.index("\\section{Introduction}"):body.index("\\section{One claim from its wording to a verdict}")]
+    # what a reader gets: after the result, three things and no more. The editorial pass merged the paragraph "What a
+    # reader gets" into "What we claim" (it said the same three things), which now also holds the old abstract's
+    # sentences on certificates, Lean and the faults
+    got = intro[intro.index("\\paragraph{What we claim.}"):intro.index("\\label{par:who}")]
+    assert intro.index("\\paragraph{What the experiments established.}") < intro.index("\\paragraph{What we claim.}")
+    for said in ("an exact refutation prints a counterexample in rational numbers, and some verifications print an "
+                 "exact identity.",
+                 "agree with two independent decision procedures on generated cases, together with the places where it stops",
+                 "the \\rn{faults.told} faults we know of in the checking itself, one not fixed (Section~\\ref{sec:trust})",
                  "And a pilot of how much of what papers print can be stated at all."):
         assert said in got, said
-    assert len(got.split()) <= 140
+    assert len(got.split()) <= 200
     for praise in ("accura", "reliab", "robust", "novel", "first ", "sound", "powerful", "rigorous"):
         assert praise not in got.replace("fixed first", ""), praise
     # the words of the table of names stand before it; "contaminated" and SSP are defined there (moved with the
@@ -3492,7 +3506,8 @@ def test_pass7_the_fourth_outside_read():
     assert "there the checker is not yet certifying" in body and "(Appendix~\\ref{app:trust}; the stored output does not record which)" in body
     # sentences that said more than the body shows
     corrected = " ".join(_section("sec:corrected").split())
-    assert ("Appendix~\\ref{app:corrected} lists the places where the checker, or a rule we adopted because of it, showed "
+    # editorial pass: the full record (app:corrected) moved to companion.tex, which the section names
+    assert ("The companion lists the places where the checker, or a rule we adopted because of it, showed "
             "us wrong. One is the worked example:") in corrected and "seven places" not in tex
     printed = " ".join(_section("sec:printed").split())
     for said in ("The checker found none of the \\rn{v2.errata} in Table~\\ref{tab:printed}: we found them when we "
@@ -3531,7 +3546,8 @@ def test_pass7_the_fourth_outside_read():
     assert "That label is weaker than ``proven (Lean)''" in appendix
     # what left the body to pay for the pass is in an appendix
     for moved in ("\\paragraph{The three readings of C12 (moved here from Section~\\ref{sec:readings}).}",
-                  "\\paragraph{The pinned run (moved here from Section~\\ref{sec:certs}).}",
+                  # in companion.tex since the editorial pass, where \\pref names a section of the paper
+                  "\\paragraph{The pinned run (moved here from \\pref{Section}{sec:certs}).}",
                   "In counts (moved here from Section~\\ref{sec:policy})",
                   "\\paragraph{Two readings that would have been wrong.}"):
         assert moved in appendix and moved not in body, moved
@@ -3726,8 +3742,9 @@ def test_pass8_the_fifth_outside_read():
     tex = " ".join(_tex_sources()["main.tex"].split())
     body = _body()
     appendix = tex[tex.index("\\appendix"):]
-    abstract = body[:body.index("\\section{Introduction}")]
-    intro = body[body.index("\\section{Introduction}"):body.index("\\section{Method}")]
+    # editorial pass: the abstract is ~200 words; the old abstract's sentences stand in the introduction
+    abstract = body[:body.index("\\section{One claim from its wording to a verdict}")]
+    intro = body[body.index("\\section{Introduction}"):body.index("\\section{One claim from its wording to a verdict}")]
     t = _out("blind_totals")
     val = lambda k: pn._value(k, t)
     assert (val("blind.special"), val("blind.special.vtwo"), val("blind.special.vthree")) == ("18", "16", "2")
@@ -3749,7 +3766,7 @@ def test_pass8_the_fifth_outside_read():
                  "takes an arbitrary update formula and returns checkable certificates"):
         assert gone not in tex, gone
     # which kind of paper (the restructure: a checker tested against two SMT solvers, and a pilot of coverage)
-    got = intro[intro.index("\\paragraph{Published sentences: a pilot.}"):]
+    got = intro[intro.index("\\paragraph{Why both results hold at once.}"):]     # editorial pass: merged there
     assert ("That is a pilot of coverage, not a test of accuracy: no printed sentence is decided, and that zero follows "
             "from the narrowing rule (Section~\\ref{sec:posthoc}), not from a measurement.") in got
     assert o["stated readings that state the sentence"] == "0"
@@ -3911,7 +3928,7 @@ def test_pass9_corrections_of_fact():
     assert "`selects_entropy_solution_semidiscrete` takes the result of `entropy_stability`" in (ROOT / "docs/FAULTS.md").read_text()
     assert "\\rn{faults.rest} of Appendix~\\ref{app:trust}" in appendix
     # 3. no order of convergence from conservation, monotonicity and TVD
-    intro = body[body.index("\\section{Introduction}"):body.index("\\section{Method}")]
+    intro = body[body.index("\\section{Introduction}"):body.index("\\section{One claim from its wording to a verdict}")]
     assert ("Classical theorems carry these to the limit of fine grids: a conservative, consistent scheme that converges "
             "does so to a weak solution, with shocks at the right speed \\cite{laxwendroff1960}, a monotone one to the "
             "entropy solution \\cite{crandallmajda1980}. The order of convergence is a separate claim (for linear schemes, "
@@ -4043,16 +4060,25 @@ def test_the_differential_sentences_are_the_generated_ones():
     assert generated[1].startswith("Of the 20, 11 are a coverage loss of the checker")
     tex = _tex_sources()["main.tex"]
     body = _body()
+    # editorial pass (2026-12-06): the abstract is about 200 words, so it gives the counts of sentence (i) and of
+    # the split, and the blind spot, in its own words (every number through \\rn, each with its denominator); the
+    # four generated sentences, with their clauses, stand once, in the section of the test (sec:differential), next
+    # to the one table of every outcome (tab:diff); the scope paragraph points there instead of repeating (i)
     abstract = _rendered(body[:body.index("\\section{Introduction}")])
-    intro = body[body.index("\\section{Introduction}"):body.index("\\section{Method}")]
+    front = body[:body.index("\\section{One claim from its wording to a verdict}")]
+    for said in ("on 486 generated cases in 8 of its 27 claim kinds, no answer disagreed: 428 agreed, 1 was consistent "
+                 "on a weaker sentence, and 57 could not be compared, 20 of them because the checker said UNKNOWN (11 a "
+                 "coverage loss, 9 an invalid entropy pair in our encoding)",
+                 "on 12 of 30 claims over an empty domain the solvers share the checker's wrong VERIFIED"):
+        assert said in abstract, said
+    intro = _section("sec:differential")
     rintro = _rendered(intro)
     for s in generated:
-        assert s in abstract, s
         assert s in rintro, s
         assert rintro.count(s) == 1, s
-    for printed in (abstract, rintro, _rendered(_section("sec:trust"))):    # the split follows (i) directly
-        assert generated[0] + " " + generated[1] in printed
-    # the three sentences stand next to each other in Section 1, with their clauses between them
+    assert generated[0] + " " + generated[1] in rintro                     # the split follows (i) directly
+    assert "\\label{tab:diff}" in intro and "Table~\\ref{tab:diff}" in front
+    # the three sentences stand next to each other in the section, with their clauses between them
     at = [rintro.index(s) for s in generated]
     assert at[0] < at[1] < at[3] < at[2] and at[2] - at[0] < 7000
     for clause in ("the solvers answer fails on a sentence that is only sufficient for the claim",
@@ -4079,8 +4105,9 @@ def test_the_differential_sentences_are_the_generated_ones():
     for short in ("32 the sentence is only sufficient", "20 the checker said UNKNOWN", "5 both solvers timed out"):
         assert short in md and short in rintro, short
     # the limitation sentence is replaced by the generated one; related work keeps the 1997 citation
-    trust = _rendered(_section("sec:trust"))
-    assert generated[0] in trust and "quantifier-elimination tool" not in tex
+    trust = _section("sec:trust")
+    assert ("(Section~\\ref{sec:differential}, Table~\\ref{tab:diff}); the other kinds were not compared." in trust
+            and "quantifier-elimination tool" not in tex)
     related = _section("sec:related")
     assert "\\cite{hongliskasteinberg1997}" in related and "\\cite{z3}" in related and "\\cite{cvc5}" in related
     assert ("What it does not add is reach: on 11 generated cases that the checker answered UNKNOWN the solvers decided "
@@ -4091,10 +4118,10 @@ def test_the_differential_sentences_are_the_generated_ones():
     # the encoding's "equivalent" is in doubt; the paper says so where it gives the count
     inv = (ROOT / "benchmark" / "differential" / "UNKNOWN_INVESTIGATION.md").read_text()
     assert "**The encoding's \"equivalent\" is in doubt for all 9 class-B cases.**" in inv
-    assert "\\code{UNKNOWN\\_INVESTIGATION.md}" in _section("sec:differential") and "an investigation after the" in intro
+    assert "\\code{UNKNOWN\\_INVESTIGATION.md}" in intro and "an investigation after the" in intro
     # the generated sentence of power and of the blind spot are in the abstract with what they are
-    assert "That is in sample: the rule was written after those faults were known." in abstract
-    assert "report in progress" not in body and "In outside set 4, the confirmatory set" in abstract
+    assert "That is in sample: the rule was written after those faults were known." in front
+    assert "report in progress" not in body and "In outside set 4, the confirmatory set" in front
 
 
 def test_the_cases_the_checker_left_unknown_are_printed_split():
@@ -4109,13 +4136,14 @@ def test_the_cases_the_checker_left_unknown_are_printed_split():
             t["unknown: witness where a denominator vanishes"], t["unknown: invalid entropy pair"],
             t["unknown: not an entropy pair"], t["unknown: eta'' >= 0 false"]) == ("20", "11", "9", "2", "9", "6", "3")
     body = _body()
-    abstract = body[:body.index("\\section{Introduction}")]
+    # editorial pass: the abstract is ~200 words; the old abstract's sentences stand in the introduction
+    abstract = body[:body.index("\\section{One claim from its wording to a verdict}")]
     assert "there they did better" not in abstract and "the solvers did better there" not in abstract
     assert ("The invalid pairs are a fault of our encoding; the preregistration set that reading before the run, "
             "so we record it and do not change it.") in abstract
     for typed in ("in 11 a coverage loss", "(9 a missing procedure", "2 a witness search", "in 9 the declared"):
         assert typed not in body, typed                                     # numbers only through \\rn
-    intro = _rendered(body[body.index("\\section{Introduction}"):body.index("\\section{Method}")])
+    intro = _rendered(_section("sec:differential"))                     # editorial pass: the clauses moved there
     assert ("In 9 the declared entropy pair is invalid (6 not an entropy pair, 3 with $\\eta'' \\ge 0$ false)"
             in intro)
 
@@ -4137,7 +4165,7 @@ def test_the_pilot_sentence_carries_set_3_layer_b():
     from physverify.claimkinds import KINDS
     class_kinds = [k for k in ("ssp_class_preserves", "tvd_monotone_class", "tvd_limiter_class") if k in KINDS]
     assert len(class_kinds) == 3
-    abstract = " ".join(_body()[:_body().index("\\section{Introduction}")].split())
+    abstract = " ".join(_body()[:_body().index("\\section{One claim from its wording to a verdict}")].split())    # with the introduction
     # 2026-12-01, set 4 scored: the abstract gives set 3's count beside set 4's, and the sentence moved to the
     # appendix of set 4, where the re-read is told
     assert "(\\rn{v3b.kinded} of \\rn{v3b.claims} in a re-read of outside set 3)" in abstract
@@ -4157,7 +4185,7 @@ def test_the_frame_is_said_once_early_and_names_the_models():
     by model as the repository records them (benchmark/READING_POLICY_PREREG.md for the readers of outside set 3,
     RESULTS_FULL.md for the full run); a limit on every number in the paper."""
     body = _body()
-    intro = body[body.index("\\section{Introduction}"):body.index("\\section{Method}")]
+    intro = body[body.index("\\section{Introduction}"):body.index("\\section{One claim from its wording to a verdict}")]
     who = intro[intro.index("\\label{par:who}"):]
     assert "\\paragraph{" not in who                       # the last paragraph of Section 1
     for said in ("\\code{claude-fable-5-2}", "\\code{claude-opus-5-5}", "no specialist read any reading",

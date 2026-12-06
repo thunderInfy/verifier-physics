@@ -18,7 +18,11 @@ P = _tool()
 
 
 def test_extractor_runs_on_the_paper():
-    tex = (PAPER / "main.tex").read_text()
+    # the paper and the body of its companion (the editorial pass moved the audit records, app:corrected among
+    # them, to companion.tex)
+    companion = (PAPER / "companion.tex").read_text()
+    main = (PAPER / "main.tex").read_text()
+    tex = main[:main.rindex("\\bibliographystyle")] + companion[companion.index("\\begin{document}"):]
     got = P.extract(tex)
     assert list(got)[0] == "abstract" and {"sec:intro", "sec:trust", "sec:outside", "sec:v3", "sec:outlook",
                                            "app:glossary", "app:v3", "app:corrected", "app:trust"} <= set(got)

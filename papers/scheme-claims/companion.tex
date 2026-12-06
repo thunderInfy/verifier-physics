@@ -1,0 +1,439 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{3em}
+
+% ---------------------------------------------------------------- reproducibility markers
+% \rn{KEY} prints a number and a marker [k]; \repro{target} prints the marker alone, for a
+% sentence whose numbers all come from one target. Every marker becomes a row of the table in
+% Appendix A (value, page, target). A target is FILE::FUNCTION: a pytest test under tests/, or a
+% function of papers/scheme-claims/paper_numbers.py. The value and target of each KEY are in
+% numbers.tex, which paper_numbers.py generates (NUMBERS); no number is typed into an \rn.
+% tests/test_paper_numbers.py checks that every target resolves and that numbers.tex is current.
+\newcounter{repro}
+\makeatletter
+\newcommand{\reprorec}[2]{%
+  \refstepcounter{repro}%
+  \textsuperscript{\hyperlink{reprorow.\therepro}{\scriptsize[\therepro]}}%
+  \edef\@tempa{\noexpand\addtocontents{lor}{\string\reprorow{\therepro}{\noexpand\thepage}%
+    {\noexpand\unexpanded{\noexpand\unexpanded{\unexpanded{#1}}}}{\detokenize{#2}}}}\@tempa}
+\newcommand{\pnset}[3]{\@namedef{pn@#1}{{#2}{#3}}}
+\newcommand{\rn@}[2]{#1\reprorec{#1}{#2}}
+\newcommand{\rn}[1]{\@ifundefined{pn@#1}{\PackageError{main}{no generated number `#1' in numbers.tex}{}\textbf{??}}%
+  {\expandafter\expandafter\expandafter\rn@\csname pn@#1\endcsname}}
+\newcommand{\repro}[1]{\reprorec{(see text)}{#1}}
+% \rv{KEY} prints the value of a generated number without a marker, for captions (a marker cannot sit in a moving
+% argument). Every key a caption prints this way is also printed, with its marker, by an \rn in the text.
+\newcommand{\rv}[1]{\@ifundefined{pn@#1}{\PackageError{main}{no generated number `#1' in numbers.tex}{}\textbf{??}}%
+  {\expandafter\expandafter\expandafter\@firstoftwo\csname pn@#1\endcsname}}
+\renewcommand{\therepro}{C\arabic{repro}}
+\newtoks\reprorows
+\newcommand{\printrepro}{%
+  \begingroup\catcode`\_=12
+  \def\reprorow##1##2##3##4{\global\reprorows\expandafter{\the\reprorows
+    ##1 & ##2 & ##3 & \nolinkurl{##4}\\}}%
+  \IfFileExists{main.lor}{\@input{main.lor}}{\global\reprorows{\multicolumn{4}{@{}l}{\emph{The paper's markers are
+    missing: build main.tex first (build.sh does).}}\\}}%
+  \def\reprorow##1##2##3##4{\global\reprorows\expandafter{\the\reprorows
+    \hypertarget{reprorow.##1}{##1} & ##2 & ##3 & \nolinkurl{##4}\\}}%
+  \@starttoc{lor}\endgroup
+  {\small\begin{longtable}{@{}r r >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{8.2cm}@{}}
+  \toprule \# & page & number & reproduced by\\ \midrule\endhead
+  \the\reprorows \bottomrule\end{longtable}}}
+% \pref{Word}{label}: a reference to a label of the paper (main.tex), read from main.aux when build.sh has kept it
+\newcommand{\pref}[2]{\@ifundefined{r@P-#2}{#1 \texttt{#2} of the paper}{#1~\ref{P-#2} of the paper}}
+\makeatother
+\input{numbers.tex}
+\def\UrlBreaks{\do\/\do\.\do\:\do\_}
+\newcommand{\todo}[1]{\textcolor{red!70!black}{\textbf{[TODO: #1]}}}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\V}{\textsf{VERIFIED}}
+\newcommand{\R}{\textsf{REFUTED}}
+\newcommand{\RE}{\textsf{REFUTED\_EMPIRICALLY}}
+\newcommand{\NR}{\textsf{NOT\_REFUTED}}
+\newcommand{\U}{\textsf{UNKNOWN}}
+\newcommand{\IC}{\textsf{INCONSISTENT}}
+\newcommand{\NA}{\textsf{NOT\_APPLICABLE}}
+\newcommand{\UF}{\textsf{UNFORMALIZED}}
+\newcommand{\SUF}{\textsf{SUFFICIENT}}
+\newcommand{\NEC}{\textsf{NECESSARY}}
+\newcommand{\EQV}{\textsf{EQUIVALENT}}
+
+% the paper's labels, read after every macro its aux file uses is defined
+\IfFileExists{main.aux}{\externaldocument[P-]{main}}{}
+
+\title{Companion to ``An exact checker for claims about numerical schemes, tested against two SMT solvers'':
+the audit records}
+\author{The verifier-physics team}
+\date{Draft, December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent This file holds the records a reader needs only to audit the paper, not to follow it: the index that
+ties every marker [$k$] of the paper to the test or function that reproduces its number (Section~\ref{app:repro}),
+the per-run records of the Lean replay (Section~\ref{app:lean}), the full record of the places where the checker
+showed us wrong (Section~\ref{app:corrected}) and the history of the development half of outside set 1
+(Section~\ref{app:devhistory}). It uses the same generated numbers (\code{numbers.tex}) as the paper. Its own
+markers are numbered C1, C2, \ldots; the index lists the paper's markers first (pages of the paper), then these
+(pages of this file). Build it after the paper: \code{papers/scheme-claims/build.sh} builds both.
+
+\section{Reproducing the numbers}\label{app:repro}
+
+Every number the paper reports as a result carries a marker [$k$], and every number of this companion a marker [C$k$]. A marker printed by a generated key
+carries its number with it: the digits come from \code{numbers.tex}. Some markers are attached to a sentence
+instead and show as ``(see text)'' in the table. Such a marker points at a target that reproduces the
+sentence's numbers, while the digits in the sentence are typed into the text, not generated. The table lists each marker, the page it is on, the
+number, and the test or function that reproduces it. A target
+\code{tests/}\textit{file}\code{.py::}\textit{test} is a pytest test, run with
+\code{uv run pytest -q 'tests/}\textit{file}\code{.py::}\textit{test}\code{'}. A target
+\code{paper\_numbers.py::}\textit{name} is a function of \code{papers/scheme-claims/paper\_numbers.py},
+run with \code{uv run python papers/scheme-claims/paper\_numbers.py} \textit{name}; it prints what the
+checker returns.
+``(see text)'' marks a sentence whose numbers all come from one target. The numbers are computed
+by the checker of current main from the benchmark records and the measured Lean runs (the files under
+\code{benchmark/scheme-claims/}, \code{benchmark/outside/} and \code{benchmark/outside\_v2/}, the items,
+readings, verdict files and sensitivity rules of \code{benchmark/outside\_v3/}, and two Lean stores, the first
+and the fourth row of Table~\ref{tab:leanruns}) as of commit \code{\rn{data.commit}}, the last commit that changed
+them. More files are read and are not in that list: the second and third rows of that table and the last (the
+fourth row's records, carried), the fourth set's pin file \code{benchmark/later\_readings/V4\_PIN.md}, the freeze record of
+\code{benchmark/outside\_v4/}, and for the trust section and the reading policy the records under
+\code{benchmark/mutation/} and \code{benchmark/policy\_dev/} and two test files
+(\code{tests/test\_division\_by\_zero.py}, \code{tests/test\_iv\_rounding.py}). The merge gate is
+\code{uv run pytest -q tests/ --ignore=tests/test\_lean.py}.
+
+\printrepro
+
+\section{The Lean runs}\label{app:lean}
+
+\paragraph{The pinned run (moved here from \pref{Section}{sec:certs}).} In the pinned run behind this paper's Lean numbers, Lean accepts
+\rn{lean.pin.accepted} of \rn{lean.pin.theorems} distinct theorems, stated for the example specs, our benchmark, outside set 1 (development
+half) and two other parts of the verifier (update maps of variational integrators, and short step programs); no
+verdict that counts in a blind set carries a Lean label from this
+run. For the specs of our benchmark Lean accepts \rn{benchlean.accepted} of \rn{benchlean.stated} theorems, and
+\rn{benchlean.label} of the \rn{benchlean.decisive} decisive verdicts carry a Lean label: for the other
+\rn{benchlean.unlabelled} a check they need states no theorem. A proof can fail in two ways that say nothing against its statement: a step fails
+(\rn{lean.pin.tactic} theorem), or Lean's own work limit runs out (\rn{lean.pin.heartbeat}: in the run this theorem
+reached the wall-clock limit first, a timeout, and Lean's work limit in its one retry). These are the
+\rn{lean.pin.notaccepted} theorems that Lean did not accept, and
+Lean rejects \rn{lean.pin.false} theorems for any other
+reason.\repro{tests/test_paper_numbers.py::test_lean_status_vocabulary}
+
+\pref{Table}{tab:leanscope} lists what the Lean replay states for each exact verdict, and Table~\ref{tab:leanruns}
+the runs.
+
+\begin{table}[ht]\small
+\caption{The Lean runs this paper mentions. All ran on one machine (\rv{lean.main.machine}). Every Lean number and
+label in the paper's tables is from the first row; the fourth set's pin reads the third. The last row is not a
+run: its file holds the records of the fourth row for the code at hand, whose theorem texts are
+identical.}\label{tab:leanruns}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+commit & date & what was run & result \\ \midrule
+\code{\rn{lean.pin.keycommit}} (the pin) & \rn{lean.pin.date} & every theorem the judge states for the
+  \rn{lean.pin.specs} specs this paper counts & \rn{lean.pin.accepted} of \rn{lean.pin.theorems} accepted; the
+  rest are unfinished proofs \\ \addlinespace
+\code{\rn{lean.fixed.commit}} & \rn{lean.fixed.measured} & after two fixes of the proof planner; the store has
+  \rn{lean.fixed.specs} specs, the pin's \rn{lean.pin.specs} and \rn{lean.fixed.more.specs} more
+  (\code{schemes/ssp/}) & over the pin's \rn{lean.pin.specs} specs: \rn{lean.fixed.pin.accepted} of
+  \rn{lean.fixed.pin.theorems} accepted; over all \rn{lean.fixed.specs}: \rn{lean.fixed.accepted} of
+  \rn{lean.fixed.theorems} (the \rn{lean.fixed.more.theorems} further theorems are of specs the pin did not
+  have) \\ \addlinespace
+\code{\rn{lean.v4pin.commit}} & \rn{lean.v4pin.date} & measured at this commit of main, after the SSP and
+  Harten class kinds, the reconstruction replay and the class kinds of the fourth set's pin were added:
+  \rn{lean.v4pin.specs} specs. The fourth set's pin (checker \code{\rn{lean.v4pin.checker}}) reads this run's
+  records, carried at the same Lean key (the file \code{V4\_PIN.md} names); not re-run &
+  \rn{lean.v4pin.accepted} of \rn{lean.v4pin.theorems} accepted; \rn{lean.v4pin.registry} meaning theorems
+  accepted \\ \addlinespace
+\code{\rn{lean.main.measured.commit}} & \rn{lean.main.date} & measured at this commit, of a work branch, not
+  on main; carried to main at \code{\rn{lean.main.twin}}; theorem texts identical; not re-run. After the row
+  above, the two incremental-form kinds and the all-$n$ layer were added: \rn{lean.main.specs} specs & \rn{lean.main.accepted} of
+  \rn{lean.main.theorems} accepted; \rn{lean.main.registry} meaning theorems accepted \\ \addlinespace
+current main (no commit) & not run & carried from the row above
+  (file \code{lean\_\allowbreak measured\_\allowbreak\rn{lean.main.carried.from}.json}): theorem texts identical to that run; not re-run &
+  the records of the row above \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\paragraph{How a theorem is counted.} We ran Lean on every theorem the judge states for the specs this paper
+counts: the example specs, our benchmark's specs, the specs of the readings of outside set 1 (development half),
+and the update-map, variational and kernel files (\code{measure\_lean.py} next to the paper). The
+checker's own Lean path runs unchanged; each theorem goes into its own file, exactly as the checker
+writes it, and runs under a wall-clock limit of
+\rn{lean.all.limit}. A theorem is \emph{accepted} if Lean reports no
+error in it and \code{\#print axioms} (Lean's list of the unproved assumptions a proof depends on) shows
+nothing beyond the three standard ones, \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}. It is \emph{rejected} if Lean reports an error inside it or another axiom, and a
+\emph{timeout} if the limit is reached; timeouts depend on the machine. The table splits the rejected theorems in
+two by Lean's message. In a \emph{failed proof} the proof did not go through: a tactic failed, or Lean stopped at
+its \emph{heartbeat cap} (Lean counts its own work in heartbeats and gives up on a proof that passes a set number
+of them). A failed proof says nothing about whether the statement is true. The column ``other rejection'' holds
+every rejection that is not a failed proof, for example a proof that used \code{sorryAx} or
+\code{Lean.ofReduceBool}, an axiom beyond the standard three. There is none. Such a rejection would not show the
+statement false either: in this pipeline Lean shows a statement false only by accepting a proof of its negation,
+which is what the refutation theorems are. So none of the rejections is of a kind that says a statement is false.
+
+The run was measured on
+\rn{lean.run.measured}, with
+\rn{lean.run.versions}, on
+\rn{lean.run.host}, six theorems at a
+time. The commit of the run, \code{\rn{lean.pin.commit}}, has the same verifier code (\code{physverify/},
+\code{lean/} and the specs) as \code{\rn{lean.pin.keycommit}}, the commit the results file is named after. The results, with every theorem's status, axioms and time, are in
+\code{lean\_measured\_b2cafbe.json}; a test fails if the Lean project, the judges, the planners or the
+checks differ from those of the commit it names.\repro{tests/test_paper_numbers.py::test_lean_measurements_match_their_commits}
+Table~\ref{tab:leanmeasured} gives the counts.\repro{tests/test_paper_numbers.py::test_generated_tables_match_their_sources}
+
+\begin{table}[t]\small
+\caption{The measured Lean run, per set of specs: specs, distinct theorems, their status, and the sum of
+their wall times in seconds (each theorem is its own Lean process, so each time includes the import of
+\code{PhysVerify.Scheme} or the module it needs). ``Proof failed'' means that Lean could not complete the proof
+it was given, which says nothing about the statement; ``other rejection'' counts the rejections of any other
+kind (an extra axiom, for example), which would not show a statement false either.
+Theorems shared by several sets count once
+in the last row. ``Timeout'' counts a theorem whose first attempt reached the run's wall-clock limit, whatever its
+retry gave; it is in no other column. Generated from \code{lean\_measured\_b2cafbe.json}; the lines under the table
+name the commit and the machine, and give the retry of the timeout.}\label{tab:leanmeasured}
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & & & & proof & other & & & \\
+set & specs & theorems & accepted & failed & rejection & error & timeout & Lean s \\ \midrule
+\input{lean_measured_table.tex}
+\end{tabular}}
+\end{table}
+
+Of the \rn{lean.all.theorems} distinct theorems, Lean accepts
+\rn{lean.all.accepted}. The sum of their times is
+\rn{lean.all.seconds}, and the run took
+\rn{lean.all.wall} of wall time, plus one retry of
+\rn{lean.all.retry}; the median theorem takes
+\rn{lean.run.median}, and none needs more than
+\rn{lean.run.peak}. By what the run did: accepted
+\rn{lean.pin.accepted}, proof failed at a tactic \rn{lean.pin.tactic}, wall-clock timeouts at the limit of
+\rn{lean.all.limit} \rn{lean.all.timedout}, other rejections
+\rn{lean.pin.false}. The theorem that timed out was retried once with a longer limit, and in the retry the
+proof stopped at the heartbeat cap (\rn{lean.pin.heartbeat} theorem, the same one): after the retry no theorem
+has the status timeout (\rn{lean.pin.timeout}), and the sum of times above counts the retry's time for that theorem,
+not the first attempt's.\repro{tests/test_paper_numbers.py::test_lean_status_vocabulary} Both
+failures of the pinned run are proofs the planner could not finish. They are findings
+about the planner, not about the verdicts, which do not change:\repro{paper_numbers.py::lean_replay_all}
+\begin{itemize}
+\item \code{s0\_consistency\_0} on \code{burgers-godunov-squared-form} (our benchmark's C17, the flux
+  rewritten as $\max(a, -b)^2/2$ with $a = \max(u_L, 0)$, $b = \min(u_R, 0)$ and each $\max$ and $\min$ written
+  through $\sqrt{\cdot}$) is a \emph{tactic failure}. Lean's
+  error is ``\code{No goals to be solved}'': the planner's chain of tactic alternatives fails on the
+  consistency identity $F(u, u) = u^2/2$. The check keeps its exact-Python label. The reading would
+  not carry a Lean label even if this theorem were accepted, since its entropy claim rests on the
+  entropy check's \V{} cells, which are not replayed.
+\item \code{s0\_tvd\_harten} on \code{advection-superbee} (the TVD claim itself, through Harten's lemma)
+  \emph{timed out} in the run: it reached the wall-clock limit of \rn{lean.all.limit}, and the table counts it as
+  the run's one timeout. In one retry with a \rn{lean.all.retrylimit} limit Lean
+  stopped by itself after \rn{lean.all.retry} with
+  ``\code{(deterministic) timeout at `«tactic execution»', maximum number of heartbeats (4000000) has
+  been reached}'', at the heartbeat cap that the judge's preamble sets. Within that cap the planner's
+  proof (Harten's lemma with every limiter fact split into its sign cases) does not finish, so the retry is
+  a failed proof (status code \code{rejected}), not a second wall-clock timeout; we did not raise the cap.
+  Superbee's TVD verdict keeps the per-cell label of its sign-cell theorems, which are all accepted.
+\end{itemize}
+The table counts each distinct theorem once. Counted once for every spec that states it, the
+\rn{lean.examples.specs} example specs have \rn{lean.examples.theorems} theorems, and Lean accepts
+\rn{lean.examples.accepted} of them; one theorem can serve several specs, so the table's row for the example
+specs shows fewer.\repro{paper_numbers.py::lean_replay} Over all \rn{lean.pin.specs} specs the paper counts, the
+run has \rn{lean.pin.theorems} distinct theorems, \rn{lean.pin.accepted} accepted. That is the count the
+introduction gives.
+
+\paragraph{The later runs.} Every number above is from the first row of Table~\ref{tab:leanruns}, the commit at
+which the held-out verdicts were scored, and the Lean labels in our tables hold there. On main both failures were
+fixed in the planner (a tactic chain that survives an early-closed goal; superbee's TVD case splits run without
+the earlier hypotheses in context), which is the second row. The third row is the re-measurement after the SSP
+(strong-stability-preserving time stepping) and Harten class kinds of \pref{Section}{sec:posthoc}, the
+reconstruction replay and the class kinds of the fourth set's pin were added; it includes
+the \rn{lean.v4pin.registry} meaning theorems of the claim-kind registry as it was then. Two of those are new to the
+reconstruction layer: the weak sign property of ENO interpolation of orders 1--3 (either tie rule, all data), and
+the convex-combination step behind \code{cell\_average\_max\_principle}. The third row is the run the fourth set's
+pin rests on: the pin (\code{benchmark/later\_readings/V4\_PIN.md}) answers the checker's Lean calls from a copy
+of that run's records carried at the same Lean key, so a Lean label of a verdict of the fourth set comes from this
+run. In the scored run of the fourth set that store answered \rn{lean.v4pin.answered} theorems for each reader
+(\pref{Appendix}{app:v4}).\repro{tests/test_paper_numbers.py::test_the_v4_pin_lean_run_keeps_its_row}
+The fourth row is the re-measurement after, following that pin, the claim kinds \code{tvd\_incremental\_form}
+and \code{max\_principle\_incremental\_form} and the layer \code{all\_n} (\code{docs/claim-kinds.md}) were added;
+it includes the \rn{lean.main.registry} meaning theorems of the claim-kind registry
+(\pref{Appendix}{app:glossary}), each on the standard axioms
+only.\repro{tests/test_paper_numbers.py::test_lean_measurement_covers_every_meaning_theorem_of_the_registry}
+Five are of the kinds added last: the two incremental-form meanings and three of the layer's four names; the
+fourth, \code{ssp\_preserves\_all\_n}, has a gloss and no Lean lemma.
+The run of the fourth row was made at commit \code{\rn{lean.main.measured.commit}}, the commit the row names, the
+head of a work branch that was rebased onto main before its merge, so that commit is not on main. It is carried to
+main at \code{\rn{lean.main.twin}}, the commit where the key the run's store file records begins (the git tree ids
+of the paths the theorem files depend on, the Lean toolchain and the Mathlib revision); theorem texts identical;
+not re-run.\repro{tests/test_paper_numbers.py::test_the_measured_lean_run_has_a_twin_on_main} All five rows are of one machine (\rn{lean.main.machine}). The store for current main is the fifth row. It is
+carried to the code at hand and named after no commit: its key is the git tree ids of the paths the theorem files
+depend on, as they are at the commit being
+read.\repro{tests/test_paper_numbers.py::test_the_store_on_main_is_carried_to_the_code_at_hand} Where a later section speaks of ``the run measured on main'', it
+means the fourth row, whose records the fifth row holds unchanged. The same store also replays the order verdicts
+of \code{benchmark/reconstruction/}, with a weaker label; \pref{Appendix}{app:recon} says what is checked there. None
+of this enters the pinned numbers above.
+
+\section{Where we were wrong: the full record}\label{app:corrected}
+
+Each item points to the commit or test that records it.
+
+\paragraph{Rusanov's monotone bound.} We expected C07 (``monotone under CFL $\le 1$'') to be true; it
+appeared in our task notes as an example of a true claim. A computation made without the checker produced the
+counterexample at $\lambda = 9/10$ in \pref{Section}{sec:example}. We then estimated the largest bound as
+$1/2$. The monotonicity check refuted $1/2$ with an exact pair and certified
+$1/3$.\repro{tests/test_schemes.py::test_rusanov_monotone_bound_is_one_third} The Rusanov spec
+added with the check already claimed the bound $1/3$ (commit \code{31f2218}); the pair found without the checker
+became a regression test (commit \code{7decba5}).
+
+\paragraph{A ``broken'' centred scheme that was conservative.} For the first shallow-water specs we
+wrote a centred, non-conservative-looking momentum update with terms
+$u_i(m_{i+1} - m_{i-1}) + m_i(u_{i+1} - u_{i-1})$, meant as a broken example. The conservation check
+verified it: the terms telescope by a discrete product rule. The broken spec now uses
+$h_i\bigl((u^2)_{i+1} - (u^2)_{i-1}\bigr)$, which does
+not.\repro{tests/test_systems.py::test_centred_product_rule_telescopes} The scalar analogue is easy to
+miss too: the centred quasilinear Burgers update $u_i - \tfrac{\lambda}{2}u_i(u_{i+1} - u_{i-1})$ is
+conservative, with flux $F(u_L, u_R) = u_L u_R/2$.\repro{paper_numbers.py::product_rule}
+
+\paragraph{Grid-commensurate coincidences.} Twice an empirical result looked exact to round-off for a
+reason unrelated to the scheme. In the shock-speed study, the error of Engquist--Osher's scheme \cite{engquistosher1981} at crossing level
+$0.5$ was zero because of the symmetry of its discrete profile, not because of accuracy. The endpoint
+speed estimate came out at round-off whenever the measuring window moved the profile a whole number of
+cells. We replaced the estimator by a least-squares slope over the late window at three levels, and
+adopted a rule: every empirical pass is re-run at a deliberately incommensurate parameter (for
+example $\Delta t/\Delta x = 37/100$ next to $2/5$) before anyone calls it
+exact.\repro{tests/test_schemes.py::test_late_window_removes_the_start_up_offset} Roe's
+fixed-point error of $1/4$ on rarefaction data survives at both $2/5$ and
+$37/100$.\repro{tests/test_schemes.py::test_roe_keeps_the_expansion_shock} The rule later
+confirmed that minmod's max-norm order of about 1.3 at extrema is not a commensurability
+artefact.\repro{tests/test_limiters.py::test_linf_study_is_not_a_commensurability_artefact}
+
+\paragraph{A Lax--Wendroff-theorem row that did not exist.} A work brief we wrote formalised the
+conditional shock-speed reading of C12 ``via the existing Lax--Wendroff theorem row''. There was no
+such row; \code{GAPS.md} had proposed it and said it had not been added. The row was then added as a
+new claim, \code{limit\_is\_weak\_solution}, with consistency and a locally Lipschitz numerical flux as
+preconditions. The Lipschitz condition is a hypothesis of the theorem that our original proposal left
+implicit (commit \code{f1ed980}).\repro{tests/test_shock_speed_rows.py::test_limit_is_weak_solution_row}
+
+\paragraph{A shock-speed refutation without a shock.} The first version of the frozen-jump row refuted
+\code{correct\_shock\_speed} for any frozen pair $u_L \mid u_R$ with $f(u_L) \ne f(u_R)$. If the pair is
+an expansion, the exact solution is a rarefaction fan with no shock in it: a frozen expansion shows a
+wrong limit, not a shock moving at the wrong speed. The row now counts a pair only if it is a Lax shock
+($f'' \ge 0$ on $[u_R, u_L]$ by Bernstein coefficients, and $f'(u_L) > f'(u_R)$). A test scheme that
+freezes exactly the expansions is refuted on the weak-limit and entropy claims and not on the shock
+speed (commit
+\code{ffb5982}).\repro{tests/test_fixed_jump.py::test_frozen_expansion_refutes_the_weak_limit_but_not_the_shock_speed}
+
+\paragraph{A spec that was more broken than we meant.} We wrote Lax--Wendroff with its diffusion term
+halved as a test for the order check. The exact von Neumann check showed it is also unstable:
+$|g|^2$ is \rn{cert.halvedlw.g2} at $\nu = 1$, $\cos\theta = 0$. And FTCS
+at $\Delta t/\Delta x = 1/2$ to $T = 1/4$ shows order 1 in the refinement study (\NR); only the exact
+check sees the instability.\repro{tests/test_schemes.py::test_ftcs_study_can_miss_the_instability}
+
+\paragraph{Where a WENO order drops, and where it does not.} At a critical point of WENO5-JS, one face
+value keeps fifth order; the difference of two drops to third. That is the first of two findings of the
+reconstruction checker (\code{reconstruction\_order\_p}, \code{physverify/reconstruction.py}) that changed what
+we wrote about WENO orders.
+
+First, the loss to order 3 of WENO5-JS at a first-order critical point ($f' = 0 \ne f''$), with
+$\epsilon = 0$ or $\epsilon \propto \Delta x^4$, holds for the flux difference
+$(\hat f_{i+1/2} - \hat f_{i-1/2})/\Delta x$, not for a single face value $\hat f_{i+1/2}$, which stays
+fifth order there. With $\epsilon \propto \Delta x^2$, or $\epsilon$ fixed, the difference is fifth order
+too.\repro{tests/test_reconstruction.py::test_henrick_aslam_powers_drop_and_its_eps_dependence} The
+$r = 3$ weights of Liu, Osher and Chan \cite{liuosherchan1994} show the same split one order lower: at a first-order critical
+point the face value is third order and the flux difference second
+order.\repro{tests/test_reconstruction_zm.py::test_original_measurement_critical_point_coefficients}
+Jiang and Shu's report \cite{jiangshu1995} counts the face value, so its statement there is consistent with this; we
+record it as a refinement at a degenerate point, not as a correction of the source.
+
+Second, for the reading ``$\epsilon \to 0$'', the original smoothness measure of Liu, Osher and Chan
+((2.18) and (2.20) in Jiang and Shu's report) gives fifth order at generic points ($f' \ne 0$), for one
+reconstruction and for the flux difference, while the report's text (p.~7) says
+fourth.\repro{tests/test_reconstruction.py::test_original_measurement_is_fifth_order_where_f_prime_is_nonzero}
+The mechanism is a cancellation of the $h^4$ cross-term, which \pref{Appendix}{app:recon} writes out.
+The report's argument on p.~7 uses the condition $w_k - d_k = O(h^2)$,
+(2.14), which is sufficient for fifth order, so failing it does not refute fifth order; here the
+cancellation gives it instead. The report's numerical tables (at $\epsilon = 10^{-6}$) are
+pre-asymptotic near the critical points of their test data and consistent with this
+(\code{benchmark/outside/notes/jiang-shu-tables.md}). The text does not settle whether ``4th order''
+means ``exactly 4th'' or ``at least 4th'', so the item's field stays unformalised
+(\code{ERRATA\_PROPOSED.md} lists it).
+
+\section{History of the development half}\label{app:devhistory}
+
+The first run of the development half (\pref{Section}{sec:dev}) gave readings for \rn{dev.first.stated} of the
+\rn{dev.first.items} sentences and decided \rn{dev.first.decided} of its \rn{dev.first.readings} readings, with
+none wrong; counting the fields with a TRUE or FALSE expectation, it decided \rn{dev.first.match.alone} alone and
+\rn{dev.first.match.hyp} with hypotheses, and the checker before the tuned claim kinds decided
+\rn{dev.untuned.alone} and \rn{dev.untuned.hyp}. The checker additions made after that run, in order. A checker fix added an
+exact test for non-negativity of a polynomial in one variable (square-free part and Sturm count) to
+the positivity check, and a row for the linear TVD equivalence (a linear update with
+$\sum_k c_k = 1$ is TVD for all data iff every $c_k \ge 0$); together they closed the two checker gaps
+on one sentence of Harten's report (a three-point scheme with viscosity $Q(x) = x^2 + 1/4$ on linear advection),
+without changing any reading, spec or expected value. The two gaps: one coefficient, $(\nu - 1/2)^2/2$, has a
+double root inside the $\nu$-interval, which no Bernstein test certifies unless a cut lands on the root, and the
+TVD check certified Harten's form only with the upwind split. Then the
+\code{stated\_identity} kind (\pref{Appendix}{app:dev}, ``Two readings that would have been wrong'') gave readings to two sentences that needed a
+claim about a formula the source prints (an entropy flux, an entropy-conservative flux). Next, the
+\code{reconstruction\_order\_p} kind (the exact order of a WENO-type reconstruction in a stated
+regime and $\epsilon$ scaling) gave a reading to one WENO sentence (with its hypotheses). Last, we
+surveyed the sentences that listed reconstruction as a gap
+(\code{benchmark/outside/notes/reconstruction-survey.md}; \rn{dev.gaps.reconstruction} development sentences
+list it today) and built the two mechanisms that covered the
+most of them. \code{cell\_average\_max\_principle} decides whether one cell-average step fed by
+polynomials stays in $[m, M]$ when given point values do: the update must be a convex combination
+of the hypotheses, an exact identity with weights non-negative on the CFL range (three sentences from
+Zhang and Shu's maximum-principle paper and their survey \cite{zhangshu2011}). \code{eno\_sign\_property} and
+\code{eno\_jump\_ratio\_at\_most} decide, for ENO interpolation of order 2 and 3 and all data, the sign
+property and a jump bound, by Fourier--Motzkin elimination over the finitely many polyhedral branches of
+the stencil selection (three sentences of the TeCNO paper). The exact suprema of the jump ratio that this
+gives, $2$ at order 2 and $7/2$ at order 3, equal the upper bounds $2$ and $3.5$ that Fjordholm, Mishra and Tadmor
+print for ENO interpolation of point values on a uniform mesh \cite{fjordholm2013eno} (their Theorem~4.5 and
+Table~2). We computed ours by exact search without having read theirs, so the number was reached by two
+routes.\repro{tests/test_eno.py::test_sup_ratios} What each part rests on: the ratio bound is exact arithmetic
+over branches that cover all data by construction; the cover is not independently checked beyond a sampling
+test,\repro{tests/test_eno.py::test_branches_cover_the_data_and_carry_the_real_jump} and there is no Lean
+statement for the ratio (the sign property is proved in Lean). The choosing rule of the 2013 paper (its
+Algorithm~1.2, journal p.~145) has been read from the page by an outside reader: a strict ``$<$'' moves the
+stencil to the left, and ties stay right. Our kinds are decided for a left and for a right tie rule, and the
+suprema are the same for both.\repro{tests/test_eno_witness.py::test_enumerated_suprema_against_the_zigzag} Above
+order 3 the checker verifies no bound. For orders 4 to 6 an exact family of data refutes every bound below the
+published constant that we tried, which is a lower bound only, and a bound at or above the constant is
+\U.\repro{tests/test_eno_witness.py::test_a_bound_at_or_above_the_constant_is_unknown_never_verified} Nobody here
+has read the proof of the 2013 theorem. Nor is sharpness our finding: the preprint says that the bounds are sharp,
+without a proof in that place. Until 2026-11-29 the repository's README said that $7/2$ was not a published
+constant; that was wrong and is corrected there. The same survey found one more WENO sentence
+the existing kind could already state. The next mechanism in the survey's ranking was Zhang and Shu's
+scaling limiter $\tilde p = \bar u + \theta (p - \bar u)$: \code{limiter\_keeps\_average},
+\code{limiter\_bounds} and \code{limiter\_accuracy} decide, for every polynomial of degree $k \le 3$, that
+it keeps the average, that it puts $\tilde p$ in $[m, M]$ at the points where the extrema are taken, and
+that $\max |\tilde p - p|$ is at most a constant times the overshoot of $p$. The constants
+$C_k = 1, 3, 5$ for $k = 1, 2, 3$ are sharp: exact witness polynomials attain them, which gives the lower
+bound, and a moment certificate, checked by Sturm sequences, gives the upper bound. The Markov--Luk\'acs
+theorem behind that certificate is cited, not proved in our
+code.\repro{tests/test_scaling_limiter.py::test_accuracy_constants} This gives three more sentences (two statements of its accuracy
+lemma and the theorem that the limited scheme keeps the order and the maximum principle). One finding: the
+accuracy clause holds without the hypothesis $\bar u \in [m, M]$, which only the bounds need. The
+readings these last kinds made possible are the ones flagged \code{tuned\_on}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
