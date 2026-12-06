@@ -1,0 +1,65 @@
+{
+ "adapter": {
+  "file": "adapter.py",
+  "sha256": "b0f570f1d06de9dc9210191c8aea7e583db3cfff1fab4031b84690a859ba6bbe",
+  "source": "\"\"\"Round 5 adapter (Python). Read CONTRACT.md first. Replace every <...>; keep every name defined below.\n\nFunction string (FUNCTION.txt, verbatim): HalfStepHeun\nStep site (path:line of the code that executes one step): halfheun/integrators.py:15 (HalfStepHeun.step)\nCall path, one line per hop from the function string to the step site, each with path:line:\n  halfheun/__init__.py:1 (HalfStepHeun exported from .integrators)\n  halfheun/integrators.py:5 (class HalfStepHeun)\n  halfheun/integrators.py:8 (__init__(rhs, t0, u0, dt))\n  halfheun/integrators.py:14 (def step(self))\n  halfheun/integrators.py:15 (self.u = two_half_steps(self.t, self.u, self.dt, self.rhs))\nNon-forced choices (each also in resolution.json 'choices'): resolution (HalfStepHeun.step vs solve / two_half_steps);\n  state shape SHAPE = None (scalar).\n\"\"\"\nimport os\n\nGLUE = (os.path.abspath(__file__),)   # this file is glue: no raise site in it is a repository site\nCONTRACT = \"state\"                    # HalfStepHeun.step returns the new state self.u\nSHAPE = None                          # scalar state (a choice: recorded)\nLABEL = \"HalfStepHeun.step\"\nCONSTRUCTION_LOG = \"adapter_construction_errors.txt\"\n\n\ndef _construction_failed(e):\n    \"\"\"Call from an `except Exception as e:` around building the repository's objects (not around the step call).\"\"\"\n    msg = (str(e).splitlines() or [type(e).__name__])[0]\n    with open(CONSTRUCTION_LOG, \"a\") as fh:\n        fh.write(f\"{type(e).__name__}: {msg}\\n\")\n    raise RuntimeError(f\"AdapterConstructionFailed: {type(e).__name__}: {msg}\") from e\n\n\ndef maps(src):\n    \"\"\"src: the root of the repository's source at its record commit. Returns exactly one entry {LABEL: step}.\"\"\"\n    import sys\n    sys.path.insert(0, src)\n    from halfheun.integrators import HalfStepHeun\n\n    def step(t, y, h, f):\n        \"\"\"One HalfStepHeun step from (t, y) with step size h; f(t, y) is passed directly as rhs(t, u).\"\"\"\n        try:\n            integrator = HalfStepHeun(f, t, y, h)\n        except Exception as e:\n            _construction_failed(e)\n        y_next = integrator.step()\n        return y_next\n\n    return {LABEL: step}\n"
+ },
+ "inputs_manifest_sha256": "89543df729c5172bdab6430b5e86a66cd1d01f96417ec65266f0b9cfe24317b6",
+ "resolution": {
+  "adapter_file": "adapter.py",
+  "call_path": [
+   {
+    "line": 1,
+    "path": "halfheun/__init__.py",
+    "what": "HalfStepHeun is exported from .integrators"
+   },
+   {
+    "line": 5,
+    "path": "halfheun/integrators.py",
+    "what": "class HalfStepHeun"
+   },
+   {
+    "line": 8,
+    "path": "halfheun/integrators.py",
+    "what": "__init__(rhs, t0, u0, dt) stores rhs, t, u and the fixed dt"
+   },
+   {
+    "line": 14,
+    "path": "halfheun/integrators.py",
+    "what": "HalfStepHeun.step(self): one step of size self.dt"
+   },
+   {
+    "line": 15,
+    "path": "halfheun/integrators.py",
+    "what": "self.u = two_half_steps(self.t, self.u, self.dt, self.rhs) (kernels.py:10, which calls heun at kernels.py:4 twice with h/2)"
+   }
+  ],
+  "choices": [
+   {
+    "cite": "halfheun/integrators.py:14",
+    "value": "HalfStepHeun.step at halfheun/integrators.py:15",
+    "what": "resolution",
+    "why_not_forced": "The string names the class HalfStepHeun; its step() method takes one step of size dt. Alternatives seen: solve() at integrators.py:20 (multi-step driver, loops over step()), and the bare kernel two_half_steps at kernels.py:10 (what step() calls). The class method is the most direct mapping of the name."
+   },
+   {
+    "cite": null,
+    "value": "None (scalar)",
+    "what": "state shape",
+    "why_not_forced": "HalfStepHeun accepts any u0 supporting +, * with the step size; a scalar is the smallest state."
+   }
+  ],
+  "contract": "state",
+  "function": "HalfStepHeun",
+  "language": "python",
+  "no_adapter_reason": null,
+  "notes": "No end time is needed: HalfStepHeun.step takes exactly one step of the given dt with no clipping or adaptivity. step() returns self.u, the new state.",
+  "reason": null,
+  "schema": "adapters_r5/resolution v1",
+  "status": "RESOLVED",
+  "step_site": {
+   "line": 15,
+   "path": "halfheun/integrators.py"
+  }
+ },
+ "schema": "adapters_r5/output v1"
+}
