@@ -1526,12 +1526,12 @@ def test_related_fault_is_described_as_the_checker_answers_now():
         assert T + name + "}" in more, name
 
     # the three clauses elsewhere agree with the paragraph: fixed by a rule that is tested, not proven; nothing open
-    # of faults 1 to 3 (pass 8b: fault 6 is not fixed, and the clause and the conclusions say so in those words)
-    assert ("Known: faults 1 to 3 below, each now \\U{} (tested, not proven), fault 6, not fixed, and fault 7, latent "
-            "and fixed.") in body
+    # of faults 1 to 3 (pass 8b; fault 6 was fixed in the key-path batch, and the clause and the conclusions say so)
+    assert ("Known: faults 1 to 3 below, each now \\U{} (tested, not proven), fault 6, fixed in the key-path batch (now "
+            "ill-posed), and fault 7, latent and fixed.") in body
     assert "the verdict now prints the assumption" not in tex and "now prints the line" not in tex
-    assert ("four fixed (one of them latent), one closed by a deny-list for the forms we tried, one padded and not "
-            "proven, one not fixed.") in body
+    assert ("five fixed (one of them latent), one closed by a deny-list for the forms we tried, one padded and not "
+            "proven.") in body
     assert "a related fault is open" not in tex and "(open)" not in tex and "Still open" not in tex
 
 
@@ -2624,16 +2624,14 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     tex = " ".join(_tex_sources()["main.tex"].split())
     body = _body()
     appendix = tex[tex.index("\\appendix"):]
-    for said in ("the \\rn{faults.told} faults we know of in the checking itself, one not fixed",     # introduction
-                 "with the \\rn{faults.told} faults we know of in the checking itself: four fixed (one of them "
-                 "latent), one closed by a deny-list for the forms we tried, one padded and not proven, one not fixed.",
+    for said in ("the \\rn{faults.told} faults we know of in the checking itself (Section~\\ref{sec:trust})",  # introduction
+                 "with the \\rn{faults.told} faults we know of in the checking itself: five fixed (one of them "
+                 "latent), one closed by a deny-list for the forms we tried, one padded and not proven.",
                  "\\paragraph{The faults we know of in the checking itself.} There are \\rn{faults.told}, "
                  "among the \\rn{faults.rows} rows of \\code{docs/FAULTS.md}",
                  "We know of no verdict reported in this paper that any of them changes; the verdicts of the blind "
                  "sets were not run again",
                  "The replay caught it when it was wired to that check; the answer is now \\U.",
-                 "and the \\rn{faults.told} faults we know of in the checking itself, one not fixed "
-                 "(Section~\\ref{sec:trust})",
                  # pass 8b: faults 4 and 5 are one line each in the body, to pay for fault 6
                  "\\emph{Fault 4 (2026-11-30):} a proof text could make Lean accept a later, false statement; a "
                  "deny-list refuses the forms we tried (Appendix~\\ref{app:trust}).",
@@ -2651,7 +2649,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
                  "The measurement behind every Lean number of this paper already runs one file per theorem "
                  "(\\code{measure\\_lean.py}), so those counts never depended on the filter."):
         assert said in appendix, said
-    assert body.count("faults we know of in the checking itself, one not fixed") == 1       # editorial pass: the introduction
+    assert body.count("faults we know of in the checking itself (Section~\\ref{sec:trust})") == 1   # editorial pass: the introduction
     assert ("the first wrong verdict the replay caught, and a wrong \\R{} where fault 1 is a wrong \\V") in appendix
     assert "No scheme check uses the interval library." in appendix
     trust = _section("sec:trust")
@@ -3135,7 +3133,8 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
     (benchmark/later_readings/empty_set_sweep.json). The table has no column for "wrong": which VERIFIED is wrong
     is paper_numbers.EMPTY_SET_SPELLINGS, ours, and this test compares what it gives with the row of the family in
     docs/FAULTS.md, count by count, and with the two rows of single inputs. The scan's three counts are the
-    row's. Then the sentences: the entry says not fixed, how it was found, what holds it open, what the scorer of
+    row's. Then the sentences: the entry says it was found on 2026-11-30 and fixed in the key-path batch, how it was
+    found, what held it open, what the scorer of
     the later readings refuses, what was scanned and what was not, and that the sweep is a test and no proof; no
     sentence of the paper says that every listed fault is fixed or that no wrong VERIFIED is known."""
     pn = _paper_numbers()
@@ -3219,7 +3218,7 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
     body = _body()
     tex = " ".join(_tex_sources()["main.tex"].split())
     appendix = tex[tex.index("\\appendix"):]
-    a = body.index("\\emph{Fault 6, not fixed (2026-11-30): a claim about an empty set was verified.}")
+    a = body.index("\\emph{Fault 6, fixed (found 2026-11-30): a claim about an empty set was verified.}")
     entry = body[a:body.index("\\emph{Fault 7, latent (2026-12-02)")]          # fault 7 follows it
     assert body.index("\\emph{Fault 5}") < a
     for said in ("A spec can leave empty the set a claim speaks of (a CFL range $[1, 0]$, a negative bound, no "
@@ -3228,17 +3227,18 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
                  "Found by reading; no test or mutant caught it.",
                  "A sweep (\\rn{emptyset.inputs} inputs, \\rn{emptyset.pairs} pairs of kind and key) gave "
                  "\\rn{emptyset.wrong.pin} wrong \\V{} at the pin of the later readings, "
-                 "\\rn{emptyset.wrong.main} on main, in \\rn{emptyset.spellings} spellings, "
+                 "\\rn{emptyset.wrong.main} on main before the fix, in \\rn{emptyset.spellings} spellings, "
                  "\\rn{emptyset.spellings.sweep} found only by the sweep.",
-                 "\\rn{emptyset.spellings.open} are not fixed: their code keys the stored Lean measurement, so the fix "
-                 "waits for the next; strict expected-failure tests hold them,",
-                 "and the scorer of the later readings refuses all \\rn{emptyset.refused.wrong}.",
+                 "the other \\rn{emptyset.spellings.open}, whose code keys the stored Lean measurement, were fixed in "
+                 "the key-path batch: such inputs are now answered as ill-posed, and a test holds each of the "
+                 "\\rn{emptyset.wrong.main} to that answer.",
+                 "The pin is not changed, and the scorer of the later readings refuses all \\rn{emptyset.refused.wrong}.",
                  "None of the \\rn{emptyset.scan.files} committed JSON files we scanned has such an input; outside set 3 "
                  "and the fourth set were not.",
                  "The sweep covers our key file's keys only: tested, not proven (Appendix~\\ref{app:trust})."):
         assert said in entry, said
     assert not re.search(r"\d", re.sub(
-        r"\\(?:rn|repro|ref|code)\{[^}]*\}|\$[^$]*\$|^\\emph\{Fault 6, not fixed \(2026-11-30\)|outside set 3", "", entry)), \
+        r"\\(?:rn|repro|ref|code)\{[^}]*\}|\$[^$]*\$|^\\emph\{Fault 6, fixed \(found 2026-11-30\)|outside set 3", "", entry)), \
         "a number typed into the entry"
     b = appendix.index("\\paragraph{Fault 6: the sweep, the spellings and the status.}")
     more = appendix[b:appendix.index("\\paragraph{Fault 5 in four steps.}")]
@@ -3249,10 +3249,12 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
                  "The other \\rn{emptyset.notwrong.pin} are not wrong",
                  "So a \\V{} on a swept input is not a fault by itself.",
                  "The sorting into wrong and not wrong is ours",
-                 "The other \\rn{emptyset.spellings.open} spellings, \\rn{emptyset.wrong.main} inputs, are not fixed, on "
-                 "main and at the pin",
-                 "whose text is part of the key of the stored Lean measurement, and the fix is scheduled with the next "
+                 "The other \\rn{emptyset.spellings.open} spellings, \\rn{emptyset.wrong.main} inputs, were then not "
+                 "fixed",
+                 "whose text is part of the key of the stored Lean measurement, and the fix was scheduled with the next "
                  "measurement",
+                 "They were fixed in the key-path batch (2026-12-01): such inputs are now answered as ill-posed",
+                 "At the pin they are not fixed, by decision.",
                  "It refuses all \\rn{emptyset.refused.wrong} wrong inputs and every range and bound input of the sweep: "
                  "\\rn{emptyset.refused} of the \\rn{emptyset.inputs} swept inputs. The other \\rn{emptyset.unrefused} are "
                  "each an empty list, at \\rn{emptyset.unrefused.keys} keys. At \\rn{emptyset.unrefused.meaning} of these "
@@ -3276,10 +3278,11 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
         assert gone not in tex, gone
     assert tex.count("All are fixed") == 1 and ("other spellings of a zero denominator gave the same fault at other entry "
                                                 "points. All are fixed, and a table test now holds them") in body
-    for said in ("faults we know of in the checking itself, one not fixed (Section~\\ref{sec:trust})",
-                 "one padded and not proven, one not fixed.",
+    for said in ("faults we know of in the checking itself (Section~\\ref{sec:trust})",
+                 "one padded and not proven.",
                  "and a claim verified over an empty set (fixed: the \\rn{emptyset.wrong.main} such verdicts",
-                 "(tested, not proven), fault 6, not fixed, and fault 7, latent and fixed."):
+                 "(tested, not proven), fault 6, fixed in the key-path batch (now ill-posed), and fault 7, latent and fixed.",
+                 "flags in all \\rn{diff.empty.flagged}; the checker now answers such input as ill-posed."):
         assert said in body, said
 
 
@@ -3453,7 +3456,7 @@ def test_pass7_the_fourth_outside_read():
     for said in ("an exact refutation prints a counterexample in rational numbers, and some verifications print an "
                  "exact identity.",
                  "agree with two independent decision procedures on generated cases, together with the places where it stops",
-                 "the \\rn{faults.told} faults we know of in the checking itself, one not fixed (Section~\\ref{sec:trust})",
+                 "the \\rn{faults.told} faults we know of in the checking itself (Section~\\ref{sec:trust})",
                  "And a pilot of how much of what papers print can be stated at all."):
         assert said in got, said
     assert len(got.split()) <= 200

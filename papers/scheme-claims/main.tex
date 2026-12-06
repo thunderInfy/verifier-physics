@@ -77,7 +77,7 @@ sentence, and \rn{diff.notcompared} could not be compared, \rn{diff.nc.unknown} 
 (\rn{diff.nc.unknown.coverage} a coverage loss, \rn{diff.nc.unknown.pair} an invalid entropy pair in our
 encoding). This tests only the logic of a stated sentence: on \rn{diff.empty.agree} of \rn{diff.empty} claims
 over an empty domain the solvers share the checker's wrong \V{}, which the test's well-formedness rule flags in all
-\rn{diff.empty.flagged}. Lean accepted \rn{lean.pin.accepted} of \rn{lean.pin.theorems} theorems our Python
+\rn{diff.empty.flagged}; the checker now answers such input as ill-posed. Lean accepted \rn{lean.pin.accepted} of \rn{lean.pin.theorems} theorems our Python
 stated from the certificates. We know of \rn{faults.told} faults in the checking itself, among them a false
 positive \V{} for a formula that divides by zero (fixed). Of \rn{blind.sentences} clean published sentences, one
 blind reader stated \rn{blind.stated}, each only in part or as a special case; the commonest recorded reason for
@@ -191,7 +191,7 @@ verifications print an exact identity. The other verifications rest on our exact
 \rn{lean.pin.accepted} of \rn{lean.pin.theorems} theorems that our code wrote from the certificates; our Python
 writes those statements. It stops at the cases left at \U{} that the solvers decide, the claims over an
 empty set that no decision procedure sees, and the \rn{faults.told} faults we know of in the checking
-itself, one not fixed (Section~\ref{sec:trust}), among them a false positive verdict for a formula that divides by
+itself (Section~\ref{sec:trust}), among them a false positive verdict for a formula that divides by
 zero (fixed), a true identity that was refuted (now undecided) and a claim verified over an empty set (fixed: the
 \rn{emptyset.wrong.main} such verdicts are now answered as ill-posed input). And a pilot of how much of what papers
 print can be stated at all.
@@ -436,7 +436,8 @@ computed\repro{tests/test_paper_numbers.py::test_not_refuted_is_a_passed_necessa
 quantifies over is not empty and every term of the spec has a value at each of them, is a question apart from
 whether the claim holds. The checker answers it in a separate layer, which is tested less than its logic: the rule
 of fault 2 (a \V{} only where the formula has a value at every such state) and the family of fault 1 are there,
-and it does not yet see an empty set of states, so a claim over one can be verified (fault 6, not fixed). Its known
+and until the key-path batch it did not see an empty set of states, so a claim over one could be verified (fault 6,
+found on 2026-11-30; fixed in the key-path batch: such inputs are now answered as ill-posed). Its known
 faults are those of Section~\ref{sec:trust} and \code{docs/FAULTS.md}. The test against two SMT solvers checks
 the logic; its own well-formedness rule is outside the checker (Section~\ref{sec:differential}).
 \begin{table}[ht]\small
@@ -633,8 +634,9 @@ in sample.
 \item \emph{The blind spot.} On \rn{diff.empty.agree} of \rn{diff.empty} spellings that empty a domain, the solvers
   agree with the checker's wrong \V; the well-formedness rule flags all \rn{diff.empty.flagged}. A universal
   statement over an empty set is vacuously true, so a solver answers \emph{holds}, and no decision procedure can see
-  the empty domain from the sentence. These agreements are with a known wrong answer (fault 6,
-  Section~\ref{sec:trust}, not fixed on main) and are not counted in the compared run. The rule that flags them is
+  the empty domain from the sentence. These agreements are with a known wrong answer of the checker at the run's
+  commit (fault 6, Section~\ref{sec:trust}: found on 2026-11-30; fixed in the key-path batch: such inputs are now
+  answered as ill-posed) and are not counted in the compared run. The rule that flags them is
   the test's (\code{ENCODING.md}, section 2), decided before any solver is asked; the checker's own well-formedness
   layer is described in Section~\ref{sec:judge}.
 \item \emph{Power, in sample.} Of \rn{diff.power.instances} instances of \rn{diff.power.wrong} known wrong answers,
@@ -978,7 +980,7 @@ Exact scheme checks (``exact'' means exact arithmetic, not checked code) & yes (
   \code{physverify/\allowbreak schemes/}: \code{checks.py}, \code{linear.py}, \code{systems.py}, \code{limiters.py} and the other
   exact checks & \rn{trust.size.percent}\% of the package (\rn{trust.size.trusted} of \rn{trust.size.lines} lines)
   is trusted by the count in \code{docs/TRUST.md}. Mutation run: of \rn{mutation.run} sampled faults the tests
-  caught \rn{mutation.killed} and missed \rn{mutation.survived}. Known: faults 1 to 3 below, each now \U{} (tested, not proven), fault 6, not fixed, and fault 7, latent and fixed. \\ \addlinespace
+  caught \rn{mutation.killed} and missed \rn{mutation.survived}. Known: faults 1 to 3 below, each now \U{} (tested, not proven), fault 6, fixed in the key-path batch (now ill-posed), and fault 7, latent and fixed. \\ \addlinespace
 Relation table (which check bears on which claim) and the judge of scheme claims & yes (tested, not proven) & \code{physverify/\allowbreak schemes/\allowbreak claims.py} &
   The mutation run put \rn{judge.mutants.table} of its faults into the table and \rn{judge.mutants} into the judge;
   the tests caught \rn{judge.mutants.table.caught} and \rn{judge.mutants.caught}. In the sabotage experiment an
@@ -1050,15 +1052,17 @@ deny-list refuses the forms we tried (Appendix~\ref{app:trust}).\repro{tests/tes
 round the wrong way and are now padded
 outward, which is tested, not proven (Appendix~\ref{app:trust}).\repro{tests/test_iv_rounding.py::test_raw_exp_and_log_fault_is_still_in_mpmath}
 
-\emph{Fault 6, not fixed (2026-11-30): a claim about an empty set was verified.} A spec can leave empty the set a
+\emph{Fault 6, fixed (found 2026-11-30): a claim about an empty set was verified.} A spec can leave empty the set a
 claim speaks of (a CFL range $[1, 0]$, a negative bound, no hypotheses); the claim is then vacuously true, and the
 checker asked for no member: upwind with \code{positive\_cfl} $[1, 0]$ got \V, label ``exact''. Found by reading; no test or mutant caught it. A sweep
 (\rn{emptyset.inputs} inputs, \rn{emptyset.pairs} pairs of kind and key) gave
 \rn{emptyset.wrong.pin} wrong \V{} at the pin of the later readings,
-\rn{emptyset.wrong.main} on main, in \rn{emptyset.spellings} spellings, \rn{emptyset.spellings.sweep} found only
+\rn{emptyset.wrong.main} on main before the fix, in \rn{emptyset.spellings} spellings, \rn{emptyset.spellings.sweep} found only
 by the sweep.\repro{tests/test_paper_numbers.py::test_the_fault_of_the_empty_set_is_counted_from_the_sweep}
-\rn{emptyset.spellings.open} are not fixed: their code keys the stored Lean measurement, so the fix waits for the next; strict expected-failure tests hold them,\repro{tests/test_empty_set_sweep.py::test_a_claim_over_an_empty_set_is_not_verified}
-and the scorer of the later readings refuses all \rn{emptyset.refused.wrong}. None of the
+One spelling was fixed at once; the other \rn{emptyset.spellings.open}, whose code keys the stored Lean measurement,
+were fixed in the key-path batch: such inputs are now answered as ill-posed, and a test holds each of the
+\rn{emptyset.wrong.main} to that answer.\repro{tests/test_empty_set_sweep.py::test_a_claim_over_an_empty_set_is_not_verified}
+The pin is not changed, and the scorer of the later readings refuses all \rn{emptyset.refused.wrong}. None of the
 \rn{emptyset.scan.files} committed JSON files we scanned has such an input; outside set 3 and the fourth set
 were not. The sweep covers our key file's keys only: tested, not proven (Appendix~\ref{app:trust}).
 
@@ -1215,8 +1219,8 @@ published sentences, each only in part or as a special case. Of the \rn{blind.sp
 on a special case with the sentence's quantifier on record, \rn{blind.special.printed} are decided as printed; for
 \rn{nd.fields} more, outside the clean sets, no quantifier was recorded and the result is not determined. The
 confirmatory set decides \rn{v4.r1.printed} of \rn{v4.fields} fields as printed: accuracy is untested. What a
-verdict rests on is in Table~\ref{tab:trust}, with the \rn{faults.told} faults we know of in the checking itself: four fixed (one of them latent), one closed by a deny-list
-for the forms we tried, one padded and not proven, one not fixed.
+verdict rests on is in Table~\ref{tab:trust}, with the \rn{faults.told} faults we know of in the checking itself: five fixed (one of them latent), one closed by a deny-list
+for the forms we tried, one padded and not proven.
 
 Both results ask for statements in which the scheme is a variable and a reading step that states the
 sentence itself. After set 4 we added, from development data (sets 3 and 4), claim kinds and a layer for
@@ -3072,7 +3076,7 @@ test and no mutant of the mutation run had caught any. The sweep
 (\code{benchmark/\allowbreak later\_readings/\allowbreak empty\_set\_sweep.py}) puts, at every key of a claim kind whose value is a
 range, a bound or a list, the value that empties the set (a range $[1, 0]$ and $[2, 1]$; a bound $0$ and $-1$; an
 empty list), on the smallest specs of the kind: \rn{emptyset.inputs} inputs over \rn{emptyset.pairs} pairs of kind
-and key, run at the commit pinned for the later readings (\code{\rn{emptyset.pin}}) and on main.
+and key, run at the commit pinned for the later readings (\code{\rn{emptyset.pin}}) and on main before the fix.
 \rn{emptyset.verified.pin} read \V{} at the pin, and \rn{emptyset.wrong.pin} of them are wrong, in
 \rn{emptyset.spellings} spellings: \code{positive\_cfl} with its lower end above its upper end
 (\rn{emptyset.n.positive} inputs: the upwind scheme as a flux and as an update, and Lax--Friedrichs);
@@ -3087,13 +3091,16 @@ answer is true. So a \V{} on a swept input is not a fault by itself. The sorting
 ours; the table of the sweep has no such column, and a test compares our counts with the row of
 \code{docs/FAULTS.md}.\repro{tests/test_paper_numbers.py::test_the_fault_of_the_empty_set_is_counted_from_the_sweep}
 
-Status on 2026-11-30. The empty list of hypotheses is refused on main (\U, ``bad
+Status. On 2026-11-30 the empty list of hypotheses was refused on main (\U, ``bad
 spec'').\repro{tests/test_cellaverage.py::test_an_empty_list_of_hypotheses_is_a_bad_spec_not_a_verdict} The other
-\rn{emptyset.spellings.open} spellings, \rn{emptyset.wrong.main} inputs, are not fixed, on main and at the pin:
-their four checks are under \code{physverify/schemes}, whose text is part of the key of the stored Lean
-measurement, and the fix is scheduled with the next measurement. Each of the \rn{emptyset.wrong.main} is the
-subject of a test marked as a strict expected failure, so no fix lands
-unseen.\repro{tests/test_empty_set_sweep.py::test_a_claim_over_an_empty_set_is_not_verified} The program that
+\rn{emptyset.spellings.open} spellings, \rn{emptyset.wrong.main} inputs, were then not fixed: their four checks
+are under \code{physverify/schemes}, whose text is part of the key of the stored Lean measurement, and the fix
+was scheduled with the next measurement; each of the \rn{emptyset.wrong.main} was the subject of a test marked as
+a strict expected failure, so no fix would land unseen. They were fixed in the key-path batch (2026-12-01): such
+inputs are now answered as ill-posed (\code{MALFORMED}, with the empty range or the bound as the witness), the
+expected-failure marks are removed, and the same tests require that
+answer.\repro{tests/test_empty_set_sweep.py::test_a_claim_over_an_empty_set_is_not_verified} At the pin they are
+not fixed, by decision. The program that
 scores the later readings validates a spec before any check. It refuses all \rn{emptyset.refused.wrong} wrong
 inputs and every range and bound input of the sweep: \rn{emptyset.refused} of the \rn{emptyset.inputs} swept
 inputs. The other \rn{emptyset.unrefused} are each an empty list, at \rn{emptyset.unrefused.keys} keys. At
