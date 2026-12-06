@@ -10,11 +10,14 @@ import random
 import re
 from pathlib import Path
 
+from conftest import prereg_index
+
 ROOT = Path(__file__).resolve().parent.parent
 HARVEST = ROOT / "benchmark" / "artifact_harvest"
 DOC = ROOT / "benchmark" / "ARTIFACT_PREREG.md"
 TEXT = DOC.read_text()
-DATED = TEXT.split("## 12. Dated lines\n", 1)[1]
+# every dated entry in order: ARTIFACT_PREREG.md's dated lines, then benchmark/prereg/ (a later re-pin is found)
+DATED = prereg_index().text()
 PINNED = ["benchmark/artifact_harvest/briefs/extractor_T.md", "benchmark/artifact_harvest/briefs/adjudicator_T.md",
           "benchmark/artifact_harvest/briefs/scope_rules.md", "benchmark/artifact_harvest/extraction_agreement.py",
           "benchmark/artifact_harvest/escape_blocked.py"]

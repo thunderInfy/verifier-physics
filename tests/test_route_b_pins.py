@@ -11,8 +11,9 @@ from pathlib import Path
 
 import pytest
 
+from conftest import prereg_index
+
 ROOT = Path(__file__).resolve().parent.parent
-PREREG = ROOT / "benchmark" / "ARTIFACT_PREREG.md"
 D = "benchmark/artifact_harvest/exec_r2/"
 PINS = {
     D + "adapters/CliMA__ClimaTimeSteppers.jl.jl": "86ddcf13da68a3e19759c89720bbf401c5aab06e6ab29883da7af4e615b90894",
@@ -41,9 +42,7 @@ def _sha_at(rev: str, path: str) -> str:
 
 @pytest.fixture(scope="module")
 def pin_line() -> str:
-    text = PREREG.read_text()
-    sec = text[text.index("\n## 12"):]
-    lines = [x for x in sec.splitlines() if x.startswith("- 2026-12-04 PIN route (b)")]
+    lines = [x for x in prereg_index().lines() if x.startswith("- 2026-12-04 PIN route (b)")]
     assert len(lines) == 1, lines
     return lines[0]
 

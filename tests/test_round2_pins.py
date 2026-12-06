@@ -11,8 +11,9 @@ from pathlib import Path
 
 import pytest
 
+from conftest import prereg_index
+
 ROOT = Path(__file__).resolve().parent.parent
-PREREG = ROOT / "benchmark" / "ARTIFACT_PREREG.md"
 PINNED = ("physverify/typed_entry_v2.py", "physverify/rk_round2.py",
           "benchmark/artifact_harvest/briefs/extractor_T_v2.md", "benchmark/artifact_harvest/briefs/adjudicator_T_v2.md")
 READJ = "benchmark/artifact_harvest/readj_chunks_v2.json"
@@ -30,9 +31,7 @@ def _sha_at(rev: str, path: str) -> str:
 
 @pytest.fixture(scope="module")
 def pin_line() -> str:
-    text = PREREG.read_text()
-    sec = text[text.index("\n## 12"):] if "\n## 12" in text else text
-    lines = [x for x in sec.splitlines() if x.startswith("- 2026-12-04 PIN round 2")]
+    lines = [x for x in prereg_index().lines() if x.startswith("- 2026-12-04 PIN round 2")]
     assert len(lines) == 1, lines
     return lines[0]
 
@@ -79,9 +78,7 @@ def test_round2_loader_sha256(path):
 
 
 def test_prereg_round2_loaders_line_names_the_three_hashes():
-    text = PREREG.read_text()
-    sec = text[text.index("\n## 12"):]
-    lines = [x for x in sec.splitlines() if x.startswith("- 2026-12-04 PIN round-2 loaders")]
+    lines = [x for x in prereg_index().lines() if x.startswith("- 2026-12-04 PIN round-2 loaders")]
     assert len(lines) == 1, lines
     for path, sha in LOADER_PINS.items():
         assert f"{path} {sha}" in lines[0], path

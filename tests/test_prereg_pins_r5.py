@@ -4,8 +4,9 @@ import hashlib
 import re
 from pathlib import Path
 
+from conftest import prereg_index
+
 ROOT = Path(__file__).resolve().parents[1]
-PREREG = ROOT / "benchmark" / "ARTIFACT_PREREG.md"
 PREFIX = "- 2026-12-06 PIN R5 ADAPTER TOOLING"
 ADAPTERS = "benchmark/adapters_r5/"
 EXPECTED = [ADAPTERS + f for f in (
@@ -17,7 +18,7 @@ EXPECTED = [ADAPTERS + f for f in (
 
 
 def _line() -> str:
-    lines = [ln for ln in PREREG.read_text(encoding="utf-8").splitlines() if ln.startswith(PREFIX)]
+    lines = [ln for ln in prereg_index().lines() if ln.startswith(PREFIX)]
     assert len(lines) == 1
     return lines[0]
 
@@ -40,8 +41,12 @@ def test_line_names_the_expected_files_and_a_main_commit():
 
 
 def test_line_comes_after_stage_a_inputs():
-    text = PREREG.read_text(encoding="utf-8")
-    assert text.index("- STAGE A INPUTS (2026-12-06):") < text.index(PREFIX)
+    # entry order (ARTIFACT_PREREG.md's dated lines, then benchmark/prereg/ by file name), so a line that lives in
+    # either place is judged the same way
+    texts = [t for _, t in prereg_index().entries()]
+    stage_a = [i for i, t in enumerate(texts) if t.startswith("- STAGE A INPUTS (2026-12-06):")]
+    pin = [i for i, t in enumerate(texts) if t.startswith(PREFIX)]
+    assert len(stage_a) == 1 and len(pin) == 1 and stage_a[0] < pin[0]
 
 
 def test_pinned_files_match_tree():

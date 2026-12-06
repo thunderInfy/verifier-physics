@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -68,14 +69,18 @@ def sha256(p: Path) -> str:
 
 
 def pinned_sha(rel: str, doc: Path = DOC) -> str:
-    """The latest pin of `rel`: the section 9 table, then the PIN lines of section 12 in order."""
+    """The latest pin of `rel`: the section 9 table, then the PIN lines of section 12 on, then those of the later
+    entries in benchmark/prereg/ (benchmark/prereg/index.py gives every dated entry in order)."""
     text = doc.read_text()
     head = "## 12. Dated lines\n"
     i = text.index(head) + len(head)
     body, dated = text[:i], text[i:]
     s9 = body[body.index("\n## 9. "):body.index("\n## 10. ")]
     pin = {m[1]: m[2] for m in map(PIN_ROW.match, s9.splitlines()) if m}
-    for line in dated.splitlines():
+    spec = importlib.util.spec_from_file_location("prereg_index", ROOT / "benchmark" / "prereg" / "index.py")
+    index = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(index)
+    for line in index.lines(legacy_text=dated):
         if (m := PIN_LINE.match(line)):
             pin[m[2]] = m[3]
     return pin[rel]

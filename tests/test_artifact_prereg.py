@@ -1,4 +1,5 @@
-"""The pins of benchmark/ARTIFACT_PREREG.md (section 9), with the re-pins of its dated lines (section 12).
+"""The pins of benchmark/ARTIFACT_PREREG.md (section 9), with the re-pins of its dated lines (section 12 on) and of
+the later dated entries in benchmark/prereg/ (read in order through benchmark/prereg/index.py's entries()).
 
 A pinned file edited without a dated PIN line fails here, and so does any edit above section 12 of the document.
 """
@@ -13,6 +14,8 @@ import re
 from pathlib import Path
 
 import pytest
+
+from conftest import prereg_index
 
 ROOT = Path(__file__).resolve().parent.parent
 DOC = ROOT / "benchmark" / "ARTIFACT_PREREG.md"
@@ -49,15 +52,16 @@ def section(body: str, n: int) -> str:
     return body[start:end if end >= 0 else len(body)]
 
 
-def pins(text: str) -> tuple[dict, dict, dict]:
-    """(table pins, latest file pins, latest values) of a document text."""
+def pins(text: str, directory: Path | None = None) -> tuple[dict, dict, dict]:
+    """(table pins, latest file pins, latest values) of a document text, its dated lines followed by the entries of
+    benchmark/prereg/ (or of `directory`)."""
     body, dated = split(text)
     s9 = section(body, 9)
     table = {m[1]: m[2] for m in map(PIN_ROW.match, s9.splitlines()) if m}
     values = {m[1]: m[2] for m in map(VALUE_ROW.match, s9.splitlines()) if m and m[1] != "name"}
     latest = dict(table)
     dates = []
-    for line in dated.splitlines():
+    for line in prereg_index().lines(legacy_text=dated, directory=directory):
         if (m := PIN_LINE.match(line)):
             latest[m[2]] = m[3]
             dates.append(m[1])
@@ -132,26 +136,38 @@ def test_value_pin(name):
     assert str(GETTERS[name]()) == VALUES[name]
 
 
-def test_repin_lines_override_the_table():
+def test_repin_lines_override_the_table(tmp_path):
     a, b = "0" * 64, "1" * 64
     doc = ("x\n\n## 9. Pins\n\n| path | sha256 |\n|---|---|\n| `f.py` | `" + a + "` |\n\n"
            "| name | value | read from |\n|---|---|---|\n| `typed_entry.S` | `6` | here |\n\n" + DATED_HEADING +
            "\n- 2026-12-10 PIN `f.py` sha256 `" + b + "`: a fix\n"
            "- 2026-12-11 VALUE `typed_entry.S` = `7`: a change\n"
            "- 2026-12-12 PIN `f.py` sha256 nothing: malformed, ignored\n")
-    table, latest, values = pins(doc)
+    none = tmp_path / "none"          # no entry directory: the document's lines only
+    table, latest, values = pins(doc, none)
     assert table == {"f.py": a} and latest == {"f.py": b} and values == {"typed_entry.S": "7"}
     c = "2" * 64
     amended = doc + "- 2026-12-13 AMEND f.py (why): what changed. Re-pinned: f.py sha256 " + c + ".\n"
-    assert pins(amended)[1] == {"f.py": c}
+    assert pins(amended, none)[1] == {"f.py": c}
     d = "3" * 64
     second = amended + "- 2026-12-14 AMEND f.py, second (why): more. Re-pinned: f.py sha256 " + d + ".\n"
-    assert pins(second)[1] == {"f.py": d}
+    assert pins(second, none)[1] == {"f.py": d}
     e = "4" * 64
-    assert pins(second + "- 2026-12-15 AMEND f.py, third (why): again. Re-pinned: f.py sha256 " + e + ".\n")[1] \
-        == {"f.py": e}
+    assert pins(second + "- 2026-12-15 AMEND f.py, third (why): again. Re-pinned: f.py sha256 " + e + ".\n",
+                none)[1] == {"f.py": e}
     with pytest.raises(AssertionError):
-        pins(doc + "- 2026-12-13 AMEND g.py (why): what. Re-pinned: g.py sha256 " + c + ".\n")
+        pins(doc + "- 2026-12-13 AMEND g.py (why): what. Re-pinned: g.py sha256 " + c + ".\n", none)
+    # an entry file of the prereg directory re-pins after the document's lines, in file-name order
+    entries = tmp_path / "prereg"
+    entries.mkdir()
+    (entries / "20261216T120000Z-amend-f.md").write_text(
+        "- 2026-12-16 AMEND f.py, fourth (why): again. Re-pinned: f.py sha256 " + "6" * 64 + ".\n")
+    (entries / "20261216T090000Z-pin-f.md").write_text("- 2026-12-16 PIN `f.py` sha256 `" + "5" * 64 + "`: a fix\n")
+    (entries / "20261216T100000Z-value.md").write_text("- 2026-12-16 VALUE `typed_entry.S` = `8`: a change\n")
+    _, latest, values = pins(second, entries)
+    assert latest == {"f.py": "6" * 64} and values == {"typed_entry.S": "8"}
+    (entries / "20261217T000000Z-pin-f.md").write_text("- 2026-12-17 PIN `f.py` sha256 `" + "7" * 64 + "`: later\n")
+    assert pins(second, entries)[1] == {"f.py": "7" * 64}
 
 
 HARVEST = ROOT / "benchmark" / "artifact_harvest"

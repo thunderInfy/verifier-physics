@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import prereg_index
+
 ROOT = Path(__file__).resolve().parents[1]
 R5 = ROOT / "benchmark" / "claims_r5"
 PREREG = ROOT / "benchmark" / "ARTIFACT_PREREG.md"
@@ -34,7 +36,7 @@ spec.loader.exec_module(IH)
 
 
 def _line() -> str:
-    lines = [ln for ln in PREREG.read_text(encoding="utf-8").splitlines() if ln.startswith(PREFIX)]
+    lines = [ln for ln in prereg_index().lines() if ln.startswith(PREFIX)]
     assert len(lines) == 1
     return lines[0]
 

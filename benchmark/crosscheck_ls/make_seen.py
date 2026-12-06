@@ -14,8 +14,9 @@ each entry ["p/q", "p/q"]:
   stencil: {"type": "S", "weights": {k: [[lo, hi], ...]}, "nu_range": [[lo, hi], [lo, hi]]}
 
 THE APPEND. benchmark/artifacts/SEEN.jsonl is pinned by sha256 in benchmark/ARTIFACT_PREREG.md section 9 (checked by
-tests/test_artifact_prereg.py); appending changes the file, so the append needs a dated PIN line in that document in
-the same commit. `--append` appends only rows whose name is not already in the file (append-only, idempotent).
+tests/test_artifact_prereg.py); appending changes the file, so the append needs a dated PIN line in the same commit:
+since the 2026-12-06 PREREG LAYOUT line that is a new entry file in benchmark/prereg/ (see its README.md), not a line
+appended to ARTIFACT_PREREG.md, which is frozen. `--append` appends only rows whose name is not already in the file (append-only, idempotent).
 
 seen_report.json: every object's two digests (the safe reading above, and the typed object of typed_entry at S = 6,
 which is what round-2 exclusion of a mutant compares: "typed object equal to a SEEN or cross-check item"); false

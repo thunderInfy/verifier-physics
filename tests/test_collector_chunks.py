@@ -9,14 +9,16 @@ import math
 import re
 from pathlib import Path
 
+from conftest import prereg_index
+
 ROOT = Path(__file__).resolve().parent.parent
 HARVEST = ROOT / "benchmark" / "artifact_harvest"
-DOC = ROOT / "benchmark" / "ARTIFACT_PREREG.md"
 BRIEF = "benchmark/artifact_harvest/briefs/collector_T.md"
 
 HITS = json.loads((HARVEST / "hits.json").read_text())
 CHUNKS = json.loads((HARVEST / "collector_chunks.json").read_text())
-DATED = DOC.read_text().split("## 12. Dated lines\n", 1)[1]
+# every dated entry in order: ARTIFACT_PREREG.md's dated lines, then benchmark/prereg/ (a later re-pin is found)
+DATED = prereg_index().text()
 
 
 def _sha(p: Path) -> str:
@@ -82,13 +84,13 @@ def test_totals():
 
 def test_brief_sha_matches_its_pin_line():
     m = re.findall(r"^- \d{4}-\d{2}-\d{2} PIN `" + re.escape(BRIEF) + r"` sha256 `([0-9a-f]{64})`: ", DATED, re.M)
-    assert m, "no PIN line for the collector brief in section 12"
+    assert m, "no PIN line for the collector brief"
     assert _sha(ROOT / BRIEF) == m[-1]
 
 
 def test_chunker_sha_matches_the_scope_line():
     m = re.findall(r"collector_chunks\.py, sha256 ([0-9a-f]{64})", DATED)
-    assert m, "no scope line naming the chunker's sha256 in section 12"
+    assert m, "no scope line naming the chunker's sha256"
     assert _sha(HARVEST / "collector_chunks.py") == m[-1]
 
 

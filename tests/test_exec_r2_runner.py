@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import prereg_index
+
 ROOT = Path(__file__).resolve().parent.parent
 AH = ROOT / "benchmark" / "artifact_harvest"
 sys.path.insert(0, str(AH / "exec_r2"))
@@ -16,8 +18,7 @@ import run_route_b as RB  # noqa: E402
 
 
 def amendment_line():
-    lines = [x for x in (ROOT / "benchmark" / "ARTIFACT_PREREG.md").read_text().splitlines()
-             if x.startswith("- 2026-12-04 AMENDMENT route (b)")]
+    lines = [x for x in prereg_index().lines() if x.startswith("- 2026-12-04 AMENDMENT route (b)")]
     assert len(lines) == 1
     return lines[0]
 

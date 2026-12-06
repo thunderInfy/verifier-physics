@@ -14,6 +14,8 @@ import sys
 
 import pytest
 
+from conftest import prereg_index
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SM = os.path.join(ROOT, "benchmark", "stepmap")
 RUN = os.path.join(SM, "out", "harvest_run")
@@ -176,8 +178,7 @@ def test_moved_to_no_stated_claim_per_repository(R):
 # ---------------------------------------------------------------- (c) standard method names (s14 R4-(i) DATA)
 
 def test_standard_method_names_are_the_prereg_list(R):
-    line = [ln for ln in open(os.path.join(ROOT, "benchmark", "ARTIFACT_PREREG.md"), encoding="utf-8")
-            if ln.startswith("- 2026-12-05 R4-(i) DATA: standard method names")]
+    line = [ln for ln in prereg_index().lines() if ln.startswith("- 2026-12-05 R4-(i) DATA: standard method names")]
     assert len(line) == 1
     # the whole list, in order, exactly as the line gives it (so no name is added or dropped)
     listed = "; ".join(f"order {p}: " + ", ".join(f"'{n}'" for n in names)
@@ -298,8 +299,7 @@ TRIXI_CFG = "Trixi step! SimpleIntegrator2N CarpenterKennedy2N54"
 
 def test_trixi_label_is_the_prereg_string(R):
     assert R.TRIXI_LABEL == "probe extended after observing this repo's failure sites; no outcome observed"
-    line = [ln for ln in open(os.path.join(ROOT, "benchmark", "ARTIFACT_PREREG.md"), encoding="utf-8")
-            if ln.startswith("- 2026-12-05 PIN R4 Julia probe")]
+    line = [ln for ln in prereg_index().lines() if ln.startswith("- 2026-12-05 PIN R4 Julia probe")]
     assert len(line) == 1 and f"the label '{R.TRIXI_LABEL}'." in line[0]
 
 
