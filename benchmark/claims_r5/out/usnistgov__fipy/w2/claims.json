@@ -1,0 +1,19 @@
+[
+  {
+    "repo": "usnistgov/fipy",
+    "function": "TransientTerm",
+    "scheme": null,
+    "tableau_source": {"kind": "in_docs", "text": "_docstrings/fipy/terms/transientTerm.py.md, lines 6-11 (TransientTerm docstring discretization formula)"},
+    "order": null,
+    "contract": "unstated",
+    "eltype": "unstated",
+    "time_dependence": "unstated",
+    "method_class": "other",
+    "doc_evidence": [
+      {"file": "_docstrings/fipy/terms/transientTerm.py.md",
+       "lines": [6, 11],
+       "quote": "The `TransientTerm` represents",
+       "fields": ["function", "tableau_source", "method_class"]}
+    ]
+  }
+]
