@@ -87,6 +87,19 @@ def test_expected_answer_passes_sandboxed_smoke(tmp_path):
     assert log["adapter_sha256"] == MF.sha256(att / "adapter.py")
 
 
+@pytest.mark.skipif(not HAVE_SB, reason="bwrap or /tmp/w0708 not on this machine")
+def test_fixture_smoke_with_relative_src_passes(tmp_path, monkeypatch):
+    """A relative --src (as dry_run.md gives it, from the repository root) reaches the runner as an absolute path:
+    the runner's cwd is the work directory, where the relative path names nothing. The log keeps it relative."""
+    S = _load("smoke_t5", A5 / "smoke.py")
+    monkeypatch.chdir(ROOT)
+    rel_src = "benchmark/adapters_r5/dev/inputs/halfheun/src"
+    log = S.smoke("benchmark/adapters_r5/dev/expected/adapter.py", str(tmp_path / "smoke.json"), fixture=True,
+                  src=rel_src, work=str(tmp_path / "w"))
+    assert log["result"]["status"] == "pass", log
+    assert log["env"]["src"] == rel_src
+
+
 DRY = A5 / "dev/dry_run"
 
 

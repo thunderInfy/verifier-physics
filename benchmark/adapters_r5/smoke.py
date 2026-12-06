@@ -137,7 +137,9 @@ def smoke(adapter, out, repo=None, fixture=False, src=None, work=None, timeout=N
     copy = os.path.join(work, os.path.basename(adapter))
     shutil.copyfile(adapter, copy)
     res_json = os.path.join(work, "smoke_result.json")
-    cmd = command(lang, copy, res_json, repo=repo, src=src, H=H)
+    # the runner's cwd is the work directory, so a relative fixture --src must be made absolute here (the log keeps
+    # it relative, above); a population repository's src is already absolute
+    cmd = command(lang, copy, res_json, repo=repo, src=os.path.abspath(src) if src else src, H=H)
     t = time.monotonic()
     with open(os.path.join(work, "sandbox.log"), "a") as lf:
         st, tail = H._timed_sb(work, timeout or H.T_PROBE, cmd, lf)
