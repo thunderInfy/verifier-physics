@@ -1,0 +1,56 @@
+{
+ "adapter_file": "adapter.py",
+ "call_path": [
+  {
+   "line": 1,
+   "path": "halfheun/__init__.py",
+   "what": "HalfStepHeun is exported from .integrators"
+  },
+  {
+   "line": 5,
+   "path": "halfheun/integrators.py",
+   "what": "class HalfStepHeun"
+  },
+  {
+   "line": 8,
+   "path": "halfheun/integrators.py",
+   "what": "__init__(rhs, t0, u0, dt) stores rhs, t, u and the fixed dt"
+  },
+  {
+   "line": 14,
+   "path": "halfheun/integrators.py",
+   "what": "HalfStepHeun.step(self): one step of size self.dt"
+  },
+  {
+   "line": 15,
+   "path": "halfheun/integrators.py",
+   "what": "self.u = two_half_steps(self.t, self.u, self.dt, self.rhs) (kernels.py:10, which calls heun at kernels.py:4 twice with h/2)"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "halfheun/integrators.py:14",
+   "value": "HalfStepHeun.step at halfheun/integrators.py:15",
+   "what": "resolution",
+   "why_not_forced": "The string names the class HalfStepHeun; its step() method takes one step of size dt. Alternatives seen: solve() at integrators.py:20 (multi-step driver, loops over step()), and the bare kernel two_half_steps at kernels.py:10 (what step() calls). The class method is the most direct mapping of the name."
+  },
+  {
+   "cite": null,
+   "value": "None (scalar)",
+   "what": "state shape",
+   "why_not_forced": "HalfStepHeun accepts any u0 supporting +, * with the step size; a scalar is the smallest state."
+  }
+ ],
+ "contract": "state",
+ "function": "HalfStepHeun",
+ "language": "python",
+ "no_adapter_reason": null,
+ "notes": "No end time is needed: HalfStepHeun.step takes exactly one step of the given dt with no clipping or adaptivity. step() returns self.u, the new state.",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 15,
+  "path": "halfheun/integrators.py"
+ }
+}
