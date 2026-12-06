@@ -1,0 +1,23 @@
+[
+  {
+    "repo": "sintefmath/Jutul.jl",
+    "function": "simulate",
+    "scheme": null,
+    "tableau_source": {"kind": "unstated", "text": null},
+    "order": null,
+    "contract": "unstated",
+    "eltype": "unstated",
+    "time_dependence": "unstated",
+    "method_class": "implicit",
+    "doc_evidence": [
+      {"file": "docs/src/index.md",
+       "lines": [9, 9],
+       "quote": "is an experimental Julia framework for multiphysics processes based on implicit finite-volume methods with automatic differentiation.",
+       "fields": ["method_class"]},
+      {"file": "_docstrings/src/simulator/simulator.jl.md",
+       "lines": [27, 28],
+       "quote": "`timesteps`: Vector of desired report steps. The simulator will perform time integration until `sum(timesteps)`.",
+       "fields": ["function"]}
+    ]
+  }
+]
