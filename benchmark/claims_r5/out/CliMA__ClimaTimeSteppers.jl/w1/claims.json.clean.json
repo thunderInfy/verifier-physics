@@ -1,0 +1,415 @@
+{
+  "team": "founders",
+  "worker": "w0770",
+  "staged_at": "2026-12-06T08:17:26Z",
+  "repo_main": "7b1deece8ea1f1f78dd2e1815b5e1cc86b3d6b1f",
+  "files": [
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/MANIFEST.json",
+      "sha256": "62a434da495bc370ac29cfbc53d762056303ad5093bed3a57159665d63454a93"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/README.md",
+      "sha256": "6ba0fce5dc29e0f7ff65a98a5f4456d3a2a8797b663a20897e55a2a90db835c1"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/ext/ClimaTimeSteppersBenchmarkToolsExt.jl.md",
+      "sha256": "dc6c7d00f58424c7858b481059bd21d621fbad6e33658859c5b4f2e92aa7ea0f"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/docs/src/dev/compute_convergence.jl.md",
+      "sha256": "9adaf447f3bd8c0f33febabcab292a937802d091146e38a6805713cf70246d52"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/ClimaTimeSteppers.jl.md",
+      "sha256": "d157b21fcc04af02127dad01ca81a7f869c5e47de9b915d3266327a3b4a4c29f"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/problems.jl.md",
+      "sha256": "f994a794328f1e482c7da216386f0c01b4f7e1537d9589560e0852a414e44a78"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/functions.jl.md",
+      "sha256": "b9d03c997a14fd08085af0f95c1708158d9a971071e09e42af87afc639bafb7a"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/integrators.jl.md",
+      "sha256": "707aa861f71520dd3811fbeda9c2dafefb6b3777f0e488af894be5a4de60f921"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/Callbacks.jl.md",
+      "sha256": "24035d430d9441f9856edbe13bba0ba23f341c9251bab85ef32e381cce634ccb"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/nl_solvers/newtons_method.jl.md",
+      "sha256": "96fb1ae63be4e5e8d94b83d834be811c0198a9ae8ff78ffc14df47e7457a62fb"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/solvers/multirate.jl.md",
+      "sha256": "8b16bf47dc6273cfb881c4ca7989d9929ef1468322660f51779382635de94288"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/solvers/lsrk.jl.md",
+      "sha256": "cac57ecc97f797fc171abe286f96f81553e65d5a7426862bcd7ba51d40e255e9"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/solvers/imex_ssprk.jl.md",
+      "sha256": "2ad9bd686fee85712a1e630001698b6406eb851f700d0819309c6688f21cda51"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/solvers/imex_tableaus.jl.md",
+      "sha256": "f9fb0ca157e5225e7a023d51a8075e9b24b917ff812e4abf0656f667aeb96e32"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/solvers/imex_ark.jl.md",
+      "sha256": "d627dcb469661052bc5bf69260bdbd81285f73536fc6d0cc7b9606edbe99e654"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/solvers/wickerskamarock.jl.md",
+      "sha256": "1365136014c5f159c9c5d201a8590b4516d84cb42a8f23e22c1925d1534dac71"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/solvers/explicit_tableaus.jl.md",
+      "sha256": "b7d7ccf38b4b6e02e7f4327511484f3aac111f92e14bb4afee3926ca6d3461c3"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/solvers/rosenbrock.jl.md",
+      "sha256": "c4e716b3d242f6663dc51bd334ff2cbec5f7c8d4506a04eb455cf9685f4d8465"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/solvers/mis.jl.md",
+      "sha256": "bf0e3bb1678b8782de73684f86cbdb09397ebc5b6f3f98ce0678a7c38ddd2bb2"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/utilities/update_signal_handler.jl.md",
+      "sha256": "c220d7e9dca3c64b3dc585e0308bcb4734bbef4076ae62abdca4b3e6cbd2063c"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/utilities/async_utils.jl.md",
+      "sha256": "0ac4be85fc2c58c6c29d92432b5adca7935984e1fad086dfdd97b494631c2362"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/utilities/convergence_condition.jl.md",
+      "sha256": "051ab6dc8c9343eb063cfa8c40b207b10384be722892eb93157d52964c1685d9"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/utilities/fused_increment.jl.md",
+      "sha256": "4bea0d6ef9cc06781e00f81667fab2ecc79b3c2fd94caf8e8d046d69a37f35e8"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/utilities/sparse_coeffs.jl.md",
+      "sha256": "4e90eb1f3fba3732397d2d76c417112817b0ec4b062f564c53597e71705730a9"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/clima_timesteppers_specific.md",
+      "sha256": "a63d6cb46b0e9639622950d337154ce87ef832c2e3660df1c9b720cf0018877b"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/AGENTS.md",
+      "sha256": "d8ecdd72496cff445056d0a683cafc44ed5bca7c684bc3985b3d9d2b6179bbf0"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/README.md",
+      "sha256": "3aef965f28a05c79cba74aeaec6e61e7acca72ceae7f4efa8e53502ed5da042f"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/code-quality/getting_started.md",
+      "sha256": "608b4c6bbba009e772e0cdb5590c22aec4fbee654f77578cc037c86a8c093319"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/code-quality/code_comments.md",
+      "sha256": "685a1917fb80a243267d681bb69e2e3cca9bb84e237f17556eb40ec01249d4e3"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/code-quality/glossary.md",
+      "sha256": "a0f7803707a5ef46b39a1606b8cfa357b662a8f255229cfa802b84066be9731e"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/code-quality/variable_list.md",
+      "sha256": "bf1482e5c7d633028fc122d901b10ad9fed5587b996472285529fcc94e184943"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/code-quality/code_style.md",
+      "sha256": "a05155ab71002cc5c733416d16be8af8d857bc30dd53920c858a40c92dd8bf33"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/code-quality/software_design_patterns.md",
+      "sha256": "cfd53c08ae876f1c9017a1a6be5ece7d7fcef45f58d4f5b9c15e3bf8842fb52b"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/code-quality/changelogs_and_versions.md",
+      "sha256": "208395ecef302c5755c34ba51ece4051297c96337879d911336b9743c93c8cf9"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/code-quality/documentation_policy.md",
+      "sha256": "28a83a0796ec53272ae07d49d61ff5dedd54a5fbb019a3e76adf32e6fe82f7c4"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/workflow/running_on_gpu.md",
+      "sha256": "7c74580b539e50867c7847df4d00e85f502d5ec25254d06e21109bc1a2b14c7e"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/workflow/cross_repo_issue_pr_search.md",
+      "sha256": "349ac5a516355421efb8191452e027d987dd33879ec69fbde05c12e33bec06ed"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/performance/ad_compatibility.md",
+      "sha256": "5beee586b4d370c63980d6403320260ad38276b6492b6746a299e21b3a864d05"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/performance/branchless_code.md",
+      "sha256": "fe7ebd32567e8a3bbc17aa2980cefa6e42339553dbb78e648872b2fc372c8d48"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/performance/allocation_debugging.md",
+      "sha256": "dadf8ca9d651ab0ed0f4d1389f749d1d9f2659a8ceb64b08c83c605bdcfecfe9"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/performance/gpu_performance.md",
+      "sha256": "f5e67d59ee410d4258162c77e5b4deb719e1201c5a63ebe7f0a8c749f25be37b"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/cross_repo_contracts.md",
+      "sha256": "978fcf7d074754eebae5ebfe11ed0deb522919f0388362a5992f65aca1cd1e82"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/dependency_management.md",
+      "sha256": "fdcdda0c90169ff0541d35f9466289915e961dd16fa78a64da7db3f3fe2bfb31"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/ecosystem_conventions.md",
+      "sha256": "7444e7555a344ed87084af9825ef2c0116d8e03f0e6c3c12482f07df0879370d"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/repo_structure.md",
+      "sha256": "c5035792e3f49caa3ca8e63bd7f9726e526a7d4680337ed31c974a8e3e93b564"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md",
+      "sha256": "ffcbef6167769f2480f8a27bee9b6e8072131ec8098bc5fea2afdddcd9a18373"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/infrastructure/clima_comms.md",
+      "sha256": "c7fb7b015115954fc4831c64ba04a51d718076497ee3b8336c881f0848eb6ccb"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/references.md",
+      "sha256": "d57b4de9344116356eb58d360a43819fc51bcb49e9f816ef647556bf70d8fc3d"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/index.md",
+      "sha256": "7d70d6baf39da949545b83fceb54fc16db91031e705795086954b3555e0fc31c"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/contributing.md",
+      "sha256": "b14fdf4111dd29d1dcad43f4e03ff28e3c3400c72ac8cfa155b1eac2ee756b0f"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/algo_comparisons.md",
+      "sha256": "718ef348b6dfb724486f90bdf8246f66a11785fa19a5e34794666c6d15299142"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/algorithm_formulations/newtons_method.md",
+      "sha256": "c8bcfc9f1f6ae6304bff48b17cfd915de863f999b634cd58e9a3e20526b9f132"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/algorithm_formulations/ode_solvers.md",
+      "sha256": "5c48c47dc8137fceaf40966b92a1bbb8b436aa51b135cff45fad5e258d777b18"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/algorithm_formulations/mrrk.md",
+      "sha256": "51d7fa18cecf3fead556efa0947fd2b3e06deb367da51763d41b31bb3943e5f5"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/algorithm_formulations/lsrk.md",
+      "sha256": "a8aa588da4142e6fe2d2ff2172632f76d4f704e5e25d59bbe5a15dbfb5c6ba8d"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/api/newtons_method.md",
+      "sha256": "5c0169b007e1e6b402258386ab8afdd186476d6ed5d969b678ac059c94ac7893"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/api/ode_solvers.md",
+      "sha256": "cd56a8c92523038eb23ce85116bd45fb835518784c7a857b348cbc7057c3a92b"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/tutorials/imex_diffusion.md",
+      "sha256": "f9329244acdd4a173effb7aca50dacc8ed85ddf60f0b03f67b45c76245c0813e"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+      "path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/dev/types.md",
+      "sha256": "d7ea3470e0402b15bd206b41d3c8a4fa6cc6b96870ac35b0c7842f8165b8b046"
+    }
+  ],
+  "output": "claims.json",
+  "save_as": "benchmark/claims_r5/out/CliMA__ClimaTimeSteppers.jl/w1/claims.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "7e9f5571-559c-40dd-baf7-b006ae75534e",
+  "started": "2026-12-06T08:17:34Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0770/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0770/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "bfc91f0a051723a5746654fe7defb43160e98fec6833cb69f03e5bffacfb3885",
+  "prompt_sha256": "625caf1f930175f898107088f6220297a119e57d70de69a8bce18e66e4392f0d",
+  "ended": "2026-12-06T08:18:47Z",
+  "session_ok": true,
+  "tool_calls": 9,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "w0770.jsonl",
+  "output_sha256": "b20337215c7cb2d31e71f9a58ee65f6d60196d3fc4016f4699fd377e4d8d9d63"
+}
