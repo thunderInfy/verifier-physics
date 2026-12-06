@@ -1,0 +1,355 @@
+{
+  "team": "founders",
+  "worker": "w0833",
+  "staged_at": "2026-12-06T18:17:35Z",
+  "repo_main": "1bb9a34f1369cd3baef25e9c563193096d7715e8",
+  "files": [
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/MANIFEST.json",
+      "sha256": "3272170443cb8a216a365a43fdfcbe47caaddc7a8e4fc841415ab7c584e82084"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/README.md",
+      "sha256": "0ef6f031b939ff16acdf1b6564e82770b6ff9205453b7c8c02c106acbbea7fc2"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/_docstrings/example/gas/sod_from_scratch_warp.py.md",
+      "sha256": "0de3d872b33f6440a7496bccab7dc140b3424b9774cb30bfe6dd854fff9af681"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/_docstrings/example/gas/sod_from_scratch.jl.md",
+      "sha256": "3e0fc52c14f6ce1c518986f0f578f482feccf9a21ea0dd4c7ca5bba8b9a9a5e1"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/_docstrings/example/gas/sod_from_scratch.py.md",
+      "sha256": "8ddde1ae4c0121ce6c0637c44fb4eb924a66b1dd090d7506d21ee6aab6032261"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/_docstrings/src/Kinetic.jl.md",
+      "sha256": "249a28e7f0ead2d29c2e8331425229d61c723ad4396e8991ea51b91f430d3475"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/api_phase.md",
+      "sha256": "f051027d97c2301c92c0997f072b1653d93315c6e2a6c64ba00f3736d8a7c18a"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/solver_timestep.md",
+      "sha256": "2e50f25e8766b00ac09bb5e06dfed3686da7766fa8554d40c5846727beafdc44"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/para_dist.md",
+      "sha256": "00c491259787a49daf0fe2630863359d7bad613dae843d7a758d4508a4b16e60"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/kitml2.md",
+      "sha256": "a67bc66f5ca774f40f49e6e3d79c1a1d4544be00ddd2f6eccc47759179b004ad"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/fortran2.md",
+      "sha256": "943d581ea87e7fcb6bec70209dd7a75a03ed4f18a450e6105a64998c0501487a"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/tutorial.md",
+      "sha256": "c0e06f3ab6993c6fb047de6a7bbc826b338fcd7eb65bd5d51ea455236c04ea17"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/type_property.md",
+      "sha256": "4ea24d345c9fb8b0c37e003a82cf1c6cf1a24bfb680c679e17d1cfbc72289197"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/solver_reconstruction.md",
+      "sha256": "d0371dc64e2d16e1f7bcdfbd3d40003cc6a82f3826bc70ac06ebaefdc0224ff3"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/api_io.md",
+      "sha256": "4ee614ed9145979301b9f9b7dfa2d742d1475fc47fbf2813fe70d20a13b5d026"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/contribution.md",
+      "sha256": "a5a4de5e48534bde5c63b0398a96321f7f99e2283463a7c2b60adf8be5643a0e"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/type_fvm.md",
+      "sha256": "7fd546b1a09e493c8274773485451e064c48665d24f676a2fec6ab3ae572ab8e"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/solver.md",
+      "sha256": "afb165136dabbcc0178676ecf341e505f148db1be1e8a15ffa81fbfb24484f93"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/eg_advection.md",
+      "sha256": "70c6e5c5a557bbad134c2d859289cbfcafadc4ba69284f588c8a25bcd89bb66d"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/eg_cavity.md",
+      "sha256": "d8cb09a330571696e1045754af9d459b8aa4694de156528cc782d88e032c9077"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/type_setup.md",
+      "sha256": "13d1d33bf5dc7023c539e10f9e6da01dda5894bfb111e8629b8cf44944d49ba1"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/solver_flux.md",
+      "sha256": "8930ec9e346c5751562df7d3b76d5b9fbe6888dbe1b0863b9a0b02ee762f9b66"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/api_geo.md",
+      "sha256": "ac3e87f301a6698837b68f81005fbb156a03c2207e39ac10fb71d50dc92103f0"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/eg_burgers.md",
+      "sha256": "e1d3eb9d71052d38aeb909f436754b17542c7f62e9f7fefe038cec8dfe815032"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/index.md",
+      "sha256": "e3533f8f82ba20fb1361fc120b99f851b45c274a25b29b8412ebe47abf60188c"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/api_math.md",
+      "sha256": "18d81697a508234ad793d66cd36ff8a77626f6b4e1279a583753bf29352bef9d"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/solver_pre.md",
+      "sha256": "b2f8aa2946504c18e731bf2527d02a32dc5269d7b77ac5457dfd6c9604317d7e"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/kitml1.md",
+      "sha256": "1c3af0ba881b083d08a07fba6b7bd3011224dcc34c927a19824253c837cd8746"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/para_thread.md",
+      "sha256": "01d879ff01c6341fdb7e3273b50f377162732827ec3c2b59bf945fbee4b9264d"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/api_config.md",
+      "sha256": "805d0b99ad56dc8346b7571e23e1ab109cbd0cbf63d3d35233dbfe1fe3b7a9bd"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/type_domain.md",
+      "sha256": "3cb49453c21695be76ab4910874abf847129e725aea94a71bacc5812a2f07862"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/type_ib.md",
+      "sha256": "b603438ffc55003f82d2820b10574e53de0cf0cd9fabbd61c658ee2530cacad0"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/solver_update.md",
+      "sha256": "9da4c6aeeedbc86768a22612f6e5ea85a85ec39f19ae90fc558d0832f2a7a739"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/parallel.md",
+      "sha256": "3714631361108957888c21ffbf07a3617b42343923ba00656ad0c817796d07bf"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/type_config.md",
+      "sha256": "08cfe872ccb81d1f98eb644b2496edfc2be6f47852db6dc858a0758cadf3ed98"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/eg_shock.md",
+      "sha256": "357e00bcdc65624510fb93a65a93deec7b441fcdf8784a014de759742722b1cf"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/function_index.md",
+      "sha256": "4c53ba06d78e0226f391b042139a1d7717b631e8e383ea66f9b66870da6a152a"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/python.md",
+      "sha256": "42984da22175a9dec76db28c11b16c8ea2b43fdabc5c035b34caab0ce29ec610"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/type_velocity.md",
+      "sha256": "e2b734e30289acad712d9c004ae7001fc17fa6f731c101f5564892d37e603f2c"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/api_theory.md",
+      "sha256": "1c5d18c5aff751167098d0c57ae17e7aeaaf575e0cb254827ae36e0d7fd4b0b4"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/physics.md",
+      "sha256": "44b0da6e4aefe2d9f701c736293db8e1293e9a18caf8bd227979ba209fab6e13"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/api_step.md",
+      "sha256": "d0219d3beddcc7baac2c8ccee7f3dcac384b8b2f1a09e256a15207aad9a48e56"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/solver_post.md",
+      "sha256": "73c8713d93d5daca0ad142c32b2de6d378fa8ce01b40f78d53dd0ffbffb8e709"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/fortran1.md",
+      "sha256": "65f938850c8562f6924e56e83accdfe4a0588d2f40a4e752ea10eb7c28f2873b"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/install.md",
+      "sha256": "ae79a2c54dc0b921211bbfe55ddaea4499ee05b772c602e7d9f5d6f0e3b8aeb3"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/para_cuda.md",
+      "sha256": "3efd651a5ff0a3b8563a22b4fa9ffb7483f1ee901e8d2a9239f18bab797fed5d"
+    },
+    {
+      "from": "main@1bb9a34f1369:benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+      "path": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/reference.md",
+      "sha256": "282764a34fc15ab75221cb2044e4d1470c88e1d90e893a1e2ceb59235405626a"
+    }
+  ],
+  "output": "claims.json",
+  "save_as": "benchmark/claims_r5/out/vavrines__Kinetic.jl/w2/claims.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "10ee93d3-3fd6-4180-ad94-bd500eba5edc",
+  "started": "2026-12-06T18:18:57Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0833/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0833/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "bfc91f0a051723a5746654fe7defb43160e98fec6833cb69f03e5bffacfb3885",
+  "prompt_sha256": "fd1916aded3fcf541aca7fc9a81e9efcd6df228600fa8c1ae07c32098f49ae81",
+  "ended": "2026-12-06T18:19:24Z",
+  "session_ok": true,
+  "tool_calls": 6,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "w0833.jsonl",
+  "output_sha256": "b31d6238971197d1b1e8e7b5efa95f1f89fc41f00cf584430231fd71ff38a1cc"
+}
