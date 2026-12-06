@@ -1,6 +1,0 @@
-Clean-room audit for w0823: 2 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
-Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
-Full log: ~/dev/office/logs/sessions/w0823.jsonl
-
-   1. Bash: cd /work/benchmark/claims_r5/docs/fppimenta__rheoTool; cat MANIFEST.json; cat -n README.md
-   2. Bash: echo '[]' > /work/claims.json; cat /work/claims.json

@@ -92,27 +92,27 @@ Run later on every other round-5 writer session in `benchmark/claims_r5/audit_pr
 | w0808 | SciML/FiniteVolumeMethod.jl | w2 | orig | out/ | PASS | PASS | - | 0 |
 | w0809 | WIAS-PDELib/VoronoiFVM.jl | w1 | orig | out/ | PASS | FAIL | other path: 1 | 0 |
 | w0810 | WIAS-PDELib/VoronoiFVM.jl | w2 | orig | out/ | PASS | PASS | - | 0 |
-| w0811 | FiniteVolumeTransportPhenomena/JFVTool.jl | w1 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
-| w0812 | FiniteVolumeTransportPhenomena/JFVTool.jl | w2 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
-| w0814 | conservation-laws/ryujin | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
-| w0815 | conservation-laws/ryujin | w2 | orig | out_pending/ | PASS | PASS | - | 0 |
-| w0816 | cselab/aphros | w1 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
-| w0817 | cselab/aphros | w2 | orig | out_pending/ | PASS | FAIL | other path: 2 | 0 |
-| w0818 | devsim/devsim | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
-| w0819 | devsim/devsim | w2 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
-| w0820 | flexi-framework/flexi | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
-| w0821 | flexi-framework/flexi | w2 | orig | out_pending/ | PASS | PASS | - | 0 |
-| w0822 | fppimenta/rheoTool | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
-| w0823 | fppimenta/rheoTool | w2 | orig | out_pending/ | PASS | PASS | - | 0 |
-| w0824 | INSIGNEO/openBF | w1 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
-| w0825 | INSIGNEO/openBF | w2 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
-| w0826 | ITHACA-FV/ITHACA-FV | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
-| w0827 | ITHACA-FV/ITHACA-FV | w2 | orig | out_pending/ | PASS | PASS | - | 0 |
-| w0828 | jacobwilliams/Fortran-Astrodynamics-Toolkit | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
-| w0829 | jacobwilliams/Fortran-Astrodynamics-Toolkit | w2 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
-| w0830 | mdolab/adflow | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
-| w0831 | mdolab/adflow | w2 | orig | out_pending/ | PASS | FAIL | other path: 1; own /tmp scratch: 2 | 0 |
-| w0832 | vavrines/Kinetic.jl | w1 | orig | out_pending/ | PASS | FAIL | other path: 2 | 0 |
-| w0833 | vavrines/Kinetic.jl | w2 | orig | out_pending/ | PASS | FAIL | other path: 2 | 0 |
+| w0811 | FiniteVolumeTransportPhenomena/JFVTool.jl | w1 | orig | out/ | PASS | FAIL | other path: 1 | 0 |
+| w0812 | FiniteVolumeTransportPhenomena/JFVTool.jl | w2 | orig | out/ | PASS | FAIL | other path: 1 | 0 |
+| w0814 | conservation-laws/ryujin | w1 | orig | out/ | PASS | PASS | - | 0 |
+| w0815 | conservation-laws/ryujin | w2 | orig | out/ | PASS | PASS | - | 0 |
+| w0816 | cselab/aphros | w1 | orig | out/ | PASS | FAIL | other path: 1 | 0 |
+| w0817 | cselab/aphros | w2 | orig | out/ | PASS | FAIL | other path: 2 | 0 |
+| w0818 | devsim/devsim | w1 | orig | out/ | PASS | PASS | - | 0 |
+| w0819 | devsim/devsim | w2 | orig | out/ | PASS | FAIL | other path: 1 | 0 |
+| w0820 | flexi-framework/flexi | w1 | orig | out/ | PASS | PASS | - | 0 |
+| w0821 | flexi-framework/flexi | w2 | orig | out/ | PASS | PASS | - | 0 |
+| w0822 | fppimenta/rheoTool | w1 | orig | out/ | PASS | PASS | - | 0 |
+| w0823 | fppimenta/rheoTool | w2 | orig | out/ | PASS | PASS | - | 0 |
+| w0824 | INSIGNEO/openBF | w1 | orig | out/ | PASS | FAIL | other path: 1 | 0 |
+| w0825 | INSIGNEO/openBF | w2 | orig | out/ | PASS | FAIL | other path: 1 | 0 |
+| w0826 | ITHACA-FV/ITHACA-FV | w1 | orig | out/ | PASS | PASS | - | 0 |
+| w0827 | ITHACA-FV/ITHACA-FV | w2 | orig | out/ | PASS | PASS | - | 0 |
+| w0828 | jacobwilliams/Fortran-Astrodynamics-Toolkit | w1 | orig | out/ | PASS | PASS | - | 0 |
+| w0829 | jacobwilliams/Fortran-Astrodynamics-Toolkit | w2 | orig | out/ | PASS | FAIL | other path: 1 | 0 |
+| w0830 | mdolab/adflow | w1 | orig | out/ | PASS | PASS | - | 0 |
+| w0831 | mdolab/adflow | w2 | orig | out/ | PASS | FAIL | other path: 1; own /tmp scratch: 2 | 0 |
+| w0832 | vavrines/Kinetic.jl | w1 | orig | out/ | PASS | FAIL | other path: 2 | 0 |
+| w0833 | vavrines/Kinetic.jl | w2 | orig | out/ | PASS | FAIL | other path: 2 | 0 |
 
 Every 'other path' FAIL among the added sessions is `/dev/null` as a redirection target, as before.

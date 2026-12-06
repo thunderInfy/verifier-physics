@@ -297,7 +297,7 @@
   {
    "id": "w0811",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "FiniteVolumeTransportPhenomena__JFVTool.jl",
    "slot": "w1",
    "session_log": "w0811.jsonl"
@@ -305,7 +305,7 @@
   {
    "id": "w0812",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "FiniteVolumeTransportPhenomena__JFVTool.jl",
    "slot": "w2",
    "session_log": "w0812.jsonl"
@@ -313,7 +313,7 @@
   {
    "id": "w0814",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "conservation-laws__ryujin",
    "slot": "w1",
    "session_log": "w0814.jsonl"
@@ -321,7 +321,7 @@
   {
    "id": "w0815",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "conservation-laws__ryujin",
    "slot": "w2",
    "session_log": "w0815.jsonl"
@@ -329,7 +329,7 @@
   {
    "id": "w0816",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "cselab__aphros",
    "slot": "w1",
    "session_log": "w0816.jsonl"
@@ -337,7 +337,7 @@
   {
    "id": "w0817",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "cselab__aphros",
    "slot": "w2",
    "session_log": "w0817.jsonl"
@@ -345,7 +345,7 @@
   {
    "id": "w0818",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "devsim__devsim",
    "slot": "w1",
    "session_log": "w0818.jsonl"
@@ -353,7 +353,7 @@
   {
    "id": "w0819",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "devsim__devsim",
    "slot": "w2",
    "session_log": "w0819.jsonl"
@@ -361,7 +361,7 @@
   {
    "id": "w0820",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "flexi-framework__flexi",
    "slot": "w1",
    "session_log": "w0820.jsonl"
@@ -369,7 +369,7 @@
   {
    "id": "w0821",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "flexi-framework__flexi",
    "slot": "w2",
    "session_log": "w0821.jsonl"
@@ -377,7 +377,7 @@
   {
    "id": "w0822",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "fppimenta__rheoTool",
    "slot": "w1",
    "session_log": "w0822.jsonl"
@@ -385,7 +385,7 @@
   {
    "id": "w0823",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "fppimenta__rheoTool",
    "slot": "w2",
    "session_log": "w0823.jsonl"
@@ -393,7 +393,7 @@
   {
    "id": "w0824",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "INSIGNEO__openBF",
    "slot": "w1",
    "session_log": "w0824.jsonl"
@@ -401,7 +401,7 @@
   {
    "id": "w0825",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "INSIGNEO__openBF",
    "slot": "w2",
    "session_log": "w0825.jsonl"
@@ -409,7 +409,7 @@
   {
    "id": "w0826",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "ITHACA-FV__ITHACA-FV",
    "slot": "w1",
    "session_log": "w0826.jsonl"
@@ -417,7 +417,7 @@
   {
    "id": "w0827",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "ITHACA-FV__ITHACA-FV",
    "slot": "w2",
    "session_log": "w0827.jsonl"
@@ -425,7 +425,7 @@
   {
    "id": "w0828",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "jacobwilliams__Fortran-Astrodynamics-Toolkit",
    "slot": "w1",
    "session_log": "w0828.jsonl"
@@ -433,7 +433,7 @@
   {
    "id": "w0829",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "jacobwilliams__Fortran-Astrodynamics-Toolkit",
    "slot": "w2",
    "session_log": "w0829.jsonl"
@@ -441,7 +441,7 @@
   {
    "id": "w0830",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "mdolab__adflow",
    "slot": "w1",
    "session_log": "w0830.jsonl"
@@ -449,7 +449,7 @@
   {
    "id": "w0831",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "mdolab__adflow",
    "slot": "w2",
    "session_log": "w0831.jsonl"
@@ -457,7 +457,7 @@
   {
    "id": "w0832",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "vavrines__Kinetic.jl",
    "slot": "w1",
    "session_log": "w0832.jsonl"
@@ -465,7 +465,7 @@
   {
    "id": "w0833",
    "found": "benchmark/claims_r5/audit_primary/SESSIONS.json (clean-room manifest save_as)",
-   "status": "not merged yet (out_pending/)",
+   "status": "merged into out/ (was not merged yet, out_pending/, when audited)",
    "repo_dir": "vavrines__Kinetic.jl",
    "slot": "w2",
    "session_log": "w0833.jsonl"

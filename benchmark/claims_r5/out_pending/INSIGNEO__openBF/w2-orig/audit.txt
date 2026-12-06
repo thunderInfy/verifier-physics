@@ -1,8 +1,0 @@
-Clean-room audit for w0825: 4 tool calls; 0 touch a path outside /work, 0 use the network, 0 use the sandbox's private /tmp.
-Judged by what each call targets (file-tool paths, shell path arguments resolved against its cwd, quoted absolute paths in code), not by any text that looks like a path.
-Full log: ~/dev/office/logs/sessions/w0825.jsonl
-
-   1. Bash: cd /work/benchmark/claims_r5/docs/INSIGNEO__openBF; cat MANIFEST.json; grep -n -i -E "time|step|runge|order|MUSCL|scheme|CFL|explicit|implicit" README.md docs/src/index.md docs/src/man/*.md
-   2. Bash: cd /work/benchmark/claims_r5/docs/INSIGNEO__openBF; cat -n docs/src/man/overview.md; grep -n "run_simulation\|openBF\." docs/src/man/*.md README.md | head
-   3. Bash: cat > /work/claims.json <<'EOF' ⏎ [ ⏎   { ⏎     "repo": "INSIGNEO/openBF", ⏎     "function": null, ⏎     "scheme": "predictor-corrector", ⏎     "tableau_source": {"kind": "unstated", "text": null}, ⏎     "order": null, ⏎     "contract": "unstated", ⏎     "eltype": "unstated", ⏎     "time_dependence"
-   4. Write: /work/claims.json
