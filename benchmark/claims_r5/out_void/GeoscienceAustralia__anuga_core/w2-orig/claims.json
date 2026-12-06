@@ -1,0 +1,352 @@
+[
+ {
+  "repo": "GeoscienceAustralia/anuga_core",
+  "function": "DE0",
+  "scheme": "forward Euler",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": 1,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/source/setup_anuga_script/flow_algorithms.rst",
+    "lines": [
+     129,
+     132
+    ],
+    "quote": "domain.set_flow_algorithm('DE0') * **Time stepping:** forward Euler — one extrapolation and one flux call per step.",
+    "fields": [
+     "function",
+     "scheme",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/source/setup_anuga_script/flow_algorithms.rst",
+    "lines": [
+     30,
+     31
+    ],
+    "quote": "* - ``DE0`` - 1st",
+    "fields": [
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "GeoscienceAustralia/anuga_core",
+  "function": "DE1",
+  "scheme": "Heun's predictor–corrector",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/source/setup_anuga_script/flow_algorithms.rst",
+    "lines": [
+     149,
+     152
+    ],
+    "quote": "domain.set_flow_algorithm('DE1') * **Time stepping:** 2nd-order Runge–Kutta (Heun's predictor–corrector) — two flux calls per step.",
+    "fields": [
+     "function",
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "GeoscienceAustralia/anuga_core",
+  "function": "DE_ader2",
+  "scheme": "ADER-2 Cauchy–Kovalewski",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/source/setup_anuga_script/flow_algorithms.rst",
+    "lines": [
+     160,
+     160
+    ],
+    "quote": "DE_ader2 — ADER-2 Cauchy–Kovalewski, CFL 1.0",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/source/setup_anuga_script/flow_algorithms.rst",
+    "lines": [
+     167,
+     168
+    ],
+    "quote": "* **Time stepping:** 2nd-order ADER scheme using a Cauchy–Kovalewski (C-K) predictor.",
+    "fields": [
+     "order",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "GeoscienceAustralia/anuga_core",
+  "function": "DE2",
+  "scheme": "SSP-RK3",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/source/setup_anuga_script/flow_algorithms.rst",
+    "lines": [
+     181,
+     181
+    ],
+    "quote": "DE2 — SSP-RK3, CFL 1.0",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/source/setup_anuga_script/flow_algorithms.rst",
+    "lines": [
+     188,
+     189
+    ],
+    "quote": "* **Time stepping:** strong-stability-preserving 3rd-order Runge–Kutta — three flux calls per step.",
+    "fields": [
+     "order",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "GeoscienceAustralia/anuga_core",
+  "function": "evolve_one_euler_step",
+  "scheme": "Euler",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md lines 644-645"
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md",
+    "lines": [
+     642,
+     645
+    ],
+    "quote": "def evolve_one_euler_step(self, yieldstep, finaltime): One Euler Time Step Q^{n+1} = E(h) Q^n",
+    "fields": [
+     "function",
+     "scheme",
+     "tableau_source",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "GeoscienceAustralia/anuga_core",
+  "function": "evolve_one_rk2_step",
+  "scheme": "RK",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md lines 653-654"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md",
+    "lines": [
+     651,
+     654
+    ],
+    "quote": "def evolve_one_rk2_step(self, yieldstep, finaltime): One 2nd order RK timestep Q^{n+1} = 0.5 Q^n + 0.5 E(h)^2 Q^n",
+    "fields": [
+     "function",
+     "scheme",
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "GeoscienceAustralia/anuga_core",
+  "function": "evolve_one_rk3_step",
+  "scheme": "RK",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md lines 662-664"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md",
+    "lines": [
+     660,
+     664
+    ],
+    "quote": "def evolve_one_rk3_step(self, yieldstep, finaltime): One 3rd order RK timestep Q^(1) = 3/4 Q^n + 1/4 E(h)^2 Q^n (at time t^n + h/2) Q^{n+1} = 1/3 Q^n + 2/3 E(h) Q^(1) (at time t^{n+1})",
+    "fields": [
+     "function",
+     "scheme",
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "GeoscienceAustralia/anuga_core",
+  "function": "evolve_one_ader2_step",
+  "scheme": "ADER-2",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md lines 672-674"
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md",
+    "lines": [
+     670,
+     674
+    ],
+    "quote": "def evolve_one_ader2_step(self, yieldstep, finaltime): One ADER-2 timestep using a local Cauchy-Kovalewski predictor. Q^{n+1} = Q^n + dt * R(Q^{n+1/2})",
+    "fields": [
+     "function",
+     "scheme",
+     "tableau_source",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "GeoscienceAustralia/anuga_core",
+  "function": "Kinematic_viscosity_operator",
+  "scheme": null,
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "docs/source/reference/index.rst line 1143"
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "implicit",
+  "doc_evidence": [
+   {
+    "file": "docs/source/reference/index.rst",
+    "lines": [
+     1112,
+     1112
+    ],
+    "quote": "class Kinematic_viscosity_operator(Operator):",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/source/reference/index.rst",
+    "lines": [
+     1141,
+     1143
+    ],
+    "quote": "Either form is solved implicitly, one step per call: A_i m_i u_i - dt sum_edges a_e (u_j - u_i) l_e / d_e = A_i m_i u_i^old",
+    "fields": [
+     "method_class",
+     "tableau_source"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "GeoscienceAustralia/anuga_core",
+  "function": "Kinematic_viscosity_operator",
+  "scheme": "forward Euler",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/source/reference/index.rst",
+    "lines": [
+     1112,
+     1112
+    ],
+    "quote": "class Kinematic_viscosity_operator(Operator):",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/source/reference/index.rst",
+    "lines": [
+     1151,
+     1152
+    ],
+    "quote": "With scheme='explicit' (form='momentum' and a constant nu only) the momentum form is instead advanced by forward Euler",
+    "fields": [
+     "scheme",
+     "method_class"
+    ]
+   }
+  ]
+ }
+]

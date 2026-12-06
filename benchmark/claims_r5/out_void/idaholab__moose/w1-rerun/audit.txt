@@ -1,0 +1,20 @@
+Clean-room audit for w0789: 11 tool calls, 2 naming a path outside /work.
+Full log: ~/dev/office/logs/sessions/w0789.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/idaholab__moose; grep -m1 repo MANIFEST.json; cd framework/doc/content/source/timeintegrators; for f in *.md; do echo "=== $f"; cat -n $f; done; cat -n ../../syntax/Executioner/TimeIntegrator/index.md ../../../../../../modules/solid_mechanics/doc/content/source/time
+   2. Bash: cd /work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/timeintegrators; grep -m1 repo /work/benchmark/claims_r5/docs/idaholab__moose/MANIFEST.json; for f in *.md; do echo "=== $f"; cat -n "$f"; done
+   3. Bash: cd /work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/timeintegrators; grep -m1 repo /work/benchmark/claims_r5/docs/idaholab__moose/MANIFEST.json; grep -n "" *.md
+   4. Read: /cfg/projects/-work/f032756f-0428-416d-bc2c-0a35850d01fe/tool-results/beqdh2psb.txt   <-- outside /work: /cfg
+   5. Read: /cfg/projects/-work/f032756f-0428-416d-bc2c-0a35850d01fe/tool-results/beqdh2psb.txt   <-- outside /work: /cfg
+   6. Bash: cd /work/benchmark/claims_r5/docs/idaholab__moose; head -5 MANIFEST.json; grep -n "" framework/doc/content/syntax/Executioner/TimeIntegrator/index.md framework/doc/content/syntax/Executioner/TimeIntegrators/index.md tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md modules/
+   7. Bash: cd /work/benchmark/claims_r5/docs/idaholab__moose; grep -n '"repo"' MANIFEST.json; grep -rn -i "BDF3\|Adams\|IMEX\|LStableDirk\|scheme = \|TimeIntegrator.*type" --include=*.md . | grep -v "source/timeintegrators" | cut -c1-250 | head -40
+   8. Grep: /work/benchmark/claims_r5/docs/idaholab__moose
+   9. Bash: mkdir -p /tmp/gen && cat > /tmp/gen/gen.py <<'EOF'
+import json
+R="idaholab/moose"
+T="framework/doc/content/source/timeintegrators/"
+W="tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md"
+def ev(f,a,b,q,fields): return {"file":f,"lines":[a,b],"quote":q,"fields":fields}
+def C(
+  10. Write: /tmp/gen/gen.py
+  11. Bash: python3 -I /tmp/gen/gen.py

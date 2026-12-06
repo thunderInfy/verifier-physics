@@ -1,0 +1,325 @@
+{
+  "team": "founders",
+  "worker": "w0777",
+  "staged_at": "2026-12-06T08:17:29Z",
+  "repo_main": "7b1deece8ea1f1f78dd2e1815b5e1cc86b3d6b1f",
+  "files": [
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/MANIFEST.json",
+      "sha256": "911770a8d351b8c39ca044a1233b3f7ae1f45d291d279e24ad208205f7835e05"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/README.rst",
+      "sha256": "b22c42ddaf44cdd170168e50452657e584707e99f0681505a61a7c65d9fa7354"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/anuga_exceptions.py.md",
+      "sha256": "8b5d105adf4bc034e543dc02219569a8f736cc7a45c708e62acb3a0301f405f9"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/extras.py.md",
+      "sha256": "54b9e77b9d325cbe14fb4f08ab02bb8db54ca447971230020a45096a1f152f8d"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/file_conversion/sww2pts.py.md",
+      "sha256": "6567abc44f38ad8f81b9f1294a0ba12baae663c64f40fd3c780f81229d621a1e"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/advection/advection.py.md",
+      "sha256": "c1eb0712103f6623deeda786b76557dcab67964e42c21a99ad038e6f34e6ff12"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/damage_modelling/exposure.py.md",
+      "sha256": "1d064a685a9a07ef8db45afe27a0f41a80c2773da122687b38d96c9b57215d9a"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/caching/caching.py.md",
+      "sha256": "9e0cad2c5b34ed0426a75ae8db19945d839b1e4d0793268add8d7da4edd8ff21"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md",
+      "sha256": "14ae935e13d484bb297aaa9e06b20a608ef9d265271dde424fbb2de08d188281"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/generic_boundary_conditions.py.md",
+      "sha256": "21f8d2e6513f218d5af5d133665c06e9e9bd3b14cec5c6db64486edb2a85cc56"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/basic_mesh.py.md",
+      "sha256": "e5e01adc23eea9bc034e75c2b27390d5c8d6f1aed2fd140657395ca5acb58031"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/util.py.md",
+      "sha256": "4e112f6d2afbc48ee4b6be557f4ab6c44e2e3bf5f73678a31492577daa874ec2"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/quantity.py.md",
+      "sha256": "e8677e2c8d1876dc0f9c8fd94e2126f0d04e6b407bd40dbe239cf4937de903c2"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/neighbour_mesh.py.md",
+      "sha256": "bfe9dd63772d3253a5a70539df7f1d595afe3c39b3e7d788cced0b84c3a78151"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/file_function.py.md",
+      "sha256": "822514755b7228d5b01da31267eceeb6e07f07154ae3184ea25140deb6071898"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/gauge.py.md",
+      "sha256": "8ec502d23e045c71a9ca1c306cbac5e3b7c89abf2658a141f1486268dbeb099a"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/file/urs.py.md",
+      "sha256": "c72e352a2ff89bc43e270b7652f68c9c1f3f1062475e1fa199f9fe4ccd43dd2c"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/file/__init__.py.md",
+      "sha256": "4eddedff2187b5fd7a0411013ec285ed9dba21fcf6e693aff7ce6eebf82a7340"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/file/sts.py.md",
+      "sha256": "72caff25c47964917d48baf5942f1d9fccddd82e0aa45d79d61ae799cc7c242c"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/file/mux.py.md",
+      "sha256": "c2d5d9ae03b8e8c7cd0f268a41376527dd48399f9f6a42e5037a6b23620442fc"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/file/netcdf.py.md",
+      "sha256": "8b7f02d4540cf9f19e530d841fd4459076579c239f16a1914652b8f121a81e31"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/file/csv_file.py.md",
+      "sha256": "81be0b1ea1f114e63c0bb429a88a5443f3dfacfdb7deb2842e4bc8bcfc1fe74e"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/index.rst",
+      "sha256": "f5523435367111a8560749afe864089926b9bc2399590a93b9de0b765e41f42e"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/quickstart.rst",
+      "sha256": "b229db2bba077a1c445c2e7c69f3e6e664b5dd50550bdfcb0ee4c1e4f5cdacb4"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/installation/index.rst",
+      "sha256": "cad302938c495dafa8fea57adfdaa00ce2fdfd56c13b9fe491c35af55280f6f4"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/appendices/install_gpu.rst",
+      "sha256": "57257485afd04273c0b15dd204fe13af18701827ef707f07e29e1d88d2ee1f5b"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/appendices/profiling_gpu.rst",
+      "sha256": "c4a0c6e1c3d434c9bb59707230b475d5c52eda280e3816b6905df0d156ce70ff"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/visualisation/index.rst",
+      "sha256": "6e2c19f14e75f043fb7c7755f851c0036e0f7f8a024a38e67a268aadfbbf2765"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/visualisation/use_sww_gui.rst",
+      "sha256": "41b9c69172f125d0c6c5c5ff0b94a694d36479c7209caca4a8045bd53aae831f"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/parallel/index.rst",
+      "sha256": "99117291890c27f136fb85bc5fab099f80fae918cd01a1382a65a74a7d4b8347"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/parallel/use_parallel_mpi.rst",
+      "sha256": "462de360de653134958c0938ec0e0acfcee0e3fc6acac615ea7a22e5d2e11a5c"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/reference/index.rst",
+      "sha256": "458a238d7b28e71ada3a702b27633d810b02898de37e2a9f01d657520a4bb56d"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/reference/file_formats.rst",
+      "sha256": "c36dfe5e6f8ec23cc430d964ca654a50a7cc48d0b00ebf67ecbe727419bb5df9"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/index.rst",
+      "sha256": "e67d3973563c454866e1be24230582c36be5c69a7bf844e9b866109a308524dc"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/tracers.rst",
+      "sha256": "1a749f2f35ca9dd89d8efcbbd44bd710ab7bca62be9a7b86bac4c034b3a00a0e"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/rainfall.rst",
+      "sha256": "9913e198b2d09e0e562e875a661e487c211d6e70272edb2af3e0a5a079823c1e"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/conventions.rst",
+      "sha256": "4f7eaab2729b2b683f729f1cef23964cc2bf74a0b062db04fc88c5aa9bd68a26"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/evolve.rst",
+      "sha256": "25212d0c32380dab0c11f635d763836e71af68373a8020c3f39e7d366c24c580"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/flow_algorithms.rst",
+      "sha256": "f65e5556479c2ef4520f8a519d8c87fdf499e13e8a44ebdbcf3e7fc4f3b9cdc8"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/toml_scenario/index.rst",
+      "sha256": "5951dbfacbf1c457e8926b36ece10dac4cc5eb5105661832a11e6285324e1f01"
+    },
+    {
+      "from": "main@7b1deece8ea1:benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+      "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/hold/introduction.rst",
+      "sha256": "33294daa8d03dd005b7e0a25c1de5e8a7dc4118b643a40a1bd1e27c11b0d865c"
+    }
+  ],
+  "output": "claims.json",
+  "save_as": "benchmark/claims_r5/out/GeoscienceAustralia__anuga_core/w2/claims.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "86f058c4-f20b-49cf-ac9e-1945db41ea25",
+  "started": "2026-12-06T08:23:56Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0777/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0777/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "bfc91f0a051723a5746654fe7defb43160e98fec6833cb69f03e5bffacfb3885",
+  "prompt_sha256": "4b442965959cb0f08d601a918c9ac807182dca44399f36be0bbb815a8ee4239e",
+  "ended": "2026-12-06T08:24:52Z",
+  "session_ok": true,
+  "tool_calls": 9,
+  "tool_calls_naming_outside_paths": 1,
+  "session_log": "w0777.jsonl",
+  "output_sha256": "9595080205dfdc613dc0be7bc6f6ca7fd38c2d7d8eef70238c0cfd13dc6e2d15"
+}

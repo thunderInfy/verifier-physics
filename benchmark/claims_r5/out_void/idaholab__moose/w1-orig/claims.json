@@ -1,0 +1,1009 @@
+[
+ {
+  "repo": "idaholab/moose",
+  "function": "ImplicitEuler",
+  "scheme": "implicit Euler",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/ImplicitEuler.md lines 17-18"
+  },
+  "order": 1,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "implicit",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/ImplicitEuler.md",
+    "lines": [
+     1,
+     4
+    ],
+    "quote": "ImplicitEuler This is the default time integrator in MOOSE. It is first-order in time, and L-stable",
+    "fields": [
+     "function",
+     "order"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ImplicitEuler.md",
+    "lines": [
+     14,
+     18
+    ],
+    "quote": "the implicit Euler time integration scheme can be written: !equation U(t+\\Delta t) = U(t) + \\Delta t A(t+\\Delta t, U(t+\\Delta t))",
+    "fields": [
+     "scheme",
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ImplicitEuler.md",
+    "lines": [
+     20,
+     20
+    ],
+    "quote": "This is an implicit system with $U(t+\\Delta t)$, the variable to solve for",
+    "fields": [
+     "method_class"
+    ]
+   },
+   {
+    "file": "tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md",
+    "lines": [
+     11,
+     11
+    ],
+    "quote": "`implicit-euler`: Backward Euler (default)",
+    "fields": [
+     "scheme"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "ExplicitEuler",
+  "scheme": "explicit Euler",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/ExplicitEuler.md lines 21-28 (Butcher tableau)"
+  },
+  "order": 1,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitEuler.md",
+    "lines": [
+     1,
+     5
+    ],
+    "quote": "ExplicitEuler !syntax description /Executioner/TimeIntegrator/ExplicitEuler The explicit Euler method is only first-order accurate in time.",
+    "fields": [
+     "function",
+     "scheme",
+     "order"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitEuler.md",
+    "lines": [
+     21,
+     21
+    ],
+    "quote": "This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:",
+    "fields": [
+     "tableau_source",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "ActuallyExplicitEuler",
+  "scheme": "forward/explicit Euler",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/ExplicitEuler.md lines 21-28 (same algorithm)"
+  },
+  "order": 1,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/ActuallyExplicitEuler.md",
+    "lines": [
+     1,
+     4
+    ],
+    "quote": "ActuallyExplicitEuler This time integrator is an implementation of forward/explicit Euler based on",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitEuler.md",
+    "lines": [
+     31,
+     31
+    ],
+    "quote": "The [ActuallyExplicitEuler.md] implements the same algorithm but without forming the non linear system",
+    "fields": [
+     "order",
+     "method_class",
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitEuler.md",
+    "lines": [
+     5,
+     5
+    ],
+    "quote": "The explicit Euler method is only first-order accurate in time.",
+    "fields": [
+     "order"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitEuler.md",
+    "lines": [
+     21,
+     21
+    ],
+    "quote": "This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:",
+    "fields": [
+     "tableau_source",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "CrankNicolson",
+  "scheme": "Crank Nicolson",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/CrankNicolson.md lines 21-29 (Butcher tableau)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "implicit",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/CrankNicolson.md",
+    "lines": [
+     1,
+     5
+    ],
+    "quote": "CrankNicolson !syntax description /Executioner/TimeIntegrator/CrankNicolson The Crank Nicolson time integration scheme is a second-order implicit method.",
+    "fields": [
+     "function",
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/CrankNicolson.md",
+    "lines": [
+     21,
+     21
+    ],
+    "quote": "This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:",
+    "fields": [
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md",
+    "lines": [
+     13,
+     13
+    ],
+    "quote": "`crank-nicolson`: Second order Crank-Nicolson method",
+    "fields": [
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "BDF2",
+  "scheme": "BDF-2",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/BDF2.md lines 16-20"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "multistep",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/BDF2.md",
+    "lines": [
+     1,
+     6
+    ],
+    "quote": "BDF2 !syntax description /Executioner/TimeIntegrator/BDF2 The backwards differencing formula of second order, BDF-2, is a linear, two-step, second-order method.",
+    "fields": [
+     "function",
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/BDF2.md",
+    "lines": [
+     16,
+     20
+    ],
+    "quote": "BDF-2 can be written: !equation U(t+2\\Delta t) = \\dfrac{4}{3}U(t+\\Delta t) - \\dfrac{1}{3}U(t)",
+    "fields": [
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md",
+    "lines": [
+     12,
+     12
+    ],
+    "quote": "`bdf2`: Second order backward difference formula",
+    "fields": [
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "ExplicitMidpoint",
+  "scheme": "explicit midpoint",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/ExplicitMidpoint.md lines 22-30 (Butcher tableau)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitMidpoint.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# ExplicitMidpoint",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitMidpoint.md",
+    "lines": [
+     5,
+     6
+    ],
+    "quote": "The explicit midpoint method is second-order accurate in time. It is a two-step method and a special case of the 2nd-order Runge-Kutta method.",
+    "fields": [
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitMidpoint.md",
+    "lines": [
+     22,
+     22
+    ],
+    "quote": "This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:",
+    "fields": [
+     "tableau_source"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "Heun",
+  "scheme": "Heun's (or \"improved Euler\")",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/Heun.md lines 22-30 (Butcher tableau)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/Heun.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# Heun",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/Heun.md",
+    "lines": [
+     5,
+     7
+    ],
+    "quote": "Heun's (or \"improved Euler\") time integration method is second-order accurate in time. It is a two-step explicit method and a special case of the 2nd-order Runge-Kutta method.",
+    "fields": [
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/Heun.md",
+    "lines": [
+     22,
+     22
+    ],
+    "quote": "This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:",
+    "fields": [
+     "tableau_source"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "Ralston",
+  "scheme": "Ralston's",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/Ralston.md lines 23-31 (Butcher tableau)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/Ralston.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# Ralston",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/Ralston.md",
+    "lines": [
+     5,
+     7
+    ],
+    "quote": "Ralston's time integration method is second-order accurate in time. It is a two-step explicit method and a special case of the 2nd-order Runge-Kutta method.",
+    "fields": [
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/Ralston.md",
+    "lines": [
+     23,
+     23
+    ],
+    "quote": "This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:",
+    "fields": [
+     "tableau_source"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "ImplicitMidpoint",
+  "scheme": "implicit midpoint",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/ImplicitMidpoint.md lines 22-29 (Butcher tableau)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "implicit",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/ImplicitMidpoint.md",
+    "lines": [
+     1,
+     5
+    ],
+    "quote": "ImplicitMidpoint !syntax description /Executioner/TimeIntegrator/ImplicitMidpoint The implicit midpoint method is second-order accurate.",
+    "fields": [
+     "function",
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ImplicitMidpoint.md",
+    "lines": [
+     22,
+     22
+    ],
+    "quote": "This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:",
+    "fields": [
+     "tableau_source"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "LStableDirk2",
+  "scheme": null,
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/LStableDirk2.md lines 5-13 (Butcher tableau)"
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/LStableDirk2.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# LStableDirk2",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/LStableDirk2.md",
+    "lines": [
+     5,
+     5
+    ],
+    "quote": "This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:",
+    "fields": [
+     "tableau_source",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "LStableDirk3",
+  "scheme": null,
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/LStableDirk3.md lines 5-14 (Butcher tableau)"
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/LStableDirk3.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# LStableDirk3",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/LStableDirk3.md",
+    "lines": [
+     5,
+     5
+    ],
+    "quote": "This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:",
+    "fields": [
+     "tableau_source",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "LStableDirk4",
+  "scheme": null,
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/LStableDirk4.md lines 5-17 (Butcher tableau)"
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/LStableDirk4.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# LStableDirk4",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/LStableDirk4.md",
+    "lines": [
+     5,
+     5
+    ],
+    "quote": "This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:",
+    "fields": [
+     "tableau_source",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "AStableDirk4",
+  "scheme": null,
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/AStableDirk4.md lines 5-14 (Butcher tableau)"
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/AStableDirk4.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# AStableDirk4",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/AStableDirk4.md",
+    "lines": [
+     5,
+     5
+    ],
+    "quote": "This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:",
+    "fields": [
+     "tableau_source",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": null,
+  "scheme": "Diagonally-Implicit Runge-Kutta (DIRK)",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "implicit",
+  "doc_evidence": [
+   {
+    "file": "tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md",
+    "lines": [
+     14,
+     14
+    ],
+    "quote": "`dirk`: Second order Diagonally-Implicit Runge-Kutta (DIRK)",
+    "fields": [
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "NewmarkBeta",
+  "scheme": "Newmark",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[!citep](newmark1959amethod)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "implicit",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/NewmarkBeta.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# NewmarkBeta",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/NewmarkBeta.md",
+    "lines": [
+     7,
+     7
+    ],
+    "quote": "Newmark time integration [!citep](newmark1959amethod) is one of the commonly used time integration methods in structural dynamics problems.",
+    "fields": [
+     "scheme",
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/NewmarkBeta.md",
+    "lines": [
+     18,
+     18
+    ],
+    "quote": "For $\\beta = \\frac{1}{4}$ and $\\gamma = \\frac{1}{2}$, the Newmark time integration method is implicit, unconditionally stable and second order accurate in time.",
+    "fields": [
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md",
+    "lines": [
+     15,
+     15
+    ],
+    "quote": "`newmark-beta`: Second order Newmark-beta method (structural dynamics)",
+    "fields": [
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "CentralDifference",
+  "scheme": "Central difference",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/CentralDifference.md lines 7-14"
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/CentralDifference.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# CentralDifference",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/CentralDifference.md",
+    "lines": [
+     7,
+     7
+    ],
+    "quote": "Central difference integration is a common explicit integration scheme, typically used in structural dynamics.",
+    "fields": [
+     "scheme",
+     "method_class"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/CentralDifference.md",
+    "lines": [
+     7,
+     12
+    ],
+    "quote": "the central difference approximations for the first and second time derivatives",
+    "fields": [
+     "tableau_source"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "ExplicitTVDRK2",
+  "scheme": null,
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[!cite](gottlieb1998)"
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitTVDRK2.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# ExplicitTVDRK2",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitTVDRK2.md",
+    "lines": [
+     7,
+     7
+    ],
+    "quote": "The method [!cite](gottlieb1998) consists of two stages:",
+    "fields": [
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitTVDRK2.md",
+    "lines": [
+     31,
+     33
+    ],
+    "quote": "To use the explicit TimeIntegrators derived from this method",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "ExplicitSSPRungeKutta",
+  "scheme": "explicit Strong Stability Preserving (SSP) Runge-Kutta",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md lines 40-45 (tableau for order 1)"
+  },
+  "order": 1,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# ExplicitSSPRungeKutta",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md",
+    "lines": [
+     5,
+     7
+    ],
+    "quote": "This time integrator includes explicit Strong Stability Preserving (SSP) Runge-Kutta time integration methods, of orders 1, 2, and 3",
+    "fields": [
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md",
+    "lines": [
+     39,
+     39
+    ],
+    "quote": "Respectively, the tables for the methods of orders 1, 2, and 3 are as follows:",
+    "fields": [
+     "tableau_source",
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "ExplicitSSPRungeKutta",
+  "scheme": "explicit Strong Stability Preserving (SSP) Runge-Kutta",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md lines 46-52 (tableau for order 2)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# ExplicitSSPRungeKutta",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md",
+    "lines": [
+     5,
+     7
+    ],
+    "quote": "This time integrator includes explicit Strong Stability Preserving (SSP) Runge-Kutta time integration methods, of orders 1, 2, and 3",
+    "fields": [
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md",
+    "lines": [
+     39,
+     39
+    ],
+    "quote": "Respectively, the tables for the methods of orders 1, 2, and 3 are as follows:",
+    "fields": [
+     "tableau_source",
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "ExplicitSSPRungeKutta",
+  "scheme": "explicit Strong Stability Preserving (SSP) Runge-Kutta",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md lines 53-60 (tableau for order 3)"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# ExplicitSSPRungeKutta",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md",
+    "lines": [
+     5,
+     7
+    ],
+    "quote": "This time integrator includes explicit Strong Stability Preserving (SSP) Runge-Kutta time integration methods, of orders 1, 2, and 3",
+    "fields": [
+     "scheme",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md",
+    "lines": [
+     39,
+     39
+    ],
+    "quote": "Respectively, the tables for the methods of orders 1, 2, and 3 are as follows:",
+    "fields": [
+     "tableau_source",
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "idaholab/moose",
+  "function": "ExplicitMixedOrder",
+  "scheme": "central difference",
+  "tableau_source": {
+   "kind": "in_docs",
+   "text": "modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md lines 9-15"
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md",
+    "lines": [
+     7,
+     7
+    ],
+    "quote": "`ExplicitMixedOrder` applies a time integrator for central difference in which the acceleration used for the solution update is calculated directly from the residual forces.",
+    "fields": [
+     "function",
+     "scheme",
+     "method_class"
+    ]
+   },
+   {
+    "file": "modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md",
+    "lines": [
+     9,
+     13
+    ],
+    "quote": "\\mathbf{a}_n &= \\mathbf{M}^{-1}\\mathbf{F}_n",
+    "fields": [
+     "tableau_source"
+    ]
+   }
+  ]
+ }
+]

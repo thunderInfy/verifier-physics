@@ -1,0 +1,311 @@
+[
+ {
+  "repo": "trixi-framework/Trixi.jl",
+  "function": "Trixi.PairedExplicitRK2",
+  "scheme": "PairedExplicitRK2",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "original publication (https://doi.org/10.1016/j.jcp.2019.05.014)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "low_storage_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     218,
+     218
+    ],
+    "quote": "[`Trixi.PairedExplicitRK2`](@ref): Second-order PERK method with at least two stages.",
+    "fields": [
+     "function",
+     "scheme",
+     "order"
+    ]
+   },
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     80,
+     80
+    ],
+    "quote": "In the [original publication](https://doi.org/10.1016/j.jcp.2019.05.014), second-order schemes were introduced",
+    "fields": [
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     75,
+     75
+    ],
+    "quote": "Trixi.jl implements the [Paired-Explicit Runge-Kutta (PERK)](https://doi.org/10.1016/j.jcp.2019.05.014) method, a low-storage, multirate-ready method",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "trixi-framework/Trixi.jl",
+  "function": "Trixi.PairedExplicitRK3",
+  "scheme": "PairedExplicitRK3",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "third (https://doi.org/10.1016/j.jcp.2022.111470)"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "low_storage_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     219,
+     219
+    ],
+    "quote": "[`Trixi.PairedExplicitRK3`](@ref): Third-order PERK method with at least three stages.",
+    "fields": [
+     "function",
+     "scheme",
+     "order"
+    ]
+   },
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     80,
+     80
+    ],
+    "quote": "which have been extended to [third](https://doi.org/10.1016/j.jcp.2022.111470)",
+    "fields": [
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     75,
+     75
+    ],
+    "quote": "Trixi.jl implements the [Paired-Explicit Runge-Kutta (PERK)](https://doi.org/10.1016/j.jcp.2019.05.014) method, a low-storage, multirate-ready method",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "trixi-framework/Trixi.jl",
+  "function": "Trixi.PairedExplicitRK4",
+  "scheme": "PairedExplicitRK4",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "fourth (https://arxiv.org/abs/2408.05470) (DOI https://doi.org/10.1007/s44207-025-00005-4)"
+  },
+  "order": 4,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "low_storage_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     220,
+     220
+    ],
+    "quote": "[`Trixi.PairedExplicitRK4`](@ref): Fourth-order PERK method with at least five stages.",
+    "fields": [
+     "function",
+     "scheme",
+     "order"
+    ]
+   },
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     80,
+     80
+    ],
+    "quote": "and [fourth](https://arxiv.org/abs/2408.05470) ([DOI](https://doi.org/10.1007/s44207-025-00005-4)) order in subsequent works.",
+    "fields": [
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     75,
+     75
+    ],
+    "quote": "Trixi.jl implements the [Paired-Explicit Runge-Kutta (PERK)](https://doi.org/10.1016/j.jcp.2019.05.014) method, a low-storage, multirate-ready method",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "trixi-framework/Trixi.jl",
+  "function": "Trixi.RelaxationRK44",
+  "scheme": "RelaxationRK44",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     305,
+     305
+    ],
+    "quote": "ode_algorithm = Trixi.RelaxationRK44(solver = Trixi.RelaxationSolverNewton())",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     303,
+     303
+    ],
+    "quote": "These can then be supplied to the relaxation time algorithms such as",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "trixi-framework/Trixi.jl",
+  "function": "Trixi.RelaxationRalston3",
+  "scheme": "RelaxationRalston3",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     306,
+     306
+    ],
+    "quote": "ode_algorithm = Trixi.RelaxationRalston3(solver = Trixi.RelaxationSolverNewton())",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     303,
+     303
+    ],
+    "quote": "These can then be supplied to the relaxation time algorithms such as",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "trixi-framework/Trixi.jl",
+  "function": "Trixi.RelaxationCKL43",
+  "scheme": "RelaxationCKL43",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     307,
+     307
+    ],
+    "quote": "ode_algorithm = Trixi.RelaxationCKL43(solver = Trixi.RelaxationSolverNewton())",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     303,
+     303
+    ],
+    "quote": "These can then be supplied to the relaxation time algorithms such as",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "trixi-framework/Trixi.jl",
+  "function": "Trixi.RelaxationCKL54",
+  "scheme": "RelaxationCKL54",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     308,
+     308
+    ],
+    "quote": "ode_algorithm = Trixi.RelaxationCKL54(solver = Trixi.RelaxationSolverNewton())",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/time_integration.md",
+    "lines": [
+     303,
+     303
+    ],
+    "quote": "These can then be supplied to the relaxation time algorithms such as",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ }
+]

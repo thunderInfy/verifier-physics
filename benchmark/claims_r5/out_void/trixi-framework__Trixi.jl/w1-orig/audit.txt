@@ -1,0 +1,15 @@
+Clean-room audit for w0784: 7 tool calls, 1 naming a path outside /work.
+Full log: ~/dev/office/logs/sessions/w0784.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; cat MANIFEST.json | head -5; cat -n docs/src/time_integration.md
+   2. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; grep -n '"repo"' MANIFEST.json; grep -rn -i 'PairedExplicit\|Relaxation\|CarpenterKennedy\|SSPRK\|RDPK\|Ralston\|RK44\|CKL\|runge-kutta\|Euler method\|forward Euler\|SimpleIntegrator\|time integrat' --include=*.md . | grep -v '^./docs/src/
+   3. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; grep -rn -i -E 'PairedExplicit|Relaxation|CarpenterKennedy|SSPRK|RDPK|Ralston|RK44|CKL|runge-kutta|forward Euler|SimpleIntegrator|SimpleSSP|time integrat' . | grep -v '^./docs/src/time_integration.md' | grep -v MANIFEST | cut -c1-300 | hea
+   4. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; sed -n 70,90p docs/src/overview.md; cat -n docs/src/reference-trixi.md | head -30; sed -n 40,50p docs/src/index.md
+   5. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; cat > /tmp/gen.py <<'EOF'
+import json
+R="trixi-framework/Trixi.jl"; F="docs/src/time_integration.md"
+def ev(f,a,b,q,fl): return {"file":f,"lines":[a,b],"quote":q,"fields":fl}
+c=[]
+perk_cite={"kind":"cited","text":"original publication (htt   <-- outside /work: /arxiv.org, /doi.org
+   6. Write: /tmp/gen.py
+   7. Bash: python3 -I /tmp/gen.py

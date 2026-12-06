@@ -1,0 +1,14 @@
+Clean-room audit for w0785: 6 tool calls, 1 naming a path outside /work.
+Full log: ~/dev/office/logs/sessions/w0785.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; cat MANIFEST.json | head -5; cat -n docs/src/time_integration.md
+   2. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; grep -rn "PairedExplicit\|Relaxation\|CarpenterKennedy\|SimpleSSPRK\|SimpleIntegrator\|time_integration\|Runge" --include=*.md . | grep -v "docs/src/time_integration.md" | head -50; wc -l docs/src/time_integration.md; grep -n '"repo"' MANI
+   3. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; grep -rn "PairedExplicit\|Relaxation\|CarpenterKennedy\|SSPRK\|SimpleIntegrator\|Runge" . | grep -v "docs/src/time_integration.md" | grep -v MANIFEST | cut -c1-300 | head -50
+   4. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; python3 - <<'EOF'
+import json
+F="docs/src/time_integration.md"
+R="trixi-framework/Trixi.jl"
+def ev(a,b,q,f): return {"file":F,"lines":[a,b],"quote":q,"fields":f}
+cls=ev(79,79,"Paired-Explicit Runge-Kutta (PERK) or `PairedExplicitRK` scheme   <-- outside /work: /arxiv.org, /doi.org
+   5. Write: /work/gen.py
+   6. Bash: python3 -I /work/gen.py && rm /work/gen.py

@@ -1,0 +1,22 @@
+Clean-room audit for w0782: 14 tool calls, 3 naming a path outside /work.
+Full log: ~/dev/office/logs/sessions/w0782.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/idaholab__moose; grep -o '"repo"[^,]*' MANIFEST.json | head -1; cd framework/doc/content/source/timeintegrators; wc -l *; for f in *; do echo "=== $f"; cat -n $f; done
+   2. Bash: cd /work/benchmark/claims_r5/docs/idaholab__moose; cat -n modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md | head -60; cat -n framework/doc/content/syntax/Executioner/TimeIntegrator/index.md | head -80; cat -n tutorials/darcy_thermo_mech/doc/content/workshop/systems/t
+   3. Bash: cd /work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/timeintegrators; for f in *; do echo "=== $f"; cat -n $f | head -70; done; grep -n '"repo"' ../../../../../MANIFEST.json | head -2
+   4. Bash: cd /work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/timeintegrators && grep -n . -r . | cut -c1-400
+   5. Read: /cfg/projects/-work/d89ce6d3-5eca-448f-8428-0248129f8684/tool-results/b4zwoppey.txt   <-- outside /work: /cfg
+   6. Read: /cfg/projects/-work/d89ce6d3-5eca-448f-8428-0248129f8684/tool-results/b4zwoppey.txt   <-- outside /work: /cfg
+   7. Bash: cd /work/benchmark/claims_r5/docs/idaholab__moose && grep -rn -i -E "order (accurate|method)|first-order|second-order|second order|third-order|scheme *=|runge|BDF|crank|newmark|DIRK|Adams" --include=*.md . | grep -v "source/timeintegrators/" | cut -c1-300 | head -80; grep -n repo MANIFEST.json | hea
+   8. Grep: /work/benchmark/claims_r5/docs/idaholab__moose
+   9. Bash: head -c 400 MANIFEST.json
+  10. Bash: grep -n '"repo"' MANIFEST.json; cat -n framework/doc/content/source/timesteppers/AB2PredictorCorrector.md | head -25; grep -n -i "dirk\|scheme" framework/doc/content/source/executioners/Transient.md | head
+  11. Bash: mkdir -p /work/tools && cat > /work/tools/mk.py <<'EOF'
+import json,re,sys
+R='/work/benchmark/claims_r5/docs/idaholab__moose/'
+TI='framework/doc/content/source/timeintegrators/'
+WS='tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md'
+def E(f,a,b,q,fl): return {"file":f,"line   <-- outside /work: /Executioner
+  12. Bash: echo test
+  13. Write: /work/tools/mk.py
+  14. Bash: python3 -I /work/tools/mk.py

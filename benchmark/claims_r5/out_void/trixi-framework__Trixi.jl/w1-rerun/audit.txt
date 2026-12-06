@@ -1,0 +1,15 @@
+Clean-room audit for w0791: 6 tool calls, 1 naming a path outside /work.
+Full log: ~/dev/office/logs/sessions/w0791.jsonl
+
+   1. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; cat MANIFEST.json | head -5; cat -n docs/src/time_integration.md
+   2. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; sed -n 309,400p docs/src/time_integration.md | cat -n; grep -rn "repo\"" MANIFEST.json; grep -rln "PairedExplicit\|Relaxation\|SimpleSSPRK\|CarpenterKennedy\|SSPRK\|RDPK3\|SimpleIntegrator\|Euler method\|forward Euler" . | grep -v MANIFEST
+   3. Bash: cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; grep -n "PairedExplicit\|Relaxation\|SimpleSSPRK\|CarpenterKennedy\|SSPRK\|RDPK3\|Integrator\|Euler method\|forward Euler\|Runge" _docstrings/src/callbacks_stage/*.md docs/src/troubleshooting.md docs/src/index.md README.md docs/src/referen
+   4. Bash: cd /work && python3 - <<'EOF'
+import json
+F="docs/src/time_integration.md"
+R="trixi-framework/Trixi.jl"
+def ev(a,b,q,f): return {"file":F,"lines":[a,b],"quote":q,"fields":f}
+claims=[]
+perk=[("PairedExplicitRK2",2,218,"[`Trixi.PairedExplicitRK2`](@ref): Second-order PERK method with at least two stag   <-- outside /work: /arxiv.org, /doi.org
+   5. Write: /work/scripts/gen.py
+   6. Bash: python3 -I /work/scripts/gen.py

@@ -1,0 +1,390 @@
+{
+  "team": "founders",
+  "worker": "w0785",
+  "staged_at": "2026-12-06T08:28:19Z",
+  "repo_main": "60ef67bc5dc0eb9e869131ccff3b3e5dbce75d21",
+  "files": [
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/MANIFEST.json",
+      "sha256": "37c725038eec3b6f1cf606e9147bed8bfc75ff069a84efefaf4718406121ec13"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+      "sha256": "2caa8c69f9ab6367fa9e5debd6f0f607d3454fa0ba3341c32b2c9fdfc79ac99e"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/basic_types.jl.md",
+      "sha256": "4a48612b439539d1611ba026bfed7bea3dd00d0d68303ca2585ec7eb58f1e1d7"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/auxiliary/p4est.jl.md",
+      "sha256": "b63c450e017a31131bec685e0c87e0fffea2186079226bfc8ebb7ccf43aa5e58"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/auxiliary/t8code.jl.md",
+      "sha256": "e2337d27000e52dd7f6395975677354a919e16d7110f9e8b0d53589a332d3785"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/auxiliary/auxiliary.jl.md",
+      "sha256": "083cf6fee52c25e7d7fc3131bd9306a061613ef6ad2f0d2d00c1800883463ffe"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/auxiliary/mpi.jl.md",
+      "sha256": "384f628d3d5f04f9625857c5902c2372164c3d93287cdf3aae8396efbbb5efe3"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/compressible_navier_stokes_3d.jl.md",
+      "sha256": "66cd35d967f962662318111a042812bd0c80e117081c3b222f3f7650a783ee0c"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/compressible_euler_2d.jl.md",
+      "sha256": "1a4e3c01c28e80bfc85247621108c0554b5decb810a016d6b2d54a4ebd895f4a"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/acoustic_perturbation_2d.jl.md",
+      "sha256": "161947859a633638eab1f3a9993c096a695dcb70ffcf4c948fefeeac518342b1"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/equation_of_state_thermally_perfect_gas.jl.md",
+      "sha256": "dd289f8fa4cc192598e5e879d50adca2e2e10de208c95e6e13aac18c3c1e3e30"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/compressible_euler_multicomponent_2d.jl.md",
+      "sha256": "d0e1d38c5fd7b0f1f2501c6b7e65120da86b3617da12b21f572b7619bec8bf5f"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/compressible_euler_1d.jl.md",
+      "sha256": "b0bac1f794975434b63cd6869c7287ffb5c3d44d290f9234708ad1b1fb1bdbb9"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/compressible_navier_stokes.jl.md",
+      "sha256": "53328729c61b9d84c05eb91f0cc5bfcc34aa0d866413258d191f1f40a01463a6"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/hyperbolic_diffusion_3d.jl.md",
+      "sha256": "e23d8b22cb4f552c47802e69900b9f983b41cfe4462d75ec19db4e152015dfc4"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/linear_elasticity_1d.jl.md",
+      "sha256": "034a0852b63c559855153744e0d62778f62729f037155e06ca3e77831fc5fb69"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/ideal_glm_mhd_3d.jl.md",
+      "sha256": "636d802ad8d4410335f5258c32d43ffa740e0fcc1211a01348ceb372c03c319f"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/compressible_euler_quasi_1d.jl.md",
+      "sha256": "9fefbb64afa545b74b83f70b81a83fa3e30aadd41d66e596991545d7cc2d809b"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/compressible_navier_stokes_2d.jl.md",
+      "sha256": "6288c4519a3c88de62e3f24a075800a0c34a7f0afa1774d24f5c4e9069c9c3d1"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/compressible_euler_3d.jl.md",
+      "sha256": "3468f938cecf8ce2b16a6d46723ee6423cce88dc5446685372e35d0432e38507"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/ideal_glm_mhd_1d.jl.md",
+      "sha256": "d08cc1a7e3c1e77ee2436128098a20ec4b2adbce91114a1c15aca6abbc58ac6a"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/equations.jl.md",
+      "sha256": "5c344872734f664dd768d32fefe34f11a63b910cd0dc3ec7a9a02032b44df4ac"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/hyperbolic_diffusion_2d.jl.md",
+      "sha256": "d0767f999f001890494ff2e5d3c69a29f145cefde8c85048fc3425c4cc1aea23"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/hyperbolic_diffusion_1d.jl.md",
+      "sha256": "a265b1c941010e282a4ec29df0e0a855edc4e0ab60996cc9ea8fffcb465da82f"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/glm_speed.jl.md",
+      "sha256": "111f1303e995e4b75e5552c13ff172337a66316adcd8597ca348f58e9588e384"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/summary.jl.md",
+      "sha256": "7bc66d696d4a339171478945dbf689d9e4e8e70395a64e9a4dbc92c754de141f"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/amr.jl.md",
+      "sha256": "2f6149fa46cba8783058521aef1dc1f58f93ed0839db06e4d026acf8b4fe1408"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/averaging.jl.md",
+      "sha256": "a2dd295619f5327ebefd8b639ebb9bba620db4266a90aeb4002c00b69469efa2"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/analysis.jl.md",
+      "sha256": "ad335fb78e40cf587ae1416242328de171d693f7df773a4edfc8e8d3c9c4ae01"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/visualization.jl.md",
+      "sha256": "5db4e3d77a12349216b6511e3dd2eddd1a4fd3155e2418b6001bfb986a9928e7"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/time_series.jl.md",
+      "sha256": "0342a46b10154125f302191f3e6afc024baf24903c2bc31869a088b0bb2afde5"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/lbm_collision.jl.md",
+      "sha256": "276c1bc9cc43e21172011c9ac74862a874b6aab4c35734e69db2891bc87582d9"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/alive.jl.md",
+      "sha256": "f95265f9babfb62613984dabd157fc84ecd02b2023bed84452627e33dc524651"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/euler_acoustics_coupling.jl.md",
+      "sha256": "928d57467c3f2619b14e53d3774f3d9e1a68d3e5352864fd0770ba50b36eef59"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/steady_state.jl.md",
+      "sha256": "db7705b7deed1f4368e1dbea4b3c98e8a1916734ecfe11c7441aaebcab4c1683"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/save_restart.jl.md",
+      "sha256": "5eeb2029dde8878b7875e27467839b5fa89c73c91f94a9827af95ca5061d2641"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/save_solution.jl.md",
+      "sha256": "b847aca96e330db2dccc6192296871bd462ba26fcbd441bf94ee6e00d4162e9d"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/stepsize.jl.md",
+      "sha256": "011712f4fd8912ba39f8e11546a81b397ad6435bfb8b5b9d8420eec6c3dc0fd6"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_stage/positivity_zhang_shu.jl.md",
+      "sha256": "9ec669a22c3f67f397a4c5f0bd7e54f421c8f7cdc6601e350ca006137c5b99a7"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_stage/entropy_bounded_limiter.jl.md",
+      "sha256": "c5288245c1c5e9e5d846ee1ff22b916ead87585d0ada58f270498bfb18151a7c"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_stage/positivity_liu_zhang.jl.md",
+      "sha256": "9b74f937cabb0c43dcf165a783b71a548bd68d2ff7ea5de33d4d03fb80ac9874"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_stage/subcell_bounds_check.jl.md",
+      "sha256": "6c01b82bf1afe65e7e00451c56b5837c518ceb3220d74f16d700730a44b7f173"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/time_integration.md",
+      "sha256": "443cc2baf4872e6fa0da9972703e5d29f717fce8480bc5b057c9a69b297edef2"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/troubleshooting.md",
+      "sha256": "e10e58b251b6a730ca67c196350f369e3d8c7c490a0c792b661a0e80bc24a927"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/callbacks.md",
+      "sha256": "045407c378d801a65ae949a8ca963937aff6ba1bcaca3016e8860d14a11a36b7"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/conventions.md",
+      "sha256": "9b391400f48c407b6979ebb1b2a93d76b8f6dced661ce2ed699b332df4b5089f"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md",
+      "sha256": "33afc1682992c2cb7f7373f367b7d4a423cac9cbb28e8c445899c0c666684c96"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/overview.md",
+      "sha256": "4fc564bea1803f896580fc1badfa57d0156f99b413c890a09dad267991a5bf49"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/reference-trixi2vtk.md",
+      "sha256": "a4fa79a748cd0fe0f2ec29d51175c4842b694b470259bea13032928b5d7e2ce7"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/visualization.md",
+      "sha256": "089607062fc2a9851de1113ffc7fa66fbac6fda98e895782faa64b633b8e8a8b"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/reference-trixi.md",
+      "sha256": "3b50ce32d7a870a3c8dd5fd459d62fe91abcb1ab35ff27eb896298586efa3a20"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/reference-trixibase.md",
+      "sha256": "4776316ed75dddfdacda5cf5e0522cef7ad8a1a1b8cdb663ee4a987ef2cafac9"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/meshes/p4est_mesh.md",
+      "sha256": "db7527d7debc9302c02b3dc354ad0adddb09211d3c7b3a1022fc186784882f4c"
+    },
+    {
+      "from": "main@60ef67bc5dc0:benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+      "path": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/meshes/dgmulti_mesh.md",
+      "sha256": "0dcc3ea6dfabe3f7886a1f90b83f5fc73a79862597134482444bdf361d3b8d10"
+    }
+  ],
+  "output": "claims.json",
+  "save_as": "benchmark/claims_r5/out/trixi-framework__Trixi.jl/w2/claims.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "7661a7d1-e67d-451f-8286-f9f155714114",
+  "started": "2026-12-06T08:37:41Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0785/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0785/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "bfc91f0a051723a5746654fe7defb43160e98fec6833cb69f03e5bffacfb3885",
+  "prompt_sha256": "bca5125085b2f67e730d06780deb3f0be4c7b1c0596113890916bcbd3a9ebf5b",
+  "ended": "2026-12-06T08:38:32Z",
+  "session_ok": true,
+  "tool_calls": 6,
+  "tool_calls_naming_outside_paths": 1,
+  "session_log": "w0785.jsonl",
+  "output_sha256": "6de6c4397b868f033d2c60a24afe395aaaa45e0bf63fbb41f0dbec21a816e02a"
+}

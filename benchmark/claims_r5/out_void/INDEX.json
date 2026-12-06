@@ -1,0 +1,247 @@
+{
+ "how": "copied from the office clean-room output of each id: claims.json byte for byte; the manifest as the office commits it for out/ (same scrub: team instead of agent name, no prompt text, no absolute paths) saved as claims.json.clean.json; audit.txt with the clean-room folder and home directory replaced by <clean-room>/ and ~. source_sha256 is the sha256 of the unscrubbed source file. repo/slot from the manifest save_as, orig|rerun from the worker title ('(rerun, 15.A3)' suffix), both required to agree.",
+ "sessions": [
+  {
+   "id": "w0771",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "slot": "w2",
+   "kind": "orig",
+   "title": "r5 writer CliMA/ClimaTimeSteppers.jl w2",
+   "dir": "CliMA__ClimaTimeSteppers.jl/w2-orig",
+   "files": {
+    "claims.json": {
+     "sha256": "1098646fb4306683c21afdf3ea845108fc9502e154acbf4c3de0f08203cc2335",
+     "source_sha256": "1098646fb4306683c21afdf3ea845108fc9502e154acbf4c3de0f08203cc2335"
+    },
+    "claims.json.clean.json": {
+     "sha256": "8a809235a4910f13ab2757e7abec47d8b724d48506cfbea4a14ecccc6ecb3f09",
+     "source_sha256": "df6c705849f4030d8ec6e39b097ea428cbc7dc5bb566436c7aa328920c64e61a"
+    },
+    "audit.txt": {
+     "sha256": "9f1e0f479966becb5bb7524b3bf27ab6c2d79392ae28bab28ba857272adde2ae",
+     "source_sha256": "fd8503278955c7d106782ec661c76f7bae7b3aabfc88096984efc8c27f00df87"
+    }
+   }
+  },
+  {
+   "id": "w0777",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "slot": "w2",
+   "kind": "orig",
+   "title": "r5 writer GeoscienceAustralia/anuga_core w2",
+   "dir": "GeoscienceAustralia__anuga_core/w2-orig",
+   "files": {
+    "claims.json": {
+     "sha256": "9595080205dfdc613dc0be7bc6f6ca7fd38c2d7d8eef70238c0cfd13dc6e2d15",
+     "source_sha256": "9595080205dfdc613dc0be7bc6f6ca7fd38c2d7d8eef70238c0cfd13dc6e2d15"
+    },
+    "claims.json.clean.json": {
+     "sha256": "deabff32d33358f28fe6fa3b71aa8fd3d8f9dfb58020944dee6f346494de5cfe",
+     "source_sha256": "83c7d83406d5b857dee655662f29baee96bd2debf2aff75e6d0b0ef795eda831"
+    },
+    "audit.txt": {
+     "sha256": "6486ba7b4041ea98a7aed46f5b3103f23b58fab89794f37fc91f4f1090a9ac8a",
+     "source_sha256": "88ff28b06c8931abd7935b05664d7591c41d66f2148a5f9df1ffe95812d9c7b2"
+    }
+   }
+  },
+  {
+   "id": "w0779",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "slot": "w2",
+   "kind": "rerun",
+   "title": "r5 writer GeoscienceAustralia/anuga_core w2 (rerun, 15.A3)",
+   "dir": "GeoscienceAustralia__anuga_core/w2-rerun",
+   "files": {
+    "claims.json": {
+     "sha256": "a415f7bb2b2037e58ece885f729c18f9dd98aa1e7812b7832c6f4cb6e47bffa2",
+     "source_sha256": "a415f7bb2b2037e58ece885f729c18f9dd98aa1e7812b7832c6f4cb6e47bffa2"
+    },
+    "claims.json.clean.json": {
+     "sha256": "98d3fcdf96fef3ec472ef4e6eda4acd4094508bc7376fd6489ecd9d07c584508",
+     "source_sha256": "4e2b8a8b1cfc9235e78075d3535ed667960c86f30c4cc89bc68fd8c63532d737"
+    },
+    "audit.txt": {
+     "sha256": "19821e96b2d0925f1eacdc31c2535cf29a1707bf02ca230d28a2535011f3f745",
+     "source_sha256": "b045c5776cbcb3203ae612aa6fcbed85d58e15a55d5cebdcb5d5b3d3f05c3a52"
+    }
+   }
+  },
+  {
+   "id": "w0782",
+   "repo": "idaholab/moose",
+   "slot": "w1",
+   "kind": "orig",
+   "title": "r5 writer idaholab/moose w1",
+   "dir": "idaholab__moose/w1-orig",
+   "files": {
+    "claims.json": {
+     "sha256": "9767a9524960bbaad67cb04e02f61c51a6fbdb36c1f3d3fec802d7727ec78771",
+     "source_sha256": "9767a9524960bbaad67cb04e02f61c51a6fbdb36c1f3d3fec802d7727ec78771"
+    },
+    "claims.json.clean.json": {
+     "sha256": "7d3b763e4edec90af5c8b2d99d1b97a9c9b91fb92e8c931afa7543bf1b3ea59c",
+     "source_sha256": "f62072abb70aa1f87bf9ee6ce27b4954c95ffab449be34e6276324c0ae22d65e"
+    },
+    "audit.txt": {
+     "sha256": "85d54f9a66dda79d1692f25a5d3cdf4fc4985b1a730cc9059844b2cc71e6a8a9",
+     "source_sha256": "0fd00af6b4f0c6653f0fd483f856fa0ee59870da01f05afa51de71f634916cf9"
+    }
+   }
+  },
+  {
+   "id": "w0783",
+   "repo": "idaholab/moose",
+   "slot": "w2",
+   "kind": "orig",
+   "title": "r5 writer idaholab/moose w2",
+   "dir": "idaholab__moose/w2-orig",
+   "files": {
+    "claims.json": {
+     "sha256": "71fc6b9a73c006aa1bd11144d3c2903a6c855f5adeea0255b293e0d6a3b8f448",
+     "source_sha256": "71fc6b9a73c006aa1bd11144d3c2903a6c855f5adeea0255b293e0d6a3b8f448"
+    },
+    "claims.json.clean.json": {
+     "sha256": "cb82f58a7cb773f7e6855cc4831e8d8c21296659979f30c044db5282e26e6d1d",
+     "source_sha256": "93c77ee3ee0e7be0b347c6d93cb4d12d8621b5fe2ac7752ad919e9fbf8c20eb3"
+    },
+    "audit.txt": {
+     "sha256": "9aaa9175b2719c7089fbf7cb95dcda31b80fa147637d6b7dd3c7603edab04f64",
+     "source_sha256": "4c9e5784e64456ad71fbfd5a845e204497b4f1432404cbe0af34682d6ae28763"
+    }
+   }
+  },
+  {
+   "id": "w0784",
+   "repo": "trixi-framework/Trixi.jl",
+   "slot": "w1",
+   "kind": "orig",
+   "title": "r5 writer trixi-framework/Trixi.jl w1",
+   "dir": "trixi-framework__Trixi.jl/w1-orig",
+   "files": {
+    "claims.json": {
+     "sha256": "384c989abf1a71e204a3755d6959da42353bf60c3cf97e832df8fbb06de9f31d",
+     "source_sha256": "384c989abf1a71e204a3755d6959da42353bf60c3cf97e832df8fbb06de9f31d"
+    },
+    "claims.json.clean.json": {
+     "sha256": "b6429680e61c25b4ed1d7f65220db83c7831e2d0f6687abc134ed39700aedcd5",
+     "source_sha256": "50fb542f38f141df366377e207c4f9e405a92f72c548252a77f9a58d8ec1bab3"
+    },
+    "audit.txt": {
+     "sha256": "f9c47b94637218d2cf6597381c1db38bbd06a4ae9c50c9bde9795006e080cab8",
+     "source_sha256": "95e46a5af238510b735d53ebfd6058aa9c9945577d8f4fb9f2312fec16ab3bd1"
+    }
+   }
+  },
+  {
+   "id": "w0785",
+   "repo": "trixi-framework/Trixi.jl",
+   "slot": "w2",
+   "kind": "orig",
+   "title": "r5 writer trixi-framework/Trixi.jl w2",
+   "dir": "trixi-framework__Trixi.jl/w2-orig",
+   "files": {
+    "claims.json": {
+     "sha256": "6de6c4397b868f033d2c60a24afe395aaaa45e0bf63fbb41f0dbec21a816e02a",
+     "source_sha256": "6de6c4397b868f033d2c60a24afe395aaaa45e0bf63fbb41f0dbec21a816e02a"
+    },
+    "claims.json.clean.json": {
+     "sha256": "422490d9f18c6d274d5433c40b9f6904797f8ed9debac942f0acf45d7e3be715",
+     "source_sha256": "9eaf9d69c4cc33d0ba4f36920ce79134375e22846123dddc73f5ef1f0f7f2f1b"
+    },
+    "audit.txt": {
+     "sha256": "a39d73935e703a5de250edfc3f24ff0ad87e6ec32dc4e840277d18ac76e3f6a9",
+     "source_sha256": "c4c70f801d4623670b62be0e232f973277e51911c8ee57516d671cc33282031e"
+    }
+   }
+  },
+  {
+   "id": "w0789",
+   "repo": "idaholab/moose",
+   "slot": "w1",
+   "kind": "rerun",
+   "title": "r5 writer idaholab/moose w1 (rerun, 15.A3)",
+   "dir": "idaholab__moose/w1-rerun",
+   "files": {
+    "claims.json": {
+     "sha256": "88ab39cebfdbcfdf3a1862e76abf0af1ae64ccacd4ca2757eb3cb6938e78742a",
+     "source_sha256": "88ab39cebfdbcfdf3a1862e76abf0af1ae64ccacd4ca2757eb3cb6938e78742a"
+    },
+    "claims.json.clean.json": {
+     "sha256": "34ab046eba2c33cf455b4d0c5797b04441e3eada687d039fd2db6eb3b048a072",
+     "source_sha256": "4b44f9f359b7e78160346a5638c096244238f8054dc4b58e469aa0c495690eb2"
+    },
+    "audit.txt": {
+     "sha256": "0171e0210824440ae3e57bf5c42618e8b592c99c23fcfa4071bd54cb1cb48925",
+     "source_sha256": "6fe45391380e803a7726aeb28fbfe31c04cb20c195f4ca37901fa9db67d20437"
+    }
+   }
+  },
+  {
+   "id": "w0790",
+   "repo": "idaholab/moose",
+   "slot": "w2",
+   "kind": "rerun",
+   "title": "r5 writer idaholab/moose w2 (rerun, 15.A3)",
+   "dir": "idaholab__moose/w2-rerun",
+   "files": {
+    "claims.json": {
+     "sha256": "66102155811eb5d6955276b1b6beb0a39e16bf9ed111f79de2181a7b906231ea",
+     "source_sha256": "66102155811eb5d6955276b1b6beb0a39e16bf9ed111f79de2181a7b906231ea"
+    },
+    "claims.json.clean.json": {
+     "sha256": "30eccf151925699e1ada073e2f98d0832fa2a8b1ce38e1ef867186edd1091c6f",
+     "source_sha256": "ebca7f7a94cfc42aa09f9a05adaf1a1a3aa2abb2092b02555c49d3e1cd9960dc"
+    },
+    "audit.txt": {
+     "sha256": "5048df7683ba7802ce9fd3bcb9acaf7c21073ee16b48b375030c55a0adfab2fb",
+     "source_sha256": "42e73c7f3021cbe1591f3aae8cf880f360bdc4ea651872a73c2e62ed2b2c21d9"
+    }
+   }
+  },
+  {
+   "id": "w0791",
+   "repo": "trixi-framework/Trixi.jl",
+   "slot": "w1",
+   "kind": "rerun",
+   "title": "r5 writer trixi-framework/Trixi.jl w1 (rerun, 15.A3)",
+   "dir": "trixi-framework__Trixi.jl/w1-rerun",
+   "files": {
+    "claims.json": {
+     "sha256": "b0173dc2424e7e8028cacceee4ecd8a275df6c3f1fdd6dbdf71f07c4a6dfe975",
+     "source_sha256": "b0173dc2424e7e8028cacceee4ecd8a275df6c3f1fdd6dbdf71f07c4a6dfe975"
+    },
+    "claims.json.clean.json": {
+     "sha256": "3b5695f39f4511314c2ab745b33564781c919b6e3aedf3166bebf674f95ad67d",
+     "source_sha256": "d75af9402914020411a44d465d86a25119f5b5a8d122c8be56d098d4fcc37e86"
+    },
+    "audit.txt": {
+     "sha256": "2b415d12012c725e50a4d023229e49c66e2fa7fa6a38fa69d7e64c8cc2c0d329",
+     "source_sha256": "31f743ec2e4c304bb170ce3faf28203fafd566570a9822ce4562170e59f2c135"
+    }
+   }
+  },
+  {
+   "id": "w0792",
+   "repo": "trixi-framework/Trixi.jl",
+   "slot": "w2",
+   "kind": "rerun",
+   "title": "r5 writer trixi-framework/Trixi.jl w2 (rerun, 15.A3)",
+   "dir": "trixi-framework__Trixi.jl/w2-rerun",
+   "files": {
+    "claims.json": {
+     "sha256": "a3203600cf28187ae0aa5d1b03b524d273a222f7c6ef47a42996f8fed2d3ac7b",
+     "source_sha256": "a3203600cf28187ae0aa5d1b03b524d273a222f7c6ef47a42996f8fed2d3ac7b"
+    },
+    "claims.json.clean.json": {
+     "sha256": "0a9634f52d099f57dc4aac064a000a9298dcb58d2fcf5f370be12977587f60c8",
+     "source_sha256": "0ee6f1a0cea62fd95a927f74f283425dd60cbd15d8f9c2574273f4d6ee0d406b"
+    },
+    "audit.txt": {
+     "sha256": "9c575b33854f2246fa881aa61e2c28ea7b63e13c822e39ba4eff277996021a1e",
+     "source_sha256": "f796c46b62076238cbdc6891764b9ea4de270c1f049da8273c0770222f42ae89"
+    }
+   }
+  }
+ ]
+}
