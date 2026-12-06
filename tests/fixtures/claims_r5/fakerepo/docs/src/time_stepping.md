@@ -20,10 +20,18 @@ A doctest session that defines a function (removed):
 >>> g(1)
 2
 
-A Julia loop (removed):
+A call-only Julia loop (kept: a loop is not a definition):
 
 ```julia
 for i in 1:10
     step!(integrator)   # LOOP_SENTINEL
 end
+```
+
+A loop that defines a function inside (removed):
+
+```python
+for k in range(3):
+    def h(u):
+        return u   # LOOP_DEF_SENTINEL
 ```

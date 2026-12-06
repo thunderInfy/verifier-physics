@@ -4,6 +4,7 @@ WRITER_BRIEF.md and run_writers.sh. Synthetic fixtures in tests/fixtures/claims_
 import hashlib
 import importlib.util
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -72,7 +73,7 @@ def test_definition_blocks_removed_call_only_kept(tmp_path):
     out, man = _build(tmp_path)
     text = _all_text(out)
     for gone in ("DEFINITION_SENTINEL_README", "SHORTFORM_SENTINEL", "INDENTED_SENTINEL", "DOCTEST_SENTINEL",
-                 "LOOP_SENTINEL", "RST_CLASS_SENTINEL", "TEX_SENTINEL", "JL_DOCSTRING_DEF_SENTINEL",
+                 "LOOP_DEF_SENTINEL", "RST_CLASS_SENTINEL", "TEX_SENTINEL", "JL_DOCSTRING_DEF_SENTINEL",
                  "PY_DOCSTRING_DEF_SENTINEL"):
         assert gone not in text, gone
     readme = (out / "README.md").read_text()
@@ -81,6 +82,7 @@ def test_definition_blocks_removed_call_only_kept(tmp_path):
     assert readme.count(md.MARKER) == 2
     ts = (out / "docs/src/time_stepping.md").read_text()
     assert "u1 = fake.step(u0, 0.1)" in ts
+    assert "step!(integrator)   # LOOP_SENTINEL" in ts       # a call-only loop is kept (loops are not definitions)
     assert ts.count(md.MARKER) == 3
     assert "pkg.mod.advance(u, 0.1)" in (out / "docs/api.rst").read_text()
     tex = (out / "docs/notes.tex").read_text()
@@ -149,9 +151,17 @@ def test_strip_rule_on_snippets():
     assert md.defines(["f(u, p, t) = -u"])
     assert md.defines(["subroutine heun(u, dt)"])
     assert md.defines(["struct Foo", "end"])
-    assert md.defines(["for i in 1:10", "    step!(integrator)", "end"])
-    assert md.defines(["x = begin", "  1", "end"])
     assert md.defines([">>> def g(u):"])
+    assert md.defines(["for k in range(3):", "    def h(u):", "        return u"])
+    # loops and blocks are not definitions: call-only usage loops name the time-stepping API
+    assert not md.defines(["for i in 1:10", "    step!(integrator)", "end"])
+    assert not md.defines(["for t in domain.evolve(yieldstep=1, finaltime=10):", "    domain.write_time()"])
+    assert not md.defines(["while t < T:", "    u = stepper.step(u, dt)"])
+    assert not md.defines(["x = begin", "  1", "end"])
+    assert not md.defines(["let", "  integrator = init(prob, SSPRK33())", "end"])
+    assert not md.defines(["solve(prob) do sol", "end"])
+    assert not md.defines(["do i = 1, n", "  call heun(u, dt)", "end do"])
+    assert not [n for n, _, _ in md.DEF_PATTERNS if re.search(r"loop|begin|let|do block|end of", n)]
     assert not md.defines(["solve(prob, SSPRK33(); dt=0.1)"])
     assert not md.defines(["using FakeSteppers", "sol = solve(prob, SSPRK33(), dt = 0.1)"])
     assert not md.defines(["for each stage in the method the solver updates the state"])
@@ -183,6 +193,19 @@ def test_cap_keeps_priority_order(tmp_path, monkeypatch):
     assert "README.md" in kept
     tiers_kept = [f["tier"] for f in man["files"]]
     assert min(d["tier"] for d in man["dropped_for_cap"]) >= min(tiers_kept)
+
+
+def test_cap_tiers_apply_time_keyword_to_docstrings():
+    """D5 order: README; docs index; keyword doc pages (path, then heading); keyword docstring files (path, qualified
+    name or docstring text); other doc pages; other docstring files."""
+    assert md.tier_of("readme", "README.md", "") == 0
+    assert md.tier_of("doc", "docs/index.md", "") == 1
+    assert md.tier_of("doc", "docs/timestepping.md", "") == 2
+    assert md.tier_of("doc", "docs/guide.md", "# Time integration\n") == 3
+    assert md.tier_of("python", "pkg/core.py", "", ["pkg.core.advance"], ["Advance the solution in time."]) == 4
+    assert md.tier_of("python", "pkg/solver.py", "", ["pkg.solver.f"], ["Nothing."]) == 4
+    assert md.tier_of("doc", "docs/guide.md", "# Install\n") == 5
+    assert md.tier_of("python", "pkg/core.py", "", ["pkg.core.f"], ["Read a mesh."]) == 6
 
 
 def test_redaction_mechanism(monkeypatch):

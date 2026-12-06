@@ -26,7 +26,11 @@ D2 EXCLUDED, before anything else: any path with a directory named test, tests o
 D3 STRIP. In every included text (doc files, README, every docstring) a code block is removed, and replaced by the
    line MARKER, when one of its lines matches one of DEF_PATTERNS (after removing an interactive prompt '>>> ',
    '... ', 'julia> ', 'In [n]: '). A block that only calls or imports (e.g. `solve(prob, SSPRK33(); dt=0.1)`) is
-   kept: it names the API. Blocks are:
+   kept: it names the API. DEF_PATTERNS are definitions only (def / class / function / subroutine / struct / type /
+   macro / module / program / a name bound to a lambda or anonymous function / a typed C or C++ function or method
+   definition); loops and blocks (for, while, do, begin, let, a closing end) are not definitions, so a call-only
+   loop such as `for t in domain.evolve(yieldstep=1, finaltime=10):` is kept: it is how many docs name the
+   time-stepping API. Blocks are:
      markdown (.md, .txt, README without .rst, notebook cells, Julia docstrings): fenced ``` / ~~~ blocks; indented
        blocks (4 spaces or a tab, after a blank line); interactive sessions (lines from a '>>> ' or 'julia> ' prompt
        to the next blank line);
@@ -53,8 +57,8 @@ D5 CAP. If the files of a bundle exceed CAP_BYTES in total, files are taken in P
    and each is kept if it still fits (greedy): tier 0 README; 1 the docs tree's own index / getting-started pages
    (name matches INDEX_NAME, at most INDEX_MAX_DEPTH directories below the docs/doc directory: a page per syntax
    item called index.md deeper down is not the docs index); 2 doc pages whose path matches KEYWORDS; 3 doc pages
-   whose headings (not path) match KEYWORDS; 4 other doc pages; 5 docstring files whose source path or a qualified
-   name matches KEYWORDS; 6 other docstring files. Every dropped file is recorded.
+   whose headings (not path) match KEYWORDS; 4 docstring files whose source path, a qualified name or one of whose
+   docstrings matches KEYWORDS; 5 other doc pages; 6 other docstring files. Every dropped file is recorded.
 D7 REDACTION. The public repository's commit hook rejects a short fixed list of names (REDACT, stored as sha256);
    every occurrence in a bundle file (any case, also inside a longer word) is replaced by REDACTED and counted in
    MANIFEST.json (names_redacted, per file). Applied after D3, before D5.
@@ -122,15 +126,6 @@ DEF_PATTERNS = [
     ("module / program", r"^\s*(?:bare)?(?:module|program|MODULE|PROGRAM)\s+\w+\s*$", 0),
     ("Fortran subroutine / interface", r"^\s*(?:(?:pure|elemental|recursive|impure|module)\s+)*"
                                        r"(?:subroutine\s+\w+\s*(?:\(|&|$)|interface(?:\s+\w+)?\s*$)", re.I),
-    ("end of a compound statement", r"^\s*end\s*$|^\s*end\s*(?:do|if|subroutine|function|module|program|type"
-                                    r"|select|where|interface)(?:\s+\w+)?\s*$", re.I),
-    ("begin block", r"=\s*begin\b|^\s*" + _MACROS + r"begin\s*$", 0),
-    ("let block", r"^\s*let\s*$|^\s*let\s+\w+\s*=", 0),
-    ("for loop (Python)", r"^\s*for\s+.+\s+in\s+.+:\s*$", 0),
-    ("for loop (Julia)", r"^\s*" + _MACROS + r"for\s+(?:\w+|\([\w\s,]*\))\s*(?:=|∈)\s*\S", 0),
-    ("while loop (Python)", r"^\s*while\s+.+:\s*$", 0),
-    ("Fortran do loop", r"^\s*do\s+\w+\s*=", re.I),
-    ("do block with arguments", r"\)\s*do\b(?:\s+\w+(?:\s*,\s*\w+)*|\s*\([^)]*\))?\s*$", 0),
     ("C/C++ template / namespace / #define", r"^\s*(?:template\s*<|namespace\s+\w+|#\s*define\s+\w+)", 0),
     ("C/C++ function definition (typed)", r"^\s*(?:(?:static|inline|virtual|explicit|constexpr|extern)\s+)*"
                                           + _C_TYPE + r"\b[\s*&]+[\w:~]+\s*\([^;]*\)\s*(?:const\s*)?"
@@ -655,7 +650,8 @@ def headings(text: str, kind: str):
     return hs
 
 
-def tier_of(kind: str, path: str, text: str, qualnames=()) -> int:
+def tier_of(kind: str, path: str, text: str, qualnames=(), docstrings=()) -> int:
+    """D5 tier. docstrings: the raw docstring texts of a docstring file (the time keywords are applied to them)."""
     if kind == "readme":
         return 0
     if kind in ("doc", "notebook"):
@@ -669,9 +665,10 @@ def tier_of(kind: str, path: str, text: str, qualnames=()) -> int:
         sub = "rst" if path.lower().endswith(".rst") else "md"
         if any(KEYWORDS.search(h) for h in headings(text, sub)):
             return 3
-        return 4
-    if KEYWORDS.search(path) or any(KEYWORDS.search(q) for q in qualnames):
         return 5
+    if (KEYWORDS.search(path) or any(KEYWORDS.search(q) for q in qualnames)
+            or any(KEYWORDS.search(t) for t in docstrings)):
+        return 4
     return 6
 
 
@@ -812,8 +809,8 @@ def build_bundle(repo: str, commit: str, tree_sha256: str, files: dict[str, byte
             st = Stats()
             text, st.redacted = redact(render_docstring_file(p, lang, table[p], st))
             outp = "_docstrings/" + p + ".md"
-            candidates.append((tier_of(lang, p, text, [d.qualname for d in table[p]]), outp, p, "docstrings-" + lang,
-                               text, st))
+            candidates.append((tier_of(lang, p, text, [d.qualname for d in table[p]], [d.text for d in table[p]]),
+                               outp, p, "docstrings-" + lang, text, st))
 
     candidates.sort(key=lambda c: (c[0], c[1]))
     used, kept, dropped = 0, [], []
@@ -853,8 +850,8 @@ def build_bundle(repo: str, commit: str, tree_sha256: str, files: dict[str, byte
         "cap_bytes": CAP_BYTES,
         "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), "
                     "2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match "
-                    "them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; "
-                    "greedy fit",
+                    "them, 4 docstring files whose source path, a qualified name or a docstring matches them, 5 other "
+                    "pages, 6 other docstring files; then path; greedy fit",
         "files": rows,
         "total_bytes": sum(r["bytes"] for r in rows),
         "dropped_for_cap": dropped,
