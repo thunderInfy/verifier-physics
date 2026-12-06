@@ -6,7 +6,7 @@ at MAIND; and that the commit that added it added only this line.
 
 The line was the last line of the file until section 14 (round 4) was pinned after it. These checks are scoped to the
 end of s13: s13 ends at the blank line before the '## 14. ' heading, and what follows s13 must be exactly the s14
-heading and its lines (one more '## ' heading in the file, s14's, and none after it).
+heading and its lines, then s15 (round 5): two more '## ' headings in the file, s14's then s15's, and none after it.
 
 The line commit is a work-branch commit whose id changes when the branch is rebased, so it is found from the history
 (git log), never written down. Earlier versions are read with `git show`.
@@ -40,17 +40,19 @@ def _git(*args):
 
 
 S14_HEADING = b"## 14. Round 4 (preregistered 2026-12-05, after the round-3 hand check; items pinned one at a time)"
+S15_HEADING = b"## 15. Round 5 (preregistered 2026-12-06, after the round-4 scored run; stage A docs-only claim files, stage B numerics)"
 
 
 def _split_s13():
     """(whole file, file up to the end of s13, s13's lines as str). s13 ends with the newline of its last line; the
-    rest of the file is a blank line then s14, and s14 is the last section."""
+    rest of the file is a blank line then s14, then s15, and s15 is the last section."""
     data = PREREG.read_bytes()
     assert data.endswith(b"\n")
     end = data.index(b"\n\n" + S14_HEADING + b"\n") + 1
     rest = data[end:]
     assert rest.startswith(b"\n" + S14_HEADING + b"\n")
-    assert rest.count(b"\n## ") == 1  # only s14's heading follows s13
+    assert rest.count(b"\n## ") == 2  # only s14's and then s15's headings follow s13
+    assert rest.index(b"\n" + S15_HEADING + b"\n") > rest.index(b"\n" + S14_HEADING + b"\n")
     upto = data[:end]
     return data, upto, upto.decode("utf-8").split("\n")[:-1]
 
