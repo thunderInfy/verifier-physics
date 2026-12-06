@@ -4066,8 +4066,8 @@ def test_the_differential_sentences_are_the_generated_ones():
     # to the one table of every outcome (tab:diff); the scope paragraph points there instead of repeating (i)
     abstract = _rendered(body[:body.index("\\section{Introduction}")])
     front = body[:body.index("\\section{One claim from its wording to a verdict}")]
-    for said in ("on 486 generated cases in 8 of its 27 claim kinds, no answer disagreed: 428 agreed, 1 was consistent "
-                 "on a weaker sentence, and 57 could not be compared, 20 of them because the checker said UNKNOWN (11 a "
+    for said in ("on 486 generated cases in 8 of the 27 claim kinds its update-formula layer then had, no answer disagreed: "
+                 "428 agreed, 1 was consistent on a weaker sentence, and 57 could not be compared, 20 of them because the checker said UNKNOWN (11 a "
                  "coverage loss, 9 an invalid entropy pair in our encoding)",
                  "on 12 of 30 claims over an empty domain the solvers share the checker's wrong VERIFIED"):
         assert said in abstract, said
@@ -4089,7 +4089,8 @@ def test_the_differential_sentences_are_the_generated_ones():
                    "This count overlaps the groups above and is not added to them.",
                    "an agreement checks the logic of that sentence, and a misformalization shared by the spec and the "
                    "encoding passes",
-                   "8 of the 27 claim kinds of the scheme checker; the other kinds were not tested",
+                   "8 of the 27 claim kinds that the update-formula layer of the scheme checker had at the run; the other "
+                   "kinds were not tested",
                    "for a spec that divides by an expression in $\\lambda$ alone, the quantifier runs over the $\\lambda$ "
                    "at which that expression is non-zero",
                    "monotone_under_cfl and entropy_stable_tadmor assume $\\lambda > 0$",

@@ -67,21 +67,24 @@
 \maketitle
 
 \begin{abstract}
-Papers claim that numerical schemes are conservative, monotone or total-variation-diminishing under a
+Papers claim numerical schemes are conservative, monotone or total-variation-diminishing under a
 CFL condition. Given a scheme's update formula and one such claim in a fixed formal
 language, our checker returns \V, \R{} or \U{} in exact rational arithmetic, printing the theorems a verdict rests
-on as premises and, with a refutation, a counterexample in rational numbers. Against
-the SMT solvers z3 and cvc5, on \rn{diff.cases} generated cases in \rn{diff.kinds} of its \rn{diff.schemekinds}
-claim kinds, no answer disagreed: \rn{diff.agree} agreed, \rn{diff.weaker} was consistent on a weaker sentence,
-and \rn{diff.notcompared} could not be compared, \rn{diff.nc.unknown} of them because the checker said \U{}
+on and, for a refutation, a rational counterexample. Against
+SMT solvers z3 and cvc5, on \rn{diff.cases} generated cases in \rn{diff.kinds} of the \rn{diff.schemekinds}
+claim kinds its update-formula layer then had, no answer disagreed: \rn{diff.agree} agreed, \rn{diff.weaker} was consistent on a weaker
+sentence, and \rn{diff.notcompared} could not be compared, \rn{diff.nc.unknown} of them because the checker said \U{}
 (\rn{diff.nc.unknown.coverage} a coverage loss, \rn{diff.nc.unknown.pair} an invalid entropy pair in our
-encoding). This tests the logic of a stated sentence only: on \rn{diff.empty.agree} of \rn{diff.empty} claims
-over an empty domain the solvers share the checker's wrong \V. Of \rn{blind.sentences} clean sentences copied
-from published sources, one blind reader stated \rn{blind.stated}, each only in part or as a special case; the reason
-recorded most often for the rest is that a sentence speaks of every scheme of some kind, and a verified special case
-leaves such a sentence open, so none is decided as printed. A confirmatory fourth set decides \rn{v4.r1.printed} of \rn{v4.fields} fields as
-printed. Readers
-and instrument authors were automated sessions of one model family; no specialist read any reading.
+encoding). This tests only the logic of a stated sentence: on \rn{diff.empty.agree} of \rn{diff.empty} claims
+over an empty domain the solvers share the checker's wrong \V{}, which the test's well-formedness rule flags in all
+\rn{diff.empty.flagged}. Lean accepted \rn{lean.pin.accepted} of \rn{lean.pin.theorems} theorems our Python
+stated from the certificates. We know of \rn{faults.told} faults in the checking itself, among them a false
+positive \V{} for a formula that divides by zero (fixed). Of \rn{blind.sentences} clean published sentences, one
+blind reader stated \rn{blind.stated}, each only in part or as a special case; the commonest recorded reason for
+the rest: the sentence speaks of every scheme of some kind, and a verified special case leaves it open, so
+none is decided as printed.
+A confirmatory fourth set decides \rn{v4.r1.printed} of \rn{v4.fields} fields as printed. The readers, the
+checker's authors and the generator were automated sessions of one model family; no specialist read any reading.
 \end{abstract}
 
 % ====================================================================================================
@@ -140,8 +143,8 @@ verdict is about the reading. Section~\ref{sec:example} follows one sentence thr
 \item \emph{The checker's answers against two SMT solvers} (Section~\ref{sec:differential}). A generator fixed in a
   preregistration before any case was asked wrote specs and claims; an encoding of ours wrote each as a
   first-order sentence over the reals, and the SMT solvers z3 \cite{z3} and cvc5 \cite{cvc5} decided it. On
-  \rn{diff.cases} generated cases in \rn{diff.kinds} of the \rn{diff.schemekinds} claim kinds of the scheme
-  checker no answer disagreed; Table~\ref{tab:diff} has the full breakdown, with the cases that could not be
+  \rn{diff.cases} generated cases in \rn{diff.kinds} of the \rn{diff.schemekinds} claim kinds that the
+  update-formula layer of the scheme checker had at the run, no answer disagreed; Table~\ref{tab:diff} has the full breakdown, with the cases that could not be
   compared, the cases where the solvers did better and the claims over an empty set on which both are wrong.
   The solvers decide our encoding of each sentence, not what a source meant: an agreement checks the logic of the
   stated sentence, and a misformalization shared by the spec and the encoding passes. The invalid pairs are a
@@ -551,7 +554,7 @@ and are not added to it. The text below gives each row with its clauses.}\label{
 \toprule
 outcome & cases \\ \midrule
 \multicolumn{2}{@{}l}{\emph{The compared run: \rv{diff.cases} generated cases in \rv{diff.kinds} of the
-\rv{diff.schemekinds} claim kinds}} \\
+\rv{diff.schemekinds} claim kinds of the update-formula layer}} \\
 the solvers agree with the checker & \rv{diff.agree} \\
 consistent with the checker on a weaker sentence only & \rv{diff.weaker} \\
 the solvers disagree with the checker & \rv{diff.disagree} \\
@@ -619,8 +622,8 @@ in sample.
   \item \emph{What agreement means.} The solvers decide our encoding of the stated sentence
     (\code{ENCODING.md}), not the intent of a paper: an agreement checks the logic of that sentence, and a
     misformalization shared by the spec and the encoding passes.
-  \item \emph{Coverage.} \rn{diff.kinds} of the \rn{diff.schemekinds} claim kinds of the scheme checker; the
-    other kinds were not tested. On the step ratio $\lambda = \Delta t/\Delta x$ the encoding assumes only this: for
+  \item \emph{Coverage.} \rn{diff.kinds} of the \rn{diff.schemekinds} claim kinds that the update-formula layer of the scheme
+    checker had at the run; the other kinds were not tested. On the step ratio $\lambda = \Delta t/\Delta x$ the encoding assumes only this: for
     a spec that divides by an expression in $\lambda$ alone, the quantifier runs over the $\lambda$ at which that
     expression is non-zero (\code{ENCODING.md}, convention 1); \code{monotone\_under\_cfl} and
     \code{entropy\_stable\_tadmor} assume $\lambda > 0$ (convention 7; section 4, item 5); for the ranges of
