@@ -47,7 +47,9 @@ resolution.json:
 - Formatting: the file is pretty-printed by unpack; ours is hand-written compact JSON.
 
 ## 2026-12-06: smoke re-run after the tooling fix
-- Tooling fix: commit 0e6d0c1 (`smoke.py` makes a fixture `--src` absolute before building the runner command; the
+- Tooling fix: `benchmark/adapters_r5/smoke.py` sha256
+  3c73a48d32dd091aae45a65907cd63a39ae54b97eecaa8507d8ca92648110483 after the `--src` fix (was
+  0a8d1306db9459736bc261afd3aa11fdaffeab24bace09fa607713de7b4d7df1 for the failed run) (`smoke.py` makes a fixture `--src` absolute before building the runner command; the
   log's `src` stays relative; the population path is unchanged). Test:
   `tests/test_adapters_r5_dev.py::test_fixture_smoke_with_relative_src_passes` (fails without the fix with the same
   `No module named 'halfheun'`).
