@@ -1,0 +1,72 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/solver.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/solver.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/method.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/method.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  }
+ ],
+ "id": "w0810",
+ "log_sha256": "fc5a1dac4284ea15d3fb65d1bb46a2e42d2c16d6694d52bb7598fab1e184b0f1",
+ "records": [
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+    "pattern": "(?i)implicit euler|backward euler|theta|BDF|Rosenbrock|Runge|time step|timestep|Crank|DifferentialEquations"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/solver.md",
+    "limit": 90
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/method.md",
+    "limit": 28,
+    "offset": 100
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "content": "[\n  {\n    \"repo\": \"WIAS-PDELib/VoronoiFVM.jl\",\n    \"function\": \"solve\",\n    \"scheme\": \"implicit Euler\",\n    \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"docs/src/method.md, lines 109-112 (semidiscretization in time for implicit Euler)\"},\n    \"order\": null,\n    \"contract\": \"unstated\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"implicit\",\n    \"doc_evidence\": [\n      {\"file\": \"docs/src/solver.md\",\n       \"lines\": [3, 5],\n       \"quote\": \"The package comes with a [built-in solve method](@ref \\\"Built-in solver\\\") which solves stationary problems, homotopy embedding problems and transient problems via the implicit Euler method.\",\n       \"fields\": [\"function\", \"scheme\", \"method_class\"]},\n      {\"file\": \"docs/src/solver.md\",\n       \"lines\": [54, 56],\n       \"quote\": \"__Implicit Euler transient solver__: Invoked if `times` kwarg is given. Use implicit Euler method + damped Newton's method to solve time dependent problem.\",\n       \"fields\": [\"scheme\", \"method_class\"]},\n      {\"file\": \"docs/src/method.md\",\n       \"lines\": [109, 111],\n       \"quote\": \"Semidiscretization in time (for implicit Euler) leads to\",\n       \"fields\": [\"tableau_source\", \"scheme\"]}\n    ]\n  }\n]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

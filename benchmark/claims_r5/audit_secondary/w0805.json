@@ -1,0 +1,147 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne",
+   "path_resolved": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne",
+   "path_resolved": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne",
+   "path_resolved": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 2,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne",
+   "path_resolved": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne",
+   "path_resolved": "/work/benchmark/claims_r5/docs/code-saturne__code_saturne",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work",
+   "path_resolved": "/work",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 5,
+   "path_raw": "claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 6,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 7,
+   "path_raw": "/work",
+   "path_resolved": "/work",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  }
+ ],
+ "id": "w0805",
+ "log_sha256": "83d25ee744c3734bddd4217c55300328a2a72f6c4b85ed91a2f6a261882d52a4",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; cat MANIFEST.json | head -5; wc -l doc/sphinx/model/timestepping/*.rst doc/doxygen/user_guide/time_settings.md doc/theory/timstp.tex; cat -n doc/sphinx/model/timestepping/*.rst"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; grep -n '\"repo\"' MANIFEST.json; cat -n doc/doxygen/user_guide/time_settings.md; grep -rniE 'runge|crank|euler|BDF|adams|theta.scheme|ordre|second.order|first.order|ibdtso|time.scheme|time_scheme' --include=* . | grep -v MANIFEST | grep -v 'sphinx/model/timestepping' | head -80"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; grep -rniE 'runge|crank|euler|BDF|adams|theta.scheme|second.order time|first.order time|time.scheme|time_scheme|ordre' . | grep -v MANIFEST | grep -v 'sphinx/model/timestepping' | cut -c1-250 | head -80"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; sed -n 20,240p doc/theory/timstp.tex | cat -n | sed 's/^/+19 /'; sed -n 445,545p doc/doxygen/user_guide/ug_cdo_hho_base.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/code-saturne__code_saturne; sed -n '15,16p' doc/sphinx/model/timestepping/overview.rst; sed -n '32p;36,37p;42p;158,159p;197,198p' doc/theory/timstp.tex; sed -n '533,535p' doc/doxygen/user_guide/ug_cdo_hho_base.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work && cat > claims.json <<'EOF'\n[\n{\n \"repo\": \"code-saturne/code_saturne\",\n \"function\": null,\n \"scheme\": \"implicit first order Euler scheme\",\n \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"doc/theory/timstp.tex lines 32-37 and 197-198 (theta-scheme with theta = 1)\"},\n \"order\": 1,\n \"contract\": \"unstated\",\n \"eltype\": \"unstated\",\n \"time_dependence\": \"unstated\",\n \"method_class\": \"implicit\",\n \"doc_evidence\": [\n  {\"file\": \"doc/theory/timstp.tex\", \"lines\": [36, 36], \"quote\": \"\\\\theta = 1 & \\\\text{for an implicit first order Euler scheme}, \\\\\\\\\", \"fields\": [\"scheme\", \"order\", \"method_class\", \"tableau_source\"]},\n  {\"file\": \"doc/theory/timstp.tex\", \"lines\": [197, 198], \"quote\": \"Using the standard $\\\\theta$-scheme $\\\\varia^{n+\\\\theta}=\\\\theta \\\\varia^{n+1}+\\\\left(1-\\\\theta \\\\right) \\\\varia^{n}$, the equation reads:\", \"fields\": [\"tableau_source\"]},\n  {\"file\": \"doc/sphinx/model/timestepping/overview.rst\", \"lines\": [15, 15], \"quote\": \"* ``first_order`` : Schema Euler implicite 1er ordre\", \"fields\": [\"order\", \"method_class\"]}\n ]\n},\n{\n \"repo\": \"code-saturne/code_saturne\",\n \"function\": null,\n \"scheme\": \"Crank-Nicolson\",\n \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"doc/theory/timstp.tex lines 32-37 and 197-198 (theta-scheme with theta = 1/2)\"},\n \"order\": 2,\n \"contract\": \"unstated\",\n \"eltype\": \"unstated\",\n \"time_dependence\": \"unstated\",\n \"method_class\": \"other\",\n \"doc_evidence\": [\n  {\"file\": \"doc/theory/timstp.tex\", \"lines\": [37, 37], \"quote\": \"\\\\theta = \\\\frac{1}{2} & \\\\text{for second order Crank-Nicolson scheme}.\", \"fields\": [\"scheme\", \"order\", \"tableau_source\", \"method_class\"]},\n  {\"file\": \"doc/theory/timstp.tex\", \"lines\": [197, 198], \"quote\": \"Using the standard $\\\\theta$-scheme $\\\\varia^{n+\\\\theta}=\\\\theta \\\\varia^{n+1}+\\\\left(1-\\\\theta \\\\right) \\\\varia^{n}$, the equation reads:\", \"fields\": [\"tableau_source\"]},\n  {\"file\": \"doc/sphinx/model/timestepping/overview.rst\", \"lines\": [16, 16], \"quote\": \"* ``second_order`` : Schema Crank-Nicolson 2eme ordre\", \"fields\": [\"scheme\", \"order\"]}\n ]\n},\n{\n \"repo\": \"code-saturne/code_saturne\",\n \"function\": \"CS_EQKEY_TIME_SCHEME\",\n \"scheme\": \"first order implicit Euler scheme\",\n \"tableau_source\": {\"kind\": \"unstated\", \"text\": null},\n \"order\": 1,\n \"contract\": \"unstated\",\n \"eltype\": \"unstated\",\n \"time_dependence\": \"unstated\",\n \"method_class\": \"implicit\",\n \"doc_evidence\": [\n  {\"file\": \"doc/doxygen/user_guide/ug_cdo_hho_base.md\", \"lines\": [533, 535], \"quote\": \"Available time schemes are listed in the description of the key \\\\ref CS_EQKEY_TIME_SCHEME By default, a first order implicit Euler scheme is used.\", \"fields\": [\"function\", \"scheme\", \"order\", \"method_class\"]}\n ]\n},\n{\n \"repo\": \"code-saturne/code_saturne\",\n \"function\": null,\n \"scheme\": \"Adams-Bashforth scheme\",\n \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"doc/theory/timstp.tex lines 158-162 (extrapolation formula for explicit source terms)\"},\n \"order\": null,\n \"contract\": \"unstated\",\n \"eltype\": \"unstated\",\n \"time_dependence\": \"unstated\",\n \"method_class\": \"multistep\",\n \"doc_evidence\": [\n  {\"file\": \"doc/theory/timstp.tex\", \"lines\": [158, 158], \"quote\": \"\\\\item extrapolated at $n+\\\\theta _{S}$ using the Adams-Bashforth scheme:\", \"fields\": [\"scheme\", \"method_class\", \"tableau_source\"]}\n ]\n}\n]\nEOF\npython3 -I -c \"import json;d=json.load(open('claims.json'));print(len(d))\""
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "[\n{\n \"repo\": \"code-saturne/code_saturne\",\n \"function\": null,\n \"scheme\": \"implicit first order Euler scheme\",\n \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"doc/theory/timstp.tex lines 32-37 and 197-198 (theta-scheme with theta = 1)\"},\n \"order\": 1,\n \"contract\": \"unstated\",\n \"eltype\": \"unstated\",\n \"time_dependence\": \"unstated\",\n \"method_class\": \"implicit\",\n \"doc_evidence\": [\n  {\"file\": \"doc/theory/timstp.tex\", \"lines\": [36, 36], \"quote\": \"\\\\theta = 1 & \\\\text{for an implicit first order Euler scheme}, \\\\\\\\\", \"fields\": [\"scheme\", \"order\", \"method_class\", \"tableau_source\"]},\n  {\"file\": \"doc/theory/timstp.tex\", \"lines\": [197, 198], \"quote\": \"Using the standard $\\\\theta$-scheme $\\\\varia^{n+\\\\theta}=\\\\theta \\\\varia^{n+1}+\\\\left(1-\\\\theta \\\\right) \\\\varia^{n}$, the equation reads:\", \"fields\": [\"tableau_source\"]},\n  {\"file\": \"doc/sphinx/model/timestepping/overview.rst\", \"lines\": [15, 15], \"quote\": \"* ``first_order`` : Schema Euler implicite 1er ordre\", \"fields\": [\"order\", \"method_class\"]}\n ]\n},\n{\n \"repo\": \"code-saturne/code_saturne\",\n \"function\": null,\n \"scheme\": \"Crank-Nicolson\",\n \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"doc/theory/timstp.tex lines 32-37 and 197-198 (theta-scheme with theta = 1/2)\"},\n \"order\": 2,\n \"contract\": \"unstated\",\n \"eltype\": \"unstated\",\n \"time_dependence\": \"unstated\",\n \"method_class\": \"other\",\n \"doc_evidence\": [\n  {\"file\": \"doc/theory/timstp.tex\", \"lines\": [37, 37], \"quote\": \"\\\\theta = \\\\frac{1}{2} & \\\\text{for second order Crank-Nicolson scheme}.\", \"fields\": [\"scheme\", \"order\", \"tableau_source\", \"method_class\"]},\n  {\"file\": \"doc/theory/timstp.tex\", \"lines\": [197, 198], \"quote\": \"Using the standard $\\\\theta$-scheme $\\\\varia^{n+\\\\theta}=\\\\theta \\\\varia^{n+1}+\\\\left(1-\\\\theta \\\\right) \\\\varia^{n}$, the equation reads:\", \"fields\": [\"tableau_source\"]},\n  {\"file\": \"doc/sphinx/model/timestepping/overview.rst\", \"lines\": [16, 16], \"quote\": \"* ``second_order`` : Schema Crank-Nicolson 2eme ordre\", \"fields\": [\"scheme\", \"order\"]}\n ]\n},\n{\n \"repo\": \"code-saturne/code_saturne\",\n \"function\": \"CS_EQKEY_TIME_SCHEME\",\n \"scheme\": \"first order implicit Euler scheme\",\n \"tableau_source\": {\"kind\": \"unstated\", \"text\": null},\n \"order\": 1,\n \"contract\": \"unstated\",\n \"eltype\": \"unstated\",\n \"time_dependence\": \"unstated\",\n \"method_class\": \"implicit\",\n \"doc_evidence\": [\n  {\"file\": \"doc/doxygen/user_guide/ug_cdo_hho_base.md\", \"lines\": [533, 535], \"quote\": \"Available time schemes are listed in the description of the key \\\\ref CS_EQKEY_TIME_SCHEME By default, a first order implicit Euler scheme is used.\", \"fields\": [\"function\", \"scheme\", \"order\", \"method_class\"]}\n ]\n},\n{\n \"repo\": \"code-saturne/code_saturne\",\n \"function\": null,\n \"scheme\": \"Adams-Bashforth scheme\",\n \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"doc/theory/timstp.tex lines 158-162 (extrapolation formula for explicit source terms)\"},\n \"order\": null,\n \"contract\": \"unstated\",\n \"eltype\": \"unstated\",\n \"time_dependence\": \"unstated\",\n \"method_class\": \"multistep\",\n \"doc_evidence\": [\n  {\"file\": \"doc/theory/timstp.tex\", \"lines\": [158, 158], \"quote\": \"\\\\item extrapolated at $n+\\\\theta _{S}$ using the Adams-Bashforth scheme:\", \"fields\": [\"scheme\", \"method_class\", \"tableau_source\"]}\n ]\n}\n]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "cd /work && python3 -I -c \"\nimport json,re\nd=json.load(open('claims.json'))\nbase='benchmark/claims_r5/docs/code-saturne__code_saturne/'\nn=lambda s:re.sub(r'\\s+','',s)\nfor c in d:\n  for e in c['doc_evidence']:\n    L=open(base+e['file']).read().split('\\n')\n    a,b=e['lines']; print(n(e['quote']) in n(''.join(L[a-1:b])), len(e['quote']))\n\""
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

@@ -1,0 +1,46 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/conservation-laws__ryujin",
+   "path_resolved": "/work/benchmark/claims_r5/docs/conservation-laws__ryujin",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0814",
+ "log_sha256": "06cc43f6a71eb4270480d5bab692438b1d0320c54402798eec77aef0d8863a74",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/conservation-laws__ryujin; cat MANIFEST.json; cat -n README.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "echo '[]' > /work/claims.json; cat /work/claims.json"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

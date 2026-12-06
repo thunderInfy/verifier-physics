@@ -1,0 +1,57 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/simpeg__discretize",
+   "path_resolved": "/work/benchmark/claims_r5/docs/simpeg__discretize",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/simpeg__discretize/_docstrings/tutorials/pde/2_advection_diffusion.py.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/simpeg__discretize/_docstrings/tutorials/pde/2_advection_diffusion.py.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  }
+ ],
+ "id": "w0800",
+ "log_sha256": "149006460a352b6504c21dd110fb7693737ad290a432cbca1d42a47ac5e35791",
+ "records": [
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/simpeg__discretize",
+    "pattern": "(?i)time.?step|runge|euler|backward|crank|implicit|explicit"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/simpeg__discretize/_docstrings/tutorials/pde/2_advection_diffusion.py.md",
+    "limit": 60,
+    "offset": 140
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "content": "[]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

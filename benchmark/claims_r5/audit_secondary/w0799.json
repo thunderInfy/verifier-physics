@@ -1,0 +1,86 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+   "path_resolved": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+   "path_resolved": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+   "path_resolved": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 2,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0799",
+ "log_sha256": "56c011a2beb72687d9a1dd34d6f5d5918f9c9233b2fee4698219e89ec965cc5d",
+ "records": [
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+    "pattern": "(?i)backward euler|time.?step|BDF|runge|crank|implicit|time_steps"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+    "pattern": "(?i)euler|stepping|integrat|timestep|time-domain simulation|discretiz"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/simpeg__simpeg; grep -rniE \"euler|stepping|time_steps|timestep\" . | grep -v MANIFEST | cut -c1-250; cat docs/content/api/simpeg.electromagnetics.time_domain.rst | head -50; cat _docstrings/simpeg/electromagnetics/time_domain/__init__.py.md | head -80"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "echo '[]' > /work/claims.json; cat /work/claims.json"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

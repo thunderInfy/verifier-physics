@@ -1,0 +1,143 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/3_numerical_setup.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/3_numerical_setup.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/Discretise_0_types.jl.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/Discretise_0_types.jl.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work",
+   "path_resolved": "/work",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 6,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 7,
+   "path_raw": "/tmp/chk.py",
+   "path_resolved": "/tmp/chk.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 7,
+   "path_raw": "/tmp/chk.py",
+   "path_resolved": "/tmp/chk.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0794",
+ "log_sha256": "c67cc3f5166484938c5bfc34008404489bafa9cdfa450798f23bf742b45b2caf",
+ "records": [
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+    "pattern": "Euler|CrankNicolson|SteadyState|BDF|AbstractTimeScheme|time scheme|Backward"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/3_numerical_setup.md",
+    "limit": 120,
+    "offset": 10
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Solvers/Solvers_4_Godunov.jl.md"
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/mberto79__XCALibre.jl/_docstrings/src/Discretise/Discretise_0_types.jl.md",
+    "limit": 45,
+    "offset": 55
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "command": "cat > /work/claims.json <<'EOF'\n[\n {\"repo\": \"REPO\", \"function\": \"Euler\", \"scheme\": \"Euler\", \"tableau_source\": {\"kind\": \"unstated\", \"text\": null}, \"order\": 1, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"implicit\",\n  \"doc_evidence\": [{\"file\": \"docs/src/user_guide/3_numerical_setup.md\", \"lines\": [20, 20], \"quote\": \"| Euler | First order implicit Euler scheme (implicit)|\", \"fields\": [\"function\", \"scheme\", \"order\", \"method_class\"]}]},\n {\"repo\": \"REPO\", \"function\": \"CrankNicolson\", \"scheme\": \"CrankNicolson\", \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"docs/src/user_guide/3_numerical_setup.md, lines 23-29 (time-derivative formula)\"}, \"order\": 2, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"implicit\",\n  \"doc_evidence\": [{\"file\": \"docs/src/user_guide/3_numerical_setup.md\", \"lines\": [21, 21], \"quote\": \"| CrankNicolson | Second order trapezoidal scheme (implicit); `CrankNicolson(\u03c8)` with an off-centring coefficient `\u03c8` |\", \"fields\": [\"function\", \"scheme\", \"order\", \"method_class\"]},\n   {\"file\": \"docs/src/user_guide/3_numerical_setup.md\", \"lines\": [23, 26], \"quote\": \"`CrankNicolson` evaluates every term of an equation at the new time level ``t^{n+1}`` and takes the time derivative as\", \"fields\": [\"tableau_source\"]}]},\n {\"repo\": \"REPO\", \"function\": \"FEuler\", \"scheme\": \"Forward Euler\", \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md, line 108 (step! docstring)\"}, \"order\": 1, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"other\",\n  \"doc_evidence\": [{\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [36, 39], \"quote\": \"Forward Euler (1st order) explicit time stepping.\", \"fields\": [\"function\", \"scheme\", \"order\", \"method_class\"]},\n   {\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [108, 108], \"quote\": \"Forward-Euler step: W^{n+1} = W^n - (dt/V)*R(W^n).\", \"fields\": [\"tableau_source\"]}]},\n {\"repo\": \"REPO\", \"function\": \"RK2\", \"scheme\": \"SSP-RK2 / Heun's method\", \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md, lines 44-47 (RK2 docstring)\"}, \"order\": 2, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"explicit_rk\",\n  \"doc_evidence\": [{\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [41, 47], \"quote\": \"SSP-RK2 / Heun's method (2nd order) explicit time stepping. W^(1) = W^n - (dt/V)*R(W^n) W^(2) = W^(1) - (dt/V)*R(W^(1)) W^{n+1} = 0.5*(W^n + W^(2))\", \"fields\": [\"function\", \"scheme\", \"order\", \"tableau_source\"]},\n   {\"file\": \"docs/src/user_guide/3_numerical_setup.md\", \"lines\": [106, 106], \"quote\": \"| | `RK2()` | Explicit 2-stage SSP Runge-Kutta, 2nd order |\", \"fields\": [\"function\", \"order\", \"method_class\"]}]},\n {\"repo\": \"REPO\", \"function\": \"RK3\", \"scheme\": \"RK3\", \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md, lines 52-54 (RKJST docstring)\"}, \"order\": null, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"low_storage_rk\",\n  \"doc_evidence\": [{\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [52, 54], \"quote\": \"Multistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence):\", \"fields\": [\"method_class\"]},\n   {\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [53, 54], \"quote\": \"W^(0) = W^n,  W^(k) = W^n - \u03b1_k*(dt/V)*R(W^(k-1)),  W^{n+1} = W^(N) with `RK3()` \u03b1 = (0.1481, 0.4, 1)\", \"fields\": [\"function\", \"scheme\", \"tableau_source\"]}]},\n {\"repo\": \"REPO\", \"function\": \"RK4\", \"scheme\": \"RK4\", \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md, lines 52-54 (RKJST docstring)\"}, \"order\": null, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"low_storage_rk\",\n  \"doc_evidence\": [{\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [52, 54], \"quote\": \"Multistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence):\", \"fields\": [\"method_class\"]},\n   {\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [54, 54], \"quote\": \"`RK4()` \u03b1 = (1/4, 1/3, 1/2, 1)\", \"fields\": [\"function\", \"scheme\", \"tableau_source\"]}]},\n {\"repo\": \"REPO\", \"function\": \"RK5\", \"scheme\": \"RK5\", \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md, lines 52-55 (RKJST docstring)\"}, \"order\": null, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"low_storage_rk\",\n  \"doc_evidence\": [{\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [52, 54], \"quote\": \"Multistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence):\", \"fields\": [\"method_class\"]},\n   {\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [54, 55], \"quote\": \"`RK5()` \u03b1 = (1/4, 1/6, 3/8, 1/2, 1)\", \"fields\": [\"function\", \"scheme\", \"tableau_source\"]}]}\n]\nEOF\ncd /work && R=$(python3 -c \"import json;print(json.load(open('benchmark/claims_r5/docs/mberto79__XCALibre.jl/MANIFEST.json'))['repo'])\") && sed -i \"s#\\\"REPO\\\"#\\\"$R\\\"#g\" claims.json && python3 - <<'EOF'\nimport json,re\nbase='benchmark/claims_r5/docs/mberto79__XCALibre.jl/'\nn=lambda s:re.sub(r'\\s+','',s)\nfor c in json.load(open('claims.json')):\n    print(c['repo'],c['function'])\n    for e in c['doc_evidence']:\n        L=open(base+e['file']).read().split('\\n')\n        t=' '.join(L[e['lines'][0]-1:e['lines'][1]])\n        print(' ', n(e['quote']) in n(t), len(e['quote']))\nEOF"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "python3 -c \"import json;print(json.load(open('benchmark/claims_r5/docs/mberto79__XCALibre.jl/MANIFEST.json'))['repo'])\""
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "[\n {\"repo\": \"mberto79/XCALibre.jl\", \"function\": \"Euler\", \"scheme\": \"Euler\", \"tableau_source\": {\"kind\": \"unstated\", \"text\": null}, \"order\": 1, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"implicit\",\n  \"doc_evidence\": [{\"file\": \"docs/src/user_guide/3_numerical_setup.md\", \"lines\": [20, 20], \"quote\": \"| Euler | First order implicit Euler scheme (implicit)|\", \"fields\": [\"function\", \"scheme\", \"order\", \"method_class\"]}]},\n {\"repo\": \"mberto79/XCALibre.jl\", \"function\": \"CrankNicolson\", \"scheme\": \"CrankNicolson\", \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"docs/src/user_guide/3_numerical_setup.md, lines 23-29 (time-derivative formula)\"}, \"order\": 2, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"implicit\",\n  \"doc_evidence\": [{\"file\": \"docs/src/user_guide/3_numerical_setup.md\", \"lines\": [21, 21], \"quote\": \"| CrankNicolson | Second order trapezoidal scheme (implicit); `CrankNicolson(\u03c8)` with an off-centring coefficient `\u03c8` |\", \"fields\": [\"function\", \"scheme\", \"order\", \"method_class\"]},\n   {\"file\": \"docs/src/user_guide/3_numerical_setup.md\", \"lines\": [23, 26], \"quote\": \"`CrankNicolson` evaluates every term of an equation at the new time level ``t^{n+1}`` and takes the time derivative as\", \"fields\": [\"tableau_source\"]}]},\n {\"repo\": \"mberto79/XCALibre.jl\", \"function\": \"FEuler\", \"scheme\": \"Forward Euler\", \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md, line 108 (step! docstring)\"}, \"order\": 1, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"other\",\n  \"doc_evidence\": [{\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [36, 39], \"quote\": \"Forward Euler (1st order) explicit time stepping.\", \"fields\": [\"function\", \"scheme\", \"order\", \"method_class\"]},\n   {\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [108, 108], \"quote\": \"Forward-Euler step: W^{n+1} = W^n - (dt/V)*R(W^n).\", \"fields\": [\"tableau_source\"]}]},\n {\"repo\": \"mberto79/XCALibre.jl\", \"function\": \"RK2\", \"scheme\": \"SSP-RK2 / Heun's method\", \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md, lines 44-47 (RK2 docstring)\"}, \"order\": 2, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"explicit_rk\",\n  \"doc_evidence\": [{\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [41, 47], \"quote\": \"SSP-RK2 / Heun's method (2nd order) explicit time stepping. W^(1) = W^n - (dt/V)*R(W^n) W^(2) = W^(1) - (dt/V)*R(W^(1))\", \"fields\": [\"function\", \"scheme\", \"order\", \"tableau_source\"]},\n   {\"file\": \"docs/src/user_guide/3_numerical_setup.md\", \"lines\": [106, 106], \"quote\": \"| | `RK2()` | Explicit 2-stage SSP Runge-Kutta, 2nd order |\", \"fields\": [\"function\", \"order\", \"method_class\"]}]},\n {\"repo\": \"mberto79/XCALibre.jl\", \"function\": \"RK3\", \"scheme\": \"RK3\", \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md, lines 52-54 (RKJST docstring)\"}, \"order\": null, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"low_storage_rk\",\n  \"doc_evidence\": [{\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [52, 54], \"quote\": \"Multistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence):\", \"fields\": [\"method_class\"]},\n   {\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [53, 54], \"quote\": \"W^(0) = W^n,  W^(k) = W^n - \u03b1_k*(dt/V)*R(W^(k-1)),  W^{n+1} = W^(N) with `RK3()` \u03b1 = (0.1481, 0.4, 1)\", \"fields\": [\"function\", \"scheme\", \"tableau_source\"]}]},\n {\"repo\": \"mberto79/XCALibre.jl\", \"function\": \"RK4\", \"scheme\": \"RK4\", \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md, lines 52-54 (RKJST docstring)\"}, \"order\": null, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"low_storage_rk\",\n  \"doc_evidence\": [{\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [52, 54], \"quote\": \"Multistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence):\", \"fields\": [\"method_class\"]},\n   {\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [54, 54], \"quote\": \"`RK4()` \u03b1 = (1/4, 1/3, 1/2, 1)\", \"fields\": [\"function\", \"scheme\", \"tableau_source\"]}]},\n {\"repo\": \"mberto79/XCALibre.jl\", \"function\": \"RK5\", \"scheme\": \"RK5\", \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md, lines 52-55 (RKJST docstring)\"}, \"order\": null, \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"low_storage_rk\",\n  \"doc_evidence\": [{\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [52, 54], \"quote\": \"Multistage Runge-Kutta schemes of Jameson (low storage, optimised for steady-state convergence):\", \"fields\": [\"method_class\"]},\n   {\"file\": \"_docstrings/src/Solvers/Solvers_4_Godunov.jl.md\", \"lines\": [54, 55], \"quote\": \"`RK5()` \u03b1 = (1/4, 1/6, 3/8, 1/2, 1)\", \"fields\": [\"function\", \"scheme\", \"tableau_source\"]}]}\n]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "cat > /tmp/chk.py <<'EOF'\nimport json,re\nbase='benchmark/claims_r5/docs/mberto79__XCALibre.jl/'\nn=lambda s:re.sub(r'\\s+','',s)\nfor c in json.load(open('claims.json')):\n    for e in c['doc_evidence']:\n        L=open(base+e['file']).read().split('\\n')\n        t=' '.join(L[e['lines'][0]-1:e['lines'][1]])\n        print(c['function'], n(e['quote']) in n(t), len(e['quote']))\nEOF\npython3 -I /tmp/chk.py"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "python3 -I -c '\nimport json,re\nbase=\"benchmark/claims_r5/docs/mberto79__XCALibre.jl/\"\nn=lambda s:re.sub(r\"\\s+\",\"\",s)\nfor c in json.load(open(\"claims.json\")):\n    for e in c[\"doc_evidence\"]:\n        L=open(base+e[\"file\"]).read().split(\"\\n\")\n        t=\" \".join(L[e[\"lines\"][0]-1:e[\"lines\"][1]])\n        print(c[\"function\"], n(e[\"quote\"]) in n(t), len(e[\"quote\"]))\n'"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}

@@ -1,0 +1,83 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/INSIGNEO__openBF",
+   "path_resolved": "/work/benchmark/claims_r5/docs/INSIGNEO__openBF",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/INSIGNEO__openBF",
+   "path_resolved": "/work/benchmark/claims_r5/docs/INSIGNEO__openBF",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/dev/null",
+   "path_resolved": "/dev/null",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  }
+ ],
+ "id": "w0825",
+ "log_sha256": "84e3e221953e10a0a833bdb39641953d5a5bc4adba7557089e62266cbc3c3a10",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/INSIGNEO__openBF; cat MANIFEST.json; grep -n -i -E \"time|step|runge|order|MUSCL|scheme|CFL|explicit|implicit\" README.md docs/src/index.md docs/src/man/*.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/INSIGNEO__openBF; cat -n docs/src/man/overview.md; grep -n \"run_simulation\\|openBF\\.\" docs/src/man/*.md README.md | head"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cat > /work/claims.json <<'EOF'\n[\n  {\n    \"repo\": \"INSIGNEO/openBF\",\n    \"function\": null,\n    \"scheme\": \"predictor-corrector\",\n    \"tableau_source\": {\"kind\": \"unstated\", \"text\": null},\n    \"order\": null,\n    \"contract\": \"unstated\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"other\",\n    \"doc_evidence\": [\n      {\"file\": \"docs/src/man/overview.md\",\n       \"lines\": [17, 17],\n       \"quote\": \"openBF solves the 1D blood flow equations using a second-order MUSCL finite-volume scheme with a predictor-corrector time integration.\",\n       \"fields\": [\"scheme\", \"method_class\"]}\n    ]\n  }\n]\nEOF\npython3 -m json.tool /work/claims.json >/dev/null && echo ok"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "[\n  {\n    \"repo\": \"INSIGNEO/openBF\",\n    \"function\": null,\n    \"scheme\": \"predictor-corrector\",\n    \"tableau_source\": {\"kind\": \"unstated\", \"text\": null},\n    \"order\": null,\n    \"contract\": \"unstated\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"other\",\n    \"doc_evidence\": [\n      {\"file\": \"docs/src/man/overview.md\",\n       \"lines\": [17, 17],\n       \"quote\": \"openBF solves the 1D blood flow equations using a second-order MUSCL finite-volume scheme with a predictor-corrector time integration.\",\n       \"fields\": [\"scheme\", \"method_class\"]}\n    ]\n  }\n]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}

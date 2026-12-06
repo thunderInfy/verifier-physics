@@ -1,0 +1,106 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+   "path_resolved": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+   "path_resolved": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/simpeg__simpeg/_docstrings/simpeg/base/pde_simulation.py.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/simpeg__simpeg/_docstrings/simpeg/base/pde_simulation.py.md",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/simpeg__simpeg/docs/content/api/simpeg.electromagnetics.time_domain.rst",
+   "path_resolved": "/work/benchmark/claims_r5/docs/simpeg__simpeg/docs/content/api/simpeg.electromagnetics.time_domain.rst",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/benchmark/claims_r5/docs/simpeg__simpeg/_docstrings/simpeg/electromagnetics/time_domain/__init__.py.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/simpeg__simpeg/_docstrings/simpeg/electromagnetics/time_domain/__init__.py.md",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  }
+ ],
+ "id": "w0798",
+ "log_sha256": "9f87ce28d3b0f185a01a25f3aceaae4b48bc956c08ae994405790ca9e6dca894",
+ "records": [
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+    "pattern": "(?i)backward euler|time.?step|runge|BDF|implicit|crank|time_steps"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "-C": 2,
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/simpeg__simpeg",
+    "pattern": "(?i)euler|time discret|time_order|stepping|timestep|time step"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/simpeg__simpeg/_docstrings/simpeg/base/pde_simulation.py.md",
+    "pattern": "(?i)time"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/simpeg__simpeg/docs/content/api/simpeg.electromagnetics.time_domain.rst",
+    "pattern": "(?i)simulation|integrat"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/simpeg__simpeg/_docstrings/simpeg/electromagnetics/time_domain/__init__.py.md",
+    "pattern": "(?i)simulation|time"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "content": "[]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

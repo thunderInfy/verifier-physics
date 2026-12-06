@@ -68,3 +68,51 @@ Per repository. Only slots with a session so far are listed (sintefmath/Jutul.jl
 | sintefmath/Jutul.jl | 1 of 1 slots filled | 1 of 1 slots filled |
 | trixi-framework/Trixi.jl | stage A void | 2 of 2 slots filled |
 | usnistgov/fipy | 2 of 2 slots filled | 1 of 2 slots filled |
+
+## Added sessions (same pinned script, unchanged)
+
+Run later on every other round-5 writer session in `benchmark/claims_r5/audit_primary/SESSIONS.json` (merged into out/, or not merged yet and copied to out_pending/). Since the s15 AUDIT PRIMARY CORRECTED line, PRIMARY is the corrected office audit (`benchmark/claims_r5/audit_primary/`); the tables above call the as-run flag PRIMARY, which is now the AS-RUN reading. Slot filling under all three readings: `benchmark/claims_r5/SLOTS.md`.
+
+| session | repository | slot | orig/rerun | where | PRIMARY (corrected) | SECONDARY | FAIL accesses by class | UNRESOLVED |
+|---|---|---|---|---|---|---|---|---|
+| w0787 | sintefmath/Jutul.jl | w2 | orig | out/ | PASS | PASS | - | 0 |
+| w0794 | mberto79/XCALibre.jl | w1 | orig | out_pending/ | PASS | FAIL | own /tmp scratch: 2 | 0 |
+| w0795 | mberto79/XCALibre.jl | w2 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0796 | stfc/PSyclone | w1 | orig | out/ | PASS | PASS | - | 0 |
+| w0797 | stfc/PSyclone | w2 | orig | out/ | PASS | PASS | - | 0 |
+| w0798 | simpeg/simpeg | w1 | orig | out/ | PASS | PASS | - | 0 |
+| w0799 | simpeg/simpeg | w2 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0800 | simpeg/discretize | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0801 | simpeg/discretize | w2 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0803 | mberto79/XCALibre.jl | w1 | rerun | out_pending/ | PASS | PASS | - | 0 |
+| w0804 | mberto79/XCALibre.jl | w2 | rerun | out_pending/ | PASS | FAIL | own /tmp scratch: 2 | 0 |
+| w0805 | code-saturne/code_saturne | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0806 | code-saturne/code_saturne | w2 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0807 | SciML/FiniteVolumeMethod.jl | w1 | orig | out/ | PASS | PASS | - | 0 |
+| w0808 | SciML/FiniteVolumeMethod.jl | w2 | orig | out/ | PASS | PASS | - | 0 |
+| w0809 | WIAS-PDELib/VoronoiFVM.jl | w1 | orig | out/ | PASS | FAIL | other path: 1 | 0 |
+| w0810 | WIAS-PDELib/VoronoiFVM.jl | w2 | orig | out/ | PASS | PASS | - | 0 |
+| w0811 | FiniteVolumeTransportPhenomena/JFVTool.jl | w1 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
+| w0812 | FiniteVolumeTransportPhenomena/JFVTool.jl | w2 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
+| w0814 | conservation-laws/ryujin | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0815 | conservation-laws/ryujin | w2 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0816 | cselab/aphros | w1 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
+| w0817 | cselab/aphros | w2 | orig | out_pending/ | PASS | FAIL | other path: 2 | 0 |
+| w0818 | devsim/devsim | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0819 | devsim/devsim | w2 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
+| w0820 | flexi-framework/flexi | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0821 | flexi-framework/flexi | w2 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0822 | fppimenta/rheoTool | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0823 | fppimenta/rheoTool | w2 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0824 | INSIGNEO/openBF | w1 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
+| w0825 | INSIGNEO/openBF | w2 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
+| w0826 | ITHACA-FV/ITHACA-FV | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0827 | ITHACA-FV/ITHACA-FV | w2 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0828 | jacobwilliams/Fortran-Astrodynamics-Toolkit | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0829 | jacobwilliams/Fortran-Astrodynamics-Toolkit | w2 | orig | out_pending/ | PASS | FAIL | other path: 1 | 0 |
+| w0830 | mdolab/adflow | w1 | orig | out_pending/ | PASS | PASS | - | 0 |
+| w0831 | mdolab/adflow | w2 | orig | out_pending/ | PASS | FAIL | other path: 1; own /tmp scratch: 2 | 0 |
+| w0832 | vavrines/Kinetic.jl | w1 | orig | out_pending/ | PASS | FAIL | other path: 2 | 0 |
+| w0833 | vavrines/Kinetic.jl | w2 | orig | out_pending/ | PASS | FAIL | other path: 2 | 0 |
+
+Every 'other path' FAIL among the added sessions is `/dev/null` as a redirection target, as before.

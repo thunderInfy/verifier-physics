@@ -1,0 +1,48 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/stfc__PSyclone",
+   "path_resolved": "/work/benchmark/claims_r5/docs/stfc__PSyclone",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0796",
+ "log_sha256": "108274abea0a9011bcb7823f3d4ec1848f01b533ab45decce8b113af651ff644",
+ "records": [
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone",
+    "pattern": "(?i)runge|time.?step|timestep|multistep|euler|leapfrog|IMEX"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "command": "echo '[]' > /work/claims.json; cat /work/claims.json"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

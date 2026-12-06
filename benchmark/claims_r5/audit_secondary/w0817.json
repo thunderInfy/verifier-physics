@@ -1,0 +1,151 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/cselab__aphros",
+   "path_resolved": "/work/benchmark/claims_r5/docs/cselab__aphros",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/cselab__aphros/doc/sphinx/src/convdiff.rst",
+   "path_resolved": "/work/benchmark/claims_r5/docs/cselab__aphros/doc/sphinx/src/convdiff.rst",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/cselab__aphros/doc/sphinx/src/fluid.rst",
+   "path_resolved": "/work/benchmark/claims_r5/docs/cselab__aphros/doc/sphinx/src/fluid.rst",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/cselab__aphros/doc/sphinx/src/log/log.rst",
+   "path_resolved": "/work/benchmark/claims_r5/docs/cselab__aphros/doc/sphinx/src/log/log.rst",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/benchmark/claims_r5/docs/cselab__aphros/MANIFEST.json",
+   "path_resolved": "/work/benchmark/claims_r5/docs/cselab__aphros/MANIFEST.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 5,
+   "path_raw": "/dev/null",
+   "path_resolved": "/dev/null",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 6,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 7,
+   "path_raw": "/dev/null",
+   "path_resolved": "/dev/null",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 7,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0817",
+ "log_sha256": "b9ee84b564c9cf2aaeb1a09c3bfc0e2458eed1714689c54f682cf0038fbace0d",
+ "records": [
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/cselab__aphros",
+    "pattern": "(?i)time.?step|runge|euler|crank|adams|bdf|explicit|implicit|order|predictor|corrector|time integ"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/cselab__aphros/doc/sphinx/src/convdiff.rst"
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/cselab__aphros/doc/sphinx/src/fluid.rst"
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/cselab__aphros/doc/sphinx/src/log/log.rst",
+    "limit": 40,
+    "offset": 220
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "command": "grep -m1 '\"repo\"' /work/benchmark/claims_r5/docs/cselab__aphros/MANIFEST.json"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cat > /work/claims.json <<'EOF'\n[\n {\"repo\":\"cselab/aphros\",\"function\":\"ConvDiffVectImp\",\"scheme\":null,\n  \"tableau_source\":{\"kind\":\"in_docs\",\"text\":\"doc/sphinx/src/convdiff.rst, Implicit solver section, discrete equation lines 92-99\"},\n  \"order\":null,\"contract\":\"unstated\",\"eltype\":\"unstated\",\"time_dependence\":\"unstated\",\"method_class\":\"implicit\",\n  \"doc_evidence\":[\n   {\"file\":\"doc/sphinx/src/convdiff.rst\",\"lines\":[89,90],\"quote\":\"Class ``ConvDiffVectImp`` implements an implicit solver corresponding to the discrete equation\",\"fields\":[\"function\",\"method_class\",\"tableau_source\"]}\n  ]},\n {\"repo\":\"cselab/aphros\",\"function\":\"ConvDiffVectExp\",\"scheme\":null,\n  \"tableau_source\":{\"kind\":\"in_docs\",\"text\":\"doc/sphinx/src/convdiff.rst, Explicit solver section, discrete equation lines 145-152\"},\n  \"order\":null,\"contract\":\"unstated\",\"eltype\":\"unstated\",\"time_dependence\":\"unstated\",\"method_class\":\"other\",\n  \"doc_evidence\":[\n   {\"file\":\"doc/sphinx/src/convdiff.rst\",\"lines\":[142,143],\"quote\":\"Class ``ConvDiffVectExp`` implements an explicit solver corresponding to the discrete equation\",\"fields\":[\"function\",\"method_class\",\"tableau_source\"]}\n  ]},\n {\"repo\":\"cselab/aphros\",\"function\":\"Proj\",\"scheme\":\"Chorin's projection\",\n  \"tableau_source\":{\"kind\":\"unstated\",\"text\":null},\n  \"order\":null,\"contract\":\"unstated\",\"eltype\":\"unstated\",\"time_dependence\":\"unstated\",\"method_class\":\"other\",\n  \"doc_evidence\":[\n   {\"file\":\"doc/sphinx/src/fluid.rst\",\"lines\":[88,88],\"quote\":\"Class ``Proj`` implements the solver using Chorin's projection.\",\"fields\":[\"function\",\"scheme\",\"method_class\"]}\n  ]}\n]\nEOF\npython3 -m json.tool /work/claims.json >/dev/null && echo ok"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "[\n {\"repo\":\"cselab/aphros\",\"function\":\"ConvDiffVectImp\",\"scheme\":null,\n  \"tableau_source\":{\"kind\":\"in_docs\",\"text\":\"doc/sphinx/src/convdiff.rst, Implicit solver section, discrete equation lines 92-99\"},\n  \"order\":null,\"contract\":\"unstated\",\"eltype\":\"unstated\",\"time_dependence\":\"unstated\",\"method_class\":\"implicit\",\n  \"doc_evidence\":[\n   {\"file\":\"doc/sphinx/src/convdiff.rst\",\"lines\":[89,90],\"quote\":\"Class ``ConvDiffVectImp`` implements an implicit solver corresponding to the discrete equation\",\"fields\":[\"function\",\"method_class\",\"tableau_source\"]}\n  ]},\n {\"repo\":\"cselab/aphros\",\"function\":\"ConvDiffVectExp\",\"scheme\":null,\n  \"tableau_source\":{\"kind\":\"in_docs\",\"text\":\"doc/sphinx/src/convdiff.rst, Explicit solver section, discrete equation lines 145-152\"},\n  \"order\":null,\"contract\":\"unstated\",\"eltype\":\"unstated\",\"time_dependence\":\"unstated\",\"method_class\":\"other\",\n  \"doc_evidence\":[\n   {\"file\":\"doc/sphinx/src/convdiff.rst\",\"lines\":[142,143],\"quote\":\"Class ``ConvDiffVectExp`` implements an explicit solver corresponding to the discrete equation\",\"fields\":[\"function\",\"method_class\",\"tableau_source\"]}\n  ]},\n {\"repo\":\"cselab/aphros\",\"function\":\"Proj\",\"scheme\":\"Chorin's projection\",\n  \"tableau_source\":{\"kind\":\"unstated\",\"text\":null},\n  \"order\":null,\"contract\":\"unstated\",\"eltype\":\"unstated\",\"time_dependence\":\"unstated\",\"method_class\":\"other\",\n  \"doc_evidence\":[\n   {\"file\":\"doc/sphinx/src/fluid.rst\",\"lines\":[88,88],\"quote\":\"Class ``Proj`` implements the solver using Chorin's projection.\",\"fields\":[\"function\",\"scheme\",\"method_class\"]}\n  ]}\n]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "python3 -I -m json.tool /work/claims.json >/dev/null && echo ok"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}

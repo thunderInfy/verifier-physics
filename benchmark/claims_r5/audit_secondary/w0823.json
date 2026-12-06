@@ -1,0 +1,46 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/fppimenta__rheoTool",
+   "path_resolved": "/work/benchmark/claims_r5/docs/fppimenta__rheoTool",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0823",
+ "log_sha256": "7af60aeb606a25fc551ec1208f977060aa1b8034a11c487a00f1a9bd0e1ab37d",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/fppimenta__rheoTool; cat MANIFEST.json; cat -n README.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "echo '[]' > /work/claims.json; cat /work/claims.json"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

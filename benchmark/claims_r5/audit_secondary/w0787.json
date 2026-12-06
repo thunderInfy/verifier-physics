@@ -1,0 +1,122 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src/usage.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src/usage.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/MANIFEST.json",
+   "path_resolved": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/MANIFEST.json",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/MANIFEST.json",
+   "path_resolved": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/MANIFEST.json",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 6,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  }
+ ],
+ "id": "w0787",
+ "log_sha256": "bd573c01c89d6bf9190d7f326e6c67a63e723dd6c3e738d06bd9d3e95775ac56",
+ "records": [
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+    "pattern": "(?i)backward euler|implicit euler|fully.implicit|time.?discreti|runge|BDF|crank"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "glob": "!MANIFEST.json",
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+    "pattern": "(?i)implicit|euler|time.?step|timestep"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "glob": "!MANIFEST.json",
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+    "pattern": "(?i)explicit|theta|accumulation|discretization in time|temporal"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src/usage.md",
+    "limit": 30,
+    "offset": 236
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/MANIFEST.json",
+    "limit": 5
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/MANIFEST.json",
+    "pattern": "\"repo\""
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "content": "[\n  {\n    \"repo\": \"sintefmath/Jutul.jl\",\n    \"function\": \"simulate\",\n    \"scheme\": null,\n    \"tableau_source\": {\"kind\": \"unstated\", \"text\": null},\n    \"order\": null,\n    \"contract\": \"unstated\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"implicit\",\n    \"doc_evidence\": [\n      {\"file\": \"README.md\",\n       \"lines\": [10, 10],\n       \"quote\": \"Experimental Julia framework for fully differentiable multiphysics simulators based on implicit finite-volume methods with automatic differentiation.\",\n       \"fields\": [\"method_class\"]},\n      {\"file\": \"docs/src/usage.md\",\n       \"lines\": [255, 256],\n       \"quote\": \"`timesteps`: Vector of desired report steps. The simulator will perform time integration until `sum(timesteps)`.\",\n       \"fields\": [\"function\"]}\n    ]\n  }\n]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

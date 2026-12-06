@@ -1,0 +1,76 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/devsim__devsim",
+   "path_resolved": "/work/benchmark/claims_r5/docs/devsim__devsim",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 0,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/devsim__devsim",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/devsim__devsim",
+   "path_resolved": "/work/benchmark/claims_r5/docs/devsim__devsim",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/devsim__devsim",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0818",
+ "log_sha256": "0b7a87e405627bd38f249f1378c67652b46ccc238399ce715545df275e8dd2fd",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/devsim__devsim; cat MANIFEST.json; wc -l README.md _docstrings/*/*/*/*/*.md _docstrings/dist/*/*.md; grep -rniE \"time|transient|BDF|trapez|euler|integrat|step\" --include=*.md . | head -60"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/devsim__devsim; cat README.md _docstrings/lib/devsim/python_packages/simple_physics.py.md _docstrings/lib/devsim/python_packages/ramp.py.md; grep -rniE \"time|transient|BDF|trapez|euler|integrat|tdr\" . | grep -v MANIFEST"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "echo '[]' > /work/claims.json; cat /work/claims.json"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

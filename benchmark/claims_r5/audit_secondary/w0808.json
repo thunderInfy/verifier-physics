@@ -1,0 +1,90 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 0,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0808",
+ "log_sha256": "8760b0933a653e6e9c74844370f5219f18ac6f69f0956a6c734ec2ac2e1bc06c",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl; cat MANIFEST.json | head -5; grep -rnoiE \".{0,80}(TRBDF2|Tsit5|Rodas|FBDF|KenCarp|CVODE|Runge|time.?step|implicit|explicit|Euler|alg\\b|solve\\().{0,80}\" --include=*.md . | grep -v \"^./docs/src/tutorials\" | head -60"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl; grep '\"repo\"' MANIFEST.json; grep -rnoiE \".{0,80}(TRBDF2|Tsit5|Rodas|FBDF|KenCarp|CVODE|Runge|time.?step|implicit|explicit|Euler|solve\\().{0,80}\" . | grep -v \"tutorials/\" | head -60"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl; sed -n 20,75p _docstrings/src/solve.jl.md; grep -rn \"using \" docs/src | grep -iE \"OrdinaryDiffEq|Sundials|DifferentialEq\" | head; grep -rniE \"Euler|time.?step|Runge|method of lines\" docs/src/math.md docs/src/index.md README.md docs/src/interface.md | head"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "echo '[]' > /work/claims.json; cat /work/claims.json"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

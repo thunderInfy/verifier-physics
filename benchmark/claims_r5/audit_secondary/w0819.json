@@ -1,0 +1,84 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/devsim__devsim",
+   "path_resolved": "/work/benchmark/claims_r5/docs/devsim__devsim",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 0,
+   "path_raw": "/dev/null",
+   "path_resolved": "/dev/null",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 0,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/devsim__devsim",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/devsim__devsim",
+   "path_resolved": "/work/benchmark/claims_r5/docs/devsim__devsim",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/devsim__devsim",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0819",
+ "log_sha256": "9579fad72a99fd33bd27b4540a82cb5cb4f3634922c5831bc8be86b04b49761e",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/devsim__devsim; cat MANIFEST.json; wc -l README.md _docstrings/*/*/*/*.md _docstrings/*/*/*.md 2>/dev/null; grep -rniE \"transient|time|bdf|euler|trapezoid|tr-bdf|runge|step\" --include=*.md . | head -60"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/devsim__devsim; grep -rniE \"transient|time|bdf|euler|trapezoid|runge|step|ode\" . | grep -v MANIFEST; cat README.md _docstrings/lib/devsim/python_packages/simple_physics.py.md _docstrings/lib/devsim/python_packages/ramp.py.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "echo '[]' > /work/claims.json; cat /work/claims.json"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}

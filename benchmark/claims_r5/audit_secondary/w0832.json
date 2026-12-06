@@ -1,0 +1,135 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 0,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/dev/null",
+   "path_resolved": "/dev/null",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 5,
+   "path_raw": "/dev/null",
+   "path_resolved": "/dev/null",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0832",
+ "log_sha256": "039a31ddf57474eb21c6e08cb05602e79a3060edb32c44ecc387180e9774fe43",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/vavrines__Kinetic.jl; cat MANIFEST.json | head -5; grep -rniE \"runge|kutta|euler|implicit|explicit|imex|order|step!|timestep|time integr|multistep|adams|bdf|rk[0-9]\" --include=*.md . | grep -v MANIFEST | head -80"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/vavrines__Kinetic.jl; grep '\"repo\"' MANIFEST.json; grep -rniE \"runge|kutta|euler|implicit|explicit|imex|order|step|time integr|multistep|adams|bdf|rk[0-9]\" . | grep -v MANIFEST | head -100"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/vavrines__Kinetic.jl; cat -n docs/src/api_step.md docs/src/solver_update.md; sed -n 190,215p docs/src/eg_cavity.md; cat -n docs/src/solver.md | head -20; grep -n \"Tsit5\\|using\\|import\" docs/src/kitml2.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cat > /work/claims.json <<'EOF'\n[\n  {\n    \"repo\": \"vavrines/Kinetic.jl\",\n    \"function\": \"step!\",\n    \"scheme\": null,\n    \"tableau_source\": {\"kind\": \"unstated\", \"text\": null},\n    \"order\": null,\n    \"contract\": \"unstated\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"imex\",\n    \"doc_evidence\": [\n      {\"file\": \"docs/src/api_step.md\",\n       \"lines\": [1, 6],\n       \"quote\": \"Implicit-explicit step function\",\n       \"fields\": [\"function\", \"method_class\"]},\n      {\"file\": \"docs/src/solver_update.md\",\n       \"lines\": [21, 21],\n       \"quote\": \"The current solver adopts implicit-explicit (IMEX) uniformly.\",\n       \"fields\": [\"method_class\"]},\n      {\"file\": \"docs/src/eg_cavity.md\",\n       \"lines\": [202, 202],\n       \"quote\": \"KitBase.step!(\",\n       \"fields\": [\"function\"]}\n    ]\n  }\n]\nEOF\npython3 -m json.tool /work/claims.json >/dev/null && echo ok"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "[\n  {\n    \"repo\": \"vavrines/Kinetic.jl\",\n    \"function\": \"step!\",\n    \"scheme\": null,\n    \"tableau_source\": {\"kind\": \"unstated\", \"text\": null},\n    \"order\": null,\n    \"contract\": \"unstated\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"imex\",\n    \"doc_evidence\": [\n      {\"file\": \"docs/src/api_step.md\",\n       \"lines\": [1, 6],\n       \"quote\": \"Implicit-explicit step function\",\n       \"fields\": [\"function\", \"method_class\"]},\n      {\"file\": \"docs/src/solver_update.md\",\n       \"lines\": [21, 21],\n       \"quote\": \"The current solver adopts implicit-explicit (IMEX) uniformly.\",\n       \"fields\": [\"method_class\"]},\n      {\"file\": \"docs/src/eg_cavity.md\",\n       \"lines\": [202, 202],\n       \"quote\": \"KitBase.step!(\",\n       \"fields\": [\"function\"]}\n    ]\n  }\n]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "python3 -I -m json.tool /work/claims.json >/dev/null && echo ok"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}

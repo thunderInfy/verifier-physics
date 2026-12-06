@@ -1,0 +1,197 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 0,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/dev/null",
+   "path_resolved": "/dev/null",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Edit",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 6,
+   "path_raw": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 7,
+   "path_raw": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 8,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Edit",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 9,
+   "path_raw": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  }
+ ],
+ "id": "w0809",
+ "log_sha256": "25297f472d804feec65a2e08be13e75b494fedb085fe8e94db49b135799fcbcc",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl; cat MANIFEST.json | head -5; grep -rn -i \"euler\\|theta\\|implicit\\|BDF\\|Rosenbrock\\|DifferentialEquations\\|time step\\|tstep\" --include=*.md . | grep -v changes.md | head -80"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl; grep -m3 repo MANIFEST.json; grep -rn -i \"euler\\|theta\\|implicit\\|BDF\\|Rosenbrock\\|DifferentialEquations\\|time step\\|tstep\\|\u0394t\" . | grep -v changes.md | grep -v MANIFEST | head -80"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl; sed -n 1,12p docs/src/solver.md; sed -n 25,75p docs/src/solver.md; sed -n 105,125p docs/src/method.md; sed -n 1,20p _docstrings/src/vfvm_solver.jl.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl; cat > /work/claims.json <<'EOF'\n[\n  {\n    \"repo\": \"WIAS-PDELib/VoronoiFVM.jl\",\n    \"function\": \"solve\",\n    \"scheme\": \"implicit Euler\",\n    \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"docs/src/method.md lines 109-112 (semidiscretization in time for implicit Euler)\"},\n    \"order\": null,\n    \"contract\": \"STATE\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"implicit\",\n    \"doc_evidence\": [\n      {\"file\": \"docs/src/solver.md\", \"lines\": [54, 56],\n       \"quote\": \"__Implicit Euler transient solver__: Invoked if `times` kwarg is given. Use implicit Euler method + damped Newton's method to solve time dependent problem.\",\n       \"fields\": [\"function\", \"scheme\", \"method_class\"]},\n      {\"file\": \"docs/src/solver.md\", \"lines\": [69, 72],\n       \"quote\": \"Solve one time step of the implicit Euler method. - `time` (default: `0`): Set time value. - `tstep`: time step Returns a [`DenseSolutionArray`](@ref) or [`SparseSolutionArray`](@ref)\",\n       \"fields\": [\"contract\", \"scheme\"]},\n      {\"file\": \"docs/src/method.md\", \"lines\": [109, 112],\n       \"quote\": \"Semidiscretization in time (for implicit Euler) leads to\",\n       \"fields\": [\"tableau_source\", \"scheme\"]},\n      {\"file\": \"docs/src/method.md\", \"lines\": [121, 121],\n       \"quote\": \"The implicit Euler method is the default solver for time dependent problems.\",\n       \"fields\": [\"scheme\", \"method_class\"]}\n    ]\n  }\n]\nEOF\npython3 -m json.tool /work/claims.json >/dev/null && echo ok"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "[\n  {\n    \"repo\": \"WIAS-PDELib/VoronoiFVM.jl\",\n    \"function\": \"solve\",\n    \"scheme\": \"implicit Euler\",\n    \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"docs/src/method.md lines 109-112 (semidiscretization in time for implicit Euler)\"},\n    \"order\": null,\n    \"contract\": \"STATE\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"implicit\",\n    \"doc_evidence\": [\n      {\"file\": \"docs/src/solver.md\", \"lines\": [54, 56],\n       \"quote\": \"__Implicit Euler transient solver__: Invoked if `times` kwarg is given. Use implicit Euler method + damped Newton's method to solve time dependent problem.\",\n       \"fields\": [\"function\", \"scheme\", \"method_class\"]},\n      {\"file\": \"docs/src/solver.md\", \"lines\": [69, 72],\n       \"quote\": \"Solve one time step of the implicit Euler method. - `time` (default: `0`): Set time value. - `tstep`: time step Returns a [`DenseSolutionArray`](@ref) or [`SparseSolutionArray`](@ref)\",\n       \"fields\": [\"contract\", \"scheme\"]},\n      {\"file\": \"docs/src/method.md\", \"lines\": [109, 112],\n       \"quote\": \"Semidiscretization in time (for implicit Euler) leads to\",\n       \"fields\": [\"tableau_source\", \"scheme\"]},\n      {\"file\": \"docs/src/method.md\", \"lines\": [121, 121],\n       \"quote\": \"The implicit Euler method is the default solver for time dependent problems.\",\n       \"fields\": [\"scheme\", \"method_class\"]}\n    ]\n  }\n]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "file_path": "/work/claims.json",
+    "new_string": "    \"doc_evidence\": [\n      {\"file\": \"docs/src/solver.md\", \"lines\": [17, 19],\n       \"quote\": \"solve(system; kwargs...) Built-in solution method for [`VoronoiFVM.System`](@ref).\",\n       \"fields\": [\"function\"]},\n",
+    "old_string": "    \"doc_evidence\": [\n",
+    "replace_all": false
+   },
+   "name": "Edit"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl; python3 -I -c '\nimport json,re\nn=lambda s:re.sub(r\"\\s+\",\"\",s)\nfor c in json.load(open(\"/work/claims.json\")):\n  for e in c[\"doc_evidence\"]:\n    L=open(e[\"file\"]).read().split(\"\\n\")\n    a,b=e[\"lines\"]; print(n(e[\"quote\"]) in n(\"\".join(L[a-1:b])), e[\"lines\"])\n'"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl; grep -n \"solve(system; kwargs\" docs/src/solver.md; grep -n \"Built-in solution method\" docs/src/solver.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "file_path": "/work/claims.json",
+    "new_string": "\"lines\": [29, 31],",
+    "old_string": "\"lines\": [17, 19],",
+    "replace_all": false
+   },
+   "name": "Edit"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl; python3 -I -c '\nimport json,re\nn=lambda s:re.sub(r\"\\s+\",\"\",s)\nfor c in json.load(open(\"/work/claims.json\")):\n  for e in c[\"doc_evidence\"]:\n    L=open(e[\"file\"]).read().split(\"\\n\")\n    a,b=e[\"lines\"]; print(n(e[\"quote\"]) in n(\"\".join(L[a-1:b])), len(e[\"quote\"]))\n'"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}

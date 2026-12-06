@@ -1,0 +1,117 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/flexi-framework__flexi",
+   "path_resolved": "/work/benchmark/claims_r5/docs/flexi-framework__flexi",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/02_codeoverview.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/02_codeoverview.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/A1_parameter.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/A1_parameter.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/03_workflow.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/03_workflow.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/benchmark/claims_r5/docs/flexi-framework__flexi/MANIFEST.json",
+   "path_resolved": "/work/benchmark/claims_r5/docs/flexi-framework__flexi/MANIFEST.json",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 6,
+   "path_raw": "/work/gen.py",
+   "path_resolved": "/work/gen.py",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  }
+ ],
+ "id": "w0821",
+ "log_sha256": "5ca489d0cd7ca04ad97b40bae3094c49b2cd9030f64d98802cb38e25e5c28a25",
+ "records": [
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/flexi-framework__flexi",
+    "pattern": "(?i)runge|TimeDiscMethod|carpenter|niegemann|toulorge|ketcheson|low.storage|RK[0-9]|implicit|time integ|time disc"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/02_codeoverview.md",
+    "limit": 15,
+    "offset": 18
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/A1_parameter.md",
+    "limit": 70,
+    "offset": 485
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/03_workflow.md",
+    "limit": 8,
+    "offset": 100
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "command": "python3 - <<'EOF'\nimport json\nP=\"docs/documentation/A1_parameter.md\"; W=\"docs/documentation/03_workflow.md\"\nrepo=json.load(open(\"benchmark/claims_r5/docs/flexi-framework__flexi/MANIFEST.json\"))[\"repo\"]\nnames=\"standardrk3-3, carpenterrk4-5, niegemannrk4-14, toulorgerk4-8c, toulorgerk3-7c, toulorgerk4-8f, ketchesonrk4-20, ketchesonrk4-18, eulerimplicit, cranknicolson2-2, esdirk2-3, esdirk3-4, esdirk4-6\".split(\", \")\nexplicit=names[:8]\nout=[]\nfor n in names:\n    ev=[{\"file\":P,\"lines\":[497,499],\"quote\":\"TimeDiscMethod\",\"fields\":[\"function\"]},\n        {\"file\":P,\"lines\":[499,499],\"quote\":n,\"fields\":[\"scheme\"]}]\n    c=dict(repo=repo,function=\"TimeDiscMethod\",scheme=n,tableau_source={\"kind\":\"unstated\",\"text\":None},\n           order=None,contract=\"unstated\",eltype=\"unstated\",time_dependence=\"unstated\",method_class=\"other\",doc_evidence=ev)\n    if n in explicit:\n        c[\"method_class\"]=\"explicit_rk\"\n        ev.append({\"file\":W,\"lines\":[104,104],\"quote\":\"Various explicit Runge-Kutta variants are available and listed in section {ref}`sec:parameter_file`.\",\"fields\":[\"method_class\"]})\n    elif n==\"eulerimplicit\":\n        c[\"method_class\"]=\"implicit\"; ev[1][\"fields\"].append(\"method_class\")\n    else:\n        ev.append({\"file\":P,\"lines\":[499,499],\"quote\":\"Specifies the type of time-discretization to be used\",\"fields\":[\"method_class\"]})\n    if n==\"carpenterrk4-5\":\n        c[\"method_class\"]=\"low_storage_rk\"; c[\"order\"]=4\n        c[\"tableau_source\"]={\"kind\":\"cited\",\"text\":\"Carpenter1994\"}\n        ev[-1][\"fields\"]=[]\n        ev.pop()\n        ev.append({\"file\":W,\"lines\":[104,104],\"quote\":\"By default, the low-storage fourth order Runge-Kutta scheme by {cite}`Carpenter1994` is employed.\",\"fields\":[\"order\",\"tableau_source\",\"method_class\"]})\n        ev.append({\"file\":P,\"lines\":[497,499],\"quote\":\"CarpenterRK4-5\",\"fields\":[\"scheme\"]})\n    out.append(c)\njson.dump(out,open(\"claims.json\",\"w\"),indent=1)\nprint(len(out))\nEOF"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/flexi-framework__flexi/MANIFEST.json",
+    "pattern": "\"repo\""
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "content": "import json\nP = \"docs/documentation/A1_parameter.md\"\nW = \"docs/documentation/03_workflow.md\"\nrepo = \"flexi-framework/flexi\"\nnames = (\"standardrk3-3, carpenterrk4-5, niegemannrk4-14, toulorgerk4-8c, toulorgerk3-7c, \"\n         \"toulorgerk4-8f, ketchesonrk4-20, ketchesonrk4-18, eulerimplicit, cranknicolson2-2, \"\n         \"esdirk2-3, esdirk3-4, esdirk4-6\").split(\", \")\nexplicit = names[:8]\nout = []\nfor n in names:\n    ev = [{\"file\": P, \"lines\": [497, 497], \"quote\": \"TimeDiscMethod\", \"fields\": [\"function\"]}]\n    c = dict(repo=repo, function=\"TimeDiscMethod\", scheme=n,\n             tableau_source={\"kind\": \"unstated\", \"text\": None},\n             order=None, contract=\"unstated\", eltype=\"unstated\",\n             time_dependence=\"unstated\", method_class=\"other\", doc_evidence=ev)\n    if n == \"carpenterrk4-5\":\n        c[\"scheme\"] = \"CarpenterRK4-5\"\n        c[\"method_class\"] = \"low_storage_rk\"\n        c[\"order\"] = 4\n        c[\"tableau_source\"] = {\"kind\": \"cited\", \"text\": \"Carpenter1994\"}\n        ev.append({\"file\": P, \"lines\": [497, 498], \"quote\": \"CarpenterRK4-5\", \"fields\": [\"scheme\"]})\n        ev.append({\"file\": W, \"lines\": [104, 104],\n                   \"quote\": \"By default, the low-storage fourth order Runge-Kutta scheme by {cite}`Carpenter1994` is employed.\",\n                   \"fields\": [\"order\", \"tableau_source\", \"method_class\"]})\n    else:\n        ev.append({\"file\": P, \"lines\": [499, 499], \"quote\": n, \"fields\": [\"scheme\"]})\n        if n in explicit:\n            c[\"method_class\"] = \"explicit_rk\"\n            ev.append({\"file\": W, \"lines\": [104, 104],\n                       \"quote\": \"Various explicit Runge-Kutta variants are available and listed in section {ref}`sec:parameter_file`.\",\n                       \"fields\": [\"method_class\"]})\n        elif n == \"eulerimplicit\":\n            c[\"method_class\"] = \"implicit\"\n            ev[-1][\"fields\"].append(\"method_class\")\n        else:\n            ev.append({\"file\": P, \"lines\": [499, 499],\n                       \"quote\": \"Specifies the type of time-discretization to be used\",\n                       \"fields\": [\"method_class\"]})\n    out.append(c)\njson.dump(out, open(\"/work/claims.json\", \"w\"), indent=1)\nprint(len(out))\n",
+    "file_path": "/work/gen.py"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "python3 -I gen.py && rm gen.py"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

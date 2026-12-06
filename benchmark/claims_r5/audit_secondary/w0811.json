@@ -1,0 +1,83 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/dev/null",
+   "path_resolved": "/dev/null",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  }
+ ],
+ "id": "w0811",
+ "log_sha256": "735dac32299038409168601e3d224081ce81f9a03859fee700e1248912de465f",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl; cat MANIFEST.json; wc -l README.md _docstrings/src/*; grep -n -i -E \"time|transient|euler|implicit|explicit|step|dt\" README.md _docstrings/src/*"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl; cat -n README.md | sed -n 1,165p; cat -n _docstrings/src/solveVisualizePDE.jl.md _docstrings/src/tools.jl.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cat > /work/claims.json <<'EOF'\n[\n  {\n    \"repo\": \"FiniteVolumeTransportPhenomena/JFVTool.jl\",\n    \"function\": \"transientTerm\",\n    \"scheme\": null,\n    \"tableau_source\": {\"kind\": \"unstated\", \"text\": null},\n    \"order\": null,\n    \"contract\": \"unstated\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"other\",\n    \"doc_evidence\": [\n      {\"file\": \"README.md\",\n       \"lines\": [122, 126],\n       \"quote\": \"M_t, RHS_t = transientTerm(c_old, dt, 1.0)\",\n       \"fields\": [\"function\", \"method_class\"]}\n    ]\n  }\n]\nEOF\npython3 -m json.tool /work/claims.json >/dev/null && echo ok"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "[\n  {\n    \"repo\": \"FiniteVolumeTransportPhenomena/JFVTool.jl\",\n    \"function\": \"transientTerm\",\n    \"scheme\": null,\n    \"tableau_source\": {\"kind\": \"unstated\", \"text\": null},\n    \"order\": null,\n    \"contract\": \"unstated\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"other\",\n    \"doc_evidence\": [\n      {\"file\": \"README.md\",\n       \"lines\": [122, 126],\n       \"quote\": \"M_t, RHS_t = transientTerm(c_old, dt, 1.0)\",\n       \"fields\": [\"function\", \"method_class\"]}\n    ]\n  }\n]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}

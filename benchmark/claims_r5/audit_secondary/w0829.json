@@ -1,0 +1,69 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/jacobwilliams__Fortran-Astrodynamics-Toolkit",
+   "path_resolved": "/work/benchmark/claims_r5/docs/jacobwilliams__Fortran-Astrodynamics-Toolkit",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/dev/null",
+   "path_resolved": "/dev/null",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  }
+ ],
+ "id": "w0829",
+ "log_sha256": "25ad74218b075e2a7be7dd7ece8ce9f471be4f8ea52aa9e6dabc15a1874936bb",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/jacobwilliams__Fortran-Astrodynamics-Toolkit; cat MANIFEST.json; cat -n README.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cat > /work/claims.json <<'EOF'\n[\n  {\n    \"repo\": \"jacobwilliams/Fortran-Astrodynamics-Toolkit\",\n    \"function\": null,\n    \"scheme\": \"Runge-Kutta\",\n    \"tableau_source\": {\"kind\": \"unstated\", \"text\": null},\n    \"order\": null,\n    \"contract\": \"unstated\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"other\",\n    \"doc_evidence\": [\n      {\"file\": \"README.md\",\n       \"lines\": [23, 24],\n       \"quote\": \"* ODE solvers (with event-finding) - [x] Runge-Kutta\",\n       \"fields\": [\"scheme\", \"method_class\"]}\n    ]\n  }\n]\nEOF\npython3 -m json.tool /work/claims.json >/dev/null && echo ok"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "[\n  {\n    \"repo\": \"jacobwilliams/Fortran-Astrodynamics-Toolkit\",\n    \"function\": null,\n    \"scheme\": \"Runge-Kutta\",\n    \"tableau_source\": {\"kind\": \"unstated\", \"text\": null},\n    \"order\": null,\n    \"contract\": \"unstated\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"other\",\n    \"doc_evidence\": [\n      {\"file\": \"README.md\",\n       \"lines\": [23, 24],\n       \"quote\": \"* ODE solvers (with event-finding) - [x] Runge-Kutta\",\n       \"fields\": [\"scheme\", \"method_class\"]}\n    ]\n  }\n]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}

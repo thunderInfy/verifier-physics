@@ -1,0 +1,41 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/stfc__PSyclone",
+   "path_resolved": "/work/benchmark/claims_r5/docs/stfc__PSyclone",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  }
+ ],
+ "id": "w0797",
+ "log_sha256": "d4e919db7c7cd7830145da496fcf1ba3fb5c8699917ba785e050168dd26824fa",
+ "records": [
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/stfc__PSyclone",
+    "pattern": "(?i)runge|time.?step|timestep|multistep|imex|euler|leapfrog|integrat"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "content": "[]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

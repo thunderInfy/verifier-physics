@@ -1,0 +1,121 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/mdolab__adflow",
+   "path_resolved": "/work/benchmark/claims_r5/docs/mdolab__adflow",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/mdolab__adflow",
+   "path_resolved": "/work/benchmark/claims_r5/docs/mdolab__adflow",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/mdolab__adflow",
+   "path_resolved": "/work/benchmark/claims_r5/docs/mdolab__adflow",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work",
+   "path_resolved": "/work",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/tmp/gen.py",
+   "path_resolved": "/tmp/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/tmp/gen.py",
+   "path_resolved": "/tmp/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 5,
+   "path_raw": "/dev/null",
+   "path_resolved": "/dev/null",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0831",
+ "log_sha256": "cc22d2e6785dd26e0a32207c9c425789b925cef343f114ad7a71ee195a96d5c0",
+ "records": [
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/mdolab__adflow",
+    "pattern": "(?i)runge|BDF|time ?integration|timeIntegration|backward diff|explicit|implicit|multistep|timeAccuracy|smoother|Crank|MD\\b|DADI"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/mdolab__adflow; cat doc/options.rst | head -50; sed -n 1690,1715p _docstrings/adflow/pyADflow.py.md; sed -n 25,50p doc/introduction.rst; sed -n 20,50p doc/solvers.rst; grep -n '\"repo\"' MANIFEST.json"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/mdolab__adflow; sed -n 56,90p doc/solvers.rst; sed -n 398,406p doc/solvers.rst; grep -n -i \"time.spectral\\|timespectral\\|unsteady\" -r doc README.md | head -30"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work; cat > /tmp/gen.py <<'EOF'\nimport json\nR=\"mdolab/adflow\"\ndef c(scheme,order,mc,ev,ts=None):\n    return {\"repo\":R,\"function\":None,\"scheme\":scheme,\"tableau_source\":{\"kind\":\"unstated\",\"text\":None},\n     \"order\":order,\"contract\":\"unstated\",\"eltype\":\"unstated\",\"time_dependence\":\"unstated\",\"method_class\":mc,\"doc_evidence\":ev}\nI=\"doc/introduction.rst\"; S=\"doc/solvers.rst\"\nbdfq=\"Unsteady time integration using second- or third-order (in time) backwards difference formulae (BDF)\"\nout=[\n c(\"BDF\",2,\"multistep\",[{\"file\":I,\"lines\":[37,37],\"quote\":bdfq,\"fields\":[\"scheme\",\"order\",\"method_class\"]}]),\n c(\"BDF\",3,\"multistep\",[{\"file\":I,\"lines\":[37,37],\"quote\":bdfq,\"fields\":[\"scheme\",\"order\",\"method_class\"]}]),\n c(\"time-spectral\",None,\"other\",[{\"file\":I,\"lines\":[37,37],\"quote\":\"or a time-spectral approach for time-periodic flows.\",\"fields\":[\"scheme\",\"method_class\"]}]),\n c(\"Runge--Kutta (RK)\",None,\"explicit_rk\",[\n   {\"file\":S,\"lines\":[27,27],\"quote\":\"This method uses either the Runge--Kutta (RK), or the Diagonalized Diagonally-Dominant Alternating Direction Implicit (D3ADI) algorithm as the smoother.\",\"fields\":[\"scheme\"]},\n   {\"file\":S,\"lines\":[47,47],\"quote\":\"The RK smoother is a fully explicit method\",\"fields\":[\"method_class\"]}]),\n c(\"D3ADI\",None,\"implicit\",[\n   {\"file\":S,\"lines\":[27,27],\"quote\":\"Diagonalized Diagonally-Dominant Alternating Direction Implicit (D3ADI) algorithm as the smoother.\",\"fields\":[\"scheme\"]},\n   {\"file\":S,\"lines\":[49,49],\"quote\":\"Even though the D3ADI smoother is an implicit method\",\"fields\":[\"method_class\"]}]),\n c(\"backward Euler\",None,\"implicit\",[\n   {\"file\":S,\"lines\":[83,84],\"quote\":\"The ANK solver uses the backward Euler method to iteratively solve the system of equations. As the method is fully implicit\",\"fields\":[\"scheme\",\"method_class\"]}]),\n]\njson.dump(out,open(\"/work/claims.json\",\"w\"),indent=1)\nEOF\npython3 -I /tmp/gen.py && python3 -c \"import json;print(len(json.load(open('/work/claims.json'))))\""
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "[\n {\"repo\": \"mdolab/adflow\", \"function\": null, \"scheme\": \"BDF\",\n  \"tableau_source\": {\"kind\": \"unstated\", \"text\": null}, \"order\": 2,\n  \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"multistep\",\n  \"doc_evidence\": [{\"file\": \"doc/introduction.rst\", \"lines\": [37, 37],\n    \"quote\": \"Unsteady time integration using second- or third-order (in time) backwards difference formulae (BDF)\",\n    \"fields\": [\"scheme\", \"order\", \"method_class\"]}]},\n {\"repo\": \"mdolab/adflow\", \"function\": null, \"scheme\": \"BDF\",\n  \"tableau_source\": {\"kind\": \"unstated\", \"text\": null}, \"order\": 3,\n  \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"multistep\",\n  \"doc_evidence\": [{\"file\": \"doc/introduction.rst\", \"lines\": [37, 37],\n    \"quote\": \"Unsteady time integration using second- or third-order (in time) backwards difference formulae (BDF)\",\n    \"fields\": [\"scheme\", \"order\", \"method_class\"]}]},\n {\"repo\": \"mdolab/adflow\", \"function\": null, \"scheme\": \"time-spectral\",\n  \"tableau_source\": {\"kind\": \"unstated\", \"text\": null}, \"order\": null,\n  \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"other\",\n  \"doc_evidence\": [{\"file\": \"doc/introduction.rst\", \"lines\": [37, 37],\n    \"quote\": \"or a time-spectral approach for time-periodic flows.\",\n    \"fields\": [\"scheme\", \"method_class\"]}]},\n {\"repo\": \"mdolab/adflow\", \"function\": null, \"scheme\": \"Runge--Kutta (RK)\",\n  \"tableau_source\": {\"kind\": \"unstated\", \"text\": null}, \"order\": null,\n  \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"explicit_rk\",\n  \"doc_evidence\": [\n   {\"file\": \"doc/solvers.rst\", \"lines\": [27, 27],\n    \"quote\": \"This method uses either the Runge--Kutta (RK), or the Diagonalized Diagonally-Dominant Alternating Direction Implicit (D3ADI) algorithm as the smoother.\",\n    \"fields\": [\"scheme\"]},\n   {\"file\": \"doc/solvers.rst\", \"lines\": [47, 47],\n    \"quote\": \"The RK smoother is a fully explicit method\",\n    \"fields\": [\"method_class\"]}]},\n {\"repo\": \"mdolab/adflow\", \"function\": null, \"scheme\": \"D3ADI\",\n  \"tableau_source\": {\"kind\": \"unstated\", \"text\": null}, \"order\": null,\n  \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"implicit\",\n  \"doc_evidence\": [\n   {\"file\": \"doc/solvers.rst\", \"lines\": [27, 27],\n    \"quote\": \"Diagonalized Diagonally-Dominant Alternating Direction Implicit (D3ADI) algorithm as the smoother.\",\n    \"fields\": [\"scheme\"]},\n   {\"file\": \"doc/solvers.rst\", \"lines\": [49, 49],\n    \"quote\": \"Even though the D3ADI smoother is an implicit method\",\n    \"fields\": [\"method_class\"]}]},\n {\"repo\": \"mdolab/adflow\", \"function\": null, \"scheme\": \"backward Euler\",\n  \"tableau_source\": {\"kind\": \"unstated\", \"text\": null}, \"order\": null,\n  \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\", \"method_class\": \"implicit\",\n  \"doc_evidence\": [\n   {\"file\": \"doc/solvers.rst\", \"lines\": [83, 84],\n    \"quote\": \"The ANK solver uses the backward Euler method to iteratively solve the system of equations. As the method is fully implicit\",\n    \"fields\": [\"scheme\", \"method_class\"]}]}\n]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "python3 -I -m json.tool /work/claims.json >/dev/null && echo ok"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}
