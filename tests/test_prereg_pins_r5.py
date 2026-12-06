@@ -1,0 +1,49 @@
+"""Round 5 PIN R5 ADAPTER TOOLING line (benchmark/ARTIFACT_PREREG.md): every file it names must hash, on the working
+tree, to the sha256 the line states. A later edit to a pinned file without a new dated line fails here."""
+import hashlib
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PREREG = ROOT / "benchmark" / "ARTIFACT_PREREG.md"
+PREFIX = "- 2026-12-06 PIN R5 ADAPTER TOOLING"
+ADAPTERS = "benchmark/adapters_r5/"
+EXPECTED = [ADAPTERS + f for f in (
+    "ADAPTER_WRITER_BRIEF.md", "REWRITE_BRIEF.md", "CONTRACT.md", "templates/adapter_template.py",
+    "templates/adapter_template.jl", "make_adapter_inputs.py", "pack_output.py", "EXCLUDED_CANDIDATES.json",
+    "SUBTREE_SIZES.json", "manifest_r5.py", "smoke.py", "smoke_run.py", "smoke_run.jl")] + [
+    "benchmark/claims_r5/report_r5.py", "benchmark/stepmap/harvest.py", "physverify/schemes/checks.py",
+    "physverify/__init__.py"]
+
+
+def _line() -> str:
+    lines = [ln for ln in PREREG.read_text(encoding="utf-8").splitlines() if ln.startswith(PREFIX)]
+    assert len(lines) == 1
+    return lines[0]
+
+
+def _pins() -> dict:
+    # '<file> sha256 <hex>' or '<file> sha256 <hex> (<note>)'; names under benchmark/ or physverify/ are repository
+    # paths, the rest are relative to benchmark/adapters_r5/
+    out = {}
+    for name, h in re.findall(r"(\S+) sha256 ([0-9a-f]{64})", _line()):
+        rel = name if name.startswith(("benchmark/", "physverify/")) else ADAPTERS + name
+        assert rel not in out, rel
+        out[rel] = h
+    return out
+
+
+def test_line_names_the_expected_files_and_a_main_commit():
+    assert list(_pins()) == EXPECTED
+    assert re.search(r"\. At main [0-9a-f]{7}: ADAPTER WRITER INPUTS", _line())
+    assert "<" not in _line().split(". At main ", 1)[1]          # no unfilled placeholder
+
+
+def test_line_comes_after_stage_a_inputs():
+    text = PREREG.read_text(encoding="utf-8")
+    assert text.index("- STAGE A INPUTS (2026-12-06):") < text.index(PREFIX)
+
+
+def test_pinned_files_match_tree():
+    for rel, h in _pins().items():
+        assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == h, rel
