@@ -1,0 +1,24 @@
+{
+ "adapter_file": "adapter.py",
+ "call_path": [
+  {"line": 1, "path": "halfheun/__init__.py", "what": "HalfStepHeun exported by the package"},
+  {"line": 5, "path": "halfheun/integrators.py", "what": "class HalfStepHeun(rhs, t0, u0, dt)"},
+  {"line": 14, "path": "halfheun/integrators.py", "what": "HalfStepHeun.step: one step, returns self.u"},
+  {"line": 15, "path": "halfheun/integrators.py", "what": "two_half_steps(t, u, dt, rhs) computes the new state"}
+ ],
+ "choices": [
+  {"cite": "halfheun/integrators.py:14", "value": "HalfStepHeun.step (halfheun/integrators.py:15)",
+   "what": "resolution", "why_not_forced": "solve() at halfheun/integrators.py:20 also advances the state, but loops over many steps; step() is the one-step entry of the named class"},
+  {"cite": null, "value": "SHAPE None (scalar state)", "what": "state shape",
+   "why_not_forced": "the code only adds and scales the state, so any shape works"}
+ ],
+ "contract": "state",
+ "function": "HalfStepHeun",
+ "language": "python",
+ "no_adapter_reason": null,
+ "notes": null,
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {"line": 15, "path": "halfheun/integrators.py"}
+}

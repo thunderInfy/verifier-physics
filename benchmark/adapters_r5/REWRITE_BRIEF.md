@@ -11,7 +11,8 @@ traceback to avoid the failure.
 
 ## Your inputs
 
-Your folder (`/work`) holds one input folder (`/work/<name>/`) with:
+Your folder (`/work`) holds one input folder, written `<inputs>` below: the folder under `/work` that
+contains `FUNCTION.txt` (Glob `**/FUNCTION.txt` finds it). It has:
 
 - `FUNCTION.txt`: a function string, an API name as some documentation writes it (an algorithm type, a solver
   call, a method name...). It is all you know about what to adapt.
@@ -45,7 +46,7 @@ There is nothing else: no tests, no earlier adapters, no claims, no network. Do 
      `/work/adapter.jl` and fill it in, following CONTRACT.md exactly.
 4. Write `/work/resolution.json` (schema in CONTRACT.md). Every non-forced choice goes in `choices`; say in
    `notes` what you changed in view of the traceback.
-5. Run `python3 -I /work/<name>/pack_output.py` from `/work`. It checks your record and writes
+5. Run `python3 -I <inputs>/pack_output.py` from `/work`. It checks your record and writes
    `/work/adapter_r5.json`, your one output. If it lists problems, fix them and run it again.
 
 ## Rules

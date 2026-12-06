@@ -1,0 +1,92 @@
+{
+ "dev": "DEV ONLY: dry run of the clean-room adapter writer on a fake repository",
+ "files": [
+  {
+   "bytes": 5153,
+   "path": "CONTRACT.md",
+   "sha256": "2d8359d753de9569bd21be3287bf397ffbe3893a9e2927790d3dd4897ae7a558"
+  },
+  {
+   "bytes": 12,
+   "path": "FUNCTION.txt",
+   "sha256": "f5810a55b60596c4e5570e792d9d38a32b05960042df67131655fd03837b23ca"
+  },
+  {
+   "bytes": 2632,
+   "path": "adapter_template.py",
+   "sha256": "bb25433dfc8aea1f12186e8fee7e57931e7785fa623eed5785e9b49da4dd9637"
+  },
+  {
+   "bytes": 9201,
+   "path": "pack_output.py",
+   "sha256": "9efc7e2ea7b8c3a641463df276c54d4c14d877f82ef0d66bcb743b26fcf1f66b"
+  },
+  {
+   "bytes": 82,
+   "path": "src/halfheun/__init__.py",
+   "sha256": "514cd14e7dc41a1ba13acdc41f7961d2bc15a6cace5d0cee5597c21a76379aa5"
+  },
+  {
+   "bytes": 643,
+   "path": "src/halfheun/integrators.py",
+   "sha256": "20920476c162e1a0ada5668122c7b0fc1040b0eb8732bcd26fb575454eab24c3"
+  },
+  {
+   "bytes": 218,
+   "path": "src/halfheun/kernels.py",
+   "sha256": "0df1dec12a67844bd2c5d0a90d4d729edea1b84f2a6a055ee0f87ba9580089f5"
+  }
+ ],
+ "record_commit": "70d87cf64e60d68eb6fadf719119ab2a6a96969e",
+ "repo": "DEV ONLY (not a population repository)",
+ "rewrite": false,
+ "rule": {
+  "excluded_dirs": [
+   "test",
+   "tests",
+   "example",
+   "examples",
+   "doc",
+   "docs",
+   "benchmark",
+   "benchmarks"
+  ],
+  "hidden_dirs_excluded": true,
+  "size_rule": null,
+  "source_exts": [
+   ".py",
+   ".pyx",
+   ".pxd",
+   ".pxi",
+   ".jl",
+   ".c",
+   ".h",
+   ".cc",
+   ".cpp",
+   ".cxx",
+   ".hpp",
+   ".hh",
+   ".hxx",
+   ".inl",
+   ".tpp",
+   ".f",
+   ".for",
+   ".f77",
+   ".f90",
+   ".f95",
+   ".f03",
+   ".f08",
+   ".fpp",
+   ".cu",
+   ".cuh"
+  ],
+  "symlinks_excluded": true
+ },
+ "schema": "adapters_r5/inputs v1",
+ "src_bytes": 943,
+ "src_files": 3,
+ "template_languages": [
+  "python"
+ ],
+ "tree_sha256": "d61caa2cc9997533a6702ba1729a293831e24b7d0308afbd4f58927ec2022b39"
+}
