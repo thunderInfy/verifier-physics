@@ -33,13 +33,13 @@ The claim language and the reading rules below are copied verbatim from the prot
   - R5-2. Writers record order only as the docs state it (else null). At load time the SAME closed R4-(i) DATA name list (no additions) fills order for a null-order claim whose scheme name is on the list; such claims are labelled 'order via closed list' and counted separately. Null order and not on the list => recorded, not scorable.
   - R5-3. A field with no doc_evidence line must be unstated/null. Off-schema fields => file refused (as G1).
 
-## How each field is written in JSON (exact keys; any other key makes the whole file refused)
+## File format: how each field is written in JSON (exact keys; any other key makes the whole file refused)
 
 ```
 {
   "repo": "<owner/name: copy the value of \"repo\" from MANIFEST.json>",
   "function": "<API name exactly as written in the docs>" or null,
-  "scheme": "<scheme name exactly as the docs give it>",
+  "scheme": "<scheme name exactly as the docs give it>" or null,
   "tableau_source": {"kind": "cited" | "in_docs" | "unstated", "text": "<citation or doc location>" or null},
   "order": <positive integer> or null,
   "contract": "STATE" | "INCREMENT" | "unstated",
@@ -55,13 +55,37 @@ The claim language and the reading rules below are copied verbatim from the prot
 }
 ```
 
+One complete claim object, for an invented repository (the names, file and lines are made up; only the shape
+matters):
+
+```json
+{
+  "repo": "example-org/ExampleSolver",
+  "function": "SSPStepper",
+  "scheme": "SSPRK33",
+  "tableau_source": {"kind": "cited", "text": "Shu and Osher (1988)"},
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+    {"file": "docs/timestepping.md",
+     "lines": [12, 14],
+     "quote": "SSPStepper implements the three-stage, third-order SSP Runge-Kutta method SSPRK33 of Shu and Osher (1988).",
+     "fields": ["function", "scheme", "tableau_source", "order", "method_class"]}
+  ]
+}
+```
+
+- `scheme` is null if the docs name no scheme; a null scheme needs no evidence item.
 - `tableau_source.text` is null exactly when `kind` is "unstated". "cited": the docs cite a paper or book for the
   method's coefficients (text: the citation as written). "in_docs": the docs themselves give the coefficients or the
   formulas (text: the file and the place).
 - `doc_evidence`: line numbers count from 1 in the file as given; `quote` must appear in those lines word for word
   (differences in spaces and line breaks are ignored); `fields` names one or more of function, scheme,
   tableau_source, order, contract, eltype, time_dependence, method_class. Every field you fill with a value must be
-  named by at least one evidence item; `scheme` and `method_class` always need one. A field no evidence item
+  named by at least one evidence item; `method_class` always needs one. A field no evidence item
   supports must be null or "unstated".
 - Evidence is checked mechanically against the files: a quote that is not in the cited lines, a line range past the
   end of a file, or a file that is not in the folder voids the claim file.

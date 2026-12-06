@@ -268,6 +268,20 @@ def test_brief_keys_match_check_evidence():
         assert key in brief
 
 
+def test_brief_example_claim_loads():
+    """The one complete example claim in WRITER_BRIEF.md has exactly the loader's shape (schema only: its file is
+    invented, so the quote check is skipped explicitly)."""
+    import re
+    import sys
+    sys.path.insert(0, str(R5))
+    import claims_v0
+    brief = (R5 / "WRITER_BRIEF.md").read_text(encoding="utf-8")
+    blocks = re.findall(r"```json\n(.*?)```", brief, re.S)
+    assert len(blocks) == 1
+    cf = claims_v0.parse([json.loads(blocks[0])], evidence_checker=None)
+    assert len(cf.claims) == 1 and cf.claims[0].doc_evidence[0].fields
+
+
 def test_run_writers_refuses_bad_arguments():
     sh = shutil.which("sh")
     run = lambda *a: subprocess.run([sh, str(R5 / "run_writers.sh"), *a], cwd=ROOT, capture_output=True, text=True)
