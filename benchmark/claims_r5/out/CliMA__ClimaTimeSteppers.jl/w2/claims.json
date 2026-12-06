@@ -1,0 +1,2450 @@
+[
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS111",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[ARS1997](@cite), section 2"
+  },
+  "order": 1,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     560,
+     560
+    ],
+    "quote": "ARS111",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     562,
+     564
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 1 implicit stage, 1 explicit stage and 1st order accuracy. Also called *IMEX Euler* or *forward-backward Euler*.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS121",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[ARS1997](@cite), section 2"
+  },
+  "order": 1,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     569,
+     569
+    ],
+    "quote": "ARS121",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     571,
+     573
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 1 implicit stage, 2 explicit stages, and 1st order accuracy. Also called *IMEX Euler* or *forward-backward Euler*.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS122",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[ARS1997](@cite), section 2"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     578,
+     578
+    ],
+    "quote": "ARS122",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     580,
+     581
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 1 implicit stage, 2 explicit stages, and 2nd order accuracy. Also called *IMEX midpoint*.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS233",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[ARS1997](@cite), section 2"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     586,
+     586
+    ],
+    "quote": "ARS233",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     588,
+     589
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 2 implicit stages, 3 explicit stages, and 3rd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS232",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[ARS1997](@cite), section 2"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     594,
+     594
+    ],
+    "quote": "ARS232",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     596,
+     597
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 2 implicit stages, 3 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS222",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[ARS1997](@cite), section 2"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     602,
+     602
+    ],
+    "quote": "ARS222",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     604,
+     605
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 2 implicit stages, 2 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS343",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[ARS1997](@cite), section 2"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     610,
+     610
+    ],
+    "quote": "ARS343",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     612,
+     613
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 3 implicit stages, 4 explicit stages, and 3rd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS443",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[ARS1997](@cite), section 2"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     618,
+     618
+    ],
+    "quote": "ARS443",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     620,
+     621
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 4 implicit stages, 4 explicit stages, and 3rd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG232a",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 3"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     628,
+     628
+    ],
+    "quote": "IMKG232a",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     630,
+     631
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 3 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG232b",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 3"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     636,
+     636
+    ],
+    "quote": "IMKG232b",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     638,
+     639
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 3 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG242a",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 3"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     644,
+     644
+    ],
+    "quote": "IMKG242a",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     646,
+     647
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 4 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG242b",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 3"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     652,
+     652
+    ],
+    "quote": "IMKG242b",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     654,
+     655
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 4 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG243a",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 3"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     660,
+     660
+    ],
+    "quote": "IMKG243a",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     662,
+     663
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 3 implicit stages, 4 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG252a",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 3"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     668,
+     668
+    ],
+    "quote": "IMKG252a",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     670,
+     671
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 5 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG252b",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 3"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     676,
+     676
+    ],
+    "quote": "IMKG252b",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     678,
+     679
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 5 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG253a",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 3"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     684,
+     684
+    ],
+    "quote": "IMKG253a",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     686,
+     687
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 3 implicit stages, 5 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG253b",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 3"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     692,
+     692
+    ],
+    "quote": "IMKG253b",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     694,
+     695
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 3 implicit stages, 5 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG254a",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 3"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     700,
+     700
+    ],
+    "quote": "IMKG254a",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     702,
+     703
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 4 implicit stages, 5 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG254b",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 3"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     708,
+     708
+    ],
+    "quote": "IMKG254b",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     710,
+     711
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 4 implicit stages, 5 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG254c",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 3"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     716,
+     716
+    ],
+    "quote": "IMKG254c",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     718,
+     719
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 4 implicit stages, 5 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG342a",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 4"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     724,
+     724
+    ],
+    "quote": "IMKG342a",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     726,
+     727
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 4, with 2 implicit stages, 4 explicit stages, and 3rd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG343a",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SVTG2019](@cite), Table 4"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     732,
+     732
+    ],
+    "quote": "IMKG343a",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     734,
+     735
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 4, with 3 implicit stages, 4 explicit stages, and 3rd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "SSP222",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[PR2005](@cite)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     742,
+     742
+    ],
+    "quote": "SSP222",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     744,
+     745
+    ],
+    "quote": "An IMEX SSPRK algorithm from [PR2005](@cite), with 2 implicit stages, 2 explicit stages, and 2nd order accuracy. Also called *SSP2(222)* in [GGHRUW2018](@cite).",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "SSP322",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[PR2005](@cite)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     750,
+     750
+    ],
+    "quote": "SSP322",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     752,
+     753
+    ],
+    "quote": "An IMEX SSPRK algorithm from [PR2005](@cite), with 3 implicit stages, 2 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "SSP332",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[PR2005](@cite)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     758,
+     758
+    ],
+    "quote": "SSP332",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     760,
+     761
+    ],
+    "quote": "An IMEX SSPRK algorithm from [PR2005](@cite), with 3 implicit stages, 3 explicit stages, and 2nd order accuracy. Also called *SSP2(332)a* in [GGHRUW2018](@cite).",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "SSP433",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[PR2005](@cite)"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     767,
+     767
+    ],
+    "quote": "SSP433",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     769,
+     770
+    ],
+    "quote": "An IMEX SSPRK algorithm from [PR2005](@cite), with 4 implicit stages, 3 explicit stages, and 3rd order accuracy. Also called *SSP3(433)* in [GGHRUW2018](@cite).",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "DBM453",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[VSRUW2019](@cite), Appendix A"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     777,
+     777
+    ],
+    "quote": "DBM453",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     779,
+     780
+    ],
+    "quote": "An IMEX ARK algorithm from [VSRUW2019](@cite), Appendix A, with 4 implicit stages, 5 explicit stages, and 3rd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "HOMMEM1",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[GTBBS2020](@cite), section 4.1"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     785,
+     785
+    ],
+    "quote": "HOMMEM1",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     787,
+     788
+    ],
+    "quote": "An IMEX ARK algorithm from [GTBBS2020](@cite), section 4.1, with 5 implicit stages, 6 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARK437L2SA1",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[KC2019](@cite), Table 8"
+  },
+  "order": 4,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     794,
+     794
+    ],
+    "quote": "ARK437L2SA1",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     796,
+     798
+    ],
+    "quote": "An IMEX ARK algorithm from [KC2019](@cite), Table 8, with 6 implicit stages, 7 explicit stages, and 4th order accuracy. Written as *ARK4(3)7L[2]SA₁* in the paper.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARK548L2SA2",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[KC2019](@cite), Table 8"
+  },
+  "order": 5,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     803,
+     803
+    ],
+    "quote": "ARK548L2SA2",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     805,
+     807
+    ],
+    "quote": "An IMEX ARK algorithm from [KC2019](@cite), Table 8, with 7 implicit stages, 8 explicit stages, and 5th order accuracy. Written as *ARK5(4)8L[2]SA₂* in the paper.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "SSP333",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[CGGS2017](@cite)"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     284,
+     284
+    ],
+    "quote": "SSP333",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     286,
+     289
+    ],
+    "quote": "Family of IMEX SSPRK algorithms parametrized by the value β from [CGGS2017](@cite), Section 3.2, with 3 implicit stages, 3 explicit stages, and 3rd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARK2GKC",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[GKC2013](@cite)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "imex",
+  "doc_evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     318,
+     318
+    ],
+    "quote": "ARK2GKC",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     320,
+     323
+    ],
+    "quote": "An IMEX ARK algorithm from [GKC2013](@cite) with 2 implicit stages, 3 explicit stages, and 2nd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     509
+    ],
+    "quote": "IMEXAlgorithm(name, newtons_method, [constraint]; cast_tableau_to_state_eltype)",
+    "fields": [
+     "function"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ExplicitAlgorithm",
+  "scheme": "SSP22Heuns",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SO1988](@cite)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     853,
+     853
+    ],
+    "quote": "SSP22Heuns",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     855,
+     856
+    ],
+    "quote": "An SSPRK algorithm from [SO1988](@cite), with 2 stages and 2nd order accuracy. Also called Heun's method ([Heun1900](@cite)).",
+    "fields": [
+     "tableau_source",
+     "order"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     835,
+     835
+    ],
+    "quote": "ExplicitAlgorithm(name, [constraint])",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     838,
+     838
+    ],
+    "quote": "An explicit Runge-Kutta algorithm. Shorthand for an [`IMEXAlgorithm`](@ref)",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ExplicitAlgorithm",
+  "scheme": "SSP33ShuOsher",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SO1988](@cite)"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     861,
+     861
+    ],
+    "quote": "SSP33ShuOsher",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     863,
+     863
+    ],
+    "quote": "An SSPRK algorithm from [SO1988](@cite), with 3 stages and 3rd order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     835,
+     835
+    ],
+    "quote": "ExplicitAlgorithm(name, [constraint])",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     838,
+     838
+    ],
+    "quote": "An explicit Runge-Kutta algorithm. Shorthand for an [`IMEXAlgorithm`](@ref)",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ExplicitAlgorithm",
+  "scheme": "RK4",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[SM2003](@cite)"
+  },
+  "order": 4,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "explicit_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     868,
+     868
+    ],
+    "quote": "RK4",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     870,
+     871
+    ],
+    "quote": "The RK4 algorithm from [SM2003](@cite), a Runge-Kutta method with 4 stages and 4th order accuracy.",
+    "fields": [
+     "tableau_source",
+     "order"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     835,
+     835
+    ],
+    "quote": "ExplicitAlgorithm(name, [constraint])",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     838,
+     838
+    ],
+    "quote": "An explicit Runge-Kutta algorithm. Shorthand for an [`IMEXAlgorithm`](@ref)",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "LSRK54CarpenterKennedy",
+  "scheme": "LSRK54CarpenterKennedy",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "Solution 3 of [CK1994](@cite)"
+  },
+  "order": 4,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "low_storage_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     897,
+     897
+    ],
+    "quote": "LSRK54CarpenterKennedy()",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     899,
+     900
+    ],
+    "quote": "The 4th-order, 5-stage [`LowStorageRungeKutta2N`](@ref) scheme from Solution 3 of [CK1994](@cite).",
+    "fields": [
+     "tableau_source",
+     "order"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     891,
+     891
+    ],
+    "quote": "[`LSRK54CarpenterKennedy`](@ref) — 5 stages, order 4",
+    "fields": [
+     "order"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     885,
+     885
+    ],
+    "quote": "Low-storage Runge-Kutta methods that need only **two** state-sized arrays",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "LSRK144NiegemannDiehlBusch",
+  "scheme": "LSRK144NiegemannDiehlBusch",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[NDB2012](@cite)"
+  },
+  "order": 4,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "low_storage_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     905,
+     905
+    ],
+    "quote": "LSRK144NiegemannDiehlBusch()",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     907,
+     908
+    ],
+    "quote": "The 4th-order, 14-stage [`LowStorageRungeKutta2N`](@ref) scheme of [NDB2012](@cite) with optimized stability region.",
+    "fields": [
+     "tableau_source",
+     "order"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     892,
+     892
+    ],
+    "quote": "[`LSRK144NiegemannDiehlBusch`](@ref) — 14 stages, order 4",
+    "fields": [
+     "order"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     885,
+     885
+    ],
+    "quote": "Low-storage Runge-Kutta methods that need only **two** state-sized arrays",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "LSRKEulerMethod",
+  "scheme": "forward Euler",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": 1,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "low_storage_rk",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     890,
+     890
+    ],
+    "quote": "[`LSRKEulerMethod`](@ref) — forward Euler (1 stage, order 1; for debugging)",
+    "fields": [
+     "function",
+     "scheme",
+     "order"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     885,
+     885
+    ],
+    "quote": "Low-storage Runge-Kutta methods that need only **two** state-sized arrays",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "MIS2",
+  "scheme": "MIS2",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[KW2014](@cite)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     975,
+     975
+    ],
+    "quote": "MIS2()",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     977,
+     977
+    ],
+    "quote": "The MIS2 Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).",
+    "fields": [
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "docs/src/algorithm_formulations/mrrk.md",
+    "lines": [
+     74,
+     74
+    ],
+    "quote": "| `MIS2`    | 3 | 2 | Second-order |",
+    "fields": [
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "MIS3C",
+  "scheme": "MIS3C",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[KW2014](@cite)"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     982,
+     982
+    ],
+    "quote": "MIS3C()",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     984,
+     984
+    ],
+    "quote": "The MIS3C Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).",
+    "fields": [
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "docs/src/algorithm_formulations/mrrk.md",
+    "lines": [
+     75,
+     75
+    ],
+    "quote": "| `MIS3C`   | 3 | 3 | Third-order (with coupling) |",
+    "fields": [
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "MIS4",
+  "scheme": "MIS4",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[KW2014](@cite)"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     989,
+     989
+    ],
+    "quote": "MIS4()",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     991,
+     991
+    ],
+    "quote": "The MIS4 Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).",
+    "fields": [
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "docs/src/algorithm_formulations/mrrk.md",
+    "lines": [
+     76,
+     76
+    ],
+    "quote": "| `MIS4`    | 4 | 3 | Four-stage, third-order |",
+    "fields": [
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "MIS4a",
+  "scheme": "MIS4a",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[KW2014](@cite)"
+  },
+  "order": 3,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     996,
+     996
+    ],
+    "quote": "MIS4a()",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     998,
+     998
+    ],
+    "quote": "The MIS4a Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).",
+    "fields": [
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "docs/src/algorithm_formulations/mrrk.md",
+    "lines": [
+     77,
+     77
+    ],
+    "quote": "| `MIS4a`   | 4 | 3 | Variant of MIS4; note a corrected coefficient is used (see source) |",
+    "fields": [
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "TVDMISA",
+  "scheme": "TVDMISA",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[KW2014](@cite)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1003,
+     1003
+    ],
+    "quote": "TVDMISA()",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1005,
+     1006
+    ],
+    "quote": "The TVDMISA Total Variation Diminishing (TVD) Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).",
+    "fields": [
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "docs/src/algorithm_formulations/mrrk.md",
+    "lines": [
+     78,
+     78
+    ],
+    "quote": "| `TVDMISA` | 3 | 2 | Total variation diminishing |",
+    "fields": [
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "TVDMISB",
+  "scheme": "TVDMISB",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[KW2014](@cite)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1011,
+     1011
+    ],
+    "quote": "TVDMISB()",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1013,
+     1014
+    ],
+    "quote": "The TVDMISB Total Variation Diminishing (TVD) Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).",
+    "fields": [
+     "tableau_source"
+    ]
+   },
+   {
+    "file": "docs/src/algorithm_formulations/mrrk.md",
+    "lines": [
+     79,
+     79
+    ],
+    "quote": "| `TVDMISB` | 3 | 2 | Total variation diminishing (variant B) |",
+    "fields": [
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "WSRK2",
+  "scheme": "WSRK2",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[WS1998](@cite)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1035,
+     1035
+    ],
+    "quote": "WSRK2()",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1037,
+     1037
+    ],
+    "quote": "The 2 stage, 2nd order RK2 scheme of [WS1998](@cite).",
+    "fields": [
+     "tableau_source",
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "WSRK3",
+  "scheme": "WSRK3",
+  "tableau_source": {
+   "kind": "cited",
+   "text": "[WS2002](@cite)"
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1042,
+     1042
+    ],
+    "quote": "WSRK3()",
+    "fields": [
+     "function",
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1044,
+     1044
+    ],
+    "quote": "The 3 stage, 2nd order (3rd order for linear problems) RK3 scheme of [WS2002](@cite).",
+    "fields": [
+     "tableau_source",
+     "order"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "RosenbrockAlgorithm",
+  "scheme": "SSPKnoth",
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": 2,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "implicit",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1097,
+     1097
+    ],
+    "quote": "SSPKnoth",
+    "fields": [
+     "scheme"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1099,
+     1099
+    ],
+    "quote": "A 3-stage, 2nd-order Rosenbrock method developed by Oswald Knoth.",
+    "fields": [
+     "order",
+     "method_class"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1091,
+     1091
+    ],
+    "quote": "alg = RosenbrockAlgorithm(SSPKnoth())",
+    "fields": [
+     "function"
+    ]
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1049,
+     1050
+    ],
+    "quote": "Linearly implicit methods that replace Newton iterations with a single linear solve per stage. See the",
+    "fields": [
+     "method_class"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "Multirate",
+  "scheme": null,
+  "tableau_source": {
+   "kind": "unstated",
+   "text": null
+  },
+  "order": null,
+  "contract": "unstated",
+  "eltype": "unstated",
+  "time_dependence": "unstated",
+  "method_class": "other",
+  "doc_evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     928,
+     932
+    ],
+    "quote": "Multirate(fast, slow) A multirate Runge-Kutta scheme that pairs a slow (outer) algorithm with a fast (inner) algorithm.",
+    "fields": [
+     "function",
+     "method_class"
+    ]
+   }
+  ]
+ }
+]
