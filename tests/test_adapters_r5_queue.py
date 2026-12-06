@@ -126,7 +126,8 @@ def test_build_needs_adapter_dedupe_and_reasons(tmp_path):
     assert na["org/alpha#3"]["reason"] == "OUT OF DOMAIN: no_function_named"
     assert na["org/beta#0"]["reason"] == "OUT OF DOMAIN: compiled"
     assert list(na) == ["org/alpha#2", "org/alpha#3", "org/beta#0"]
-    assert q["counts"] == {"entries": 3, "claims_need_adapter": 4, "claims_no_adapter": 3}
+    assert q["counts"] == {"entries": 3, "claims_need_adapter": 4, "claims_no_adapter": 3, "refused_slots": 0}
+    assert q["refused_slots"] == []
     rs = {r["repo"]: r for r in q["repositories"]}
     assert rs[BETA]["resolution"] == "single-writer repository" and rs[GAMMA]["slots"] == ["w1"]
 
@@ -150,22 +151,88 @@ def test_build_refuses_unclassifiable_claim(tmp_path):
         Q.build_queue(r5, evidence=False)
 
 
-def test_build_refuses_a_refused_claims_file(tmp_path):
+def _bundles(r5):
+    """Every claim's evidence file (docs/src/index.md, 19 lines, the quote on line 10) in each repository's bundle."""
+    for repo in (ALPHA, BETA, GAMMA):
+        d = r5 / "docs" / repo.replace("/", "__") / "docs/src"
+        d.mkdir(parents=True)
+        (d / "index.md").write_text("".join(f"line {i}\n" if i != 10 else "synthetic quote\n" for i in range(1, 20)))
+
+
+def _past_eof(repo, **kw):
+    """A claim whose evidence lines run past the end of the 19-line evidence file: the loader refuses its file."""
+    c = _c(repo, **kw)
+    c["doc_evidence"][0]["lines"] = [10, 40]
+    return c
+
+
+def test_build_refused_file_is_an_outcome_not_a_stop(tmp_path):
     r5 = make_r5(tmp_path)
-    bad = _c(ALPHA, function="Stepper")
-    bad["extra"] = 1
-    (r5 / "out/org__alpha/w2/claims.json").write_text(json.dumps([bad]))
-    with pytest.raises(SystemExit, match="loader refuses"):
+    _bundles(r5)
+    bad = r5 / "out/org__alpha/w2/claims.json"
+    bad.write_text(json.dumps([_past_eof(ALPHA, function="LowStore", scheme="custom LS scheme", order=None,
+                                         method_class="low_storage_rk")]))
+    q = Q.build_queue(r5, evidence=True)
+    [rf] = q["refused_slots"]
+    assert (rf["repo"], rf["slot"], rf["path"]) == (ALPHA, "w2", str(bad))
+    assert rf["sha256"] == Q.sha256_bytes(bad.read_bytes())
+    assert "line range outside file" in rf["reason"] and "\n" not in rf["reason"]
+    # the reason is the loader's own refusal, first line verbatim
+    C = sys.modules["claims_v0"]
+    with pytest.raises(C.Refused) as ei:
+        C.load(str(bad), writer="w2", repo=ALPHA, evidence_checker=C.check_evidence,
+               bundle_dir=str(sys.modules["inputs_hash"].bundle_dir(ALPHA, r5)))
+    assert rf["reason"] == str(ei.value).splitlines()[0]
+    assert q["counts"]["refused_slots"] == 1
+    assert [f["slot"] for f in q["slot_files"] if f["repo"] == ALPHA] == ["w1"]
+    rs = {r["repo"]: r for r in q["repositories"]}
+    # alpha resolves on writer A alone, as for a void writer
+    assert rs[ALPHA]["resolution"] == "single-writer repository"
+    assert rs[ALPHA]["slots"] == ["w1"] and rs[ALPHA]["refused_slots"] == ["w2"]
+    assert rs[ALPHA]["claims"] == 4
+    by = {(e["repo"], e["function"]): e for e in q["entries"]}
+    assert by[(ALPHA, "Stepper")]["claim_keys"] == ["org/alpha#0", "org/alpha#1"]
+    assert all(c["provenance"] == "single-writer repository" for c in by[(ALPHA, "Stepper")]["claims"])
+    assert (ALPHA, "LowStore") not in by
+
+
+def test_build_both_slots_refused_repo_has_no_entries(tmp_path):
+    r5 = make_r5(tmp_path)
+    _bundles(r5)
+    for slot in ("w1", "w2"):
+        (r5 / f"out/org__alpha/{slot}/claims.json").write_text(json.dumps([_past_eof(ALPHA, function="Stepper")]))
+    q = Q.build_queue(r5, evidence=True)
+    assert [(f["repo"], f["slot"]) for f in q["refused_slots"]] == [(ALPHA, "w1"), (ALPHA, "w2")]
+    assert all(f["reason"] for f in q["refused_slots"])
+    assert not [e for e in q["entries"] if e["repo"] == ALPHA]
+    assert not [x for x in q["no_adapter"] if x["repo"] == ALPHA]
+    rs = {r["repo"]: r for r in q["repositories"]}
+    assert rs[ALPHA]["claims"] == 0 and rs[ALPHA]["need_adapter"] == 0
+    assert rs[ALPHA]["resolution"] == "excluded (both writers void twice)"
+    assert rs[ALPHA]["slots"] == [] and rs[ALPHA]["refused_slots"] == ["w1", "w2"]
+    # the other repositories are queued as before
+    assert [e["repo"] for e in q["entries"]] == [GAMMA]
+
+
+def test_build_still_refuses_in_domain_claim_without_function(tmp_path, monkeypatch):
+    r5 = make_r5(tmp_path)
+    # domain.classify never calls a function-less claim IN DOMAIN; force it to check the queue's own guard
+    import dataclasses
+    D = sys.modules["domain"]
+    real = D.classify
+
+    def fake(c, cls, spike):
+        r = real(c, cls, spike)
+        return dataclasses.replace(r, status=D.IN_DOMAIN) if c.function is None else r
+    monkeypatch.setattr(D, "classify", fake)
+    with pytest.raises(SystemExit, match="IN DOMAIN with no function string"):
         Q.build_queue(r5, evidence=False)
 
 
 def test_build_cli_writes_queue(tmp_path):
     r5 = make_r5(tmp_path)
     # the CLI runs the quote check: give every claim's evidence file in a bundle
-    for repo in (ALPHA, BETA, GAMMA):
-        d = r5 / "docs" / repo.replace("/", "__") / "docs/src"
-        d.mkdir(parents=True)
-        (d / "index.md").write_text("".join(f"line {i}\n" if i != 10 else "synthetic quote\n" for i in range(1, 20)))
+    _bundles(r5)
     out = tmp_path / "QUEUE.json"
     assert Q.main(["build", "--out", str(out), "--r5", str(r5)]) == 0
     assert Q.load_queue(out)["counts"]["entries"] == 3

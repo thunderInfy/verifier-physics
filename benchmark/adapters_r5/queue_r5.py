@@ -13,7 +13,10 @@ pairs get a clean-room adapter writer, their input folders, the spawn lines, and
 BUILD. The claims are those of the PRIMARY slot claim files (slot_inputs.primary(), or SLOTS.json PRIMARY until that
 module lands): per repository (REPOS.md order) writer w1 = writer A, w2 = writer B, a slot without a PRIMARY file is
 a void writer. Each file is loaded with claims_v0.load (schema, R5-3, quote check against the repository's bundle);
-a refused file stops the build (the team decides; nothing is voided here). The writers are resolved with
+a refused file is an outcome, not a stop (15.A3 and the CLARIFICATION reading): it is the writer's authentic output,
+refused at load, so the slot contributes 0 loaded claims and is passed to resolve_repo as a void writer (None;
+resolve_repo has no separate 'refused' value). QUEUE.json lists it under `refused_slots` (repo, slot, path, sha256,
+the loader's refusal reason, first line verbatim). The writers are resolved with
 resolve.resolve_repo (15.A4 matching, conservative resolution, the R5-2 closed-list fill) and every resolved claim is
 classified with domain.classify (15.A5, 15.B2; repository language from REPOS.md, no spike line). Claim key =
 report_r5.claim_key(repo, i), i the claim's position in the repository's resolved claims: the key report_r5 reads
@@ -187,7 +190,7 @@ def build_queue(r5: Path = R5, evidence: bool = True, slots: list | None = None,
     repos = repos if repos is not None else IH.repos(r5)
     classes = classes if classes is not None else D.repo_classes(str(r5 / "REPOS.md"))
     by_repo: dict[str, dict] = {}
-    files = []
+    files, refused = [], []
     for repo, slot, path in slots:
         if repo not in repos:
             raise SystemExit(f"{repo}: a PRIMARY slot for a repository not in REPOS.md")
@@ -201,7 +204,12 @@ def build_queue(r5: Path = R5, evidence: bool = True, slots: list | None = None,
                         evidence_checker=C.check_evidence if evidence else None,
                         bundle_dir=str(IH.bundle_dir(repo, r5)) if evidence else None)
         except C.Refused as e:
-            raise SystemExit(f"{repo} {slot}: the loader refuses {path}: {e}") from None
+            # 15.A3 + CLARIFICATION: the refused file is the writer's authentic output, refused at load. The slot
+            # contributes 0 loaded claims; resolve_repo has no 'refused' value, so it is passed as void (None).
+            by_repo[repo][slot] = None
+            refused.append({"repo": repo, "slot": slot, "path": str(path), "sha256": sha256_bytes(p.read_bytes()),
+                            "reason": (str(e).splitlines() or [""])[0]})
+            continue
         by_repo[repo][slot] = cf.claims
         files.append({"repo": repo, "slot": slot, "path": str(path), "sha256": sha256_bytes(p.read_bytes()),
                       "claims": len(cf.claims)})
@@ -240,8 +248,11 @@ def build_queue(r5: Path = R5, evidence: bool = True, slots: list | None = None,
             else:
                 raise SystemExit(f"{ck}: unknown domain status {dom.status!r}")
         repo_rows.append({"repo": repo, "class": classes.get(repo), "resolution": rr.status,
-                          "slots": sorted(ws), "claims": len(rr.claims), "need_adapter": n_need})
+                          "slots": sorted(s for s, v in ws.items() if v is not None),
+                          "refused_slots": sorted(s for s, v in ws.items() if v is None),
+                          "claims": len(rr.claims), "need_adapter": n_need})
     files.sort(key=lambda f: (repos.index(f["repo"]), f["slot"]))
+    refused.sort(key=lambda f: (repos.index(f["repo"]), f["slot"]))
     ents = [entries[k] for k in sorted(entries)]
     for e in ents:
         e["claim_keys"] = [x["claim_key"] for x in e["claims"]]
@@ -249,9 +260,9 @@ def build_queue(r5: Path = R5, evidence: bool = True, slots: list | None = None,
             "what": "round 5 stage B adapter queue: one clean-room adapter writer per (repository, function string) "
                     "of an IN DOMAIN claim of the PRIMARY slot claim files (benchmark/adapters_r5/queue_r5.py)",
             "needs_adapter_rule": NEEDS, "key": "manifest_r5.key_of(repo, function)",
-            "slot_files": files, "repositories": repo_rows,
+            "slot_files": files, "refused_slots": refused, "repositories": repo_rows,
             "counts": {"entries": len(ents), "claims_need_adapter": sum(len(e["claims"]) for e in ents),
-                       "claims_no_adapter": len(no_adapter)},
+                       "claims_no_adapter": len(no_adapter), "refused_slots": len(refused)},
             "entries": ents, "no_adapter": no_adapter}
 
 
