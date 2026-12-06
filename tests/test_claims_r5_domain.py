@@ -77,3 +77,13 @@ def test_q17_figure():
     f = D.q17_figure(cs, D.IN_SCOPE)
     assert (f["k"], f["n"]) == (2, 3) and f["wilson95"][0] < 2 / 3 < f["wilson95"][1]
     assert D.q17_figure(cs, D.COMPILED_ONLY)["k"] == 0
+
+
+def test_function_and_scheme_both_null_out_no_function_named():
+    # s15 CLARIFICATION: such a claim is OUT OF DOMAIN 'no_function_named' (the reported code, others kept)
+    for mc, cls in (("explicit_rk", D.IN_SCOPE), ("implicit", D.IN_SCOPE), ("implicit", D.COMPILED_ONLY)):
+        d = D.classify(rc(function=None, scheme=None, order=None, method_class=mc), cls)
+        assert d.status == D.OUT_OF_DOMAIN and d.reason == "no_function_named" and "no_function_named" in d.reasons
+    # a named function with a null scheme is decided as before
+    d = D.classify(rc(scheme=None), D.IN_SCOPE)
+    assert d.status == D.IN_DOMAIN

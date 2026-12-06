@@ -191,3 +191,11 @@ def test_from_config_unknown_and_increment_only():
     assert res.verdict == "UNKNOWN" and res.cause == "crash" and res.autonomous is None
     res = V.from_config({"config": "x", "verdict": "AFFINE-BUT-INCONSISTENT", "flag": "INCREMENT-ONLY"})
     assert res.contract_observed == "INCREMENT"
+
+
+def test_null_scheme_never_tableau_mismatch():
+    # s15 CLARIFICATION: TABLEAU-MISMATCH never applies to a null scheme, whatever table is read
+    v = V.verdict(rc(scheme=None, order=2), acc(exact(2), exact(2), table=_table(T.MIDPOINT), table_exact=True))
+    assert V.TABLEAU_MISMATCH not in v.classes and v.verdict == V.ACCEPTED
+    assert any("null scheme" in x for x in v.lines)
+    assert V.compare_tableau(None, _table(T.RK4), True)[0] is None

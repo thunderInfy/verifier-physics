@@ -125,3 +125,37 @@ def test_q15_single_writer_and_excluded():
     assert rr.claims[0].order == 3     # filled after resolution as well
     rr = R.resolve_repo("example-org/Example.jl", None, None)
     assert rr.status == R.EXCLUDED_REPO and rr.claims == ()
+
+
+# ---------------------------------------------------------------- s15 CLARIFICATION: null scheme
+
+def test_null_scheme_is_a_matching_value():
+    a = [cl(function="f", scheme=None, order=2), cl(function="g", scheme="SSPRK33")]
+    b = [cl(function="g", scheme="SSPRK33"), cl(function="f", scheme=None, order=2)]
+    pairs, la, lb = R.match(a, b)
+    assert sorted((x.function, x.scheme) for x, _ in pairs) == [("f", None), ("g", "SSPRK33")]
+    assert not la and not lb
+    # a null scheme does not match a named one
+    pairs, la, lb = R.match([cl(function="f", scheme=None)], [cl(function="f", scheme="SSPRK33")])
+    assert not pairs and len(la) == 1 and len(lb) == 1
+    # Q6 unchanged for a named scheme (with a null scheme a null-function claim is unmatchable, next test)
+    pairs, la, lb = R.match([cl(function=None, scheme="X1")], [cl(function="f", scheme="X1")])
+    assert len(pairs) == 1
+
+
+def test_function_and_scheme_both_null_never_matched():
+    a = [cl(function=None, scheme=None, order=None)]
+    b = [cl(function=None, scheme=None, order=None), cl(function="f", scheme=None, order=None)]
+    pairs, la, lb = R.match(a, b)
+    assert not pairs and len(la) == 1 and len(lb) == 2
+    rr = R.resolve_repo("example-org/Example.jl", a, b)
+    assert rr.matched == 0 and rr.union == 3
+    assert all(c.provenance == R.SINGLE_WRITER for c in rr.claims)
+
+
+def test_fill_skips_null_scheme():
+    r = R.fill(R.single(cl(function="f", scheme=None, order=None), "A", R.SINGLE_WRITER))
+    assert r.order is None and r.order_source is None and r.fill_note == R.NULL_SCHEME_NO_FILL
+    # a stated order on a null scheme stays as stated
+    r = R.fill(R.single(cl(function="f", scheme=None, order=2), "A", R.SINGLE_WRITER))
+    assert r.order == 2 and r.order_source == R.ORDER_STATED

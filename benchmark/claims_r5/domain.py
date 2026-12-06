@@ -88,6 +88,10 @@ def classify(rc, repo_class, spike_lines=None) -> Domain:
     # Q5 names the reason of a method_class disagreement explicitly, so it is the reported one even when another code
     # also applies (the others stay in `reasons`).
     primary = "other" if disagree else codes[0]
+    # s15 CLARIFICATION: a claim with function and scheme both null is OUT OF DOMAIN 'no_function_named' (named
+    # there for this case, so it is the reported code even when another code also applies; all stay in `reasons`).
+    if rc.function is None and rc.scheme is None:
+        primary = "no_function_named"
     return Domain(OUT_OF_DOMAIN, primary, tuple(codes), METHOD_CLASS_DISAGREE if disagree else None)
 
 

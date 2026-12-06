@@ -170,7 +170,9 @@ def compare_tableau(scheme, table, table_exact):
     S15-OPEN: no reducibility, stage permutation or composition is treated as equivalent (the repository has no such
     notion): a padded, permuted or composed table of the same method is a TABLEAU-MISMATCH under this reading, and is
     traced like every CANDIDATE. A table that is not table-exact is not compared (a rounded 1/6 is not positive
-    evidence of another tableau): reported, no class."""
+    evidence of another tableau): reported, no class. A null scheme is never compared (s15 CLARIFICATION)."""
+    if scheme is None:
+        return None, "tableau: null scheme, TABLEAU-MISMATCH never applies (s15 CLARIFICATION)"
     names = list_names(scheme)
     if len(names) != 1:
         return None, None

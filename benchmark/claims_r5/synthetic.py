@@ -18,7 +18,7 @@ BASE = {
     "time_dependence": "non-autonomous",
     "method_class": "explicit_rk",
 }
-_STATED = {"function": lambda v: v is not None, "scheme": lambda v: True,
+_STATED = {"function": lambda v: v is not None, "scheme": lambda v: v is not None,
            "tableau_source": lambda v: not (isinstance(v, dict) and v.get("kind") == "unstated"), "order": lambda v: v is not None,
            "contract": lambda v: v != "unstated", "eltype": lambda v: v != "unstated",
            "time_dependence": lambda v: v != "unstated", "method_class": lambda v: True}

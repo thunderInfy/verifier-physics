@@ -3,7 +3,8 @@
 resolve_repo(repo, writer_a, writer_b) -> RepoResolution. writer_a / writer_b are the loaded claim tuples of the two
 writers (claims_v0.ClaimFile.claims), or None for a void writer (Q15). In order:
 1. MATCH across the writers by (function, scheme), exact strings. A claim with function null matches on scheme alone
-   (Q6).
+   (Q6). A null scheme is a value here (s15 CLARIFICATION); a claim with function and scheme both null is never
+   matched (single-writer).
 2. AGREEMENT on the RAW values (Q3, Q7): matched pairs with identical {order, contract, time_dependence,
    method_class} / the union of claims (a matched pair counts once). Before resolution, before the fill, before R5-1.
 3. RESOLUTION, field-wise conservative (15.A4, Q5): unstated over a value; for order, the lower of two stated orders
@@ -14,7 +15,7 @@ writers (claims_v0.ClaimFile.claims), or None for a void writer (Q15). In order:
 4. THE CLOSED-LIST FILL (R5-2, Q3, Q4), on the resolved claim only: order null and the scheme string contains exactly
    one name of the closed R4-(i) DATA list as a whole token (report_r4.method_names, the one source of the list and
    its matching rule) -> order from the list, labelled ORDER_VIA_LIST. Two different list names -> no fill. A stated
-   order is never overridden.
+   order is never overridden. A null scheme is never filled (s15 CLARIFICATION).
 """
 from __future__ import annotations
 
@@ -33,6 +34,7 @@ AGREEMENT_FIELDS = ("order", "contract", "time_dependence", "method_class")
 METHOD_CLASS_DISAGREE = "other: writers disagree on method_class"
 ORDER_VIA_LIST = "order via closed list"
 ORDER_STATED = "docs-stated"
+NULL_SCHEME_NO_FILL = "null scheme: the closed-list fill never applies (s15 CLARIFICATION); null order, not scorable"
 
 BOTH = "both writers"
 SINGLE_WRITER = "single-writer"                       # an unmatched claim of a two-writer repository
@@ -44,7 +46,7 @@ EXCLUDED_REPO = "excluded (both writers void twice)"  # Q15
 class ResolvedClaim:
     repo: str
     function: str | None
-    scheme: str
+    scheme: str | None
     tableau_source: TableauSource
     order: int | None
     contract: str
@@ -85,9 +87,14 @@ def match(a, b):
     are paired one-to-one in file order. Q6 'match on scheme alone' is read as: a null-function claim may match a
     claim of the other writer whose function is null OR named, same scheme, exact-key matches made first."""
     a, b = list(a), list(b)
-    used_b = [False] * len(b)
+    # s15 CLARIFICATION: a null scheme is a value for matching; a claim with function AND scheme both null is never
+    # matched across writers (kept single-writer).
+    used_b = [unmatchable(cb) for cb in b]
     pairs, left_a = [], []
     for ca in a:
+        if unmatchable(ca):
+            left_a.append(ca)
+            continue
         j = next((j for j, cb in enumerate(b) if not used_b[j] and (cb.function, cb.scheme) == (ca.function, ca.scheme)),
                  None)
         if j is None:
@@ -97,6 +104,9 @@ def match(a, b):
             pairs.append((ca, b[j]))
     still_a = []
     for ca in left_a:
+        if unmatchable(ca):
+            still_a.append(ca)
+            continue
         j = next((j for j, cb in enumerate(b) if not used_b[j] and cb.scheme == ca.scheme
                   and (ca.function is None or cb.function is None)), None)
         if j is None:
@@ -104,7 +114,12 @@ def match(a, b):
         else:
             used_b[j] = True
             pairs.append((ca, b[j]))
-    return pairs, still_a, [cb for j, cb in enumerate(b) if not used_b[j]]
+    return pairs, still_a, [cb for j, cb in enumerate(b) if not used_b[j] or unmatchable(cb)]
+
+
+def unmatchable(c) -> bool:
+    """s15 CLARIFICATION: function and scheme both null -> never matched across writers."""
+    return c.function is None and c.scheme is None
 
 
 # ---------------------------------------------------------------- 2. agreement (Q3, Q7: raw values)
@@ -186,6 +201,8 @@ def list_names(scheme: str):
 def fill(rc: ResolvedClaim) -> ResolvedClaim:
     if rc.order is not None:
         return rc                      # a stated order is never overridden
+    if rc.scheme is None:
+        return replace(rc, fill_note=NULL_SCHEME_NO_FILL)
     names = list_names(rc.scheme)
     if not names:
         return replace(rc, fill_note="no closed-list name in the scheme: not filled (null order, not scorable)")

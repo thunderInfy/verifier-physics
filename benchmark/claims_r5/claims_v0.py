@@ -10,9 +10,9 @@ What is refused:
 * R5-3: a field that no doc_evidence line traces but that holds a stated value (it must be unstated / null);
 * the optional evidence checker returning problems for a claim.
 
-What is not done here: quote text is not compared with the documentation. That is check_evidence(claim, bundle_dir)
--> problems, a separate module; load() takes it as `evidence_checker` (default None: skipped, and ClaimFile says so in
-`evidence_check`). R5-1 (unstated time dependence read as non-autonomous) and R5-2 (the closed-list order fill) are
+Quote text is compared with the documentation by check_evidence(claim, bundle_dir) -> problems (check_evidence.py),
+the default `evidence_checker` of load() / parse(); bundle_dir is then required. evidence_checker=None skips the check
+explicitly, and ClaimFile says so in `evidence_check`. R5-1 (unstated time dependence read as non-autonomous) and R5-2 (the closed-list order fill) are
 NOT applied at load time: the agreement figure needs the raw values (ANSWERS Q3, Q7), so R5-2 is applied after
 resolution (resolve.py) and R5-1 where an order is compared (verdict_r5.py).
 """
@@ -21,6 +21,8 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from typing import Callable
+
+from check_evidence import check_evidence
 
 UNSTATED = "unstated"
 
@@ -32,11 +34,9 @@ TIME_DEPENDENCE = ("autonomous", "non-autonomous", UNSTATED)
 METHOD_CLASSES = ("explicit_rk", "low_storage_rk", "imex", "implicit", "multistep", "other")
 QUOTE_MAX = 200
 
-# S15-OPEN: 15.A1 gives an evidence item as {file, line range, quote <= 200 chars} and R5-3 asks whether a FIELD has a
-# doc_evidence line, which a bare {file, line range, quote} cannot tell. Narrowest reading we could implement: every
-# evidence item also names the claim fields it traces ("fields", a non-empty list of names from TRACEABLE_FIELDS),
-# and the line range is "lines": [first, last] (1-based, first <= last). The writer prompt and check_evidence.py must
-# use the same keys; change EVIDENCE_FIELDS here if the team picks others.
+# s15 CLARIFICATION (2026-12-06), SCHEMA: each doc_evidence item is {file, lines: [a, b], quote, fields: [...]}, where
+# fields names the claim fields that line supports (R5-3 is checked per field); lines is 1-based, a <= b. The writer
+# brief (WRITER_BRIEF.md) and check_evidence.py use the same keys.
 EVIDENCE_FIELDS = ("file", "lines", "quote", "fields")
 # 'repo' is fixed by us (15.A1), so it needs no evidence and is not traceable.
 TRACEABLE_FIELDS = ("function", "scheme", "tableau_source", "order", "contract", "eltype", "time_dependence",
@@ -65,7 +65,7 @@ class TableauSource:
 class Claim:
     repo: str
     function: str | None
-    scheme: str
+    scheme: str | None   # null: the docs name no scheme (s15 CLARIFICATION)
     tableau_source: TableauSource
     order: int | None
     contract: str
@@ -151,9 +151,9 @@ def parse_claim(i, obj) -> Claim:
     if repo.count("/") != 1:
         _refuse(i, f"repo must be owner/name, got {repo!r}")
     function = _str(i, "function", obj["function"], allow_none=True)
-    # S15-OPEN: 15.A1 types scheme as a string with no null / unstated value; we refuse null (and, by R5-3, a scheme
-    # no evidence line traces). A docs page that gives an order but no scheme name cannot be written as a v0 claim.
-    scheme = _str(i, "scheme", obj["scheme"])
+    # s15 CLARIFICATION (2026-12-06): scheme may be null (the docs name no scheme), needing no evidence; a stated
+    # scheme needs a doc_evidence line like every other stated field (R5-3).
+    scheme = _str(i, "scheme", obj["scheme"], allow_none=True)
     ts = obj["tableau_source"]
     # S15-OPEN: 'enum cited / in_docs / unstated, plus a string' is read as {"kind": <enum>, "text": <string>}, text
     # null iff kind is unstated.
@@ -175,20 +175,21 @@ def parse_claim(i, obj) -> Claim:
         _refuse(i, "doc_evidence must be a list")
     c = Claim(repo, function, scheme, TableauSource(kind, text), order, contract, eltype, td, mc,
               tuple(_evidence(i, k, e) for k, e in enumerate(ev)))
-    # R5-3. S15-OPEN: scheme and method_class have no unstated value in 15.A1, so for them 'must be unstated' cannot
-    # be met: an untraced scheme or method_class refuses the file (the narrowest reading).
+    # R5-3. method_class has no unstated value (s15 CLARIFICATION), so for it 'must be unstated' cannot be met: an
+    # untraced method_class refuses the file. A null scheme is unstated and needs no evidence.
     for name in TRACEABLE_FIELDS:
-        always = name in ("scheme", "method_class")
+        always = name == "method_class"
         if (always or c.stated(name)) and not c.traced(name):
             _refuse(i, f"R5-3: {name} = {getattr(c, name)!r} has no doc_evidence line (it must be unstated/null"
                        + (", and this field has no unstated value" if always else "") + ")")
     return c
 
 
-def load(path, *, writer=None, repo=None, evidence_checker: Callable | None = None, bundle_dir=None) -> ClaimFile:
+def load(path, *, writer=None, repo=None, evidence_checker: Callable | None = check_evidence,
+         bundle_dir=None) -> ClaimFile:
     """Load one writer's claims.json. repo: if given, every claim's repo must equal it (15.A1: fixed by us).
-    evidence_checker(claim_dict, bundle_dir) -> list of problems (check_evidence.py's signature); any problem refuses
-    the file. None: the quote check is skipped and ClaimFile.evidence_check says so."""
+    evidence_checker(claim_dict, bundle_dir) -> list of problems (default: check_evidence.check_evidence, which needs
+    bundle_dir); any problem refuses the file. None: the quote check is skipped and ClaimFile.evidence_check says so."""
     with open(path, encoding="utf-8") as fh:
         try:
             doc = json.load(fh)
@@ -198,7 +199,11 @@ def load(path, *, writer=None, repo=None, evidence_checker: Callable | None = No
                  bundle_dir=bundle_dir)
 
 
-def parse(doc, *, path="<memory>", writer=None, repo=None, evidence_checker=None, bundle_dir=None) -> ClaimFile:
+def parse(doc, *, path="<memory>", writer=None, repo=None, evidence_checker=check_evidence,
+          bundle_dir=None) -> ClaimFile:
+    if evidence_checker is not None and bundle_dir is None:
+        raise TypeError("bundle_dir is required with an evidence checker (pass evidence_checker=None to skip the "
+                        "quote check explicitly)")
     if not isinstance(doc, list):
         raise Refused("a claims file is a JSON list of claim objects")
     claims = []
