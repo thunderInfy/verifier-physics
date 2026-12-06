@@ -311,6 +311,27 @@ def test_run_writers_refuses_bad_arguments():
     assert run().returncode == 2
     assert run("CliMA/ClimaTimeSteppers.jl", "3").returncode == 2
     assert run("nobody/nothing", "1").returncode == 2
+    # --dev: never a population repository, and only with a dev bundle
+    r = run("--dev", "CliMA/ClimaTimeSteppers.jl", "1")
+    assert r.returncode == 2 and "population repository" in r.stderr
+    r = run("--dev", "nobody/nothing", "1")
+    assert r.returncode == 2 and "no bundle" in r.stderr
+    assert run("--dev", "xgcm/xgcm", "3").returncode == 2
+
+
+DEV = R5 / "dev" / "docs" / "xgcm__xgcm"
+
+
+@pytest.mark.skipif(not DEV.exists(), reason="dev bundle not built")
+def test_dev_bundle_is_labelled_and_not_population():
+    man = json.loads((DEV / "MANIFEST.json").read_text(encoding="utf-8"))
+    assert man["repo"] == "xgcm/xgcm" and man["dev"] == md.DEV_LABEL
+    assert man["repo"] not in {r["repo"] for r in md.repos_table()}
+    on_disk = _tree_hashes(DEV)
+    on_disk.pop("MANIFEST.json")
+    assert on_disk == {f["path"]: f["sha256"] for f in man["files"]}
+    with pytest.raises(SystemExit, match="population repository"):
+        md.build_dev("/nonexistent", "CliMA/ClimaTimeSteppers.jl", "0" * 40, Path("/nonexistent"))
 
 
 # ---------------------------------------------------------------------------------------------- committed bundles

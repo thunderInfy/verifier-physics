@@ -1,0 +1,99 @@
+---
+execute: true
+---
+
+# Boundary Conditions {#boundary-conditions}
+
+```python
+import xarray as xr
+import numpy as np
+import matplotlib.pyplot as plt
+from xgcm import Grid
+
+ds = xr.Dataset(
+    coords={
+        "x_c": (
+            ["x_c"],
+            np.arange(1, 10),
+            {"axis": "X"},
+        ),
+        "x_g": (
+            ["x_g"],
+            np.arange(0.5, 9),
+            {"axis": "X", "c_grid_axis_shift": -0.5},
+        ),
+    }
+)
+print(ds)
+```
+
+## Boundary condition choices
+
+For variables located at the boundaries, some operations need boundary conditions.
+Let's use the previous example axis, with center and left points:
+
+```
+|     |     |     |     |
+U--T--U--T--U--T--U--T--|
+|     |     |     |     |
+```
+
+
+If we have a variable at the U (left) points, we have a problem for some operation
+(e.g. differentiating): how to treat the last T point?
+The solution is to add an extra point for the computation ('X' point on the following sketch):
+
+```
+|     |     |     |     |
+U--T--U--T--U--T--U--T--X
+|     |     |     |     |
+```
+
+
+Different options are possible (`fill` this extra value with a certain number,
+`extend` to the nearest value, or `periodic` condition if the grid axis is periodic).
+Note that this boundary condition is used to give the value of X, not to give the value of the
+boundary T point after the operation.
+
+We can illustrate it by creating some data located at the U point:
+
+```python
+g = np.sqrt(ds.x_g + 0.5) + np.sin((ds.x_g - 0.5) * 2 * np.pi / 8)
+g
+```
+
+We show here the value of the extra added point for 5 cases (extended, filled with 0, filled with 5,
+and periodic). The periodic condition is not an argument of the methods, but is provided
+as an argument of the `xgcm.Grid`. We will thus also create 2 grids: one periodic and another one not periodic.
+
+[code block removed]
+
+If we now compute the difference using the 5 conditions:
+
+```python
+grid_no_perio = Grid(ds, padding="fill")
+grid_perio = Grid(ds, padding="periodic")
+
+g_extend = grid_no_perio.diff(g, "X", padding="extend").rename("extend")
+g_fill_0 = grid_no_perio.diff(g, "X", padding="fill", fill_value=0).rename("fill0")
+g_fill_2 = grid_no_perio.diff(g, "X", padding="fill", fill_value=5).rename("fill5")
+g_perio = grid_perio.diff(g, "X").rename("periodic")
+```
+
+```python
+for i, var in enumerate([g_extend, g_fill_0, g_fill_2, g_perio]):
+    var.plot.line(marker="o", label=var.name)
+plt.grid(True)
+plt.legend()
+```
+
+As expected the difference at x_c=9 is 0 for the case `extend`,
+is `-2 = 1 - 3` for the periodic case,
+is `-3 = 0 - 3` for the `fill` with 0 case,
+and is `2 = 5 - 3` for the `fill` with 5 case.
+
+[Arakawa Grids]: https://en.wikipedia.org/wiki/Arakawa_grids
+[xarray]: http://xarray.pydata.org
+[MITgcm notation]: http://mitgcm.org/public/r2_manual/latest/online_documents/node31.html
+[CF Conventions]: http://cfconventions.org/
+[COMODO Conventions]: https://web.archive.org/web/20160417032300/http://pycomodo.forge.imag.fr/norm.html

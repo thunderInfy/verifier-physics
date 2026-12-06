@@ -898,14 +898,43 @@ def _no_network(*a, **k):
     raise RuntimeError("make_docs.py: network access refused")
 
 
+DEV_OUT_DEFAULT = ROOT / "benchmark/claims_r5/dev/docs"
+DEV_LABEL = ("DEV ONLY: a development bundle for a dry run of the writer driver; this repository is not one of the 26 "
+             "of REPOS.md and is not part of the round-5 population")
+
+
+def build_dev(clones: str, repo: str, commit: str, out_root: Path) -> dict:
+    """A dev bundle (same rules) for a repository that is NOT in REPOS.md, at a given commit; MANIFEST.json says
+    so in 'dev'. Refuses a population repository (those are built only from their REPOS.md rows)."""
+    if repo in {r["repo"] for r in repos_table()}:
+        raise SystemExit(f"{repo} is a population repository (REPOS.md); a dev bundle is only for other repositories")
+    pop = _population()
+    exts = set(README_EXTS) | set(DOC_EXTS) | {NOTEBOOK_EXT} | set(SOURCE_EXTS)
+    h, files, _skipped, _n = pop.read_archive(clones, repo, commit, exts, MAX_FILE_BYTES)
+    out = out_root / bundle_dir_name(repo)
+    man = build_bundle(repo, commit, h, files, out)
+    man["dev"] = DEV_LABEL
+    (out / "MANIFEST.json").write_text(json.dumps(man, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
+                                       encoding="utf-8")
+    return man
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--clones", required=True)
     ap.add_argument("--repo", action="append")
-    ap.add_argument("--out", default=str(OUT_DEFAULT))
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--dev", nargs=2, metavar=("OWNER/NAME", "COMMIT"),
+                    help="build a dev bundle for a repository not in REPOS.md (default out: benchmark/claims_r5/dev/docs)")
     a = ap.parse_args(argv)
     socket.socket = _no_network
     socket.create_connection = _no_network
+    if a.dev:
+        man = build_dev(a.clones, a.dev[0], a.dev[1], Path(a.out or DEV_OUT_DEFAULT))
+        print(f"DEV {man['repo']} at {man['commit']}: {man['total_bytes']} bytes, {len(man['files'])} files, "
+              f"{sum(f['stripped_blocks'] for f in man['files'])} stripped, {len(man['dropped_for_cap'])} dropped")
+        return 0
+    a.out = a.out or str(OUT_DEFAULT)
     table = repos_table()
     if len(table) != 26:
         raise SystemExit(f"REPOS.md lists {len(table)} repositories, expected 26")
