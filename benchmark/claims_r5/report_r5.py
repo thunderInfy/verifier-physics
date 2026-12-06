@@ -7,7 +7,10 @@ build(repos, outcomes, ...) -> report dict; render_md(report) -> markdown.
 repos: [{"repo": owner/name, "writer_a": [claims_v0.Claim] or None (void), "writer_b": ... }], one per repository.
 outcomes: {claim key: {"reached": True, "map": map id, "config": configuration, "result": verdict_r5.CheckerResult}
            or {"reached": False, "cause": text}}, for every IN DOMAIN claim (claim key = claim_key(repo, i), i the
-           position in that repository's resolved claims).
+           position in that repository's resolved claims). A reached outcome may carry "default_config": True (the
+           adapter manifest's flag, s15 ADAPTER RULES); a NOT REACHED cause is the manifest status, so
+           'NOT REACHED (excluded_dir)' is counted apart from 'NOT REACHED (resolution)'.
+hand_checked (build): claim keys of DEFAULT-CONFIG disagreements with a hand-check record; default empty.
 
 Rules carried into every table:
 * per repository, never pooled across repositories for a headline (15.B6); the one pooled figure is the coverage of
@@ -109,6 +112,11 @@ def positive_control(docs, founder_verdict):
             out["founder_needed"] = True
         elif _is_order_below_candidate(v):
             row["status"] = "CANDIDATE ORDER-BELOW, as expected"
+        elif v is not None and v.dc_unchecked:
+            # S15-OPEN: a DEFAULT-CONFIG disagreement on the control is neither the expected CANDIDATE nor a STOP
+            # until its hand check (s15 ADAPTER RULES)
+            row["status"] = f"{V.DC_UNCHECKED}: the control is decided after the hand check"
+            out["pending_hand_check"] = True
         else:
             row["status"] = f"{STOP} (soundness): reached, {c.time_dependence}, and not CANDIDATE ORDER-BELOW"
             out["stop"] = True
@@ -161,7 +169,36 @@ def cts_control_configs(results):
 
 # ---------------------------------------------------------------- one repository
 
-def repo_block(entry, repo_class, outcomes, spike_lines=None):
+def _verdict_of(key, c, o, hand_checked):
+    """s15 ADAPTER RULES, DEFAULT-CONFIG: o['default_config'] comes from the adapter manifest (manifest_r5.py);
+    hand_checked is the set of claim keys with a hand-check record ('model-session review, founder-recorded')."""
+    dc = bool(o.get("default_config"))
+    if key in hand_checked:
+        if not dc or not V.verdict(c, o["result"], default_config=True).dc_unchecked:
+            raise ValueError(f"hand-check record for {key}, which is not a DEFAULT-CONFIG disagreement")
+        return V.verdict(c, o["result"], default_config=True, hand_checked=True)
+    return V.verdict(c, o["result"], default_config=dc)
+
+
+def _counted_classes(v):
+    """Disagreement classes counted in the main table: a DEFAULT-CONFIG disagreement not yet hand-checked is counted
+    apart (default_config.unchecked_classes), never as a CANDIDATE class."""
+    return tuple(f.cls for f in v.findings if f.status != V.DC_UNCHECKED)
+
+
+def default_config_counts(vs):
+    """DEFAULT-CONFIG results counted apart: agreement (ACCEPTED, counts), unchecked disagreements (not CANDIDATE),
+    hand-checked CANDIDATEs, and the rest (UNKNOWN / INCONCLUSIVE for other reasons)."""
+    d = [v for v in vs if v.default_config]
+    un = [v for v in d if v.dc_unchecked]
+    return {"n": len(d), "agree": sum(v.verdict == V.ACCEPTED for v in d), "unchecked": len(un),
+            "unchecked_classes": {k: sum(f.cls == k and f.status == V.DC_UNCHECKED for v in un for f in v.findings)
+                                  for k in (V.ORDER_BELOW, V.TABLEAU_MISMATCH)},
+            "hand_checked_candidate": sum(v.hand_checked for v in d),
+            "other": sum(v.verdict in (V.UNKNOWN, V.INCONCLUSIVE) and not v.dc_unchecked for v in d)}
+
+
+def repo_block(entry, repo_class, outcomes, spike_lines=None, hand_checked=frozenset(), excluded_counts=None):
     rr = RS.resolve_repo(entry["repo"], entry.get("writer_a"), entry.get("writer_b"))
     blk = {"repo": rr.repo, "class": repo_class, "status": rr.status,
            "agreement": rate(rr.agreeing, rr.union) if rr.status == RS.BOTH else None,
@@ -196,23 +233,28 @@ def repo_block(entry, repo_class, outcomes, spike_lines=None):
     rows, per_map = [], {}
     for src in (RS.ORDER_STATED, RS.ORDER_VIA_LIST):
         sub = [(i, c, o) for i, c, o in stage_b if c.order_source == src]
-        vs = [(i, c, o, V.verdict(c, o["result"])) for i, c, o in sub]
-        acc = [(o["result"], v) for _, _, o, v in vs if v.verdict == V.ACCEPTED or (
-            v.verdict == V.CANDIDATE and o["result"].verdict == V.ACCEPTED)]
+        vs = [(i, c, o, _verdict_of(claim_key(rr.repo, i), c, o, hand_checked)) for i, c, o in sub]
+        acc = [(o["result"], v) for _, _, o, v in vs if o["result"].verdict == V.ACCEPTED and (
+            v.verdict in (V.ACCEPTED, V.CANDIDATE) or v.dc_unchecked)]
         blk.setdefault("verdicts", {})[src] = {
             "n": len(vs), **{k: sum(v.verdict == k for *_, v in vs) for k in VERDICTS},
             "map_accepted_table_exact": sum(r.table_exact is True for r, _ in acc),
             "map_accepted_old_state_exact": sum(r.old_state_exact is True for r, _ in acc),
             "map_accepted": len(acc),
-            "classes": {k: sum(k in v.classes for *_, v in vs) for k in V.CLASSES},
+            "classes": {k: sum(k in _counted_classes(v) for *_, v in vs) for k in V.CLASSES},
+            "default_config": default_config_counts([v for *_, v in vs]),
             "candidate_rate": rate(sum(v.verdict == V.CANDIDATE for *_, v in vs), len(vs))}
         for i, c, o, v in vs:
             rows.append({"key": claim_key(rr.repo, i), "order_source": src, "provenance": c.provenance,
                          "map": o.get("map"), "config": o.get("config"), "verdict": v.verdict,
-                         "classes": list(v.classes), "lines": V.render(v)})
+                         "classes": list(v.classes), "default_config": v.default_config,
+                         "dc_unchecked": v.dc_unchecked, "lines": V.render(v)})
             per_map.setdefault(o.get("map"), []).append((rr.repo, c, v))
             per_map.setdefault(o.get("config"), []).append((rr.repo, c, v))
     blk["rows"] = rows
+    # s15 ADAPTER RULES, EXCLUDED DIRECTORY: population candidates inside excluded directories (manifest_r5.py
+    # excluded_counts, from SUBTREE_SIZES.json); None when not given
+    blk["excluded_dir_candidates"] = (excluded_counts or {}).get(rr.repo)
     return blk, rr, per_map
 
 
@@ -303,11 +345,17 @@ def totals(blocks, exclude=()):
 
 
 def build(repos, outcomes, *, classes=None, spike_lines=None, negative_ids=None, founder_verdict=None,
-          cts_controls=None, gate_differences=(), names_o3_stepper=None):
+          cts_controls=None, gate_differences=(), names_o3_stepper=None, hand_checked=(), excluded_counts=None):
+    """hand_checked: claim keys whose DEFAULT-CONFIG disagreement has a hand-check record (default none);
+    excluded_counts: {repo: {'outside', 'in_scope'}} (manifest_r5.py excluded_counts) or None."""
     classes = classes or D.repo_classes()
+    hand_checked = frozenset(hand_checked)
+    stray = {k for k in hand_checked if k not in outcomes}
+    if stray:
+        raise ValueError(f"hand-check records for claim keys with no stage B outcome: {sorted(stray)}")
     blocks, rrs, per_map = [], {}, {}
     for e in repos:
-        b, rr, pm = repo_block(e, classes[e["repo"]], outcomes, spike_lines)
+        b, rr, pm = repo_block(e, classes[e["repo"]], outcomes, spike_lines, hand_checked, excluded_counts)
         blocks.append(b)
         rrs[e["repo"]] = rr
         for k, v in pm.items():
@@ -337,7 +385,17 @@ def _vrow(x):
     return (f"{x['n']} scored: ACCEPTED {x['ACCEPTED']}, CANDIDATE {x['CANDIDATE']}, UNKNOWN {x['UNKNOWN']}, "
             f"INCONCLUSIVE {x['INCONCLUSIVE']}; map ACCEPTED {x['map_accepted']} (table-exact "
             f"{x['map_accepted_table_exact']}, old-state-exact {x['map_accepted_old_state_exact']}); classes "
-            + ", ".join(f"{k} {v}" for k, v in x["classes"].items()) + f"; CANDIDATE rate {rate_md(x['candidate_rate'])}")
+            + ", ".join(f"{k} {v}" for k, v in x["classes"].items()) + f"; CANDIDATE rate {rate_md(x['candidate_rate'])}"
+            + _dc_md(x["default_config"]))
+
+
+def _dc_md(d):
+    if not d["n"]:
+        return f"; {V.DEFAULT_CONFIG} 0"
+    return (f"; {V.DEFAULT_CONFIG} (counted apart) {d['n']}: agree {d['agree']}, '{V.DC_UNCHECKED}' {d['unchecked']} ("
+            + ", ".join(f"{k} {n}" for k, n in d["unchecked_classes"].items())
+            + f"), CANDIDATE after hand check ({V.HAND_CHECK_LABEL}) {d['hand_checked_candidate']}, "
+              f"other {d['other']}")
 
 
 def _n(x):
@@ -368,6 +426,9 @@ def render_md(rep):
               f"- IN DOMAIN: {_n(ind)}, share {rate_md(ind['share_of_claims'])}",
               f"  - reached: {_n(ind['reached'])}; reach {rate_md(ind['reached_share'])}",
               f"  - NOT REACHED: {_n(ind['not_reached'])}; causes {ind['not_reached_causes']}",
+              "  - population candidates inside excluded directories: " + (
+                  f"{b['excluded_dir_candidates']['outside']} of {b['excluded_dir_candidates']['in_scope']}"
+                  if b["excluded_dir_candidates"] else "n/a"),
               f"- OUT OF DOMAIN: {_n(b['out_of_domain'])}"]
         for code, x in b["out_of_domain"]["by_reason"].items():
             extra = (f"; of which '{RS.METHOD_CLASS_DISAGREE}' {x['method_class_disagreement']}"

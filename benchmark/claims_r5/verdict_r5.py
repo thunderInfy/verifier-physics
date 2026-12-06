@@ -23,6 +23,13 @@ every order up to it holds with VERIFIED or WITHIN-WRITTEN-PRECISION; otherwise 
 certified)'. Errata 3: a Rosenbrock map run with J = 0 or an IMEX map run without its implicit part is named only
 EXPLICIT_AS_RUN and its stated order is not compared.
 
+DEFAULT-CONFIG (2026-12-06 s15 ADAPTER RULES): when the adapter ran a configuration the adapter writer chose because the
+function string names no method or order (the resolution records a 'default method/order' choice; the manifest's
+default_config), the verdict is labelled DEFAULT-CONFIG. Agreement counts (ACCEPTED, labelled). A disagreement that
+would be a CANDIDATE (ORDER-BELOW, TABLEAU-MISMATCH) is not one: the finding's status is DC_UNCHECKED and the verdict
+is INCONCLUSIVE with that reason, until a hand check ('model-session review, founder-recorded') confirms the documented
+function runs that default (hand_checked=True), which restores CANDIDATE.
+
 Self-comparisons of round 4 (AFFINE-BUT-INCONSISTENT, layer 1 vs layer 2, autonomous vs non-autonomous, stage times)
 are computed without the claim by report_r4.lines_of on the harvest state, as in round 4; they are not repeated here.
 """
@@ -49,6 +56,9 @@ CLASSES = (ORDER_BELOW, ORDER_ABOVE, TABLEAU_MISMATCH, CONTRACT_MISMATCH, NOT_A_
 EXPLICIT_AS_RUN = "explicit tableau as run (J = 0 / no implicit part)"
 CERTIFIED_LABELS = ("VERIFIED", "WITHIN-WRITTEN-PRECISION")
 WITHIN_BOUND = "COMPUTED-WITHIN-BOUND"
+DEFAULT_CONFIG = "DEFAULT-CONFIG"
+DC_UNCHECKED = "DEFAULT-CONFIG disagreement, unchecked"
+HAND_CHECK_LABEL = "model-session review, founder-recorded"
 
 
 # ---------------------------------------------------------------- the checker result for one map
@@ -142,6 +152,12 @@ class Verdict:
     order_source: str | None              # resolve.ORDER_STATED / ORDER_VIA_LIST
     name: str                             # the scheme as reported (EXPLICIT_AS_RUN under errata 3)
     notes: tuple[str, ...] = field(default=())
+    default_config: bool = False          # s15 ADAPTER RULES: the adapter ran the writer's default choice
+    hand_checked: bool = False            # a DEFAULT-CONFIG disagreement confirmed by a hand check
+
+    @property
+    def dc_unchecked(self):
+        return any(f.status == DC_UNCHECKED for f in self.findings)
 
     @property
     def classes(self):
@@ -194,7 +210,28 @@ def compare_tableau(scheme, table, table_exact):
                     f"tableau of '{name}' ({t.reference}) {tableaux_r5.as_strings(t)}"), None)
 
 
-def verdict(claim, result: CheckerResult) -> Verdict:
+def verdict(claim, result: CheckerResult, *, default_config: bool = False, hand_checked: bool = False) -> Verdict:
+    """default_config: the adapter's resolution records the configuration as the writer's default choice (the
+    function string names no method/order). hand_checked: a DEFAULT-CONFIG disagreement has a hand-check record
+    (s15 ADAPTER RULES); refused without default_config."""
+    if hand_checked and not default_config:
+        raise ValueError("a hand-check record applies only to a DEFAULT-CONFIG result")
+    v = _verdict(claim, result)
+    if not default_config:
+        return v
+    notes = v.notes + (DEFAULT_CONFIG,)
+    gated = tuple(Finding(f.cls, DC_UNCHECKED, f.text) if f.status == CANDIDATE and not hand_checked else f
+                  for f in v.findings)
+    if any(f.status == DC_UNCHECKED for f in gated):
+        return Verdict(INCONCLUSIVE, DC_UNCHECKED, gated, v.lines + (DC_UNCHECKED,), v.side, v.order_source, v.name,
+                       notes, default_config=True)
+    if hand_checked and v.verdict == CANDIDATE:
+        notes += (f"hand check: {HAND_CHECK_LABEL}",)
+    return Verdict(v.verdict, v.reason, gated, v.lines, v.side, v.order_source, v.name, notes, default_config=True,
+                   hand_checked=hand_checked and v.verdict == CANDIDATE)
+
+
+def _verdict(claim, result: CheckerResult) -> Verdict:
     if claim.order is None:
         raise ValueError("not in the stage B population: the claim has no order (stated or list-filled)")
     side = effective_time_dependence(claim.time_dependence)

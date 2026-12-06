@@ -199,3 +199,43 @@ def test_null_scheme_never_tableau_mismatch():
     assert V.TABLEAU_MISMATCH not in v.classes and v.verdict == V.ACCEPTED
     assert any("null scheme" in x for x in v.lines)
     assert V.compare_tableau(None, _table(T.RK4), True)[0] is None
+
+
+# ------------------------------------------------------------------ s15 ADAPTER RULES, DEFAULT-CONFIG
+
+def test_default_config_agreement_counts_labelled():
+    v = V.verdict(rc(scheme="Some method", order=2), acc(exact(2), exact(2)), default_config=True)
+    assert v.verdict == V.ACCEPTED and v.default_config and V.DEFAULT_CONFIG in v.notes and not v.dc_unchecked
+    assert V.DEFAULT_CONFIG in V.render(v)[0]
+    # ORDER-ABOVE stays reported and the verdict ACCEPTED
+    v = V.verdict(rc(scheme="Some method", order=2), acc(exact(3), exact(3)), default_config=True)
+    assert v.verdict == V.ACCEPTED and v.classes == (V.ORDER_ABOVE,) and v.findings[0].status == V.REPORTED
+
+
+def test_default_config_order_below_unchecked_not_candidate():
+    claim = rc(scheme="RungeKutta order 3", order=3, time_dependence="unstated")
+    assert V.verdict(claim, PYG_LIKE).verdict == V.CANDIDATE          # without the flag: unchanged
+    v = V.verdict(claim, PYG_LIKE, default_config=True)
+    assert v.verdict == V.INCONCLUSIVE and v.reason == V.DC_UNCHECKED and v.dc_unchecked
+    assert v.classes == (V.ORDER_BELOW,) and v.findings[0].status == V.DC_UNCHECKED
+    assert not any(f.status == V.CANDIDATE for f in v.findings)
+    assert any(V.DC_UNCHECKED in x for x in V.render(v))
+
+
+def test_default_config_tableau_mismatch_unchecked_then_hand_checked():
+    res = acc(exact(2), exact(2), table=_table(T.MIDPOINT), table_exact=True)
+    v = V.verdict(rc(scheme="SSPRK22", order=2), res, default_config=True)
+    assert v.verdict == V.INCONCLUSIVE and v.reason == V.DC_UNCHECKED and v.classes == (V.TABLEAU_MISMATCH,)
+    h = V.verdict(rc(scheme="SSPRK22", order=2), res, default_config=True, hand_checked=True)
+    assert h.verdict == V.CANDIDATE and h.hand_checked and h.findings[0].status == V.CANDIDATE
+    assert any(V.HAND_CHECK_LABEL in n for n in h.notes) and V.DEFAULT_CONFIG in h.notes
+
+
+def test_hand_check_needs_default_config():
+    with pytest.raises(ValueError, match="DEFAULT-CONFIG"):
+        V.verdict(rc(scheme="X", order=2), acc(exact(2), exact(2)), hand_checked=True)
+
+
+def test_default_config_unknown_unchanged():
+    v = V.verdict(rc(scheme="X", order=2), V.CheckerResult("UNKNOWN", cause="no fixed-dt entry"), default_config=True)
+    assert v.verdict == V.UNKNOWN and v.findings == () and v.default_config and not v.dc_unchecked

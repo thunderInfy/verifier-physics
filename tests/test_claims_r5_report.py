@@ -214,3 +214,65 @@ def test_markdown_wording():
 def test_markdown_json_serialisable():
     rep = build()
     json.dumps({k: v for k, v in rep.items()})
+
+
+# ------------------------------------------------------------------ s15 ADAPTER RULES
+
+def _dc_scenario():
+    """CTS claims 0 and 1 reached under a DEFAULT-CONFIG adapter: 0 agrees, 1 disagrees (ORDER-BELOW)."""
+    repos, outcomes = scenario()
+    k0, k1 = RP.claim_key(RP.CTS, 0), RP.claim_key(RP.CTS, 1)
+    outcomes[k0] = {**outcomes[k0], "result": acc(exact(3), exact(3)), "default_config": True}
+    outcomes[k1] = {**outcomes[k1], "result": acc(exact(2), exact(2)), "default_config": True}
+    return repos, outcomes, k0, k1
+
+
+def test_default_config_counted_apart_and_not_candidate():
+    repos, outcomes, k0, k1 = _dc_scenario()
+    rep = RP.build(repos, outcomes)
+    cts = {b["repo"]: b for b in rep["repos"]}[RP.CTS]
+    st = cts["verdicts"][RS.ORDER_STATED]
+    assert st["default_config"] == {"n": 2, "agree": 1, "unchecked": 1,
+                                    "unchecked_classes": {V.ORDER_BELOW: 1, V.TABLEAU_MISMATCH: 0},
+                                    "hand_checked_candidate": 0, "other": 0}
+    assert st["CANDIDATE"] == 0 and st["classes"][V.ORDER_BELOW] == 0 and st["candidate_rate"]["k"] == 0
+    assert st["ACCEPTED"] == 4 and st["INCONCLUSIVE"] == 1
+    row = [r for r in cts["rows"] if r["key"] == k1][0]
+    assert row["dc_unchecked"] and row["verdict"] == V.INCONCLUSIVE
+    md = RP.render_md(rep)
+    assert V.DC_UNCHECKED in md and "DEFAULT-CONFIG (counted apart) 2" in md
+
+
+def test_default_config_hand_check_record_makes_candidate():
+    repos, outcomes, k0, k1 = _dc_scenario()
+    st = {b["repo"]: b for b in RP.build(repos, outcomes, hand_checked=[k1])["repos"]}[RP.CTS]["verdicts"][
+        RS.ORDER_STATED]
+    assert st["CANDIDATE"] == 1 and st["classes"][V.ORDER_BELOW] == 1
+    assert st["default_config"]["hand_checked_candidate"] == 1 and st["default_config"]["unchecked"] == 0
+    # a hand-check record must name a DEFAULT-CONFIG disagreement
+    with pytest.raises(ValueError, match="not a DEFAULT-CONFIG disagreement"):
+        RP.build(repos, outcomes, hand_checked=[k0])
+    with pytest.raises(ValueError, match="no stage B outcome"):
+        RP.build(repos, outcomes, hand_checked=["nobody/none#0"])
+
+
+def test_default_config_positive_control_waits_for_hand_check():
+    repos, outcomes = scenario()
+    k = RP.claim_key(RP.PYGIMLI, 0)
+    outcomes[k] = {**outcomes[k], "default_config": True}
+    pos = RP.build(repos, outcomes)["controls"]["positive"]
+    assert not pos["stop"] and pos["pending_hand_check"] and pos["docs"][0]["status"].startswith(V.DC_UNCHECKED)
+    pos = RP.build(repos, outcomes, hand_checked=[k])["controls"]["positive"]
+    assert not pos["stop"] and pos["docs"][0]["status"].startswith("CANDIDATE ORDER-BELOW")
+
+
+def test_excluded_dir_counts_and_cause_apart():
+    repos, outcomes = scenario()
+    outcomes[RP.claim_key(RP.CODE_SATURNE, 0)] = {"reached": False, "cause": "NOT REACHED (excluded_dir)"}
+    rep = RP.build(repos, outcomes, excluded_counts={RP.TRIXI: {"outside": 46, "in_scope": 205}})
+    b = {x["repo"]: x for x in rep["repos"]}
+    assert b[RP.TRIXI]["excluded_dir_candidates"] == {"outside": 46, "in_scope": 205}
+    assert b[RP.CTS]["excluded_dir_candidates"] is None
+    assert b[RP.CODE_SATURNE]["in_domain"]["not_reached_causes"] == {"NOT REACHED (excluded_dir)": 1}
+    md = RP.render_md(rep)
+    assert "population candidates inside excluded directories: 46 of 205" in md
