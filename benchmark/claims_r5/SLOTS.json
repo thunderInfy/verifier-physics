@@ -1,0 +1,2072 @@
+{
+ "n_repos_status_differ": 16,
+ "n_sessions": 60,
+ "n_slots_differ": 25,
+ "readings": [
+  "PRIMARY",
+  "AS-RUN",
+  "SECONDARY"
+ ],
+ "repos": [
+  {
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "slots": {
+    "w1": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0770",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0770",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0770",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "AS-RUN",
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0778",
+       "kind": "rerun",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0771",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "void",
+       "id": "w0771",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_void"
+      },
+      {
+       "as_run": "kept",
+       "id": "w0778",
+       "kind": "rerun",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "stage A void"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "code-saturne/code_saturne",
+   "slots": {
+    "w1": {
+     "differ": true,
+     "differ_from_primary": [
+      "AS-RUN"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": null,
+       "kind": null,
+       "state": "flagged, no rerun"
+      },
+      "PRIMARY": {
+       "id": "w0805",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0805",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "flagged",
+       "id": "w0805",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "AS-RUN"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": null,
+       "kind": null,
+       "state": "flagged, no rerun"
+      },
+      "PRIMARY": {
+       "id": "w0806",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0806",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "flagged",
+       "id": "w0806",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "0 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "2 of 2 slots filled"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "conservation-laws/ryujin",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0814",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0814",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0814",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0814",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0815",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0815",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0815",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0815",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "2 of 2 slots filled"
+   },
+   "status_differ": false
+  },
+  {
+   "repo": "cselab/aphros",
+   "slots": {
+    "w1": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0816",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0816",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0816",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0817",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0817",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0817",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "stage A void"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "devsim/devsim",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0818",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0818",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0818",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0818",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0819",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0819",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0819",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "1 of 2 slots filled"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "slots": {
+    "w1": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0811",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0811",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0811",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0812",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0812",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0812",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "stage A void"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "flexi-framework/flexi",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0820",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0820",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0820",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0820",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0821",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0821",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0821",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0821",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "2 of 2 slots filled"
+   },
+   "status_differ": false
+  },
+  {
+   "repo": "fppimenta/rheoTool",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0822",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0822",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0822",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0822",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0823",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0823",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0823",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0823",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "2 of 2 slots filled"
+   },
+   "status_differ": false
+  },
+  {
+   "repo": "GeoscienceAustralia/anuga_core",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0776",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0776",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0776",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0776",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "AS-RUN",
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      },
+      "PRIMARY": {
+       "id": "w0777",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "void",
+       "id": "w0777",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_void"
+      },
+      {
+       "as_run": "void",
+       "id": "w0779",
+       "kind": "rerun",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_void"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "1 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "1 of 2 slots filled"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "gimli-org/pyGIMLi",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0780",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0780",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0780",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0780",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0781",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0781",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0781",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "1 of 2 slots filled"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "idaholab/moose",
+   "slots": {
+    "w1": {
+     "differ": true,
+     "differ_from_primary": [
+      "AS-RUN",
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      },
+      "PRIMARY": {
+       "id": "w0782",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "void",
+       "id": "w0782",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_void"
+      },
+      {
+       "as_run": "void",
+       "id": "w0789",
+       "kind": "rerun",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_void"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "AS-RUN"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      },
+      "PRIMARY": {
+       "id": "w0783",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0783",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "void",
+       "id": "w0783",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_void"
+      },
+      {
+       "as_run": "void",
+       "id": "w0790",
+       "kind": "rerun",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_void"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "stage A void",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "1 of 2 slots filled"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "INSIGNEO/openBF",
+   "slots": {
+    "w1": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0824",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0824",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0824",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0825",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0825",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0825",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "stage A void"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "ITHACA-FV/ITHACA-FV",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0826",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0826",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0826",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0826",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0827",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0827",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0827",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0827",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "2 of 2 slots filled"
+   },
+   "status_differ": false
+  },
+  {
+   "repo": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0828",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0828",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0828",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0828",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0829",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0829",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0829",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "1 of 2 slots filled"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "mberto79/XCALibre.jl",
+   "slots": {
+    "w1": {
+     "differ": true,
+     "differ_from_primary": [
+      "AS-RUN",
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      },
+      "PRIMARY": {
+       "id": "w0794",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0803",
+       "kind": "rerun",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "flagged",
+       "id": "w0794",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_pending"
+      },
+      {
+       "as_run": "flagged",
+       "id": "w0803",
+       "kind": "rerun",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "AS-RUN"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      },
+      "PRIMARY": {
+       "id": "w0795",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0795",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "flagged",
+       "id": "w0795",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      },
+      {
+       "as_run": "flagged",
+       "id": "w0804",
+       "kind": "rerun",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "stage A void",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "2 of 2 slots filled"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "mdolab/adflow",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0830",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0830",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0830",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0830",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0831",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0831",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0831",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "1 of 2 slots filled"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "SciML/FiniteVolumeMethod.jl",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0807",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0807",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0807",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0807",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out"
+      }
+     ]
+    },
+    "w2": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0808",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0808",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0808",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0808",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "2 of 2 slots filled"
+   },
+   "status_differ": false
+  },
+  {
+   "repo": "SciML/RootedTrees.jl",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0772",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0772",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0772",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0772",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out"
+      }
+     ]
+    },
+    "w2": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0773",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0773",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0773",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0773",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "2 of 2 slots filled"
+   },
+   "status_differ": false
+  },
+  {
+   "repo": "simpeg/discretize",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0800",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0800",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0800",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0800",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0801",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0801",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0801",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0801",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "2 of 2 slots filled"
+   },
+   "status_differ": false
+  },
+  {
+   "repo": "simpeg/simpeg",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0798",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0798",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0798",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0798",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out"
+      }
+     ]
+    },
+    "w2": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0799",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0799",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0799",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0799",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "2 of 2 slots filled"
+   },
+   "status_differ": false
+  },
+  {
+   "repo": "sintefmath/Jutul.jl",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0786",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0786",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0786",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0786",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out"
+      }
+     ]
+    },
+    "w2": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0787",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0787",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0787",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0787",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "2 of 2 slots filled"
+   },
+   "status_differ": false
+  },
+  {
+   "repo": "stfc/PSyclone",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0796",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0796",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0796",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0796",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out"
+      }
+     ]
+    },
+    "w2": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0797",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0797",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0797",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0797",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "2 of 2 slots filled"
+   },
+   "status_differ": false
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "slots": {
+    "w1": {
+     "differ": true,
+     "differ_from_primary": [
+      "AS-RUN",
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      },
+      "PRIMARY": {
+       "id": "w0784",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0791",
+       "kind": "rerun",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "void",
+       "id": "w0784",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_void"
+      },
+      {
+       "as_run": "void",
+       "id": "w0791",
+       "kind": "rerun",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_void"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "AS-RUN"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      },
+      "PRIMARY": {
+       "id": "w0785",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0785",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "void",
+       "id": "w0785",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out_void"
+      },
+      {
+       "as_run": "void",
+       "id": "w0792",
+       "kind": "rerun",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_void"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "stage A void",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "2 of 2 slots filled"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "usnistgov/fipy",
+   "slots": {
+    "w1": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0774",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0774",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0774",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0774",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0775",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0775",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0775",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "1 of 2 slots filled"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "vavrines/Kinetic.jl",
+   "slots": {
+    "w1": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0832",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0832",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0832",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_pending"
+      }
+     ]
+    },
+    "w2": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0833",
+       "kind": "orig",
+       "merged": false,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0833",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0833",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out_pending"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "stage A void"
+   },
+   "status_differ": true
+  },
+  {
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "slots": {
+    "w1": {
+     "differ": true,
+     "differ_from_primary": [
+      "SECONDARY"
+     ],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0809",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0809",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": null,
+       "kind": null,
+       "state": "void"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0809",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "FAIL",
+       "where": "out"
+      }
+     ]
+    },
+    "w2": {
+     "differ": false,
+     "differ_from_primary": [],
+     "readings": {
+      "AS-RUN": {
+       "id": "w0810",
+       "kind": "orig",
+       "merged": true,
+       "state": "filled"
+      },
+      "PRIMARY": {
+       "id": "w0810",
+       "kind": "orig",
+       "state": "filled"
+      },
+      "SECONDARY": {
+       "id": "w0810",
+       "kind": "orig",
+       "state": "filled"
+      }
+     },
+     "sessions": [
+      {
+       "as_run": "kept",
+       "id": "w0810",
+       "kind": "orig",
+       "primary": "PASS",
+       "secondary": "PASS",
+       "where": "out"
+      }
+     ]
+    }
+   },
+   "status": {
+    "AS-RUN": "2 of 2 slots filled",
+    "PRIMARY": "2 of 2 slots filled",
+    "SECONDARY": "1 of 2 slots filled"
+   },
+   "status_differ": true
+  }
+ ]
+}
