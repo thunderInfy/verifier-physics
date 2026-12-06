@@ -1,0 +1,190 @@
+start 2026-12-06T00:28:02Z harvest_r4.py cb6a4d11c551962d93180d78614f3c089bada8ddc19240b7c0201016ca3aa269 harvest.py 5eb06a33e63e2633d65a52b432c72a5a5c2f2fe199a7a8ba81450e5cdecf6406 manifest 54ee1030a543d124a0cfa12d640178a9f109af9f75be90e0c8be9935b8754842 pins ok (82 files); 0 maps already done
+map CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u! 2026-12-06T00:28:02Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:28:02Z
+  exit 0 2026-12-06T00:28:19Z
+  [0] ClimaTimeSteppers step_u!(integrator) ARS111: ACCEPTED 2026-12-06T00:28:19Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:28:19Z
+  exit 0 2026-12-06T00:28:37Z
+  [1] ClimaTimeSteppers step_u!(integrator) ARS121: ACCEPTED 2026-12-06T00:28:37Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:28:37Z
+  exit 0 2026-12-06T00:28:53Z
+  [2] ClimaTimeSteppers step_u!(integrator) ARS122: ACCEPTED 2026-12-06T00:28:53Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:28:53Z
+  exit 0 2026-12-06T00:29:12Z
+  [3] ClimaTimeSteppers step_u!(integrator) ARS233: ACCEPTED 2026-12-06T00:29:12Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:29:12Z
+  exit 0 2026-12-06T00:29:30Z
+  [4] ClimaTimeSteppers step_u!(integrator) ARS232: ACCEPTED 2026-12-06T00:29:31Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:29:31Z
+  exit 0 2026-12-06T00:29:48Z
+  [5] ClimaTimeSteppers step_u!(integrator) ARS222: ACCEPTED 2026-12-06T00:29:48Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:29:48Z
+  exit 0 2026-12-06T00:30:15Z
+  [6] ClimaTimeSteppers step_u!(integrator) ARS343: ACCEPTED 2026-12-06T00:30:17Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:30:17Z
+  exit 0 2026-12-06T00:30:39Z
+  [7] ClimaTimeSteppers step_u!(integrator) ARS443: ACCEPTED 2026-12-06T00:30:39Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:30:39Z
+  exit 0 2026-12-06T00:31:03Z
+  [8] ClimaTimeSteppers step_u!(integrator) IMKG232a: ACCEPTED 2026-12-06T00:31:03Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:31:03Z
+  exit 0 2026-12-06T00:31:27Z
+  [9] ClimaTimeSteppers step_u!(integrator) IMKG232b: ACCEPTED 2026-12-06T00:31:27Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:31:27Z
+  exit 0 2026-12-06T00:31:44Z
+  [10] ClimaTimeSteppers step_u!(integrator) IMKG242a: ACCEPTED 2026-12-06T00:31:44Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:31:44Z
+  exit 0 2026-12-06T00:32:04Z
+  [11] ClimaTimeSteppers step_u!(integrator) IMKG242b: ACCEPTED 2026-12-06T00:32:04Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:32:04Z
+  exit 0 2026-12-06T00:32:22Z
+  [12] ClimaTimeSteppers step_u!(integrator) IMKG243a: ACCEPTED 2026-12-06T00:32:22Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:32:22Z
+  exit 0 2026-12-06T00:32:41Z
+  [13] ClimaTimeSteppers step_u!(integrator) IMKG252a: ACCEPTED 2026-12-06T00:32:41Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:32:41Z
+  exit 0 2026-12-06T00:33:02Z
+  [14] ClimaTimeSteppers step_u!(integrator) IMKG252b: ACCEPTED 2026-12-06T00:33:02Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:33:02Z
+  exit 0 2026-12-06T00:33:23Z
+  [15] ClimaTimeSteppers step_u!(integrator) IMKG253a: ACCEPTED 2026-12-06T00:33:23Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:33:23Z
+  exit 0 2026-12-06T00:33:43Z
+  [16] ClimaTimeSteppers step_u!(integrator) IMKG253b: ACCEPTED 2026-12-06T00:33:43Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:33:43Z
+  exit 0 2026-12-06T00:34:02Z
+  [17] ClimaTimeSteppers step_u!(integrator) IMKG254a: ACCEPTED 2026-12-06T00:34:02Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:34:02Z
+  exit 0 2026-12-06T00:34:22Z
+  [18] ClimaTimeSteppers step_u!(integrator) IMKG254b: ACCEPTED 2026-12-06T00:34:22Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:34:22Z
+  exit 0 2026-12-06T00:34:41Z
+  [19] ClimaTimeSteppers step_u!(integrator) IMKG254c: ACCEPTED 2026-12-06T00:34:41Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:34:41Z
+  exit 0 2026-12-06T00:34:58Z
+  [20] ClimaTimeSteppers step_u!(integrator) IMKG342a: ACCEPTED 2026-12-06T00:34:58Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:34:58Z
+  exit 0 2026-12-06T00:35:16Z
+  [21] ClimaTimeSteppers step_u!(integrator) IMKG343a: ACCEPTED 2026-12-06T00:35:16Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:35:16Z
+  exit 0 2026-12-06T00:35:33Z
+  [22] ClimaTimeSteppers step_u!(integrator) DBM453: ACCEPTED 2026-12-06T00:35:34Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:35:34Z
+  exit 0 2026-12-06T00:35:52Z
+  [23] ClimaTimeSteppers step_u!(integrator) HOMMEM1: ACCEPTED 2026-12-06T00:35:52Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:35:52Z
+  exit 0 2026-12-06T00:36:12Z
+  [24] ClimaTimeSteppers step_u!(integrator) ARK437L2SA1: ACCEPTED 2026-12-06T00:36:14Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:36:14Z
+  exit 0 2026-12-06T00:36:35Z
+  [25] ClimaTimeSteppers step_u!(integrator) ARK548L2SA2: ACCEPTED 2026-12-06T00:36:42Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:36:42Z
+  exit 0 2026-12-06T00:36:58Z
+  [26] ClimaTimeSteppers step_u!(integrator) SSP222: ACCEPTED 2026-12-06T00:36:58Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:36:58Z
+  exit 0 2026-12-06T00:37:15Z
+  [27] ClimaTimeSteppers step_u!(integrator) SSP322: ACCEPTED 2026-12-06T00:37:15Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:37:15Z
+  exit 0 2026-12-06T00:37:32Z
+  [28] ClimaTimeSteppers step_u!(integrator) SSP332: ACCEPTED 2026-12-06T00:37:32Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:37:32Z
+  exit 0 2026-12-06T00:37:48Z
+  [29] ClimaTimeSteppers step_u!(integrator) SSP433: ACCEPTED 2026-12-06T00:37:48Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:37:48Z
+  exit 0 2026-12-06T00:38:04Z
+  [30] ClimaTimeSteppers step_u!(integrator) RK4: ACCEPTED 2026-12-06T00:38:04Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:38:04Z
+  exit 0 2026-12-06T00:38:20Z
+  [31] ClimaTimeSteppers step_u!(integrator) SSP22Heuns: ACCEPTED 2026-12-06T00:38:20Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:38:20Z
+  exit 0 2026-12-06T00:38:37Z
+  [32] ClimaTimeSteppers step_u!(integrator) SSP33ShuOsher: ACCEPTED 2026-12-06T00:38:37Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:38:37Z
+  exit 0 2026-12-06T00:38:52Z
+  [33] ClimaTimeSteppers step_u!(integrator) SSPKnoth: ACCEPTED 2026-12-06T00:38:52Z
+  -> ACCEPTED 2026-12-06T00:38:52Z
+map CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u! 2026-12-06T00:38:52Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:38:52Z
+  exit 0 2026-12-06T00:39:01Z
+  [0] ClimaTimeSteppers step_u! LSRK144NiegemannDiehlBusch: ACCEPTED 2026-12-06T00:39:01Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:39:01Z
+  exit 0 2026-12-06T00:39:10Z
+  [1] ClimaTimeSteppers step_u! LSRK54CarpenterKennedy: ACCEPTED 2026-12-06T00:39:10Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:39:10Z
+  exit 0 2026-12-06T00:39:19Z
+  [2] ClimaTimeSteppers step_u! LSRKEulerMethod: ACCEPTED 2026-12-06T00:39:19Z
+  -> ACCEPTED 2026-12-06T00:39:19Z
+map CliMA/ClimaTimeSteppers.jl:src/solvers/rosenbrock.jl:154:step_u! 2026-12-06T00:39:19Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-06T00:39:19Z
+  exit 0 2026-12-06T00:39:33Z
+  [0] ClimaTimeSteppers step_u! RosenbrockCache SSPKnoth: ACCEPTED 2026-12-06T00:39:34Z
+  -> ACCEPTED 2026-12-06T00:39:34Z
+map gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step 2026-12-06T00:39:34Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:39:34Z
+  exit 0 2026-12-06T00:39:36Z
+  $ python -I run_layer2.py pygimli.py (timeout 300s) 2026-12-06T00:39:36Z
+  exit 0 2026-12-06T00:39:37Z
+  [0] pyGIMLi RungeKutta.step order=1: ACCEPTED 2026-12-06T00:39:37Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:39:37Z
+  exit 0 2026-12-06T00:39:37Z
+  $ python -I run_layer2.py pygimli.py (timeout 300s) 2026-12-06T00:39:37Z
+  exit 0 2026-12-06T00:39:38Z
+  [1] pyGIMLi RungeKutta.step order=3: ACCEPTED 2026-12-06T00:39:38Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:39:38Z
+  exit 0 2026-12-06T00:39:39Z
+  $ python -I run_layer2.py pygimli.py (timeout 300s) 2026-12-06T00:39:39Z
+  exit 0 2026-12-06T00:39:40Z
+  [2] pyGIMLi RungeKutta.step order=4: ACCEPTED 2026-12-06T00:39:40Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:39:40Z
+  exit 0 2026-12-06T00:39:41Z
+  $ python -I run_layer2.py pygimli.py (timeout 300s) 2026-12-06T00:39:41Z
+  exit 0 2026-12-06T00:39:42Z
+  [3] pyGIMLi RungeKutta.step order=5: ACCEPTED 2026-12-06T00:39:42Z
+  -> ACCEPTED 2026-12-06T00:39:42Z
+map idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep 2026-12-06T00:39:42Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:39:42Z
+  exit 0 2026-12-06T00:39:43Z
+  $ python -I run_layer2.py moose.py (timeout 300s) 2026-12-06T00:39:43Z
+  exit 0 2026-12-06T00:39:44Z
+  [0] moose SSPRK.solveStep ssprk11: ACCEPTED 2026-12-06T00:39:44Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:39:44Z
+  exit 0 2026-12-06T00:39:44Z
+  $ python -I run_layer2.py moose.py (timeout 300s) 2026-12-06T00:39:44Z
+  exit 0 2026-12-06T00:39:45Z
+  [1] moose SSPRK.solveStep ssprk22: ACCEPTED 2026-12-06T00:39:45Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-06T00:39:45Z
+  exit 0 2026-12-06T00:39:45Z
+  $ python -I run_layer2.py moose.py (timeout 300s) 2026-12-06T00:39:45Z
+  exit 0 2026-12-06T00:39:46Z
+  [2] moose SSPRK.solveStep ssprk33: ACCEPTED 2026-12-06T00:39:46Z
+  -> ACCEPTED 2026-12-06T00:39:46Z
+map trixi-framework/Trixi.jl:src/time_integration/methods_2N.jl:131:step! 2026-12-06T00:39:47Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:39:47Z
+  exit 0 2026-12-06T00:40:30Z
+  [0] Trixi step! SimpleIntegrator2N CarpenterKennedy2N54: ACCEPTED 2026-12-06T00:40:30Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:40:30Z
+  exit 0 2026-12-06T00:40:50Z
+  [1] Trixi step! SimpleIntegrator2N CarpenterKennedy2N43: ACCEPTED 2026-12-06T00:40:50Z
+  -> ACCEPTED 2026-12-06T00:40:50Z
+map trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step! 2026-12-06T00:40:50Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:40:50Z
+  exit 0 2026-12-06T00:41:22Z
+  [0] Trixi step! SimpleIntegrator3Sstar HypDiffN3Erk3Sstar52: ACCEPTED 2026-12-06T00:41:23Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:41:23Z
+  exit 0 2026-12-06T00:41:50Z
+  [1] Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar94: ACCEPTED 2026-12-06T00:41:50Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:41:50Z
+  exit 0 2026-12-06T00:42:10Z
+  [2] Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar32: ACCEPTED 2026-12-06T00:42:10Z
+  -> ACCEPTED 2026-12-06T00:42:10Z
+map trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:170:step! 2026-12-06T00:42:10Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:42:10Z
+  exit 0 2026-12-06T00:42:30Z
+  [0] Trixi step! SimpleIntegratorSSP SimpleSSPRK33: ACCEPTED 2026-12-06T00:42:30Z
+  -> ACCEPTED 2026-12-06T00:42:30Z
+map trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244:step! 2026-12-06T00:42:30Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-06T00:42:30Z
+  exit 0 2026-12-06T00:42:53Z
+  [0] Trixi step! PairedExplicitRK2Integrator PairedExplicitRK2: ACCEPTED 2026-12-06T00:42:53Z
+  -> ACCEPTED 2026-12-06T00:42:53Z
+run done 2026-12-06T00:42:53Z (59 maps); pins after the last map: ok
