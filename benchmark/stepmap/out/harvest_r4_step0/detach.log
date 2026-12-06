@@ -1,0 +1,60 @@
+step0 start 2026-12-06T00:25:12Z at d3f4f44765853d160e43d4fc4c89d03761ca8287
+{
+ "files": 82,
+ "mismatches": [],
+ "ok": true
+}
+{
+ "item1_gate": {
+  "harvest_gate_r4_ii": {
+   "summary_equal": true,
+   "rows_equal": true
+  },
+  "harvest_gate_r4_iib": {
+   "summary_equal": true,
+   "rows_equal": true
+  },
+  "items": 195,
+  "verdict_changes": 0,
+  "increment_only": [
+   "J037 LSRKEulerMethod",
+   "M077 ssprk11",
+   "benchmark/stepmap/false_accept/increment_as_state.py",
+   "benchmark/stepmap/julia/false_accept/increment_as_state.jl"
+  ],
+  "increment_only_as_expected": true,
+  "increment_as_state_refused": true,
+  "increment_as_state": [
+   {
+    "item": "benchmark/stepmap/false_accept/increment_as_state.py",
+    "rule_decision": "AFFINE-BUT-INCONSISTENT",
+    "flag": "INCREMENT-ONLY"
+   },
+   {
+    "item": "benchmark/stepmap/julia/false_accept/increment_as_state.jl",
+    "rule_decision": "AFFINE-BUT-INCONSISTENT",
+    "flag": "INCREMENT-ONLY"
+   }
+  ],
+  "stop": false,
+  "ok": true
+ },
+ "item2_replay": {
+  "C1 INCONCLUSIVE (checker refusal)": true,
+  "C2 not a CANDIDATE": true,
+  "C3/C4 not claim CANDIDATEs (layers agree at order 1, non-autonomous)": true,
+  "pyGIMLi order=3 stage-time finding under (e), any claim": true,
+  "pyGIMLi order=3 is labelled already known": true,
+  "synthetic below-claim map is CANDIDATE": true,
+  "synthetic two-layer-contradiction map is CANDIDATE": true,
+  "step-map bounds on the round-3 state are 30 DIRECT / 16 DELEGATE": true
+ },
+ "item3_claims_never_change_verdicts": {
+  "traced_items": 195,
+  "identical": true,
+  "note": "verdicts depend on the trace only (harvest.decide); claims enter report lines, never verdicts"
+ },
+ "ok": true
+}
+step0 end 2026-12-06T00:25:38Z rc=0
+[office detach] exit 0
