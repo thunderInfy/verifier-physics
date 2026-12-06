@@ -85,3 +85,23 @@ def test_expected_answer_passes_sandboxed_smoke(tmp_path):
                   work=str(tmp_path / "w"))
     assert log["result"]["status"] == "pass", log
     assert log["adapter_sha256"] == MF.sha256(att / "adapter.py")
+
+
+DRY = A5 / "dev/dry_run"
+
+
+def test_dry_run_attempt1_unpacks_byte_identical(tmp_path):
+    """The committed clean-room output (w0767) unpacks to the committed attempt1/ files byte for byte."""
+    att = tmp_path / "attempt1"
+    MF.unpack(DRY / "adapter_r5.json", DEV_IN, att)
+    for n in ("attempt.json", "resolution.json", "adapter.py"):
+        assert (att / n).read_bytes() == (DRY / "attempt1" / n).read_bytes(), n
+
+
+def test_dry_run_adapter_passes_smoke_in_process(tmp_path):
+    """The dry-run adapter passes the smoke runner given an absolute src (the committed attempt1/smoke.json is a
+    fail from a relative --src: a smoke.py tooling problem, see dev/dry_run/RESULT.md)."""
+    src = tmp_path / "src"
+    shutil.copytree(DEV_IN / "src", src)
+    r = R.run(str(DRY / "attempt1/adapter.py"), str(src))
+    assert r["ok"] and r["contract_declared"] == "state" and r["returned"] == "scalar", r
