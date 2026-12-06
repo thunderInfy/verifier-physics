@@ -1,0 +1,217 @@
+{
+ "cap_bytes": 400000,
+ "commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+ "docstring_languages": [
+  "Julia",
+  "Python"
+ ],
+ "dropped_for_cap": [],
+ "excluded_counts": {
+  "directory benchmark*/": 1,
+  "directory test/": 7
+ },
+ "files": [
+  {
+   "bytes": 6849,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 5,
+   "kind": "readme",
+   "names_redacted": 0,
+   "path": "README.md",
+   "sha256": "2fa3041edd6181afe3792f848c4b8cd5a38d699fb95188647075eefb78e6e047",
+   "source": "README.md",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 0
+  },
+  {
+   "bytes": 26875,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 62,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/RootedTrees.jl.md",
+   "sha256": "285d2c6f4a8d79b8117287e4c34ffbcc7afdde34d3a4a9b3ec6ed143c1d61bf1",
+   "source": "src/RootedTrees.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 7034,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 13,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/colored_trees.jl.md",
+   "sha256": "54713d459652e70b5f4c80123af0ad93fcfff8bfc6a132b874946b76960ab741",
+   "source": "src/colored_trees.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 1330,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/latexify.jl.md",
+   "sha256": "7037102b7c9eeffd965855beb8a6ccf9e68d611a35bb1882c137c14474a2d1e0",
+   "source": "src/latexify.jl",
+   "stripped_blocks": 1,
+   "stripped_by_rule": {
+    "for loop (Julia)": 1
+   },
+   "tier": 6
+  },
+  {
+   "bytes": 11654,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 15,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/time_integration_methods.jl.md",
+   "sha256": "50811d5926e76ac8cc2310ed67f34578d5aae3d562d21d2a07375417fe742f6f",
+   "source": "src/time_integration_methods.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 85,
+   "directives_marked": 1,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/src/api_reference.md",
+   "sha256": "0bce934e7f77d02c355eb0e66249884c841b37f964e2e97a7a9d507cbbc99174",
+   "source": "docs/src/api_reference.md",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3504,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/src/developer_interfaces.md",
+   "sha256": "6aea4669f1693feec4e2131b30799767724da9aae476a9b3d9deb2ceaec3abd0",
+   "source": "docs/src/developer_interfaces.md",
+   "stripped_blocks": 1,
+   "stripped_by_rule": {
+    "function (Julia, Fortran)": 1
+   },
+   "tier": 4
+  },
+  {
+   "bytes": 2300,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 5,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/src/index.md",
+   "sha256": "c495430ca671bece6f1fae4ec79abcc8d632f5203436d201163781220d8c2973",
+   "source": "docs/src/index.md",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 1
+  },
+  {
+   "bytes": 5238,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 4,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/src/introduction.md",
+   "sha256": "cabfdda95a6ab99ac70a082b92ca5a3232de92ac6be21f79161cf6dd86649c52",
+   "source": "docs/src/introduction.md",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 1
+  },
+  {
+   "bytes": 2245,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/src/tutorials/ARK_order_conditions.md",
+   "sha256": "6877b4947a84295cea2cde5bd1d4b75000c2da914aa6ab79662b38f1d3c5a069",
+   "source": "docs/src/tutorials/ARK_order_conditions.md",
+   "stripped_blocks": 2,
+   "stripped_by_rule": {
+    "end of a compound statement": 2
+   },
+   "tier": 3
+  },
+  {
+   "bytes": 2931,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 4,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/src/tutorials/RK_order_conditions.md",
+   "sha256": "dd7c684aa631b57d280ddb12c0cd0fbd59d3ac7d8c8bce029838a9f84d7ea782",
+   "source": "docs/src/tutorials/RK_order_conditions.md",
+   "stripped_blocks": 4,
+   "stripped_by_rule": {
+    "end of a compound statement": 3,
+    "function (Julia, Fortran)": 1
+   },
+   "tier": 3
+  },
+  {
+   "bytes": 2154,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/src/tutorials/Rosenbrock_order_conditions.md",
+   "sha256": "5a4ad5feed85b61ebe25bb12c1d368f9f9c4655c522927df13d886b0b2dd06cf",
+   "source": "docs/src/tutorials/Rosenbrock_order_conditions.md",
+   "stripped_blocks": 2,
+   "stripped_by_rule": {
+    "end of a compound statement": 2
+   },
+   "tier": 4
+  },
+  {
+   "bytes": 5574,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 7,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/src/tutorials/basics.md",
+   "sha256": "2d3cb8f7ca9f37f8aa063732bfb33a831fd9200b7052fdfd2e2cc78d49e23cee",
+   "source": "docs/src/tutorials/basics.md",
+   "stripped_blocks": 10,
+   "stripped_by_rule": {
+    "end of a compound statement": 10
+   },
+   "tier": 4
+  }
+ ],
+ "made_by": "benchmark/claims_r5/make_docs.py",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "python_unparsed": [],
+ "repo": "SciML/RootedTrees.jl",
+ "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
+ "total_bytes": 77773,
+ "tree_sha256": "3cfb1a8bd1f9e01a8de2e100c174990f19519ba1ee0817de6233e165acb1e1b4"
+}

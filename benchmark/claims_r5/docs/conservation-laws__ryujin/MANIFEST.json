@@ -1,0 +1,33 @@
+{
+ "cap_bytes": 400000,
+ "commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+ "docstring_languages": [
+  "Julia",
+  "Python"
+ ],
+ "dropped_for_cap": [],
+ "excluded_counts": {},
+ "files": [
+  {
+   "bytes": 1868,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "readme",
+   "names_redacted": 0,
+   "path": "README.md",
+   "sha256": "c744c88253e9693239f51051017a7b360f3c23e5a94ffed443209c24c6d4fe71",
+   "source": "README.md",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 0
+  }
+ ],
+ "made_by": "benchmark/claims_r5/make_docs.py",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "python_unparsed": [],
+ "repo": "conservation-laws/ryujin",
+ "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
+ "total_bytes": 1868,
+ "tree_sha256": "022a07eac49e2f832736748bca62bd174d0f89c763afd3dda17eef3e33c1fed2"
+}

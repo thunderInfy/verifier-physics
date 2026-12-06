@@ -1,0 +1,35 @@
+# Docstrings from src/Discretise/boundary_conditions/0_definition_macro.jl (Julia; signature line and docstring only, code bodies not shown)
+
+[docstring: @define_boundary (src/Discretise/boundary_conditions/0_definition_macro.jl, line 53)]
+signature: macro define_boundary(boundary, operator, definition)
+
+    [code block removed]
+
+Macro to reduce boilerplate code when defining boundary conditions (implemented as functors) and provides access to key fields needed in the implementation of boundary conditions, such as the boundary cell and face objects (more details below)
+
+# Input arguments
+
+- `boundary` specifies the boundary type being defined
+- `operator` specifies the operator to which the condition applies e.g. `Laplacian`
+- `definition` provides the implementation details
+
+# Available fields
+
+- `term` reference to operator on which the boundary applies (gives access to the field and mesh) 
+- `cellID` ID of the corresponding boundary cell
+- `zcellID` sparse matrix linear index for the cell
+- `cells` the mesh cells; read a boundary cell property as `cells.volume[cellID]`
+- `faces` the mesh faces; read a boundary face property as `faces.area[fID]`
+- `fID` ID of the boundary face
+- `cell`, `face` whole boundary cell and face elements, built only when the body names them (slower to compile than column reads)
+- `i` local index of the boundary faces within a kernel or loop
+- `component` for vectors this specifies the components being evaluated (access as `component.value`). For scalars `component = nothing`
+- `time` provides the current simulation time. This only applies to time dependent boundary implementation defined as functions or neural networks.
+
+# Example
+
+Below the use of this macro is illustrated for the implementation of a  `Dirichlet` boundary condition acting on the `Laplacian` using the `Linear` scheme:
+
+    [code block removed]
+
+When called, this functor will return two values `ap` and `an`, where `ap` is the cell contribution for approximating the boundary face value, and `an` is the explicit part of the face value approximation i.e. `ap` contributes to the diagonal of the sparse matrix (left-hand side) and `an` is the explicit contribution assigned to the solution vector `b` on the right-hand of the linear system of equations ``Ax = b``

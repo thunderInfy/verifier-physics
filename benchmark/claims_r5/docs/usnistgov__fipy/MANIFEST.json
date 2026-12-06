@@ -1,0 +1,2678 @@
+{
+ "cap_bytes": 400000,
+ "commit": "5a5ac4b187c06173235ab15ead3c9440d6f20ee2",
+ "docstring_languages": [
+  "Julia",
+  "Python"
+ ],
+ "dropped_for_cap": [
+  {
+   "bytes": 22497,
+   "path": "_docstrings/fipy/matrices/sparseMatrix.py.md",
+   "source": "fipy/matrices/sparseMatrix.py",
+   "tier": 6
+  },
+  {
+   "bytes": 21725,
+   "path": "_docstrings/fipy/matrices/trilinosMatrix.py.md",
+   "source": "fipy/matrices/trilinosMatrix.py",
+   "tier": 6
+  },
+  {
+   "bytes": 19315,
+   "path": "_docstrings/fipy/meshes/abstractMesh.py.md",
+   "source": "fipy/meshes/abstractMesh.py",
+   "tier": 6
+  },
+  {
+   "bytes": 3326,
+   "path": "_docstrings/fipy/meshes/builders/utilityClasses.py.md",
+   "source": "fipy/meshes/builders/utilityClasses.py",
+   "tier": 6
+  },
+  {
+   "bytes": 11784,
+   "path": "_docstrings/fipy/meshes/cylindricalNonUniformGrid2D.py.md",
+   "source": "fipy/meshes/cylindricalNonUniformGrid2D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1424,
+   "path": "_docstrings/fipy/meshes/cylindricalUniformGrid1D.py.md",
+   "source": "fipy/meshes/cylindricalUniformGrid1D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 12402,
+   "path": "_docstrings/fipy/meshes/cylindricalUniformGrid2D.py.md",
+   "source": "fipy/meshes/cylindricalUniformGrid2D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 9086,
+   "path": "_docstrings/fipy/meshes/factoryMeshes.py.md",
+   "source": "fipy/meshes/factoryMeshes.py",
+   "tier": 6
+  },
+  {
+   "bytes": 29357,
+   "path": "_docstrings/fipy/meshes/gmshMesh.py.md",
+   "source": "fipy/meshes/gmshMesh.py",
+   "tier": 6
+  },
+  {
+   "bytes": 15066,
+   "path": "_docstrings/fipy/meshes/mesh.py.md",
+   "source": "fipy/meshes/mesh.py",
+   "tier": 6
+  },
+  {
+   "bytes": 355,
+   "path": "_docstrings/fipy/meshes/mesh1D.py.md",
+   "source": "fipy/meshes/mesh1D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 13500,
+   "path": "_docstrings/fipy/meshes/mesh2D.py.md",
+   "source": "fipy/meshes/mesh2D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1372,
+   "path": "_docstrings/fipy/meshes/nonUniformGrid1D.py.md",
+   "source": "fipy/meshes/nonUniformGrid1D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 10663,
+   "path": "_docstrings/fipy/meshes/nonUniformGrid2D.py.md",
+   "source": "fipy/meshes/nonUniformGrid2D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 15586,
+   "path": "_docstrings/fipy/meshes/nonUniformGrid3D.py.md",
+   "source": "fipy/meshes/nonUniformGrid3D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2153,
+   "path": "_docstrings/fipy/meshes/periodicGrid1D.py.md",
+   "source": "fipy/meshes/periodicGrid1D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2910,
+   "path": "_docstrings/fipy/meshes/periodicGrid2D.py.md",
+   "source": "fipy/meshes/periodicGrid2D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 4403,
+   "path": "_docstrings/fipy/meshes/periodicGrid3D.py.md",
+   "source": "fipy/meshes/periodicGrid3D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 694,
+   "path": "_docstrings/fipy/meshes/representations/abstractRepresentation.py.md",
+   "source": "fipy/meshes/representations/abstractRepresentation.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1771,
+   "path": "_docstrings/fipy/meshes/representations/gridRepresentation.py.md",
+   "source": "fipy/meshes/representations/gridRepresentation.py",
+   "tier": 6
+  },
+  {
+   "bytes": 666,
+   "path": "_docstrings/fipy/meshes/representations/meshRepresentation.py.md",
+   "source": "fipy/meshes/representations/meshRepresentation.py",
+   "tier": 6
+  },
+  {
+   "bytes": 665,
+   "path": "_docstrings/fipy/meshes/skewedGrid2D.py.md",
+   "source": "fipy/meshes/skewedGrid2D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2026,
+   "path": "_docstrings/fipy/meshes/sphericalNonUniformGrid1D.py.md",
+   "source": "fipy/meshes/sphericalNonUniformGrid1D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1396,
+   "path": "_docstrings/fipy/meshes/sphericalUniformGrid1D.py.md",
+   "source": "fipy/meshes/sphericalUniformGrid1D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 7745,
+   "path": "_docstrings/fipy/meshes/topologies/abstractTopology.py.md",
+   "source": "fipy/meshes/topologies/abstractTopology.py",
+   "tier": 6
+  },
+  {
+   "bytes": 15149,
+   "path": "_docstrings/fipy/meshes/topologies/gridTopology.py.md",
+   "source": "fipy/meshes/topologies/gridTopology.py",
+   "tier": 6
+  },
+  {
+   "bytes": 757,
+   "path": "_docstrings/fipy/meshes/topologies/meshTopology.py.md",
+   "source": "fipy/meshes/topologies/meshTopology.py",
+   "tier": 6
+  },
+  {
+   "bytes": 15007,
+   "path": "_docstrings/fipy/meshes/tri2D.py.md",
+   "source": "fipy/meshes/tri2D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 279,
+   "path": "_docstrings/fipy/meshes/uniformGrid.py.md",
+   "source": "fipy/meshes/uniformGrid.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1934,
+   "path": "_docstrings/fipy/meshes/uniformGrid1D.py.md",
+   "source": "fipy/meshes/uniformGrid1D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 14193,
+   "path": "_docstrings/fipy/meshes/uniformGrid2D.py.md",
+   "source": "fipy/meshes/uniformGrid2D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 28549,
+   "path": "_docstrings/fipy/meshes/uniformGrid3D.py.md",
+   "source": "fipy/meshes/uniformGrid3D.py",
+   "tier": 6
+  },
+  {
+   "bytes": 289,
+   "path": "_docstrings/fipy/terms/__init__.py.md",
+   "source": "fipy/terms/__init__.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1137,
+   "path": "_docstrings/fipy/terms/abstractBinaryTerm.py.md",
+   "source": "fipy/terms/abstractBinaryTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 9452,
+   "path": "_docstrings/fipy/terms/abstractConvectionTerm.py.md",
+   "source": "fipy/terms/abstractConvectionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 11459,
+   "path": "_docstrings/fipy/terms/abstractDiffusionTerm.py.md",
+   "source": "fipy/terms/abstractDiffusionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 5660,
+   "path": "_docstrings/fipy/terms/advectionTerm.py.md",
+   "source": "fipy/terms/advectionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 10937,
+   "path": "_docstrings/fipy/terms/binaryTerm.py.md",
+   "source": "fipy/terms/binaryTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1876,
+   "path": "_docstrings/fipy/terms/cellTerm.py.md",
+   "source": "fipy/terms/cellTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 677,
+   "path": "_docstrings/fipy/terms/centralDiffConvectionTerm.py.md",
+   "source": "fipy/terms/centralDiffConvectionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 8365,
+   "path": "_docstrings/fipy/terms/coupledBinaryTerm.py.md",
+   "source": "fipy/terms/coupledBinaryTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 13128,
+   "path": "_docstrings/fipy/terms/diffusionTerm.py.md",
+   "source": "fipy/terms/diffusionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 687,
+   "path": "_docstrings/fipy/terms/explicitDiffusionTerm.py.md",
+   "source": "fipy/terms/explicitDiffusionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 499,
+   "path": "_docstrings/fipy/terms/explicitSourceTerm.py.md",
+   "source": "fipy/terms/explicitSourceTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 717,
+   "path": "_docstrings/fipy/terms/explicitUpwindConvectionTerm.py.md",
+   "source": "fipy/terms/explicitUpwindConvectionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1238,
+   "path": "_docstrings/fipy/terms/exponentialConvectionTerm.py.md",
+   "source": "fipy/terms/exponentialConvectionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 572,
+   "path": "_docstrings/fipy/terms/faceTerm.py.md",
+   "source": "fipy/terms/faceTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2896,
+   "path": "_docstrings/fipy/terms/firstOrderAdvectionTerm.py.md",
+   "source": "fipy/terms/firstOrderAdvectionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 652,
+   "path": "_docstrings/fipy/terms/hybridConvectionTerm.py.md",
+   "source": "fipy/terms/hybridConvectionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1432,
+   "path": "_docstrings/fipy/terms/implicitSourceTerm.py.md",
+   "source": "fipy/terms/implicitSourceTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 3250,
+   "path": "_docstrings/fipy/terms/nonDiffusionTerm.py.md",
+   "source": "fipy/terms/nonDiffusionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1256,
+   "path": "_docstrings/fipy/terms/powerLawConvectionTerm.py.md",
+   "source": "fipy/terms/powerLawConvectionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 403,
+   "path": "_docstrings/fipy/terms/residualTerm.py.md",
+   "source": "fipy/terms/residualTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 716,
+   "path": "_docstrings/fipy/terms/sourceTerm.py.md",
+   "source": "fipy/terms/sourceTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 23239,
+   "path": "_docstrings/fipy/terms/term.py.md",
+   "source": "fipy/terms/term.py",
+   "tier": 6
+  },
+  {
+   "bytes": 5035,
+   "path": "_docstrings/fipy/terms/transientTerm.py.md",
+   "source": "fipy/terms/transientTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 4540,
+   "path": "_docstrings/fipy/terms/unaryTerm.py.md",
+   "source": "fipy/terms/unaryTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2123,
+   "path": "_docstrings/fipy/terms/upwindConvectionTerm.py.md",
+   "source": "fipy/terms/upwindConvectionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 579,
+   "path": "_docstrings/fipy/terms/vanLeerConvectionTerm.py.md",
+   "source": "fipy/terms/vanLeerConvectionTerm.py",
+   "tier": 6
+  },
+  {
+   "bytes": 509,
+   "path": "_docstrings/fipy/tools/__init__.py.md",
+   "source": "fipy/tools/__init__.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1696,
+   "path": "_docstrings/fipy/tools/changelog.py.md",
+   "source": "fipy/tools/changelog.py",
+   "tier": 6
+  },
+  {
+   "bytes": 383,
+   "path": "_docstrings/fipy/tools/comms/commWrapper.py.md",
+   "source": "fipy/tools/comms/commWrapper.py",
+   "tier": 6
+  },
+  {
+   "bytes": 356,
+   "path": "_docstrings/fipy/tools/debug.py.md",
+   "source": "fipy/tools/debug.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1445,
+   "path": "_docstrings/fipy/tools/decorators.py.md",
+   "source": "fipy/tools/decorators.py",
+   "tier": 6
+  },
+  {
+   "bytes": 469,
+   "path": "_docstrings/fipy/tools/dimensions/DictWithDefault.py.md",
+   "source": "fipy/tools/dimensions/DictWithDefault.py",
+   "tier": 6
+  },
+  {
+   "bytes": 612,
+   "path": "_docstrings/fipy/tools/dimensions/NumberDict.py.md",
+   "source": "fipy/tools/dimensions/NumberDict.py",
+   "tier": 6
+  },
+  {
+   "bytes": 42136,
+   "path": "_docstrings/fipy/tools/dimensions/physicalField.py.md",
+   "source": "fipy/tools/dimensions/physicalField.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1897,
+   "path": "_docstrings/fipy/tools/dump.py.md",
+   "source": "fipy/tools/dump.py",
+   "tier": 6
+  },
+  {
+   "bytes": 316,
+   "path": "_docstrings/fipy/tools/inline.py.md",
+   "source": "fipy/tools/inline.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1600,
+   "path": "_docstrings/fipy/tools/logging/environment.py.md",
+   "source": "fipy/tools/logging/environment.py",
+   "tier": 6
+  },
+  {
+   "bytes": 16507,
+   "path": "_docstrings/fipy/tools/numerix.py.md",
+   "source": "fipy/tools/numerix.py",
+   "tier": 6
+  },
+  {
+   "bytes": 939,
+   "path": "_docstrings/fipy/tools/parser.py.md",
+   "source": "fipy/tools/parser.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2092,
+   "path": "_docstrings/fipy/tools/sharedtempfile.py.md",
+   "source": "fipy/tools/sharedtempfile.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1438,
+   "path": "_docstrings/fipy/tools/vector.py.md",
+   "source": "fipy/tools/vector.py",
+   "tier": 6
+  },
+  {
+   "bytes": 488,
+   "path": "_docstrings/fipy/variables/addOverFacesVariable.py.md",
+   "source": "fipy/variables/addOverFacesVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2615,
+   "path": "_docstrings/fipy/variables/betaNoiseVariable.py.md",
+   "source": "fipy/variables/betaNoiseVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 362,
+   "path": "_docstrings/fipy/variables/binaryOperatorVariable.py.md",
+   "source": "fipy/variables/binaryOperatorVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 765,
+   "path": "_docstrings/fipy/variables/cellToFaceVariable.py.md",
+   "source": "fipy/variables/cellToFaceVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 15475,
+   "path": "_docstrings/fipy/variables/cellVariable.py.md",
+   "source": "fipy/variables/cellVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 772,
+   "path": "_docstrings/fipy/variables/coupledCellVariable.py.md",
+   "source": "fipy/variables/coupledCellVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 15089,
+   "path": "_docstrings/fipy/variables/distanceVariable.py.md",
+   "source": "fipy/variables/distanceVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2249,
+   "path": "_docstrings/fipy/variables/exponentialNoiseVariable.py.md",
+   "source": "fipy/variables/exponentialNoiseVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1550,
+   "path": "_docstrings/fipy/variables/faceGradContributionsVariable.py.md",
+   "source": "fipy/variables/faceGradContributionsVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1296,
+   "path": "_docstrings/fipy/variables/faceGradVariable.py.md",
+   "source": "fipy/variables/faceGradVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1231,
+   "path": "_docstrings/fipy/variables/faceVariable.py.md",
+   "source": "fipy/variables/faceVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2602,
+   "path": "_docstrings/fipy/variables/gammaNoiseVariable.py.md",
+   "source": "fipy/variables/gammaNoiseVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1024,
+   "path": "_docstrings/fipy/variables/gaussCellGradVariable.py.md",
+   "source": "fipy/variables/gaussCellGradVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 3622,
+   "path": "_docstrings/fipy/variables/gaussianNoiseVariable.py.md",
+   "source": "fipy/variables/gaussianNoiseVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 617,
+   "path": "_docstrings/fipy/variables/histogramVariable.py.md",
+   "source": "fipy/variables/histogramVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 435,
+   "path": "_docstrings/fipy/variables/interfaceAreaVariable.py.md",
+   "source": "fipy/variables/interfaceAreaVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 435,
+   "path": "_docstrings/fipy/variables/interfaceFlagVariable.py.md",
+   "source": "fipy/variables/interfaceFlagVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 400,
+   "path": "_docstrings/fipy/variables/leastSquaresCellGradVariable.py.md",
+   "source": "fipy/variables/leastSquaresCellGradVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1467,
+   "path": "_docstrings/fipy/variables/levelSetDiffusionVariable.py.md",
+   "source": "fipy/variables/levelSetDiffusionVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 10561,
+   "path": "_docstrings/fipy/variables/meshVariable.py.md",
+   "source": "fipy/variables/meshVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1066,
+   "path": "_docstrings/fipy/variables/modCellGradVariable.py.md",
+   "source": "fipy/variables/modCellGradVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 3657,
+   "path": "_docstrings/fipy/variables/modularVariable.py.md",
+   "source": "fipy/variables/modularVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1075,
+   "path": "_docstrings/fipy/variables/noiseVariable.py.md",
+   "source": "fipy/variables/noiseVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 24426,
+   "path": "_docstrings/fipy/variables/operatorVariable.py.md",
+   "source": "fipy/variables/operatorVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2500,
+   "path": "_docstrings/fipy/variables/surfactantConvectionVariable.py.md",
+   "source": "fipy/variables/surfactantConvectionVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2888,
+   "path": "_docstrings/fipy/variables/surfactantVariable.py.md",
+   "source": "fipy/variables/surfactantVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 353,
+   "path": "_docstrings/fipy/variables/unaryOperatorVariable.py.md",
+   "source": "fipy/variables/unaryOperatorVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1619,
+   "path": "_docstrings/fipy/variables/uniformNoiseVariable.py.md",
+   "source": "fipy/variables/uniformNoiseVariable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 27751,
+   "path": "_docstrings/fipy/variables/variable.py.md",
+   "source": "fipy/variables/variable.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2041,
+   "path": "_docstrings/fipy/viewers/__init__.py.md",
+   "source": "fipy/viewers/__init__.py",
+   "tier": 6
+  },
+  {
+   "bytes": 3424,
+   "path": "_docstrings/fipy/viewers/matplotlibViewer/__init__.py.md",
+   "source": "fipy/viewers/matplotlibViewer/__init__.py",
+   "tier": 6
+  },
+  {
+   "bytes": 541,
+   "path": "_docstrings/fipy/viewers/matplotlibViewer/abstractMatplotlib2DViewer.py.md",
+   "source": "fipy/viewers/matplotlibViewer/abstractMatplotlib2DViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 5008,
+   "path": "_docstrings/fipy/viewers/matplotlibViewer/abstractMatplotlibViewer.py.md",
+   "source": "fipy/viewers/matplotlibViewer/abstractMatplotlibViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2040,
+   "path": "_docstrings/fipy/viewers/matplotlibViewer/matplotlib1DViewer.py.md",
+   "source": "fipy/viewers/matplotlibViewer/matplotlib1DViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2623,
+   "path": "_docstrings/fipy/viewers/matplotlibViewer/matplotlib2DContourViewer.py.md",
+   "source": "fipy/viewers/matplotlibViewer/matplotlib2DContourViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2513,
+   "path": "_docstrings/fipy/viewers/matplotlibViewer/matplotlib2DGridContourViewer.py.md",
+   "source": "fipy/viewers/matplotlibViewer/matplotlib2DGridContourViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1759,
+   "path": "_docstrings/fipy/viewers/matplotlibViewer/matplotlib2DGridViewer.py.md",
+   "source": "fipy/viewers/matplotlibViewer/matplotlib2DGridViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2096,
+   "path": "_docstrings/fipy/viewers/matplotlibViewer/matplotlib2DViewer.py.md",
+   "source": "fipy/viewers/matplotlibViewer/matplotlib2DViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 517,
+   "path": "_docstrings/fipy/viewers/matplotlibViewer/matplotlibSparseMatrixViewer.py.md",
+   "source": "fipy/viewers/matplotlibViewer/matplotlibSparseMatrixViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 4128,
+   "path": "_docstrings/fipy/viewers/matplotlibViewer/matplotlibStreamViewer.py.md",
+   "source": "fipy/viewers/matplotlibViewer/matplotlibStreamViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 1950,
+   "path": "_docstrings/fipy/viewers/matplotlibViewer/matplotlibVectorViewer.py.md",
+   "source": "fipy/viewers/matplotlibViewer/matplotlibVectorViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2053,
+   "path": "_docstrings/fipy/viewers/mayaviViewer/mayaviClient.py.md",
+   "source": "fipy/viewers/mayaviViewer/mayaviClient.py",
+   "tier": 6
+  },
+  {
+   "bytes": 3355,
+   "path": "_docstrings/fipy/viewers/mayaviViewer/mayaviDaemon.py.md",
+   "source": "fipy/viewers/mayaviViewer/mayaviDaemon.py",
+   "tier": 6
+  },
+  {
+   "bytes": 668,
+   "path": "_docstrings/fipy/viewers/multiViewer.py.md",
+   "source": "fipy/viewers/multiViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2744,
+   "path": "_docstrings/fipy/viewers/tsvViewer.py.md",
+   "source": "fipy/viewers/tsvViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 3646,
+   "path": "_docstrings/fipy/viewers/viewer.py.md",
+   "source": "fipy/viewers/viewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 991,
+   "path": "_docstrings/fipy/viewers/vtkViewer/__init__.py.md",
+   "source": "fipy/viewers/vtkViewer/__init__.py",
+   "tier": 6
+  },
+  {
+   "bytes": 4481,
+   "path": "_docstrings/fipy/viewers/vtkViewer/vtkCellViewer.py.md",
+   "source": "fipy/viewers/vtkViewer/vtkCellViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 5956,
+   "path": "_docstrings/fipy/viewers/vtkViewer/vtkFaceViewer.py.md",
+   "source": "fipy/viewers/vtkViewer/vtkFaceViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 2754,
+   "path": "_docstrings/fipy/viewers/vtkViewer/vtkViewer.py.md",
+   "source": "fipy/viewers/vtkViewer/vtkViewer.py",
+   "tier": 6
+  },
+  {
+   "bytes": 557,
+   "path": "_docstrings/setup.py.md",
+   "source": "setup.py",
+   "tier": 6
+  },
+  {
+   "bytes": 22059,
+   "path": "_docstrings/versioneer.py.md",
+   "source": "versioneer.py",
+   "tier": 6
+  }
+ ],
+ "excluded_counts": {
+  "directory examples/": 173,
+  "directory tests/": 5,
+  "path contains 'test'": 13
+ },
+ "files": [
+  {
+   "bytes": 4009,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "readme",
+   "names_redacted": 0,
+   "path": "README.rst",
+   "sha256": "d05dc4216cc5dc165a0c577bb3605b75957128ae51422f0cb36779216e5a4946",
+   "source": "README.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 0
+  },
+  {
+   "bytes": 723,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/docs/source/tutorial/package/__init__.py.md",
+   "sha256": "0e5da7473fe2bd25e8b307fc7b94e9980b12b894d022f3588f04b1f117aec4f6",
+   "source": "docs/source/tutorial/package/__init__.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 767,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/docs/source/tutorial/package/subpackage/__init__.py.md",
+   "sha256": "0a73cde2d6747fc9253e8a5ce5e33b153600c25f57ebf6c936ba236722f660da",
+   "source": "docs/source/tutorial/package/subpackage/__init__.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 4039,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 6,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/docs/source/tutorial/package/subpackage/base.py.md",
+   "sha256": "c717ed9dd5feac24cf3b74fe18c0acae2e053fc08620053bab46810886d6dde7",
+   "source": "docs/source/tutorial/package/subpackage/base.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 1946,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/docs/source/tutorial/package/subpackage/object.py.md",
+   "sha256": "a0a033833a0ed04f203d0df36bc967737a53e1c97a142f75a1b70ebad3817b39",
+   "source": "docs/source/tutorial/package/subpackage/object.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 3278,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 4,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/__init__.py.md",
+   "sha256": "daf2fc0c462be33ca33e9fab1925302440ce92ec7b9f40bfd8173183b45cf3ee",
+   "source": "fipy/__init__.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 6307,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/_version.py.md",
+   "sha256": "70218806ca2964c10a73904228d5f84ca572dc16f57c009802628312152a53e8",
+   "source": "fipy/_version.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 268,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/boundaryConditions/__init__.py.md",
+   "sha256": "f996227c436830481b669f181e925aca0b90288a0291a7ca66278731a545747c",
+   "source": "fipy/boundaryConditions/__init__.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 2893,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/boundaryConditions/boundaryCondition.py.md",
+   "sha256": "bad121f955db2bd5858270f564ece15974cee86ca0140d9588948c0115aa668e",
+   "source": "fipy/boundaryConditions/boundaryCondition.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 619,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/boundaryConditions/constraint.py.md",
+   "sha256": "9bb5972f1d4b88aa4b14b6e30bb348eb2d01ffa68b591033e5adab540190e665",
+   "source": "fipy/boundaryConditions/constraint.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 2066,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/boundaryConditions/fixedFlux.py.md",
+   "sha256": "95444e4ce562004a4bdc5df8a4421f5f75de9504ee564b890ce08c34804d5559",
+   "source": "fipy/boundaryConditions/fixedFlux.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 1643,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/boundaryConditions/fixedValue.py.md",
+   "sha256": "41d6710ac808dff7365887f0d8b1b53d815250b0936ea8b439c1274b19503efc",
+   "source": "fipy/boundaryConditions/fixedValue.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 2058,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/boundaryConditions/nthOrderBoundaryCondition.py.md",
+   "sha256": "502a9adac1faf07de780096c2af38bec5586691bcb430264294fc0a292ac05c8",
+   "source": "fipy/boundaryConditions/nthOrderBoundaryCondition.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 224,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/matrices/__init__.py.md",
+   "sha256": "e643873d6e941b020228b733dbcb416309e6a77e945563ed8001d90f852388b6",
+   "source": "fipy/matrices/__init__.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 447,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/matrices/offsetSparseMatrix.py.md",
+   "sha256": "e23b64fbe957865fc2cfd54df6dd3b0779168eaee533b65ed5ac88551dbfeb8e",
+   "source": "fipy/matrices/offsetSparseMatrix.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 22757,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 36,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/matrices/petscMatrix.py.md",
+   "sha256": "136884b3cfbbaaa954dc48a71eb4518250f4988bdaa9c0cd6d4a7c14b6a02c1b",
+   "source": "fipy/matrices/petscMatrix.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 14141,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 20,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/matrices/scipyMatrix.py.md",
+   "sha256": "14a854d9c0abbe2902a57b5e455507a1daf9a7e1791475b643ca34a4c8f934b8",
+   "source": "fipy/matrices/scipyMatrix.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 229,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/meshes/__init__.py.md",
+   "sha256": "6bb5408dbdbeafdbd0d49c9b8f0072f4f8865f2b5a1af5e93d8a970203bf83f3",
+   "source": "fipy/meshes/__init__.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 2548,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 4,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/meshes/builders/abstractGridBuilder.py.md",
+   "sha256": "7387b78926b5856543a5119eecc0658fb8aeafa4eb27640bc2737ad0afe7f035",
+   "source": "fipy/meshes/builders/abstractGridBuilder.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 350,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/meshes/builders/grid1DBuilder.py.md",
+   "sha256": "781395682b2279d627c20f8d5ee655616029a4c8f32eef529b280f55abc5dad9",
+   "source": "fipy/meshes/builders/grid1DBuilder.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 956,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/meshes/builders/grid2DBuilder.py.md",
+   "sha256": "154f7f04cc08d27d3dd8b84c9a6cf437ca404212a42674c5e7389cee41fe44fe",
+   "source": "fipy/meshes/builders/grid2DBuilder.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 720,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/meshes/builders/grid3DBuilder.py.md",
+   "sha256": "168b5a61debfa9cd73c2276066e873979bd227466b244a7a610987869747f103",
+   "source": "fipy/meshes/builders/grid3DBuilder.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 2058,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 7,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/meshes/cylindricalNonUniformGrid1D.py.md",
+   "sha256": "0dfb5fb91c8ffcec323f3c0d6a75739b0f25657049d17c50ec994b738ff3c9a6",
+   "source": "fipy/meshes/cylindricalNonUniformGrid1D.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 614,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/__init__.py.md",
+   "sha256": "bdab8cf90cd14696b66e242018574460244e3dd965141d5fdce5167b2b984b13",
+   "source": "fipy/solvers/__init__.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 4857,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/convergence.py.md",
+   "sha256": "1b1f823157049b3f633f1aed766dd935d73aac83cf561e586182bf529917fce2",
+   "source": "fipy/solvers/convergence.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 423,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/comms/parallelPETScCommWrapper.py.md",
+   "sha256": "8198780e775cca5d31d6fea179dfaf5d0b9ff66b6923e5334577c0311c923bb2",
+   "source": "fipy/solvers/petsc/comms/parallelPETScCommWrapper.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 415,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/comms/petscCommWrapper.py.md",
+   "sha256": "d3b908bcbfb151633d6b11f54f2bc41fcab20ae6fce41d623e8db39a05918897",
+   "source": "fipy/solvers/petsc/comms/petscCommWrapper.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 350,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/dummySolver.py.md",
+   "sha256": "47c9add24a72608d5f143fc1df711e2007cdf743848d42f8a2eb3a2b55befeef",
+   "source": "fipy/solvers/petsc/dummySolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 372,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/linearBicgSolver.py.md",
+   "sha256": "0883596b7cadfda6bfb9718e15d39655def64223ccbb74a96e50c43b7c78bfb0",
+   "source": "fipy/solvers/petsc/linearBicgSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 372,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/linearCGSSolver.py.md",
+   "sha256": "c4bc25dba8c714b7382d04855f1577ac867d30a26b8b6fa54e3a774f8ee8cd34",
+   "source": "fipy/solvers/petsc/linearCGSSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 358,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/linearCGSolver.py.md",
+   "sha256": "7e842a14b92722e86984b4ac4337b0b1aecff28f58ca2d086ef3207224771432",
+   "source": "fipy/solvers/petsc/linearCGSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 386,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/linearGMRESSolver.py.md",
+   "sha256": "d8cb3220f22521a4841beada56ec4555a40e3e133ef8a9c03c7e262537b51538",
+   "source": "fipy/solvers/petsc/linearGMRESSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 1343,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/linearLUSolver.py.md",
+   "sha256": "1e1cefca15cb40fc049cb4514fb701b4555c6f4571fd1abab4a4d13ce6002919",
+   "source": "fipy/solvers/petsc/linearLUSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 3790,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/petscConvergence.py.md",
+   "sha256": "3ba945e14765d9c15323cec568a0d5ba52f703a0df28bf97dc0becdcc0cf6928",
+   "source": "fipy/solvers/petsc/petscConvergence.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 3194,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/petscKrylovSolver.py.md",
+   "sha256": "2881bbd0125bfbb6faa1c4de45a1dc16470b5bd4b47042016957259d7f1978bc",
+   "source": "fipy/solvers/petsc/petscKrylovSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 894,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/petscSolver.py.md",
+   "sha256": "e6cea5e675f85be380a9225f7cdd997c76b6131065093094169b18e95f29c25a",
+   "source": "fipy/solvers/petsc/petscSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 1016,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/preconditioners/defaultPreconditioner.py.md",
+   "sha256": "1b60955f7da1bd955811a3252cce45ddb33c1201c88124a73a7eac04282a4f9b",
+   "source": "fipy/solvers/petsc/preconditioners/defaultPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 439,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/preconditioners/hyprePreconditioner.py.md",
+   "sha256": "d06d526a30f7aec5703263f1bf0cecaf20b3e4ba676e837e3e526a4f9dbc8ba1",
+   "source": "fipy/solvers/petsc/preconditioners/hyprePreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 443,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/preconditioners/icPreconditioner.py.md",
+   "sha256": "20f2968054d2bf0aaf2780d88cb6dc1dd3bd3bbc77ed52c02c13ec51799d59bc",
+   "source": "fipy/solvers/petsc/preconditioners/icPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 442,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/preconditioners/iluPreconditioner.py.md",
+   "sha256": "9dec7ddebf0e1e6f1332af1670fd7e2f38e853eda15afc293cfe87eb9bd38c9d",
+   "source": "fipy/solvers/petsc/preconditioners/iluPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 450,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/preconditioners/jacobiPreconditioner.py.md",
+   "sha256": "66e875f911213f3eaefc50599df29ca6e7b0905efe0e207a5c6832c67adb1cdf",
+   "source": "fipy/solvers/petsc/preconditioners/jacobiPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 427,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/preconditioners/luPreconditioner.py.md",
+   "sha256": "9ef13267067a96d9caf7b77aa0b98340640d6e455fbd97e7fb4d36172c947660",
+   "source": "fipy/solvers/petsc/preconditioners/luPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 536,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/preconditioners/petscPreconditioner.py.md",
+   "sha256": "14548f9dfc1047fed737f3a34b3b9be162317067d8520e5eb17209d383edfe02",
+   "source": "fipy/solvers/petsc/preconditioners/petscPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 433,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/petsc/preconditioners/ssorPreconditioner.py.md",
+   "sha256": "ca271a8cc3b41812787e2fd800c2056fb3e4a9a954824c6a14f7e13b68ba9073",
+   "source": "fipy/solvers/petsc/preconditioners/ssorPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 1761,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/preconditioner.py.md",
+   "sha256": "324ec4bdf5df169ca7478fc0f5c6f506feeb6de848f2b65b608fac2c93ee9eed",
+   "source": "fipy/solvers/preconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 707,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/pyAMG/preconditioners/smoothedAggregationPreconditioner.py.md",
+   "sha256": "5f4582775b3498d2bfc514ad6009fa8b383d403408df253de4c90702e2421496",
+   "source": "fipy/solvers/pyAMG/preconditioners/smoothedAggregationPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 490,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/pyamgx/aggregationAMGSolver.py.md",
+   "sha256": "e308a9c378e6f369603b2743e4cc2987f9c29f61351e5c47ae4d118ef4337281",
+   "source": "fipy/solvers/pyamgx/aggregationAMGSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 478,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/pyamgx/classicalAMGSolver.py.md",
+   "sha256": "08b3069b3c36455fba05362015ec2cf57a49a4fbb182e68612ab2e649c8c742a",
+   "source": "fipy/solvers/pyamgx/classicalAMGSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 495,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/pyamgx/linearBiCGStabSolver.py.md",
+   "sha256": "065b3ed3251e0426bdee3ffbd997da08f19d924a8290f1c7694394f12903a905",
+   "source": "fipy/solvers/pyamgx/linearBiCGStabSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 442,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/pyamgx/linearCGSolver.py.md",
+   "sha256": "379c158efdd12b6909bb1334344c50843bb8c255886483f2a09fceab9185b27a",
+   "source": "fipy/solvers/pyamgx/linearCGSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 487,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/pyamgx/linearFGMRESSolver.py.md",
+   "sha256": "399c1bee4cb846e56f80a1ef85a4dcb9b076fc559430aa1e85e13e16f0922691",
+   "source": "fipy/solvers/pyamgx/linearFGMRESSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 472,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/pyamgx/linearGMRESSolver.py.md",
+   "sha256": "e8562f2fc7bf2b937dcfcf7911d5c6c61dbb6cdad3083b0cd8b5366aa439994f",
+   "source": "fipy/solvers/pyamgx/linearGMRESSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 3784,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/pyamgx/preconditioners.py.md",
+   "sha256": "70a0399150c613f758ff93ebaa2c7b3bac9b76a6046c4ed3e55548c81b10ca77",
+   "source": "fipy/solvers/pyamgx/preconditioners.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 1431,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/pyamgx/pyAMGXSolver.py.md",
+   "sha256": "788f20f34cd45f7b8d54532e7724c6929f05ff7d1734c2e3094201b134fc9b8b",
+   "source": "fipy/solvers/pyamgx/pyAMGXSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 886,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/pyamgx/pyamgxConvergence.py.md",
+   "sha256": "c95361c141c79d0e253592c9c02cd7afd755ba2773072098f90acb5dc749d3ce",
+   "source": "fipy/solvers/pyamgx/pyamgxConvergence.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 435,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/pyamgx/smoothers.py.md",
+   "sha256": "b6f950f12552f6c647e9404feb081f8d052b4b199abb9e741e7d2c9c2a5fa31b",
+   "source": "fipy/solvers/pyamgx/smoothers.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 441,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/scipy/linearBicgstabSolver.py.md",
+   "sha256": "3a76858d976f1c105d026d641ffa2117066a161d38189beefb6a22503b8d6302",
+   "source": "fipy/solvers/scipy/linearBicgstabSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 404,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/scipy/linearCGSSolver.py.md",
+   "sha256": "134f106f0d572d1541b68cb0307e603eb70f05d6df61ee670b55c1a8d8f0e5f7",
+   "source": "fipy/solvers/scipy/linearCGSSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 390,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/scipy/linearCGSolver.py.md",
+   "sha256": "419f729bb73417b6c9b7153e61da3dad4925e03e8e0e3a1060968374d6e57950",
+   "source": "fipy/solvers/scipy/linearCGSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 418,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/scipy/linearGMRESSolver.py.md",
+   "sha256": "88c29529bc0041117e96b54927b3c1da44c3a1178e094311d06d4cffeb67c92f",
+   "source": "fipy/solvers/scipy/linearGMRESSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 731,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/scipy/linearLUSolver.py.md",
+   "sha256": "79ff313dc3b2691a024407ff6381190611074c95ece22d68ac4baeca9146be81",
+   "source": "fipy/solvers/scipy/linearLUSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 550,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/scipy/preconditioners/iluPreconditioner.py.md",
+   "sha256": "63be1529b55bcf511b6af5a8dd2877382ac8da571c126f9e5eda0382acc7b05c",
+   "source": "fipy/solvers/scipy/preconditioners/iluPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 584,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/scipy/preconditioners/jacobiPreconditioner.py.md",
+   "sha256": "69a5ad62326d07dacac7546ac171d251c7308f18c0fd0d4213a38cb57039d49b",
+   "source": "fipy/solvers/scipy/preconditioners/jacobiPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 536,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/scipy/preconditioners/scipyPreconditioner.py.md",
+   "sha256": "e376af6b834e53fc4f8153f367e472dc5ede71a4d1aab5d7c986703a7083eb75",
+   "source": "fipy/solvers/scipy/preconditioners/scipyPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 690,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/scipy/scipyConvergence.py.md",
+   "sha256": "84da478873fda30e02ba821a8f962a644181139916ba81ba859129cf361fbe3a",
+   "source": "fipy/solvers/scipy/scipyConvergence.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 808,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/scipy/scipyKrylovSolver.py.md",
+   "sha256": "fd6931441c0d2623df69c7883c38ac9570a73f47e6eabdc591f0ae772bc519e6",
+   "source": "fipy/solvers/scipy/scipyKrylovSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 1051,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/scipy/scipySolver.py.md",
+   "sha256": "3f1fccc0e3f4a480a562fc12213c6e8f775f3f349c333c33c90f701381164656",
+   "source": "fipy/solvers/scipy/scipySolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 8088,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 14,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/solver.py.md",
+   "sha256": "6da1746e5a5c0b6a24fb269cc5baee1c162167f5a6779ec54e6688052b3be242",
+   "source": "fipy/solvers/solver.py",
+   "stripped_blocks": 1,
+   "stripped_by_rule": {
+    "for loop (Python)": 1
+   },
+   "tier": 5
+  },
+  {
+   "bytes": 1358,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/aztecConvergence.py.md",
+   "sha256": "d15afbc0754227b79fdf80277c60bc7985b424ef777ca35fa1a645b7c6809c6d",
+   "source": "fipy/solvers/trilinos/aztecConvergence.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 430,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/comms/epetraCommWrapper.py.md",
+   "sha256": "ea1306e5ab72089f93cb5f2f65c39b9c3dea73d86f7c08dccd947a74ce1329a8",
+   "source": "fipy/solvers/trilinos/comms/epetraCommWrapper.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 1316,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/comms/parallelEpetraCommWrapper.py.md",
+   "sha256": "88dce0cec90ce97bafd54522fca65601ecc451dbcdbbf5b14822d3e07a28787a",
+   "source": "fipy/solvers/trilinos/comms/parallelEpetraCommWrapper.py",
+   "stripped_blocks": 1,
+   "stripped_by_rule": {
+    "for loop (Python)": 1
+   },
+   "tier": 5
+  },
+  {
+   "bytes": 538,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/linearBicgstabSolver.py.md",
+   "sha256": "8ed784d2d7c5bdd305fd38ae68f1e9a6d6acab025f47b53213d2a7863b7b15f2",
+   "source": "fipy/solvers/trilinos/linearBicgstabSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 512,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/linearCGSSolver.py.md",
+   "sha256": "c76f1135c7535f9f24b5177956c351781a8991edbd4aedf6ea5a06284f24fe74",
+   "source": "fipy/solvers/trilinos/linearCGSSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 499,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/linearCGSolver.py.md",
+   "sha256": "97bab186fb94b7a8c4a9ae22557ab79cbf4bcd6072e19f76b0a9a75939662878",
+   "source": "fipy/solvers/trilinos/linearCGSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 527,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/linearGMRESSolver.py.md",
+   "sha256": "20d6cfceb515f1427f411ae4aa64878b7b72dedd8297dd00e997274633f96751",
+   "source": "fipy/solvers/trilinos/linearGMRESSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 1412,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/linearLUSolver.py.md",
+   "sha256": "cc4b4b6e82ca5e41d2618d990d86e3a6ea41a775d3307d775e70f3cab820d1ba",
+   "source": "fipy/solvers/trilinos/linearLUSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 500,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/preconditioners/domDecompPreconditioner.py.md",
+   "sha256": "8067654cea8638c6c787b75152f87e875020229eb9849ee149e0c537500037d0",
+   "source": "fipy/solvers/trilinos/preconditioners/domDecompPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 476,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/preconditioners/icPreconditioner.py.md",
+   "sha256": "592c7940f51b8313085df9d038c2dbe213020e9f3d270767af1e7001f5cd782d",
+   "source": "fipy/solvers/trilinos/preconditioners/icPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 485,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/preconditioners/iluPreconditioner.py.md",
+   "sha256": "ee9729aeda551f770e45723f2dff90d5718bb15dd7abf29a39694bcf60d1112d",
+   "source": "fipy/solvers/trilinos/preconditioners/iluPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 471,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/preconditioners/jacobiPreconditioner.py.md",
+   "sha256": "5ed7264c920369d2960a7f32ecb5ef4dbec9f68c84487628d6358314f0f444d1",
+   "source": "fipy/solvers/trilinos/preconditioners/jacobiPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 862,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/preconditioners/multilevelDDMLPreconditioner.py.md",
+   "sha256": "9078048179114c066cbccd9ec45fb343ef17f2aae98ca73936e33744bb50a316",
+   "source": "fipy/solvers/trilinos/preconditioners/multilevelDDMLPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 862,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/preconditioners/multilevelDDPreconditioner.py.md",
+   "sha256": "ebc98de748c6807a4fac1383e9a47f0e740b722361d2c27a6c808f04139dc74a",
+   "source": "fipy/solvers/trilinos/preconditioners/multilevelDDPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 613,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/preconditioners/multilevelNSSAPreconditioner.py.md",
+   "sha256": "614de310fa26a8f2dce8033b66c221ae21f3742bf14cdebed10eb3b88b66842c",
+   "source": "fipy/solvers/trilinos/preconditioners/multilevelNSSAPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 1225,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/preconditioners/multilevelPreconditioner.py.md",
+   "sha256": "21218b2b570ea75a24fa3a30f9decccda6e6776209c47538a5b424c36ed186d4",
+   "source": "fipy/solvers/trilinos/preconditioners/multilevelPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 622,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/preconditioners/multilevelSAPreconditioner.py.md",
+   "sha256": "b209e29ea08568e1aff277e7f5969125f593f94b406fa3f5dae167294637a7cc",
+   "source": "fipy/solvers/trilinos/preconditioners/multilevelSAPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 551,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/preconditioners/multilevelSGSPreconditioner.py.md",
+   "sha256": "ccc1205ab3995b52157063ef8914df3844af29f19274a5d407904ef51bfc6871",
+   "source": "fipy/solvers/trilinos/preconditioners/multilevelSGSPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 600,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/preconditioners/multilevelSolverSmootherPreconditioner.py.md",
+   "sha256": "e2b13b70712931861bb61f4f0d65ff4180c4997b3a83df5d0a07d9db7f5ade4e",
+   "source": "fipy/solvers/trilinos/preconditioners/multilevelSolverSmootherPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 568,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/preconditioners/trilinosPreconditioner.py.md",
+   "sha256": "da6c734e5b90e3744e78f3fafc7c53eeb11c1cd75ac774bda8c1c44d399e399c",
+   "source": "fipy/solvers/trilinos/preconditioners/trilinosPreconditioner.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 977,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/trilinosAztecOOSolver.py.md",
+   "sha256": "201c503bad0a79959e73cb803ea74d077c76f7c07da411cb437b00b1816cf69e",
+   "source": "fipy/solvers/trilinos/trilinosAztecOOSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 973,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/solvers/trilinos/trilinosSolver.py.md",
+   "sha256": "d69065f4d3d7d065702d9571480c8da98ec050903a5995d4b89ac1a3f3701f8d",
+   "source": "fipy/solvers/trilinos/trilinosSolver.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 3325,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/steppers/__init__.py.md",
+   "sha256": "0f175dfe10032d5b12eb97132c235488e138a8b913235daecc1114beb3cc332a",
+   "source": "fipy/steppers/__init__.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 721,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/steppers/pidStepper.py.md",
+   "sha256": "593a1dd81a7de82bebcd2fe46c83ca7dad8c8509225c55487421165000585968",
+   "source": "fipy/steppers/pidStepper.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 520,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/steppers/pseudoRKQSStepper.py.md",
+   "sha256": "d25694a942219a1030c80a338e3788c3aa3bd3779a70e9a6e5d308d5b4d97441",
+   "source": "fipy/steppers/pseudoRKQSStepper.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 359,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/steppers/stepper.py.md",
+   "sha256": "3004e88c4395ca358ebe1b9af2586b2b7d834994209d9632cd7e9c9046ec358d",
+   "source": "fipy/steppers/stepper.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 469,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/terms/asymmetricConvectionTerm.py.md",
+   "sha256": "c206529b0a4a5a33a6eccf29d66d01c019ab788952fa7e3fb9862127f4863024",
+   "source": "fipy/terms/asymmetricConvectionTerm.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 1078,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/tools/timer.py.md",
+   "sha256": "930cf1e9ac4f7179aa544abb9fefc18a94b6cbbfbbbe9660c36e4130e8b6d153",
+   "source": "fipy/tools/timer.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 261,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/fipy/variables/__init__.py.md",
+   "sha256": "1b84c7e3391c07baf451bf1be0506b5295fe1b77fcdf1afabbbeb27e9beed04c",
+   "source": "fipy/variables/__init__.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 120,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/requirements.txt",
+   "sha256": "4221bc9e0cd8d4ad874ccb88de45bec2c916ac0e691d3e4c9da1f910e3e3ec6a",
+   "source": "docs/requirements.txt",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 10507,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 18,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/ADMINISTRATA.rst",
+   "sha256": "d9fb63dc22bcdc22bbf7119859e2de2f9f180a050bbe2f35bc492acdbb1ae0ea",
+   "source": "docs/source/ADMINISTRATA.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 3
+  },
+  {
+   "bytes": 1640,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/AI_POLICY.rst",
+   "sha256": "1da60fde34c0ac08f70fb5790a75b4e70e2393f554f82597d593de945d8a2458",
+   "source": "docs/source/AI_POLICY.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2141,
+   "directives_marked": 1,
+   "directives_replaced": 1,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/API.rst",
+   "sha256": "513e9c5d568d6cab5d05de4e86eedf94bdc3db4ce9a1240444340ec6986a37dd",
+   "source": "docs/source/API.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 77055,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/CHANGELOG.rst",
+   "sha256": "aa4986db8d87a8e4ec2f59567b904956e8a32aa647a4a25be94cc0b1d4a8a3d3",
+   "source": "docs/source/CHANGELOG.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2921,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/CONTACT.rst",
+   "sha256": "06a328dfd88876157f171b7d100a8fd9c06d157ce20be53e649bdd2dba3ad81b",
+   "source": "docs/source/CONTACT.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3433,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 1,
+   "path": "docs/source/CREDITS.rst",
+   "sha256": "39aa5fd61ef125f1a22c452888593f2e2db845b97ee9b770b04ec1e52786bdf0",
+   "source": "docs/source/CREDITS.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 34,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/DISCLAIMER.rst",
+   "sha256": "aaf3ab928da663d058d17fb913f8dd6b7f62398d75cb146ed50d5f4965e9a843",
+   "source": "docs/source/DISCLAIMER.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 5268,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 1,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/EFFICIENCY.rst",
+   "sha256": "b7b27684677dba8a94119a7913f3ac493fd942dfc2fda37b79d71048fb0fd401",
+   "source": "docs/source/EFFICIENCY.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2458,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/EXAMPLES.rst",
+   "sha256": "3b1a179e0f4ffe8875c87fe42b5c8e70fcae75cc72ca4e0980e6691c9710b45b",
+   "source": "docs/source/EXAMPLES.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1348,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/FAQ.rst",
+   "sha256": "960e635e8c7baba1aaeb8999f62d52a52ffed930298c07f806d50484a330a0be",
+   "source": "docs/source/FAQ.rst",
+   "stripped_blocks": 1,
+   "stripped_by_rule": {
+    "for loop (Python)": 1
+   },
+   "tier": 4
+  },
+  {
+   "bytes": 3329,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/GIT.rst",
+   "sha256": "e1cd22718920b10acead1b0c41c089fbf25f1ab00a366de6e50c92957a447061",
+   "source": "docs/source/GIT.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2899,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/GUIDELINES.rst",
+   "sha256": "4c0c3d1dbc624daa9b8c50d8f994e6365bd1dfae4f25d0006826edbbe7b45b5f",
+   "source": "docs/source/GUIDELINES.rst",
+   "stripped_blocks": 1,
+   "stripped_by_rule": {
+    "class (Python)": 1
+   },
+   "tier": 4
+  },
+  {
+   "bytes": 11121,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 9,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/INSTALLATION.rst",
+   "sha256": "f2212c5f47162a1122e406bc76208855b735c52e5dea9eba2d1b22ec77e7f14a",
+   "source": "docs/source/INSTALLATION.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 31,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/LICENSE.rst",
+   "sha256": "2cc78a7bef282f9752f37bd1836f54ff619c935e25164dbde1b35aa4418e064b",
+   "source": "docs/source/LICENSE.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 852,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 2,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/NIX-README.rst",
+   "sha256": "d9bc6fbdc254cb445c5eb32207116d164c39ddd0177b033e20956cabbb13ffbc",
+   "source": "docs/source/NIX-README.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 5715,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 1,
+   "path": "docs/source/PUBLICATIONS.rst",
+   "sha256": "b622d26289e2b9252ecfd4628977074e163395147da0194c9dea38c0e3a9701b",
+   "source": "docs/source/PUBLICATIONS.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 6619,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 5,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/README.rst",
+   "sha256": "db33eecea5676b65fccf2ac1d8d912cf15923d9ecb516602d2aa323c526e5019",
+   "source": "docs/source/README.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 26661,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 6,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/SOLVERS.rst",
+   "sha256": "55ec1993276cf2c258887a5ccd4ee7cc3c2a6f837c282cd3c4d96d06a51b2cf6",
+   "source": "docs/source/SOLVERS.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 2
+  },
+  {
+   "bytes": 39092,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 49,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/USAGE.rst",
+   "sha256": "cb6b4b776086d8b9b3c594220db51d686f81c6fd9a81e28e0806bbcaf03fdda7",
+   "source": "docs/source/USAGE.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 3
+  },
+  {
+   "bytes": 1319,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/VIEWERS.rst",
+   "sha256": "02d80215f89550c390e0c8cec6fb5a3f7ae1e6cec71e5ae2a024358cc24799aa",
+   "source": "docs/source/VIEWERS.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 3514,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/VKML.rst",
+   "sha256": "71f7153bb8ed015f80484181f9919da26d760d429560dfee65665e68264d3731",
+   "source": "docs/source/VKML.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 6,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/_templates/empty.tex",
+   "sha256": "6cd9034d5f1bc8b687326f48b8f48230aff8bb41f1dff59cbb52258c2f472304",
+   "source": "docs/source/_templates/empty.tex",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 53,
+   "directives_marked": 1,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/_templates/example.rst",
+   "sha256": "aaea68da0e9d8141dda77151b568bfbc76a8894547c232ac366d2319963fc87e",
+   "source": "docs/source/_templates/example.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 428,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/contents.rst",
+   "sha256": "414e12629c9b6dca10909f692bc60b8591e83a013a72549f55866b986bc6dfe8",
+   "source": "docs/source/contents.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 14584,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 5,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/design.rst",
+   "sha256": "1cb89db3ec0e7e72e763b6882d2276e18771e57a969187f2c537ab7929823343",
+   "source": "docs/source/design.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 664,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/external_definitions.rst",
+   "sha256": "ebd595d84a557263ba8d6ce8cc0b9c8ff6444d749119c5eb2653aa92c78aa232",
+   "source": "docs/source/external_definitions.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 8682,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/glossary.rst",
+   "sha256": "84e3dd83c5fcdec61123da9b4b8469a50f137ce25470a03cbceac3480ad3c214",
+   "source": "docs/source/glossary.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 266,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/introduction.rst",
+   "sha256": "08f46a4cbf25c1998e86d5b402c8789a01be371ccd1f7fe07dd40df70771b97c",
+   "source": "docs/source/introduction.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 1
+  },
+  {
+   "bytes": 351,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/logo/logo.tex",
+   "sha256": "a174460c68b8c63e995dcda2e4ccb9f9330ec4cf132c703c79784fa103d055f1",
+   "source": "docs/source/logo/logo.tex",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 104,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/manual.rst",
+   "sha256": "93f8508166bbdc3912565ab817bf3c79dffad3af7ca9f9ea5df5db3e4effa1ea",
+   "source": "docs/source/manual.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 11615,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 4,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/numerical/discret.rst",
+   "sha256": "7c3b38a7042e625baf7239de720a20f2401de3a9e18d6c45a372dfc593e90185",
+   "source": "docs/source/numerical/discret.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2912,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/numerical/equation.rst",
+   "sha256": "30c6c52fedba5ffd75cb7da37f040a758f841dcb05265abfcbbf171f0241c1bf",
+   "source": "docs/source/numerical/equation.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1473,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/numerical/index.rst",
+   "sha256": "f77b7f7b41b8bc172aff2b8570fdb09c868cf5a990e33c6622953609eeaa96fe",
+   "source": "docs/source/numerical/index.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 1
+  },
+  {
+   "bytes": 3249,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/numerical/scheme.rst",
+   "sha256": "cc0db23806db90de7ae3c562e795492701704f25f239e25823559658447d4604",
+   "source": "docs/source/numerical/scheme.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 103,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/references.rst",
+   "sha256": "bc25c06ac3d2973aeb462764afa97591ce812ec08daa3c8819450b5af2796c9b",
+   "source": "docs/source/references.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 5,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/requirements.txt",
+   "sha256": "0cac0e472eba3359aa79e9674ff11a5fd0484b9c465fc1cb774c30938edcc5d7",
+   "source": "docs/source/requirements.txt",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 1149,
+   "directives_marked": 0,
+   "directives_replaced": 1,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/source/tutorial/index.rst",
+   "sha256": "df6b099fc1b4129ff710471f2df0ec9834cb967307ebab98fb02d469316b60c3",
+   "source": "docs/source/tutorial/index.rst",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 1
+  }
+ ],
+ "made_by": "benchmark/claims_r5/make_docs.py",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "python_unparsed": [],
+ "repo": "usnistgov/fipy",
+ "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
+ "total_bytes": 399990,
+ "tree_sha256": "6246affab5dd16845d9f654df9da3975a2594c1135a935082c6e1bcdd00ddd33"
+}

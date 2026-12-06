@@ -1,0 +1,111 @@
+{
+ "cap_bytes": 400000,
+ "commit": "47232945e569a440c14bc6dd7d169c1eaf47d0fc",
+ "docstring_languages": [
+  "Julia",
+  "Python"
+ ],
+ "dropped_for_cap": [],
+ "excluded_counts": {
+  "directory benchmark*/": 1,
+  "directory examples/": 6,
+  "directory test/": 2,
+  "path contains 'test'": 1
+ },
+ "files": [
+  {
+   "bytes": 5884,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 4,
+   "kind": "readme",
+   "names_redacted": 0,
+   "path": "README.md",
+   "sha256": "7862870432e6a6b003c5c7c5713fe33b1c626e50eb2248ab8ff74bd5b12e9cc2",
+   "source": "README.md",
+   "stripped_blocks": 2,
+   "stripped_by_rule": {
+    "end of a compound statement": 1,
+    "for loop (Julia)": 1
+   },
+   "tier": 0
+  },
+  {
+   "bytes": 674,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/convectionTerms.jl.md",
+   "sha256": "1fd034c555d4bd2bb6f6cce826c299ffc477a8497f903f39e2df9ae8950236e2",
+   "source": "src/convectionTerms.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 373,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/domainVariables.jl.md",
+   "sha256": "dbbe93b2e920b06b6066eb576745b3613ee020ec4f87806c3ee2d6c1e7c05dea",
+   "source": "src/domainVariables.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 2413,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/meshstructure.jl.md",
+   "sha256": "c7ae1bc7c095d13d1d24376351e25abadf473f549d46dd67c6f0f6d5f6f0c43f",
+   "source": "src/meshstructure.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 1125,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 3,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/solveVisualizePDE.jl.md",
+   "sha256": "3f0f103145d339b1ab52f6edf8fccd84b8429ae9432535585b0f6ce75d33d75b",
+   "source": "src/solveVisualizePDE.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 5
+  },
+  {
+   "bytes": 2265,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-julia",
+   "names_redacted": 0,
+   "path": "_docstrings/src/tools.jl.md",
+   "sha256": "6ff4f54982c12262f8e19cf12f9c9cc04700c8414f3584821d2f398794bd1e29",
+   "source": "src/tools.jl",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  }
+ ],
+ "made_by": "benchmark/claims_r5/make_docs.py",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "python_unparsed": [],
+ "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+ "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
+ "total_bytes": 12734,
+ "tree_sha256": "251ab69b54dfd820445d47d51b39aaa00cee27e540171f7841954049e10802dc"
+}

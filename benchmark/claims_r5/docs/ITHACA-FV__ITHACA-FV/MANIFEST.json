@@ -1,0 +1,105 @@
+{
+ "cap_bytes": 400000,
+ "commit": "7b9017799d2a54c49e8845366683e91b5b6e04e8",
+ "docstring_languages": [
+  "Julia",
+  "Python"
+ ],
+ "dropped_for_cap": [],
+ "excluded_counts": {
+  "path contains 'test'": 12
+ },
+ "files": [
+  {
+   "bytes": 14049,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 20,
+   "kind": "readme",
+   "names_redacted": 0,
+   "path": "README.md",
+   "sha256": "c86637f9e4f4986b89863e4d4a249ee217b43e2ae5fe7da07b70e256c67eccd5",
+   "source": "README.md",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 0
+  },
+  {
+   "bytes": 1345,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/src/python/files.py.md",
+   "sha256": "3527b9d7d9a704cf073094a1c40cda6c49e47a2bc93c51a94c7425f083781a48",
+   "source": "src/python/files.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 3905,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/tutorials/CFD/22datadriven_corrections/DD_PPE_ROM.py.md",
+   "sha256": "02112faa5bb6adf69ef0c3e8abc0ddc95d9433b4dac5f852824736f6e3807f9e",
+   "source": "tutorials/CFD/22datadriven_corrections/DD_PPE_ROM.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 3934,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "docstrings-python",
+   "names_redacted": 0,
+   "path": "_docstrings/tutorials/CFD/22datadriven_corrections/DD_SUP_ROM.py.md",
+   "sha256": "65222b9f900315a0530d97e222c6fc05ebc7a31fb47e468cb7051f7790361a84",
+   "source": "tutorials/CFD/22datadriven_corrections/DD_SUP_ROM.py",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 6
+  },
+  {
+   "bytes": 10098,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/examples.md",
+   "sha256": "433ad35d6c835a6dad1868efbf8aa39d068f8fd06bdf94e527cd454f5349d5f7",
+   "source": "docs/examples.md",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  },
+  {
+   "bytes": 2705,
+   "directives_marked": 0,
+   "directives_replaced": 0,
+   "kept_code_blocks": 0,
+   "kind": "doc",
+   "names_redacted": 0,
+   "path": "docs/logo/rb.tex",
+   "sha256": "a27536b71a085f5affccd84450ecb75caa8e2ad347c337ee886edeac6dd34f32",
+   "source": "docs/logo/rb.tex",
+   "stripped_blocks": 0,
+   "stripped_by_rule": {},
+   "tier": 4
+  }
+ ],
+ "made_by": "benchmark/claims_r5/make_docs.py",
+ "priority": "tier 0 README, 1 docs index/getting-started pages (at most 2 directories below docs/ or doc/), 2 pages whose path matches time/integrat/stepper/runge/ode/solver, 3 pages whose headings match them, 4 other pages, 5 docstring files matching them, 6 other docstring files; then path; greedy fit",
+ "python_unparsed": [],
+ "repo": "ITHACA-FV/ITHACA-FV",
+ "rules": "Documentation only: README at the root, files under docs/ or doc/ (.md .rst .txt .tex; notebook markdown cells), and docstrings of Python and Julia sources (signature line and docstring, no bodies). Other languages: no docstrings extracted. Code blocks that define code are replaced by '[code block removed]'. Test, example and benchmark paths are excluded. A few names the repository may not contain are replaced by '[name removed]'.",
+ "total_bytes": 36036,
+ "tree_sha256": "ba09af1453921e124a064403e546fb3b57d2b96108f16512e79db6e6ac46919d"
+}

@@ -1,0 +1,207 @@
+# Docstrings from src/Solvers/Solvers_3_solver_dispatch.jl (Julia; signature line and docstring only, code bodies not shown)
+
+[docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 57)]
+signature: run!()
+
+    [code block removed]
+
+This is the top level API function to initiate a simulation. It uses the user-provided `model` defined as a `Physics` object to dispatch to the appropriate solver.
+
+# Dispatched flow solvers
+
+- Steady incompressible (SIMPLE algorithm for coupling)
+- Transient incompressible (PISO algorithm for coupling)
+- Steady weakly compressible (SIMPLE algorithm for coupling)
+- Transient weakly compressible (PISO algorithm for coupling)
+
+On a distributed mesh only the incompressible SIMPLE and PISO solvers, the Laplace solver and the
+density-based solver (`SupersonicFlow`) are supported; any other solver or model errors rather
+than solving each rank's block on its own.
+
+Calling `run!` again on the same model continues from its current fields, including the face mass
+flux of the last iteration, and retraces the uninterrupted run. Re-initialising the fields (e.g.
+with `initialise!`) between calls starts afresh.
+
+# Input arguments
+- `model` reference to a `Physics` model defined by the user.
+- `config` Configuration structure defined by the user with solvers, schemes, runtime and hardware structures configuration details.
+- `output` select the format used for simulation results from `VTK()` or `OpenFOAM()` (default = `VTK()`)
+- `pref` Reference pressure value for cases that do not have a pressure defining BC. Incompressible solvers only (default = `nothing`)
+- `ncorrectors` number of non-orthogonality correction loops (default = `0`)
+- `inner_loops` number to inner loops used in transient solver based on PISO algorithm (default = `0`)
+- `progress` show a progress bar with the iteration and residuals (default = `true`). Use `progress=false` for large-scale runs that are not on a local PC, e.g. cluster batch jobs. Distributed runs never show it
+- `transpose_stress` include the explicit part of the viscous stress, ∇·(μ_eff dev2((∇U)ᵀ)), in the momentum equation of the incompressible, compressible and multiphase solvers (default = `true`). It is zero for a constant viscosity in incompressible flow and needed wherever the effective viscosity varies, e.g. with a turbulence model; `false` drops it
+- `consistent` steady solvers (`simple!` and `csimple!`) only: use the consistent (SIMPLEC) pressure–velocity coupling, which needs little or no pressure under-relaxation and keeps steady transonic runs stable for common relaxation factors; see `simple!` and `csimple!` (default = `false`)
+- `restart` resume an incompressible run on a distributed mesh from results it wrote with `output=OpenFOAM()`: the iteration (steady) or time (transient) of a written time directory, or that directory's name. The resumed run continues from that point up to `iterations` and retraces the uninterrupted run (default = `nothing`)
+
+# Output
+
+This function returns a `NamedTuple` for accessing the residuals (e.g. `residuals.Ux`). The fields available within the returned `residuals` tuple depend on the solver used. For example, for an incompressible solver, a x-momentum equation residual can be retrieved accessing the `Ux` field i.e. `residuals.Ux`. Look at reference guide for each dispatch method to find out which fields are available.
+
+# Example 
+
+```julia
+residuals = run!(model, config) 
+
+# to access the pressure residual
+
+residuals.p 
+```
+
+[docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 106)]
+signature: run!(
+
+    [code block removed]
+
+
+Top-level entry point for solving the Laplace (heat conduction) equation on `model.domain`.  
+Optionally runs in steady or transient mode and can call CryogenicConduction energy model for high fidelity (k and cp are recomputed at each iteration).
+
+
+# Input
+- `model` represents the `Physics` model defined by user.
+- `config` Configuration structure defined by user with solvers, schemes, runtime and hardware structures configuration details.
+- `output` select the format used for simulation results from `VTK()` or `OpenFOAM()` (default = `VTK()`)
+- `pref` Reference pressure value for cases that do not have a pressure defining BC. Incompressible solvers only.
+
+# Output
+
+This function returns a `NamedTuple` for accessing the residuals (e.g. `residuals.Ux`) with the following entries:
+
+
+- `T`   - (Vector?) of temperature residuals for each iteration.
+
+[docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 152)]
+signature: run!(
+
+    [code block removed]
+
+Calls the incompressible steady solver using the SIMPLE algorithm.
+
+# Input
+- `model` represents the `Physics` model defined by user.
+- `config` Configuration structure defined by user with solvers, schemes, runtime and hardware structures configuration details.
+- `output` select the format used for simulation results from `VTK()` or `OpenFOAM()` (default = `VTK()`)
+- `pref` Reference pressure value for cases that do not have a pressure defining BC. Incompressible solvers only.
+
+# Output
+
+This function returns a `NamedTuple` for accessing the residuals (e.g. `residuals.Ux`) with the following entries:
+
+- `Ux`  - Vector of x-velocity residuals for each iteration.
+- `Uy`  - Vector of y-velocity residuals for each iteration.
+- `Uz`  - Vector of y-velocity residuals for each iteration.
+- `p`   - Vector of pressure residuals for each iteration.
+
+[docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 203)]
+signature: run!(
+
+    [code block removed]
+
+Calls the incompressible steady solver using the SIMPLE-MRF algorithm.
+
+# Input
+- `model` represents the `Physics` model defined by user.
+- `config` Configuration structure defined by user with solvers, schemes, runtime and hardware structures configuration details.
+- `output` select the format used for simulation results from `VTK()` or `OpenFOAM()` (default = `VTK()`)
+- `pref` Reference pressure value for cases that do not have a pressure defining BC. Incompressible solvers only.
+
+# Output
+
+This function returns a `NamedTuple` for accessing the residuals (e.g. `residuals.Ux`) with the following entries:
+
+- `Ux`  - Vector of x-velocity residuals for each iteration.
+- `Uy`  - Vector of y-velocity residuals for each iteration.
+- `Uz`  - Vector of y-velocity residuals for each iteration.
+- `p`   - Vector of pressure residuals for each iteration.
+
+[docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 251)]
+signature: run!(
+
+    [code block removed]
+
+Calls the incompressible transient solver using the PISO algorithm.
+
+# Input
+
+- `model` represents the `Physics` model defined by user.
+- `config` Configuration structure defined by user with solvers, schemes, runtime and hardware structures configuration details.
+- `output` select the format used for simulation results from `VTK()` or `OpenFOAM()` (default = `VTK()`)
+- `pref` Reference pressure value for cases that do not have a pressure defining BC. Incompressible solvers only.
+
+# Output
+
+This function returns a `NamedTuple` for accessing the residuals (e.g. `residuals.Ux`) with the following entries:
+
+- `Ux`  - Vector of x-velocity residuals for each iteration.
+- `Uy`  - Vector of y-velocity residuals for each iteration.
+- `Uz`  - Vector of y-velocity residuals for each iteration.
+- `p`   - Vector of pressure residuals for each iteration.
+
+[docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 316)]
+signature: run!(
+
+    [code block removed]
+
+Calls the compressible steady solver using the SIMPLE algorithm for weakly compressible fluids.
+
+# Input
+
+- `model` represents the `Physics` model defined by user.
+- `config` Configuration structure defined by user with solvers, schemes, runtime and hardware structures configuration details.
+- `output` select the format used for simulation results from `VTK()` or `OpenFOAM()` (default = `VTK()`)
+- `pref` Reference pressure value for cases that do not have a pressure defining BC. Incompressible solvers only.
+
+# Output
+
+This function returns a `NamedTuple` for accessing the residuals (e.g. `residuals.Ux`) with the following entries:
+
+- `Ux`  - Vector of x-velocity residuals for each iteration.
+- `Uy`  - Vector of y-velocity residuals for each iteration.
+- `Uz`  - Vector of y-velocity residuals for each iteration.
+- `p`   - Vector of pressure residuals for each iteration.
+- `e`   - Vector of energy residuals for each iteration.
+
+[docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 382)]
+signature: run!(
+
+    [code block removed]
+
+Calls the compressible transient solver using the PISO algorithm for weakly compressible fluids.
+
+# Input
+- `model` represents the `Physics` model defined by user.
+- `config` Configuration structure defined by user with solvers, schemes, runtime and hardware structures configuration details.
+- `output` select the format used for simulation results from `VTK()` or `OpenFOAM()` (default = `VTK()`)
+- `pref` Reference pressure value for cases that do not have a pressure defining BC. Incompressible solvers only.
+
+# Output
+
+This function returns a `NamedTuple` for accessing the residuals (e.g. `residuals.Ux`) with the following entries:
+
+- `Ux`  - Vector of x-velocity residuals for each iteration.
+- `Uy`  - Vector of y-velocity residuals for each iteration.
+- `Uz`  - Vector of y-velocity residuals for each iteration.
+- `p`   - Vector of pressure residuals for each iteration.
+- `e`   - Vector of energy residuals for each iteration.
+
+[docstring: run! (src/Solvers/Solvers_3_solver_dispatch.jl, line 437)]
+signature: run!(
+
+    run!(
+        model::Physics{T,F,M,Tu,E,D,BI}, config;
+        output=VTK(), pref=nothing, ncorrectors=0, inner_loops=0, progress=true
+        ) where{T,F<:SupersonicFlow,M,Tu,E,D,BI}
+
+Calls the explicit density-based solver using the Rusanov (Local Lax-Friedrichs) flux
+for supersonic/hypersonic compressible flows.
+
+# Input
+- `model` represents the `Physics` model defined by user.
+- `config` Configuration structure defined by user.
+- `output` select the format used for simulation results (default = `VTK()`)
+
+# Output
+
+Returns a `NamedTuple` with the field:
+- `rho` - Vector of density L2 residuals for each iteration.
