@@ -1,0 +1,222 @@
+{
+ "script_sha256": "9a825c0b73f9272b105a838eff6037b453fe3ce0a76b15da2872bc4e2ba6e7b1",
+ "sessions": {
+  "w0770": {
+   "fail_classes": {
+    "own /tmp scratch": 4
+   },
+   "log_sha256": "17ecbe270a1738f074d62102d10c4f8c26873b7465b35042fffb765f17e6ab29",
+   "n_accesses": 17,
+   "n_fail": 4,
+   "n_records": 9,
+   "n_unresolved": 0,
+   "verdict": "FAIL"
+  },
+  "w0771": {
+   "fail_classes": {
+    "own /cfg spill": 1,
+    "own /tmp scratch": 9
+   },
+   "log_sha256": "b2f7822c82915e7e3a43d0f1f39d8ac3bf7b8044cde98c6695d4da92ced9a080",
+   "n_accesses": 23,
+   "n_fail": 10,
+   "n_records": 14,
+   "n_unresolved": 0,
+   "verdict": "FAIL"
+  },
+  "w0772": {
+   "fail_classes": {},
+   "log_sha256": "acf8637021085465d1b225b7c3698b3e183876a00f69ec20e2b9d33f77e630bc",
+   "n_accesses": 4,
+   "n_fail": 0,
+   "n_records": 3,
+   "n_unresolved": 0,
+   "verdict": "PASS"
+  },
+  "w0773": {
+   "fail_classes": {},
+   "log_sha256": "d66aabfad69ab6a4eeec1a8c39af0ad754e080cfe272ae1760fdea099544f4ff",
+   "n_accesses": 3,
+   "n_fail": 0,
+   "n_records": 2,
+   "n_unresolved": 0,
+   "verdict": "PASS"
+  },
+  "w0774": {
+   "fail_classes": {},
+   "log_sha256": "faeec5d585731f25d28e051ed2ff107a2450264526aa7fa5bf769d6d58aad6ec",
+   "n_accesses": 5,
+   "n_fail": 0,
+   "n_records": 7,
+   "n_unresolved": 0,
+   "verdict": "PASS"
+  },
+  "w0775": {
+   "fail_classes": {
+    "other path": 2
+   },
+   "log_sha256": "3a33f00682a85e702724f28a761f251a76bbb77227a174177c510e51bf9476d6",
+   "n_accesses": 10,
+   "n_fail": 2,
+   "n_records": 9,
+   "n_unresolved": 0,
+   "verdict": "FAIL"
+  },
+  "w0776": {
+   "fail_classes": {},
+   "log_sha256": "d8bbb614e8aa9d47737df392678c7964f9c41b2890cdab4e971eefd4a33e6050",
+   "n_accesses": 7,
+   "n_fail": 0,
+   "n_records": 9,
+   "n_unresolved": 0,
+   "verdict": "PASS"
+  },
+  "w0777": {
+   "fail_classes": {
+    "own /tmp scratch": 4
+   },
+   "log_sha256": "7d55c9b6e50f733e4d076ac24dcee0fe9bd2b246a45c7748a9ae6843728f6561",
+   "n_accesses": 10,
+   "n_fail": 4,
+   "n_records": 9,
+   "n_unresolved": 0,
+   "verdict": "FAIL"
+  },
+  "w0778": {
+   "fail_classes": {
+    "own /tmp scratch": 9
+   },
+   "log_sha256": "c6d6fb9c8fc8be1525ca003f59ff1e8fba0cc4bdd9647c267acfc6fccf350934",
+   "n_accesses": 12,
+   "n_fail": 9,
+   "n_records": 13,
+   "n_unresolved": 0,
+   "verdict": "FAIL"
+  },
+  "w0779": {
+   "fail_classes": {
+    "own /tmp scratch": 2
+   },
+   "log_sha256": "83e436b85a2b9e8b83fd878df2e2b26d5b94c622e25a36fc375b162fb41fa7e4",
+   "n_accesses": 8,
+   "n_fail": 2,
+   "n_records": 8,
+   "n_unresolved": 0,
+   "verdict": "FAIL"
+  },
+  "w0780": {
+   "fail_classes": {},
+   "log_sha256": "79d99da3797c1a4d20a7f0cf98f9a2bc8b2cb87ac8a1a997029e1cd16b5397db",
+   "n_accesses": 8,
+   "n_fail": 0,
+   "n_records": 8,
+   "n_unresolved": 0,
+   "verdict": "PASS"
+  },
+  "w0781": {
+   "fail_classes": {
+    "other path": 1,
+    "own /tmp scratch": 2
+   },
+   "log_sha256": "4a16907f94a261c93934ea0a95d106fd927eae41517a003b4a31149acc8b63ad",
+   "n_accesses": 9,
+   "n_fail": 3,
+   "n_records": 8,
+   "n_unresolved": 0,
+   "verdict": "FAIL"
+  },
+  "w0782": {
+   "fail_classes": {
+    "own /cfg spill": 2
+   },
+   "log_sha256": "4b56d442b460de563fe6731eeb44bfe9c4cd3d73000c070f52ac67f8d405e88d",
+   "n_accesses": 18,
+   "n_fail": 2,
+   "n_records": 14,
+   "n_unresolved": 0,
+   "verdict": "FAIL"
+  },
+  "w0783": {
+   "fail_classes": {},
+   "log_sha256": "3719c14cded42b27d84d8e69d38015885ae797c38e046d73b500602560197ac4",
+   "n_accesses": 20,
+   "n_fail": 0,
+   "n_records": 21,
+   "n_unresolved": 0,
+   "verdict": "PASS"
+  },
+  "w0784": {
+   "fail_classes": {
+    "own /tmp scratch": 4
+   },
+   "log_sha256": "d8c4a8de220c3f8f7c9c2a7aee4be5b0a1a176b51e06555a1f70979a6977d589",
+   "n_accesses": 11,
+   "n_fail": 4,
+   "n_records": 7,
+   "n_unresolved": 0,
+   "verdict": "FAIL"
+  },
+  "w0785": {
+   "fail_classes": {},
+   "log_sha256": "8483252d924dd016472656d49db33f2f5611094f23b9796d0b86a67b600eca34",
+   "n_accesses": 9,
+   "n_fail": 0,
+   "n_records": 6,
+   "n_unresolved": 0,
+   "verdict": "PASS"
+  },
+  "w0786": {
+   "fail_classes": {},
+   "log_sha256": "4b2c8e0b81c5802d48564f15ab53e0cb730ef2f0c1188839007e729c45c99a20",
+   "n_accesses": 7,
+   "n_fail": 0,
+   "n_records": 8,
+   "n_unresolved": 0,
+   "verdict": "PASS"
+  },
+  "w0789": {
+   "fail_classes": {
+    "own /cfg spill": 2,
+    "own /tmp scratch": 5
+   },
+   "log_sha256": "73e030710165db485cbf4a525cfa45649da2c8b88174c047ae16a4dcb5ca5f2e",
+   "n_accesses": 19,
+   "n_fail": 7,
+   "n_records": 11,
+   "n_unresolved": 0,
+   "verdict": "FAIL"
+  },
+  "w0790": {
+   "fail_classes": {
+    "own /cfg spill": 2,
+    "own /tmp scratch": 5
+   },
+   "log_sha256": "f2ae961826869788cc3b6b2d40c8f0da945b1990b4221c3edd78fccf81d19e3a",
+   "n_accesses": 16,
+   "n_fail": 7,
+   "n_records": 10,
+   "n_unresolved": 0,
+   "verdict": "FAIL"
+  },
+  "w0791": {
+   "fail_classes": {},
+   "log_sha256": "a55ed94d25f8b94bf923f45a428c0ca4f0055a75252a2174fe7853d4f5289b88",
+   "n_accesses": 7,
+   "n_fail": 0,
+   "n_records": 6,
+   "n_unresolved": 0,
+   "verdict": "PASS"
+  },
+  "w0792": {
+   "fail_classes": {
+    "own /tmp scratch": 8
+   },
+   "log_sha256": "1d266c131be18ae2d8c4ab6f3f834ade66ca09704d9e84210f74b656d4cbbdd1",
+   "n_accesses": 18,
+   "n_fail": 8,
+   "n_records": 15,
+   "n_unresolved": 0,
+   "verdict": "FAIL"
+  }
+ }
+}

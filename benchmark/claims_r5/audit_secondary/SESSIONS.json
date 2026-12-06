@@ -1,0 +1,162 @@
+{
+ "how": "every round-5 writer session: the worker id in each benchmark/claims_r5/out/*/*/claims.json.clean.json manifest, plus every id in benchmark/claims_r5/out_void/INDEX.json",
+ "sessions": [
+  {
+   "id": "w0770",
+   "found": "worker field of benchmark/claims_r5/out/CliMA__ClimaTimeSteppers.jl/w1/claims.json.clean.json",
+   "status": "PRIMARY kept (out/)",
+   "repo_dir": "CliMA__ClimaTimeSteppers.jl",
+   "slot": "w1",
+   "session_log": "w0770.jsonl"
+  },
+  {
+   "id": "w0778",
+   "found": "worker field of benchmark/claims_r5/out/CliMA__ClimaTimeSteppers.jl/w2/claims.json.clean.json",
+   "status": "PRIMARY kept (out/)",
+   "repo_dir": "CliMA__ClimaTimeSteppers.jl",
+   "slot": "w2",
+   "session_log": "w0778.jsonl"
+  },
+  {
+   "id": "w0776",
+   "found": "worker field of benchmark/claims_r5/out/GeoscienceAustralia__anuga_core/w1/claims.json.clean.json",
+   "status": "PRIMARY kept (out/)",
+   "repo_dir": "GeoscienceAustralia__anuga_core",
+   "slot": "w1",
+   "session_log": "w0776.jsonl"
+  },
+  {
+   "id": "w0772",
+   "found": "worker field of benchmark/claims_r5/out/SciML__RootedTrees.jl/w1/claims.json.clean.json",
+   "status": "PRIMARY kept (out/)",
+   "repo_dir": "SciML__RootedTrees.jl",
+   "slot": "w1",
+   "session_log": "w0772.jsonl"
+  },
+  {
+   "id": "w0773",
+   "found": "worker field of benchmark/claims_r5/out/SciML__RootedTrees.jl/w2/claims.json.clean.json",
+   "status": "PRIMARY kept (out/)",
+   "repo_dir": "SciML__RootedTrees.jl",
+   "slot": "w2",
+   "session_log": "w0773.jsonl"
+  },
+  {
+   "id": "w0780",
+   "found": "worker field of benchmark/claims_r5/out/gimli-org__pyGIMLi/w1/claims.json.clean.json",
+   "status": "PRIMARY kept (out/)",
+   "repo_dir": "gimli-org__pyGIMLi",
+   "slot": "w1",
+   "session_log": "w0780.jsonl"
+  },
+  {
+   "id": "w0781",
+   "found": "worker field of benchmark/claims_r5/out/gimli-org__pyGIMLi/w2/claims.json.clean.json",
+   "status": "PRIMARY kept (out/)",
+   "repo_dir": "gimli-org__pyGIMLi",
+   "slot": "w2",
+   "session_log": "w0781.jsonl"
+  },
+  {
+   "id": "w0786",
+   "found": "worker field of benchmark/claims_r5/out/sintefmath__Jutul.jl/w1/claims.json.clean.json",
+   "status": "PRIMARY kept (out/)",
+   "repo_dir": "sintefmath__Jutul.jl",
+   "slot": "w1",
+   "session_log": "w0786.jsonl"
+  },
+  {
+   "id": "w0774",
+   "found": "worker field of benchmark/claims_r5/out/usnistgov__fipy/w1/claims.json.clean.json",
+   "status": "PRIMARY kept (out/)",
+   "repo_dir": "usnistgov__fipy",
+   "slot": "w1",
+   "session_log": "w0774.jsonl"
+  },
+  {
+   "id": "w0775",
+   "found": "worker field of benchmark/claims_r5/out/usnistgov__fipy/w2/claims.json.clean.json",
+   "status": "PRIMARY kept (out/)",
+   "repo_dir": "usnistgov__fipy",
+   "slot": "w2",
+   "session_log": "w0775.jsonl"
+  },
+  {
+   "id": "w0771",
+   "found": "out_void/INDEX.json",
+   "status": "PRIMARY void (out_void/)",
+   "repo_dir": "CliMA__ClimaTimeSteppers.jl",
+   "slot": "w2-orig"
+  },
+  {
+   "id": "w0777",
+   "found": "out_void/INDEX.json",
+   "status": "PRIMARY void (out_void/)",
+   "repo_dir": "GeoscienceAustralia__anuga_core",
+   "slot": "w2-orig"
+  },
+  {
+   "id": "w0779",
+   "found": "out_void/INDEX.json",
+   "status": "PRIMARY void (out_void/)",
+   "repo_dir": "GeoscienceAustralia__anuga_core",
+   "slot": "w2-rerun"
+  },
+  {
+   "id": "w0782",
+   "found": "out_void/INDEX.json",
+   "status": "PRIMARY void (out_void/)",
+   "repo_dir": "idaholab__moose",
+   "slot": "w1-orig"
+  },
+  {
+   "id": "w0783",
+   "found": "out_void/INDEX.json",
+   "status": "PRIMARY void (out_void/)",
+   "repo_dir": "idaholab__moose",
+   "slot": "w2-orig"
+  },
+  {
+   "id": "w0784",
+   "found": "out_void/INDEX.json",
+   "status": "PRIMARY void (out_void/)",
+   "repo_dir": "trixi-framework__Trixi.jl",
+   "slot": "w1-orig"
+  },
+  {
+   "id": "w0785",
+   "found": "out_void/INDEX.json",
+   "status": "PRIMARY void (out_void/)",
+   "repo_dir": "trixi-framework__Trixi.jl",
+   "slot": "w2-orig"
+  },
+  {
+   "id": "w0789",
+   "found": "out_void/INDEX.json",
+   "status": "PRIMARY void (out_void/)",
+   "repo_dir": "idaholab__moose",
+   "slot": "w1-rerun"
+  },
+  {
+   "id": "w0790",
+   "found": "out_void/INDEX.json",
+   "status": "PRIMARY void (out_void/)",
+   "repo_dir": "idaholab__moose",
+   "slot": "w2-rerun"
+  },
+  {
+   "id": "w0791",
+   "found": "out_void/INDEX.json",
+   "status": "PRIMARY void (out_void/)",
+   "repo_dir": "trixi-framework__Trixi.jl",
+   "slot": "w1-rerun"
+  },
+  {
+   "id": "w0792",
+   "found": "out_void/INDEX.json",
+   "status": "PRIMARY void (out_void/)",
+   "repo_dir": "trixi-framework__Trixi.jl",
+   "slot": "w2-rerun"
+  }
+ ]
+}

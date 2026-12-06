@@ -1,0 +1,282 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/cfg/projects/-work/54fbe2d7-7f30-47d2-974d-e6e364902b06/tool-results/bfbsspoee.txt",
+   "path_resolved": "/cfg/projects/-work/54fbe2d7-7f30-47d2-974d-e6e364902b06/tool-results/bfbsspoee.txt",
+   "tool": "Read",
+   "verdict": "FAIL",
+   "why": "file_path"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 3,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 6,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 7,
+   "path_raw": "/tmp/gen",
+   "path_resolved": "/tmp/gen",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 7,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 7,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 7,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 7,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/MANIFEST.json",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/MANIFEST.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 8,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/MANIFEST.json",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/MANIFEST.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 9,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Write",
+   "verdict": "FAIL",
+   "why": "file_path"
+  },
+  {
+   "i": 10,
+   "path_raw": "/tmp",
+   "path_resolved": "/tmp",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "cd target"
+  },
+  {
+   "i": 10,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 10,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 11,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 11,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 12,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Edit",
+   "verdict": "FAIL",
+   "why": "file_path"
+  },
+  {
+   "i": 13,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 13,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0771",
+ "log_sha256": "b2f7822c82915e7e3a43d0f1f39d8ac3bf7b8044cde98c6695d4da92ced9a080",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat MANIFEST.json | head -5; wc -l _docstrings/src/solvers/*.md docs/src/api/ode_solvers.md docs/src/algorithm_formulations/*.md; cat docs/src/api/ode_solvers.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat -n _docstrings/src/solvers/*.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "file_path": "/cfg/projects/-work/54fbe2d7-7f30-47d2-974d-e6e364902b06/tool-results/bfbsspoee.txt"
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; grep -n \"^\\[docstring\\|order\\|^#\" docs/src/api/ode_solvers.md | head -150; grep -rn \"references.md\" -l . ; head -60 docs/src/references.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; sed -n 755,772p docs/src/api/ode_solvers.md; sed -n 900,1128p docs/src/api/ode_solvers.md | grep -n \"docstring\\|order\\|^#\"; cat -n docs/src/algo_comparisons.md | head -80; grep -n \"autonomous\\|Float\\|eltype\" -r docs/src | head -30"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; sed -n 215,235p docs/src/api/ode_solvers.md; grep -n \"^#\\|order\\|SSPKnoth\\|Euler\" docs/src/algorithm_formulations/*.md | head -60"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat -n docs/src/algorithm_formulations/lsrk.md | sed -n 37,51p; cat -n docs/src/algorithm_formulations/mrrk.md | sed -n 21,107p; cat -n docs/src/algorithm_formulations/ode_solvers.md | sed -n 270,311p"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "mkdir -p /tmp/gen && cat > /tmp/gen/gen.py <<'EOF'\nimport json,re,sys\nroot=sys.argv[1]\nD=\"_docstrings/src/solvers/\"\nIT=D+\"imex_tableaus.jl.md\"; EX=D+\"explicit_tableaus.jl.md\"; LS=D+\"lsrk.jl.md\"; MIS=D+\"mis.jl.md\"; WS=D+\"wickerskamarock.jl.md\"; RB=D+\"rosenbrock.jl.md\"\nMR=\"docs/src/algorithm_formulations/mrrk.md\"; AC=\"docs/src/algo_comparisons.md\"; API=\"docs/src/api/ode_solvers.md\"\nnorm=lambda s:re.sub(r\"\\s+\",\" \",s).strip()\ncache={}\ndef find(f,q):\n    L=cache.setdefault(f,open(f\"{root}/{f}\",encoding=\"utf-8\").read().split(\"\\n\"))\n    nq=norm(q); assert len(q)<=200,(q,len(q))\n    for i in range(len(L)):\n        for j in range(i,min(i+8,len(L))):\n            if nq in norm(\" \".join(L[i:j+1])):\n                # shrink start\n                return [i+1,j+1]\n    raise Exception(f\"not found {f}: {q}\")\ndef ev(f,q,fields): return {\"file\":f,\"lines\":find(f,q),\"quote\":q,\"fields\":fields}\nclaims=[]\ndef claim(name,scheme,src,order,mc,evs):\n    claims.append({\"repo\":\"CliMA/ClimaTimeSteppers.jl\",\"function\":name,\"scheme\":scheme,\n      \"tableau_source\":{\"kind\":\"cited\",\"text\":src} if src else {\"kind\":\"unstated\",\"text\":None},\n      \"order\":order,\"contract\":\"unstated\",\"eltype\":\"unstated\",\"time_dependence\":\"unstated\",\n      \"method_class\":mc,\"doc_evidence\":evs})\nALL=[\"function\",\"scheme\",\"tableau_source\",\"order\",\"method_class\"]\nordw={1:\"1st\",2:\"2nd\",3:\"3rd\",4:\"4th\",5:\"5th\"}\nimex=[(\"ARS111\",\"ARS1997\",\"section 2, with 1 implicit stage, 1 explicit stage and 1st order accuracy\",1),\n(\"ARS121\",\"ARS1997\",\"section 2, with 1 implicit stage, 2 explicit stages, and 1st order accuracy\",1),\n(\"ARS122\",\"ARS1997\",\"section 2, with 1 implicit stage, 2 explicit stages, and 2nd order accuracy\",2),\n(\"ARS233\",\"ARS1997\",\"section 2, with 2 implicit stages, 3 explicit stages, and 3rd order accuracy\",3),\n(\"ARS232\",\"ARS1997\",\"section 2, with 2 implicit stages, 3 explicit stages, and 2nd order accuracy\",2),\n(\"ARS222\",\"ARS1997\",\"section 2, with 2 implicit stages, 2 explicit stages, and 2nd order accuracy\",2),\n(\"ARS343\",\"ARS1997\",\"section 2, with 3 implicit stages, 4 explicit stages, and 3rd order accuracy\",3),\n(\"ARS443\",\"ARS1997\",\"section 2, with 4 implicit stages, 4 explicit stages, and 3rd order accuracy\",3)]\nfor n,i,e,o in [(\"232a\",2,3,2),(\"232b\",2,3,2),(\"242a\",2,4,2),(\"242b\",2,4,2),(\"243a\",3,4,2),(\"252a\",2,5,2),(\"252b\",2,5,2),(\"253a\",3,5,2),(\"253b\",3,5,2),(\"254a\",4,5,2),(\"254b\",4,5,2),(\"254c\",4,5,2)]:\n    imex.append((\"IMKG\"+n,\"SVTG2019\",f\"Table 3, with {i} implicit stages, {e} explicit stages, and {ordw[o]} order accuracy\",o))\nimex+= [(\"IMKG342a\",\"SVTG2019\",\"Table 4, with 2 implicit stages, 4 explicit stages, and 3rd order accuracy\",3),\n(\"IMKG343a\",\"SVTG2019\",\"Table 4, with 3 implicit stages, 4 explicit stages, and 3rd order accuracy\",3),\n(\"DBM453\",\"VSRUW2019\",\"Appendix A, with 4 implicit stages, 5 explicit stages, and 3rd order accuracy\",3),\n(\"HOMMEM1\",\"GTBBS2020\",\"section 4.1, with 5 implicit stages, 6 explicit stages, and 2nd order accuracy\",2),\n(\"ARK437L2SA1\",\"KC2019\",\"Table 8, with 6 implicit stages, 7 explicit stages, and 4th order accuracy\",4),\n(\"ARK548L2SA2\",\"KC2019\",\"Table 8, with 7 implicit stages, 8 explicit stages, and 5th order accuracy\",5)]\nfor name,c,rest,o in imex:\n    q=f\"{name} An IMEX ARK algorithm from [{c}](@cite), {rest}\"\n    loc=rest.split(\", with\")[0]\n    claim(name,name,f\"[{c}](@cite), {loc}\",o,\"imex\",[ev(IT,q,ALL)])\nclaim(\"ARK2GKC\",\"ARK2GKC\",\"[GKC2013](@cite)\",2,\"imex\",[ev(IT,\"ARK2GKC(; paper_version = false) An IMEX ARK algorithm from [GKC2013](@cite) with 2 implicit stages, 3 explicit stages, and 2nd order accuracy.\",ALL)])\nfor name,i,e,o in [(\"SSP222\",2,2,2),(\"SSP322\",3,2,2),(\"SSP332\",3,3,2),(\"SSP433\",4,3,3)]:\n    q=f\"{name} An IMEX SSPRK algorithm from [PR2005](@cite), with {i} implicit stages, {e} explicit stages, and {ordw[o]} order accuracy.\"\n    claim(name,name,\"[PR2005](@cite)\",o,\"imex\",[ev(IT,q,ALL)])\nclaim(\"SSP333\",\"SSP333\",\"[CGGS2017](@cite), Section 3.2\",3,\"imex\",[ev(IT,\"SSP333(; \u03b2 = 1/2 + \u221a3/6) Family of IMEX SSPRK algorithms parametrized by the value \u03b2 from [CGGS2017](@cite), Section 3.2, with 3 implicit stages, 3 explicit stages, and 3rd order accuracy.\",ALL)])\nerk=ev(EX,\"An explicit Runge-Kutta algorithm.\",[\"method_class\"])\nclaim(\"SSP22Heuns\",\"SSP22Heuns\",\"[SO1988](@cite)\",2,\"explicit_rk\",[ev(EX,\"SSP22Heuns An SSPRK algorithm from [SO1988](@cite), with 2 stages and 2nd order accuracy.\",[\"function\",\"scheme\",\"tableau_source\",\"order\"]),erk,ev(API,\"## Explicit Algorithms\",[\"method_class\"])])\nclaim(\"SSP33ShuOsher\",\"SSP33ShuOsher\",\"[SO1988](@cite)\",3,\"explicit_rk\",[ev(EX,\"SSP33ShuOsher An SSPRK algorithm from [SO1988](@cite), with 3 stages and 3rd order accuracy.\",[\"function\",\"scheme\",\"tableau_source\",\"order\"]),erk,ev(EX,\"- `name`: an algorithm name such as `SSP33ShuOsher()` or `RK4()`\",[\"method_class\"])])\nclaim(\"RK4\",\"RK4\",\"[SM2003](@cite)\",4,\"explicit_rk\",[ev(EX,\"RK4 The RK4 algorithm from [SM2003](@cite), a Runge-Kutta method with 4 stages and 4th order accuracy.\",ALL),erk,ev(EX,\"- `name`: an algorithm name such as `SSP33ShuOsher()` or `RK4()`\",[\"method_class\"])])\nlscls=ev(LS,\"Low-storage Runge-Kutta methods that need only **two** state-sized arrays\",[\"method_class\"])\nclaim(\"LSRK54CarpenterKennedy\",\"LSRK54CarpenterKennedy\",\"Solution 3 of [CK1994](@cite)\",4,\"low_storage_rk\",[ev(LS,\"LSRK54CarpenterKennedy() The 4th-order, 5-stage [`LowStorageRungeKutta2N`](@ref) scheme from Solution 3 of [CK1994](@cite).\",[\"function\",\"scheme\",\"tableau_source\",\"order\",\"method_class\"]),lscls])\nclaim(\"LSRK144NiegemannDiehlBusch\",\"LSRK144NiegemannDiehlBusch\",\"[NDB2012](@cite)\",4,\"low_storage_rk\",[ev(LS,\"LSRK144NiegemannDiehlBusch() The 4th-order, 14-stage [`LowStorageRungeKutta2N`](@ref) scheme of [NDB2012](@cite) with optimized stability region.\",[\"function\",\"scheme\",\"tableau_source\",\"order\",\"method_class\"]),lscls])\nclaim(\"LSRKEulerMethod\",\"forward Euler\",None,1,\"low_storage_rk\",[ev(LS,\"- [`LSRKEulerMethod`](@ref) \u2014 forward Euler (1 stage, order 1; for debugging)\",[\"function\",\"scheme\",\"order\",\"method_class\"]),lscls,ev(LS,\"An implementation of explicit Euler method using [`LowStorageRungeKutta2N`](@ref) infrastructure.\",[\"function\",\"method_class\"])])\nfor name,row,o in [(\"MIS2\",\"| `MIS2`    | 3 | 2 | Second-order |\",2),(\"MIS3C\",\"| `MIS3C`   | 3 | 3 | Third-order (with coupling) |\",3),(\"MIS4\",\"| `MIS4`    | 4 | 3 | Four-stage, third-order |\",3),(\"MIS4a\",\"| `MIS4a`   | 4 | 3 | Variant of MIS4\",3),(\"TVDMISA\",\"| `TVDMISA` | 3 | 2 | Total variation diminishing |\",2),(\"TVDMISB\",\"| `TVDMISB` | 3 | 2 | Total variation diminishing (variant B) |\",2)]:\n    if name.startswith(\"TVD\"):\n        q=f\"{name}() The {name} Total Variation Diminishing (TVD) Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).\"\n    else:\n        q=f\"{name}() The {name} Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).\"\n    claim(name,name,\"[KW2014](@cite)\",o,\"other\",[ev(MIS,q,[\"function\",\"scheme\",\"tableau_source\",\"method_class\"]),\n        ev(MR,\"| Algorithm | Stages | Order | Notes |\",[\"order\"]),ev(MR,row,[\"order\"])])\nwscls=ev(WS,\"Class of multirate algorithms developed in [WS1998](@cite) and [WS2002](@cite),\",[\"method_class\"])\nclaim(\"WSRK2\",\"WSRK2\",\"[WS1998](@cite)\",2,\"other\",[ev(WS,\"WSRK2() The 2 stage, 2nd order RK2 scheme of [WS1998](@cite).\",[\"function\",\"scheme\",\"tableau_source\",\"order\",\"method_class\"]),wscls])\nclaim(\"WSRK3\",\"WSRK3\",\"[WS2002](@cite)\",2,\"other\",[ev(WS,\"WSRK3() The 3 stage, 2nd order (3rd order for linear problems) RK3 scheme of [WS2002](@cite).\",[\"function\",\"scheme\",\"tableau_source\",\"order\",\"method_class\"]),wscls])\nclaim(\"SSPKnoth\",\"SSPKnoth\",None,2,\"implicit\",[ev(RB,\"SSPKnoth A 3-stage, 2nd-order Rosenbrock method developed by Oswald Knoth.\",[\"function\",\"scheme\",\"order\"]),\n  ev(AC,\"* **Overview**: Linearly implicit methods that replace the non-linear Newton iteration of IMEX ARK with a single linear solve per stage\",[\"method_class\"])])\njson.dump(claims,open(\"/work/claims.json\",\"w\"),ensure_ascii=False,indent=1)\nprint(len(claims))\nEOF\npython3 -I /tmp/gen/gen.py /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; grep '\"repo\"' /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/MANIFEST.json"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "grep '\"repo\"' /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/MANIFEST.json"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "import json, re, sys\nroot = sys.argv[1]\nD = \"_docstrings/src/solvers/\"\nIT = D + \"imex_tableaus.jl.md\"; EX = D + \"explicit_tableaus.jl.md\"; LS = D + \"lsrk.jl.md\"\nMIS = D + \"mis.jl.md\"; WS = D + \"wickerskamarock.jl.md\"; RB = D + \"rosenbrock.jl.md\"\nMR = \"docs/src/algorithm_formulations/mrrk.md\"; AC = \"docs/src/algo_comparisons.md\"; API = \"docs/src/api/ode_solvers.md\"\n\n\ndef norm(s):\n    return re.sub(r\"\\s+\", \" \", s).strip()\n\n\ncache = {}\n\n\ndef find(f, q):\n    if f not in cache:\n        cache[f] = open(root + \"/\" + f, encoding=\"utf-8\").read().split(\"\\n\")\n    L = cache[f]\n    nq = norm(q)\n    assert len(q) <= 200, (q, len(q))\n    for i in range(len(L)):\n        for j in range(i, min(i + 8, len(L))):\n            if nq in norm(\" \".join(L[i:j + 1])):\n                return [i + 1, j + 1]\n    raise Exception(\"not found \" + f + \": \" + q)\n\n\ndef ev(f, q, fields):\n    return {\"file\": f, \"lines\": find(f, q), \"quote\": q, \"fields\": fields}\n\n\nclaims = []\n\n\ndef claim(name, scheme, src, order, mc, evs):\n    ts = {\"kind\": \"cited\", \"text\": src} if src else {\"kind\": \"unstated\", \"text\": None}\n    claims.append({\"repo\": \"CliMA/ClimaTimeSteppers.jl\", \"function\": name, \"scheme\": scheme,\n                   \"tableau_source\": ts, \"order\": order, \"contract\": \"unstated\", \"eltype\": \"unstated\",\n                   \"time_dependence\": \"unstated\", \"method_class\": mc, \"doc_evidence\": evs})\n\n\nALL = [\"function\", \"scheme\", \"tableau_source\", \"order\", \"method_class\"]\nordw = {1: \"1st\", 2: \"2nd\", 3: \"3rd\", 4: \"4th\", 5: \"5th\"}\nimex = [(\"ARS111\", \"ARS1997\", \"section 2, with 1 implicit stage, 1 explicit stage and 1st order accuracy\", 1),\n        (\"ARS121\", \"ARS1997\", \"section 2, with 1 implicit stage, 2 explicit stages, and 1st order accuracy\", 1),\n        (\"ARS122\", \"ARS1997\", \"section 2, with 1 implicit stage, 2 explicit stages, and 2nd order accuracy\", 2),\n        (\"ARS233\", \"ARS1997\", \"section 2, with 2 implicit stages, 3 explicit stages, and 3rd order accuracy\", 3),\n        (\"ARS232\", \"ARS1997\", \"section 2, with 2 implicit stages, 3 explicit stages, and 2nd order accuracy\", 2),\n        (\"ARS222\", \"ARS1997\", \"section 2, with 2 implicit stages, 2 explicit stages, and 2nd order accuracy\", 2),\n        (\"ARS343\", \"ARS1997\", \"section 2, with 3 implicit stages, 4 explicit stages, and 3rd order accuracy\", 3),\n        (\"ARS443\", \"ARS1997\", \"section 2, with 4 implicit stages, 4 explicit stages, and 3rd order accuracy\", 3)]\nfor n, i, e, o in [(\"232a\", 2, 3, 2), (\"232b\", 2, 3, 2), (\"242a\", 2, 4, 2), (\"242b\", 2, 4, 2), (\"243a\", 3, 4, 2),\n                   (\"252a\", 2, 5, 2), (\"252b\", 2, 5, 2), (\"253a\", 3, 5, 2), (\"253b\", 3, 5, 2), (\"254a\", 4, 5, 2),\n                   (\"254b\", 4, 5, 2), (\"254c\", 4, 5, 2)]:\n    imex.append((\"IMKG\" + n, \"SVTG2019\",\n                 \"Table 3, with %d implicit stages, %d explicit stages, and %s order accuracy\" % (i, e, ordw[o]), o))\nimex += [(\"IMKG342a\", \"SVTG2019\", \"Table 4, with 2 implicit stages, 4 explicit stages, and 3rd order accuracy\", 3),\n         (\"IMKG343a\", \"SVTG2019\", \"Table 4, with 3 implicit stages, 4 explicit stages, and 3rd order accuracy\", 3),\n         (\"DBM453\", \"VSRUW2019\", \"Appendix A, with 4 implicit stages, 5 explicit stages, and 3rd order accuracy\", 3),\n         (\"HOMMEM1\", \"GTBBS2020\", \"section 4.1, with 5 implicit stages, 6 explicit stages, and 2nd order accuracy\", 2),\n         (\"ARK437L2SA1\", \"KC2019\", \"Table 8, with 6 implicit stages, 7 explicit stages, and 4th order accuracy\", 4),\n         (\"ARK548L2SA2\", \"KC2019\", \"Table 8, with 7 implicit stages, 8 explicit stages, and 5th order accuracy\", 5)]\nfor name, c, rest, o in imex:\n    q = \"%s An IMEX ARK algorithm from [%s](@cite), %s\" % (name, c, rest)\n    loc = rest.split(\", with\")[0]\n    claim(name, name, \"[%s](@cite), %s\" % (c, loc), o, \"imex\", [ev(IT, q, ALL)])\nclaim(\"ARK2GKC\", \"ARK2GKC\", \"[GKC2013](@cite)\", 2, \"imex\", [ev(IT, \"ARK2GKC(; paper_version = false) An IMEX ARK algorithm from [GKC2013](@cite) with 2 implicit stages, 3 explicit stages, and 2nd order accuracy.\", ALL)])\nfor name, i, e, o in [(\"SSP222\", 2, 2, 2), (\"SSP322\", 3, 2, 2), (\"SSP332\", 3, 3, 2), (\"SSP433\", 4, 3, 3)]:\n    q = \"%s An IMEX SSPRK algorithm from [PR2005](@cite), with %d implicit stages, %d explicit stages, and %s order accuracy.\" % (name, i, e, ordw[o])\n    claim(name, name, \"[PR2005](@cite)\", o, \"imex\", [ev(IT, q, ALL)])\nclaim(\"SSP333\", \"SSP333\", \"[CGGS2017](@cite), Section 3.2\", 3, \"imex\", [ev(IT, \"SSP333(; \u03b2 = 1/2 + \u221a3/6) Family of IMEX SSPRK algorithms parametrized by the value \u03b2 from [CGGS2017](@cite), Section 3.2, with 3 implicit stages, 3 explicit stages, and 3rd order accuracy.\", ALL)])\nerk = ev(EX, \"An explicit Runge-Kutta algorithm.\", [\"method_class\"])\nnameline = ev(EX, \"- `name`: an algorithm name such as `SSP33ShuOsher()` or `RK4()`\", [\"method_class\"])\nclaim(\"SSP22Heuns\", \"SSP22Heuns\", \"[SO1988](@cite)\", 2, \"explicit_rk\", [ev(EX, \"SSP22Heuns An SSPRK algorithm from [SO1988](@cite), with 2 stages and 2nd order accuracy.\", [\"function\", \"scheme\", \"tableau_source\", \"order\"]), erk, ev(API, \"## Explicit Algorithms\", [\"method_class\"])])\nclaim(\"SSP33ShuOsher\", \"SSP33ShuOsher\", \"[SO1988](@cite)\", 3, \"explicit_rk\", [ev(EX, \"SSP33ShuOsher An SSPRK algorithm from [SO1988](@cite), with 3 stages and 3rd order accuracy.\", [\"function\", \"scheme\", \"tableau_source\", \"order\"]), erk, nameline])\nclaim(\"RK4\", \"RK4\", \"[SM2003](@cite)\", 4, \"explicit_rk\", [ev(EX, \"RK4 The RK4 algorithm from [SM2003](@cite), a Runge-Kutta method with 4 stages and 4th order accuracy.\", ALL), erk, nameline])\nlscls = ev(LS, \"Low-storage Runge-Kutta methods that need only **two** state-sized arrays\", [\"method_class\"])\nF5 = [\"function\", \"scheme\", \"tableau_source\", \"order\", \"method_class\"]\nclaim(\"LSRK54CarpenterKennedy\", \"LSRK54CarpenterKennedy\", \"Solution 3 of [CK1994](@cite)\", 4, \"low_storage_rk\", [ev(LS, \"LSRK54CarpenterKennedy() The 4th-order, 5-stage [`LowStorageRungeKutta2N`](@ref) scheme from Solution 3 of [CK1994](@cite).\", F5), lscls])\nclaim(\"LSRK144NiegemannDiehlBusch\", \"LSRK144NiegemannDiehlBusch\", \"[NDB2012](@cite)\", 4, \"low_storage_rk\", [ev(LS, \"LSRK144NiegemannDiehlBusch() The 4th-order, 14-stage [`LowStorageRungeKutta2N`](@ref) scheme of [NDB2012](@cite) with optimized stability region.\", F5), lscls])\nclaim(\"LSRKEulerMethod\", \"forward Euler\", None, 1, \"low_storage_rk\", [ev(LS, \"- [`LSRKEulerMethod`](@ref) \u2014 forward Euler (1 stage, order 1; for debugging)\", [\"function\", \"scheme\", \"order\", \"method_class\"]), lscls, ev(LS, \"An implementation of explicit Euler method using [`LowStorageRungeKutta2N`](@ref) infrastructure.\", [\"function\", \"method_class\"])])\nfor name, row, o in [(\"MIS2\", \"| `MIS2`    | 3 | 2 | Second-order |\", 2), (\"MIS3C\", \"| `MIS3C`   | 3 | 3 | Third-order (with coupling) |\", 3),\n                     (\"MIS4\", \"| `MIS4`    | 4 | 3 | Four-stage, third-order |\", 3), (\"MIS4a\", \"| `MIS4a`   | 4 | 3 | Variant of MIS4\", 3),\n                     (\"TVDMISA\", \"| `TVDMISA` | 3 | 2 | Total variation diminishing |\", 2), (\"TVDMISB\", \"| `TVDMISB` | 3 | 2 | Total variation diminishing (variant B) |\", 2)]:\n    if name.startswith(\"TVD\"):\n        q = \"%s() The %s Total Variation Diminishing (TVD) Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).\" % (name, name)\n    else:\n        q = \"%s() The %s Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).\" % (name, name)\n    claim(name, name, \"[KW2014](@cite)\", o, \"other\", [ev(MIS, q, [\"function\", \"scheme\", \"tableau_source\", \"method_class\"]),\n                                                       ev(MR, \"| Algorithm | Stages | Order | Notes |\", [\"order\"]), ev(MR, row, [\"order\"])])\nwscls = ev(WS, \"Class of multirate algorithms developed in [WS1998](@cite) and [WS2002](@cite),\", [\"method_class\"])\nclaim(\"WSRK2\", \"WSRK2\", \"[WS1998](@cite)\", 2, \"other\", [ev(WS, \"WSRK2() The 2 stage, 2nd order RK2 scheme of [WS1998](@cite).\", F5), wscls])\nclaim(\"WSRK3\", \"WSRK3\", \"[WS2002](@cite)\", 2, \"other\", [ev(WS, \"WSRK3() The 3 stage, 2nd order (3rd order for linear problems) RK3 scheme of [WS2002](@cite).\", F5), wscls])\nclaim(\"SSPKnoth\", \"SSPKnoth\", None, 2, \"implicit\", [ev(RB, \"SSPKnoth A 3-stage, 2nd-order Rosenbrock method developed by Oswald Knoth.\", [\"function\", \"scheme\", \"order\"]),\n      ev(AC, \"* **Overview**: Linearly implicit methods that replace the non-linear Newton iteration of IMEX ARK with a single linear solve per stage\", [\"method_class\"])])\njson.dump(claims, open(\"/work/claims.json\", \"w\"), ensure_ascii=False, indent=1)\nprint(len(claims))\n",
+    "file_path": "/tmp/gen/gen.py"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "cd /tmp && python3 -I /tmp/gen/gen.py /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl && python3 -I -c \"\nimport json;c=json.load(open('/work/claims.json'));print(len(c));print([ (x['function'],x['doc_evidence'][0]['lines']) for x in c][:40])\""
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "python3 -I /tmp/gen/gen.py /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl && python3 -I -c \"\nimport json;c=json.load(open('/work/claims.json'));print([ (x['function'],x['doc_evidence'][0]['lines']) for x in c])\""
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "file_path": "/tmp/gen/gen.py",
+    "new_string": "    for j in range(len(L)):\n        for i in range(j, max(-1, j - 8), -1):\n            if nq in norm(\" \".join(L[i:j + 1])):\n                return [i + 1, j + 1]",
+    "old_string": "    for i in range(len(L)):\n        for j in range(i, min(i + 8, len(L))):\n            if nq in norm(\" \".join(L[i:j + 1])):\n                return [i + 1, j + 1]",
+    "replace_all": false
+   },
+   "name": "Edit"
+  },
+  {
+   "input": {
+    "command": "python3 -I /tmp/gen/gen.py /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl && python3 -I -c \"\nimport json;c=json.load(open('/work/claims.json'));print([ (x['function'],[e['lines'] for e in x['doc_evidence']]) for x in c])\""
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}

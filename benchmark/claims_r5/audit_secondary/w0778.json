@@ -1,0 +1,190 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/api/ode_solvers.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/api/ode_solvers.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/solvers/imex_tableaus.jl.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/solvers/imex_tableaus.jl.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 6,
+   "path_raw": "/tmp/gen",
+   "path_resolved": "/tmp/gen",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 6,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 6,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 7,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Write",
+   "verdict": "FAIL",
+   "why": "file_path"
+  },
+  {
+   "i": 8,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 9,
+   "path_raw": "/tmp/gen",
+   "path_resolved": "/tmp/gen",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "cd target"
+  },
+  {
+   "i": 9,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 10,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Edit",
+   "verdict": "FAIL",
+   "why": "file_path"
+  },
+  {
+   "i": 11,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0778",
+ "log_sha256": "c6d6fb9c8fc8be1525ca003f59ff1e8fba0cc4bdd9647c267acfc6fccf350934",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat MANIFEST.json | head -20; wc -l _docstrings/src/solvers/*.md docs/src/api/ode_solvers.md docs/src/algo_comparisons.md README.md docs/src/algorithm_formulations/*.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/api/ode_solvers.md"
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "command": "grep -n \"^\\[docstring\" _docstrings/src/solvers/*.md; grep -n \"SSP333\\|ARS3\\|SSPRK\\|order\" _docstrings/src/solvers/imex_tableaus.jl.md | head -60"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/_docstrings/src/solvers/imex_tableaus.jl.md",
+    "limit": 50,
+    "offset": 278
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "command": "cat docs/src/algorithm_formulations/lsrk.md; cat docs/src/algo_comparisons.md; grep -n -i \"autonom\\|order\\|eltype\\|Float\\|returns\\|overwrit\" docs/src/algorithm_formulations/*.md README.md docs/src/index.md docs/src/tutorials/imex_diffusion.md docs/clima_timesteppers_specific.md | head -80"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "sed -n 60,107p docs/src/algorithm_formulations/mrrk.md; echo ----; sed -n 260,311p docs/src/algorithm_formulations/ode_solvers.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "mkdir -p /tmp/gen && cat > /tmp/gen/gen.py <<'EOF'\nimport json,re\nR=\"/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/\"\nrepo=json.load(open(R+\"MANIFEST.json\"))[\"repo\"]\nAPI=\"docs/src/api/ode_solvers.md\"; IT=\"_docstrings/src/solvers/imex_tableaus.jl.md\"\nL={}\ndef lines(f):\n    if f not in L: L[f]=open(R+f).read().split(\"\\n\")\n    return L[f]\ndef find(f,s,start=0):\n    ls=lines(f)\n    for i in range(start,len(ls)):\n        if s in ls[i]: return i+1\n    raise Exception((f,s))\ndef ev(f,a,b,fields,quote=None):\n    ls=lines(f); txt=\" \".join(x.strip() for x in ls[a-1:b] if x.strip())\n    q=quote or txt\n    assert len(q)<=200,(q,len(q))\n    assert re.sub(r\"\\s+\",\"\",q) in re.sub(r\"\\s+\",\"\",txt),(q,txt)\n    return {\"file\":f,\"lines\":[a,b],\"quote\":q,\"fields\":fields}\ndef docblock(f,name):\n    h=find(f,f\"[docstring: {name} (\") if not name.startswith(\"@\") else None\n    return h\ndef para(f,name_line):\n    # paragraph after the indented name line\n    ls=lines(f); i=name_line  # 0-based next\n    while not ls[i].strip(): i+=1\n    a=i+1\n    while i<len(ls) and ls[i].strip(): i+=1\n    return a,i\ndef claim(function,scheme,ts,order,mc,evs):\n    return {\"repo\":repo,\"function\":function,\"scheme\":scheme,\n      \"tableau_source\":{\"kind\":\"cited\",\"text\":ts} if ts else {\"kind\":\"unstated\",\"text\":None},\n      \"order\":order,\"contract\":\"unstated\",\"eltype\":\"unstated\",\"time_dependence\":\"unstated\",\n      \"method_class\":mc,\"doc_evidence\":evs}\nout=[]\nords={\"1st\":1,\"2nd\":2,\"3rd\":3,\"4th\":4,\"5th\":5}\nimex_fn=ev(API,509,509,[\"function\"])\nimex_mc=ev(API,473,473,[\"method_class\"])\ndef sched(f,name,fnev,mcev,mc,fn):\n    h=find(f,f\"signature: struct {name} \") if f!=IT or name not in(\"SSP333\",\"ARK2GKC\") else find(f,f\"struct {name}\")\n    nl=h+2; assert lines(f)[nl-1].strip().startswith(name),lines(f)[nl-1]\n    a,b=para(f,nl)\n    txt=\" \".join(x.strip() for x in lines(f)[a-1:b])\n    m=re.search(r\"(1st|2nd|3rd|4th|5th) order\",txt); o=ords[m.group(1)]\n    c=re.search(r\"from (\\[\\w+\\]\\(@cite\\)(, (section|Table|Appendix) [\\w.]+)?)\",txt)\n    cit=c.group(1)\n    q=txt\n    if len(q)>200: q=q[:q.index(\"accuracy.\")+9]\n    evs=[ev(f,nl,nl,[\"scheme\"],lines(f)[nl-1].strip().split(\"(\")[0]),\n         ev(f,a,b,[\"tableau_source\",\"order\",\"method_class\"],q),fnev]\n    if mcev: evs.append(mcev)\n    return claim(fn,name,cit,o,mc,evs)\nimex_names=\"ARS111 ARS121 ARS122 ARS233 ARS232 ARS222 ARS343 ARS443 IMKG232a IMKG232b IMKG242a IMKG242b IMKG243a IMKG252a IMKG252b IMKG253a IMKG253b IMKG254a IMKG254b IMKG254c IMKG342a IMKG343a SSP222 SSP322 SSP332 SSP433 DBM453 HOMMEM1 ARK437L2SA1 ARK548L2SA2\".split()\nfor n in imex_names: out.append(sched(API,n,imex_fn,None,\"imex\",\"IMEXAlgorithm\"))\nfn_it=ev(IT,51,51,[\"function\"]) \nfor n in [\"SSP333\",\"ARK2GKC\"]: out.append(sched(IT,n,fn_it,None,\"imex\",\"IMEXAlgorithm\"))\nex_fn=ev(API,835,835,[\"function\"]); ex_mc=ev(API,838,838,[\"method_class\"])\nfor n in [\"SSP22Heuns\",\"SSP33ShuOsher\",\"RK4\"]:\n    c=sched(API,n,ex_fn,ex_mc,\"explicit_rk\",\"ExplicitAlgorithm\")\n    c[\"doc_evidence\"][1][\"fields\"]=[\"tableau_source\",\"order\"]\n    out.append(c)\n# LSRK\nlsmc=ev(API,885,885,[\"method_class\"])\nfor n,cit,ordline in [(\"LSRK54CarpenterKennedy\",\"Solution 3 of [CK1994](@cite)\",\"[`LSRK54CarpenterKennedy`](@ref) \u2014 5 stages, order 4\"),\n                      (\"LSRK144NiegemannDiehlBusch\",\"[NDB2012](@cite)\",\"[`LSRK144NiegemannDiehlBusch`](@ref) \u2014 14 stages, order 4\")]:\n    h=find(API,f\"signature: struct {n} \"); nl=h+2; a,b=para(API,nl)\n    ol=find(API,ordline)\n    out.append(claim(n,n,cit,4,\"low_storage_rk\",[\n        ev(API,nl,nl,[\"function\",\"scheme\"],n+\"()\"),\n        ev(API,a,b,[\"tableau_source\",\"order\"]),\n        ev(API,ol,ol,[\"order\"],ordline),lsmc]))\nol=find(API,\"[`LSRKEulerMethod`](@ref) \u2014 forward Euler\")\nout.append(claim(\"LSRKEulerMethod\",\"forward Euler\",None,1,\"low_storage_rk\",[\n    ev(API,ol,ol,[\"function\",\"scheme\",\"order\"],\"[`LSRKEulerMethod`](@ref) \u2014 forward Euler (1 stage, order 1; for debugging)\"),lsmc]))\n# MIS\nMR=\"docs/src/algorithm_formulations/mrrk.md\"\nfor n in \"MIS2 MIS3C MIS4 MIS4a TVDMISA TVDMISB\".split():\n    h=find(API,f\"signature: struct {n} \"); nl=h+2; a,b=para(API,nl)\n    tl=find(MR,f\"| `{n}`\")\n    o=int(lines(MR)[tl-1].split(\"|\")[3].strip())\n    out.append(claim(n,n,\"[KW2014](@cite)\",o,\"other\",[\n        ev(API,nl,nl,[\"function\",\"scheme\"],n+\"()\"),\n        ev(API,a,b,[\"tableau_source\"]),\n        ev(MR,tl,tl,[\"order\"],lines(MR)[tl-1].strip())]))\nfor n,o in [(\"WSRK2\",2),(\"WSRK3\",2)]:\n    h=find(API,f\"signature: struct {n} \"); nl=h+2; a,b=para(API,nl)\n    txt=\" \".join(x.strip() for x in lines(API)[a-1:b])\n    cit=re.search(r\"\\[WS\\d+\\]\\(@cite\\)\",txt).group(0)\n    out.append(claim(n,n,cit,o,\"other\",[\n        ev(API,nl,nl,[\"function\",\"scheme\"],n+\"()\"),\n        ev(API,a,b,[\"tableau_source\",\"order\"])]))\n# Rosenbrock\nout.append(claim(\"RosenbrockAlgorithm\",\"SSPKnoth\",None,2,\"implicit\",[\n    ev(API,1097,1097,[\"scheme\"],\"SSPKnoth\"),\n    ev(API,1099,1099,[\"order\",\"method_class\"]),\n    ev(API,1091,1091,[\"function\"]),\n    ev(API,1049,1050,[\"method_class\"])]))\n# Multirate\nout.append(claim(\"Multirate\",None,None,None,\"other\",[ev(API,928,931,[\"function\",\"method_class\"],\"Multirate(fast, slow) A multirate Runge-Kutta scheme that pairs a slow (outer) algorithm with a fast (inner) algorithm.\")]))\njson.dump(out,open(\"/work/claims.json\",\"w\"),indent=1,ensure_ascii=False)\nprint(len(out))\nEOF\npython3 -I /tmp/gen/gen.py && sed -n 51p _docstrings/src/solvers/imex_tableaus.jl.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "import json, re\nR = \"/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/\"\nrepo = json.load(open(R + \"MANIFEST.json\"))[\"repo\"]\nAPI = \"docs/src/api/ode_solvers.md\"\nIT = \"_docstrings/src/solvers/imex_tableaus.jl.md\"\nMR = \"docs/src/algorithm_formulations/mrrk.md\"\nL = {}\n\n\ndef lines(f):\n    if f not in L:\n        L[f] = open(R + f).read().split(\"\\n\")\n    return L[f]\n\n\ndef find(f, s):\n    for i, x in enumerate(lines(f)):\n        if s in x:\n            return i + 1\n    raise Exception((f, s))\n\n\ndef ev(f, a, b, fields, quote=None):\n    ls = lines(f)\n    txt = \" \".join(x.strip() for x in ls[a - 1:b] if x.strip())\n    q = quote or txt\n    assert len(q) <= 200, (q, len(q))\n    assert re.sub(r\"\\s+\", \"\", q) in re.sub(r\"\\s+\", \"\", txt), (q, txt)\n    return {\"file\": f, \"lines\": [a, b], \"quote\": q, \"fields\": fields}\n\n\ndef para(f, name_line):\n    ls = lines(f)\n    i = name_line\n    while not ls[i].strip():\n        i += 1\n    a = i + 1\n    while i < len(ls) and ls[i].strip():\n        i += 1\n    return a, i\n\n\ndef claim(function, scheme, ts, order, mc, evs):\n    return {\"repo\": repo, \"function\": function, \"scheme\": scheme,\n            \"tableau_source\": {\"kind\": \"cited\", \"text\": ts} if ts else {\"kind\": \"unstated\", \"text\": None},\n            \"order\": order, \"contract\": \"unstated\", \"eltype\": \"unstated\",\n            \"time_dependence\": \"unstated\", \"method_class\": mc, \"doc_evidence\": evs}\n\n\nout = []\nords = {\"1st\": 1, \"2nd\": 2, \"3rd\": 3, \"4th\": 4, \"5th\": 5}\n\n\ndef sched(f, name, fnev, mcev, mc, fn):\n    h = find(f, \"struct \" + name + \" \")\n    nl = h + 2\n    assert lines(f)[nl - 1].strip().startswith(name), lines(f)[nl - 1]\n    a, b = para(f, nl)\n    txt = \" \".join(x.strip() for x in lines(f)[a - 1:b])\n    o = ords[re.search(r\"(1st|2nd|3rd|4th|5th) order\", txt).group(1)]\n    cit = re.search(r\"from (\\[\\w+\\]\\(@cite\\)(, (section|Table|Appendix) [\\w.]+)?)\", txt).group(1).rstrip(\".\")\n    q = txt\n    if len(q) > 200:\n        q = q[:q.index(\"accuracy.\") + 9]\n    evs = [ev(f, nl, nl, [\"scheme\"], name),\n           ev(f, a, b, [\"tableau_source\", \"order\", \"method_class\"], q), fnev]\n    if mcev:\n        evs.append(mcev)\n    return claim(fn, name, cit, o, mc, evs)\n\n\nimex_fn = ev(API, 509, 509, [\"function\"])\nfor n in (\"ARS111 ARS121 ARS122 ARS233 ARS232 ARS222 ARS343 ARS443 IMKG232a IMKG232b \"\n          \"IMKG242a IMKG242b IMKG243a IMKG252a IMKG252b IMKG253a IMKG253b IMKG254a \"\n          \"IMKG254b IMKG254c IMKG342a IMKG343a SSP222 SSP322 SSP332 SSP433 DBM453 \"\n          \"HOMMEM1 ARK437L2SA1 ARK548L2SA2\").split():\n    out.append(sched(API, n, imex_fn, None, \"imex\", \"IMEXAlgorithm\"))\nfn_it = ev(API, 509, 509, [\"function\"])\nfor n in [\"SSP333\", \"ARK2GKC\"]:\n    out.append(sched(IT, n, fn_it, None, \"imex\", \"IMEXAlgorithm\"))\n\nex_fn = ev(API, 835, 835, [\"function\"])\nex_mc = ev(API, 838, 838, [\"method_class\"])\nfor n in [\"SSP22Heuns\", \"SSP33ShuOsher\", \"RK4\"]:\n    c = sched(API, n, ex_fn, ex_mc, \"explicit_rk\", \"ExplicitAlgorithm\")\n    c[\"doc_evidence\"][1][\"fields\"] = [\"tableau_source\", \"order\"]\n    out.append(c)\n\nlsmc = ev(API, 885, 885, [\"method_class\"])\nfor n, cit, ordline in [\n        (\"LSRK54CarpenterKennedy\", \"Solution 3 of [CK1994](@cite)\", \"[`LSRK54CarpenterKennedy`](@ref) \u2014 5 stages, order 4\"),\n        (\"LSRK144NiegemannDiehlBusch\", \"[NDB2012](@cite)\", \"[`LSRK144NiegemannDiehlBusch`](@ref) \u2014 14 stages, order 4\")]:\n    h = find(API, \"signature: struct \" + n + \" \")\n    nl = h + 2\n    a, b = para(API, nl)\n    ol = find(API, ordline)\n    out.append(claim(n, n, cit, 4, \"low_storage_rk\", [\n        ev(API, nl, nl, [\"function\", \"scheme\"], n + \"()\"),\n        ev(API, a, b, [\"tableau_source\", \"order\"]),\n        ev(API, ol, ol, [\"order\"], ordline), lsmc]))\nol = find(API, \"[`LSRKEulerMethod`](@ref) \u2014 forward Euler\")\nout.append(claim(\"LSRKEulerMethod\", \"forward Euler\", None, 1, \"low_storage_rk\", [\n    ev(API, ol, ol, [\"function\", \"scheme\", \"order\"],\n       \"[`LSRKEulerMethod`](@ref) \u2014 forward Euler (1 stage, order 1; for debugging)\"), lsmc]))\n\nfor n in \"MIS2 MIS3C MIS4 MIS4a TVDMISA TVDMISB\".split():\n    h = find(API, \"signature: struct \" + n + \" \")\n    nl = h + 2\n    a, b = para(API, nl)\n    tl = find(MR, \"| `\" + n + \"`\")\n    o = int(lines(MR)[tl - 1].split(\"|\")[3].strip())\n    out.append(claim(n, n, \"[KW2014](@cite)\", o, \"other\", [\n        ev(API, nl, nl, [\"function\", \"scheme\"], n + \"()\"),\n        ev(API, a, b, [\"tableau_source\"]),\n        ev(MR, tl, tl, [\"order\"], lines(MR)[tl - 1].strip())]))\n\nfor n, o in [(\"WSRK2\", 2), (\"WSRK3\", 2)]:\n    h = find(API, \"signature: struct \" + n + \" \")\n    nl = h + 2\n    a, b = para(API, nl)\n    txt = \" \".join(x.strip() for x in lines(API)[a - 1:b])\n    cit = re.search(r\"\\[WS\\d+\\]\\(@cite\\)\", txt).group(0)\n    out.append(claim(n, n, cit, o, \"other\", [\n        ev(API, nl, nl, [\"function\", \"scheme\"], n + \"()\"),\n        ev(API, a, b, [\"tableau_source\", \"order\"])]))\n\nout.append(claim(\"RosenbrockAlgorithm\", \"SSPKnoth\", None, 2, \"implicit\", [\n    ev(API, 1097, 1097, [\"scheme\"], \"SSPKnoth\"),\n    ev(API, 1099, 1099, [\"order\", \"method_class\"]),\n    ev(API, 1091, 1091, [\"function\"]),\n    ev(API, 1049, 1050, [\"method_class\"])]))\n\nout.append(claim(\"Multirate\", None, None, None, \"other\", [\n    ev(API, 928, 932, [\"function\", \"method_class\"],\n       \"Multirate(fast, slow) A multirate Runge-Kutta scheme that pairs a slow (outer) algorithm with a fast (inner) algorithm.\")]))\n\njson.dump(out, open(\"/work/claims.json\", \"w\"), indent=1, ensure_ascii=False)\nprint(len(out))\nfor c in out:\n    print(c[\"function\"], c[\"scheme\"], c[\"order\"], c[\"tableau_source\"][\"text\"], c[\"method_class\"])\n",
+    "file_path": "/tmp/gen/gen.py"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "python3 -I /tmp/gen/gen.py"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /tmp/gen && python3 -I - <<'X'\np='/tmp/gen/gen.py';s=open(p).read()\ns=s.replace('h = find(f, \"struct \" + name + \" \")','h = find(f, \"struct \" + name + (\"{\" if name == \"SSP333\" else \" \"))')\nopen(p,'w').write(s)\nX\npython3 -I /tmp/gen/gen.py"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "file_path": "/tmp/gen/gen.py",
+    "new_string": "    h = find(f, \"struct \" + name + (\"{\" if name == \"SSP333\" else \" \"))",
+    "old_string": "    h = find(f, \"struct \" + name + \" \")",
+    "replace_all": false
+   },
+   "name": "Edit"
+  },
+  {
+   "input": {
+    "command": "python3 -I /tmp/gen/gen.py"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "python3 -I -c \"\nimport json;d=json.load(open('/work/claims.json'));print(json.dumps(d[30],indent=1,ensure_ascii=False));print(json.dumps(d[34]['doc_evidence'],ensure_ascii=False))\""
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}

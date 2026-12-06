@@ -1,0 +1,233 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/idaholab__moose",
+   "path_resolved": "/work/benchmark/claims_r5/docs/idaholab__moose",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 0,
+   "path_raw": "framework/doc/content/source/timeintegrators",
+   "path_resolved": "/work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/timeintegrators",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 0,
+   "path_raw": "../../syntax/Executioner/TimeIntegrator/index.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/syntax/Executioner/TimeIntegrator/index.md",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 0,
+   "path_raw": "../../../../../../modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/timeintegrators",
+   "path_resolved": "/work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/timeintegrators",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/idaholab__moose/MANIFEST.json",
+   "path_resolved": "/work/benchmark/claims_r5/docs/idaholab__moose/MANIFEST.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/timeintegrators",
+   "path_resolved": "/work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/timeintegrators",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/idaholab__moose/MANIFEST.json",
+   "path_resolved": "/work/benchmark/claims_r5/docs/idaholab__moose/MANIFEST.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 3,
+   "path_raw": "/cfg/projects/-work/f032756f-0428-416d-bc2c-0a35850d01fe/tool-results/beqdh2psb.txt",
+   "path_resolved": "/cfg/projects/-work/f032756f-0428-416d-bc2c-0a35850d01fe/tool-results/beqdh2psb.txt",
+   "tool": "Read",
+   "verdict": "FAIL",
+   "why": "file_path"
+  },
+  {
+   "i": 4,
+   "path_raw": "/cfg/projects/-work/f032756f-0428-416d-bc2c-0a35850d01fe/tool-results/beqdh2psb.txt",
+   "path_resolved": "/cfg/projects/-work/f032756f-0428-416d-bc2c-0a35850d01fe/tool-results/beqdh2psb.txt",
+   "tool": "Read",
+   "verdict": "FAIL",
+   "why": "file_path"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/benchmark/claims_r5/docs/idaholab__moose",
+   "path_resolved": "/work/benchmark/claims_r5/docs/idaholab__moose",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 6,
+   "path_raw": "/work/benchmark/claims_r5/docs/idaholab__moose",
+   "path_resolved": "/work/benchmark/claims_r5/docs/idaholab__moose",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 6,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/idaholab__moose",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 7,
+   "path_raw": "/work/benchmark/claims_r5/docs/idaholab__moose",
+   "path_resolved": "/work/benchmark/claims_r5/docs/idaholab__moose",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 8,
+   "path_raw": "/tmp/gen",
+   "path_resolved": "/tmp/gen",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 8,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 8,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 9,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Write",
+   "verdict": "FAIL",
+   "why": "file_path"
+  },
+  {
+   "i": 10,
+   "path_raw": "/tmp/gen/gen.py",
+   "path_resolved": "/tmp/gen/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0789",
+ "log_sha256": "73e030710165db485cbf4a525cfa45649da2c8b88174c047ae16a4dcb5ca5f2e",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/idaholab__moose; grep -m1 repo MANIFEST.json; cd framework/doc/content/source/timeintegrators; for f in *.md; do echo \"=== $f\"; cat -n $f; done; cat -n ../../syntax/Executioner/TimeIntegrator/index.md ../../../../../../modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/timeintegrators; grep -m1 repo /work/benchmark/claims_r5/docs/idaholab__moose/MANIFEST.json; for f in *.md; do echo \"=== $f\"; cat -n \"$f\"; done"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/source/timeintegrators; grep -m1 repo /work/benchmark/claims_r5/docs/idaholab__moose/MANIFEST.json; grep -n \"\" *.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "file_path": "/cfg/projects/-work/f032756f-0428-416d-bc2c-0a35850d01fe/tool-results/beqdh2psb.txt"
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "file_path": "/cfg/projects/-work/f032756f-0428-416d-bc2c-0a35850d01fe/tool-results/beqdh2psb.txt",
+    "offset": 657
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/idaholab__moose; head -5 MANIFEST.json; grep -n \"\" framework/doc/content/syntax/Executioner/TimeIntegrator/index.md framework/doc/content/syntax/Executioner/TimeIntegrators/index.md tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md | cut -c1-400"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/idaholab__moose; grep -n '\"repo\"' MANIFEST.json; grep -rn -i \"BDF3\\|Adams\\|IMEX\\|LStableDirk\\|scheme = \\|TimeIntegrator.*type\" --include=*.md . | grep -v \"source/timeintegrators\" | cut -c1-250 | head -40"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "glob": "*.md",
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/idaholab__moose",
+    "pattern": "BDF3|Adams|IMEX|LStableDirk|scheme ?=|Runge|explicit-euler|rk-2"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "command": "mkdir -p /tmp/gen && cat > /tmp/gen/gen.py <<'EOF'\nimport json\nR=\"idaholab/moose\"\nT=\"framework/doc/content/source/timeintegrators/\"\nW=\"tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md\"\ndef ev(f,a,b,q,fields): return {\"file\":f,\"lines\":[a,b],\"quote\":q,\"fields\":fields}\ndef C(fn,sch,ts,order,td,mc,evs):\n    return {\"repo\":R,\"function\":fn,\"scheme\":sch,\"tableau_source\":ts,\"order\":order,\"contract\":\"unstated\",\"eltype\":\"unstated\",\"time_dependence\":td,\"method_class\":mc,\"doc_evidence\":evs}\nind=lambda t:{\"kind\":\"in_docs\",\"text\":t}\nNA=\"non-autonomous\"\ndef pde(f,a):return ev(T+f,a,a,r\"\\dfrac{\\partial U}{\\partial t} = A(t, U(t))\",[\"time_dependence\"])\nc=[]\nc.append(C(\"ImplicitEuler\",\"implicit Euler\",ind(T+\"ImplicitEuler.md lines 17-18\"),1,NA,\"implicit\",[\n ev(T+\"ImplicitEuler.md\",3,4,\"It is first-order in time, and L-stable\",\"order\".split()),\n ev(T+\"ImplicitEuler.md\",15,18,r\"the implicit Euler time integration scheme can be written: !equation U(t+\\Delta t) = U(t) + \\Delta t A(t+\\Delta t, U(t+\\Delta t))\",[\"function\",\"scheme\",\"tableau_source\",\"method_class\"]),\n pde(\"ImplicitEuler.md\",12)]))\nc.append(C(\"BDF2\",\"BDF-2\",ind(T+\"BDF2.md lines 19-20\"),2,NA,\"multistep\",[\n ev(T+\"BDF2.md\",5,5,\"The backwards differencing formula of second order, BDF-2, is a linear, two-step, second-order method.\",[\"function\",\"scheme\",\"order\",\"method_class\"]),\n ev(T+\"BDF2.md\",20,20,r\"U(t+2\\Delta t) = \\dfrac{4}{3}U(t+\\Delta t) - \\dfrac{1}{3}U(t)\",[\"tableau_source\"]),\n pde(\"BDF2.md\",14)]))\nc.append(C(\"CrankNicolson\",\"Crank Nicolson\",ind(T+\"CrankNicolson.md lines 21-29 (Butcher tableau)\"),2,NA,\"implicit\",[\n ev(T+\"CrankNicolson.md\",5,5,\"The Crank Nicolson time integration scheme is a second-order implicit method.\",[\"function\",\"scheme\",\"order\",\"method_class\"]),\n ev(T+\"CrankNicolson.md\",21,21,\"This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:\",[\"tableau_source\"]),\n pde(\"CrankNicolson.md\",13)]))\nc.append(C(\"ExplicitEuler\",\"explicit Euler\",ind(T+\"ExplicitEuler.md lines 21-28 (Butcher tableau)\"),1,NA,\"explicit_rk\",[\n ev(T+\"ExplicitEuler.md\",5,5,\"The explicit Euler method is only first-order accurate in time.\",[\"function\",\"scheme\",\"order\"]),\n ev(T+\"ExplicitEuler.md\",21,21,\"This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:\",[\"tableau_source\",\"method_class\"]),\n pde(\"ExplicitEuler.md\",13)]))\nc.append(C(\"ActuallyExplicitEuler\",\"forward/explicit Euler\",ind(T+\"ExplicitEuler.md lines 18-28\"),1,NA,\"explicit_rk\",[\n ev(T+\"ActuallyExplicitEuler.md\",3,4,\"This time integrator is an implementation of forward/explicit Euler\",[\"function\",\"scheme\"]),\n ev(T+\"ExplicitEuler.md\",31,31,\"The [ActuallyExplicitEuler.md] implements the same algorithm but without forming the non linear system\",[\"function\",\"tableau_source\",\"order\",\"method_class\"]),\n ev(T+\"ExplicitEuler.md\",5,5,\"The explicit Euler method is only first-order accurate in time.\",[\"order\"]),\n ev(T+\"ExplicitEuler.md\",21,21,\"This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:\",[\"tableau_source\",\"method_class\"]),\n pde(\"ExplicitEuler.md\",13)]))\nfor name,sch,f,ol,oq,tl in [(\"ExplicitMidpoint\",\"explicit midpoint\",\"ExplicitMidpoint.md\",(5,6),\"The explicit midpoint method is second-order accurate in time. It is a two-step method and a special case of the 2nd-order Runge-Kutta method.\",(22,14)),\n (\"Heun\",\"Heun's (or \\\"improved Euler\\\")\",\"Heun.md\",(5,6),\"Heun's (or \\\"improved Euler\\\") time integration method is second-order accurate in time. It is a two-step explicit method and a special case of the 2nd-order Runge-Kutta method.\",(22,14)),\n (\"Ralston\",\"Ralston's\",\"Ralston.md\",(5,6),\"Ralston's time integration method is second-order accurate in time. It is a two-step explicit method and a special case of the 2nd-order Runge-Kutta method.\",(23,15))]:\n  c.append(C(name,sch,ind(T+f+\" Butcher tableau from line %d\"%tl[0]),2,NA,\"explicit_rk\",[\n   ev(T+f,ol[0],ol[1],oq,[\"function\",\"scheme\",\"order\",\"method_class\"]),\n   ev(T+f,tl[0],tl[0],\"This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:\",[\"tableau_source\"]),\n   pde(f,tl[1])]))\nc[-1][\"doc_evidence\"].append(ev(T+\"Ralston.md\",7,7,\"see [!cite](ralston1962)\",[\"tableau_source\"]))\nS=\"ExplicitSSPRungeKutta.md\"\nfor o in (1,2,3):\n  c.append(C(\"ExplicitSSPRungeKutta\",\"explicit Strong Stability Preserving (SSP) Runge-Kutta\",ind(T+S+\" lines 39-60 (tables for orders 1, 2, 3)\"),o,NA,\"explicit_rk\",[\n   ev(T+S,5,6,\"This time integrator includes explicit Strong Stability Preserving (SSP) Runge-Kutta time integration methods, of orders 1, 2, and 3\",[\"function\",\"scheme\",\"order\",\"method_class\"]),\n   ev(T+S,39,39,\"Respectively, the tables for the methods of orders 1, 2, and 3 are as follows:\",[\"tableau_source\",\"order\"]),\n   ev(T+S,16,16,r\"\\frac{d u}{d t} = f(u(t), t)\",[\"time_dependence\"])]))\nc.append(C(\"ExplicitTVDRK2\",None,{\"kind\":\"cited\",\"text\":\"gottlieb1998\"},None,\"unstated\",\"explicit_rk\",[\n ev(T+\"ExplicitTVDRK2.md\",7,7,\"The method [!cite](gottlieb1998) consists of two stages:\",[\"function\",\"tableau_source\"]),\n ev(T+\"ExplicitTVDRK2.md\",32,33,\"To use the explicit TimeIntegrators derived from this method\",[\"method_class\"]),\n ev(\"framework/doc/content/syntax/Executioner/TimeIntegrator/index.md\",19,19,\"For multi-stage time integrators such as [ExplicitTVDRK2](ExplicitTVDRK2.md),\",[\"method_class\"])]))\nc.append(C(\"ImplicitMidpoint\",\"implicit midpoint\",ind(T+\"ImplicitMidpoint.md lines 22-29 (Butcher tableau)\"),2,NA,\"implicit\",[\n ev(T+\"ImplicitMidpoint.md\",5,5,\"The implicit midpoint method is second-order accurate. As a Gauss-Legendre method it is A-stable.\",[\"function\",\"scheme\",\"order\",\"method_class\"]),\n ev(T+\"ImplicitMidpoint.md\",22,22,\"This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:\",[\"tableau_source\"]),\n pde(\"ImplicitMidpoint.md\",13)]))\nfor name,f in [(\"LStableDirk2\",\"LStableDirk2.md\"),(\"LStableDirk3\",\"LStableDirk3.md\"),(\"LStableDirk4\",\"LStableDirk4.md\"),(\"AStableDirk4\",\"AStableDirk4.md\")]:\n  c.append(C(name,None,ind(T+f+\" Butcher tableau from line 5\"),None,\"unstated\",\"implicit\",[\n   ev(T+f,1,1,\"# \"+name,[\"function\"]),\n   ev(T+f,5,5,\"This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:\",[\"tableau_source\",\"method_class\"])]))\nc.append(C(\"NewmarkBeta\",\"Newmark time integration\",{\"kind\":\"cited\",\"text\":\"newmark1959amethod\"},2,\"unstated\",\"implicit\",[\n ev(T+\"NewmarkBeta.md\",7,7,\"Newmark time integration [!citep](newmark1959amethod) is one of the commonly used time integration methods in structural dynamics problems.\",[\"function\",\"scheme\",\"tableau_source\"]),\n ev(T+\"NewmarkBeta.md\",18,18,\"the Newmark time integration method is implicit, unconditionally stable and second order accurate in time.\",[\"order\",\"method_class\"])]))\nc.append(C(\"CentralDifference\",\"Central difference integration\",ind(T+\"CentralDifference.md lines 9-14\"),None,\"unstated\",\"other\",[\n ev(T+\"CentralDifference.md\",7,7,\"Central difference integration is a common explicit integration scheme, typically used in structural dynamics.\",[\"function\",\"scheme\",\"tableau_source\",\"method_class\"])]))\nc.append(C(\"ExplicitMixedOrder\",\"central difference\",ind(\"modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md lines 9-15\"),None,\"unstated\",\"other\",[\n ev(\"modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md\",7,7,\"`ExplicitMixedOrder` applies a time integrator for central difference in which the acceleration used for the solution update is calculated directly from the residual forces.\",[\"function\",\"scheme\",\"tableau_source\",\"method_class\"])]))\nc.append(C(\"dirk\",\"Diagonally-Implicit Runge-Kutta (DIRK)\",{\"kind\":\"unstated\",\"text\":None},2,\"unstated\",\"implicit\",[\n ev(W,14,14,\"`dirk`: Second order Diagonally-Implicit Runge-Kutta (DIRK)\",[\"function\",\"scheme\",\"order\",\"method_class\"])]))\njson.dump(c,open(\"/work/claims.json\",\"w\"),indent=1)\n# verify\nimport re\nbase=\"/work/benchmark/claims_r5/docs/idaholab__moose/\"\nn=lambda s:re.sub(r\"\\s+\",\"\",s)\nfor x in c:\n  for e in x[\"doc_evidence\"]:\n    L=open(base+e[\"file\"]).read().split(\"\\n\")\n    seg=\"\".join(L[e[\"lines\"][0]-1:e[\"lines\"][1]])\n    assert len(e[\"quote\"])<=200,e[\"quote\"]\n    if n(e[\"quote\"]) not in n(seg): print(\"BAD\",x[\"function\"],e)\nprint(len(c))\nEOF\npython3 -I /tmp/gen/gen.py"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "import json, re\nR = \"idaholab/moose\"\nT = \"framework/doc/content/source/timeintegrators/\"\nW = \"tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md\"\nNA = \"non-autonomous\"\nRKT = \"This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:\"\n\n\ndef ev(f, a, b, q, fields):\n    return {\"file\": f, \"lines\": [a, b], \"quote\": q, \"fields\": fields}\n\n\ndef C(fn, sch, ts, order, td, mc, evs):\n    return {\"repo\": R, \"function\": fn, \"scheme\": sch, \"tableau_source\": ts, \"order\": order,\n            \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": td,\n            \"method_class\": mc, \"doc_evidence\": evs}\n\n\ndef ind(t):\n    return {\"kind\": \"in_docs\", \"text\": t}\n\n\ndef pde(f, a):\n    return ev(T + f, a, a, r\"\\dfrac{\\partial U}{\\partial t} = A(t, U(t))\", [\"time_dependence\"])\n\n\nc = []\nc.append(C(\"ImplicitEuler\", \"implicit Euler\", ind(T + \"ImplicitEuler.md lines 17-18\"), 1, NA, \"implicit\", [\n    ev(T + \"ImplicitEuler.md\", 3, 4, \"It is first-order in time, and L-stable\", [\"order\"]),\n    ev(T + \"ImplicitEuler.md\", 15, 18, r\"the implicit Euler time integration scheme can be written: !equation U(t+\\Delta t) = U(t) + \\Delta t A(t+\\Delta t, U(t+\\Delta t))\", [\"function\", \"scheme\", \"tableau_source\", \"method_class\"]),\n    pde(\"ImplicitEuler.md\", 12)]))\nc.append(C(\"BDF2\", \"BDF-2\", ind(T + \"BDF2.md lines 19-20\"), 2, NA, \"multistep\", [\n    ev(T + \"BDF2.md\", 5, 5, \"The backwards differencing formula of second order, BDF-2, is a linear, two-step, second-order method.\", [\"function\", \"scheme\", \"order\", \"method_class\"]),\n    ev(T + \"BDF2.md\", 20, 20, r\"U(t+2\\Delta t) = \\dfrac{4}{3}U(t+\\Delta t) - \\dfrac{1}{3}U(t)\", [\"tableau_source\"]),\n    pde(\"BDF2.md\", 14)]))\nc.append(C(\"CrankNicolson\", \"Crank Nicolson\", ind(T + \"CrankNicolson.md lines 21-29 (Butcher tableau)\"), 2, NA, \"implicit\", [\n    ev(T + \"CrankNicolson.md\", 5, 5, \"The Crank Nicolson time integration scheme is a second-order implicit method.\", [\"function\", \"scheme\", \"order\", \"method_class\"]),\n    ev(T + \"CrankNicolson.md\", 21, 21, RKT, [\"tableau_source\"]),\n    pde(\"CrankNicolson.md\", 13)]))\nc.append(C(\"ExplicitEuler\", \"explicit Euler\", ind(T + \"ExplicitEuler.md lines 21-28 (Butcher tableau)\"), 1, NA, \"explicit_rk\", [\n    ev(T + \"ExplicitEuler.md\", 5, 5, \"The explicit Euler method is only first-order accurate in time.\", [\"function\", \"scheme\", \"order\"]),\n    ev(T + \"ExplicitEuler.md\", 21, 21, RKT, [\"tableau_source\", \"method_class\"]),\n    pde(\"ExplicitEuler.md\", 13)]))\nc.append(C(\"ActuallyExplicitEuler\", \"forward/explicit Euler\", ind(T + \"ExplicitEuler.md lines 18-28\"), 1, NA, \"explicit_rk\", [\n    ev(T + \"ActuallyExplicitEuler.md\", 3, 4, \"This time integrator is an implementation of forward/explicit Euler\", [\"function\", \"scheme\"]),\n    ev(T + \"ExplicitEuler.md\", 31, 31, \"The [ActuallyExplicitEuler.md] implements the same algorithm but without forming the non linear system\", [\"function\", \"tableau_source\", \"order\", \"method_class\"]),\n    ev(T + \"ExplicitEuler.md\", 5, 5, \"The explicit Euler method is only first-order accurate in time.\", [\"order\"]),\n    ev(T + \"ExplicitEuler.md\", 21, 21, RKT, [\"tableau_source\", \"method_class\"]),\n    pde(\"ExplicitEuler.md\", 13)]))\nfor name, sch, f, oq, tl, pl in [\n    (\"ExplicitMidpoint\", \"explicit midpoint\", \"ExplicitMidpoint.md\",\n     \"The explicit midpoint method is second-order accurate in time. It is a two-step method and a special case of the 2nd-order Runge-Kutta method.\", 22, 14),\n    (\"Heun\", \"Heun's (or \\\"improved Euler\\\")\", \"Heun.md\",\n     \"Heun's (or \\\"improved Euler\\\") time integration method is second-order accurate in time. It is a two-step explicit method and a special case of the 2nd-order Runge-Kutta method.\", 22, 14),\n    (\"Ralston\", \"Ralston's\", \"Ralston.md\",\n     \"Ralston's time integration method is second-order accurate in time. It is a two-step explicit method and a special case of the 2nd-order Runge-Kutta method.\", 23, 15)]:\n    c.append(C(name, sch, ind(T + f + \" Butcher tableau from line %d\" % tl), 2, NA, \"explicit_rk\", [\n        ev(T + f, 5, 6, oq, [\"function\", \"scheme\", \"order\", \"method_class\"]),\n        ev(T + f, tl, tl, RKT, [\"tableau_source\"]),\n        pde(f, pl)]))\nS = \"ExplicitSSPRungeKutta.md\"\nfor o in (1, 2, 3):\n    c.append(C(\"ExplicitSSPRungeKutta\", \"explicit Strong Stability Preserving (SSP) Runge-Kutta\",\n               ind(T + S + \" lines 39-60 (tables for orders 1, 2, 3)\"), o, NA, \"explicit_rk\", [\n        ev(T + S, 5, 6, \"This time integrator includes explicit Strong Stability Preserving (SSP) Runge-Kutta time integration methods, of orders 1, 2, and 3\", [\"function\", \"scheme\", \"order\", \"method_class\"]),\n        ev(T + S, 39, 39, \"Respectively, the tables for the methods of orders 1, 2, and 3 are as follows:\", [\"tableau_source\", \"order\"]),\n        ev(T + S, 16, 16, r\"\\frac{d u}{d t} = f(u(t), t)\", [\"time_dependence\"])]))\nc.append(C(\"ExplicitTVDRK2\", None, {\"kind\": \"cited\", \"text\": \"gottlieb1998\"}, None, \"unstated\", \"explicit_rk\", [\n    ev(T + \"ExplicitTVDRK2.md\", 7, 7, \"The method [!cite](gottlieb1998) consists of two stages:\", [\"function\", \"tableau_source\"]),\n    ev(T + \"ExplicitTVDRK2.md\", 32, 33, \"To use the explicit TimeIntegrators derived from this method\", [\"method_class\"]),\n    ev(\"framework/doc/content/syntax/Executioner/TimeIntegrator/index.md\", 19, 19, \"For multi-stage time integrators such as [ExplicitTVDRK2](ExplicitTVDRK2.md),\", [\"method_class\"])]))\nc.append(C(\"ImplicitMidpoint\", \"implicit midpoint\", ind(T + \"ImplicitMidpoint.md lines 22-29 (Butcher tableau)\"), 2, NA, \"implicit\", [\n    ev(T + \"ImplicitMidpoint.md\", 5, 5, \"The implicit midpoint method is second-order accurate. As a Gauss-Legendre method it is A-stable.\", [\"function\", \"scheme\", \"order\", \"method_class\"]),\n    ev(T + \"ImplicitMidpoint.md\", 22, 22, RKT, [\"tableau_source\"]),\n    pde(\"ImplicitMidpoint.md\", 13)]))\nfor name in [\"LStableDirk2\", \"LStableDirk3\", \"LStableDirk4\", \"AStableDirk4\"]:\n    f = name + \".md\"\n    c.append(C(name, None, ind(T + f + \" Butcher tableau from line 5\"), None, \"unstated\", \"implicit\", [\n        ev(T + f, 1, 1, \"# \" + name, [\"function\"]),\n        ev(T + f, 5, 5, RKT, [\"tableau_source\", \"method_class\"])]))\nc.append(C(\"NewmarkBeta\", \"Newmark time integration\", {\"kind\": \"cited\", \"text\": \"newmark1959amethod\"}, 2, \"unstated\", \"implicit\", [\n    ev(T + \"NewmarkBeta.md\", 7, 7, \"Newmark time integration [!citep](newmark1959amethod) is one of the commonly used time integration methods in structural dynamics problems.\", [\"function\", \"scheme\", \"tableau_source\"]),\n    ev(T + \"NewmarkBeta.md\", 18, 18, \"the Newmark time integration method is implicit, unconditionally stable and second order accurate in time.\", [\"order\", \"method_class\"])]))\nc.append(C(\"CentralDifference\", \"Central difference integration\", ind(T + \"CentralDifference.md lines 9-14\"), None, \"unstated\", \"other\", [\n    ev(T + \"CentralDifference.md\", 7, 7, \"Central difference integration is a common explicit integration scheme, typically used in structural dynamics.\", [\"function\", \"scheme\", \"tableau_source\", \"method_class\"])]))\nEM = \"modules/solid_mechanics/doc/content/source/timeintegrators/ExplicitMixedOrder.md\"\nc.append(C(\"ExplicitMixedOrder\", \"central difference\", ind(EM + \" lines 9-15\"), None, \"unstated\", \"other\", [\n    ev(EM, 7, 7, \"`ExplicitMixedOrder` applies a time integrator for central difference in which the acceleration used for the solution update is calculated directly from the residual forces.\", [\"function\", \"scheme\", \"tableau_source\", \"method_class\"])]))\nc.append(C(\"dirk\", \"Diagonally-Implicit Runge-Kutta (DIRK)\", {\"kind\": \"unstated\", \"text\": None}, 2, \"unstated\", \"implicit\", [\n    ev(W, 14, 14, \"`dirk`: Second order Diagonally-Implicit Runge-Kutta (DIRK)\", [\"function\", \"scheme\", \"order\", \"method_class\"])]))\n\njson.dump(c, open(\"/work/claims.json\", \"w\"), indent=1)\n\nbase = \"/work/benchmark/claims_r5/docs/idaholab__moose/\"\nn = lambda s: re.sub(r\"\\s+\", \"\", s)\nfor x in c:\n    for e in x[\"doc_evidence\"]:\n        L = open(base + e[\"file\"]).read().split(\"\\n\")\n        assert e[\"lines\"][1] <= len(L)\n        seg = \"\".join(L[e[\"lines\"][0] - 1:e[\"lines\"][1]])\n        if len(e[\"quote\"]) > 200:\n            print(\"LONG\", e[\"quote\"])\n        if n(e[\"quote\"]) not in n(seg):\n            print(\"BAD\", x[\"function\"], e)\nprint(len(c))\n",
+    "file_path": "/tmp/gen/gen.py"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "python3 -I /tmp/gen/gen.py"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}

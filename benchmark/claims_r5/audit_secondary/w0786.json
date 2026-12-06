@@ -1,0 +1,127 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/_docstrings/src/simulator/simulator.jl.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/_docstrings/src/simulator/simulator.jl.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src",
+   "path_resolved": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src/index.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src/index.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 6,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Edit",
+   "verdict": "OK",
+   "why": "file_path"
+  }
+ ],
+ "id": "w0786",
+ "log_sha256": "4b2c8e0b81c5802d48564f15ab53e0cb730ef2f0c1188839007e729c45c99a20",
+ "records": [
+  {
+   "input": {
+    "head_limit": 80,
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+    "pattern": "(?i)backward euler|implicit euler|runge|BDF|time.?step|fully implicit|theta"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "glob": "!MANIFEST.json",
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+    "pattern": "(?i)euler|implicit|explicit|runge|BDF|crank|discretiz.*time|time discret"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/_docstrings/src/simulator/simulator.jl.md"
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src",
+    "pattern": "(?i)accumulation|residual|newton|dt\\b|time derivative"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src/index.md"
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "content": "[\n  {\n    \"repo\": \"sintefmath/Jutul.jl\",\n    \"function\": \"simulate\",\n    \"scheme\": null,\n    \"tableau_source\": {\"kind\": \"unstated\", \"text\": null},\n    \"order\": null,\n    \"contract\": \"unstated\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"implicit\",\n    \"doc_evidence\": [\n      {\"file\": \"docs/src/index.md\",\n       \"lines\": [9, 9],\n       \"quote\": \"Jutul is an experimental Julia framework for multiphysics processes based on implicit finite-volume methods with automatic differentiation.\",\n       \"fields\": [\"method_class\"]},\n      {\"file\": \"_docstrings/src/simulator/simulator.jl.md\",\n       \"lines\": [27, 28],\n       \"quote\": \"`timesteps`: Vector of desired report steps. The simulator will perform time integration until `sum(timesteps)`.\",\n       \"fields\": [\"function\"]}\n    ]\n  }\n]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "file_path": "/work/claims.json",
+    "new_string": "\"quote\": \"is an experimental Julia framework",
+    "old_string": "\"quote\": \"Jutul is an experimental Julia framework",
+    "replace_all": false
+   },
+   "name": "Edit"
+  },
+  {
+   "input": {
+    "command": "python3 -I -c \"import json;json.load(open('claims.json'));print('ok')\"",
+    "description": "Validate JSON syntax"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

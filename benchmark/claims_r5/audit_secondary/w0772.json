@@ -1,0 +1,61 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/SciML__RootedTrees.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/SciML__RootedTrees.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work",
+   "path_resolved": "/work",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  }
+ ],
+ "id": "w0772",
+ "log_sha256": "acf8637021085465d1b225b7c3698b3e183876a00f69ec20e2b9d33f77e630bc",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/SciML__RootedTrees.jl; cat MANIFEST.json | head -5; cat _docstrings/src/time_integration_methods.jl.md; grep -n -i \"order\\|SSP\\|Heun\\|Euler\\|Runge\" docs/src/tutorials/*.md README.md docs/src/index.md | head -80"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work; echo '[]' > claims.json; cat claims.json; grep -rn -i \"solve\\|step\\|integrat\" benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs benchmark/claims_r5/docs/SciML__RootedTrees.jl/README.md | head"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "[]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

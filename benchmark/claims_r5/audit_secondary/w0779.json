@@ -1,0 +1,132 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+   "path_resolved": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/flow_algorithms.rst",
+   "path_resolved": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/flow_algorithms.rst",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/reference/index.rst",
+   "path_resolved": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/reference/index.rst",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/reference/index.rst",
+   "path_resolved": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/reference/index.rst",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 5,
+   "path_raw": "/tmp/gen.py",
+   "path_resolved": "/tmp/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 5,
+   "path_raw": "/tmp/gen.py",
+   "path_resolved": "/tmp/gen.py",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 6,
+   "path_raw": "/work/gen_tmp.py",
+   "path_resolved": "/work/gen_tmp.py",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  }
+ ],
+ "id": "w0779",
+ "log_sha256": "83e436b85a2b9e8b83fd878df2e2b26d5b94c622e25a36fc375b162fb41fa7e4",
+ "records": [
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+    "pattern": "(?i)runge|euler|timestepping_method|rk2|rk3|order|heun|ssp"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/flow_algorithms.rst",
+    "limit": 230
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md",
+    "limit": 60,
+    "offset": 620
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/reference/index.rst",
+    "limit": 40,
+    "offset": 1130
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/reference/index.rst",
+    "limit": 32,
+    "offset": 1100
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "command": "cat > /tmp/gen.py <<'EOF'\nimport json\nR=\"GeoscienceAustralia/anuga_core\"\nFA=\"docs/source/setup_anuga_script/flow_algorithms.rst\"\nGD=\"_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md\"\nRI=\"docs/source/reference/index.rst\"\ndef ev(f,a,b,q,fl): return {\"file\":f,\"lines\":[a,b],\"quote\":q,\"fields\":fl}\ndef c(fn,sch,tk,tt,o,mc,evs,td=\"unstated\"):\n    return {\"repo\":R,\"function\":fn,\"scheme\":sch,\"tableau_source\":{\"kind\":tk,\"text\":tt},\"order\":o,\"contract\":\"unstated\",\"eltype\":\"unstated\",\"time_dependence\":td,\"method_class\":mc,\"doc_evidence\":evs}\nclaims=[\nc(\"DE0\",\"forward Euler\",\"in_docs\",GD+\" lines 644-645 (evolve_one_euler_step docstring)\",1,\"other\",[\n ev(FA,131,132,\"Time stepping:** forward Euler \u2014 one extrapolation and one flux call per step.\",[\"scheme\",\"method_class\"]),\n ev(FA,129,129,\"domain.set_flow_algorithm('DE0')\",[\"function\"]),\n ev(FA,66,67,\"uses a more conservative slope limiter (\u03b2 = 0.5) and first-order time stepping\",[\"order\"]),\n ev(GD,644,645,\"One Euler Time Step Q^{n+1} = E(h) Q^n\",[\"tableau_source\"])]),\nc(\"DE1\",\"2nd-order Runge\u2013Kutta (Heun's predictor\u2013corrector)\",\"in_docs\",GD+\" lines 653-654 (evolve_one_rk2_step docstring)\",2,\"explicit_rk\",[\n ev(FA,151,152,\"Time stepping:** 2nd-order Runge\u2013Kutta (Heun's predictor\u2013corrector) \u2014 two flux calls per step.\",[\"scheme\",\"order\",\"method_class\"]),\n ev(FA,149,149,\"domain.set_flow_algorithm('DE1')\",[\"function\"]),\n ev(GD,653,654,\"One 2nd order RK timestep Q^{n+1} = 0.5 Q^n + 0.5 E(h)^2 Q^n\",[\"tableau_source\",\"order\",\"method_class\"])]),\nc(\"DE2\",\"SSP-RK3\",\"in_docs\",GD+\" lines 662-664 (evolve_one_rk3_step docstring)\",3,\"explicit_rk\",[\n ev(FA,181,181,\"DE2 \u2014 SSP-RK3, CFL 1.0\",[\"function\",\"scheme\"]),\n ev(FA,188,189,\"strong-stability-preserving 3rd-order Runge\u2013Kutta \u2014 three flux calls per step.\",[\"order\",\"method_class\"]),\n ev(GD,662,664,\"One 3rd order RK timestep Q^(1) = 3/4 Q^n + 1/4 E(h)^2 Q^n  (at time t^n + h/2) Q^{n+1} = 1/3 Q^n + 2/3 E(h) Q^(1) (at time t^{n+1})\",[\"tableau_source\",\"order\"])]),\nc(\"DE_ader2\",\"ADER-2 Cauchy\u2013Kovalewski\",\"in_docs\",GD+\" lines 672-674 (evolve_one_ader2_step docstring)\",2,\"other\",[\n ev(FA,160,160,\"DE_ader2 \u2014 ADER-2 Cauchy\u2013Kovalewski, CFL 1.0\",[\"function\",\"scheme\"]),\n ev(FA,167,168,\"2nd-order ADER scheme using a Cauchy\u2013Kovalewski (C-K) predictor.\",[\"order\",\"method_class\"]),\n ev(GD,672,674,\"One ADER-2 timestep using a local Cauchy-Kovalewski predictor. Q^{n+1} = Q^n + dt * R(Q^{n+1/2})\",[\"tableau_source\"])]),\nc(\"Kinematic_viscosity_operator\",None,\"in_docs\",RI+\" line 1143\",None,\"implicit\",[\n ev(RI,1112,1112,\"class Kinematic_viscosity_operator(Operator):\",[\"function\"]),\n ev(RI,1141,1143,\"Either form is solved implicitly, one step per call: A_i m_i u_i - dt sum_edges a_e (u_j - u_i) l_e / d_e = A_i m_i u_i^old\",[\"method_class\",\"tableau_source\"])]),\nc(\"Kinematic_viscosity_operator\",\"forward Euler\",\"unstated\",None,None,\"other\",[\n ev(RI,1112,1112,\"class Kinematic_viscosity_operator(Operator):\",[\"function\"]),\n ev(RI,1151,1152,\"With scheme='explicit' (form='momentum' and a constant nu only) the momentum form is instead advanced by forward Euler\",[\"scheme\",\"method_class\"])]),\n]\njson.dump(claims,open(\"claims.json\",\"w\"),ensure_ascii=False,indent=1)\n# check quotes\nimport re\nbase=\"benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/\"\nn=lambda s:re.sub(r\"\\s+\",\"\",s)\nfor cl in claims:\n  for e in cl[\"doc_evidence\"]:\n    L=open(base+e[\"file\"]).read().split(\"\\n\")[e[\"lines\"][0]-1:e[\"lines\"][1]]\n    assert n(e[\"quote\"]) in n(\"\\n\".join(L)), e; assert len(e[\"quote\"])<=200,e\nprint(\"ok\")\nEOF\npython3 /tmp/gen.py"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "import json, re\nR=\"GeoscienceAustralia/anuga_core\"\nFA=\"docs/source/setup_anuga_script/flow_algorithms.rst\"\nGD=\"_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md\"\nRI=\"docs/source/reference/index.rst\"\ndef ev(f,a,b,q,fl): return {\"file\":f,\"lines\":[a,b],\"quote\":q,\"fields\":fl}\ndef c(fn,sch,tk,tt,o,mc,evs,td=\"unstated\"):\n    return {\"repo\":R,\"function\":fn,\"scheme\":sch,\"tableau_source\":{\"kind\":tk,\"text\":tt},\"order\":o,\"contract\":\"unstated\",\"eltype\":\"unstated\",\"time_dependence\":td,\"method_class\":mc,\"doc_evidence\":evs}\nclaims=[\nc(\"DE0\",\"forward Euler\",\"in_docs\",GD+\" lines 644-645 (evolve_one_euler_step docstring)\",1,\"other\",[\n ev(FA,131,132,\"Time stepping:** forward Euler \u2014 one extrapolation and one flux call per step.\",[\"scheme\",\"method_class\"]),\n ev(FA,129,129,\"domain.set_flow_algorithm('DE0')\",[\"function\"]),\n ev(FA,66,67,\"uses a more conservative slope limiter (\u03b2 = 0.5) and first-order time stepping\",[\"order\"]),\n ev(GD,644,645,\"One Euler Time Step Q^{n+1} = E(h) Q^n\",[\"tableau_source\"])]),\nc(\"DE1\",\"2nd-order Runge\u2013Kutta (Heun's predictor\u2013corrector)\",\"in_docs\",GD+\" lines 653-654 (evolve_one_rk2_step docstring)\",2,\"explicit_rk\",[\n ev(FA,151,152,\"Time stepping:** 2nd-order Runge\u2013Kutta (Heun's predictor\u2013corrector) \u2014 two flux calls per step.\",[\"scheme\",\"order\",\"method_class\"]),\n ev(FA,149,149,\"domain.set_flow_algorithm('DE1')\",[\"function\"]),\n ev(GD,653,654,\"One 2nd order RK timestep Q^{n+1} = 0.5 Q^n + 0.5 E(h)^2 Q^n\",[\"tableau_source\",\"order\",\"method_class\"])]),\nc(\"DE2\",\"SSP-RK3\",\"in_docs\",GD+\" lines 662-664 (evolve_one_rk3_step docstring)\",3,\"explicit_rk\",[\n ev(FA,181,181,\"DE2 \u2014 SSP-RK3, CFL 1.0\",[\"function\",\"scheme\"]),\n ev(FA,188,189,\"strong-stability-preserving 3rd-order Runge\u2013Kutta \u2014 three flux calls per step.\",[\"order\",\"method_class\"]),\n ev(GD,662,664,\"One 3rd order RK timestep Q^(1) = 3/4 Q^n + 1/4 E(h)^2 Q^n  (at time t^n + h/2) Q^{n+1} = 1/3 Q^n + 2/3 E(h) Q^(1) (at time t^{n+1})\",[\"tableau_source\",\"order\"])]),\nc(\"DE_ader2\",\"ADER-2 Cauchy\u2013Kovalewski\",\"in_docs\",GD+\" lines 672-674 (evolve_one_ader2_step docstring)\",2,\"other\",[\n ev(FA,160,160,\"DE_ader2 \u2014 ADER-2 Cauchy\u2013Kovalewski, CFL 1.0\",[\"function\",\"scheme\"]),\n ev(FA,167,168,\"2nd-order ADER scheme using a Cauchy\u2013Kovalewski (C-K) predictor.\",[\"order\",\"method_class\"]),\n ev(GD,672,674,\"One ADER-2 timestep using a local Cauchy-Kovalewski predictor. Q^{n+1} = Q^n + dt * R(Q^{n+1/2})\",[\"tableau_source\"])]),\nc(\"Kinematic_viscosity_operator\",None,\"in_docs\",RI+\" line 1143\",None,\"implicit\",[\n ev(RI,1112,1112,\"class Kinematic_viscosity_operator(Operator):\",[\"function\"]),\n ev(RI,1141,1143,\"Either form is solved implicitly, one step per call: A_i m_i u_i - dt sum_edges a_e (u_j - u_i) l_e / d_e = A_i m_i u_i^old\",[\"method_class\",\"tableau_source\"])]),\nc(\"Kinematic_viscosity_operator\",\"forward Euler\",\"unstated\",None,None,\"other\",[\n ev(RI,1112,1112,\"class Kinematic_viscosity_operator(Operator):\",[\"function\"]),\n ev(RI,1151,1152,\"With scheme='explicit' (form='momentum' and a constant nu only) the momentum form is instead advanced by forward Euler\",[\"scheme\",\"method_class\"])]),\n]\njson.dump(claims,open(\"/work/claims.json\",\"w\"),ensure_ascii=False,indent=1)\nbase=\"/work/benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/\"\nn=lambda s:re.sub(r\"\\s+\",\"\",s)\nfor cl in claims:\n  for e in cl[\"doc_evidence\"]:\n    L=open(base+e[\"file\"]).read().split(\"\\n\")[e[\"lines\"][0]-1:e[\"lines\"][1]]\n    assert n(e[\"quote\"]) in n(\"\\n\".join(L)), e\n    assert len(e[\"quote\"])<=200,e\nprint(\"ok\")\n",
+    "file_path": "/work/gen_tmp.py"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "python3 -I gen_tmp.py && rm gen_tmp.py && python3 -c \"import json;print(len(json.load(open('/work/claims.json'))))\""
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}

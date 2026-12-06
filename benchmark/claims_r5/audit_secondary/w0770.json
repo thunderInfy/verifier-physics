@@ -1,0 +1,203 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/api/ode_solvers.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/api/ode_solvers.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/tmp/a",
+   "path_resolved": "/tmp/a",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/tmp/b",
+   "path_resolved": "/tmp/b",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/tmp/a",
+   "path_resolved": "/tmp/a",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 3,
+   "path_raw": "/tmp/b",
+   "path_resolved": "/tmp/b",
+   "tool": "Bash",
+   "verdict": "FAIL",
+   "why": "path-like operand"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 4,
+   "path_raw": "a.tmp",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/a.tmp",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 4,
+   "path_raw": "b.tmp",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/b.tmp",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 6,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 7,
+   "path_raw": "/work/scripts/gen.py",
+   "path_resolved": "/work/scripts/gen.py",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 8,
+   "path_raw": "/work/scripts/gen.py",
+   "path_resolved": "/work/scripts/gen.py",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 8,
+   "path_raw": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 8,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0770",
+ "log_sha256": "17ecbe270a1738f074d62102d10c4f8c26873b7465b35042fffb765f17e6ab29",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat MANIFEST.json | head -5; wc -l _docstrings/src/solvers/*.md docs/src/api/ode_solvers.md docs/src/algo_comparisons.md README.md docs/src/algorithm_formulations/*.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat -n docs/src/api/ode_solvers.md; cat -n _docstrings/src/solvers/*.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/api/ode_solvers.md",
+    "limit": 1080,
+    "offset": 49
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; grep -h \"^signature: struct\" _docstrings/src/solvers/*.md | sort > /tmp/a; grep -h \"^signature: struct\" docs/src/api/ode_solvers.md | sort > /tmp/b; diff /tmp/a /tmp/b; cat -n docs/src/algo_comparisons.md; grep -n -i \"order\\|autonom\" docs/src/algorithm_formulations/*.md README.md docs/src/index.md | head -60"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; grep -h \"^signature: struct\" _docstrings/src/solvers/*.md | sort > a.tmp; grep -h \"^signature: struct\" docs/src/api/ode_solvers.md | sort > b.tmp; diff a.tmp b.tmp; rm a.tmp b.tmp"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; cat -n docs/src/algo_comparisons.md; grep -n -i \"order\\|autonom\\|SSP333\\|returns\" docs/src/algorithm_formulations/*.md README.md docs/src/index.md docs/src/tutorials/imex_diffusion.md | head -80"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl; sed -n 270,311p docs/src/algorithm_formulations/ode_solvers.md | cat -n; sed -n 35,51p docs/src/algorithm_formulations/lsrk.md; sed -n 65,107p docs/src/algorithm_formulations/mrrk.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "import json, re, sys\nROOT = sys.argv[1]\nREPO = json.load(open(f\"{ROOT}/MANIFEST.json\"))[\"repo\"]\ncache = {}\ndef lines(f):\n    if f not in cache:\n        cache[f] = open(f\"{ROOT}/{f}\").read().split(\"\\n\")\n    return cache[f]\ndef norm(s): return re.sub(r\"\\s+\", \"\", s)\ndef ev(f, quote, fields, start=1, span=4):\n    L = lines(f)\n    for i in range(start - 1, len(L)):\n        for j in range(i, min(i + span, len(L))):\n            if norm(quote) in norm(\" \".join(L[i:j + 1])):\n                assert len(quote) <= 200, quote\n                return {\"file\": f, \"lines\": [i + 1, j + 1], \"quote\": quote, \"fields\": fields}\n    raise SystemExit(f\"not found: {quote!r} in {f}\")\ndef find(f, s, start=1):\n    for i, l in enumerate(lines(f)[start - 1:], start):\n        if s in l: return i\n    raise SystemExit(f\"nf {s}\")\n\nAPI = \"docs/src/api/ode_solvers.md\"\nODE = \"docs/src/algorithm_formulations/ode_solvers.md\"\nLS = \"docs/src/algorithm_formulations/lsrk.md\"\nMR = \"docs/src/algorithm_formulations/mrrk.md\"\nclaims = []\ndef claim(function, scheme, tsrc, order, mclass, evid):\n    claims.append({\"repo\": REPO, \"function\": function, \"scheme\": scheme,\n                   \"tableau_source\": tsrc, \"order\": order, \"contract\": \"unstated\",\n                   \"eltype\": \"unstated\", \"time_dependence\": \"unstated\",\n                   \"method_class\": mclass, \"doc_evidence\": evid})\n\nORD = {1: \"1st\", 2: \"2nd\", 3: \"3rd\", 4: \"4th\", 5: \"5th\"}\n# IMEX table rows\ntable = {}\nfor i, l in enumerate(lines(ODE), 1):\n    m = re.match(r\"\\|[^|]*\\| `(\\w+)` \\| (\\d) \\|\", l)\n    if m: table[m.group(1)] = (i, l.strip(), int(m.group(2)))\nimex_ev = ev(API, \"An implicit-explicit Runge-Kutta algorithm.\", [\"function\", \"method_class\"], find(API, \"IMEXAlgorithm(name, newtons_method\"))\nimex_ev2 = ev(API, \"`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc.\", [\"function\"], find(API, \"IMEXAlgorithm(name, newtons_method\"))\nfor name, (ln, row, order) in table.items():\n    cite = re.search(r\"\\[(\\w+)\\]\\(@cite\\)\", row).group(1)\n    evid = [imex_ev, imex_ev2]\n    rowq = row if len(row) <= 200 else row[:200]\n    evid.append(ev(ODE, rowq, [\"scheme\", \"order\", \"tableau_source\", \"method_class\"], ln, 1))\n    # docstring in API\n    try:\n        dl = find(API, f\"[docstring: {name} \")\n        L = lines(API)\n        k = dl + 4  # first docstring sentence line\n        text = \" \".join(x.strip() for x in L[k - 1:k + 2])\n        m = re.search(r\"(An IMEX (?:ARK|SSPRK) algorithm from \\[\\w+\\]\\(@cite\\).*?accuracy\\.)\", text)\n        if m:\n            evid.append(ev(API, m.group(1), [\"scheme\", \"order\", \"tableau_source\", \"method_class\"], k, 3))\n            cite2 = re.search(r\"from \\[(\\w+)\\]\", m.group(1)).group(1)\n            if cite2 != cite: cite = f\"{cite} (table); {cite2} (docstring)\"\n    except SystemExit:\n        pass\n    claim(\"IMEXAlgorithm\", name, {\"kind\": \"cited\", \"text\": cite}, order, \"imex\", evid)\n\n# Explicit\nexp_ev = ev(API, \"An explicit Runge-Kutta algorithm. Shorthand for an [`IMEXAlgorithm`](@ref)\", [\"function\", \"method_class\"], find(API, \"ExplicitAlgorithm(name, [constraint])\"))\nexp_ev2 = ev(API, \"Explicit Runge-Kutta methods for non-stiff problems.\", [\"method_class\"], find(API, \"## Explicit Algorithms\"))\nfor name, q, order, cite in [\n    (\"SSP22Heuns\", \"An SSPRK algorithm from [SO1988](@cite), with 2 stages and 2nd order accuracy.\", 2, \"SO1988\"),\n    (\"SSP33ShuOsher\", \"An SSPRK algorithm from [SO1988](@cite), with 3 stages and 3rd order accuracy.\", 3, \"SO1988\"),\n    (\"RK4\", \"The RK4 algorithm from [SM2003](@cite), a Runge-Kutta method with 4 stages and 4th order accuracy.\", 4, \"SM2003\")]:\n    dl = find(API, f\"[docstring: {name} \")\n    claim(\"ExplicitAlgorithm\", name, {\"kind\": \"cited\", \"text\": cite}, order, \"explicit_rk\",\n          [exp_ev, exp_ev2, ev(API, q, [\"scheme\", \"order\", \"tableau_source\"], dl)])\n\n# LSRK\nlsrk_cls = ev(API, \"Memory-efficient explicit methods using only two state-sized arrays.\", [\"method_class\"], find(API, \"## Low-Storage Runge-Kutta\"))\nfor name, apiq, tabq, order, cite in [\n    (\"LSRK54CarpenterKennedy\", \"The 4th-order, 5-stage [`LowStorageRungeKutta2N`](@ref) scheme from Solution 3 of [CK1994](@cite).\",\n     \"| `LSRK54CarpenterKennedy` | 4 | 5 | [Carpenter and Kennedy (1994)](@cite CK1994), Solution 3 |\", 4, \"Carpenter and Kennedy (1994), Solution 3 [CK1994]\"),\n    (\"LSRK144NiegemannDiehlBusch\", \"The 4th-order, 14-stage [`LowStorageRungeKutta2N`](@ref) scheme of [NDB2012](@cite) with optimized stability region.\",\n     \"| `LSRK144NiegemannDiehlBusch` | 4 | 14 | [Niegemann et al. (2012)](@cite NDB2012) |\", 4, \"Niegemann et al. (2012) [NDB2012]\"),\n    (\"LSRKEulerMethod\", \"An implementation of explicit Euler method using [`LowStorageRungeKutta2N`](@ref) infrastructure.\",\n     \"| `LSRKEulerMethod` | 1 | 1 | Forward Euler (for debugging) |\", 1, None)]:\n    dl = find(API, f\"[docstring: {name} \")\n    evid = [lsrk_cls,\n            ev(API, apiq, [\"function\", \"scheme\", \"method_class\"] + ([\"order\", \"tableau_source\"] if cite else []), dl),\n            ev(LS, tabq, [\"function\", \"scheme\", \"order\"] + ([\"tableau_source\"] if cite else []), 1, 1)]\n    claim(name, name, {\"kind\": \"cited\", \"text\": cite} if cite else {\"kind\": \"unstated\", \"text\": None}, order, \"low_storage_rk\", evid)\n\n# MIS\nfor name, row, order in [(\"MIS2\", \"| `MIS2`    | 3 | 2 | Second-order |\", 2),\n                         (\"MIS3C\", \"| `MIS3C`   | 3 | 3 | Third-order (with coupling) |\", 3),\n                         (\"MIS4\", \"| `MIS4`    | 4 | 3 | Four-stage, third-order |\", 3),\n                         (\"MIS4a\", \"| `MIS4a`   | 4 | 3 | Variant of MIS4; note a corrected coefficient is used (see source) |\", 3),\n                         (\"TVDMISA\", \"| `TVDMISA` | 3 | 2 | Total variation diminishing |\", 2),\n                         (\"TVDMISB\", \"| `TVDMISB` | 3 | 2 | Total variation diminishing (variant B) |\", 2)]:\n    dl = find(API, f\"[docstring: {name} \")\n    q = f\"The {name} Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).\" if not name.startswith(\"TVD\") else \\\n        f\"The {name} Total Variation Diminishing (TVD) Multirate Infinitesimal Step (MIS) method of [KW2014](@cite).\"\n    claim(name, name, {\"kind\": \"cited\", \"text\": \"KW2014\"}, order, \"other\",\n          [ev(API, q, [\"function\", \"scheme\", \"tableau_source\", \"method_class\"], dl),\n           ev(MR, \"The following MIS methods from [KW2014](@cite) are implemented as subtypes of `MultirateInfinitesimalStep`:\", [\"tableau_source\"]),\n           ev(MR, row, [\"function\", \"scheme\", \"order\"], 1, 1)])\n\n# WS\nfor name, q, row, order, cite in [\n    (\"WSRK2\", \"The 2 stage, 2nd order RK2 scheme of [WS1998](@cite).\", \"| `WSRK2` | 2 | 2 | [WS1998](@cite), $c = (0, 1/2)$ |\", 2, \"WS1998\"),\n    (\"WSRK3\", \"The 3 stage, 2nd order (3rd order for linear problems) RK3 scheme of [WS2002](@cite).\", \"| `WSRK3` | 3 | 2 (3 for linear problems) | [WS2002](@cite), $c = (0, 1/3, 1/2)$ |\", 2, \"WS2002\")]:\n    dl = find(API, f\"[docstring: {name} \")\n    claim(name, name, {\"kind\": \"cited\", \"text\": cite}, order, \"other\",\n          [ev(API, q, [\"function\", \"scheme\", \"order\", \"tableau_source\"], dl),\n           ev(API, \"Class of multirate algorithms developed in [WS1998](@cite) and [WS2002](@cite),\", [\"method_class\"], find(API, \"[docstring: WickerSkamarockRungeKutta\")),\n           ev(MR, row, [\"scheme\", \"order\", \"tableau_source\"], 1, 1)])\n\n# Rosenbrock\ndl = find(API, \"[docstring: SSPKnoth \")\nclaim(\"RosenbrockAlgorithm\", \"SSPKnoth\", {\"kind\": \"unstated\", \"text\": None}, 2, \"implicit\",\n      [ev(API, \"A 3-stage, 2nd-order Rosenbrock method developed by Oswald Knoth.\", [\"scheme\", \"order\"], dl),\n       ev(API, \"Linearly implicit methods that replace Newton iterations with a single linear solve per stage.\", [\"method_class\"], find(API, \"## Rosenbrock Methods\")),\n       ev(API, \"alg = CTS.RosenbrockAlgorithm(CTS.tableau(SSPKnoth()))\", [\"function\"], dl)])\n\njson.dump(claims, open(sys.argv[2], \"w\"), indent=1, ensure_ascii=False)\nprint(len(claims))\n",
+    "file_path": "/work/scripts/gen.py"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "python3 -I /work/scripts/gen.py /work/benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl /work/claims.json && python3 -c \"\nimport json;c=json.load(open('/work/claims.json'))\nfor x in c: print(x['scheme'],x['order'],x['tableau_source']['text'],len(x['doc_evidence']))\""
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "FAIL"
+}

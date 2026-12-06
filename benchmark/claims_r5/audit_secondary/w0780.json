@@ -1,0 +1,134 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+   "path_resolved": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solver.py.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solver.py.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+   "path_resolved": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solver.py.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solver.py.md",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solverFiniteVolume.py.md",
+   "path_resolved": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solverFiniteVolume.py.md",
+   "tool": "Read",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 6,
+   "path_raw": "/work/gen.py",
+   "path_resolved": "/work/gen.py",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 7,
+   "path_raw": "/work/gen.py",
+   "path_resolved": "/work/gen.py",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 7,
+   "path_raw": "/work/gen.py",
+   "path_resolved": "/work/gen.py",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0780",
+ "log_sha256": "79d99da3797c1a4d20a7f0cf98f9a2bc8b2cb87ac8a1a997029e1cd16b5397db",
+ "records": [
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+    "pattern": "(?i)theta|crank|euler|runge|time.?step|implicit|explicit|timestep|dt\\b|backward|BDF"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solver.py.md",
+    "limit": 180,
+    "offset": 880
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "output_mode": "files_with_matches",
+    "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+    "pattern": "(?i)crankNicolson|RungeKutta|solveFiniteVolume|theta"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "offset": 50,
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solver.py.md",
+    "pattern": "^\\[docstring|^signature"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "file_path": "/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/solver/solverFiniteVolume.py.md",
+    "limit": 70,
+    "offset": 170
+   },
+   "name": "Read"
+  },
+  {
+   "input": {
+    "command": "python3 - <<'EOF'\nimport json\nR=\"gimli-org/pyGIMLi\"; F=\"_docstrings/pygimli/solver/solver.py.md\"\ndef ev(l,q,f): return {\"file\":F,\"lines\":l,\"quote\":q,\"fields\":f}\ndef c(fn,sch,mc,evs):\n    return {\"repo\":R,\"function\":fn,\"scheme\":sch,\"tableau_source\":{\"kind\":\"unstated\",\"text\":None},\"order\":None,\n            \"contract\":\"unstated\",\"eltype\":\"unstated\",\"time_dependence\":\"unstated\",\"method_class\":mc,\"doc_evidence\":evs}\nsfe=ev([845,845],\"def solveFiniteElements(mesh, a=1.0, b=None, f=0.0, bc=None, times=None, c=1.0, userData={}, verbose=False, **kwargs):\",[\"function\"])\ncn=ev([982,982],\"def crankNicolson(times, S, I, f=None, u0=None, theta=1.0, dirichlet=None, solver=None, progress=None):\",[\"function\"])\nclaims=[\n c(\"solveFiniteElements\",\"explicit Euler\",\"other\",[sfe,ev([916,916],r\"* :math:`\\theta = 0` means explicit Euler\",[\"scheme\",\"method_class\"])]),\n c(\"solveFiniteElements\",\"Crank-Nicolson scheme\",\"other\",[sfe,ev([918,918],r\"* :math:`\\theta = 0.5`, Crank-Nicolson scheme, maybe instable\",[\"scheme\",\"method_class\"])]),\n c(\"solveFiniteElements\",\"Galerkin scheme\",\"other\",[sfe,ev([919,919],r\"* :math:`\\theta = 2/3`, Galerkin scheme\",[\"scheme\",\"method_class\"])]),\n c(\"solveFiniteElements\",\"implicit Euler\",\"implicit\",[sfe,ev([920,920],r\"* :math:`\\theta = 1`, implicit Euler\",[\"scheme\",\"method_class\"])]),\n c(\"crankNicolson\",\"Crank-Nicolson scheme\",\"other\",[cn,ev([984,984],\"Solve time dependent problems using Crank-Nicolson scheme.\",[\"function\",\"scheme\",\"method_class\"])]),\n c(\"crankNicolson\",\"Backward difference scheme\",\"implicit\",[cn,ev([1005,1005],\"* 0: Backward difference scheme (implicit)\",[\"scheme\",\"method_class\"])]),\n c(\"crankNicolson\",\"Forward difference scheme\",\"other\",[cn,ev([1006,1006],\"* 1: Forward difference scheme (explicit)\",[\"scheme\",\"method_class\"])]),\n c(\"RungeKutta\",None,\"other\",[ev([1022,1025],\"[docstring: pygimli.solver.solver.RungeKutta (pygimli/solver/solver.py, line 2709)] signature: class RungeKutta(object): TODO DOCUMENT ME\",[\"function\",\"method_class\"])]),\n]\njson.dump(claims,open(\"claims.json\",\"w\"),indent=1)\n# verify quotes\nimport re\nbase=\"benchmark/claims_r5/docs/gimli-org__pyGIMLi/\"\nlines=open(base+F).read().split(\"\\n\")\nn=lambda s:re.sub(r\"\\s+\",\"\",s)\nfor cl in claims:\n  for e in cl[\"doc_evidence\"]:\n    a,b=e[\"lines\"]; assert n(e[\"quote\"]) in n(\"\\n\".join(lines[a-1:b])),e\nprint(\"ok\")\nEOF"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "import json, re\nR = \"gimli-org/pyGIMLi\"\nF = \"_docstrings/pygimli/solver/solver.py.md\"\n\n\ndef ev(l, q, f):\n    return {\"file\": F, \"lines\": l, \"quote\": q, \"fields\": f}\n\n\ndef c(fn, sch, mc, evs):\n    return {\"repo\": R, \"function\": fn, \"scheme\": sch,\n            \"tableau_source\": {\"kind\": \"unstated\", \"text\": None}, \"order\": None,\n            \"contract\": \"unstated\", \"eltype\": \"unstated\", \"time_dependence\": \"unstated\",\n            \"method_class\": mc, \"doc_evidence\": evs}\n\n\nsfe = ev([845, 845], \"def solveFiniteElements(mesh, a=1.0, b=None, f=0.0, bc=None, times=None, c=1.0,\", [\"function\"])\ncn = ev([982, 982], \"def crankNicolson(times, S, I, f=None, u0=None, theta=1.0, dirichlet=None, solver=None, progress=None):\", [\"function\"])\nclaims = [\n    c(\"solveFiniteElements\", \"explicit Euler\", \"other\", [sfe, ev([916, 916], r\"* :math:`\\theta = 0` means explicit Euler\", [\"scheme\", \"method_class\"])]),\n    c(\"solveFiniteElements\", \"Crank-Nicolson scheme\", \"other\", [sfe, ev([918, 918], r\"* :math:`\\theta = 0.5`, Crank-Nicolson scheme, maybe instable\", [\"scheme\", \"method_class\"])]),\n    c(\"solveFiniteElements\", \"Galerkin scheme\", \"other\", [sfe, ev([919, 919], r\"* :math:`\\theta = 2/3`, Galerkin scheme\", [\"scheme\", \"method_class\"])]),\n    c(\"solveFiniteElements\", \"implicit Euler\", \"implicit\", [sfe, ev([920, 920], r\"* :math:`\\theta = 1`, implicit Euler\", [\"scheme\", \"method_class\"])]),\n    c(\"crankNicolson\", \"Crank-Nicolson scheme\", \"other\", [cn, ev([984, 984], \"Solve time dependent problems using Crank-Nicolson scheme.\", [\"function\", \"scheme\", \"method_class\"])]),\n    c(\"crankNicolson\", \"Backward difference scheme\", \"implicit\", [cn, ev([1005, 1005], \"* 0: Backward difference scheme (implicit)\", [\"scheme\", \"method_class\"])]),\n    c(\"crankNicolson\", \"Forward difference scheme\", \"other\", [cn, ev([1006, 1006], \"* 1: Forward difference scheme (explicit)\", [\"scheme\", \"method_class\"])]),\n    c(\"RungeKutta\", None, \"other\", [ev([1022, 1025], \"[docstring: pygimli.solver.solver.RungeKutta (pygimli/solver/solver.py, line 2709)] signature: class RungeKutta(object): TODO DOCUMENT ME\", [\"function\", \"method_class\"])]),\n]\njson.dump(claims, open(\"/work/claims.json\", \"w\"), indent=1)\nbase = \"/work/benchmark/claims_r5/docs/gimli-org__pyGIMLi/\"\nlines = open(base + F).read().split(\"\\n\")\nn = lambda s: re.sub(r\"\\s+\", \"\", s)\nfor cl in claims:\n    for e in cl[\"doc_evidence\"]:\n        a, b = e[\"lines\"]\n        assert len(e[\"quote\"]) <= 200\n        assert n(e[\"quote\"]) in n(\"\\n\".join(lines[a - 1:b])), e\nprint(\"ok\")\n",
+    "file_path": "/work/gen.py"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "python3 -I /work/gen.py && rm /work/gen.py"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

@@ -1,0 +1,46 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/SciML__RootedTrees.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/SciML__RootedTrees.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "redirection '>' target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0773",
+ "log_sha256": "d66aabfad69ab6a4eeec1a8c39af0ad754e080cfe272ae1760fdea099544f4ff",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/SciML__RootedTrees.jl; cat MANIFEST.json | head -5; cat -n _docstrings/src/time_integration_methods.jl.md; grep -n -i \"runge\\|order\\|method\\|Rosenbrock\\|scheme\" docs/src/tutorials/*.md README.md docs/src/index.md | head -120"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "echo '[]' > /work/claims.json; cat /work/claims.json"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

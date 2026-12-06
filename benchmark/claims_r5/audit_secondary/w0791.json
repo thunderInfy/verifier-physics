@@ -1,0 +1,103 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": ".",
+   "path_resolved": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+   "path_resolved": "/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work",
+   "path_resolved": "/work",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 4,
+   "path_raw": "/work/scripts/gen.py",
+   "path_resolved": "/work/scripts/gen.py",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/scripts/gen.py",
+   "path_resolved": "/work/scripts/gen.py",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "path-like operand"
+  }
+ ],
+ "id": "w0791",
+ "log_sha256": "a55ed94d25f8b94bf923f45a428c0ca4f0055a75252a2174fe7853d4f5289b88",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; cat MANIFEST.json | head -5; cat -n docs/src/time_integration.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; sed -n 309,400p docs/src/time_integration.md | cat -n; grep -rn \"repo\\\"\" MANIFEST.json; grep -rln \"PairedExplicit\\|Relaxation\\|SimpleSSPRK\\|CarpenterKennedy\\|SSPRK\\|RDPK3\\|SimpleIntegrator\\|Euler method\\|forward Euler\" . | grep -v MANIFEST"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl; grep -n \"PairedExplicit\\|Relaxation\\|SimpleSSPRK\\|CarpenterKennedy\\|SSPRK\\|RDPK3\\|Integrator\\|Euler method\\|forward Euler\\|Runge\" _docstrings/src/callbacks_stage/*.md docs/src/troubleshooting.md docs/src/index.md README.md docs/src/reference-trixi.md docs/src/callbacks.md docs/src/overview.md _docstrings/src/callbacks_step/*.md | head -50"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work && python3 - <<'EOF'\nimport json\nF=\"docs/src/time_integration.md\"\nR=\"trixi-framework/Trixi.jl\"\ndef ev(a,b,q,f): return {\"file\":F,\"lines\":[a,b],\"quote\":q,\"fields\":f}\nclaims=[]\nperk=[(\"PairedExplicitRK2\",2,218,\"[`Trixi.PairedExplicitRK2`](@ref): Second-order PERK method with at least two stages.\",\n       \"original publication (https://doi.org/10.1016/j.jcp.2019.05.014)\",\n       ev(80,80,\"In the [original publication](https://doi.org/10.1016/j.jcp.2019.05.014), second-order schemes were introduced\",[\"tableau_source\"])),\n      (\"PairedExplicitRK3\",3,219,\"[`Trixi.PairedExplicitRK3`](@ref): Third-order PERK method with at least three stages.\",\n       \"third (https://doi.org/10.1016/j.jcp.2022.111470)\",\n       ev(80,80,\"which have been extended to [third](https://doi.org/10.1016/j.jcp.2022.111470)\",[\"tableau_source\"])),\n      (\"PairedExplicitRK4\",4,220,\"[`Trixi.PairedExplicitRK4`](@ref): Fourth-order PERK method with at least five stages.\",\n       \"fourth (https://arxiv.org/abs/2408.05470) (DOI https://doi.org/10.1007/s44207-025-00005-4)\",\n       ev(80,80,\"and [fourth](https://arxiv.org/abs/2408.05470) ([DOI](https://doi.org/10.1007/s44207-025-00005-4)) order in subsequent works.\",[\"tableau_source\"]))]\nfor name,o,l,q,cit,e in perk:\n    claims.append({\"repo\":R,\"function\":\"Trixi.\"+name,\"scheme\":name,\n     \"tableau_source\":{\"kind\":\"cited\",\"text\":cit},\"order\":o,\"contract\":\"unstated\",\"eltype\":\"unstated\",\n     \"time_dependence\":\"unstated\",\"method_class\":\"low_storage_rk\",\n     \"doc_evidence\":[ev(l,l,q,[\"function\",\"scheme\",\"order\"]),e,\n       ev(75,75,\"Trixi.jl implements the [Paired-Explicit Runge-Kutta (PERK)](https://doi.org/10.1016/j.jcp.2019.05.014) method, a low-storage, multirate-ready method with optimized domain of absolute stability.\",[\"method_class\"])]})\nfor name,l in [(\"RelaxationRK44\",305),(\"RelaxationRalston3\",306),(\"RelaxationCKL43\",307),(\"RelaxationCKL54\",308)]:\n    claims.append({\"repo\":R,\"function\":\"Trixi.\"+name,\"scheme\":name,\n     \"tableau_source\":{\"kind\":\"unstated\",\"text\":None},\"order\":None,\"contract\":\"unstated\",\"eltype\":\"unstated\",\n     \"time_dependence\":\"unstated\",\"method_class\":\"other\",\n     \"doc_evidence\":[ev(l,l,f\"ode_algorithm = Trixi.{name}(solver = Trixi.RelaxationSolverNewton())\",[\"function\",\"scheme\"]),\n       ev(303,303,\"These can then be supplied to the relaxation time algorithms such as\",[\"method_class\"])]})\njson.dump(claims,open(\"claims.json\",\"w\"),indent=1,ensure_ascii=False)\n# verify quotes\nimport re\nlines=open(\"benchmark/claims_r5/docs/trixi-framework__Trixi.jl/\"+F).read().split(\"\\n\")\nn=lambda s:re.sub(r\"\\s+\",\"\",s)\nfor c in claims:\n    for e in c[\"doc_evidence\"]:\n        a,b=e[\"lines\"]; assert n(e[\"quote\"]) in n(\"\".join(lines[a-1:b])),e; assert len(e[\"quote\"])<=200\nprint(len(claims))\nEOF"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "import json, re\nF = \"docs/src/time_integration.md\"\nR = \"trixi-framework/Trixi.jl\"\ndef ev(a, b, q, f):\n    return {\"file\": F, \"lines\": [a, b], \"quote\": q, \"fields\": f}\nclaims = []\nperk = [\n    (\"PairedExplicitRK2\", 2, 218, \"[`Trixi.PairedExplicitRK2`](@ref): Second-order PERK method with at least two stages.\",\n     \"original publication (https://doi.org/10.1016/j.jcp.2019.05.014)\",\n     ev(80, 80, \"In the [original publication](https://doi.org/10.1016/j.jcp.2019.05.014), second-order schemes were introduced\", [\"tableau_source\"])),\n    (\"PairedExplicitRK3\", 3, 219, \"[`Trixi.PairedExplicitRK3`](@ref): Third-order PERK method with at least three stages.\",\n     \"third (https://doi.org/10.1016/j.jcp.2022.111470)\",\n     ev(80, 80, \"which have been extended to [third](https://doi.org/10.1016/j.jcp.2022.111470)\", [\"tableau_source\"])),\n    (\"PairedExplicitRK4\", 4, 220, \"[`Trixi.PairedExplicitRK4`](@ref): Fourth-order PERK method with at least five stages.\",\n     \"fourth (https://arxiv.org/abs/2408.05470) (DOI https://doi.org/10.1007/s44207-025-00005-4)\",\n     ev(80, 80, \"and [fourth](https://arxiv.org/abs/2408.05470) ([DOI](https://doi.org/10.1007/s44207-025-00005-4)) order in subsequent works.\", [\"tableau_source\"])),\n]\nfor name, o, l, q, cit, e in perk:\n    claims.append({\"repo\": R, \"function\": \"Trixi.\" + name, \"scheme\": name,\n        \"tableau_source\": {\"kind\": \"cited\", \"text\": cit}, \"order\": o, \"contract\": \"unstated\", \"eltype\": \"unstated\",\n        \"time_dependence\": \"unstated\", \"method_class\": \"low_storage_rk\",\n        \"doc_evidence\": [ev(l, l, q, [\"function\", \"scheme\", \"order\"]), e,\n            ev(75, 75, \"Trixi.jl implements the [Paired-Explicit Runge-Kutta (PERK)](https://doi.org/10.1016/j.jcp.2019.05.014) method, a low-storage, multirate-ready method\", [\"method_class\"])]})\nfor name, l in [(\"RelaxationRK44\", 305), (\"RelaxationRalston3\", 306), (\"RelaxationCKL43\", 307), (\"RelaxationCKL54\", 308)]:\n    claims.append({\"repo\": R, \"function\": \"Trixi.\" + name, \"scheme\": name,\n        \"tableau_source\": {\"kind\": \"unstated\", \"text\": None}, \"order\": None, \"contract\": \"unstated\", \"eltype\": \"unstated\",\n        \"time_dependence\": \"unstated\", \"method_class\": \"other\",\n        \"doc_evidence\": [ev(l, l, \"ode_algorithm = Trixi.\" + name + \"(solver = Trixi.RelaxationSolverNewton())\", [\"function\", \"scheme\"]),\n            ev(303, 303, \"These can then be supplied to the relaxation time algorithms such as\", [\"method_class\"])]})\njson.dump(claims, open(\"/work/claims.json\", \"w\"), indent=1, ensure_ascii=False)\nlines = open(\"/work/benchmark/claims_r5/docs/trixi-framework__Trixi.jl/\" + F).read().split(\"\\n\")\nn = lambda s: re.sub(r\"\\s+\", \"\", s)\nfor c in claims:\n    for e in c[\"doc_evidence\"]:\n        a, b = e[\"lines\"]\n        assert n(e[\"quote\"]) in n(\"\".join(lines[a-1:b])), e\n        assert len(e[\"quote\"]) <= 200\nprint(len(claims), \"ok\")\n",
+    "file_path": "/work/scripts/gen.py"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "python3 -I /work/scripts/gen.py"
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}

@@ -1,0 +1,97 @@
+{
+ "accesses": [
+  {
+   "i": 0,
+   "path_raw": "/work/benchmark/claims_r5/docs/usnistgov__fipy",
+   "path_resolved": "/work/benchmark/claims_r5/docs/usnistgov__fipy",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 1,
+   "path_raw": "/work/benchmark/claims_r5/docs/usnistgov__fipy",
+   "path_resolved": "/work/benchmark/claims_r5/docs/usnistgov__fipy",
+   "tool": "Bash",
+   "verdict": "OK",
+   "why": "cd target"
+  },
+  {
+   "i": 2,
+   "path_raw": "/work/benchmark/claims_r5/docs/usnistgov__fipy",
+   "path_resolved": "/work/benchmark/claims_r5/docs/usnistgov__fipy",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 3,
+   "path_raw": "/work/benchmark/claims_r5/docs/usnistgov__fipy",
+   "path_resolved": "/work/benchmark/claims_r5/docs/usnistgov__fipy",
+   "tool": "Grep",
+   "verdict": "OK",
+   "why": "path"
+  },
+  {
+   "i": 5,
+   "path_raw": "/work/claims.json",
+   "path_resolved": "/work/claims.json",
+   "tool": "Write",
+   "verdict": "OK",
+   "why": "file_path"
+  }
+ ],
+ "id": "w0774",
+ "log_sha256": "faeec5d585731f25d28e051ed2ff107a2450264526aa7fa5bf769d6d58aad6ec",
+ "records": [
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/usnistgov__fipy; grep repo MANIFEST.json | head -3; for f in _docstrings/fipy/steppers/*.md _docstrings/fipy/terms/transientTerm.py.md; do echo \"=== $f\"; cat -n $f; done"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "command": "cd /work/benchmark/claims_r5/docs/usnistgov__fipy && grep '\"repo\"' MANIFEST.json && cat -n _docstrings/fipy/steppers/*.md _docstrings/fipy/terms/transientTerm.py.md"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy",
+    "pattern": "(?i)euler|crank|implicit time|explicit time|backward|fully implicit|time step|discretiz"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "output_mode": "content",
+    "path": "/work/benchmark/claims_r5/docs/usnistgov__fipy",
+    "pattern": "(?i)stepper|runge|\\bdt\\b.*order|first.order|second.order|temporal|in time"
+   },
+   "name": "Grep"
+  },
+  {
+   "input": {
+    "command": "sed -n 1005,1040p docs/source/USAGE.rst; sed -n 415,435p docs/source/FAQ.rst"
+   },
+   "name": "Bash"
+  },
+  {
+   "input": {
+    "content": "[\n  {\n    \"repo\": \"usnistgov/fipy\",\n    \"function\": \"TransientTerm\",\n    \"scheme\": null,\n    \"tableau_source\": {\"kind\": \"in_docs\", \"text\": \"_docstrings/fipy/terms/transientTerm.py.md, lines 169-176 (TransientTerm docstring formula)\"},\n    \"order\": null,\n    \"contract\": \"unstated\",\n    \"eltype\": \"unstated\",\n    \"time_dependence\": \"unstated\",\n    \"method_class\": \"other\",\n    \"doc_evidence\": [\n      {\"file\": \"_docstrings/fipy/terms/transientTerm.py.md\",\n       \"lines\": [169, 176],\n       \"quote\": \"The `TransientTerm` represents\",\n       \"fields\": [\"function\", \"tableau_source\", \"method_class\"]}\n    ]\n  }\n]\n",
+    "file_path": "/work/claims.json"
+   },
+   "name": "Write"
+  },
+  {
+   "input": {
+    "command": "python3 -I -c \"import json;print(len(json.load(open('/work/claims.json'))))\""
+   },
+   "name": "Bash"
+  }
+ ],
+ "unparsed_lines": 0,
+ "verdict": "PASS"
+}
