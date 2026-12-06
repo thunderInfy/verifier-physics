@@ -1,6 +1,6 @@
 # Round 4 harvest TEMPLATE (rule R2', benchmark/ARTIFACT_PREREG.md s13 AMENDMENT D, used by the s14 round-4 run):
 # ClimaTimeSteppers.jl, object type TimeStepperIntegrator built by CTS.init. Map: step_u!(integrator) at
-# src/integrators.jl:449 (record commit 70702b2133e965d9c78f4d082e8b16a039b4efe1), which calls
+# src/integrators.jl:449 (its record commit (out/harvest_env/status.json)), which calls
 # step_u!(integrator, integrator.cache) (integrators.jl:450). One template for every map of this (repository,
 # object type); an instance file sets ALG (a symbol naming the algorithm type) and includes this file. Applied
 # unchanged to every algorithm; never patched per map. Written from the round-3 template cts__RosenbrockCache.jl

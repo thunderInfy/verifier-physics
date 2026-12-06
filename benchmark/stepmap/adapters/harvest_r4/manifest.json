@@ -15,7 +15,7 @@
   }
  },
  "delegate_sample_r4_json_sha256": "c1e4f0275c9d45eac55513dc68f1a4e5ba2d5977cc45e4d1a448b7e60b80c046",
- "harvest_adapters_r4_py_sha256": "0b56609132909f3c7b37ea8a21b9e412dd66ab831ac0a3b1c22b47ff4bf6c5a8",
+ "harvest_adapters_r4_py_sha256": "fdaf33c02f90b33e415ae668cc02b1af738974cd4e7563acc7b1c3ee09074591",
  "maps": {
   "CliMA/ClimaTimeSteppers.jl:src/integrators.jl:449:step_u!": {
    "adapter": true,
@@ -73,238 +73,238 @@
      "config": "ClimaTimeSteppers step_u!(integrator) ARS111",
      "sha256": "889019c08c78bb4c8a939a94633075045f8b4091cac6796864ba7b115f29c95f",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS121.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) ARS121",
      "sha256": "14229f315f49c9543da4d495f215b00eaeb1324497e2dfadd776e998fcf6327a",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS122.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) ARS122",
      "sha256": "a55cc5c76b0043fb59878fcdee32878723b9e819406166c4bada7b76419932d7",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS233.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) ARS233",
      "sha256": "3c89a8a1579c41acedf73734a2e2a622e1dd3c0a52bcb92731318ee2238dd717",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS232.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) ARS232",
      "sha256": "ae120a830ecbe075f5bb3624ba79fc1d9f9a6e5806978599e6743fad5d632db6",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS222.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) ARS222",
      "sha256": "e32d65bd693f6b4553d24c3b03e28aedd0bef821b79df3c6a3cd4f1596a909b8",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS343.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) ARS343",
      "sha256": "427ba8aa4b386da21eedeae2d1ca31d86f84a7353029717be5810afaabe7d41a",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARS443.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) ARS443",
      "sha256": "a03419e4936d2f01823ed4639192ab0d4f0ba9ee68d22c4a2fe579338755298d",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG232a.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG232a",
      "sha256": "7655da3770fe79216eb024afe50300d7d0e3c3cbc7d1305f900a6538d8ab0ab4",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG232b.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG232b",
      "sha256": "0b9a2961537597a7e8f484c4fa8e3394cb4a90124c9ee2a94300e1fdc0774a5d",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG242a.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG242a",
      "sha256": "b936335649a7ca22a5eb20982ce9b2d0fe352f0d6c9227223e1ebc259dd7c04a",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG242b.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG242b",
      "sha256": "83805f48973d1d29242ce2ba5ddd72fb4ab80e534f949c275f0d87787bc94d48",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG243a.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG243a",
      "sha256": "685fb549ceedf8e4ca144abb84fbbf5989ffcc157d5ad17bc3b641b7af40bbd2",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG252a.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG252a",
      "sha256": "0e57b5c8e93b1b8e308caeed6891310e60454a1d7d8d16f8337bdaee3f98c798",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG252b.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG252b",
      "sha256": "62688e611774d0857c48aa06c6a3affd5060cffa590fc79898a8bc02e3a6745d",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG253a.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG253a",
      "sha256": "7862d55d326f958f6ee395a7dcfe6788da1ff80aff4ea535b6de97ef10349fa9",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG253b.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG253b",
      "sha256": "98d5d888654421721bc7018d1a25393c69f8f827bd9ecd5fa04882ff826dc4e0",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG254a.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG254a",
      "sha256": "ef1179407c37cbb88bd3f08c6fae36ff98c4525efce0200e22d836136ac09392",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG254b.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG254b",
      "sha256": "9e2c6661baff701e9bdbf5ac7a7d603bed203e0f1f379d8c9c632835db2aaefe",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG254c.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG254c",
      "sha256": "24fce689314ae5f5ebda5989f7c11f4adcbdfb13771d735cd3015b22f24e33b8",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG342a.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG342a",
      "sha256": "efe93b40a93729f77abcea6c91b406cb6cfa40450cb2f7d3bca8f74d6210a588",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__IMKG343a.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) IMKG343a",
      "sha256": "cc6eca23d91975b21a35c1fbb48b506fd656b7ae5c94c20e484bdae640ebb169",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__DBM453.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) DBM453",
      "sha256": "266c69b73cefcc122e563a92c25518802aa812337c86d8f230a7a0ea7336d7f7",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__HOMMEM1.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) HOMMEM1",
      "sha256": "1a1de65bca359287a8b27091c2851c9e4fec6556e0974a61d82662d90523d265",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARK437L2SA1.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) ARK437L2SA1",
      "sha256": "828be9d6affe80036c7d8ce217564a238dbe5efb13d94139cd0f1f73462b6dae",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__ARK548L2SA2.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) ARK548L2SA2",
      "sha256": "a7c62f05cbec88a04a3d709f6ee3a40a328ab662319802866e70c76861896a8d",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSP222.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) SSP222",
      "sha256": "f33e2c3ff1f8598e144245fecbf469a14952dc1868cd4fdb96eb8c95d3de71a9",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSP322.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) SSP322",
      "sha256": "e7f8968ad90bf5810e2949b6bddea9da0ab3a188b64a173333d174f61544e662",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSP332.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) SSP332",
      "sha256": "22fc9a291b00ed9c3d313684f90e0c6c2432c68ae3a68cca7654ad0e7175d623",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSP433.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) SSP433",
      "sha256": "a1982e01037e9303a8d68e4c866dd118658199df4bd6618ab2536df60536f148",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__RK4.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) RK4",
      "sha256": "64298200a89e0eee9fa1434a3ab65b0ed3d732f34babe999efa60a84a9f0a1cb",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSP22Heuns.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) SSP22Heuns",
      "sha256": "2f7d8d9583ec089672320cdd08ca51f560e3919c31d0c21f53692b5f7dff7f30",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSP33ShuOsher.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) SSP33ShuOsher",
      "sha256": "f6f858a711eeda0bd0476583f961812d344000f84b15a9c8a310b597732a9531",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator__SSPKnoth.jl",
      "config": "ClimaTimeSteppers step_u!(integrator) SSPKnoth",
      "sha256": "373aa6bfa38392c64e1a74d104a6a748f278f5b4185c971559b889e3791d048d",
      "template": "benchmark/stepmap/adapters/harvest_r4/cts__TimeStepperIntegrator.jl",
-     "template_sha256": "4eab8eec52248092d988438b9bde3cf5766555fe081b082355b5161e70be67e5"
+     "template_sha256": "92acd9ba4f250a6007894a7e2a73fb2e2f3532602f9acf0e8633bf34dd455b76"
     }
    ],
    "language": "julia",
@@ -1513,21 +1513,21 @@
      "config": "Trixi step! SimpleIntegrator3Sstar HypDiffN3Erk3Sstar52",
      "sha256": "ad7c9d6c1a1439f662f12c7a28365cbe56665c1007745e80630209c19b4e9912",
      "template": "benchmark/stepmap/adapters/harvest_r4/trixi__SimpleIntegrator3Sstar.jl",
-     "template_sha256": "8e541a0a5474a0d3b9fbb2b4dfddc9e7ce37dbd890bb51a516a56165436ec41a"
+     "template_sha256": "48a2b4a66371fefd99801ab1227da77ef19f9865bacebf13550fae39e51d46b4"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/trixi__SimpleIntegrator3Sstar__ParsaniKetchesonDeconinck3Sstar94.jl",
      "config": "Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar94",
      "sha256": "97fe8d582942f4f4583ea21718d5d25c76b496bc418334f08b3eeb2d8fbc9796",
      "template": "benchmark/stepmap/adapters/harvest_r4/trixi__SimpleIntegrator3Sstar.jl",
-     "template_sha256": "8e541a0a5474a0d3b9fbb2b4dfddc9e7ce37dbd890bb51a516a56165436ec41a"
+     "template_sha256": "48a2b4a66371fefd99801ab1227da77ef19f9865bacebf13550fae39e51d46b4"
     },
     {
      "adapter": "benchmark/stepmap/adapters/harvest_r4/trixi__SimpleIntegrator3Sstar__ParsaniKetchesonDeconinck3Sstar32.jl",
      "config": "Trixi step! SimpleIntegrator3Sstar ParsaniKetchesonDeconinck3Sstar32",
      "sha256": "b96c6ec9757fa7c404e4ef818124a6f6d5a8aab4d9696aa2c39562b64578822b",
      "template": "benchmark/stepmap/adapters/harvest_r4/trixi__SimpleIntegrator3Sstar.jl",
-     "template_sha256": "8e541a0a5474a0d3b9fbb2b4dfddc9e7ce37dbd890bb51a516a56165436ec41a"
+     "template_sha256": "48a2b4a66371fefd99801ab1227da77ef19f9865bacebf13550fae39e51d46b4"
     }
    ],
    "language": "julia",

@@ -1,6 +1,6 @@
 # Round 4 harvest TEMPLATE (rule R2', benchmark/ARTIFACT_PREREG.md s13 AMENDMENT D, used by the s14 round-4 run):
 # Trixi.jl, object type SimpleIntegrator3Sstar. Map: step! at src/time_integration/methods_3Sstar.jl:175 (record
-# commit bf8b8f74d37311527e0cd5a83a212543689bb077). One template for every map of this (repository, object type); an
+# commit as in out/harvest_env/status.json). One template for every map of this (repository, object type); an
 # instance file sets ALG (a symbol naming the SimpleAlgorithm3Sstar subtype) and includes this file. Applied
 # unchanged to every algorithm; never patched per map. Written from the round-3 template trixi__SimpleIntegrator2N.jl
 # (adapters/harvest/); only the object type and the cited lines differ.
