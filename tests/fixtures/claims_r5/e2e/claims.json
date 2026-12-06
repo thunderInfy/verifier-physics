@@ -1,0 +1,17 @@
+[
+  {
+    "repo": "fake/fake",
+    "function": null,
+    "scheme": "SSPRK33",
+    "tableau_source": {"kind": "unstated", "text": null},
+    "order": 3,
+    "contract": "unstated",
+    "eltype": "unstated",
+    "time_dependence": "unstated",
+    "method_class": "other",
+    "doc_evidence": [
+      {"file": "docs/page.md", "lines": [3, 4], "quote": "The method SSPRK33 is third order accurate.",
+       "fields": ["scheme", "order", "method_class"]}
+    ]
+  }
+]
