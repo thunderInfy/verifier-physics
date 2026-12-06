@@ -1,0 +1,23 @@
+[
+  {
+    "repo": "xgcm/xgcm",
+    "function": "advect",
+    "scheme": null,
+    "tableau_source": {"kind": "unstated", "text": null},
+    "order": null,
+    "contract": "STATE",
+    "eltype": "unstated",
+    "time_dependence": "unstated",
+    "method_class": "other",
+    "doc_evidence": [
+      {"file": "docs/ufunc_examples.md",
+       "lines": [222, 225],
+       "quote": "Evaluating this function updates our tracer to what the tracer field might look like one (arbitrary-length) timestep later:",
+       "fields": ["contract", "method_class"]},
+      {"file": "docs/ufunc_examples.md",
+       "lines": [225, 225],
+       "quote": "new_T = advect(ds[\"T\"], ds[\"U\"], ds[\"V\"], delta_t=3)",
+       "fields": ["function"]}
+    ]
+  }
+]
