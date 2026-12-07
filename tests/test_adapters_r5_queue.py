@@ -345,6 +345,33 @@ def test_inputs_refuse_mismatch(tmp_path, fake_clones):
         Q.build_inputs(q, root, Q.default_builder(str(fake_clones)), log=lambda m: None)
 
 
+def test_inputs_failed_key_is_recorded_not_a_stop(tmp_path, fake_clones):
+    q = _queue("HalfStepHeun", "solve")
+    root = tmp_path / "inputs"
+    base = Q.default_builder(str(fake_clones))
+    bad = q["entries"][0]["function"]
+
+    def builder(repo, function, out, traceback=None):
+        if function == bad:
+            Path(out).mkdir(parents=True)
+            (Path(out) / "partial.txt").write_text("x")
+            raise SystemExit("synthetic failure\nsecond line")
+        return base(repo, function, out, traceback)
+
+    saved = []
+    Q.build_inputs(q, root, builder, save=lambda d: saved.append(d), log=lambda m: None)
+    e0, e1 = q["entries"]
+    assert e0["inputs_failed"] == {"error": "SystemExit: synthetic failure"}
+    assert e0["inputs_manifest_sha256"] is None and not (root / e0["key"]).exists()
+    assert "inputs_failed" not in e1 and e1["inputs_manifest_sha256"]
+    text = Q.spawn_script(q, root)
+    assert f"# {e0['key']}: no writer: inputs failed (SystemExit: synthetic failure)" in text.splitlines()
+    assert sum(line.startswith("office spawn") for line in text.splitlines()) == 1
+    # a later run retries the failed key and clears the failure once it builds
+    Q.build_inputs(q, root, base, log=lambda m: None)
+    assert "inputs_failed" not in e0 and e0["inputs_manifest_sha256"]
+
+
 def test_spawn_script_text(tmp_path, fake_clones):
     q = _queue("HalfStepHeun")
     root = tmp_path / "inputs"

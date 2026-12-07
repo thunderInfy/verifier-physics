@@ -270,7 +270,10 @@ def build_inputs(q: dict, root: Path, builder, save=None, log=print) -> dict:
     make_adapter_inputs.build) and record the MANIFEST.json sha256 in the entry. Resumable: a folder whose MANIFEST
     sha256 equals the recorded one is skipped; an intact folder of the entry with nothing recorded (a crash between
     the build and the save) is adopted; an interrupted build (no MANIFEST.json) is removed and rebuilt; a recorded
-    sha256 that differs from the folder's is refused. save(q) is called after every key."""
+    sha256 that differs from the folder's is refused. save(q) is called after every key.
+    A key whose build fails (the builder raises) is an outcome, not a stop: the entry gets `inputs_failed` = the
+    error's first line, its partial folder is removed, and the run goes on; a later run retries it (and clears
+    `inputs_failed` once it builds)."""
     root.mkdir(parents=True, exist_ok=True)
     for e in q["entries"]:
         folder = root / e["key"]
@@ -285,9 +288,20 @@ def build_inputs(q: dict, root: Path, builder, save=None, log=print) -> dict:
         else:
             if state == "partial":
                 shutil.rmtree(folder)
-            builder(e["repo"], e["function"], folder)
-            sha = sha256_bytes((folder / "MANIFEST.json").read_bytes())
+            try:
+                builder(e["repo"], e["function"], folder)
+                sha = sha256_bytes((folder / "MANIFEST.json").read_bytes())
+            except (Exception, SystemExit) as ex:  # noqa: BLE001 - every builder failure is recorded per key
+                msg = (str(ex).splitlines() or [""])[0] or type(ex).__name__
+                e["inputs_failed"] = {"error": f"{type(ex).__name__}: {msg}"}
+                if folder.exists():
+                    shutil.rmtree(folder)
+                log(f"{e['key']}: inputs FAILED: {e['inputs_failed']['error']}")
+                if save:
+                    save(q)
+                continue
             log(f"{e['key']}: inputs built")
+        e.pop("inputs_failed", None)
         e["inputs_manifest_sha256"] = sha
         if save:
             save(q)
@@ -318,14 +332,17 @@ def spawn_line(key: str, folder: Path, rewrite: bool = False) -> str:
 
 
 def spawn_script(q: dict, root: Path) -> str:
-    """The script that starts every writer whose input folder is recorded and intact. Refuses a queue with a key whose
-    inputs are not built (run `inputs` first) or whose folder differs from the recorded MANIFEST sha256."""
+    """The script that starts every writer whose input folder is recorded and intact; a key recorded as inputs_failed
+    gets a comment line and no writer. Refuses a queue with a key whose inputs are not built (run `inputs` first) or whose folder differs from the recorded MANIFEST sha256."""
     if not root.is_absolute():
         raise SystemExit("--root must be an absolute path (the office copies an absolute --file from disk)")
     lines = ["#!/bin/sh", "# Round 5 stage B: one clean-room adapter writer per queue key (benchmark/adapters_r5/"
              "queue_r5.py spawn-script).", "# Run from the physics repository checkout; --task-file is read from "
              "there, --file from disk.", "set -e"]
     for e in q["entries"]:
+        if e.get("inputs_failed"):
+            lines.append(f"# {e['key']}: no writer: inputs failed ({e['inputs_failed']['error']})")
+            continue
         state, sha = _folder_state(root / e["key"], e)
         if state != "ok" or e["inputs_manifest_sha256"] is None:
             raise SystemExit(f"{e['key']}: inputs not built; run `queue_r5.py inputs` first")
