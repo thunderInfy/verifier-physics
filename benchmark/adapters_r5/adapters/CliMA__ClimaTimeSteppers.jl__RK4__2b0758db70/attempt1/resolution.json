@@ -1,0 +1,112 @@
+{
+ "adapter_file": "adapter.jl",
+ "call_path": [
+  {
+   "line": 121,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "struct RK4 <: ERKAlgorithmName"
+  },
+  {
+   "line": 122,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "ExplicitTableau(::RK4) defines the RK4 Butcher tableau"
+  },
+  {
+   "line": 66,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "ExplicitAlgorithm(name::ERKAlgorithmName, constraint = default_constraint(name)) builds an IMEXAlgorithm with IMEXTableau(name) and no Newton solver"
+  },
+  {
+   "line": 189,
+   "path": "src/integrators.jl",
+   "what": "init(prob, alg; dt, ...) builds the TimeStepperIntegrator, calling init_cache at line 252"
+  },
+  {
+   "line": 35,
+   "path": "src/solvers/imex_ark.jl",
+   "what": "init_cache(prob, alg::IMEXAlgorithm{Unconstrained}) returns an IMEXARKCache"
+  },
+  {
+   "line": 372,
+   "path": "src/integrators.jl",
+   "what": "step!(integrator) calls __step!(integrator) once (advance_to_tstop = false)"
+  },
+  {
+   "line": 417,
+   "path": "src/integrators.jl",
+   "what": "__step! sets dt = tdir * _dt (line 426, dtchangeable = false) and calls step_u!(integrator) (line 427)"
+  },
+  {
+   "line": 450,
+   "path": "src/integrators.jl",
+   "what": "step_u!(integrator) dispatches to step_u!(integrator, integrator.cache)"
+  },
+  {
+   "line": 69,
+   "path": "src/solvers/imex_ark.jl",
+   "what": "step_u!(integrator, cache::IMEXARKCache): runs the stages (step_stages!) and updates u in place"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "src/solvers/explicit_tableaus.jl:66",
+   "value": "RK4 -> CTS.ExplicitAlgorithm(CTS.RK4()) advanced with CTS.step!(integrator), step site step_u!(integrator, ::IMEXARKCache)",
+   "what": "resolution",
+   "why_not_forced": "RK4 is an algorithm name; the only documented wrapper for ERK names is ExplicitAlgorithm (explicit_tableaus.jl:50). Alternatives seen: building IMEXAlgorithm directly from IMEXTableau(RK4()) (explicit_tableaus.jl:75, imex_tableaus.jl:152, which requires a NewtonsMethod), and ExplicitAlgorithm(RK4(), SSP()) routing to the IMEXSSPRKCache step_u! at src/solvers/imex_ssprk.jl:95; the default constraint path was taken."
+  },
+  {
+   "cite": "src/ClimaTimeSteppers.jl:120",
+   "value": "constraint = default_constraint(RK4()) = Unconstrained()",
+   "what": "default method/order",
+   "why_not_forced": "ExplicitAlgorithm takes an optional constraint argument; the string names none, so the code's default is used (RK4 is not an SSPRKAlgorithmName)."
+  },
+  {
+   "cite": "src/solvers/imex_ark.jl:69",
+   "value": "SHAPE = (1,), state is copy(y)",
+   "what": "state shape",
+   "why_not_forced": "The step mutates u in place and allocates work arrays with zero(u0), so a mutable array is required; a length-1 vector is the smallest. copy(y) keeps y's element type and protects the caller's array (init stores u0 itself as integrator.u, integrators.jl:238)."
+  },
+  {
+   "cite": "src/functions.jl:135",
+   "value": "ClimaODEFunction(; T_exp! = (du, u, p, t) -> (du .= f(t, u); nothing)), p = nothing",
+   "what": "right-hand side wiring",
+   "why_not_forced": "The code accepts tendencies as T_exp!, T_lim! or T_imp!; T_exp! (unlimited explicit tendency) is the plain explicit RHS. Parameters are only forwarded, so nothing is passed."
+  },
+  {
+   "cite": "src/integrators.jl:207",
+   "value": "tspan = (t, t + h + h)",
+   "what": "end time",
+   "why_not_forced": "The problem needs a time span; any tf > t + h works. Together with dtchangeable = false the step size is never clipped."
+  },
+  {
+   "cite": "src/integrators.jl:426",
+   "value": "false",
+   "what": "dtchangeable",
+   "why_not_forced": "With dtchangeable = false, __step! uses dt = tdir * _dt exactly, so h is never reduced to hit a tstop."
+  },
+  {
+   "cite": "src/integrators.jl:372",
+   "value": "CTS.step!(integrator) with default advance_to_tstop = false",
+   "what": "entry call",
+   "why_not_forced": "step!(integrator) takes exactly one internal step; step!(integrator, dt) and solve! were alternatives that may loop."
+  },
+  {
+   "cite": "src/integrators.jl:189",
+   "value": "init defaults otherwise (save = true, saveat = nothing, no callback); cast_tableau_to_state_eltype = false as set by ExplicitAlgorithm",
+   "what": "solver options",
+   "why_not_forced": "Left at defaults; they do not change the step."
+  }
+ ],
+ "contract": "state",
+ "function": "RK4",
+ "language": "julia",
+ "no_adapter_reason": null,
+ "notes": "One call of CTS.step! updates integrator.u in place via step_u!(integrator, ::IMEXARKCache); the adapter returns integrator.u (new state). The end time t + h + h is computed on t and h only to set the time span; no arithmetic touches the state.",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 69,
+  "path": "src/solvers/imex_ark.jl"
+ }
+}
