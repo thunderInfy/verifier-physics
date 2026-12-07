@@ -1,0 +1,45 @@
+{
+ "adapter": null,
+ "inputs_manifest_sha256": "397dd85c8d7369a1de529042045664dadf70152db0fd707de77e60d7c71d5822",
+ "resolution": {
+  "adapter_file": null,
+  "call_path": [
+   {
+    "line": 138,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+    "what": "struct PairedExplicitRK4 (num_stages, a_matrix, a_matrix_constant, c, dt_opt)"
+   },
+   {
+    "line": 152,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+    "what": "constructor from coefficient file: num_stages required, no default; reads a_<num_stages>.txt"
+   },
+   {
+    "line": 173,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+    "what": "constructor from eigenvalues: num_stages, tspan and eig_vals required; coefficients obtained by optimization"
+   },
+   {
+    "line": 212,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+    "what": "init(ode::ODEProblem, alg::PairedExplicitRK4; dt, ...) builds PairedExplicitRK4Integrator"
+   },
+   {
+    "line": 282,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+    "what": "step!(integrator::PairedExplicitRK4Integrator): would execute one step (not reachable without a chosen tableau)"
+   }
+  ],
+  "choices": [],
+  "contract": null,
+  "function": "Trixi.PairedExplicitRK4",
+  "language": null,
+  "no_adapter_reason": null,
+  "notes": "The only defaulted parameter is cS3 = 1.0 (methods_PERK4.jl:154). num_stages has no default, and the optimized A-matrix entries are not built into the code. A 5-stage variant with an empty a_matrix could only be built by calling the inner struct constructor directly and choosing num_stages = 5; that is a choice of tableau, which the contract forbids. The file constructor also asserts that a_5.txt exists even for 5 stages (methods_PERK4.jl:83).",
+  "reason": "step needs a method/order the function string does not name: PairedExplicitRK4 is a family of tableaus. Every constructor requires num_stages with no default (src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:152, :164, :173), and the free part of the Butcher matrix (a_matrix) must come either from a coefficient file a_<num_stages>.txt (methods_PERK4.jl:80-85, asserted to exist at :83) or from a stability-polynomial optimization over problem-specific eigenvalues (methods_PERK4.jl:28-47). Taking a step would require the adapter to choose the stage count and the coefficient set (or the eigenvalues that determine it), which the string does not name and the code does not default.",
+  "schema": "adapters_r5/resolution v1",
+  "status": "NOT REACHED",
+  "step_site": null
+ },
+ "schema": "adapters_r5/output v1"
+}
