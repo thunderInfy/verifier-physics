@@ -1,0 +1,45 @@
+{
+ "adapter": null,
+ "inputs_manifest_sha256": "f5c027a1587a7cd456e721d69324dc541188720afb8c2395a1c55296c85430ab",
+ "resolution": {
+  "adapter_file": null,
+  "call_path": [
+   {
+    "line": 142,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+    "what": "struct PairedExplicitRK3 (num_stages, a_matrix, c, dt_opt), the type the string names"
+   },
+   {
+    "line": 152,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+    "what": "constructor PairedExplicitRK3(num_stages, base_path_a_coeffs, dt_opt=nothing; cS2=1.0): num_stages and coefficient file path required, no default"
+   },
+   {
+    "line": 173,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+    "what": "constructor PairedExplicitRK3(num_stages, tspan, eig_vals; ...): num_stages and eigenvalues required, coefficients come from an optimization over them"
+   },
+   {
+    "line": 212,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+    "what": "init(ode::ODEProblem, alg::PairedExplicitRK3; dt, ...) builds PairedExplicitRK3Integrator"
+   },
+   {
+    "line": 241,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+    "what": "step!(integrator::PairedExplicitRK3Integrator) would execute one step (stage loop 258-270, update 276) once an algorithm object exists"
+   }
+  ],
+  "choices": [],
+  "contract": null,
+  "function": "Trixi.PairedExplicitRK3",
+  "language": null,
+  "no_adapter_reason": null,
+  "notes": "If the stage count and coefficients were named, the one-step site would be step!(integrator) at methods_PERK3.jl:241 via init at :212 (fixed dt: dtchangeable=true but dtcache=dt, tstops at last(tspan) and 2*last(tspan), so a far end time keeps dt). num_stages=3 would give a fixed SSPRK33-type tableau only through the eigenvalue/optimization constructor (methods_PERK3.jl:48-49), still requiring num_stages=3 to be chosen by us. No adapter written.",
+  "reason": "step needs a method/order the function string does not name: every PairedExplicitRK3 constructor (src/src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:152, :164, :173) takes the number of stages `num_stages` as a positional argument with no default, and additionally needs the free Butcher A-matrix coefficients, either read from a file `a_<num_stages>.txt` under a user-given path (methods_PERK3.jl:82-86) or computed by a stability-polynomial optimization from user-supplied eigenvalues or a semidiscretization's Jacobian (methods_PERK3.jl:27-65). The function string names neither the stage count nor the coefficient set, and the code has no default for either, so building the algorithm object would mean choosing the tableau ourselves.",
+  "schema": "adapters_r5/resolution v1",
+  "status": "NOT REACHED",
+  "step_site": null
+ },
+ "schema": "adapters_r5/output v1"
+}

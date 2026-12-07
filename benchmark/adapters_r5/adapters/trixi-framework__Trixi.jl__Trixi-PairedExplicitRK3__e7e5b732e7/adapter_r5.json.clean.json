@@ -1,0 +1,1820 @@
+{
+  "team": "founders",
+  "worker": "w0869",
+  "staged_at": "2026-12-07T02:11:46Z",
+  "repo_main": "a648003e928439b789d3e79d190b8d0eff4dfb5f",
+  "files": [
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/FUNCTION.txt",
+      "sha256": "e7e5b732e7d699095eaf028452906656d24c56fe6711140ee87c69b9d7f05827"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/MANIFEST.json",
+      "sha256": "f5c027a1587a7cd456e721d69324dc541188720afb8c2395a1c55296c85430ab"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/adapter_template.jl",
+      "sha256": "e03fd1fd263be6f70f8e551e233469b6b0b875ff95c036e6ac09d73bb02dc962"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/pack_output.py",
+      "sha256": "ae1c7a233a7fe16b4f2a3ff9150847df5007e3386fa819e18b125f3fe778f276"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/adapter_template.py",
+      "sha256": "bb25433dfc8aea1f12186e8fee7e57931e7785fa623eed5785e9b49da4dd9637"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/CONTRACT.md",
+      "sha256": "b1878f108e6a82802fdee89f07ab4b14991f11fd7d5608786f47c5d3c84d16f7"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/utils/euler-manufactured.jl",
+      "sha256": "61606d8a59d5da86b29f1fcc9341d248aebc9fd6ec29517e52ee5efa678f8ef9"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/utils/trixi2tec.jl",
+      "sha256": "92d4c10b49e1a5730f9746ff1f41b1930b6009662cd14b6779be530b642b5f4b"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/utils/setup_run_agents.jl",
+      "sha256": "b2d6312c6e6ea27332fbfe87d3d486e12dbf7d140c727d07807d8c877fd66bb8"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/utils/build_sysimage.jl",
+      "sha256": "968250b96905929bf0ee322a488601c6391fb5edb4a0823f22c2b2ac927d2294"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/utils/trixi-format-file.jl",
+      "sha256": "ecc4aac3c500df1d6aa5517d74cbbd3f4c24f9377a11c5ffbdc18b90624494cd"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/utils/trixi-format.jl",
+      "sha256": "5deba74445e7f4776774eede1131cf24c54bf28158bd4e0af9089318d22da4c4"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/utils/add_alloctest.py",
+      "sha256": "2dc19a213da36e74a251ead9ff252adc06ba9950ef6c32f79c1cf8a8be58fe93"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/utils/trixi2txt.jl",
+      "sha256": "5dd897e32d8ad32eed6f0df304bd4e54cc73d45060d1fabe9e0e9ab3e785d9ba"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/utils/precompile_execution_file.jl",
+      "sha256": "c8028303ac0c3d06f57d07fe7c2268b9890809190d0a4506cf07aa737cedf037"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/ext/TrixiSparseConnectivityTracerExt.jl",
+      "sha256": "4b7f7fee246e46779ce6419f961f07d4fdfc3b5bdd7d4795c4017e5506464e85"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/ext/TrixiOrdinaryDiffEqCoreExt.jl",
+      "sha256": "8ad2462c5c3e23ad81aed000af468dfcc34621918663bc9617879d66358f5c50"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/ext/TrixiAMDGPUExt.jl",
+      "sha256": "568404477a28bad9097ef3c24b75f1687b17930172d17b740637983ef0ef6be1"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/ext/TrixiPlotsExt.jl",
+      "sha256": "84af8d5f8428a885ebf1adf5e221375b4717591de5a0669426b6888ed3c5db0a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/ext/TrixiNLsolveExt.jl",
+      "sha256": "b4aa27b55262a13dea38fb78101262654c965863bc486755910b46cb0cad2170"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/ext/TrixiCUDACoreExt.jl",
+      "sha256": "26601b1959f150a84ebbc2dfd618943403faa927e9545a769cff3bd68c8f9a40"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/ext/TrixiConvexECOSExt.jl",
+      "sha256": "bee18f17b5ebaf3afdf011808b9802a8130904cd8774181930704ebfa00715fd"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/ext/TrixiMetalExt.jl",
+      "sha256": "ba5166d7f1b1c76e66c109a8fc93c5ac041de27f7bcd1c0377ea9fe022f07844"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/ext/TrixiMakieExt.jl",
+      "sha256": "81691aaaf65583c3df9f67201ac8125a536ce57d9baace40bb2588619029fa25"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/basic_types.jl",
+      "sha256": "0817fa94373847beb1d9a1464454775fd392fc97db6579416e039554130e3aeb"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/Trixi.jl",
+      "sha256": "0e44f5f4a6b5c9a2f7a9808df4d6b54250fe358c89440da367eb49343cede72d"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/auxiliary/p4est.jl",
+      "sha256": "1e961109b62674481f273a9fcaf862759461d10a1154dc80197a387bd8189ed0"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/auxiliary/precompile.jl",
+      "sha256": "8d12c16691ea8b27bc07a605e0c104e27efb40096a4efa56f58ac5b3fd16e365"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/auxiliary/math.jl",
+      "sha256": "ed9c5a6190244def2c17fd201d985d81b5f470acd0706a71bdc636c53e47cccd"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/auxiliary/special_elixirs.jl",
+      "sha256": "42a5b1775cb057bd182baaebeffc625864250153d32262e208a03a77820f137e"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/auxiliary/containers.jl",
+      "sha256": "d4b756f99213519bb2d47737edf6a866ad74c71fdc4f9561a2babc9adaf3425c"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/auxiliary/vector_of_arrays.jl",
+      "sha256": "8fc54d3664b8e75d1421242cec67b5c12ce91472bcebabd6bf7f810ec6011638"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/auxiliary/auxiliary.jl",
+      "sha256": "d5f7a639e51ac96854d66c36711e5b2b875ca2cbb5daa04790483a9a1b7b832f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/auxiliary/mock_turbo.jl",
+      "sha256": "68876acb31d7d9edf1eef1fa02bc89ea5cbd93bcdbaebd83f3b86d4e370c4867"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/auxiliary/t8code.jl",
+      "sha256": "bc2ec53c367001ff6a6f456d7b937db02071141460a732364cc944dfb0c92ce2"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/auxiliary/mpi.jl",
+      "sha256": "2ca94fc2652763f9d85bdd911819f33bec673b436ce64c9150bcaf337800233d"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/visualization/visualization.jl",
+      "sha256": "00110982e19c45ac27649822342d40190772428c4cb810c18176ee019640c246"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/visualization/recipes_plots.jl",
+      "sha256": "b0f3e225f57f953c228888c08f28f621f470542adb65d8afd855ee50719128dc"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/visualization/utilities_p4est_t8code.jl",
+      "sha256": "e423422dc7d89cdf90e2658c25cbafc0d620d8680b0a5cab8c1baac6150c44b4"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/visualization/types.jl",
+      "sha256": "b903beb4d16c0d0d9131b9c0ae3359b3cbe7aa91d42388f49bf89d2ef9967b33"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/visualization/utilities.jl",
+      "sha256": "e4c10353770a707a95d1b8603437b7515f828c395098658eae68f2731aa6764f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/time_integration/methods_SSP.jl",
+      "sha256": "e3cac48c0c28a3d074e5e6df103af51f1d71e63992daa5ebc93ed6c55d4667c6"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/time_integration/methods_3Sstar.jl",
+      "sha256": "b33de6dae77cbf87a933a54e40fc871251cfd6e754a1c727be5e6018253ee203"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/time_integration/time_integration.jl",
+      "sha256": "fdeef56deca5751d3ed2db1c23824d76b868deb99dd11a5f337d1aae0a9eae8d"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/time_integration/methods_2N.jl",
+      "sha256": "bb4585da7f6f09013422cc9fa35e3356adc4c562bd1daba13331c7c426820851"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/time_integration/relaxation_methods/entropy_relaxation.jl",
+      "sha256": "caff65bc75e9031c349c5cfa86d85bea5e1de677e379dd496eb23547dc0c5979"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+      "sha256": "fd194054d8cb3867156d29d69dad0dbd5008616128cf26aa80cff2aa9cc1cbd0"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/time_integration/relaxation_methods/relaxation_methods.jl",
+      "sha256": "9bc1b87c7d39208dfd60196c252c8c9005cd98c7f837b908074c54c72f631f3f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/time_integration/relaxation_methods/methods_vanderHouwen.jl",
+      "sha256": "7ba0ac91a4815e5d4a39cb00385dbf942d95456690162d34ae4721611dee6292"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+      "sha256": "b4979421868ebd57c3476056f167159ec95cd27a18ed99482e70f1344ba9ca09"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/time_integration/paired_explicit_runge_kutta/polynomial_optimizer.jl",
+      "sha256": "cde8b81c98f65442a04dd4fb643f462f31489ee1d1ccdf6db3a3ab7dd87404eb"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+      "sha256": "3c796c38fd21e82c41de07155ce6ecaf4ec2258df4b470a7d1b6689fc24f1597"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+      "sha256": "7ad1097718f161c6b96614f568a9283ba6069fff2acfa5a68d1b00e38285bac1"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl",
+      "sha256": "d97a6b7fc74610049c088cf93088a6af8a54548559f905faf8458c286df8d7d5"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/semidiscretization/semidiscretization_euler_acoustics.jl",
+      "sha256": "dbb66e17a6d5ed75e01a6b8d18fa5c99542765fdbf17589ac65f0b76e1fbae74"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/semidiscretization/semidiscretization_coupled_p4est.jl",
+      "sha256": "c4b9ddd5f36bbe379b5a72be944af84c0a035007f5f1ed586dad8c20f0864d82"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/semidiscretization/semidiscretization_split.jl",
+      "sha256": "ce692a81df6c0992aa66c959774efb0fb682c7ebf50d918a6569940fad53fb53"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/semidiscretization/semidiscretization.jl",
+      "sha256": "5620b2325d2e357fc2bce2b4221e974a81f17cc9a8e93ca72f16d9ffd2396b4d"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/semidiscretization/semidiscretization_hyperbolic.jl",
+      "sha256": "491d4d4a988ce190131613b6ea967abebab1ab47c09bc59e71d11941d5beadd4"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/semidiscretization/semidiscretization_coupled.jl",
+      "sha256": "65e6d1aa55018f64bee5c106f2d612d56ae86020659b627f5e816904cbea188a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/semidiscretization/semidiscretization_parabolic.jl",
+      "sha256": "ca464848d6bbe4deea9318c47e9432f2939ea7fa82489211535a86fccfa810a4"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/semidiscretization/semidiscretization_hyperbolic_parabolic.jl",
+      "sha256": "417ed8e0ef641ae67a25085d1ff4133b04e35ab4bcf5d05b162201a5b1f58e91"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/semidiscretization/semidiscretization_euler_gravity.jl",
+      "sha256": "75f22a9e354e70e00d9424d99b646b790eb9a1e8ed08cebf45a7641bbe57606d"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/linear_diffusion_equation_1d.jl",
+      "sha256": "36d769ab56b75f7c1280148d83d03ec763998ff43af487fb1a622fd2a748303c"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/nonideal_compressible_euler_2d.jl",
+      "sha256": "f4efb67f99de1207bb89303a336795353e3cc875b6a82104cd0838df635d37b6"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/ideal_glm_mhd_multicomponent_1d.jl",
+      "sha256": "46cb3cc3a56fae4a43ae3ca3ef878502f3be4e7e4d2006fd5a8b828934295e93"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/linearized_euler_1d.jl",
+      "sha256": "8b22b1d4035e62bf2a4c09f099dd0ac911036e83d0ec7b79b81a52f098b3baf3"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/equations_parabolic.jl",
+      "sha256": "463e924bbe7cdb68866ff0c3e32eebd05171766a84eef7a1df99f235dda09f82"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/ideal_glm_mhd_1d.jl",
+      "sha256": "76d7bcea3a0e8955d54230b5e00d06c17d9426f251a56226562860e41ffbeee5"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/equation_of_state_helmholtz_ideal_gas.jl",
+      "sha256": "fa88e47d333f5c6c2d7c8c00aaa2ff70ee40c11a3176530af52b33b60126cdb9"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/hyperbolic_diffusion_3d.jl",
+      "sha256": "e4ce37db89cc148a20565b480f5076051148ad43484b842ea7f586cd166a8539"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/equation_of_state_peng_robinson.jl",
+      "sha256": "cc5dafa781923cb51bd1d8ff77025ff34f3779b8ad9587411c54f8d297957f81"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/passive_tracers.jl",
+      "sha256": "f367d2b6cd36a6eab962ae7e1f25534cc4ac8697def5a9da14c6b46a801dfbae"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/acoustic_perturbation_2d.jl",
+      "sha256": "fe39b57a83fa17e1b870013340822c36db892108c2c7fdeed4865fbb9824afca"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/equation_of_state_thermally_perfect_gas.jl",
+      "sha256": "ddb261e83bcd26dfcfa035133d46b2c7ab6b12efb788f6c9e1b269608b1e01f1"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/ideal_glm_mhd_3d.jl",
+      "sha256": "123ad2139a1102ec0606a58caaea9b617e181c10191e81e0b6d88f2b9b8629c9"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/lattice_boltzmann_3d.jl",
+      "sha256": "56b8e3063c1e6498c7a04b9537cda7c788fc629fab2ff0af5c39580dea89c6c4"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/equation_of_state_ideal_gas.jl",
+      "sha256": "9ad4829f3cd59be85b19885aa7ada9450668d69ab32da3a7a455b53f76f3e800"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/compressible_euler_quasi_1d.jl",
+      "sha256": "36d601bfe4b604c7b830259a79fb6f05dca335c91ab91a84619ea38ab9050f9a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/visco_resistive_mhd_2d.jl",
+      "sha256": "41350261702495f6488b154180175c8ecf042363474d4a81dbf874328acfa410"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/compressible_navier_stokes_2d.jl",
+      "sha256": "2a2ba2692f334c104f56034a46b6f452e13986f6df0573da66e3997c55a55619"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/ideal_glm_mhd_multiion.jl",
+      "sha256": "b0916e82319062b57245daaf29d00570075322a7964b103e9162b35cabe0f14a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/compressible_euler_multicomponent_1d.jl",
+      "sha256": "c90dd809171f486b910fc31ff7a5e461d858db53ef0438b6c04889aafbe80684"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/linear_elasticity_1d.jl",
+      "sha256": "d316f4bfaaf92bbb103dd6672b7fffe79048b8930394c38bbd961b93da8ecb18"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/nonconservative_linear_scalar_advection_3d.jl",
+      "sha256": "6d13a9dad7124d6eefb759f1d407a73dbafcc0ecb4861931b8a7dea3e2af4c45"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/conservative_linear_scalar_advection_2d.jl",
+      "sha256": "cfd35fac5270713f3205465e66f45a4847493c371bcaf762bc2e4d58698278de"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/hyperbolic_diffusion_1d.jl",
+      "sha256": "4dbbfd62af772b79087d35834111faf252d081534169556cccb05fe8c348fbbb"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/nonideal_compressible_euler_1d.jl",
+      "sha256": "a85aa7b0dd7a489e7efffa9d0521d112b2a973903b34bb1ee3ed8d4d5e623351"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/compressible_euler_3d.jl",
+      "sha256": "cdcc794c3e67e315d771879d7c7800756ccd4d499f0f1961642af1a33e1b1c27"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/numerical_fluxes.jl",
+      "sha256": "4b5c30b86ff175882cab12a61f081e56bd0cf015fed6f38a3f5be7e6cfa4c509"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/compressible_euler_1d.jl",
+      "sha256": "2c49c076da738e331b8fa4616ef4939f54ebff213561140bc2cb555f65f17b0d"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/laplace_diffusion_entropy_variables_1d.jl",
+      "sha256": "4f5dfa406a161f179db606ad49c130b0667a9e6253e3a3c889f5e5082b460c1a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/nonconservative_linear_scalar_advection_2d.jl",
+      "sha256": "26c12859da3575050d98dde7edff6a244bab6dda344a3e98a1b6d6d9c66f9d04"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/laplace_diffusion_entropy_variables.jl",
+      "sha256": "2b4477d83b9c642b1b1734bae058989760ee1e95560b9038a1847aa58573faf8"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/compressible_euler_2d.jl",
+      "sha256": "f430d9e8de7a59fd33a25a8acdec26be0efb1f788c42a523cb3c4049dbbcb611"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/equations.jl",
+      "sha256": "724a08b35b1169f4776384a1d86e6732876daa4f4e2dfecfb7a705ae3fec8ec8"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/inviscid_burgers_1d.jl",
+      "sha256": "0d27da2ecaadf8c7802873b77ddec0c100379f55447985f7f3a418b1f8edc710"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/ideal_glm_mhd_2d.jl",
+      "sha256": "0a0e8b816d29126a746dc654dff5a7bae687694db20b3dff4ea27da07bf0d183"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/ideal_glm_mhd_multiion_3d.jl",
+      "sha256": "c2d1e179df919c012cb6e7b46c8a2b94fafa221f0bf2f921407ba0a927ac982e"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/compressible_navier_stokes.jl",
+      "sha256": "c105a7c8b1ddf55773a28a28f1a2c3fb3ce13a3047cbbb08f0efdda2afd23820"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/laplace_diffusion_2d.jl",
+      "sha256": "1b4bebc44ca41570664882ef87ecf252bd3e600e84248c71ccf60a479fc70f91"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/laplace_diffusion.jl",
+      "sha256": "637da80565a0afbf5dd3eaa0d038502f7b8770de11eb5f3de0989e07ca290ee5"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/compressible_navier_stokes_3d.jl",
+      "sha256": "9917afc03f2ee29f78031d9819ddc190bf61aaed16d909c72746287ca8d83bd1"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/linear_diffusion_equation_2d.jl",
+      "sha256": "6efe324683c204498a2c2b26dc4b5f39e1eea27a485eb0873ba367ca41d2f6fb"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/equations_of_state.jl",
+      "sha256": "790b63fda6236e8d342a6dfe62b8ef24d9219ba273c7ad7e7a442a9b54b023fb"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/compressible_euler_multicomponent_2d.jl",
+      "sha256": "dddb34cf24eeb05b526622827d5b7ba5269a13abc9f9f95201ec76b24c834092"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/laplace_diffusion_entropy_variables_3d.jl",
+      "sha256": "c78feec9bee6d7bafd4ee7626fd8557ccae85d3c46ec6bf87739078a3716a639"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/laplace_diffusion_3d.jl",
+      "sha256": "a676a5924c4bd4f3ed0177c7c15fdccb51a8d3e5f26472370e1b3c88ad5d2a5b"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/equations_of_state_helmholtz.jl",
+      "sha256": "7f8e2e0e46ad756c4d0d2e104923421c517b14790d9de0931f512509d330450f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/compressible_navier_stokes_1d.jl",
+      "sha256": "d3f038594d0f106f3a22ad025c69c39092a82b63ca141305ea1196e44203dd2f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/ideal_glm_mhd_multicomponent_2d.jl",
+      "sha256": "66d63a9736d7d649b193dafc94ca055dbbce22a99aa5de8468249cbc60d85043"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/traffic_flow_lwr_1d.jl",
+      "sha256": "e63149edd87647cf894c12976f92f402d4683b2178bc8ed184a35c7e3ec0da78"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/conservative_linear_scalar_advection_3d.jl",
+      "sha256": "bc31d244ebdf4cc28311b87489cd64bcaa2d9d2727d69d8debf93bab235c8e32"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/linear_scalar_advection_3d.jl",
+      "sha256": "018f96b930bab59ac21db87f1058e44565c1500567331f360699e2caf4cd66f6"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/maxwell_1d.jl",
+      "sha256": "f3e218da13d13314ea5b2d7c13695e68a266c989dcf7e1e9ec2ba591481a9435"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/linearized_euler_3d.jl",
+      "sha256": "5086b6216de8f7416a171bdc4b03dc23ffba5e1d6b634052b25d8c4f03c34c8f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/nonideal_compressible_euler.jl",
+      "sha256": "868277239a2f7aab687238d55ad5cb57896146803ec22e7045a0e0d4c21b8bec"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/linearized_euler_2d.jl",
+      "sha256": "864b1176efee83701ed1c2271229f90e407610a17bf16078c95ddd15f63f393b"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/laplace_diffusion_1d.jl",
+      "sha256": "aadeabe801fecb9538abd2c32c03eb06a606547bfacc557a99873b600d5dd8c8"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/equation_of_state_vdw.jl",
+      "sha256": "e3cd24e7650b2a4e28506ac397fb3e956982f1cc78594b8e3ecb1280218862d0"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/linear_scalar_advection_2d.jl",
+      "sha256": "a6c19b4f6a064d3f0ffa9da61edfa947b549c939238bf19decb80dc6cb229c6f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/lattice_boltzmann_2d.jl",
+      "sha256": "76cf57bb01a4e77debfe1976cc6593e9576dcad30e4cbbd151c1e7c56dc4dfeb"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/linear_scalar_advection_1d.jl",
+      "sha256": "f1f67abe1704f79ce7135509f162ae39ea04048c21d8551683cec8e4bb19fdb6"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/laplace_diffusion_entropy_variables_2d.jl",
+      "sha256": "7e8e5842336454ac3e873002792d270fae7b66900e3cfba39536a06c51d21285"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/hyperbolic_diffusion_2d.jl",
+      "sha256": "2854c4d4eb240caf6be0470a176a7ede5a3d20c8452da3fef4b136feb8f17151"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/polytropic_euler_2d.jl",
+      "sha256": "2369bbddefa305ce4362c79426aa28a8ce813cfbb9f75c7e42727d1ef9a616f7"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/ideal_glm_mhd_multiion_2d.jl",
+      "sha256": "32ae267ae16d676c31eafaa46ce114d7d243536b3071ab61b88a7b6714d74d7f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/equations/linear_diffusion_equation.jl",
+      "sha256": "bb8d69b4ec89ffbfda5e4fb007238fb3b5aabd7cd6bd932e1c12405edf57afe3"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/postprocessing/spectral_analysis_3d.jl",
+      "sha256": "87e93b2e2f6cfe59c25129aaaf8d2603ffc497fec5c94fbefb48a17368fc3b56"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/postprocessing/spectral_analysis.jl",
+      "sha256": "7afb95be86912952510ce67c21f8c321f252827cd53f1045743700ab9f93080f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/postprocessing/spectral_analysis_2d.jl",
+      "sha256": "a0753d08c7346fc541dacd511234057d973699c5251ca2db6a227a2c228f2b31"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/p4est_mesh_view.jl",
+      "sha256": "b41e78368dca93f9e5292c077521553e1859ae86e390c6d11b2be231f78d8e0a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/abstract_tree.jl",
+      "sha256": "5db78d67272a9f774c34c35c027200b51886be36cd96e8f9dc66f09421f3b617"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/unstructured_mesh.jl",
+      "sha256": "cec02070949ef362189e48c00a793f54ac9a817098c7b957dceddc1195fab512"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/serial_tree.jl",
+      "sha256": "e41c4489a16406f2f7ad35ea90b313eda36b6133611bb00eb8a6d2a3e26cb20f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/meshes.jl",
+      "sha256": "249a10c19cd3ec3a36660430142fb23292e861b467f52768a6198473c87ce5f3"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/mesh_io.jl",
+      "sha256": "2a8d8b1b532d81a436984d607ddcf73ed1f89f378d6aa7a3d093096971a69f50"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/dgmulti_meshes.jl",
+      "sha256": "8b289eca2f9b1ca5e119a33bc5ea570180c3cdded8fcffa3ddc01ef342bbdb3a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/parallel_tree.jl",
+      "sha256": "ddf7eb7046e7390c6818a071ebb91295e6a23f0b58c6a6103340e5353b6f392f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/face_interpolant.jl",
+      "sha256": "ef0d135d23d082d0453be2178dc32696fe104ea81037bf4420c0819ad02d24ec"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/tree_mesh.jl",
+      "sha256": "4bf33aa13ee408ec8003c934e8b0e3e3fe76d4152f4d7680a04a98d481dadb33"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/structured_mesh.jl",
+      "sha256": "3b2e7e6481621a1252afede0dcda79fe9c33c971208e705c3fe8a2aff837152a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/surface_interpolant.jl",
+      "sha256": "305d8a2e4b2cb8d326afcf25f1b53ad4cb6f2ef6e242db3c51ac9ae2b107a289"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/t8code_mesh.jl",
+      "sha256": "23360a1a62d5d9f5776c691ad0bb498774439c67c9b0cd97965647971d7816ac"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/structured_mesh_view.jl",
+      "sha256": "bddaa61fec0421989937a9e4b3cddca3469bcbe08a4868f3fab5bb2a9a694e85"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/transfinite_mappings_3d.jl",
+      "sha256": "954dd529410db77b04fae458d2bf5c7982a8d5e40630e237c3aaea507ecf3b38"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/parallel_tree_mesh.jl",
+      "sha256": "53b2ce88c88f70e11b1a6c130a3e31b498af34434c090dca4306552f11de3214"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/meshes/p4est_mesh.jl",
+      "sha256": "32bd43c9792728cc5357d5f9014e3da30498bb46f0e13ab4a7f326af3bc7ab4e"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/solvers.jl",
+      "sha256": "e08630118a1e6e623ad69aefff03bb080429fee3a2ecc43ad1aba33cd3d3c41e"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dg.jl",
+      "sha256": "49602b87e4929e1417558ecfff16b5d62de0c223545da9df8c5db9b25ca9e709"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/solvers_parabolic.jl",
+      "sha256": "4b0902992ba05339346903a7f2f8013c320ec5347ad4b58d69ba9d0b7358ee32"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dg_gpu.jl",
+      "sha256": "fda9f81be9142bea0ddd6c68ec01ee2ff92b447c630305b08277ae7ab19ba922"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem/indicators.jl",
+      "sha256": "238cf1d20915dd7abc6171ee4d9953018bda9e8eb035f0a2eac081acc969c3cb"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem/utils_u_mean.jl",
+      "sha256": "63cb1f143851ba4cf73eda6570a29d44e1957bd5aa739167f85e49508ca7e187"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem/calc_volume_integral.jl",
+      "sha256": "11cbd7db5d921728cab88926d044a403c9728a374e210ba4828d048ab46bb7cd"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem/basis_gauss_legendre.jl",
+      "sha256": "2a8bda0afab62b84514428ba3d63287f2844b7c1a76c2d519932460da27bf371"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem/containers_aux.jl",
+      "sha256": "c03500af4d12834471dd2687c1725d80a69b3a034b4ae58e17bb7f34a6f72ccf"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem/interpolation.jl",
+      "sha256": "82232c9863c150181c21653d20cf2a8cca588e710956c36880c9e8a81158c385"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem/special_volume_integrals.jl",
+      "sha256": "40d43c30f2cd555c8421d0990cf2d11e9a1272649b58a81293a578316be4b034"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem/containers.jl",
+      "sha256": "2a0053fb9b130714b2c16df2969b956b5d7f7b5b425a4a4506c8e30789c0e7ea"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem/dgsem.jl",
+      "sha256": "5df87d9284ea348f76bf713cdf07633efcc12243d70d65be3d49fb043ac1eade"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem/l2projection.jl",
+      "sha256": "80d9602eb6c3f815a6068e2442bf560f69c19876e52e8311917cc11396a422db"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem/basis_lobatto_legendre.jl",
+      "sha256": "31738433eae7282b6632956e09c4a14128ae26e52cd698bece9847d5899c835b"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgmulti/flux_differencing_gauss_sbp.jl",
+      "sha256": "fe615db7c156c96f83116ddded3aef3cc8e6661e0ce7679a27520278a184bbc4"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgmulti/dg.jl",
+      "sha256": "ae29eb822830f933aa1633be0c75a17d35f66bc783a66818c868f8a4b50bc1bb"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgmulti/utils_u_mean.jl",
+      "sha256": "f48c95ae3863854e79760f47848e1d32588de300b278b0a8b1325804415a311e"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgmulti/dg_parabolic.jl",
+      "sha256": "fd6ae6babebdccd4e24a9aba56b5cb193e1d984b8db9c1dbdb057273712324b1"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgmulti/sbp.jl",
+      "sha256": "4480f2282414c67ab7a7d39c28137a39ee5d95197962fee8100a353d729ddc80"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgmulti/flux_differencing_compressible_euler.jl",
+      "sha256": "9cbeb6fd1dcc9fc26e86ced685bfbdcf1df52ed2998222c4e45948e2f1a85dda"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgmulti/types.jl",
+      "sha256": "b6f6d9e9a40d9895c548d730402cf75d1f0fe5194c7767ce302aeebb9357b571"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgmulti/shock_capturing.jl",
+      "sha256": "23483461cc9bd32d29caffef662b681b5fcdd16e1a393c17aae08b221fbab1b6"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgmulti/volume_integral_low_order.jl",
+      "sha256": "60912a04cd17b70ce38924faa04c03cdee6c6751305fcd8321d902511a7682ee"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgmulti/volume_integral_adaptive.jl",
+      "sha256": "346289bdc6486a4147ca3e758fc5a72898d5ef40d45a5071127e1f1b7d5d955a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgmulti/flux_differencing.jl",
+      "sha256": "989315c876a35f82743d846c523d2c89f98bf42dbd423129eb868c35ec25974c"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgmulti/dgmulti.jl",
+      "sha256": "c76f51c6ebf241c91af68842acc5b8ef52a6d9ef766f22d16c7012fea852b49e"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_t8code/dg.jl",
+      "sha256": "96e346ee66522ca16832b4091ad08944047826a9cd1d817e26e36dc2d5e7a2e5"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_t8code/containers_3d.jl",
+      "sha256": "6c259b00b0ca3c77f0864dca082e8bca79919ad1cf50416a8f4e2e89ffa3e78b"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_t8code/containers.jl",
+      "sha256": "af39b5543007c0dc697767b2678bcfc1d2756bf48b50b086dc02802ad860bdc1"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_t8code/dg_parallel.jl",
+      "sha256": "149704ea8a0604dab322306e4beb0309338fba63bed6439a2d139ee99e647ce7"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_t8code/containers_2d.jl",
+      "sha256": "9079b3650611ba0d5700bda57f999473739fe747a3f3f0d64f3e3f371d182842"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_t8code/containers_parallel.jl",
+      "sha256": "2bebdd2cbe1a2c0545cf52ef32a9de4f5366a244448731063055ac0e60ca7fe3"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/dg.jl",
+      "sha256": "98f8a0f3fd597fde9c927ee0e37f887bc3969b94dda2944aa42cb5573a95c4d4"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/containers_1d.jl",
+      "sha256": "7853ce146081a57a7f5833315e44ddfb33d810a465b37de92e1df5c2f8fcc434"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/dg_1d.jl",
+      "sha256": "b08e173a08148788a2ce8efaf99448ccc7d8f33d1b2c3b616f7a68738c477a84"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/containers_3d.jl",
+      "sha256": "af81a37897b5ca3967ff6fecb5c0c6c69581b09f7006b82fa720607f227e76e4"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/containers.jl",
+      "sha256": "0f87ef2984d9df6687428f39dbc3696a9cc53017e3e764dde2223def4cd15d26"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/dg_3d_turbo.jl",
+      "sha256": "d18407fba40c3b82cebaa386f0d02f84b823261cefaa87ba0f7518ef4a60beac"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/dg_2d_subcell_limiters.jl",
+      "sha256": "186509b389dc7ab2764768d1e11ba63c68a83d1740bdea04d43abe836cadbb64"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/dg_3d.jl",
+      "sha256": "3b512645cf4e1355ca7dc5b3e9059fdd15d6a3faeaa2b2b8b27fa90af4d79d84"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/dg_2d.jl",
+      "sha256": "fb51dd7f564be4f2de2a5dc6757d7c4e8ae9eec9a6900975a725c600bf6f13a1"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/indicators_1d.jl",
+      "sha256": "f7fd4b03677dc11acb885c6d6a781eae7b17973e17c43cb054011014ddb00d09"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/subcell_limiters_2d.jl",
+      "sha256": "8481296867a5eca9e049d6b8a724fdf1bb9d6ee43a912f4c7ef7b5a3c0c0cd31"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/dg_3d_compressible_euler.jl",
+      "sha256": "cb65643379342758c52b574b4ddaa944d077d50c6c2280509bf73f5c2762dde4"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/containers_2d.jl",
+      "sha256": "24b21332d423010954eb7c74ac949c4ed97f62dce4307679a22b0cb974047ec4"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/indicators_3d.jl",
+      "sha256": "4b17b2d920e5b5a819255ae1da6931e91fda7e4e9101b6bd31c61d9fa2fef0ba"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/indicators_2d.jl",
+      "sha256": "d525e76169a0d85f99ba9eb93c29a8b886084a87b2f5523de08a6847571d3b29"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_structured/dg_2d_compressible_euler.jl",
+      "sha256": "2178e3377c1ad624753ded4de608ee75ccbe9e11d40d5873b4ab32516e01a241"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/fdsbp_tree/fdsbp.jl",
+      "sha256": "137e5745445164bc9f544e38abefa93b88156ff2c9c8cf7df6d15b2a33bb39f5"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/fdsbp_tree/fdsbp_3d.jl",
+      "sha256": "97656a2b557bfab69bbfee43ab995e2f154f278d513d1deeb391a0f1e6ab6809"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/fdsbp_tree/fdsbp_2d.jl",
+      "sha256": "8dce2db72a8bdcba829ec9769bfc4cf6a9ccd5d4359439e9967c90a147313c70"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/fdsbp_tree/fdsbp_1d.jl",
+      "sha256": "f236cdc073c8b0578cf41d84b4eede7f79adbe9bc064714c4d1e4f50df428c6c"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/fdsbp_unstructured/fdsbp.jl",
+      "sha256": "1732bb1b4570867429ee42ef4338f1276326b593190f902f83f44ae99336769d"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/fdsbp_unstructured/fdsbp_2d.jl",
+      "sha256": "68aebb0758f7f514f623acd31307097fa7dbd8eaad5e1cb7667a7aff83003cb5"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/fdsbp_unstructured/containers_2d.jl",
+      "sha256": "887da4acd429a8190957fda8f1e841ace523c4a49e78da12f2e34217a5ec7e31"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_2d_parabolic_parallel.jl",
+      "sha256": "c8a40c0c1b8e31b50d266d77ba54db1008fb5b8299e76d1094fb2f3163a3f2b8"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg.jl",
+      "sha256": "6bc1957cf75189f2540408a5a6a415f97a33afb4c9689167a65dee92bbcf012c"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_3d_parabolic_parallel.jl",
+      "sha256": "7a4f39b5601ac61c5f2bdaece1ddfd2e4f7aecfb0e6510b8565e2d9e0828a19e"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/containers_parallel_2d.jl",
+      "sha256": "efdce6a03f89788468231a26c7cfb6de525b115c738bdc2f7036f96163ba2e21"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_parallel_gpu.jl",
+      "sha256": "712ccefb31f28da1fb2e46f24a11b56359a571741cab79b3c610a8b2ab88a7e0"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_2d_parabolic.jl",
+      "sha256": "a31e74d99492966540965530ccbf80ba64d8eea6aa8636ffa6dd4cd5e73bbb99"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_2d_parallel.jl",
+      "sha256": "7cec188a4f8d15de0083c8bd1fbbf74dce8a70df6e8663c42a55f27924ba18e2"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/containers_parallel_3d.jl",
+      "sha256": "9f8592a4fe72613db5b414866fdabaa9a62aad667a54a2499315ec4b7c9c5632"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_3d_gpu.jl",
+      "sha256": "af6f70d2dd2a83e9a8af9e550ed28e1ef0dfbe97e120d97342e2421ef83c1b25"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_3d_parallel.jl",
+      "sha256": "85786a8f8e1fba65bf8756d7803847787da8ab61cc0d2c13e64e4136af23bc89"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_3d_parabolic_gpu.jl",
+      "sha256": "05227f7e610086a7efa1bbc11e15d4fa41c74958e5f513c1986d793ce266e48f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_3d_parallel_gpu.jl",
+      "sha256": "c55a4ef38e3bdf0b82be0ecbe7d6c4e410a254cc1a6909fbc183e47da1fa8998"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_2d_parabolic_gpu.jl",
+      "sha256": "30eb463c64b138d98da9632a90f3f0b26205debf66fc54f36039c11ed324b481"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/containers_3d.jl",
+      "sha256": "5221d67f6b141db7c9bccca986a726fcdeb284d7d119f18fb35f920d1e82b58e"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/containers.jl",
+      "sha256": "2d16235b19699e6bb78e231e1a9a843404b292e77337c2a32561ed982940422a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_2d_gpu.jl",
+      "sha256": "29089491f36e033609e9cd506bd796120dab7ac642eec30b45b98f6bd6c22cc8"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_3d.jl",
+      "sha256": "e86eda02de57854cbbb7857da4b0ca36203fdc94e1345c2816b04c569ee753c5"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/subcell_limiters_3d.jl",
+      "sha256": "e08a23b2c83e3baf46c4c124142b6d8d8074458583530396d285e354fe0f7a86"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_2d.jl",
+      "sha256": "bec84d2e634bc9ce0d001542b248f6fd2511aa8ab4ea0bc172ce4609e3f4ac26"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_parallel.jl",
+      "sha256": "ae290bb128cbe1bc9b5a2f283d0da592d2a9b340120fa7cebd58044d6c058ee6"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/subcell_limiters_2d.jl",
+      "sha256": "f578ecf2155e7b37bee08f8af1932cb48b10b094891a8a427cc0fc21918ba3ee"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/containers_2d.jl",
+      "sha256": "69d6f318715b5ae04cec557138999309b012b98222a36fa74674dab016fff74e"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/subcell_limiters.jl",
+      "sha256": "11a6b1bd7852ab40ebdc36064a8fe1a8f3e41fdc6a5b239f182adebe8916bed1"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_3d_subcell_limiters.jl",
+      "sha256": "e544549cd617e905ab0995d0427cfe36779b827612a97a14433b2a29cedd1bae"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_2d_parallel_gpu.jl",
+      "sha256": "05e8f2586c5ed8b5f112393b6244b5b88a2ac9d1b06593ce06079a6a08ff7bed"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/dg_3d_parabolic.jl",
+      "sha256": "d7cd911dfec5c8c1bdfdd0a910ab73ed81deefd2b857ef6231d34a234a3720ea"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_p4est/containers_parallel.jl",
+      "sha256": "6c688e466c52223833f12e2636ae6495ad3909108f23f5db7eb2601731aff371"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_unstructured/dg.jl",
+      "sha256": "6bd7f9173e5e590c8e0e4fc8d3917750b0462ecea345c3c91bc0680b8a694eec"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_unstructured/mappings_geometry_straight_2d.jl",
+      "sha256": "7536b45047ad9821a7512addcb34df855c093d6bc9ad39762b79ef336549468a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_unstructured/unstructured_sorted_boundary_types.jl",
+      "sha256": "45e73100adb456444aa9e5ebfd687a9f029df4744f866ebe722a937d31cd8daf"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_unstructured/dg_2d.jl",
+      "sha256": "011fec766928df01047d36e3eb643d51256a0feb2835a8a6ef638c629a876ce8"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_unstructured/containers_2d.jl",
+      "sha256": "7c28f8e999343118db601478e97d272907389ef82b19f48bf1813f514a5aee42"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_unstructured/indicators_2d.jl",
+      "sha256": "82d2a3f583b848d333a34e92b3c1fb62a3af5ea4de66fa8761e1e516a861946e"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_unstructured/mappings_geometry_curved_2d.jl",
+      "sha256": "8d1babd64043d84c583a3d94bc413c534d37ff7a4f8ea0e1435039b40aeb1516"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/dg.jl",
+      "sha256": "9e69e4eb67af7fa9ee5d2ddef9aa3eb9564a068df47dc8600b96a1961a7b9977"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/container_parabolic_1d.jl",
+      "sha256": "5d9adf6ed5e1efafce43e60099195fd4de436d5799cbcb15e69c578cfb71984b"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/containers_1d.jl",
+      "sha256": "4d4b68daa1eda185bf35c4afe687fc84b7db4e56c5f3e86f7321ea6b1c7fd1a8"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/containers_parabolic.jl",
+      "sha256": "33228fb998c69b36cf97b494b3c2011dda8133789c70eca94706459873e4dac4"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/subcell_finite_volume_O2.jl",
+      "sha256": "b47d9fcc1aff812ea33a90678c5029128193de9dd1e3c063b91dd5c4d7f3ea79"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/container_parabolic_2d.jl",
+      "sha256": "017d1d030e7439b7f6956bebd641f0ef898a866166208a4e862a8d5db9e9e0d2"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/dg_2d_parabolic.jl",
+      "sha256": "1012a43c1f8d569741f70694a5235d04dbf34267aa164d676ab8de8666aa0d1c"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/dg_2d_parallel.jl",
+      "sha256": "27249e00e2dddca00208bd174492ff8f3e92c9bfa84dc424577154d2e0703965"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/dg_1d.jl",
+      "sha256": "33eab477b540d175b3e66374785be91913e211999be6435129c711d16840d588"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/containers_3d.jl",
+      "sha256": "713e02f4a1da18b39002478e960434c0922c5bd70d1bdc93874710aa93e127ba"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/dg_1d_parabolic.jl",
+      "sha256": "01c48ae0cf511417ae346fee3ea2904337b212beb0b650bac634fdf8b07da524"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/containers.jl",
+      "sha256": "177b7e5ae8674f5106a423c4ab8cafd7aa1fb7efdf3e307ea4147e52f76c044a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/container_parabolic_3d.jl",
+      "sha256": "c655ff54554c5571f44172c888306d9cc8951cd9fd3f7cbfba36a8193d2eebd9"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/dg_2d_subcell_limiters.jl",
+      "sha256": "216077553bde157248ab9d9cdd4f4e48572bac4305310c88d051eac52490f3f0"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/dg_3d.jl",
+      "sha256": "e91ff1de06aeea80fa721d0a0838a6a0ec0b3b21d39599e0013f5dbd893d6f03"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/subcell_limiters_3d.jl",
+      "sha256": "2f94ce692f50da0c19dcfed4c33b6b0e502b144ae91223d08262d0e0f754903c"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/dg_2d.jl",
+      "sha256": "3df259f4241c5e068fcb262169b098db59c0bd538108b3c96dc39281cfa91231"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/dg_parallel.jl",
+      "sha256": "c5d6d455e9a6eeb12bf3638932251c311912123921693ef0f810e83d41b80d33"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/indicators_1d.jl",
+      "sha256": "9c6049ab25152d372db1d5726f426918186e4cbc1ae86561273e55c5ca484e8c"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/subcell_limiters_2d.jl",
+      "sha256": "2e1f35fbbe9a3d205e715e7d7ad2eb88601a726ef1e8659f11bb77eea0a8148a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/dg_3d_compressible_euler.jl",
+      "sha256": "e9366a4370f2d81017b61d4c8deaa29f8616f8391e024a1b71dbb2411efd92a3"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/containers_2d.jl",
+      "sha256": "c33f34b982476bc84b3e3452f155c071b8f0e0305544993292f78318f7dfa769"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/indicators_3d.jl",
+      "sha256": "3e0987453df64b927a7a291f7f4f4df9f4d4834df552f9c360643192f1ebc40b"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/subcell_limiters.jl",
+      "sha256": "20d3040b9bea4fa05908ee77ecc2f83798eed14da705b977238a7a18930c0880"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/indicators_2d.jl",
+      "sha256": "bfcc6bf24685c0d8e03d36f5b71596dbb47bd94727d03fc36149c204a525bde8"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/dg_3d_subcell_limiters.jl",
+      "sha256": "65fc5592877698e16af8d89ce7c7b47411f7e2b79542882a870aab02d21e4e57"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/dg_3d_parabolic.jl",
+      "sha256": "8570621fba4cd31ec140ea904b030f909502933fb51ff19485c49ebabcc97ab7"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/dgsem_tree/dg_2d_compressible_euler.jl",
+      "sha256": "685981058560b54a2da232117c7c084f2cf47a7871b95349f359ee0bf500f5f4"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/blockfv/blockfv.jl",
+      "sha256": "1e4a3e7fbdb07f984db53b181157885faf995d2522a40c2026ac23f23543c0a9"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/blockfv/containers_1d.jl",
+      "sha256": "61d3e4c445173a4c487618188bc1ff8ce00b4683752a2f143fbc76e92f699956"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/blockfv/blockfv_1d.jl",
+      "sha256": "9ce65c9e6ab1616329dd437bff4f8f49ebf600884a4a0169ae825e138cca993f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/blockfv/blockfv_p4est_2d.jl",
+      "sha256": "2917e5b867a241b0818f854c1ef2a672e4cfb8427bf2fb7c140e44e11aa84ec4"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/blockfv/blockfv_2d.jl",
+      "sha256": "7cce706c5745e10639b9bb7fb9c4c2400ec550d78a658c9dcb0a61561f63e891"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/solvers/blockfv/containers_2d.jl",
+      "sha256": "e223ccf62d120b750312f6731a903de7bba3578de80c6f6b0e7343f04cbc5916"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/euler_acoustics_coupling.jl",
+      "sha256": "840bff6f5561fe4e7e01efd7a5449f6a7b7975c94fc3e2712e3276498898c005"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/analysis_dgmulti.jl",
+      "sha256": "02060952fe4fb035931d5f1d03e221a8b25aa1bb65da5c5df9544349613802e7"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/save_restart_dg.jl",
+      "sha256": "353f14d2d5f4610ab3026f67b82d51799a22543efaa0e44910703a55abbbe157"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/stepsize.jl",
+      "sha256": "73bef54357afdeab7ad4f087bfddef7aef79103e525b12492815fbac5245f066"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/euler_acoustics_coupling_dg2d.jl",
+      "sha256": "f8499a46184cd999ff758d5f72c09143d123d4f4fa6dd7b8bf0ef7742e05c86a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/amr.jl",
+      "sha256": "ba686196e985152a23634913e8716c57a657974d669f4fbc4ae17b292860956b"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/summary.jl",
+      "sha256": "bd042c1f6417bd00ec75d22ad3d40dd9c706e960cb1847acd3a31707bcf00c0a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/amr_dg3d.jl",
+      "sha256": "7393d123eb0ed7375ea25bd56027deb49f9895db7431b40a06987dd22b2b247d"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/save_solution.jl",
+      "sha256": "d49b72ad0271e0845a2e6bca33dbd735cf1668ae4847a715248c3be9a9ee6d3f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/visualization.jl",
+      "sha256": "c2be663fa21174656dcb1b8c4cb821548df5bfea339d1b72ef826f2970bf5095"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/amr_dg1d.jl",
+      "sha256": "42b699dfbb8b28f4a9593f0b7919b47cd37ca92761381810d3257f4ac0f767e6"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/save_solution_dg.jl",
+      "sha256": "e574b33d09f06e59cae3112e9878e745a77f70a3e44e25d1c2772ac1009c1501"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/steady_state_dg2d.jl",
+      "sha256": "93925dafa88beadcba5f2e0dae4d924ed204aab55fc676e645c946af00d76188"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/averaging_dg.jl",
+      "sha256": "0baef82d315e417e317cd19f92934c22750588b825f0f694d3a4537611152955"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/averaging.jl",
+      "sha256": "6da496e81f3d67cebe2f771390931ee5fccb28991b7068a8d6cd530e4ae27411"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/time_series_dg_unstructured.jl",
+      "sha256": "0f651c3187338de1ec58850c7592a373a86029631460de374e5685a25fd2e936"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/analysis_blockfv_1d.jl",
+      "sha256": "caac20e67cb8ccca074304b58d08c7208b5f1a227019d9327366dde0d4ab08f3"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/analysis_dg3d_parallel.jl",
+      "sha256": "2b711193acf0041a77c40e7f855ed5350724b551c93b1b1fedf9da6e91c297ae"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/alive.jl",
+      "sha256": "31a9f8435ff3d617941ab6600a4a6f54a4615e43e8024bf27c95e687f2ae1864"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/analysis_dg1d.jl",
+      "sha256": "7a53b8e35ed89b963c27561a2c26b333a3ea3a0ecadddc5d815e3245581641f3"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/steady_state.jl",
+      "sha256": "9eba4497a90681c96ff9bbc6ed9259302ea0248b634c516d90f788dd3beb73bb"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/analysis_dg3d.jl",
+      "sha256": "2816b03415d6afa2597b7091947f6427f5a7fee8a540c5d818618cf469184267"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/steady_state_dg1d.jl",
+      "sha256": "c7eeb5f1307af817ec264d75aa1701fc60ceb7c1abf5fc8f4139377eed2c6c03"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/analysis_surface_integral_3d.jl",
+      "sha256": "1a70a73ab22512650e4209bfd1da4af6e6bf2653a322f3976ede19f0d56b5db6"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/steady_state_dg3d.jl",
+      "sha256": "1be67fb68683b0ec64d17ab706137605336cb1696e98de8af7d6270ce724be35"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/callbacks_step.jl",
+      "sha256": "858b44fced2a5b76d8797438a56afb11f2666690137cbde5aa79388dcf64ba43"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/stepsize_dg1d.jl",
+      "sha256": "556e69e9f0a35ea187edffda2ff26952fdc092dbeb92bcc13919408d80ab8649"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/averaging_dg2d.jl",
+      "sha256": "3be23917e73eeeec13f03ba2e0031adbf03c08b1489729ab10f6934497dbcb08"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/analysis_blockfv_2d.jl",
+      "sha256": "d0f0c1f4bacaee6818949ede875b8588761a55cd812b3799a6520444a34faa5f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/lbm_collision.jl",
+      "sha256": "b9b0c9368ed12f4ca92680b03e7dc96f630d6b36b023c6bb2fbc6301b08c2d84"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/stepsize_dg3d.jl",
+      "sha256": "a8c00998dcd71920c113fbce3da6646306ee692b6f9ef6265b97b544a333d28e"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/lbm_collision_dg3d.jl",
+      "sha256": "3adcbb4d3b80128ae487a0705a168ef570b21ed6e67da111c2f65ef33395dff0"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/analysis_dg2d_parallel.jl",
+      "sha256": "65c737652672dbe965def45f657ab97039d8691327c3880a374fc7dd786875a8"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/lbm_collision_dg2d.jl",
+      "sha256": "7c7bc146505f565a8d8930755438a3fa448b53bd02752f53ef4d6c1ff7b2e387"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/trivial.jl",
+      "sha256": "875f2ccc711986ad83e682df31ff345903f9eeccf42efacca8f8e7ee7777e2d0"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/time_series.jl",
+      "sha256": "cee98e4b5c1d47756a6b9c2c891149dea1e52a669f2def41900249e106568ed6"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/time_series_dg_tree.jl",
+      "sha256": "ecccde2b36ac529bf1c1af5ca58571bf2f1c7c017f2e150abdde1b167c76ebdb"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/save_restart.jl",
+      "sha256": "0a789497a0d8af385f608cf25b5643dd319fc4144877f2a97382639889a406ac"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/analysis.jl",
+      "sha256": "f6a15cfb0c60e46c20d3cc2578d08ee1bba9e3b1e8c0cddd696fa3a4082d06a7"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/analysis_surface_integral_2d.jl",
+      "sha256": "03f580501b9bc51a8d114a2a6e4606e054af9a66c409152d543c7e8cf0708bbb"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/analysis_dg2d.jl",
+      "sha256": "32eaf7add3e3abc3071cbe743034c513f0b3ddeb2083b02e71a1bd3e8eaaca87"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/glm_speed.jl",
+      "sha256": "b1b4b972095c8a0bb8abbf9f4fd9945a64a02a21c3097dbb43311c87f3a66e12"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/analysis_surface_integral.jl",
+      "sha256": "0e47090b40f367396808a8a7b7ed1ec3552ce8b80a40b63b429d9eab3217832e"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/amr_dg.jl",
+      "sha256": "081d5070d7f3ae6097665c8009d87ba1670c7f850918ed7103a17d68db44a9f7"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/glm_speed_dg.jl",
+      "sha256": "836be58ed17148b7cdb01f894c8d281eaa4e5e341d69462324efb03bb441e59b"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/stepsize_dg2d.jl",
+      "sha256": "2fea3bd3a7594a1cddb44de6f9acd109ea50e88aa180d6493ba3228cb74798b9"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/time_series_dg.jl",
+      "sha256": "3e5c44e12c4e4cae1bfdad528bedd4b9d4a44178b2577683c87463a19e6a9ed6"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_step/amr_dg2d.jl",
+      "sha256": "02d144299c37f325b26cfceb83a3d751595d8176d416dfc182a12f08ddfd6324"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/entropy_bounded_limiter_3d.jl",
+      "sha256": "4164abeee768855f769a50470bf429bbc1c1148d2cedbb743db082b29d8e6418"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/subcell_bounds_check.jl",
+      "sha256": "b0690e7a7c5b1458ecbb1f13f517cdde3509381e2293eb0c30aa522491b38599"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/positivity_zhang_shu_dgmulti.jl",
+      "sha256": "da23f8b16c8fa5c8e8da067cf5421b626241acb20c149cc319dda45d39993a39"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/subcell_bounds_check_2d.jl",
+      "sha256": "9d2c97d2fb831986cf9f17a21289943f7ab8fb7941511884ae8f5e84c3f7a90f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/admissible_projection_euler_1d.jl",
+      "sha256": "09f50255464ffe1934b1d306d671e8199ccf1419a2dcd16fdc6602421bcaf6bf"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/subcell_limiter_idp_correction_3d.jl",
+      "sha256": "55b87e054eb33a244bf7819fdab04826d36e5fd874b7ca8dfd10b62c6145d2d6"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/positivity_liu_zhang.jl",
+      "sha256": "098071e71383e532d94cdc0ed299c459f807a085cd03c5b5b48647dcc490c231"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/positivity_zhang_shu_dg2d.jl",
+      "sha256": "7ee30024514ff17c0be83739929cafedfc5ec605997e31cb0031f8fae9c98043"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/subcell_limiter_idp_correction_2d.jl",
+      "sha256": "bdb7b750d50e44f4ed62ab6b67cbe025f3bc4c6c18a8d4e13dc8949ec25b077b"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/entropy_bounded_limiter_2d.jl",
+      "sha256": "74808e4e6033c8d13bbca8b775a592ba04fd0c171d1e40a443416e7718cd6206"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/positivity_zhang_shu.jl",
+      "sha256": "a19eb849a474149291dbc1357f5500da9cab38a63ab64db0f6357d52b6b1e475"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/admissible_projection.jl",
+      "sha256": "3ecd7a0642249ea8cbf9186a686ecf2924204516c58a309c757bcc2e00a5f4b2"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/entropy_bounded_limiter_1d.jl",
+      "sha256": "677aaf0831f77dac69c39e77e081bad609ce9f4bbaf74ea9a859b1b832afeb04"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/positivity_zhang_shu_dg3d.jl",
+      "sha256": "2325205f560bdf31c1aea7b5020521dbc7b86c9420bfd4ecc48386e62fc52230"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/subcell_bounds_check_3d.jl",
+      "sha256": "3f005e06767ce9f1abaed06a13899a094692220efa6532a85897974ca8c9b61c"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/positivity_zhang_shu_dg1d.jl",
+      "sha256": "a802eac9bdd2a601484022b0ff7d6856df10f70a42ffc657252e3199df88d61a"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/callbacks_stage.jl",
+      "sha256": "c7583a1c6c39730e8ff201e0d15d0811526cfefd0384db097d9ccb082d1f5e5f"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/subcell_limiter_idp_correction.jl",
+      "sha256": "a2748cb31ed634123834e02bd75fb50d32cc3d99e1911680234b5712c100d60e"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/entropy_bounded_limiter.jl",
+      "sha256": "fc252bbbfcce8f6f5ebfeb3da01c2c1a3fff691ea6128416bb03e32fb23a9c4c"
+    },
+    {
+      "from": "local:trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+      "path": "/work/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/src/src/callbacks_stage/admissible_projection_euler_2d.jl",
+      "sha256": "37688b150b336d3dcb651d498052f6f2fe82459d2bc14907d3c3ae223ba37f63"
+    }
+  ],
+  "output": "adapter_r5.json",
+  "save_as": "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/adapter_r5.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "4001289a-c36e-48b9-a819-d5199aa99686",
+  "started": "2026-12-07T02:24:01Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0869/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0869/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "3cfbfc210bdef4d8dd41b104e48bd45795de274f3c66774e868106a7fc3226e4",
+  "prompt_sha256": "768cd11d13a523266b193c301c28d999ab84cd4ad83625e33c319a34955863c3",
+  "ended": "2026-12-07T02:24:42Z",
+  "session_ok": true,
+  "tool_calls": 12,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "w0869.jsonl",
+  "output_sha256": "af74b22aebafd3ac2af803cdb3178cee553d257fcc47450eb3128943590722c4"
+}
