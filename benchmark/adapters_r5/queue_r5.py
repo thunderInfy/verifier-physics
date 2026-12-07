@@ -38,6 +38,12 @@ Entries are in key order; claim keys in (REPOS.md order, position) order.
 
 The queue file is never handed to a writer (ADAPTER BLINDNESS): the writer's folder is make_adapter_inputs.py's,
 which holds the function string only.
+
+PINNED QUEUE. Once a dated preregistration entry (benchmark/prereg/index.py entries()) names
+'<queue path relative to the repository root> sha256 <hex>', that file is immutable: every command refuses a queue
+file whose bytes differ from the latest sha256 an entry names, and build / inputs refuse any write that would change
+it (writing the same bytes is a no-op). The per-key after-steps therefore record nothing in QUEUE.json: `post
+--rewrite` writes benchmark/adapters_r5/adapters/<key>/REWRITE.json (see post()).
 """
 from __future__ import annotations
 
@@ -47,8 +53,10 @@ import importlib.util
 import json
 import os
 import shlex
+import re
 import shutil
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -63,6 +71,11 @@ REWRITE_BRIEF = "benchmark/adapters_r5/REWRITE_BRIEF.md"
 OUTPUT = "adapter_r5.json"
 REWRITE_OUTPUT = "adapter_r5_rewrite.json"
 REWRITE_SUFFIX = "__rewrite"
+REWRITE_RECORD = "REWRITE.json"
+REWRITE_SCHEMA = "adapters_r5/rewrite v1"
+# the s15 CLARIFICATION's rewrite rule (ADAPTER BLINDNESS, 15.B3), looked up in the dated entries and cited verbatim
+REWRITE_RULE = ("On failure, one fresh clean-room session rewrites the adapter seeing only the traceback, never the "
+                "failing code; a second failure is UNKNOWN (adapter).")
 
 NEEDS = ("IN DOMAIN (15.A5: method_class explicit_rk or low_storage_rk, function non-null, probed language; "
          "domain.classify); order not required: reach is over every in-domain claim (15.B3, P4, STAGE A INPUTS (c))")
@@ -94,6 +107,12 @@ def _r5_modules():
 
 MF = _load("manifest_r5_for_queue_r5", HERE / "manifest_r5.py")
 MK = _load("make_adapter_inputs_for_queue_r5", HERE / "make_adapter_inputs.py")
+PI = _load("prereg_index_for_queue_r5", ROOT / "benchmark/prereg/index.py")
+
+
+def prereg_entries():
+    """(name, text) of every dated preregistration entry, in order (benchmark/prereg/index.py; tests replace it)."""
+    return list(PI.entries())
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -232,7 +251,52 @@ def build_queue(r5: Path = R5, evidence: bool = True, slots: list | None = None,
             "entries": ents, "no_adapter": no_adapter}
 
 
-def load_queue(path) -> dict:
+# ------------------------------------------------------------------------------------------------ pinned queue
+
+def queue_pin(path, root: Path | None = None) -> str | None:
+    """The sha256 the latest dated entry names for this file ('<path relative to root> sha256 <hex>'), or None when
+    no entry names it (or the file is outside root; root defaults to the repository root ROOT)."""
+    try:
+        rel = Path(path).resolve().relative_to(Path(ROOT if root is None else root).resolve()).as_posix()
+    except ValueError:
+        return None
+    named = re.compile(re.escape(rel) + r" sha256 ([0-9a-f]{64})\b")
+    pins = [m.group(1) for _, t in prereg_entries() for m in named.finditer(t)]
+    return pins[-1] if pins else None
+
+
+def check_pinned(path, root: Path | None = None) -> str | None:
+    """Refuse a pinned queue file whose bytes on disk are not the pinned ones; -> the pinned sha256 (or None)."""
+    pin = queue_pin(path, root)
+    if pin is None:
+        return None
+    p = Path(path)
+    have = sha256_bytes(p.read_bytes()) if p.exists() else None
+    if have != pin:
+        state = "is missing" if have is None else f"has sha256 {have}"
+        raise SystemExit(f"{path} is pinned by a preregistration entry (sha256 {pin}) but the file on disk {state}; "
+                         f"it is never rewritten here")
+    return pin
+
+
+def save_queue(path, doc: dict, root: Path | None = None):
+    """Write the queue document unless the file is pinned. A pinned file must be intact on disk (check_pinned) and
+    the write must leave its bytes unchanged, which is then a no-op; anything else is refused and nothing written."""
+    text = _dump(doc)
+    pin = check_pinned(path, root)
+    if pin is not None:
+        new = sha256_bytes(text.encode("utf-8"))
+        if new == pin:
+            return
+        raise SystemExit(f"{path} is pinned by a preregistration entry (sha256 {pin}); this write would change it "
+                         f"(to sha256 {new}). QUEUE.json is immutable once pinned: per-key records go under "
+                         f"benchmark/adapters_r5/adapters/<key>/")
+    _write_atomic(Path(path), text)
+
+
+def load_queue(path, root: Path | None = None) -> dict:
+    """The queue document; a pinned queue file must match its pinned sha256 (check_pinned)."""
+    check_pinned(path, root)
     q = json.loads(Path(path).read_text(encoding="utf-8"))
     if q.get("schema") != SCHEMA:
         raise SystemExit(f"{path} is not a {SCHEMA} file")
@@ -409,16 +473,60 @@ def fixture_smoke(src: str):
     return run
 
 
+def rewrite_rule() -> tuple[str, str]:
+    """(entry name, rule sentence) of the dated entry that limits a key to one rewrite; refuses if no entry holds it."""
+    hits = [name for name, t in prereg_entries() if REWRITE_RULE in " ".join(t.split())]
+    if not hits:
+        raise SystemExit(f"no preregistration entry holds the rewrite rule {REWRITE_RULE!r}")
+    return hits[0], REWRITE_RULE
+
+
+def rewrite_record(key: str, rin: Path, line: str) -> dict:
+    """The REWRITE.json document of a built rewrite input folder (without its timestamp)."""
+    tb = rin / "TRACEBACK.txt"
+    if not tb.exists():
+        raise SystemExit(f"{rin}: a rewrite input folder without TRACEBACK.txt")
+    return {"schema": REWRITE_SCHEMA, "key": key, "inputs": str(rin),
+            "inputs_manifest_sha256": sha256_bytes((rin / "MANIFEST.json").read_bytes()),
+            "traceback_sha256": sha256_bytes(tb.read_bytes()), "spawn": line}
+
+
+def _untimed(rec: dict) -> dict:
+    return {k: v for k, v in rec.items() if k != "recorded_utc"}
+
+
+def write_rewrite_record(path: Path, rec: dict, log=print) -> dict:
+    """Write REWRITE.json once. An existing record with the same content (timestamp aside) is kept as is; one that
+    differs is refused, citing the rule: a key gets one rewrite, so a second rewrite record is out of scope."""
+    if path.exists():
+        old = json.loads(path.read_text(encoding="utf-8"))
+        if _untimed(old) == _untimed(rec):
+            log(f"{path}: already recorded")
+            return old
+        name, rule = rewrite_rule()
+        diff = sorted(k for k in set(_untimed(old)) | set(_untimed(rec)) if old.get(k) != rec.get(k))
+        raise SystemExit(f"{path} exists and records a different rewrite (differ: {diff}); a second rewrite is out "
+                         f"of scope ({name}: '{rule}'); never overwritten here")
+    doc = dict(rec, recorded_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    _write_atomic(path, _dump(doc))
+    log(f"{path}: recorded")
+    return doc
+
+
 def post(q: dict, key: str, root: Path, adapters: Path = ADAPTERS, smoke=repo_smoke, rewrite: bool = False,
-         builder=None, save=None, log=print) -> dict:
+         builder=None, log=print) -> dict:
     """The after-steps of one key (README steps 2-4), idempotent; returns {'state', 'spawn'?}.
     attempt1: unpack adapters/<key>/adapter_r5.json with <root>/<key> into adapters/<key>/attempt1/ (an existing
     attempt1 is verified byte for byte against a fresh unpack, never rewritten), then the smoke check into
     attempt1/smoke.json if the attempt has an adapter and no smoke log yet.
     A failed attempt1 smoke: with rewrite=True, build <root>/<key>__rewrite (make_adapter_inputs build --traceback
-    attempt1/smoke.json; resumable), record its MANIFEST sha256 as rewrite_inputs_manifest_sha256 and return the
-    REWRITE spawn line; once adapters/<key>/adapter_r5_rewrite.json exists, unpack it into attempt2/ and smoke it.
-    Git is left to the caller (commit each smoke log before the freeze: manifest_r5.py check)."""
+    attempt1/smoke.json; resumable), write adapters/<key>/REWRITE.json (the inputs folder, its MANIFEST sha256, the
+    TRACEBACK.txt sha256, the REWRITE spawn line, a UTC timestamp; never QUEUE.json, which is pinned) and return the
+    spawn line. REWRITE.json is written once: a rerun with the same inputs keeps it, a differing one is refused (one
+    rewrite per key, rewrite_rule()). Once adapters/<key>/adapter_r5_rewrite.json exists, the rewrite inputs must
+    match REWRITE.json when there is one; the output is unpacked into attempt2/ and smoked.
+    q is read, never changed. Git is left to the caller (commit each smoke log and REWRITE.json before the freeze:
+    manifest_r5.py check)."""
     e = entry(q, key)
     if MF.key_of(e["repo"], e["function"]) != key:
         raise SystemExit(f"{key} is not key_of(repo, function) of its entry")
@@ -440,12 +548,15 @@ def post(q: dict, key: str, root: Path, adapters: Path = ADAPTERS, smoke=repo_sm
         return {"state": state}
     rin = root / (key + REWRITE_SUFFIX)
     out2 = kd / REWRITE_OUTPUT
+    rec_path = kd / REWRITE_RECORD
     if out2.exists():
         st2, sha2 = _folder_state(rin, e, rewrite=True)
         if st2 != "ok":
             raise SystemExit(f"{rin}: the rewrite input folder is {st2}")
-        if e.get("rewrite_inputs_manifest_sha256") not in (None, sha2):
-            raise SystemExit(f"{rin}: MANIFEST sha256 {sha2} != recorded {e['rewrite_inputs_manifest_sha256']}")
+        if rec_path.exists():
+            want = json.loads(rec_path.read_text(encoding="utf-8"))["inputs_manifest_sha256"]
+            if want != sha2:
+                raise SystemExit(f"{rin}: MANIFEST sha256 {sha2} != {want} recorded in {rec_path}")
         _unpack_or_verify(out2, rin, kd / "attempt2", log)
         s2 = _smoke_if_needed(kd / "attempt2", e["repo"], smoke, log)
         state = {None: "no adapter (rewrite)", "pass": "READY", "fail": "UNKNOWN (adapter)",
@@ -461,14 +572,9 @@ def post(q: dict, key: str, root: Path, adapters: Path = ADAPTERS, smoke=repo_sm
         if builder is None:
             raise SystemExit("--rewrite needs a builder (the clones directory)")
         builder(e["repo"], e["function"], rin, traceback=MK.traceback_of(str(kd / "attempt1" / "smoke.json")))
-        sha2 = sha256_bytes((rin / "MANIFEST.json").read_bytes())
         log(f"{key}: rewrite inputs built")
-    if e.get("rewrite_inputs_manifest_sha256") not in (None, sha2):
-        raise SystemExit(f"{rin}: MANIFEST sha256 {sha2} != recorded {e['rewrite_inputs_manifest_sha256']}")
-    e["rewrite_inputs_manifest_sha256"] = sha2
-    if save:
-        save(q)
     line = spawn_line(key, rin, rewrite=True)
+    write_rewrite_record(rec_path, rewrite_record(key, rin, line), log=log)
     return {"state": "PENDING REWRITE", "spawn": line}
 
 
@@ -497,12 +603,15 @@ def main(argv=None) -> int:
     p.add_argument("--fixture-src", help="DEV ONLY: smoke.py --fixture with this --src instead of --repo")
     a = ap.parse_args(argv)
     if a.cmd == "build":
+        out = Path(a.out)
+        if out.exists():
+            check_pinned(out)  # before the build: a changed pinned file is refused at once
         q = build_queue(Path(a.r5))
-        _write_atomic(Path(a.out), _dump(q))
+        save_queue(out, q)
         print(json.dumps(q["counts"]))
         return 0
     q = load_queue(a.queue)
-    save = (lambda doc: _write_atomic(Path(a.queue), _dump(doc)))
+    save = (lambda doc: save_queue(Path(a.queue), doc))
     root = Path(a.root)
     if a.cmd == "inputs":
         build_inputs(q, root, default_builder(a.clones), save=save, log=lambda m: print(m, file=sys.stderr))
@@ -512,7 +621,7 @@ def main(argv=None) -> int:
     elif a.cmd == "post":
         smoke = fixture_smoke(a.fixture_src) if a.fixture_src else repo_smoke
         r = post(q, a.key, root.resolve(), Path(a.adapters), smoke=smoke, rewrite=a.rewrite,
-                 builder=default_builder(a.clones), save=save, log=lambda m: print(m, file=sys.stderr))
+                 builder=default_builder(a.clones), log=lambda m: print(m, file=sys.stderr))
         if "spawn" in r:
             print(r["spawn"])
         print(json.dumps({"key": a.key, "state": r["state"]}), file=sys.stderr)

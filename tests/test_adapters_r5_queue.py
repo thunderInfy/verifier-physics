@@ -472,20 +472,27 @@ def test_post_rewrite_flow(tmp_path, fake_clones):
         h, files, _ = MK.read_subtree(str(git_dir), head)
         return MK.write_folder(Path(out), repo, head, h, files, function, ["python"], traceback)
 
-    saved = []
+    before = json.dumps(q, sort_keys=True)
     r = Q.post(q, k, root, adapters, smoke=_fake_smoke("fail", calls), rewrite=True, builder=builder,
-               save=saved.append, log=lambda m: None)
+               log=lambda m: None)
     rin = root / (k + "__rewrite")
     assert built == ["Traceback: synthetic\n"] and (rin / "TRACEBACK.txt").read_text() == "Traceback: synthetic\n"
-    assert q["entries"][0]["rewrite_inputs_manifest_sha256"] == MF.sha256(rin / "MANIFEST.json") and saved
+    assert json.dumps(q, sort_keys=True) == before  # the queue document is never changed by post
     assert r["state"] == "PENDING REWRITE"
     assert r["spawn"] == (f"office spawn --clean --title '{'R5 adapter ' + k + ' (rewrite)'}' --task-file "
                           f"benchmark/adapters_r5/REWRITE_BRIEF.md --file '{rin}' --output adapter_r5.json "
                           f"--save-as '{'benchmark/adapters_r5/adapters/' + k + '/adapter_r5_rewrite.json'}'")
-    # resumable: a second --rewrite does not rebuild
+    rec = json.loads((adapters / k / "REWRITE.json").read_text())
+    assert rec == {"schema": "adapters_r5/rewrite v1", "key": k, "inputs": str(rin),
+                   "inputs_manifest_sha256": MF.sha256(rin / "MANIFEST.json"),
+                   "traceback_sha256": MF.sha256(rin / "TRACEBACK.txt"), "spawn": r["spawn"],
+                   "recorded_utc": rec["recorded_utc"]}
+    rec_bytes = (adapters / k / "REWRITE.json").read_bytes()
+    # resumable: a second --rewrite does not rebuild, and REWRITE.json is kept byte for byte (timestamp included)
     r2 = Q.post(q, k, root, adapters, smoke=_fake_smoke("fail", calls), rewrite=True, builder=builder,
                 log=lambda m: None)
     assert len(built) == 1 and r2["spawn"] == r["spawn"]
+    assert (adapters / k / "REWRITE.json").read_bytes() == rec_bytes
     # the rewrite session's output (our reference answer, packed against the rewrite inputs) -> attempt2, smoked
     work = tmp_path / "work"
     work.mkdir()
@@ -499,6 +506,181 @@ def test_post_rewrite_flow(tmp_path, fake_clones):
     # manifest_r5.collect reads the two attempts as the rewrite that passed
     atts = [MF._attempt(tmp_path, adapters / k / d) for d in ("attempt1", "attempt2")]
     assert MF.entry_status(atts)[0] == MF.READY
+
+
+def _rewrite_builder(fake_clones):
+    """A rewrite-input builder on the fake halfheun clone that keeps the queue entry's repository name."""
+    git_dir = fake_clones / "dev__halfheun"
+    head = subprocess.run(["git", "-C", str(git_dir), "rev-parse", "HEAD"], capture_output=True, text=True,
+                          check=True).stdout.strip()
+
+    def builder(repo, function, out, traceback=None):
+        h, files, _ = MK.read_subtree(str(git_dir), head)
+        return MK.write_folder(Path(out), repo, head, h, files, function, ["python"], traceback)
+    return builder
+
+
+def _rewrite_pending(tmp_path, fake_clones):
+    """A key whose attempt1 smoke failed, its rewrite inputs built and REWRITE.json written; -> (q, k, root,
+    adapters, builder)."""
+    q, k, root, adapters = _dry_setup(tmp_path)
+    shutil.copy(DRY / "adapter_r5.json", adapters / k / "adapter_r5.json")
+    builder = _rewrite_builder(fake_clones)
+    Q.post(q, k, root, adapters, smoke=_fake_smoke("fail", []), rewrite=True, builder=builder, log=lambda m: None)
+    assert (adapters / k / "REWRITE.json").exists()
+    return q, k, root, adapters, builder
+
+
+def test_rewrite_rule_is_found_in_the_dated_entries():
+    name, rule = Q.rewrite_rule()
+    assert rule == Q.REWRITE_RULE
+    texts = dict(Q.PI.entries())
+    assert rule in " ".join(texts[name].split()) and "CLARIFICATION" in texts[name]
+
+
+def test_post_rewrite_refuses_a_second_different_rewrite(tmp_path, fake_clones):
+    q, k, root, adapters, builder = _rewrite_pending(tmp_path, fake_clones)
+    rec_path = adapters / k / "REWRITE.json"
+    rec_bytes = rec_path.read_bytes()
+    rin = root / (k + "__rewrite")
+    # a different rewrite input folder (another traceback): rebuilt by hand, then post --rewrite again
+    shutil.rmtree(rin)
+    builder(q["entries"][0]["repo"], q["entries"][0]["function"], rin, traceback="Traceback: another\n")
+    name, _ = Q.rewrite_rule()
+    with pytest.raises(SystemExit, match=r"second rewrite is out of scope \(" + name.replace(".", r"\.")) as ex:
+        Q.post(q, k, root, adapters, smoke=_fake_smoke("fail", []), rewrite=True, builder=builder,
+               log=lambda m: None)
+    assert "inputs_manifest_sha256" in str(ex.value) and "traceback_sha256" in str(ex.value)
+    assert Q.REWRITE_RULE in str(ex.value)
+    assert rec_path.read_bytes() == rec_bytes  # never overwritten
+
+
+def test_post_rewrite_refuses_edited_record(tmp_path, fake_clones):
+    q, k, root, adapters, builder = _rewrite_pending(tmp_path, fake_clones)
+    rec_path = adapters / k / "REWRITE.json"
+    rec = json.loads(rec_path.read_text())
+    rec["spawn"] = "office spawn something else"
+    rec_path.write_text(json.dumps(rec))
+    with pytest.raises(SystemExit, match=r"differ: \['spawn'\]"):
+        Q.post(q, k, root, adapters, smoke=_fake_smoke("fail", []), rewrite=True, builder=builder,
+               log=lambda m: None)
+
+
+def test_post_attempt2_inputs_must_match_record(tmp_path, fake_clones):
+    q, k, root, adapters, builder = _rewrite_pending(tmp_path, fake_clones)
+    rin = root / (k + "__rewrite")
+    work = tmp_path / "work"
+    work.mkdir()
+    for n in ("adapter.py", "resolution.json"):
+        shutil.copy(EXPECTED / n, work / n)
+    # the rewrite output is packed against a different rewrite folder than the one REWRITE.json records
+    shutil.rmtree(rin)
+    builder(q["entries"][0]["repo"], q["entries"][0]["function"], rin, traceback="Traceback: another\n")
+    assert P.pack(str(rin), str(work), str(adapters / k / "adapter_r5_rewrite.json")) == []
+    with pytest.raises(SystemExit, match="recorded in .*REWRITE.json"):
+        Q.post(q, k, root, adapters, smoke=_fake_smoke("pass", []), log=lambda m: None)
+    assert not (adapters / k / "attempt2").exists()
+
+
+# ------------------------------------------------------------------------------------------------ pinned queue
+
+def _pinned_tree(tmp_path, monkeypatch, doc):
+    """A synthetic repository root holding benchmark/adapters_r5/QUEUE.json = doc, and one synthetic dated entry
+    naming its sha256 (prereg_entries replaced)."""
+    root = tmp_path / "repo"
+    path = root / "benchmark/adapters_r5/QUEUE.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(Q._dump(doc), encoding="utf-8")
+    sha = Q.sha256_bytes(path.read_bytes())
+    entries = [("x.md", "- 2026-12-07 SYNTHETIC QUEUE: benchmark/adapters_r5/QUEUE.json sha256 " + sha + " lists")]
+    monkeypatch.setattr(Q, "prereg_entries", lambda: entries)
+    monkeypatch.setattr(Q, "ROOT", root)
+    return root, path, sha, entries
+
+
+def test_queue_pin_latest_entry_and_scope(tmp_path, monkeypatch):
+    root, path, sha, entries = _pinned_tree(tmp_path, monkeypatch, _queue("HalfStepHeun"))
+    assert Q.queue_pin(path) == sha
+    assert Q.queue_pin(tmp_path / "elsewhere/QUEUE.json") is None   # outside the root
+    assert Q.queue_pin(root / "benchmark/adapters_r5/OTHER.json") is None
+    entries.append(("y.md", "- 2026-12-08 LATER: benchmark/adapters_r5/QUEUE.json sha256 " + "a" * 64))
+    assert Q.queue_pin(path) == "a" * 64
+    with pytest.raises(SystemExit, match="pinned by a preregistration entry .* has sha256 " + sha):
+        Q.load_queue(path)
+
+
+def test_pinned_queue_refuses_any_change(tmp_path, monkeypatch):
+    q = _queue("HalfStepHeun")
+    root, path, sha, _ = _pinned_tree(tmp_path, monkeypatch, q)
+    assert Q.load_queue(path) == q
+    Q.save_queue(path, q)                       # the same bytes: a no-op
+    assert Q.sha256_bytes(path.read_bytes()) == sha
+    changed = json.loads(json.dumps(q))
+    changed["entries"][0]["rewrite_inputs_manifest_sha256"] = "0" * 64
+    with pytest.raises(SystemExit, match="would change it"):
+        Q.save_queue(path, changed)
+    assert Q.sha256_bytes(path.read_bytes()) == sha
+    # a file on disk that already differs from its pin: refused on load and on save, never rewritten
+    path.write_text(Q._dump(changed), encoding="utf-8")
+    for f in (lambda: Q.load_queue(path), lambda: Q.save_queue(path, q)):
+        with pytest.raises(SystemExit, match="on disk has sha256"):
+            f()
+    assert path.read_text(encoding="utf-8") == Q._dump(changed)
+    path.unlink()
+    with pytest.raises(SystemExit, match="on disk is missing"):
+        Q.save_queue(path, q)
+    assert not path.exists()
+
+
+def test_unpinned_queue_is_written(tmp_path):
+    path = tmp_path / "QUEUE.json"
+    Q.save_queue(path, _queue("HalfStepHeun"))
+    Q.save_queue(path, _queue("solve"))
+    assert Q.load_queue(path)["entries"][0]["function"] == "solve"
+
+
+def test_build_cli_refuses_pinned_queue(tmp_path, monkeypatch):
+    r5 = make_r5(tmp_path)
+    _bundles(r5)
+    root, path, sha, _ = _pinned_tree(tmp_path, monkeypatch, _queue("HalfStepHeun"))
+    with pytest.raises(SystemExit, match="would change it"):
+        Q.main(["build", "--out", str(path), "--r5", str(r5)])
+    assert Q.sha256_bytes(path.read_bytes()) == sha
+    path.write_text("{}\n")
+    with pytest.raises(SystemExit, match="on disk has sha256"):
+        Q.main(["build", "--out", str(path), "--r5", str(r5)])
+    assert path.read_text() == "{}\n"
+
+
+def test_inputs_cli_on_pinned_queue(tmp_path, monkeypatch, fake_clones):
+    q = _queue("HalfStepHeun")
+    inputs = tmp_path / "inputs"
+    Q.build_inputs(q, inputs, Q.default_builder(str(fake_clones)), log=lambda m: None)
+    root, path, sha, _ = _pinned_tree(tmp_path, monkeypatch, q)
+    # the recorded inputs rebuilt (a fresh /tmp): the same MANIFEST sha256, so the queue file is left unchanged
+    shutil.rmtree(inputs)
+    assert Q.main(["inputs", "--queue", str(path), "--root", str(inputs), "--clones", str(fake_clones)]) == 0
+    assert Q.sha256_bytes(path.read_bytes()) == sha and (inputs / q["entries"][0]["key"] / "MANIFEST.json").exists()
+    # a pinned queue with a key not yet recorded: the input build would change it, so the run is refused
+    q2 = _queue("solve")
+    root, path, sha, _ = _pinned_tree(tmp_path / "b", monkeypatch, q2)
+    with pytest.raises(SystemExit, match="would change it"):
+        Q.main(["inputs", "--queue", str(path), "--root", str(tmp_path / "inputs2"), "--clones", str(fake_clones)])
+    assert Q.sha256_bytes(path.read_bytes()) == sha
+
+
+def test_post_cli_leaves_pinned_queue_alone(tmp_path, monkeypatch, fake_clones):
+    q, k, inputs, adapters = _dry_setup(tmp_path)
+    shutil.copy(DRY / "adapter_r5.json", adapters / k / "adapter_r5.json")
+    root, path, sha, _ = _pinned_tree(tmp_path, monkeypatch, q)
+    monkeypatch.setattr(Q, "repo_smoke", _fake_smoke("fail", []))
+    builder = _rewrite_builder(fake_clones)
+    monkeypatch.setattr(Q, "default_builder", lambda clones: builder)
+    argv = ["post", "--queue", str(path), "--root", str(inputs), "--key", k, "--adapters", str(adapters)]
+    assert Q.main(argv) == 0                                   # attempt1 unpacked and smoked (fail)
+    assert Q.main(argv + ["--rewrite"]) == 0
+    assert Q.sha256_bytes(path.read_bytes()) == sha
+    assert json.loads((adapters / k / "REWRITE.json").read_text())["key"] == k
 
 
 def test_post_refuses_wrong_key(tmp_path):

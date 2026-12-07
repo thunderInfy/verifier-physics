@@ -1,6 +1,6 @@
 """Round 5 STAGE B QUEUE entry (benchmark/prereg/): the sha256 and the counts it states are those of the committed
-benchmark/adapters_r5/QUEUE.json. A later change to QUEUE.json (e.g. `queue_r5.py post --rewrite` recording a rewrite
-input folder) needs a new dated entry naming the new sha256; the latest entry that names one is the one checked."""
+benchmark/adapters_r5/QUEUE.json. QUEUE.json is immutable once that entry pins it: queue_r5.py refuses any write that
+would change it, and per-key records (post --rewrite) go to benchmark/adapters_r5/adapters/<key>/REWRITE.json."""
 import collections
 import hashlib
 import json
@@ -25,10 +25,9 @@ def _stage_b():
     return hits[0]
 
 
-def test_latest_entry_naming_queue_matches_file():
-    named = [m.group(1) for t in _entries() for m in [NAMED.search(t)] if m]
-    assert named, "no entry names QUEUE.json"
-    assert hashlib.sha256(QUEUE.read_bytes()).hexdigest() == named[-1]
+def test_stage_b_entry_sha256_is_queue_json():
+    m = NAMED.search(_stage_b())
+    assert m and hashlib.sha256(QUEUE.read_bytes()).hexdigest() == m.group(1)
 
 
 def test_stage_b_entry_after_stage_a_closed():
