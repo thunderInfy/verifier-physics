@@ -1,0 +1,10 @@
+{
+ "function": "LSRK144NiegemannDiehlBusch",
+ "inputs_manifest_sha256": "e9212e1d41bf93d554b713ca92221b92b9237d33a571adb6cb59e7efd4c8c1bc",
+ "output_sha256": "ff7c7a5354a666a7737202c4c1d83d87b3c1f0f10f0bff2200fe53a3811aef4c",
+ "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+ "repo": "CliMA/ClimaTimeSteppers.jl",
+ "rewrite": false,
+ "schema": "adapters_r5/attempt v1",
+ "tree_sha256": "fd7470d8450e677fc8b1096f6ae1fbb6da34c639e9577416362e8ccc1119c582"
+}
