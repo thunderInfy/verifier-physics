@@ -1,0 +1,45 @@
+{
+ "adapter_file": null,
+ "call_path": [
+  {
+   "line": 61,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "const RK4 = RKJST{4} (exported at line 1)"
+  },
+  {
+   "line": 64,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "_rk_alpha(::RKJST{4}) = (1/4, 1/3, 1/2, 1.0) stage coefficients"
+  },
+  {
+   "line": 1546,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "GODUNOV selects time_scheme from schemes.time_stepping"
+  },
+  {
+   "line": 1627,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "GODUNOV loop calls step!(time_scheme, workspace, model, ..., dt, time, config)"
+  },
+  {
+   "line": 1455,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "step!(scheme::RKJST{N}, ...) multistage step; RHS is compute_residuals! (line 1475) of the Euler flux"
+  },
+  {
+   "line": 1478,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "_rk_stage! kernel (defined line 874) applies W = W0 - alpha*dt/V*R on mesh fields"
+  }
+ ],
+ "choices": [],
+ "contract": null,
+ "function": "RK4",
+ "language": null,
+ "no_adapter_reason": null,
+ "notes": "No other RK4 in src/ (Solve_1_api.jl:187 only mentions RK4 in the LocalTimeStepping docstring). The FEuler and RK2 steps (Solvers_4_Godunov.jl:1414, 1488) are in the same Godunov solver and have the same limitation.",
+ "reason": "RK4 maps to XCALibre's Jameson multistage scheme RKJST{4} (src/src/Solvers/Solvers_4_Godunov.jl:61), whose one-step code is step!(scheme::RKJST{N}, ...) at src/src/Solvers/Solvers_4_Godunov.jl:1455-1482. That step is hard-wired to the compressible Euler/Navier-Stokes finite-volume residual: stages 2..N call refresh_stage! (Solvers_4_Godunov.jl:1473, recovering primitives, gradients and thermo coefficients on a mesh) and compute_residuals! (Solvers_4_Godunov.jl:1475, inviscid/viscous flux kernels at :1339-1370), and the stage kernel _rk_stage! (Solvers_4_Godunov.jl:874-886) updates the conserved mesh fields rho, rhoU, rhoE as W0 - alpha*dt/V*R with a density floor. There is no parameter or hook through which a caller-supplied right-hand side f(t, y) can be passed as the derivative; the state must be a mesh/model/workspace of conserved flow variables, and feeding f would require writing R = -V*f (our own arithmetic) and overriding package internals. So the string maps to code, but that code cannot take one step of y' = f(t, y) for a given f.",
+ "schema": "adapters_r5/resolution v1",
+ "status": "NOT REACHED",
+ "step_site": null
+}
