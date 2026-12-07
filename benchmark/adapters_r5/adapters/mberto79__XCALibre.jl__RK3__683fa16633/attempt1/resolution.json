@@ -1,0 +1,50 @@
+{
+ "adapter_file": null,
+ "call_path": [
+  {
+   "line": 60,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "const RK3 = RKJST{3}: the type the string names"
+  },
+  {
+   "line": 63,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "_rk_alpha(::RKJST{3}) = (0.1481, 0.4, 1.0): stage coefficients"
+  },
+  {
+   "line": 1546,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "GODUNOV reads schemes.time_stepping (default FEuler())"
+  },
+  {
+   "line": 1627,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "GODUNOV calls step!(time_scheme, workspace, model, boundaries, flux_scheme, ...)"
+  },
+  {
+   "line": 1455,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "step!(scheme::RKJST{N}, ...): Jameson multistage step"
+  },
+  {
+   "line": 1475,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "stage residual from compute_residuals! (hard-wired Euler/NS flux residual, defined at :1338)"
+  },
+  {
+   "line": 1479,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "_rk_stage! kernel: W = W0 - alpha_k*(dt/V)*R (kernel body :874-886, rho clamped to 1e-10)"
+  }
+ ],
+ "choices": [],
+ "contract": null,
+ "function": "RK3",
+ "language": null,
+ "no_adapter_reason": null,
+ "notes": "The only occurrence of RK3 in src/ is the Godunov solver's time_stepping selector (also documented at Solve_1_api.jl:187 and Solvers_4_Godunov.jl:1216). The FEuler and RK2 step! methods in the same file share the same hard-wired residual. The first stage's residual R(W^n) must be precomputed by the caller (GODUNOV, :1604) before step!.",
+ "reason": "RK3 maps to the Jameson multistage step step!(::RKJST{3}, ...) of the compressible finite-volume Godunov solver, but that step has no injectable right-hand side: each stage's residual is hard-wired to compute_residuals! (Euler/Navier-Stokes flux residual over mesh faces, Solvers_4_Godunov.jl:1338, called at :1475), with refresh_stage! (primitive recovery, face interpolation, gradients) between stages, and the stage kernel _rk_stage! (:874-886) applies W = W0 - alpha*(dt/V)*R with a density clamp max(rho, 1e-10). Taking a step of y' = f(t, y) would require redefining the package's internal compute_residuals!/refresh_stage! for fake types and faking the mesh geometry (cell volume -1) or negating/scaling f (arithmetic of ours), i.e. forcing a mapping the code does not support. There is no generic ODE entry point that takes a user right-hand side.",
+ "schema": "adapters_r5/resolution v1",
+ "status": "NOT REACHED",
+ "step_site": null
+}
