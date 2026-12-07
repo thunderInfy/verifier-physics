@@ -1,0 +1,106 @@
+{
+ "adapter_file": "adapter.jl",
+ "call_path": [
+  {
+   "line": 90,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "struct SSP22Heuns <: SSPRKAlgorithmName (exported at line 2)"
+  },
+  {
+   "line": 91,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "ExplicitTableau(::SSP22Heuns) defines the 2-stage tableau"
+  },
+  {
+   "line": 66,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "ExplicitAlgorithm(name::ERKAlgorithmName, constraint = default_constraint(name)) builds IMEXAlgorithm with IMEXTableau(name)"
+  },
+  {
+   "line": 82,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "default_constraint(::SSPRKAlgorithmName) = SSP() selects the IMEXAlgorithm{SSP} path"
+  },
+  {
+   "line": 189,
+   "path": "src/integrators.jl",
+   "what": "init(prob, alg; dt, ...) builds TimeStepperIntegrator and calls init_cache (line 252)"
+  },
+  {
+   "line": 33,
+   "path": "src/solvers/imex_ssprk.jl",
+   "what": "init_cache(prob, alg::IMEXAlgorithm{SSP}) returns IMEXSSPRKCache"
+  },
+  {
+   "line": 372,
+   "path": "src/integrators.jl",
+   "what": "step!(integrator) calls __step!(integrator) once (line 381) when advance_to_tstop = false"
+  },
+  {
+   "line": 417,
+   "path": "src/integrators.jl",
+   "what": "__step! sets dt = tdir * _dt when dtchangeable = false and calls step_u!(integrator) (line 427), which dispatches on the cache (line 450)"
+  },
+  {
+   "line": 95,
+   "path": "src/solvers/imex_ssprk.jl",
+   "what": "step_u!(integrator, cache::IMEXSSPRKCache): stages via step_stages! (line 103), final in-place update of u (lines 120/122)"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "src/solvers/explicit_tableaus.jl:66",
+   "value": "SSP22Heuns -> ExplicitAlgorithm(SSP22Heuns()) -> step_u!(integrator, ::IMEXSSPRKCache) at src/solvers/imex_ssprk.jl:95",
+   "what": "resolution",
+   "why_not_forced": "SSP22Heuns is an algorithm name; ExplicitAlgorithm is the constructor for ERK names. Alternatives seen: ExplicitAlgorithm(ExplicitTableau(SSP22Heuns())) (explicit_tableaus.jl:58), which defaults to Unconstrained() and steps through the IMEX-ARK step_u! in src/solvers/imex_ark.jl; building IMEXAlgorithm directly. The name constructor with its own default constraint is the most direct mapping."
+  },
+  {
+   "cite": "src/solvers/explicit_tableaus.jl:82",
+   "value": "SSP() (default of ExplicitAlgorithm for an SSPRKAlgorithmName)",
+   "what": "constraint",
+   "why_not_forced": "ExplicitAlgorithm accepts a constraint argument; left at its default, which selects the SSP step path"
+  },
+  {
+   "cite": "src/solvers/imex_ssprk.jl:120",
+   "value": "SHAPE = (1,), a 1-element array",
+   "what": "state shape",
+   "why_not_forced": "the code updates u in place by broadcasting and builds work arrays with zero(u0), so a mutable array is needed; the smallest is length 1"
+  },
+  {
+   "cite": "src/functions.jl:164",
+   "value": "ClimaODEFunction(; T_exp! = (du, u, p, t) -> du .= f(t, u)); no T_lim!, T_imp!, limiter, dss or cache functions",
+   "what": "right-hand side wiring",
+   "why_not_forced": "ClimaODEFunction takes several optional tendencies; f is supplied as the explicit tendency only, other hooks left at their no-op defaults"
+  },
+  {
+   "cite": "src/integrators.jl:423",
+   "value": "tspan = (t, t + h) with dtchangeable = false",
+   "what": "end time",
+   "why_not_forced": "with dtchangeable = false __step! uses dt = tdir * _dt regardless of tstops, so h is never clipped; tf only sets the direction (tf > t0)"
+  },
+  {
+   "cite": "src/problems.jl:17",
+   "value": "p = nothing",
+   "what": "parameters",
+   "why_not_forced": "p is only forwarded to T_exp!, which ignores it"
+  },
+  {
+   "cite": "src/integrators.jl:200",
+   "value": "save = false",
+   "what": "saving",
+   "why_not_forced": "the saving callback is optional and does not affect the step"
+  }
+ ],
+ "contract": "state",
+ "function": "SSP22Heuns",
+ "language": "julia",
+ "no_adapter_reason": null,
+ "notes": "init stores u0 itself as integrator.u (no copy), so the adapter passes copy(y) as u0; step_u! updates integrator.u in place and the adapter returns integrator.u. ExplicitAlgorithm sets cast_tableau_to_state_eltype = false (explicit_tableaus.jl:72), so the tableau coefficients stay as the code's own Float64 values. One step!(integrator) call with advance_to_tstop = false performs exactly one __step!.",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 95,
+  "path": "src/solvers/imex_ssprk.jl"
+ }
+}

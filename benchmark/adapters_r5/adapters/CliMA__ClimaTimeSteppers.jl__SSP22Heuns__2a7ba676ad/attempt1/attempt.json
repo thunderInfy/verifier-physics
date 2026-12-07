@@ -1,0 +1,10 @@
+{
+ "function": "SSP22Heuns",
+ "inputs_manifest_sha256": "d35cb1b1bcccd97065b1028f5cdf0eafa81622584b79b72c3a0f47b06628eeab",
+ "output_sha256": "f585b317e83b7e3051a210141be7b78df8121837e3888353d07f8106264c2c6c",
+ "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+ "repo": "CliMA/ClimaTimeSteppers.jl",
+ "rewrite": false,
+ "schema": "adapters_r5/attempt v1",
+ "tree_sha256": "fd7470d8450e677fc8b1096f6ae1fbb6da34c639e9577416362e8ccc1119c582"
+}
