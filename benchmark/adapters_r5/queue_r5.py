@@ -125,6 +125,15 @@ def primary(r5: Path = R5) -> list[tuple[str, str, str]]:
         raise SystemExit(f"slot_inputs.primary refused: {e}") from None
 
 
+def _rel(p: Path) -> str:
+    """The path as recorded in QUEUE.json: relative to the repository root when under it (so the file does not depend
+    on where the checkout is), else absolute."""
+    try:
+        return str(p.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(p)
+
+
 def _abs(path: str, r5: Path) -> Path:
     p = Path(path)
     if p.is_absolute():
@@ -164,11 +173,11 @@ def build_queue(r5: Path = R5, evidence: bool = True, slots: list | None = None,
             # 15.A3 + CLARIFICATION: the refused file is the writer's authentic output, refused at load. The slot
             # contributes 0 loaded claims; resolve_repo has no 'refused' value, so it is passed as void (None).
             by_repo[repo][slot] = None
-            refused.append({"repo": repo, "slot": slot, "path": str(path), "sha256": sha256_bytes(p.read_bytes()),
+            refused.append({"repo": repo, "slot": slot, "path": _rel(p), "sha256": sha256_bytes(p.read_bytes()),
                             "reason": (str(e).splitlines() or [""])[0]})
             continue
         by_repo[repo][slot] = cf.claims
-        files.append({"repo": repo, "slot": slot, "path": str(path), "sha256": sha256_bytes(p.read_bytes()),
+        files.append({"repo": repo, "slot": slot, "path": _rel(p), "sha256": sha256_bytes(p.read_bytes()),
                       "claims": len(cf.claims)})
     entries: dict[str, dict] = {}
     no_adapter, repo_rows = [], []

@@ -1,0 +1,2768 @@
+{
+ "counts": {
+  "claims_need_adapter": 36,
+  "claims_no_adapter": 152,
+  "entries": 25,
+  "refused_slots": 1
+ },
+ "entries": [
+  {
+   "claim_keys": [
+    "CliMA/ClimaTimeSteppers.jl#42",
+    "CliMA/ClimaTimeSteppers.jl#43",
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ],
+   "claims": [
+    {
+     "claim_key": "CliMA/ClimaTimeSteppers.jl#42",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    },
+    {
+     "claim_key": "CliMA/ClimaTimeSteppers.jl#43",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    },
+    {
+     "claim_key": "CliMA/ClimaTimeSteppers.jl#44",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    }
+   ],
+   "function": "ExplicitAlgorithm",
+   "function_sha256": "ae2c32e955cc1d458faaedfd5be876c3445a2d46f4f820c421d4218e522ffe11",
+   "inputs_manifest_sha256": null,
+   "key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "repo": "CliMA/ClimaTimeSteppers.jl"
+  },
+  {
+   "claim_keys": [
+    "CliMA/ClimaTimeSteppers.jl#1"
+   ],
+   "claims": [
+    {
+     "claim_key": "CliMA/ClimaTimeSteppers.jl#1",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "stage_b": true
+    }
+   ],
+   "function": "LSRK144NiegemannDiehlBusch",
+   "function_sha256": "a222d9f315e9514b92b4724b84ea17f40e0e48ef9e84b1a2e8c5d89462672817",
+   "inputs_manifest_sha256": null,
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+   "repo": "CliMA/ClimaTimeSteppers.jl"
+  },
+  {
+   "claim_keys": [
+    "CliMA/ClimaTimeSteppers.jl#0"
+   ],
+   "claims": [
+    {
+     "claim_key": "CliMA/ClimaTimeSteppers.jl#0",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "stage_b": true
+    }
+   ],
+   "function": "LSRK54CarpenterKennedy",
+   "function_sha256": "9016889bc0325739055ae8a3adb8ae2851c1500ff656ee5f865ed2f44940f4fc",
+   "inputs_manifest_sha256": null,
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+   "repo": "CliMA/ClimaTimeSteppers.jl"
+  },
+  {
+   "claim_keys": [
+    "CliMA/ClimaTimeSteppers.jl#45",
+    "CliMA/ClimaTimeSteppers.jl#82"
+   ],
+   "claims": [
+    {
+     "claim_key": "CliMA/ClimaTimeSteppers.jl#45",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    },
+    {
+     "claim_key": "CliMA/ClimaTimeSteppers.jl#82",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    }
+   ],
+   "function": "LSRKEulerMethod",
+   "function_sha256": "30738fd030a1ab6be1f2578eff8bb02a2662170a762251d30e63442e263b3536",
+   "inputs_manifest_sha256": null,
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "repo": "CliMA/ClimaTimeSteppers.jl"
+  },
+  {
+   "claim_keys": [
+    "CliMA/ClimaTimeSteppers.jl#81"
+   ],
+   "claims": [
+    {
+     "claim_key": "CliMA/ClimaTimeSteppers.jl#81",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    }
+   ],
+   "function": "RK4",
+   "function_sha256": "2b0758db7097fd893f4a2391b7f4616c476e62a7c1d189217c58e23f93887179",
+   "inputs_manifest_sha256": null,
+   "key": "CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70",
+   "repo": "CliMA/ClimaTimeSteppers.jl"
+  },
+  {
+   "claim_keys": [
+    "CliMA/ClimaTimeSteppers.jl#79"
+   ],
+   "claims": [
+    {
+     "claim_key": "CliMA/ClimaTimeSteppers.jl#79",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    }
+   ],
+   "function": "SSP22Heuns",
+   "function_sha256": "2a7ba676ad4c601a757d8f9c59eeccfee29f7fd590c3d72296ec8e3e69ba4d82",
+   "inputs_manifest_sha256": null,
+   "key": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad",
+   "repo": "CliMA/ClimaTimeSteppers.jl"
+  },
+  {
+   "claim_keys": [
+    "CliMA/ClimaTimeSteppers.jl#80"
+   ],
+   "claims": [
+    {
+     "claim_key": "CliMA/ClimaTimeSteppers.jl#80",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    }
+   ],
+   "function": "SSP33ShuOsher",
+   "function_sha256": "183903b883c6fbcb0c289542382a03b9279d1226bf3a041efea736ac8befb52c",
+   "inputs_manifest_sha256": null,
+   "key": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883",
+   "repo": "CliMA/ClimaTimeSteppers.jl"
+  },
+  {
+   "claim_keys": [
+    "GeoscienceAustralia/anuga_core#7"
+   ],
+   "claims": [
+    {
+     "claim_key": "GeoscienceAustralia/anuga_core#7",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    }
+   ],
+   "function": "DE1",
+   "function_sha256": "cc802437b68044aa305ab03f829495157817464b29d266be34b6361d28df83ff",
+   "inputs_manifest_sha256": null,
+   "key": "GeoscienceAustralia__anuga_core__DE1__cc802437b6",
+   "repo": "GeoscienceAustralia/anuga_core"
+  },
+  {
+   "claim_keys": [
+    "GeoscienceAustralia/anuga_core#9"
+   ],
+   "claims": [
+    {
+     "claim_key": "GeoscienceAustralia/anuga_core#9",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    }
+   ],
+   "function": "DE2",
+   "function_sha256": "58e96ecda039d35c8f7481f0ecab51f82d9011a1e1ded94a70df5611d6f08c18",
+   "inputs_manifest_sha256": null,
+   "key": "GeoscienceAustralia__anuga_core__DE2__58e96ecda0",
+   "repo": "GeoscienceAustralia/anuga_core"
+  },
+  {
+   "claim_keys": [
+    "GeoscienceAustralia/anuga_core#3",
+    "GeoscienceAustralia/anuga_core#11"
+   ],
+   "claims": [
+    {
+     "claim_key": "GeoscienceAustralia/anuga_core#3",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    },
+    {
+     "claim_key": "GeoscienceAustralia/anuga_core#11",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    }
+   ],
+   "function": "evolve_one_rk2_step",
+   "function_sha256": "908ca2d841eec99b0f9478a4c7c672a3c0afe98c7fe8157cbf50a04591eadf2e",
+   "inputs_manifest_sha256": null,
+   "key": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+   "repo": "GeoscienceAustralia/anuga_core"
+  },
+  {
+   "claim_keys": [
+    "GeoscienceAustralia/anuga_core#4",
+    "GeoscienceAustralia/anuga_core#12"
+   ],
+   "claims": [
+    {
+     "claim_key": "GeoscienceAustralia/anuga_core#4",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    },
+    {
+     "claim_key": "GeoscienceAustralia/anuga_core#12",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "stage_b": true
+    }
+   ],
+   "function": "evolve_one_rk3_step",
+   "function_sha256": "9fac99c102034af8b79531d2b4526e2069f93863115474e41188a9016d734f7f",
+   "inputs_manifest_sha256": null,
+   "key": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+   "repo": "GeoscienceAustralia/anuga_core"
+  },
+  {
+   "claim_keys": [
+    "idaholab/moose#2"
+   ],
+   "claims": [
+    {
+     "claim_key": "idaholab/moose#2",
+     "order_source": "order via closed list",
+     "provenance": "both writers",
+     "stage_b": true
+    }
+   ],
+   "function": "ActuallyExplicitEuler",
+   "function_sha256": "2a011ed080543c2910a7429c8081601a1cfa7156e241f0b28e6cf40f66943af6",
+   "inputs_manifest_sha256": null,
+   "key": "idaholab__moose__ActuallyExplicitEuler__2a011ed080",
+   "repo": "idaholab/moose"
+  },
+  {
+   "claim_keys": [
+    "idaholab/moose#1"
+   ],
+   "claims": [
+    {
+     "claim_key": "idaholab/moose#1",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "stage_b": true
+    }
+   ],
+   "function": "ExplicitEuler",
+   "function_sha256": "03bbe10ff41bd952ca2eac575381eb00c564a0a36115895e81fa6cf504b30e82",
+   "inputs_manifest_sha256": null,
+   "key": "idaholab__moose__ExplicitEuler__03bbe10ff4",
+   "repo": "idaholab/moose"
+  },
+  {
+   "claim_keys": [
+    "idaholab/moose#5"
+   ],
+   "claims": [
+    {
+     "claim_key": "idaholab/moose#5",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "stage_b": true
+    }
+   ],
+   "function": "ExplicitMidpoint",
+   "function_sha256": "a9763168da804b36bea5a0dd2d76bf694ba19acc9ae9c5615dfcc4583d03c481",
+   "inputs_manifest_sha256": null,
+   "key": "idaholab__moose__ExplicitMidpoint__a9763168da",
+   "repo": "idaholab/moose"
+  },
+  {
+   "claim_keys": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ],
+   "claims": [
+    {
+     "claim_key": "idaholab/moose#11",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "stage_b": true
+    },
+    {
+     "claim_key": "idaholab/moose#12",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "stage_b": true
+    },
+    {
+     "claim_key": "idaholab/moose#13",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "stage_b": true
+    }
+   ],
+   "function": "ExplicitSSPRungeKutta",
+   "function_sha256": "d106ffcff344a799f162bb260bed02190f3fb8ada23249612927912d721aa2f0",
+   "inputs_manifest_sha256": null,
+   "key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+   "repo": "idaholab/moose"
+  },
+  {
+   "claim_keys": [
+    "idaholab/moose#20",
+    "idaholab/moose#21"
+   ],
+   "claims": [
+    {
+     "claim_key": "idaholab/moose#20",
+     "order_source": null,
+     "provenance": "single-writer",
+     "stage_b": false
+    },
+    {
+     "claim_key": "idaholab/moose#21",
+     "order_source": null,
+     "provenance": "single-writer",
+     "stage_b": false
+    }
+   ],
+   "function": "ExplicitTVDRK2",
+   "function_sha256": "c2fa28ebec94df514a0e32962dd72d5d00570a78194d1e36482443535f23dd11",
+   "inputs_manifest_sha256": null,
+   "key": "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+   "repo": "idaholab/moose"
+  },
+  {
+   "claim_keys": [
+    "idaholab/moose#6"
+   ],
+   "claims": [
+    {
+     "claim_key": "idaholab/moose#6",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "stage_b": true
+    }
+   ],
+   "function": "Heun",
+   "function_sha256": "e20840b164ae4ef130328c5a9a38032c995ada6cf23e75b57006016825edebd5",
+   "inputs_manifest_sha256": null,
+   "key": "idaholab__moose__Heun__e20840b164",
+   "repo": "idaholab/moose"
+  },
+  {
+   "claim_keys": [
+    "idaholab/moose#7"
+   ],
+   "claims": [
+    {
+     "claim_key": "idaholab/moose#7",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "stage_b": true
+    }
+   ],
+   "function": "Ralston",
+   "function_sha256": "10e38ebe0f9bd2b5437b0b8210010c4cbdada09ab9b086895efcd30d962cd231",
+   "inputs_manifest_sha256": null,
+   "key": "idaholab__moose__Ralston__10e38ebe0f",
+   "repo": "idaholab/moose"
+  },
+  {
+   "claim_keys": [
+    "mberto79/XCALibre.jl#3"
+   ],
+   "claims": [
+    {
+     "claim_key": "mberto79/XCALibre.jl#3",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "stage_b": true
+    }
+   ],
+   "function": "RK2",
+   "function_sha256": "53e3562b0174214ccfdc39ce177b729575fcf2c6182733623621438854c4591e",
+   "inputs_manifest_sha256": null,
+   "key": "mberto79__XCALibre.jl__RK2__53e3562b01",
+   "repo": "mberto79/XCALibre.jl"
+  },
+  {
+   "claim_keys": [
+    "mberto79/XCALibre.jl#4",
+    "mberto79/XCALibre.jl#7"
+   ],
+   "claims": [
+    {
+     "claim_key": "mberto79/XCALibre.jl#4",
+     "order_source": null,
+     "provenance": "single-writer",
+     "stage_b": false
+    },
+    {
+     "claim_key": "mberto79/XCALibre.jl#7",
+     "order_source": null,
+     "provenance": "single-writer",
+     "stage_b": false
+    }
+   ],
+   "function": "RK3",
+   "function_sha256": "683fa1663347c259c2c0c05f8794bc9ee3d42cca490ad324583f08915c03aaf9",
+   "inputs_manifest_sha256": null,
+   "key": "mberto79__XCALibre.jl__RK3__683fa16633",
+   "repo": "mberto79/XCALibre.jl"
+  },
+  {
+   "claim_keys": [
+    "mberto79/XCALibre.jl#5",
+    "mberto79/XCALibre.jl#8"
+   ],
+   "claims": [
+    {
+     "claim_key": "mberto79/XCALibre.jl#5",
+     "order_source": "order via closed list",
+     "provenance": "single-writer",
+     "stage_b": true
+    },
+    {
+     "claim_key": "mberto79/XCALibre.jl#8",
+     "order_source": null,
+     "provenance": "single-writer",
+     "stage_b": false
+    }
+   ],
+   "function": "RK4",
+   "function_sha256": "2b0758db7097fd893f4a2391b7f4616c476e62a7c1d189217c58e23f93887179",
+   "inputs_manifest_sha256": null,
+   "key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+   "repo": "mberto79/XCALibre.jl"
+  },
+  {
+   "claim_keys": [
+    "mberto79/XCALibre.jl#6",
+    "mberto79/XCALibre.jl#9"
+   ],
+   "claims": [
+    {
+     "claim_key": "mberto79/XCALibre.jl#6",
+     "order_source": null,
+     "provenance": "single-writer",
+     "stage_b": false
+    },
+    {
+     "claim_key": "mberto79/XCALibre.jl#9",
+     "order_source": null,
+     "provenance": "single-writer",
+     "stage_b": false
+    }
+   ],
+   "function": "RK5",
+   "function_sha256": "5e8d0c43b810d456609e1af01aecfa0b8c221a30e5ff2d7e082274c836afcb0a",
+   "inputs_manifest_sha256": null,
+   "key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+   "repo": "mberto79/XCALibre.jl"
+  },
+  {
+   "claim_keys": [
+    "trixi-framework/Trixi.jl#0"
+   ],
+   "claims": [
+    {
+     "claim_key": "trixi-framework/Trixi.jl#0",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "stage_b": true
+    }
+   ],
+   "function": "Trixi.PairedExplicitRK2",
+   "function_sha256": "7d96e1878f20a9155b64a889e7551d8b916aa70ed452815ba8a4c1cebedb45e8",
+   "inputs_manifest_sha256": null,
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f",
+   "repo": "trixi-framework/Trixi.jl"
+  },
+  {
+   "claim_keys": [
+    "trixi-framework/Trixi.jl#1"
+   ],
+   "claims": [
+    {
+     "claim_key": "trixi-framework/Trixi.jl#1",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "stage_b": true
+    }
+   ],
+   "function": "Trixi.PairedExplicitRK3",
+   "function_sha256": "e7e5b732e7d699095eaf028452906656d24c56fe6711140ee87c69b9d7f05827",
+   "inputs_manifest_sha256": null,
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+   "repo": "trixi-framework/Trixi.jl"
+  },
+  {
+   "claim_keys": [
+    "trixi-framework/Trixi.jl#2"
+   ],
+   "claims": [
+    {
+     "claim_key": "trixi-framework/Trixi.jl#2",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "stage_b": true
+    }
+   ],
+   "function": "Trixi.PairedExplicitRK4",
+   "function_sha256": "bd5e2ce57ef8cb6fd705992b5ce779ef633a9fa80028b7683abca586bf1eeeb9",
+   "inputs_manifest_sha256": null,
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e",
+   "repo": "trixi-framework/Trixi.jl"
+  }
+ ],
+ "key": "manifest_r5.key_of(repo, function)",
+ "needs_adapter_rule": "IN DOMAIN (15.A5: method_class explicit_rk or low_storage_rk, function non-null, probed language; domain.classify); order not required: reach is over every in-domain claim (15.B3, P4, STAGE A INPUTS (c))",
+ "no_adapter": [
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#2",
+   "function": "MIS2",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#3",
+   "function": "MIS3C",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#4",
+   "function": "MIS4",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#5",
+   "function": "MIS4a",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#6",
+   "function": "TVDMISA",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#7",
+   "function": "TVDMISB",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#8",
+   "function": "WSRK2",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#9",
+   "function": "WSRK3",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#10",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#11",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#12",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#13",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#14",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#15",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#16",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#17",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#18",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#19",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#20",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#21",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#22",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#23",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#24",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#25",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#26",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#27",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#28",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#29",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#30",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#31",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#32",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#33",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#34",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#35",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#36",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#37",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#38",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#39",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#40",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#41",
+   "function": "IMEXAlgorithm",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#46",
+   "function": "RosenbrockAlgorithm",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#47",
+   "function": "ARS111",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#48",
+   "function": "ARS121",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#49",
+   "function": "ARS122",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#50",
+   "function": "ARS233",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#51",
+   "function": "ARS232",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#52",
+   "function": "ARS222",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#53",
+   "function": "ARS343",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#54",
+   "function": "ARS443",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#55",
+   "function": "IMKG232a",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#56",
+   "function": "IMKG232b",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#57",
+   "function": "IMKG242a",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#58",
+   "function": "IMKG242b",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#59",
+   "function": "IMKG243a",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#60",
+   "function": "IMKG252a",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#61",
+   "function": "IMKG252b",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#62",
+   "function": "IMKG253a",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#63",
+   "function": "IMKG253b",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#64",
+   "function": "IMKG254a",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#65",
+   "function": "IMKG254b",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#66",
+   "function": "IMKG254c",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#67",
+   "function": "IMKG342a",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#68",
+   "function": "IMKG343a",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#69",
+   "function": "DBM453",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#70",
+   "function": "HOMMEM1",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#71",
+   "function": "ARK437L2SA1",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#72",
+   "function": "ARK548L2SA2",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#73",
+   "function": "ARK2GKC",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#74",
+   "function": "SSP222",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#75",
+   "function": "SSP322",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#76",
+   "function": "SSP332",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#77",
+   "function": "SSP433",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#78",
+   "function": "SSP333",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#83",
+   "function": "SSPKnoth",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "text": null
+  },
+  {
+   "claim_key": "code-saturne/code_saturne#0",
+   "function": "CS_EQKEY_TIME_SCHEME",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "code-saturne/code_saturne",
+   "text": null
+  },
+  {
+   "claim_key": "code-saturne/code_saturne#1",
+   "function": null,
+   "reason": "OUT OF DOMAIN: no_function_named",
+   "reasons": [
+    "no_function_named",
+    "other"
+   ],
+   "repo": "code-saturne/code_saturne",
+   "text": null
+  },
+  {
+   "claim_key": "code-saturne/code_saturne#2",
+   "function": null,
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit",
+    "no_function_named"
+   ],
+   "repo": "code-saturne/code_saturne",
+   "text": null
+  },
+  {
+   "claim_key": "code-saturne/code_saturne#3",
+   "function": null,
+   "reason": "OUT OF DOMAIN: multistep",
+   "reasons": [
+    "multistep",
+    "no_function_named"
+   ],
+   "repo": "code-saturne/code_saturne",
+   "text": null
+  },
+  {
+   "claim_key": "code-saturne/code_saturne#4",
+   "function": "first_order",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "code-saturne/code_saturne",
+   "text": null
+  },
+  {
+   "claim_key": "cselab/aphros#0",
+   "function": "ConvDiffVectImp",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit",
+    "compiled"
+   ],
+   "repo": "cselab/aphros",
+   "text": null
+  },
+  {
+   "claim_key": "cselab/aphros#1",
+   "function": "ConvDiffVectExp",
+   "reason": "OUT OF DOMAIN: compiled",
+   "reasons": [
+    "compiled",
+    "other"
+   ],
+   "repo": "cselab/aphros",
+   "text": null
+  },
+  {
+   "claim_key": "cselab/aphros#2",
+   "function": "Proj",
+   "reason": "OUT OF DOMAIN: compiled",
+   "reasons": [
+    "compiled",
+    "other"
+   ],
+   "repo": "cselab/aphros",
+   "text": null
+  },
+  {
+   "claim_key": "FiniteVolumeTransportPhenomena/JFVTool.jl#0",
+   "function": "transientTerm",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "text": null
+  },
+  {
+   "claim_key": "flexi-framework/flexi#0",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: compiled",
+   "reasons": [
+    "compiled"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": null
+  },
+  {
+   "claim_key": "flexi-framework/flexi#1",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: compiled",
+   "reasons": [
+    "compiled"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": null
+  },
+  {
+   "claim_key": "flexi-framework/flexi#2",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: compiled",
+   "reasons": [
+    "compiled"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": null
+  },
+  {
+   "claim_key": "flexi-framework/flexi#3",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: compiled",
+   "reasons": [
+    "compiled"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": null
+  },
+  {
+   "claim_key": "flexi-framework/flexi#4",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: compiled",
+   "reasons": [
+    "compiled"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": null
+  },
+  {
+   "claim_key": "flexi-framework/flexi#5",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: compiled",
+   "reasons": [
+    "compiled"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": null
+  },
+  {
+   "claim_key": "flexi-framework/flexi#6",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: compiled",
+   "reasons": [
+    "compiled"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": null
+  },
+  {
+   "claim_key": "flexi-framework/flexi#7",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit",
+    "compiled"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": null
+  },
+  {
+   "claim_key": "flexi-framework/flexi#8",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: compiled",
+   "reasons": [
+    "compiled",
+    "other"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": null
+  },
+  {
+   "claim_key": "flexi-framework/flexi#9",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "compiled",
+    "other"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": "other: writers disagree on method_class"
+  },
+  {
+   "claim_key": "flexi-framework/flexi#10",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "compiled",
+    "other"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": "other: writers disagree on method_class"
+  },
+  {
+   "claim_key": "flexi-framework/flexi#11",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "compiled",
+    "other"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": "other: writers disagree on method_class"
+  },
+  {
+   "claim_key": "flexi-framework/flexi#12",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: compiled",
+   "reasons": [
+    "compiled"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": null
+  },
+  {
+   "claim_key": "flexi-framework/flexi#13",
+   "function": "TimeDiscMethod",
+   "reason": "OUT OF DOMAIN: compiled",
+   "reasons": [
+    "compiled"
+   ],
+   "repo": "flexi-framework/flexi",
+   "text": null
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#0",
+   "function": "Kinematic_viscosity_operator",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "GeoscienceAustralia/anuga_core",
+   "text": null
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#1",
+   "function": "Kinematic_viscosity_operator",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "GeoscienceAustralia/anuga_core",
+   "text": null
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#2",
+   "function": "evolve_one_euler_step",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "GeoscienceAustralia/anuga_core",
+   "text": null
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#5",
+   "function": "evolve_one_ader2_step",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "GeoscienceAustralia/anuga_core",
+   "text": null
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#6",
+   "function": "DE0",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "GeoscienceAustralia/anuga_core",
+   "text": null
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#8",
+   "function": "DE_ader2",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "GeoscienceAustralia/anuga_core",
+   "text": null
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#10",
+   "function": "evolve_one_euler_step",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "GeoscienceAustralia/anuga_core",
+   "text": null
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#13",
+   "function": "evolve_one_ader2_step",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "GeoscienceAustralia/anuga_core",
+   "text": null
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#0",
+   "function": "solveFiniteElements",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "gimli-org/pyGIMLi",
+   "text": null
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#1",
+   "function": "solveFiniteElements",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "gimli-org/pyGIMLi",
+   "text": null
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#2",
+   "function": "solveFiniteElements",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "gimli-org/pyGIMLi",
+   "text": null
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#3",
+   "function": "solveFiniteElements",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "gimli-org/pyGIMLi",
+   "text": null
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#4",
+   "function": "crankNicolson",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "gimli-org/pyGIMLi",
+   "text": null
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#5",
+   "function": "crankNicolson",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "gimli-org/pyGIMLi",
+   "text": null
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#6",
+   "function": "crankNicolson",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "gimli-org/pyGIMLi",
+   "text": null
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#7",
+   "function": "RungeKutta",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "gimli-org/pyGIMLi",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#0",
+   "function": "ImplicitEuler",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#3",
+   "function": "CrankNicolson",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#4",
+   "function": "BDF2",
+   "reason": "OUT OF DOMAIN: multistep",
+   "reasons": [
+    "multistep"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#8",
+   "function": "ImplicitMidpoint",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#9",
+   "function": "NewmarkBeta",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#10",
+   "function": "CentralDifference",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#14",
+   "function": "ExplicitMixedOrder",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#15",
+   "function": null,
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit",
+    "no_function_named"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#16",
+   "function": "LStableDirk2",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#17",
+   "function": "LStableDirk3",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#18",
+   "function": "LStableDirk4",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#19",
+   "function": "AStableDirk4",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#22",
+   "function": "AStableDirk4",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#23",
+   "function": "LStableDirk2",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#24",
+   "function": "LStableDirk3",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#25",
+   "function": "LStableDirk4",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "idaholab/moose#26",
+   "function": "TimeDependentEquationSystem",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "idaholab/moose",
+   "text": null
+  },
+  {
+   "claim_key": "INSIGNEO/openBF#0",
+   "function": null,
+   "reason": "OUT OF DOMAIN: no_function_named",
+   "reasons": [
+    "no_function_named",
+    "other"
+   ],
+   "repo": "INSIGNEO/openBF",
+   "text": null
+  },
+  {
+   "claim_key": "INSIGNEO/openBF#1",
+   "function": null,
+   "reason": "OUT OF DOMAIN: no_function_named",
+   "reasons": [
+    "no_function_named",
+    "other"
+   ],
+   "repo": "INSIGNEO/openBF",
+   "text": null
+  },
+  {
+   "claim_key": "jacobwilliams/Fortran-Astrodynamics-Toolkit#0",
+   "function": null,
+   "reason": "OUT OF DOMAIN: compiled",
+   "reasons": [
+    "compiled",
+    "no_function_named",
+    "other"
+   ],
+   "repo": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "text": null
+  },
+  {
+   "claim_key": "mberto79/XCALibre.jl#0",
+   "function": "Euler",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "mberto79/XCALibre.jl",
+   "text": null
+  },
+  {
+   "claim_key": "mberto79/XCALibre.jl#1",
+   "function": "CrankNicolson",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "mberto79/XCALibre.jl",
+   "text": null
+  },
+  {
+   "claim_key": "mberto79/XCALibre.jl#2",
+   "function": "FEuler",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "mberto79/XCALibre.jl",
+   "text": null
+  },
+  {
+   "claim_key": "mdolab/adflow#0",
+   "function": null,
+   "reason": "OUT OF DOMAIN: multistep",
+   "reasons": [
+    "multistep",
+    "no_function_named"
+   ],
+   "repo": "mdolab/adflow",
+   "text": null
+  },
+  {
+   "claim_key": "mdolab/adflow#1",
+   "function": null,
+   "reason": "OUT OF DOMAIN: multistep",
+   "reasons": [
+    "multistep",
+    "no_function_named"
+   ],
+   "repo": "mdolab/adflow",
+   "text": null
+  },
+  {
+   "claim_key": "mdolab/adflow#2",
+   "function": null,
+   "reason": "OUT OF DOMAIN: no_function_named",
+   "reasons": [
+    "no_function_named"
+   ],
+   "repo": "mdolab/adflow",
+   "text": null
+  },
+  {
+   "claim_key": "mdolab/adflow#3",
+   "function": null,
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit",
+    "no_function_named"
+   ],
+   "repo": "mdolab/adflow",
+   "text": null
+  },
+  {
+   "claim_key": "mdolab/adflow#4",
+   "function": null,
+   "reason": "OUT OF DOMAIN: no_function_named",
+   "reasons": [
+    "no_function_named",
+    "other"
+   ],
+   "repo": "mdolab/adflow",
+   "text": null
+  },
+  {
+   "claim_key": "mdolab/adflow#5",
+   "function": null,
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit",
+    "no_function_named"
+   ],
+   "repo": "mdolab/adflow",
+   "text": null
+  },
+  {
+   "claim_key": "mdolab/adflow#6",
+   "function": null,
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit",
+    "no_function_named"
+   ],
+   "repo": "mdolab/adflow",
+   "text": null
+  },
+  {
+   "claim_key": "sintefmath/Jutul.jl#0",
+   "function": "simulate",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "sintefmath/Jutul.jl",
+   "text": null
+  },
+  {
+   "claim_key": "trixi-framework/Trixi.jl#3",
+   "function": "Trixi.RelaxationRK44",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "trixi-framework/Trixi.jl",
+   "text": "other: writers disagree on method_class"
+  },
+  {
+   "claim_key": "trixi-framework/Trixi.jl#4",
+   "function": "Trixi.RelaxationRalston3",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "trixi-framework/Trixi.jl",
+   "text": "other: writers disagree on method_class"
+  },
+  {
+   "claim_key": "trixi-framework/Trixi.jl#5",
+   "function": "Trixi.RelaxationCKL43",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "trixi-framework/Trixi.jl",
+   "text": "other: writers disagree on method_class"
+  },
+  {
+   "claim_key": "trixi-framework/Trixi.jl#6",
+   "function": "Trixi.RelaxationCKL54",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "trixi-framework/Trixi.jl",
+   "text": "other: writers disagree on method_class"
+  },
+  {
+   "claim_key": "usnistgov/fipy#0",
+   "function": "TransientTerm",
+   "reason": "OUT OF DOMAIN: other",
+   "reasons": [
+    "other"
+   ],
+   "repo": "usnistgov/fipy",
+   "text": null
+  },
+  {
+   "claim_key": "vavrines/Kinetic.jl#0",
+   "function": "step!",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "vavrines/Kinetic.jl",
+   "text": null
+  },
+  {
+   "claim_key": "vavrines/Kinetic.jl#1",
+   "function": "update!",
+   "reason": "OUT OF DOMAIN: imex_implicit_part",
+   "reasons": [
+    "imex_implicit_part"
+   ],
+   "repo": "vavrines/Kinetic.jl",
+   "text": null
+  },
+  {
+   "claim_key": "WIAS-PDELib/VoronoiFVM.jl#0",
+   "function": "solve",
+   "reason": "OUT OF DOMAIN: implicit",
+   "reasons": [
+    "implicit"
+   ],
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "text": null
+  }
+ ],
+ "refused_slots": [
+  {
+   "path": "benchmark/claims_r5/out/usnistgov__fipy/w1/claims.json",
+   "reason": "claim 0: evidence check: doc_evidence[0]: line range outside file: [169, 176], _docstrings/fipy/terms/transientTerm.py.md has 151 lines",
+   "repo": "usnistgov/fipy",
+   "sha256": "de19eaa31eae2e7e17b7db9ca3f3269c8f6a36d97330c4eb9c90350369be489a",
+   "slot": "w1"
+  }
+ ],
+ "repositories": [
+  {
+   "claims": 84,
+   "class": "in-scope",
+   "need_adapter": 10,
+   "refused_slots": [],
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 5,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "code-saturne/code_saturne",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 0,
+   "class": "compiled-only",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "conservation-laws/ryujin",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 3,
+   "class": "compiled-only",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "cselab/aphros",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 0,
+   "class": "compiled-only",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "devsim/devsim",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 1,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 14,
+   "class": "compiled-only",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "flexi-framework/flexi",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 0,
+   "class": "compiled-only",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "fppimenta/rheoTool",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 14,
+   "class": "in-scope",
+   "need_adapter": 6,
+   "refused_slots": [],
+   "repo": "GeoscienceAustralia/anuga_core",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 8,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "gimli-org/pyGIMLi",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 27,
+   "class": "in-scope",
+   "need_adapter": 10,
+   "refused_slots": [],
+   "repo": "idaholab/moose",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 2,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "INSIGNEO/openBF",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 0,
+   "class": "compiled-only",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "ITHACA-FV/ITHACA-FV",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 1,
+   "class": "compiled-only",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 10,
+   "class": "in-scope",
+   "need_adapter": 7,
+   "refused_slots": [],
+   "repo": "mberto79/XCALibre.jl",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 7,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "mdolab/adflow",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 0,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "SciML/FiniteVolumeMethod.jl",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 0,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "SciML/RootedTrees.jl",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 0,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "simpeg/discretize",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 0,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "simpeg/simpeg",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 1,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "sintefmath/Jutul.jl",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 0,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "stfc/PSyclone",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 7,
+   "class": "in-scope",
+   "need_adapter": 3,
+   "refused_slots": [],
+   "repo": "trixi-framework/Trixi.jl",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 1,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [
+    "w1"
+   ],
+   "repo": "usnistgov/fipy",
+   "resolution": "single-writer repository",
+   "slots": [
+    "w2"
+   ]
+  },
+  {
+   "claims": 2,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "vavrines/Kinetic.jl",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  },
+  {
+   "claims": 1,
+   "class": "in-scope",
+   "need_adapter": 0,
+   "refused_slots": [],
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "resolution": "both writers",
+   "slots": [
+    "w1",
+    "w2"
+   ]
+  }
+ ],
+ "schema": "adapters_r5/queue v1",
+ "slot_files": [
+  {
+   "claims": 47,
+   "path": "benchmark/claims_r5/out/CliMA__ClimaTimeSteppers.jl/w1/claims.json",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "sha256": "b20337215c7cb2d31e71f9a58ee65f6d60196d3fc4016f4699fd377e4d8d9d63",
+   "slot": "w1"
+  },
+  {
+   "claims": 47,
+   "path": "benchmark/claims_r5/out_void/CliMA__ClimaTimeSteppers.jl/w2-orig/claims.json",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "sha256": "1098646fb4306683c21afdf3ea845108fc9502e154acbf4c3de0f08203cc2335",
+   "slot": "w2"
+  },
+  {
+   "claims": 4,
+   "path": "benchmark/claims_r5/out_pending/code-saturne__code_saturne/w1-orig/claims.json",
+   "repo": "code-saturne/code_saturne",
+   "sha256": "e914b9756fd7bcf324e407e1ef9b746fda410ef505afd278dc9af771f992afe3",
+   "slot": "w1"
+  },
+  {
+   "claims": 3,
+   "path": "benchmark/claims_r5/out_pending/code-saturne__code_saturne/w2-orig/claims.json",
+   "repo": "code-saturne/code_saturne",
+   "sha256": "eb2145de223fad8925bd029b96407eec0b897519a1b04d8f52c5ecd464c1901d",
+   "slot": "w2"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/conservation-laws__ryujin/w1/claims.json",
+   "repo": "conservation-laws/ryujin",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w1"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/conservation-laws__ryujin/w2/claims.json",
+   "repo": "conservation-laws/ryujin",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w2"
+  },
+  {
+   "claims": 3,
+   "path": "benchmark/claims_r5/out/cselab__aphros/w1/claims.json",
+   "repo": "cselab/aphros",
+   "sha256": "f2ce84937e435d6e4dd1d618ac433aa3b691a9e9877002d7187ce77ecd2a5006",
+   "slot": "w1"
+  },
+  {
+   "claims": 3,
+   "path": "benchmark/claims_r5/out/cselab__aphros/w2/claims.json",
+   "repo": "cselab/aphros",
+   "sha256": "16eee21eb4ea033a86c673a8d813f722cb555be43295db9d749e86b6be6cbde3",
+   "slot": "w2"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/devsim__devsim/w1/claims.json",
+   "repo": "devsim/devsim",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w1"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/devsim__devsim/w2/claims.json",
+   "repo": "devsim/devsim",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w2"
+  },
+  {
+   "claims": 1,
+   "path": "benchmark/claims_r5/out/FiniteVolumeTransportPhenomena__JFVTool.jl/w1/claims.json",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "sha256": "98e35a43a47dde6107b60ff6b50ed851a29694f27a33c4b6f15bfff0c49a9582",
+   "slot": "w1"
+  },
+  {
+   "claims": 1,
+   "path": "benchmark/claims_r5/out/FiniteVolumeTransportPhenomena__JFVTool.jl/w2/claims.json",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "sha256": "e5db5ed2326fdfa3655ef7a30a9c438f845ff89341e0acaca8acbeed6c1256ed",
+   "slot": "w2"
+  },
+  {
+   "claims": 13,
+   "path": "benchmark/claims_r5/out/flexi-framework__flexi/w1/claims.json",
+   "repo": "flexi-framework/flexi",
+   "sha256": "119ce203e34e037cd126d6d7c75346efe88fda62c0c0b6a6b94d7f28034fe18d",
+   "slot": "w1"
+  },
+  {
+   "claims": 13,
+   "path": "benchmark/claims_r5/out/flexi-framework__flexi/w2/claims.json",
+   "repo": "flexi-framework/flexi",
+   "sha256": "77360eec39a34ac46a5bfcae198eedec1a0a4ad6c853d92162753e923b6debdb",
+   "slot": "w2"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/fppimenta__rheoTool/w1/claims.json",
+   "repo": "fppimenta/rheoTool",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w1"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/fppimenta__rheoTool/w2/claims.json",
+   "repo": "fppimenta/rheoTool",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w2"
+  },
+  {
+   "claims": 6,
+   "path": "benchmark/claims_r5/out/GeoscienceAustralia__anuga_core/w1/claims.json",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "sha256": "52d43dc927befd70d3de8ecb63567bdeffb73e4ef611e5948d4fde62b3995218",
+   "slot": "w1"
+  },
+  {
+   "claims": 10,
+   "path": "benchmark/claims_r5/out_void/GeoscienceAustralia__anuga_core/w2-orig/claims.json",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "sha256": "9595080205dfdc613dc0be7bc6f6ca7fd38c2d7d8eef70238c0cfd13dc6e2d15",
+   "slot": "w2"
+  },
+  {
+   "claims": 8,
+   "path": "benchmark/claims_r5/out/gimli-org__pyGIMLi/w1/claims.json",
+   "repo": "gimli-org/pyGIMLi",
+   "sha256": "05c7fb0396f74416aab1d2a5025f6c5f39aaa36f724344ce88ff6294cc9428a2",
+   "slot": "w1"
+  },
+  {
+   "claims": 8,
+   "path": "benchmark/claims_r5/out/gimli-org__pyGIMLi/w2/claims.json",
+   "repo": "gimli-org/pyGIMLi",
+   "sha256": "83deeafcf759137ef298c937fcbf4569bbcc89bdbeef0b03eccc09e99c7f96a0",
+   "slot": "w2"
+  },
+  {
+   "claims": 21,
+   "path": "benchmark/claims_r5/out_void/idaholab__moose/w1-orig/claims.json",
+   "repo": "idaholab/moose",
+   "sha256": "9767a9524960bbaad67cb04e02f61c51a6fbdb36c1f3d3fec802d7727ec78771",
+   "slot": "w1"
+  },
+  {
+   "claims": 22,
+   "path": "benchmark/claims_r5/out_void/idaholab__moose/w2-orig/claims.json",
+   "repo": "idaholab/moose",
+   "sha256": "71fc6b9a73c006aa1bd11144d3c2903a6c855f5adeea0255b293e0d6a3b8f448",
+   "slot": "w2"
+  },
+  {
+   "claims": 1,
+   "path": "benchmark/claims_r5/out/INSIGNEO__openBF/w1/claims.json",
+   "repo": "INSIGNEO/openBF",
+   "sha256": "5791633aec861d9f3fb60a5c69be96c5a322cd1d96b5c5edc4fc89d91de6d713",
+   "slot": "w1"
+  },
+  {
+   "claims": 1,
+   "path": "benchmark/claims_r5/out/INSIGNEO__openBF/w2/claims.json",
+   "repo": "INSIGNEO/openBF",
+   "sha256": "baf9119f5d4dce6ee169bb8def6fba2e9ecd6e7451bed271a78124a4e647064f",
+   "slot": "w2"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/ITHACA-FV__ITHACA-FV/w1/claims.json",
+   "repo": "ITHACA-FV/ITHACA-FV",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w1"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/ITHACA-FV__ITHACA-FV/w2/claims.json",
+   "repo": "ITHACA-FV/ITHACA-FV",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w2"
+  },
+  {
+   "claims": 1,
+   "path": "benchmark/claims_r5/out/jacobwilliams__Fortran-Astrodynamics-Toolkit/w1/claims.json",
+   "repo": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "sha256": "81e8f7e67fa0ee543a70d9bde94bc338994f2c9aa72d991a9df5c0812e2eed57",
+   "slot": "w1"
+  },
+  {
+   "claims": 1,
+   "path": "benchmark/claims_r5/out/jacobwilliams__Fortran-Astrodynamics-Toolkit/w2/claims.json",
+   "repo": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "sha256": "81e8f7e67fa0ee543a70d9bde94bc338994f2c9aa72d991a9df5c0812e2eed57",
+   "slot": "w2"
+  },
+  {
+   "claims": 7,
+   "path": "benchmark/claims_r5/out_pending/mberto79__XCALibre.jl/w1-orig/claims.json",
+   "repo": "mberto79/XCALibre.jl",
+   "sha256": "ba5e9e0f9b4257ca6438a53d85a8862d35d7622908c4fc7dc21d08fd18b8dbda",
+   "slot": "w1"
+  },
+  {
+   "claims": 7,
+   "path": "benchmark/claims_r5/out_pending/mberto79__XCALibre.jl/w2-orig/claims.json",
+   "repo": "mberto79/XCALibre.jl",
+   "sha256": "55b55f8df364ed09281abfae7eeb23aa71330d73ee6c787857c8fd3809aba3d0",
+   "slot": "w2"
+  },
+  {
+   "claims": 4,
+   "path": "benchmark/claims_r5/out/mdolab__adflow/w1/claims.json",
+   "repo": "mdolab/adflow",
+   "sha256": "9b98844448da5e772c1be81169a9b25e8023cfad49e5dd892aabedfda111cbfa",
+   "slot": "w1"
+  },
+  {
+   "claims": 6,
+   "path": "benchmark/claims_r5/out/mdolab__adflow/w2/claims.json",
+   "repo": "mdolab/adflow",
+   "sha256": "523a57a7c6a2682e7f8ea7d73beb13158accd6f9818d56075ace2891a450263b",
+   "slot": "w2"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/SciML__FiniteVolumeMethod.jl/w1/claims.json",
+   "repo": "SciML/FiniteVolumeMethod.jl",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w1"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/SciML__FiniteVolumeMethod.jl/w2/claims.json",
+   "repo": "SciML/FiniteVolumeMethod.jl",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w2"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/SciML__RootedTrees.jl/w1/claims.json",
+   "repo": "SciML/RootedTrees.jl",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w1"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/SciML__RootedTrees.jl/w2/claims.json",
+   "repo": "SciML/RootedTrees.jl",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w2"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out_pending/simpeg__discretize/w1-orig/claims.json",
+   "repo": "simpeg/discretize",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w1"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out_pending/simpeg__discretize/w2-orig/claims.json",
+   "repo": "simpeg/discretize",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w2"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/simpeg__simpeg/w1/claims.json",
+   "repo": "simpeg/simpeg",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w1"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out_pending/simpeg__simpeg/w2-orig/claims.json",
+   "repo": "simpeg/simpeg",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w2"
+  },
+  {
+   "claims": 1,
+   "path": "benchmark/claims_r5/out/sintefmath__Jutul.jl/w1/claims.json",
+   "repo": "sintefmath/Jutul.jl",
+   "sha256": "2084dd56ae541a9bb77fd7ed256e0245bad3f92bc8377e9ed61d5ebc15ce2009",
+   "slot": "w1"
+  },
+  {
+   "claims": 1,
+   "path": "benchmark/claims_r5/out/sintefmath__Jutul.jl/w2/claims.json",
+   "repo": "sintefmath/Jutul.jl",
+   "sha256": "29fe6a43162de0f3cd9e47d68d7cfad3c0218d53b5144e60c68278e140eb741d",
+   "slot": "w2"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/stfc__PSyclone/w1/claims.json",
+   "repo": "stfc/PSyclone",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w1"
+  },
+  {
+   "claims": 0,
+   "path": "benchmark/claims_r5/out/stfc__PSyclone/w2/claims.json",
+   "repo": "stfc/PSyclone",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "slot": "w2"
+  },
+  {
+   "claims": 7,
+   "path": "benchmark/claims_r5/out_void/trixi-framework__Trixi.jl/w1-orig/claims.json",
+   "repo": "trixi-framework/Trixi.jl",
+   "sha256": "384c989abf1a71e204a3755d6959da42353bf60c3cf97e832df8fbb06de9f31d",
+   "slot": "w1"
+  },
+  {
+   "claims": 7,
+   "path": "benchmark/claims_r5/out_void/trixi-framework__Trixi.jl/w2-orig/claims.json",
+   "repo": "trixi-framework/Trixi.jl",
+   "sha256": "6de6c4397b868f033d2c60a24afe395aaaa45e0bf63fbb41f0dbec21a816e02a",
+   "slot": "w2"
+  },
+  {
+   "claims": 1,
+   "path": "benchmark/claims_r5/out/usnistgov__fipy/w2/claims.json",
+   "repo": "usnistgov/fipy",
+   "sha256": "cd4b94423dcb1b26b5bd5b74b1ca4bbdaf7d0f215f312ffb2ae8690da9b59e01",
+   "slot": "w2"
+  },
+  {
+   "claims": 1,
+   "path": "benchmark/claims_r5/out/vavrines__Kinetic.jl/w1/claims.json",
+   "repo": "vavrines/Kinetic.jl",
+   "sha256": "bfe7e5814a047c482742d413a198eca1cd152e6d3d40ef893276de87ff9e78f9",
+   "slot": "w1"
+  },
+  {
+   "claims": 1,
+   "path": "benchmark/claims_r5/out/vavrines__Kinetic.jl/w2/claims.json",
+   "repo": "vavrines/Kinetic.jl",
+   "sha256": "b31d6238971197d1b1e8e7b5efa95f1f89fc41f00cf584430231fd71ff38a1cc",
+   "slot": "w2"
+  },
+  {
+   "claims": 1,
+   "path": "benchmark/claims_r5/out/WIAS-PDELib__VoronoiFVM.jl/w1/claims.json",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "sha256": "7efdb0388987dd77e76d1e83338099ece806a36c75d437bd14cbfad6842ef550",
+   "slot": "w1"
+  },
+  {
+   "claims": 1,
+   "path": "benchmark/claims_r5/out/WIAS-PDELib__VoronoiFVM.jl/w2/claims.json",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "sha256": "4c12ee2c57b18f386562154a10e5d70af2fbc0907b25cb2389833457469b9dca",
+   "slot": "w2"
+  }
+ ],
+ "what": "round 5 stage B adapter queue: one clean-room adapter writer per (repository, function string) of an IN DOMAIN claim of the PRIMARY slot claim files (benchmark/adapters_r5/queue_r5.py)"
+}
