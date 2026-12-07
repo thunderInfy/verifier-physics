@@ -1,0 +1,10 @@
+{
+ "function": "LSRK54CarpenterKennedy",
+ "inputs_manifest_sha256": "7e98113e5943bb97fa95e71d939ac2d932224f300f39e73acab5fb3a759b3096",
+ "output_sha256": "eafac251feb69de5754db27329575a70b36000a51220662664fa1e453c0a24d4",
+ "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+ "repo": "CliMA/ClimaTimeSteppers.jl",
+ "rewrite": false,
+ "schema": "adapters_r5/attempt v1",
+ "tree_sha256": "fd7470d8450e677fc8b1096f6ae1fbb6da34c639e9577416362e8ccc1119c582"
+}
