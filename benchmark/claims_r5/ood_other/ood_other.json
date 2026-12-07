@@ -1,0 +1,835 @@
+{
+ "schema": "claims_r5/ood_other v1",
+ "what": "sub-codes (SUBCODES.md) of the QUEUE.json no_adapter claims that carry the 15.A5 reason code 'other'",
+ "queue": "benchmark/adapters_r5/QUEUE.json",
+ "queue_sha256": "22165813db14755deb0e52e7d15fb074f1fd8d24f711334b9cb449a6460c5283",
+ "claims": [
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#2",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "MIS2",
+   "scheme": "MIS2",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "multirate",
+   "reason": "Quoted as \"The MIS2 Multirate Infinitesimal Step (MIS) method of [KW2014]\"."
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#3",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "MIS3C",
+   "scheme": "MIS3C",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "multirate",
+   "reason": "Quoted as \"The MIS3C Multirate Infinitesimal Step (MIS) method of [KW2014]\"."
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#4",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "MIS4",
+   "scheme": "MIS4",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "multirate",
+   "reason": "Quoted as \"The MIS4 Multirate Infinitesimal Step (MIS) method of [KW2014]\"."
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#5",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "MIS4a",
+   "scheme": "MIS4a",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "multirate",
+   "reason": "Quoted as \"The MIS4a Multirate Infinitesimal Step (MIS) method of [KW2014]\"."
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#6",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "TVDMISA",
+   "scheme": "TVDMISA",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "multirate",
+   "reason": "Quoted as \"The TVDMISA Total Variation Diminishing (TVD) Multirate Infinitesimal Step (MIS) method\"."
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#7",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "TVDMISB",
+   "scheme": "TVDMISB",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "multirate",
+   "reason": "Quoted as \"The TVDMISB Total Variation Diminishing (TVD) Multirate Infinitesimal Step (MIS) method\"."
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#8",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "WSRK2",
+   "scheme": "WSRK2",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "multirate",
+   "reason": "WSRK2 belongs to the \"Class of multirate algorithms developed in [WS1998] and [WS2002]\"."
+  },
+  {
+   "claim_key": "CliMA/ClimaTimeSteppers.jl#9",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "WSRK3",
+   "scheme": "WSRK3",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "multirate",
+   "reason": "WSRK3 belongs to the \"Class of multirate algorithms developed in [WS1998] and [WS2002]\"."
+  },
+  {
+   "claim_key": "code-saturne/code_saturne#1",
+   "repo": "code-saturne/code_saturne",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": null,
+   "scheme": "Crank-Nicolson",
+   "first_code": "no_function_named",
+   "reasons": [
+    "no_function_named",
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "implicit_labelled_other",
+   "reason": "Theta method with \"theta = 1/2 for second order Crank-Nicolson scheme\", implicit, written as method_class other."
+  },
+  {
+   "claim_key": "cselab/aphros#1",
+   "repo": "cselab/aphros",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "ConvDiffVectExp",
+   "scheme": null,
+   "first_code": "compiled",
+   "reasons": [
+    "compiled",
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "no_scheme_stated",
+   "reason": "\"Class ConvDiffVectExp implements an explicit solver corresponding to the discrete equation\" names no scheme or order."
+  },
+  {
+   "claim_key": "cselab/aphros#2",
+   "repo": "cselab/aphros",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "Proj",
+   "scheme": "Chorin's projection",
+   "first_code": "compiled",
+   "reasons": [
+    "compiled",
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "needs_problem_structure",
+   "reason": "\"Class Proj implements the solver using Chorin's projection\", a pressure-projection fractional step."
+  },
+  {
+   "claim_key": "FiniteVolumeTransportPhenomena/JFVTool.jl#0",
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "transientTerm",
+   "scheme": null,
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "no_scheme_stated",
+   "reason": "The only evidence is a usage line \"M_t, RHS_t = transientTerm(c_old, dt, 1.0)\", which states no scheme."
+  },
+  {
+   "claim_key": "flexi-framework/flexi#8",
+   "repo": "flexi-framework/flexi",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "TimeDiscMethod",
+   "scheme": "cranknicolson2-2",
+   "first_code": "compiled",
+   "reasons": [
+    "compiled",
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "implicit_labelled_other",
+   "reason": "Scheme \"cranknicolson2-2\" (Crank-Nicolson, implicit) under TimeDiscMethod, written as method_class other."
+  },
+  {
+   "claim_key": "flexi-framework/flexi#9",
+   "repo": "flexi-framework/flexi",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "TimeDiscMethod",
+   "scheme": "esdirk2-3",
+   "first_code": "other",
+   "reasons": [
+    "compiled",
+    "other"
+   ],
+   "method_class_disagree": true,
+   "subcode": "implicit_labelled_other",
+   "reason": "Scheme \"esdirk2-3\" is an ESDIRK (implicit); one writer said explicit_rk citing \"Various explicit Runge-Kutta variants are available\", the other said other."
+  },
+  {
+   "claim_key": "flexi-framework/flexi#10",
+   "repo": "flexi-framework/flexi",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "TimeDiscMethod",
+   "scheme": "esdirk3-4",
+   "first_code": "other",
+   "reasons": [
+    "compiled",
+    "other"
+   ],
+   "method_class_disagree": true,
+   "subcode": "implicit_labelled_other",
+   "reason": "Scheme \"esdirk3-4\" is an ESDIRK (implicit); one writer said explicit_rk citing \"Various explicit Runge-Kutta variants are available\", the other said other."
+  },
+  {
+   "claim_key": "flexi-framework/flexi#11",
+   "repo": "flexi-framework/flexi",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "TimeDiscMethod",
+   "scheme": "esdirk4-6",
+   "first_code": "other",
+   "reasons": [
+    "compiled",
+    "other"
+   ],
+   "method_class_disagree": true,
+   "subcode": "implicit_labelled_other",
+   "reason": "Scheme \"esdirk4-6\" is an ESDIRK (implicit); one writer said explicit_rk citing \"Various explicit Runge-Kutta variants are available\", the other said other."
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#1",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "Kinematic_viscosity_operator",
+   "scheme": "forward Euler",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "euler_labelled_other",
+   "reason": "Quoted as \"the momentum form is instead advanced by forward Euler\", written as method_class other."
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#2",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "slots": [
+    "w1"
+   ],
+   "function": "evolve_one_euler_step",
+   "scheme": "forward Euler",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "euler_labelled_other",
+   "reason": "Quoted as \"Time stepping: forward Euler - one extrapolation and one flux call per step\", written as method_class other."
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#5",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "slots": [
+    "w1"
+   ],
+   "function": "evolve_one_ader2_step",
+   "scheme": "ADER-2 Cauchy–Kovalewski",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "needs_problem_structure",
+   "reason": "Quoted as \"One ADER-2 timestep using a local Cauchy-Kovalewski predictor. Q^{n+1} = Q^n + dt * R(Q^{n+1/2})\"."
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#6",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "slots": [
+    "w2"
+   ],
+   "function": "DE0",
+   "scheme": "forward Euler",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "euler_labelled_other",
+   "reason": "DE0 quoted as \"Time stepping: forward Euler - one extrapolation and one flux call per step\", written as method_class other."
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#8",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "slots": [
+    "w2"
+   ],
+   "function": "DE_ader2",
+   "scheme": "ADER-2 Cauchy–Kovalewski",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "needs_problem_structure",
+   "reason": "DE_ader2 quoted as \"2nd-order ADER scheme using a Cauchy-Kovalewski (C-K) predictor\"."
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#10",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "slots": [
+    "w2"
+   ],
+   "function": "evolve_one_euler_step",
+   "scheme": "Euler",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "euler_labelled_other",
+   "reason": "Quoted as \"One Euler Time Step Q^{n+1} = E(h) Q^n\", written as method_class other."
+  },
+  {
+   "claim_key": "GeoscienceAustralia/anuga_core#13",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "slots": [
+    "w2"
+   ],
+   "function": "evolve_one_ader2_step",
+   "scheme": "ADER-2",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "needs_problem_structure",
+   "reason": "Quoted as \"One ADER-2 timestep using a local Cauchy-Kovalewski predictor\"."
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#0",
+   "repo": "gimli-org/pyGIMLi",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "solveFiniteElements",
+   "scheme": "explicit Euler",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "euler_labelled_other",
+   "reason": "solveFiniteElements with \":math:`\\theta = 0` means explicit Euler\", written as method_class other."
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#1",
+   "repo": "gimli-org/pyGIMLi",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "solveFiniteElements",
+   "scheme": "Crank-Nicolson scheme",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "implicit_labelled_other",
+   "reason": "solveFiniteElements with \":math:`\\theta = 0.5`, Crank-Nicolson scheme, maybe instable\", implicit."
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#2",
+   "repo": "gimli-org/pyGIMLi",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "solveFiniteElements",
+   "scheme": "Galerkin scheme",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "implicit_labelled_other",
+   "reason": "solveFiniteElements with \":math:`\\theta = 2/3`, Galerkin scheme\", an implicit theta-method member."
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#4",
+   "repo": "gimli-org/pyGIMLi",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "crankNicolson",
+   "scheme": "Crank-Nicolson scheme",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "implicit_labelled_other",
+   "reason": "crankNicolson: \"Solve time dependent problems using Crank-Nicolson scheme\", implicit (theta defaults to 1.0 in the signature)."
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#6",
+   "repo": "gimli-org/pyGIMLi",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "crankNicolson",
+   "scheme": "Forward difference scheme",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "euler_labelled_other",
+   "reason": "crankNicolson option \"1: Forward difference scheme (explicit)\", i.e. explicit Euler, written as method_class other."
+  },
+  {
+   "claim_key": "gimli-org/pyGIMLi#7",
+   "repo": "gimli-org/pyGIMLi",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "RungeKutta",
+   "scheme": null,
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "no_scheme_stated",
+   "reason": "The class is documented only as \"class RungeKutta(object): TODO DOCUMENT ME\"."
+  },
+  {
+   "claim_key": "idaholab/moose#10",
+   "repo": "idaholab/moose",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "CentralDifference",
+   "scheme": "Central difference",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "needs_problem_structure",
+   "reason": "\"Central difference integration is a common explicit integration scheme, typically used in structural dynamics\" (second-order-in-time form)."
+  },
+  {
+   "claim_key": "idaholab/moose#14",
+   "repo": "idaholab/moose",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "ExplicitMixedOrder",
+   "scheme": "central difference",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "needs_problem_structure",
+   "reason": "\"ExplicitMixedOrder applies a time integrator for central difference in which the acceleration ... is calculated directly from the residual forces\"."
+  },
+  {
+   "claim_key": "idaholab/moose#16",
+   "repo": "idaholab/moose",
+   "slots": [
+    "w1"
+   ],
+   "function": "LStableDirk2",
+   "scheme": null,
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "implicit_labelled_other",
+   "reason": "LStableDirk2: \"This method can be expressed as a Runge-Kutta method with the following Butcher Tableau\", an L-stable DIRK (implicit)."
+  },
+  {
+   "claim_key": "idaholab/moose#17",
+   "repo": "idaholab/moose",
+   "slots": [
+    "w1"
+   ],
+   "function": "LStableDirk3",
+   "scheme": null,
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "implicit_labelled_other",
+   "reason": "LStableDirk3: \"This method can be expressed as a Runge-Kutta method with the following Butcher Tableau\", an L-stable DIRK (implicit)."
+  },
+  {
+   "claim_key": "idaholab/moose#18",
+   "repo": "idaholab/moose",
+   "slots": [
+    "w1"
+   ],
+   "function": "LStableDirk4",
+   "scheme": null,
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "implicit_labelled_other",
+   "reason": "LStableDirk4: \"This method can be expressed as a Runge-Kutta method with the following Butcher Tableau\", an L-stable DIRK (implicit)."
+  },
+  {
+   "claim_key": "idaholab/moose#19",
+   "repo": "idaholab/moose",
+   "slots": [
+    "w1"
+   ],
+   "function": "AStableDirk4",
+   "scheme": null,
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "implicit_labelled_other",
+   "reason": "AStableDirk4: \"This method can be expressed as a Runge-Kutta method with the following Butcher Tableau\", an A-stable DIRK (implicit)."
+  },
+  {
+   "claim_key": "idaholab/moose#22",
+   "repo": "idaholab/moose",
+   "slots": [
+    "w2"
+   ],
+   "function": "AStableDirk4",
+   "scheme": "AStableDirk4",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "implicit_labelled_other",
+   "reason": "AStableDirk4 (the other writer's claim): \"expressed as a Runge-Kutta method with the following Butcher Tableau\", a DIRK (implicit)."
+  },
+  {
+   "claim_key": "idaholab/moose#23",
+   "repo": "idaholab/moose",
+   "slots": [
+    "w2"
+   ],
+   "function": "LStableDirk2",
+   "scheme": "LStableDirk2",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "implicit_labelled_other",
+   "reason": "LStableDirk2 (the other writer's claim): \"expressed as a Runge-Kutta method with the following Butcher Tableau\", a DIRK (implicit)."
+  },
+  {
+   "claim_key": "idaholab/moose#24",
+   "repo": "idaholab/moose",
+   "slots": [
+    "w2"
+   ],
+   "function": "LStableDirk3",
+   "scheme": "LStableDirk3",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "implicit_labelled_other",
+   "reason": "LStableDirk3 (the other writer's claim): \"expressed as a Runge-Kutta method with the following Butcher Tableau\", a DIRK (implicit)."
+  },
+  {
+   "claim_key": "idaholab/moose#25",
+   "repo": "idaholab/moose",
+   "slots": [
+    "w2"
+   ],
+   "function": "LStableDirk4",
+   "scheme": "LStableDirk4",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "implicit_labelled_other",
+   "reason": "LStableDirk4 (the other writer's claim): \"expressed as a Runge-Kutta method with the following Butcher Tableau\", a DIRK (implicit)."
+  },
+  {
+   "claim_key": "INSIGNEO/openBF#0",
+   "repo": "INSIGNEO/openBF",
+   "slots": [
+    "w1"
+   ],
+   "function": null,
+   "scheme": "predictor-corrector time integration",
+   "first_code": "no_function_named",
+   "reasons": [
+    "no_function_named",
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "needs_problem_structure",
+   "reason": "\"a second-order MUSCL finite-volume scheme with a predictor-corrector time integration\" (MUSCL-Hancock-type, uses the PDE)."
+  },
+  {
+   "claim_key": "INSIGNEO/openBF#1",
+   "repo": "INSIGNEO/openBF",
+   "slots": [
+    "w2"
+   ],
+   "function": null,
+   "scheme": "predictor-corrector",
+   "first_code": "no_function_named",
+   "reasons": [
+    "no_function_named",
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "needs_problem_structure",
+   "reason": "\"a second-order MUSCL finite-volume scheme with a predictor-corrector time integration\" (MUSCL-Hancock-type, uses the PDE)."
+  },
+  {
+   "claim_key": "jacobwilliams/Fortran-Astrodynamics-Toolkit#0",
+   "repo": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": null,
+   "scheme": "Runge-Kutta",
+   "first_code": "compiled",
+   "reasons": [
+    "compiled",
+    "no_function_named",
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "no_scheme_stated",
+   "reason": "The README line \"ODE solvers (with event-finding) - [x] Runge-Kutta\" names no specific scheme."
+  },
+  {
+   "claim_key": "mberto79/XCALibre.jl#2",
+   "repo": "mberto79/XCALibre.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "FEuler",
+   "scheme": "Forward Euler",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "euler_labelled_other",
+   "reason": "FEuler: \"Forward Euler (1st order) explicit time stepping\", written as method_class other."
+  },
+  {
+   "claim_key": "mdolab/adflow#4",
+   "repo": "mdolab/adflow",
+   "slots": [
+    "w2"
+   ],
+   "function": null,
+   "scheme": "time-spectral",
+   "first_code": "no_function_named",
+   "reasons": [
+    "no_function_named",
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "needs_problem_structure",
+   "reason": "\"a time-spectral approach for time-periodic flows\", which does not march in time."
+  },
+  {
+   "claim_key": "trixi-framework/Trixi.jl#3",
+   "repo": "trixi-framework/Trixi.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "Trixi.RelaxationRK44",
+   "scheme": "RelaxationRK44",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": true,
+   "subcode": "relaxation_rk",
+   "reason": "RelaxationRK44 from \"relaxation Runge-Kutta methods\"; one writer said explicit_rk, the other other."
+  },
+  {
+   "claim_key": "trixi-framework/Trixi.jl#4",
+   "repo": "trixi-framework/Trixi.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "Trixi.RelaxationRalston3",
+   "scheme": "RelaxationRalston3",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": true,
+   "subcode": "relaxation_rk",
+   "reason": "RelaxationRalston3 from \"relaxation Runge-Kutta methods\"; one writer said explicit_rk, the other other."
+  },
+  {
+   "claim_key": "trixi-framework/Trixi.jl#5",
+   "repo": "trixi-framework/Trixi.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "Trixi.RelaxationCKL43",
+   "scheme": "RelaxationCKL43",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": true,
+   "subcode": "relaxation_rk",
+   "reason": "RelaxationCKL43 from \"relaxation Runge-Kutta methods\"; one writer said explicit_rk, the other other."
+  },
+  {
+   "claim_key": "trixi-framework/Trixi.jl#6",
+   "repo": "trixi-framework/Trixi.jl",
+   "slots": [
+    "w1",
+    "w2"
+   ],
+   "function": "Trixi.RelaxationCKL54",
+   "scheme": "RelaxationCKL54",
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": true,
+   "subcode": "relaxation_rk",
+   "reason": "RelaxationCKL54 from \"relaxation Runge-Kutta methods\"; one writer said explicit_rk, the other other."
+  },
+  {
+   "claim_key": "usnistgov/fipy#0",
+   "repo": "usnistgov/fipy",
+   "slots": [
+    "w2"
+   ],
+   "function": "TransientTerm",
+   "scheme": null,
+   "first_code": "other",
+   "reasons": [
+    "other"
+   ],
+   "method_class_disagree": false,
+   "subcode": "no_scheme_stated",
+   "reason": "The only quote is \"The `TransientTerm` represents\", which states no time scheme."
+  }
+ ]
+}
