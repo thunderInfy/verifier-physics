@@ -1,0 +1,45 @@
+{
+ "adapter": null,
+ "inputs_manifest_sha256": "642fc253a703bea5df37fc6614eb760f80a2ceedf61067185820faf3544f69a9",
+ "resolution": {
+  "adapter_file": null,
+  "call_path": [
+   {
+    "line": 49,
+    "path": "src/Solvers/Solvers_4_Godunov.jl",
+    "what": "struct RK2 end: time-stepping selector type named by the string"
+   },
+   {
+    "line": 1546,
+    "path": "src/Solvers/Solvers_4_Godunov.jl",
+    "what": "GODUNOV reads schemes.time_stepping (default FEuler())"
+   },
+   {
+    "line": 1627,
+    "path": "src/Solvers/Solvers_4_Godunov.jl",
+    "what": "main loop calls step!(time_scheme, ...) with dt"
+   },
+   {
+    "line": 1488,
+    "path": "src/Solvers/Solvers_4_Godunov.jl",
+    "what": "step!(::RK2, ...): two forward-Euler stages on conserved variables using flux residuals, then _rk2_average!"
+   },
+   {
+    "line": 1517,
+    "path": "src/Solvers/Solvers_4_Godunov.jl",
+    "what": "stage 2 right-hand side is compute_residuals! (finite-volume fluxes), not an injectable f"
+   }
+  ],
+  "choices": [],
+  "contract": null,
+  "function": "RK2",
+  "language": null,
+  "no_adapter_reason": null,
+  "notes": "Also found: FEuler and RKJST{N} (RK3/RK4/RK5) step! methods in the same file (lines 1414 and 1455). They have the same hard-wired flux residual. No generic ODE integrator named RK2 exists elsewhere in src/.",
+  "reason": "RK2 maps to step!(::RK2, ...) in src/src/Solvers/Solvers_4_Godunov.jl:1488 (stage updates at lines 1509-1525). That step only advances the cell-wise conserved variables (rho, rhoU, rhoE) of the compressible Godunov finite-volume solver. Its right-hand side is fixed to -R/V: R is the flux residual that compute_residuals! (line 1338) builds from the inviscid and viscous flux kernels, and V is the cell volume (_forward_euler!, line 843). The step also clamps rho to at least 1e-10 (lines 857 and 896) and calls refresh_stage! (line 1430), which needs a full model, mesh, boundary conditions and gradients. No argument or entry point accepts a caller-supplied f(t, y). Injecting one would mean redefining the repository's residual methods and adding our own arithmetic (negating f and scaling it by V). The state element type is also tied to the mesh float type. So the string maps to an RK2 step of that one PDE, not to a step for a general ODE y' = f(t, y).",
+  "schema": "adapters_r5/resolution v1",
+  "status": "NOT REACHED",
+  "step_site": null
+ },
+ "schema": "adapters_r5/output v1"
+}
