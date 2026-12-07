@@ -1,0 +1,10 @@
+{
+ "function": "Trixi.PairedExplicitRK4",
+ "inputs_manifest_sha256": "397dd85c8d7369a1de529042045664dadf70152db0fd707de77e60d7c71d5822",
+ "output_sha256": "9ab3467a7de19ecf484fbec949c0f6e45193b4ead3bb5fa83422591b8fe324b6",
+ "record_commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+ "repo": "trixi-framework/Trixi.jl",
+ "rewrite": false,
+ "schema": "adapters_r5/attempt v1",
+ "tree_sha256": "e24cb997cd4c0f9e4e045ee83c2b682251e95ceab97622c2feea3e88c314ee40"
+}
