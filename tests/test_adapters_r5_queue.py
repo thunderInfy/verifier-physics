@@ -43,11 +43,26 @@ def _c(repo, **kw):
     return claim_obj(repo=repo, **kw)
 
 
-def _slot(state, sid=None, where=None):
+def _slot(state, sid=None, where=None, path=None, r5=None):
     sessions = [{"id": sid, "kind": "orig", "where": where, "primary": "PASS" if state == "filled" else "FAIL",
                  "as_run": "kept", "secondary": None}] if sid else []
-    return {"sessions": sessions, "readings": {"PRIMARY": {"state": state, "id": sid if state == "filled" else None,
-                                                           "kind": "orig" if state == "filled" else None}}}
+    filled = state == "filled"
+    return {"sessions": sessions, "readings": {"PRIMARY": {
+        "state": state, "id": sid if filled else None, "kind": "orig" if filled else None,
+        "source": where if filled else None, "path": path if filled else None,
+        "sha256": Q.sha256_bytes((r5 / path).read_bytes()) if filled else None}}}
+
+
+def refresh_slots(r5):
+    """Record each filled PRIMARY file's current sha256 in SLOTS.json (after a test rewrote a claims file)."""
+    p = r5 / "SLOTS.json"
+    doc = json.loads(p.read_text())
+    for row in doc["repos"]:
+        for c in row["slots"].values():
+            rd = c["readings"]["PRIMARY"]
+            if rd["state"] == "filled":
+                rd["sha256"] = Q.sha256_bytes((r5 / rd["path"]).read_bytes())
+    p.write_text(json.dumps(doc, indent=1))
 
 
 def make_r5(tmp_path, gamma_w2="void", beta_class="compiled-only"):
@@ -80,14 +95,18 @@ def make_r5(tmp_path, gamma_w2="void", beta_class="compiled-only"):
     (r5 / "out_void" / "INDEX.json").write_text(json.dumps({"sessions": [
         {"id": "g1", "repo": GAMMA, "slot": "w1", "kind": "orig", "dir": "org__gamma/w1-orig"}]}))
     slots = {"repos": [
-        {"repo": ALPHA, "slots": {"w1": _slot("filled", "a1", "out"), "w2": _slot("filled", "a2", "out")}},
-        {"repo": BETA, "slots": {"w1": _slot("filled", "b1", "out"), "w2": _slot("void", "b2", "out_void")}},
-        {"repo": GAMMA, "slots": {"w1": _slot("filled", "g1", "out_void"), "w2": _slot(gamma_w2)}}]}
+        {"repo": ALPHA, "slots": {"w1": _slot("filled", "a1", "out", "out/org__alpha/w1/claims.json", r5),
+                                  "w2": _slot("filled", "a2", "out", "out/org__alpha/w2/claims.json", r5)}},
+        {"repo": BETA, "slots": {"w1": _slot("filled", "b1", "out", "out/org__beta/w1/claims.json", r5),
+                                 "w2": _slot("void", "b2", "out_void")}},
+        {"repo": GAMMA, "slots": {"w1": _slot("filled", "g1", "out_void", "out_void/org__gamma/w1-orig/claims.json",
+                                              r5),
+                                  "w2": _slot(gamma_w2)}}]}
     (r5 / "SLOTS.json").write_text(json.dumps(slots, indent=1))
     return r5
 
 
-def test_primary_fallback_reads_slots_json_and_indexes(tmp_path):
+def test_primary_reads_slots_json_through_slot_inputs(tmp_path):
     r5 = make_r5(tmp_path)
     got = Q.primary(r5)
     assert got == [(ALPHA, "w1", str(r5 / "out/org__alpha/w1/claims.json")),
@@ -96,10 +115,21 @@ def test_primary_fallback_reads_slots_json_and_indexes(tmp_path):
                    (GAMMA, "w1", str(r5 / "out_void/org__gamma/w1-orig/claims.json"))]
 
 
-def test_primary_uses_slot_inputs_when_present(tmp_path):
+def test_primary_is_the_pinned_slot_inputs_module():
+    assert Q.SI.__file__ == str(ROOT / "benchmark/claims_r5/slot_inputs.py")
+
+
+def test_build_refuses_sha256_mismatch_through_driver(tmp_path):
     r5 = make_r5(tmp_path)
-    (r5 / "slot_inputs.py").write_text("def primary():\n    return [('org/alpha', 'w1', 'x/claims.json')]\n")
-    assert Q.primary(r5) == [(ALPHA, "w1", "x/claims.json")]
+    # a claims file changed after SLOTS.json recorded it: slot_inputs.primary refuses, the driver stops
+    p = r5 / "out/org__beta/w1/claims.json"
+    p.write_text(p.read_text() + "\n")
+    with pytest.raises(SystemExit, match="org/beta w1: sha256 mismatch"):
+        Q.build_queue(r5, evidence=False)
+    out = tmp_path / "QUEUE.json"
+    with pytest.raises(SystemExit, match="sha256 mismatch"):
+        Q.main(["build", "--out", str(out), "--r5", str(r5)])
+    assert not out.exists()
 
 
 def test_build_needs_adapter_dedupe_and_reasons(tmp_path):
@@ -172,6 +202,7 @@ def test_build_refused_file_is_an_outcome_not_a_stop(tmp_path):
     bad = r5 / "out/org__alpha/w2/claims.json"
     bad.write_text(json.dumps([_past_eof(ALPHA, function="LowStore", scheme="custom LS scheme", order=None,
                                          method_class="low_storage_rk")]))
+    refresh_slots(r5)
     q = Q.build_queue(r5, evidence=True)
     [rf] = q["refused_slots"]
     assert (rf["repo"], rf["slot"], rf["path"]) == (ALPHA, "w2", str(bad))
@@ -201,6 +232,7 @@ def test_build_both_slots_refused_repo_has_no_entries(tmp_path):
     _bundles(r5)
     for slot in ("w1", "w2"):
         (r5 / f"out/org__alpha/{slot}/claims.json").write_text(json.dumps([_past_eof(ALPHA, function="Stepper")]))
+    refresh_slots(r5)
     q = Q.build_queue(r5, evidence=True)
     assert [(f["repo"], f["slot"]) for f in q["refused_slots"]] == [(ALPHA, "w1"), (ALPHA, "w2")]
     assert all(f["reason"] for f in q["refused_slots"])

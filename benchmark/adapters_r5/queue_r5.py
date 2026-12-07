@@ -10,8 +10,8 @@ pairs get a clean-room adapter writer, their input folders, the spawn lines, and
     uv run python benchmark/adapters_r5/queue_r5.py post --queue QUEUE.json --root /tmp/r5_adapter_inputs --key K \
         [--rewrite] [--clones C]
 
-BUILD. The claims are those of the PRIMARY slot claim files (slot_inputs.primary(), or SLOTS.json PRIMARY until that
-module lands): per repository (REPOS.md order) writer w1 = writer A, w2 = writer B, a slot without a PRIMARY file is
+BUILD. The claims are those of the PRIMARY slot claim files (benchmark/claims_r5/slot_inputs.primary(), which checks
+each file's sha256 against SLOTS.json and refuses a pending slot): per repository (REPOS.md order) writer w1 = writer A, w2 = writer B, a slot without a PRIMARY file is
 a void writer. Each file is loaded with claims_v0.load (schema, R5-3, quote check against the repository's bundle);
 a refused file is an outcome, not a stop (15.A3 and the CLARIFICATION reading): it is the writer's authentic output,
 refused at load, so the slot contributes 0 loaded claims and is passed to resolve_repo as a void writer (None;
@@ -112,57 +112,17 @@ def _write_atomic(path: Path, text: str):
 
 # ------------------------------------------------------------------------------------------------ PRIMARY slots
 
-def _slots_doc(r5: Path) -> dict:
-    p = r5 / "SLOTS.json"
-    if not p.exists():
-        raise SystemExit(f"no slot table at {p}")
-    return json.loads(p.read_text(encoding="utf-8"))
-
-
-def _primary_from_slots_json(r5: Path) -> list[tuple[str, str, str]]:
-    """(repo, slot, path) of every filled PRIMARY slot, read from SLOTS.json and the out*/ indexes.
-    # TODO: switch to slot_inputs.primary() when it lands (it also checks each file's sha256)."""
-    doc = _slots_doc(r5)
-    idx = {}
-    for d in ("out_void", "out_pending"):
-        p = r5 / d / "INDEX.json"
-        if p.exists():
-            for s in json.loads(p.read_text(encoding="utf-8"))["sessions"]:
-                idx[s["id"]] = r5 / d / s["dir"] / "claims.json"
-    out = []
-    for row in doc["repos"]:
-        for slot in SLOTS:
-            c = row["slots"][slot]
-            pr = c["readings"]["PRIMARY"]
-            if pr["state"] != "filled":
-                continue
-            where = next(s["where"] for s in c["sessions"] if s["id"] == pr["id"])
-            if where == "out":
-                path = r5 / "out" / row["repo"].replace("/", "__") / slot / "claims.json"
-            elif pr["id"] in idx:
-                path = idx[pr["id"]]
-            else:
-                raise SystemExit(f"{row['repo']} {slot}: PRIMARY session {pr['id']} is in {where}/ but not in its "
-                                 f"INDEX.json")
-            out.append((row["repo"], slot, str(path)))
-    return out
+SI = _load("slot_inputs_for_queue_r5", R5 / "slot_inputs.py")
 
 
 def primary(r5: Path = R5) -> list[tuple[str, str, str]]:
-    """slot_inputs.primary() if the module exists beside the claims, else the SLOTS.json fallback."""
-    p = r5 / "slot_inputs.py"
-    if p.exists():
-        mod = _load(f"slot_inputs_for_queue_r5_{sha256_bytes(str(p).encode())[:8]}", p)
-        return [tuple(x) for x in mod.primary()]
-    return _primary_from_slots_json(r5)  # TODO: switch to slot_inputs.primary() when it lands
-
-
-def pending_slots(r5: Path) -> list[str]:
-    """Slots no session has filled or voided yet (SLOTS.json PRIMARY 'pending'): the queue is built only on a finished
-    stage A."""
-    doc = _slots_doc(r5)
-    return [f"{row['repo']} {s}" for row in doc["repos"] for s in SLOTS
-            if row["slots"][s]["readings"]["PRIMARY"]["state"] == "pending"]
+    """(repo, slot, path) of every filled PRIMARY slot: slot_inputs.primary(r5) (benchmark/claims_r5/slot_inputs.py,
+    the pinned reader, run on the given claims root). It refuses a pending PRIMARY slot, a missing file or a sha256
+    that differs from SLOTS.json; the refusal stops the build (SystemExit naming the slot)."""
+    try:
+        return [tuple(x) for x in SI.primary(str(r5))]
+    except SI.SlotInputError as e:
+        raise SystemExit(f"slot_inputs.primary refused: {e}") from None
 
 
 def _abs(path: str, r5: Path) -> Path:
@@ -183,9 +143,6 @@ def build_queue(r5: Path = R5, evidence: bool = True, slots: list | None = None,
     evidence=False skips the quote check (tests on synthetic claims only)."""
     C, RS, D, RP, IH = _r5_modules()
     if slots is None:
-        pend = pending_slots(r5)
-        if pend:
-            raise SystemExit(f"stage A is not finished: PRIMARY slots pending: {pend}")
         slots = primary(r5)
     repos = repos if repos is not None else IH.repos(r5)
     classes = classes if classes is not None else D.repo_classes(str(r5 / "REPOS.md"))
