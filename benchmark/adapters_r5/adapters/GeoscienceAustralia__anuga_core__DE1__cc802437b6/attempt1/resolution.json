@@ -1,0 +1,65 @@
+{
+ "adapter_file": null,
+ "call_path": [
+  {
+   "line": 4818,
+   "path": "anuga/shallow_water/shallow_water_domain.py",
+   "what": "set_flow_algorithm: flow_algorithm == 'DE1' calls _set_DE1_defaults()"
+  },
+  {
+   "line": 3882,
+   "path": "anuga/shallow_water/shallow_water_domain.py",
+   "what": "_set_DE1_defaults: set_timestepping_method(2), i.e. 'rk2'"
+  },
+  {
+   "line": 2052,
+   "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+   "what": "_evolve_base: timestepping_method 'rk2' calls self.evolve_one_rk2_step(yieldstep, finaltime)"
+  },
+  {
+   "line": 6748,
+   "path": "anuga/shallow_water/shallow_water_domain.py",
+   "what": "Domain.evolve_one_rk2_step: backup, two Euler stages (compute_fluxes, update_conserved_quantities), saxpy(0.5, 0.5)"
+  },
+  {
+   "line": 6228,
+   "path": "anuga/shallow_water/shallow_water_domain.py",
+   "what": "update_conserved_quantities: calls the compiled sw_domain_openmp_ext.update_conserved_quantities(self, timestep)"
+  },
+  {
+   "line": 1637,
+   "path": "anuga/shallow_water/sw_domain_openmp_ext.pyx",
+   "what": "Cython wrapper calls _openmp_update_conserved_quantities(D, timestep)"
+  },
+  {
+   "line": 405,
+   "path": "anuga/shallow_water/sw_domain_openmp.c",
+   "what": "_openmp_update_conserved_quantities calls core_update_conserved_quantities"
+  },
+  {
+   "line": 2400,
+   "path": "anuga/shallow_water/gpu/core_kernels.c",
+   "what": "core_update_conserved_quantities: the state update Q += dt * explicit_update of each RK2 stage (combined by core_saxpy_conserved_quantities, core_kernels.c:2714)"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "anuga/shallow_water/shallow_water_domain.py:4818",
+   "value": "DE1 -> flow_algorithm 'DE1' of the shallow-water Domain, whose time step is evolve_one_rk2_step; the arithmetic of the step is in core_update_conserved_quantities (C)",
+   "what": "resolution",
+   "why_not_forced": "Alternatives seen: the Python orchestrator Domain.evolve_one_rk2_step (shallow_water_domain.py:6748), which itself performs no arithmetic on the state; generic_domain.py:2179 evolve_one_rk2_step (base class, overridden); the GPU paths _evolve_one_rk2_step_c (shallow_water_domain.py:7540) and evolve_one_rk2_step_gpu (sw_domain_gpu_ext.pyx:2275); DE1_7 (shallow_water_domain.py:4049) is a different flow algorithm. The CPU OpenMP path was picked as the default multiprocessor mode."
+  }
+ ],
+ "contract": null,
+ "function": "DE1",
+ "language": "c",
+ "no_adapter_reason": "compiled",
+ "notes": "DE1 is a flow-algorithm setting of ANUGA's shallow-water finite-volume solver. Its state is the centroid values (double arrays) of stage/xmomentum/ymomentum on a triangular mesh, and its right-hand side is the hard-wired flux computation compute_fluxes (also compiled), so a caller-supplied f(t, y) cannot be injected. The state updates (update_conserved_quantities, saxpy_conserved_quantities, backup_conserved_quantities) run in C through Cython and take double only. A fixed dt is possible via set_fixed_flux_timestep (generic_domain.py:2551). Because the step's arithmetic is compiled, no adapter file was written.",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 2400,
+  "path": "anuga/shallow_water/gpu/core_kernels.c"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "function": "DE1",
+ "inputs_manifest_sha256": "9b3f6845ae55ce03eb4123f49296b5b7953a58f966178d03e8a02047987e44c5",
+ "output_sha256": "bcacefd08449ff6c33faf468471b6f240815fad18ae691a08350e7671710da39",
+ "record_commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+ "repo": "GeoscienceAustralia/anuga_core",
+ "rewrite": false,
+ "schema": "adapters_r5/attempt v1",
+ "tree_sha256": "c61ac91da1528e2f181ea457d091749692455c49582b28d4c397f65e0f0b8b8d"
+}
