@@ -1,0 +1,116 @@
+{
+ "adapter": {
+  "file": "adapter.jl",
+  "sha256": "ba9aa4770d4433987bdfbc274d8345231d28aa29fa41e974e6a8012ef08f549c",
+  "source": "# Round 5 adapter (Julia). Read CONTRACT.md first.\n#\n# Function string (FUNCTION.txt, verbatim): LSRK144NiegemannDiehlBusch\n# Step site (path:line of the code that executes one step): src/solvers/lsrk.jl:56 (step_u! for LowStorageRungeKutta2NIncCache, stage loop lsrk.jl:61-66)\n# Call path, one line per hop from the function string to the step site, each with path:line:\n#   src/solvers/lsrk.jl:151  struct LSRK144NiegemannDiehlBusch <: LowStorageRungeKutta2N\n#   src/solvers/lsrk.jl:153  tableau(::LSRK144NiegemannDiehlBusch, RT)\n#   src/solvers/lsrk.jl:49   init_cache(prob, ::LowStorageRungeKutta2N)\n#   src/integrators.jl:189   init(prob, alg; dt, ...) builds the integrator\n#   src/integrators.jl:372   step!(integrator) -> __step!(integrator) (integrators.jl:381)\n#   src/integrators.jl:417   __step!: dt = tdir * _dt when dtchangeable = false (integrators.jl:423-426), calls step_u! (integrators.jl:427)\n#   src/integrators.jl:449   step_u!(integrator) -> step_u!(integrator, integrator.cache) (integrators.jl:450)\n#   src/solvers/lsrk.jl:56   step_u!(int, ::LowStorageRungeKutta2NIncCache): 14-stage 2N loop\n# Non-forced choices (each also in resolution.json \"choices\"):\n#   SHAPE = (1,) (step_u! updates u in place with .+=, so the state must be a mutable array)\n#   tspan = (t, t + 10h), dtchangeable = false, save = false, p = nothing, u0 = copy(y)\n#   RHS wrapped as IncrementingODEFunction{true} implementing du .= α .* f(t,u) .+ β .* du (the code's required call form, problems.jl:64-66)\n\nimport ClimaTimeSteppers as CTS\n\nconst CONTRACT = \"state\"\nconst SHAPE = (1,)\n\nfunction _construction_failed(e)\n    nameof(typeof(e)) === :BudgetHit && rethrow(e)\n    msg = first(split(sprint(showerror, e), '\\n'))\n    open(io -> println(io, msg), \"adapter_construction_errors.txt\", \"a\")\n    error(\"AdapterConstructionFailed: \" * msg)\nend\n\nfunction step(t, y, h, f)\n    integ = try\n        # Incrementing call form required by LowStorageRungeKutta2N (problems.jl:64-66, lsrk.jl:64):\n        # du .= α .* f(u, p, t) .+ β .* du\n        rhs! = (du, u, p, s, α, β) -> (du .= α .* f(s, u) .+ β .* du; nothing)\n        ff = CTS.IncrementingODEFunction{true}(rhs!)\n        u0 = copy(y)  # the integrator mutates u0 in place; keep the caller's y untouched\n        prob = CTS.ODEProblem(ff, u0, (t, t + 10 * h), nothing)\n        CTS.init(prob, CTS.LSRK144NiegemannDiehlBusch(); dt = h, dtchangeable = false, save = false)\n    catch e\n        _construction_failed(e)\n    end\n    CTS.step!(integ)\n    return integ.u\nend\n"
+ },
+ "inputs_manifest_sha256": "e9212e1d41bf93d554b713ca92221b92b9237d33a571adb6cb59e7efd4c8c1bc",
+ "resolution": {
+  "adapter_file": "adapter.jl",
+  "call_path": [
+   {
+    "line": 151,
+    "path": "src/solvers/lsrk.jl",
+    "what": "struct LSRK144NiegemannDiehlBusch <: LowStorageRungeKutta2N (the named algorithm type)"
+   },
+   {
+    "line": 153,
+    "path": "src/solvers/lsrk.jl",
+    "what": "tableau(::LSRK144NiegemannDiehlBusch, RT): the 14-stage A/B/C coefficients, used by init_cache"
+   },
+   {
+    "line": 49,
+    "path": "src/solvers/lsrk.jl",
+    "what": "init_cache(prob, ::LowStorageRungeKutta2N): du = zero(u0), tableau(alg, eltype(du))"
+   },
+   {
+    "line": 189,
+    "path": "src/integrators.jl",
+    "what": "init(prob, alg; dt, dtchangeable, save, ...) builds the TimeStepperIntegrator"
+   },
+   {
+    "line": 372,
+    "path": "src/integrators.jl",
+    "what": "step!(integrator): single internal step via __step! (line 381)"
+   },
+   {
+    "line": 417,
+    "path": "src/integrators.jl",
+    "what": "__step!: dt = tdir*_dt when dtchangeable=false (lines 423-426), calls step_u!(integrator) at line 427"
+   },
+   {
+    "line": 449,
+    "path": "src/integrators.jl",
+    "what": "step_u!(integrator) dispatches to step_u!(integrator, integrator.cache) (line 450)"
+   },
+   {
+    "line": 56,
+    "path": "src/solvers/lsrk.jl",
+    "what": "step_u!(int, ::LowStorageRungeKutta2NIncCache): 14-stage low-storage loop updating int.u in place (lines 61-66)"
+   }
+  ],
+  "choices": [
+   {
+    "cite": "src/solvers/lsrk.jl:56",
+    "value": "CTS.step!(integrator) on an integrator built by CTS.init with alg = LSRK144NiegemannDiehlBusch(); the step is executed by step_u!(int, ::LowStorageRungeKutta2NIncCache) at src/solvers/lsrk.jl:56",
+    "what": "resolution",
+    "why_not_forced": "The string names an algorithm type only. Alternatives seen: calling step_u!(integrator) directly (src/integrators.jl:449), step!(integrator, dt) (src/integrators.jl:385), solve (src/integrators.jl:330). step!(integrator) is the public one-step entry. The same LSRK cache is also used as a Multirate component (src/solvers/lsrk.jl:70-105), not used here."
+   },
+   {
+    "cite": "src/solvers/lsrk.jl:65",
+    "value": "SHAPE = (1,)",
+    "what": "state shape",
+    "why_not_forced": "The step updates u in place (u .+= ...), so a mutable array is needed; the smallest is a length-1 vector."
+   },
+   {
+    "cite": "src/integrators.jl:208",
+    "value": "tspan = (t, t + 10*h)",
+    "what": "end time",
+    "why_not_forced": "Any tf > t gives forward direction (compute_tdir, src/integrators.jl:149); with dtchangeable=false the end time does not clip dt."
+   },
+   {
+    "cite": "src/integrators.jl:423",
+    "value": "false",
+    "what": "dtchangeable",
+    "why_not_forced": "Ensures __step! uses dt = tdir*_dt = h with no reduction toward a tstop."
+   },
+   {
+    "cite": "src/integrators.jl:225",
+    "value": "false",
+    "what": "save",
+    "why_not_forced": "The saving callback is not needed for the step and does not affect u."
+   },
+   {
+    "cite": "src/problems.jl:17",
+    "value": "nothing",
+    "what": "parameters p",
+    "why_not_forced": "p is only forwarded to the RHS, which ignores it."
+   },
+   {
+    "cite": "src/problems.jl:66",
+    "value": "CTS.IncrementingODEFunction{true}((du,u,p,s,α,β) -> (du .= α .* f(s,u) .+ β .* du; nothing))",
+    "what": "right-hand side wrapper",
+    "why_not_forced": "LowStorageRungeKutta2N requires the incrementing call form f(du,u,p,t,α,β) meaning du .= α .* f(u,p,t) .+ β .* du (src/problems.jl:64-66, src/solvers/lsrk.jl:8, src/solvers/lsrk.jl:64); the wrapper implements exactly that documented calling convention and no other arithmetic."
+   },
+   {
+    "cite": "src/integrators.jl:206",
+    "value": "u0 = copy(y)",
+    "what": "initial state copy",
+    "why_not_forced": "init uses prob.u0 as integrator.u and step_u! mutates it; copying keeps the caller's y untouched and preserves its element type."
+   }
+  ],
+  "contract": "state",
+  "function": "LSRK144NiegemannDiehlBusch",
+  "language": "julia",
+  "no_adapter_reason": null,
+  "notes": "Contract 'state': integ.u after step! is y_{n+1}. The only arithmetic outside the repository is inside the RHS wrapper, which is the incrementing call form du .= α .* f + β .* du that the code requires of its ODE function (src/problems.jl:64-66); the step passes α = 1 and β = A[stage] (src/solvers/lsrk.jl:64). Tableau coefficients are built by the code as RT(float literal) with RT = eltype(y) (src/solvers/lsrk.jl:51, 153-206).",
+  "reason": null,
+  "schema": "adapters_r5/resolution v1",
+  "status": "RESOLVED",
+  "step_site": {
+   "line": 56,
+   "path": "src/solvers/lsrk.jl"
+  }
+ },
+ "schema": "adapters_r5/output v1"
+}

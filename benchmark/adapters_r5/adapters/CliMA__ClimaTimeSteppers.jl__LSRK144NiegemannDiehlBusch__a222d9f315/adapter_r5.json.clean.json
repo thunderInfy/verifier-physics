@@ -1,0 +1,290 @@
+{
+  "team": "founders",
+  "worker": "w0847",
+  "staged_at": "2026-12-07T02:01:59Z",
+  "repo_main": "33d087a84f39b816d994a02e331acdf62ca05276",
+  "files": [
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/FUNCTION.txt",
+      "sha256": "a222d9f315e9514b92b4724b84ea17f40e0e48ef9e84b1a2e8c5d89462672817"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/MANIFEST.json",
+      "sha256": "e9212e1d41bf93d554b713ca92221b92b9237d33a571adb6cb59e7efd4c8c1bc"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/adapter_template.jl",
+      "sha256": "e03fd1fd263be6f70f8e551e233469b6b0b875ff95c036e6ac09d73bb02dc962"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/pack_output.py",
+      "sha256": "ae1c7a233a7fe16b4f2a3ff9150847df5007e3386fa819e18b125f3fe778f276"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/CONTRACT.md",
+      "sha256": "b1878f108e6a82802fdee89f07ab4b14991f11fd7d5608786f47c5d3c84d16f7"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/ext/benchmark_utils.jl",
+      "sha256": "aa55322f6840154dd25ca54e030f521c703774609f2201a5830191f5e5a7b5f8"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/ext/ClimaTimeSteppersClimaCoreExt.jl",
+      "sha256": "045940223392546e8a4a77ed2a200e0130b167bfc5cd16e7c40a97b79d6a925b"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/ext/ClimaTimeSteppersBenchmarkToolsExt.jl",
+      "sha256": "4ba2bbadef21720c077b0eac25efbce493907f90a0b6c786ff61e7245575e3c8"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/perf/flame.jl",
+      "sha256": "c91efc968ec34bd34f57eca432384972b7143aa64c031987986bf54cf73c2157"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/perf/benchmark.jl",
+      "sha256": "0a1966190d73e5e151ae91a209ec35afc55738bd203d3dbd58290e1bb6f699c6"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/perf/jet.jl",
+      "sha256": "ee02b6fb5632987d48c8622723b2b249e27fd4d2ffd072c08212ae408c692dd2"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/functions.jl",
+      "sha256": "e9c95f447283a66ab7a16d43290c91eec4cc8f1e273ad629818e73dbc82a52d4"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/integrators.jl",
+      "sha256": "e8f376e876b749f3655aaa81cb4383bbedb0c2357684008b1f6707492b43a17f"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/Callbacks.jl",
+      "sha256": "55058be03d6eaeb264b2a0f652038e608a3cbb4591a5e7b7d7ab2bb1933c03b9"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/sparse_containers.jl",
+      "sha256": "86a846f05284add32f4f8c8450bf439d896c96b08448c6a3005e28c17e7ea407"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/problems.jl",
+      "sha256": "873ab522bf3502ef700afc6abf8f517bad4371beaaae5ff8703789a5adc3d839"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/ClimaTimeSteppers.jl",
+      "sha256": "739e97a4d38c2f192bb1cbc1be3b7e77d372ad768443091a42a14ea8a1e52f24"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/nl_solvers/newtons_method.jl",
+      "sha256": "e33dd21fcf8c6803818bdde2c70c9f23de9b6077ecb10fd8f30c679e48894fbd"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/solvers/explicit_tableaus.jl",
+      "sha256": "28013e4c1ca52e2be40b61522079b8b88e0a63d073e88ad7aba9f588f239fc3b"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/solvers/wickerskamarock.jl",
+      "sha256": "b0273adc5e74a3d9c5721cf22daa85d8ffa366a3f405607dd2bb20d403aad96a"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/solvers/imex_ssprk.jl",
+      "sha256": "39c59cf89070bb31e0a2371ad21f4abebcf63f4840964dd616e7aab57ae80b8b"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/solvers/multirate.jl",
+      "sha256": "27f75559e51352525e3ab668d67da024adb833750592148a35769f4c84f16360"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/solvers/imex_ark.jl",
+      "sha256": "c1116c892b2a997388e98c163d66b274d35e4d8868f03ddc927690ab089fa52b"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/solvers/lsrk.jl",
+      "sha256": "00c9b120756bd5afcc1809343968d20a7951f4e0e752161bb7a410e673c24aff"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/solvers/mis.jl",
+      "sha256": "8a0c91f240a4b02655bb7e503729ad2b2ceca8a20e177b15f7aa761599f4c0b6"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/solvers/imex_tableaus.jl",
+      "sha256": "ee9833343fb8129bc9d93c318e78379cbd51dadf6d07c22b13c537965806c9ad"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/solvers/rosenbrock.jl",
+      "sha256": "5d5a8dca16a2c26b6e95354f53d469cb3b5f814558c195500921b1a1689e3b39"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/utilities/convergence_checker.jl",
+      "sha256": "90fcb0b4c23693793d752f8b861c2933a086faed09dbcee0264d8c138152a67d"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/utilities/sparse_coeffs.jl",
+      "sha256": "901dfd6eb1dbdf5475b976cea2b692e5b3bda61958da654ba057d05c0e5c279b"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/utilities/async_utils.jl",
+      "sha256": "46ff8c6fc6f7fd19f14e3398c5aa45264655f066c7f30de84f27dc41e261eab2"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/utilities/convergence_condition.jl",
+      "sha256": "9178203a3aac60aaeb26225dd6f682cf9260917f126aa1ad5865757e26d85c8f"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/utilities/update_signal_handler.jl",
+      "sha256": "93117881aff62e3ae41db15017b1777a3c6636e0a49b17d2f3f1c72e9164f9fe"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/utilities/fused_increment.jl",
+      "sha256": "e3b2eb9e41f84f7949826223a203136eb3b830827e2057992df3eaa466208141"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/src/src/utilities/line_search.jl",
+      "sha256": "686ff0c312215b653948e012e17ae435b34b46bf4cef58a7a9ad501b5ef6dcf7"
+    }
+  ],
+  "output": "adapter_r5.json",
+  "save_as": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/adapter_r5.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "9c55f56c-4572-437a-b5de-e813747c9a8b",
+  "started": "2026-12-07T02:03:04Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0847/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0847/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "3cfbfc210bdef4d8dd41b104e48bd45795de274f3c66774e868106a7fc3226e4",
+  "prompt_sha256": "b470abb59cd31854ffbb3de8e83832e7dc57cae884a0c703e91a821553f699df",
+  "ended": "2026-12-07T02:04:30Z",
+  "session_ok": true,
+  "tool_calls": 9,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "w0847.jsonl",
+  "output_sha256": "ff7c7a5354a666a7737202c4c1d83d87b3c1f0f10f0bff2200fe53a3811aef4c"
+}
