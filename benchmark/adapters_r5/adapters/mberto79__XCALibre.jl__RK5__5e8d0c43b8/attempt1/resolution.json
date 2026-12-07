@@ -1,0 +1,50 @@
+{
+ "adapter_file": null,
+ "call_path": [
+  {
+   "line": 62,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "const RK5 = RKJST{5}"
+  },
+  {
+   "line": 65,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "_rk_alpha(::RKJST{5}) = (1/4, 1/6, 3/8, 1/2, 1.0): stage coefficients"
+  },
+  {
+   "line": 1546,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "GODUNOV picks time_scheme from schemes.time_stepping"
+  },
+  {
+   "line": 1604,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "R(W^n) computed by compute_residuals! (flux residual, not a user RHS)"
+  },
+  {
+   "line": 1627,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "step!(time_scheme, workspace, model, boundaries, ..., dt, time, config)"
+  },
+  {
+   "line": 1455,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "step!(scheme::RKJST{N}, ...): one multistage step; stages recompute R via compute_residuals! (:1475)"
+  },
+  {
+   "line": 874,
+   "path": "src/Solvers/Solvers_4_Godunov.jl",
+   "what": "_rk_stage!: W = max(W^n - alpha*(dt/V)*R) on conserved fields; density clipped at 1e-10"
+  }
+ ],
+ "choices": [],
+ "contract": null,
+ "function": "RK5",
+ "language": null,
+ "no_adapter_reason": null,
+ "notes": "RK5 is also mentioned in the LocalTimeStepping docstring (src/src/Solve/Solve_1_api.jl:187); this is the same type. The repository has no other RK5 implementation (no generic ODE integrator).",
+ "reason": "RK5 maps to the Jameson multistage step step!(::RKJST{5}, ...) of the density-based compressible solver (src/src/Solvers/Solvers_4_Godunov.jl:1455). That step has no right-hand-side argument. Its stage operator R is always the finite-volume flux residual of the compressible Navier-Stokes equations, which compute_residuals! (Solvers_4_Godunov.jl:1338, called at :1475) assembles from the mesh, boundary conditions, flux and reconstruction schemes, and primitive variables recovered from the conserved fields (refresh_stage!, :1430). The state is fixed to five per-cell conserved fields (rho, rhoU x/y/z, rhoE) on a mesh, with element type taken from the mesh. Each stage scales R by alpha*dt/V and clips density to at least 1e-10 (_rk_stage!, :874). A caller-supplied f(t, y) cannot be passed in without replacing the repository's residual routine and adding our own arithmetic (R = -V*f), and the clipping changes the state. The code therefore offers no step of y' = f(t, y) for a given f.",
+ "schema": "adapters_r5/resolution v1",
+ "status": "NOT REACHED",
+ "step_site": null
+}

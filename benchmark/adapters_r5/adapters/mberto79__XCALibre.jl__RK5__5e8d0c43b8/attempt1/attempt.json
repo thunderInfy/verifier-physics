@@ -1,0 +1,10 @@
+{
+ "function": "RK5",
+ "inputs_manifest_sha256": "052834f76e1e1ca7e58d230b36e8aeb81e13d6b3489d8e2409af6d0bcc5115ea",
+ "output_sha256": "5049172a7c773d23906cc92ad1254ea4c672bbe04998240bc6a5b03c15a0c26a",
+ "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+ "repo": "mberto79/XCALibre.jl",
+ "rewrite": false,
+ "schema": "adapters_r5/attempt v1",
+ "tree_sha256": "2302d0d70aac120a042f57926f92133afaecd9e85b94a112b12bfad34c6403dd"
+}
