@@ -1,0 +1,25 @@
+{
+ "adapter_file": null,
+ "call_path": [
+  {
+   "line": 58,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "ExplicitAlgorithm(tableau::ExplicitTableau, constraint = Unconstrained()) -> IMEXAlgorithm; tableau argument required, no default"
+  },
+  {
+   "line": 66,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "ExplicitAlgorithm(name::ERKAlgorithmName, constraint = default_constraint(name)) -> IMEXAlgorithm; name argument required, no default"
+  }
+ ],
+ "choices": [],
+ "contract": null,
+ "function": "ExplicitAlgorithm",
+ "language": null,
+ "no_adapter_reason": null,
+ "notes": "Explicit RK names available in src/solvers/explicit_tableaus.jl (SSP22Heuns, SSP33ShuOsher, RK4, ...) are user-selected; the step would run through IMEXAlgorithm (src/solvers/imex_ark.jl) via CTS.init/CTS.step!, but only once a tableau is supplied.",
+ "reason": "step needs a method/order the function string does not name: ExplicitAlgorithm has only the constructors ExplicitAlgorithm(tableau::ExplicitTableau, constraint) and ExplicitAlgorithm(name::ERKAlgorithmName, constraint) (src/solvers/explicit_tableaus.jl:58, :66); the tableau/name argument is required and has no default, and no zero-argument ExplicitAlgorithm method exists anywhere in src/. Choosing e.g. RK4(), SSP22Heuns() or SSP33ShuOsher() would be choosing a method the string does not name.",
+ "schema": "adapters_r5/resolution v1",
+ "status": "NOT REACHED",
+ "step_site": null
+}

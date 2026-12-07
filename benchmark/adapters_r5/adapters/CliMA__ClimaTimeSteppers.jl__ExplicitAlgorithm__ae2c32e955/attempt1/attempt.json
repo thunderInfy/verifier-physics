@@ -1,0 +1,10 @@
+{
+ "function": "ExplicitAlgorithm",
+ "inputs_manifest_sha256": "a5dd68a8ba9d8a4be215143f8901f17095c7b0bfe4a2b2893f29cd64b9c93d80",
+ "output_sha256": "8d2734c312133171cf15e80636531c31dc405ccdc14cf7fd2babcfd490261fd2",
+ "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+ "repo": "CliMA/ClimaTimeSteppers.jl",
+ "rewrite": false,
+ "schema": "adapters_r5/attempt v1",
+ "tree_sha256": "fd7470d8450e677fc8b1096f6ae1fbb6da34c639e9577416362e8ccc1119c582"
+}
