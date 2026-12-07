@@ -1,0 +1,10 @@
+{
+ "function": "LSRKEulerMethod",
+ "inputs_manifest_sha256": "899e43f659896b0e3e45e261d27346d0e11148e2d51d4936824066c2f9a139cb",
+ "output_sha256": "71c7dce6506ef18dc33eea83205e671f8fe66f73f5d5ba682db73e3302f6c818",
+ "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+ "repo": "CliMA/ClimaTimeSteppers.jl",
+ "rewrite": false,
+ "schema": "adapters_r5/attempt v1",
+ "tree_sha256": "fd7470d8450e677fc8b1096f6ae1fbb6da34c639e9577416362e8ccc1119c582"
+}

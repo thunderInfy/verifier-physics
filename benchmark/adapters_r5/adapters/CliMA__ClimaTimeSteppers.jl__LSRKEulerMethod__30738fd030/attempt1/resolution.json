@@ -1,0 +1,101 @@
+{
+ "adapter_file": "adapter.jl",
+ "call_path": [
+  {
+   "line": 216,
+   "path": "src/solvers/lsrk.jl",
+   "what": "struct LSRKEulerMethod <: LowStorageRungeKutta2N"
+  },
+  {
+   "line": 217,
+   "path": "src/solvers/lsrk.jl",
+   "what": "tableau(::LSRKEulerMethod, RT): A=(0,), B=(1,), C=(0,); fixed by the type, no choice"
+  },
+  {
+   "line": 189,
+   "path": "src/integrators.jl",
+   "what": "CTS.init(prob, alg; dt) builds the TimeStepperIntegrator"
+  },
+  {
+   "line": 252,
+   "path": "src/integrators.jl",
+   "what": "init_cache(prob, alg; dt) -> src/solvers/lsrk.jl:49 builds LowStorageRungeKutta2NIncCache"
+  },
+  {
+   "line": 372,
+   "path": "src/integrators.jl",
+   "what": "CTS.step!(integrator): advance_to_tstop=false, so one __step! (line 381)"
+  },
+  {
+   "line": 427,
+   "path": "src/integrators.jl",
+   "what": "__step! sets dt=_dt (tstop far away) and calls step_u!(integrator)"
+  },
+  {
+   "line": 450,
+   "path": "src/integrators.jl",
+   "what": "step_u!(integrator, integrator.cache) dispatches on the LSRK cache"
+  },
+  {
+   "line": 56,
+   "path": "src/solvers/lsrk.jl",
+   "what": "step_u!(int, ::LowStorageRungeKutta2NIncCache): per stage f(du,u,p,t+C*dt,1,A) (line 64) and u .+= (dt*B) .* du (line 65)"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "src/solvers/lsrk.jl:216",
+   "value": "LSRKEulerMethod -> step_u!(int, ::LowStorageRungeKutta2NIncCache) at src/solvers/lsrk.jl:56, driven by CTS.init + CTS.step!",
+   "what": "resolution",
+   "why_not_forced": "Alternatives seen: the same LSRK cache is also used as the outer method of multirate stepping (init_inner/update_inner! at src/solvers/lsrk.jl:69-103, src/solvers/multirate.jl), which the string does not name; CTS.solve/solve! would run multiple steps. The single-step public entry CTS.step! is the direct path."
+  },
+  {
+   "cite": "src/solvers/lsrk.jl:65",
+   "value": "(1,)",
+   "what": "state shape",
+   "why_not_forced": "The step updates u in place (u .+= ...), so a scalar state is not accepted; a length-1 vector is the smallest mutable state."
+  },
+  {
+   "cite": "src/integrators.jl:425",
+   "value": "t + 10*h",
+   "what": "end time",
+   "why_not_forced": "tf only enters as a tstop that could shorten dt; any tf beyond t+h keeps dt = h."
+  },
+  {
+   "cite": "src/problems.jl:17",
+   "value": "nothing",
+   "what": "parameters p",
+   "why_not_forced": "p is only forwarded to the right-hand side, which ignores it."
+  },
+  {
+   "cite": "src/problems.jl:64",
+   "value": "IncrementingODEFunction{true}((du,u,p,tau,alpha,beta) -> du .= alpha .* f(tau,u) .+ beta .* du)",
+   "what": "right-hand side wrapper",
+   "why_not_forced": "LowStorageRungeKutta2N requires the incrementing call form f(du,u,p,t,alpha,beta) documented as du .= alpha .* f(u,p,t) .+ beta .* du; the wrapper only implements that calling convention."
+  },
+  {
+   "cite": "src/integrators.jl:206",
+   "value": "u0 = copy(y)",
+   "what": "initial state copy",
+   "why_not_forced": "The integrator mutates u0 in place; copying keeps the caller's y unchanged and keeps its element type."
+  },
+  {
+   "cite": "src/integrators.jl:189",
+   "value": "defaults (dtchangeable=true, advance_to_tstop=false, save=true, no callbacks)",
+   "what": "init options",
+   "why_not_forced": "Left at the code's defaults; none of them changes dt when tf is beyond t+h."
+  }
+ ],
+ "contract": "state",
+ "function": "LSRKEulerMethod",
+ "language": "julia",
+ "no_adapter_reason": null,
+ "notes": "The tableau is fully named by the type LSRKEulerMethod (src/solvers/lsrk.jl:217), so no default method/order was taken. The adapter returns copy(integrator.u) after one CTS.step!, i.e. the new state. The right-hand side wrapper applies the alpha/beta scaling required by the incrementing call convention of IncrementingODEFunction (src/problems.jl:64-68); the code calls it with alpha=1 and beta=A[1]=0.",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 56,
+  "path": "src/solvers/lsrk.jl"
+ }
+}
