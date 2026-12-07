@@ -1,0 +1,45 @@
+{
+ "adapter": null,
+ "inputs_manifest_sha256": "17ebbf492678a3c5c904cac6f3dc27b18224da61dcaa90fb7cd12b30da4a0fe8",
+ "resolution": {
+  "adapter_file": null,
+  "call_path": [
+   {
+    "line": 139,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+    "what": "struct PairedExplicitRK2 (num_stages, a_matrix, c, b1, bS, cS, dt_opt)"
+   },
+   {
+    "line": 152,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+    "what": "constructor PairedExplicitRK2(num_stages, base_path_monomial_coeffs; ...) - num_stages and coefficient path have no default"
+   },
+   {
+    "line": 177,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+    "what": "constructor PairedExplicitRK2(num_stages, tspan, eig_vals; ...) - num_stages and eigenvalues have no default; coefficients from stability-polynomial optimization"
+   },
+   {
+    "line": 217,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+    "what": "init(ode::ODEProblem, alg::PairedExplicitRK2; dt, ...) builds PairedExplicitRK2Integrator"
+   },
+   {
+    "line": 244,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+    "what": "step!(integrator::PairedExplicitRK2Integrator) would execute one step (update at line 270) if an algorithm object could be built without choosing num_stages/coefficients"
+   }
+  ],
+  "choices": [],
+  "contract": null,
+  "function": "Trixi.PairedExplicitRK2",
+  "language": null,
+  "no_adapter_reason": null,
+  "notes": "Only bS = 1.0 and cS = 0.5 have defaults; num_stages and the stability-polynomial coefficients (file or eigenvalues) do not. num_stages = 2 would avoid the coefficient file but is itself a choice of the method's stage count/tableau that the string does not name.",
+  "reason": "step needs a method/order the function string does not name: every PairedExplicitRK2 constructor requires the positional argument num_stages, which has no default (methods_PERK2.jl:152, :166, :177), and the Butcher tableau (a_matrix) for num_stages > 2 additionally requires either a user-supplied monomial-coefficient file gamma_<num_stages>.txt (no default path, methods_PERK2.jl:152 and :82-86) or spectrum-dependent coefficients optimized from eigenvalues of a Jacobian (methods_PERK2.jl:177-181, 48-54). The string names neither the stage count nor the coefficient set, so the adapter would have to choose the method's tableau.",
+  "schema": "adapters_r5/resolution v1",
+  "status": "NOT REACHED",
+  "step_site": null
+ },
+ "schema": "adapters_r5/output v1"
+}
