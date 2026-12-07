@@ -1,0 +1,60 @@
+{
+ "adapter_file": null,
+ "call_path": [
+  {
+   "line": 2258,
+   "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+   "what": "Generic_Domain.evolve_one_rk3_step(yieldstep, finaltime): Python orchestration of the three Euler stages and their combinations"
+  },
+  {
+   "line": 2268,
+   "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+   "what": "backup_conserved_quantities -> Quantity.backup_centroid_values -> Cython backup_centroid_values (quantity_openmp_ext.pyx:89)"
+  },
+  {
+   "line": 2283,
+   "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+   "what": "compute_fluxes: the right-hand side is the domain's own flux computation; abstract here (generic_domain.py:2527), compiled in the shallow-water subclass"
+  },
+  {
+   "line": 2292,
+   "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+   "what": "update_conserved_quantities (generic_domain.py:2685) -> Q.update(timestep) at generic_domain.py:2698"
+  },
+  {
+   "line": 2469,
+   "path": "anuga/abstract_2d_finite_volumes/quantity.py",
+   "what": "Quantity.update imports quantity_openmp_ext.update and calls it"
+  },
+  {
+   "line": 84,
+   "path": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+   "what": "_update(N, timestep, centroid_values, explicit_update, semi_implicit_update) on double* buffers: the Euler stage applied to the state"
+  },
+  {
+   "line": 2331,
+   "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+   "what": "saxpy_conserved_quantities(0.25, 0.75) -> Quantity.saxpy_centroid_values -> Cython _saxpy_centroid_values (quantity_openmp_ext.pyx:119); same at 2372 with (2.0, 1.0, 3.0)"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "anuga/abstract_2d_finite_volumes/generic_domain.py:2258",
+   "value": "Generic_Domain.evolve_one_rk3_step (generic_domain.py:2258), whose state updates run in the Cython quantity_openmp_ext.update (quantity_openmp_ext.pyx:84)",
+   "what": "resolution",
+   "why_not_forced": "Other sites with this name: shallow_water/shallow_water_domain.py:7902 (Domain.evolve_one_rk3_step override, same structure, same Q.update/saxpy Cython kernels, RHS from the compiled shallow-water flux kernels); shallow_water/sw_domain_gpu_ext.pyx:2296 evolve_one_rk3_step_gpu and gpu/gpu_kernels.c:823 gpu_evolve_one_rk3_step (GPU path, C). The generic one is the base definition and is the most directly named."
+  }
+ ],
+ "contract": null,
+ "function": "evolve_one_rk3_step",
+ "language": "cython",
+ "no_adapter_reason": "compiled",
+ "notes": "The Python method only orchestrates: every operation on the state (backup, Euler stage update centroid += dt*explicit_update, saxpy stage combination) is done in Cython/C on double* buffers (quantity_openmp_ext.pyx:84, 103, 119), so the step cannot keep the caller's element type and its executing code is compiled. The right-hand side is the domain's own mesh flux computation (compute_fluxes), not a user-supplied function; injecting f would mean overriding compute_fluxes in a subclass. A fixed step is available via set_fixed_flux_timestep (generic_domain.py:2551, used in update_timestep at 2577).",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 84,
+  "path": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+ }
+}
