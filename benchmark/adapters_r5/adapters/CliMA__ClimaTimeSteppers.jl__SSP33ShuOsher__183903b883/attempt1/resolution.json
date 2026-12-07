@@ -1,0 +1,123 @@
+{
+ "adapter_file": "adapter.jl",
+ "call_path": [
+  {
+   "line": 103,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "struct SSP33ShuOsher <: SSPRKAlgorithmName"
+  },
+  {
+   "line": 104,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "ExplicitTableau(::SSP33ShuOsher): the tableau of the name"
+  },
+  {
+   "line": 66,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "ExplicitAlgorithm(name, constraint = default_constraint(name)) builds an IMEXAlgorithm with IMEXTableau(name)"
+  },
+  {
+   "line": 82,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "default_constraint(::SSPRKAlgorithmName) = SSP()"
+  },
+  {
+   "line": 189,
+   "path": "src/integrators.jl",
+   "what": "init(prob, alg; dt, ...) builds the TimeStepperIntegrator; calls init_cache at line 252"
+  },
+  {
+   "line": 33,
+   "path": "src/solvers/imex_ssprk.jl",
+   "what": "init_cache(prob, alg::IMEXAlgorithm{SSP}) returns IMEXSSPRKCache"
+  },
+  {
+   "line": 372,
+   "path": "src/integrators.jl",
+   "what": "step!(integrator) calls __step!(integrator) once (line 381, advance_to_tstop=false)"
+  },
+  {
+   "line": 417,
+   "path": "src/integrators.jl",
+   "what": "__step! sets integrator.dt = tdir * _dt (dtchangeable=false) and calls step_u!(integrator) at line 427"
+  },
+  {
+   "line": 449,
+   "path": "src/integrators.jl",
+   "what": "step_u!(integrator) dispatches to step_u!(integrator, integrator.cache)"
+  },
+  {
+   "line": 95,
+   "path": "src/solvers/imex_ssprk.jl",
+   "what": "step_u!(integrator, ::IMEXSSPRKCache): one SSPRK step updating integrator.u in place"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "src/solvers/explicit_tableaus.jl:66",
+   "value": "SSP33ShuOsher via ExplicitAlgorithm(SSP33ShuOsher()) with its default SSP constraint -> step_u!(integrator, ::IMEXSSPRKCache) at src/solvers/imex_ssprk.jl:95",
+   "what": "resolution",
+   "why_not_forced": "The name is an algorithm-name tag, not an algorithm. Alternatives seen: ExplicitAlgorithm(SSP33ShuOsher(), Unconstrained()) or IMEXAlgorithm(Unconstrained(), ...) with IMEXTableau(SSP33ShuOsher()) (explicit_tableaus.jl:75) would run the Butcher-form IMEX-ARK step in src/solvers/imex_ark.jl; ExplicitAlgorithm is the constructor the docstring (explicit_tableaus.jl:55) pairs with this name."
+  },
+  {
+   "cite": "src/solvers/explicit_tableaus.jl:82",
+   "value": "constraint = default_constraint(SSP33ShuOsher()) = SSP() (Shu-Osher low-storage SSPRK form)",
+   "what": "default method/order",
+   "why_not_forced": "The string does not name the constraint; ExplicitAlgorithm's default argument (explicit_tableaus.jl:66) is used."
+  },
+  {
+   "cite": "src/solvers/imex_ssprk.jl:122",
+   "value": "SHAPE = (1,): a 1-element vector",
+   "what": "state shape",
+   "why_not_forced": "The step updates u in place with broadcast assignment, so a scalar is not accepted; a length-1 vector is the smallest accepted state."
+  },
+  {
+   "cite": "src/integrators.jl:207",
+   "value": "tspan = (t, t + 10*h)",
+   "what": "end time",
+   "why_not_forced": "Any end time beyond t + h works; with dtchangeable=false dt is never clipped anyway."
+  },
+  {
+   "cite": "src/integrators.jl:423",
+   "value": "false",
+   "what": "dtchangeable",
+   "why_not_forced": "Keeps integrator.dt equal to h regardless of tstops."
+  },
+  {
+   "cite": "src/integrators.jl:225",
+   "value": "false (no saving callback)",
+   "what": "save",
+   "why_not_forced": "Saving does not affect the step; disabled to avoid extra work."
+  },
+  {
+   "cite": "src/problems.jl:17",
+   "value": "nothing",
+   "what": "parameters p",
+   "why_not_forced": "p is only forwarded to the tendency, which ignores it."
+  },
+  {
+   "cite": "src/functions.jl:135",
+   "value": "ClimaODEFunction(; T_exp! = (du, u, p, t) -> (du .= f(t, u); nothing)), no T_imp!, T_lim!, defaults for all others",
+   "what": "right-hand side wrapper",
+   "why_not_forced": "A purely explicit tendency is the smallest ODE function the explicit SSP step accepts."
+  },
+  {
+   "cite": "src/integrators.jl:372",
+   "value": "CTS.step!(integrator) (one __step!)",
+   "what": "step call",
+   "why_not_forced": "Public one-step entry; calling step_u! directly would also do one step."
+  }
+ ],
+ "contract": "state",
+ "function": "SSP33ShuOsher",
+ "language": "julia",
+ "no_adapter_reason": null,
+ "notes": "integrator.u (a copy of y passed as u0) is updated in place by step_u!; it is returned as the new state. Tableau coefficients are not cast to eltype(y) (cast_tableau_to_state_eltype=false, explicit_tableaus.jl:72).",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 95,
+  "path": "src/solvers/imex_ssprk.jl"
+ }
+}

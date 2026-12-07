@@ -1,0 +1,10 @@
+{
+ "function": "SSP33ShuOsher",
+ "inputs_manifest_sha256": "c0b3494ef9c3f667a48f842727818bcfede031faffdb2d269c4594430ea5a562",
+ "output_sha256": "ea819dfddf85ac710ac2ac19d44d85935fdb87d5741a925c2ab25b5870be3f19",
+ "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+ "repo": "CliMA/ClimaTimeSteppers.jl",
+ "rewrite": false,
+ "schema": "adapters_r5/attempt v1",
+ "tree_sha256": "fd7470d8450e677fc8b1096f6ae1fbb6da34c639e9577416362e8ccc1119c582"
+}
