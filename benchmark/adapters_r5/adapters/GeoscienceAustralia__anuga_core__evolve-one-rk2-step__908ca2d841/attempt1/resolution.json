@@ -1,0 +1,60 @@
+{
+ "adapter_file": null,
+ "call_path": [
+  {
+   "line": 2179,
+   "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+   "what": "Generic_Domain.evolve_one_rk2_step(yieldstep, finaltime): Python orchestration of the two Euler stages and the combination"
+  },
+  {
+   "line": 2210,
+   "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+   "what": "first stage: self.update_conserved_quantities()"
+  },
+  {
+   "line": 2698,
+   "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+   "what": "update_conserved_quantities calls Q.update(timestep) for each conserved quantity"
+  },
+  {
+   "line": 2469,
+   "path": "anuga/abstract_2d_finite_volumes/quantity.py",
+   "what": "Quantity.update calls quantity_openmp_ext.update(self, timestep)"
+  },
+  {
+   "line": 84,
+   "path": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+   "what": "Cython wrapper update (typed np.ndarray[double] buffers, line 38) calls C _update"
+  },
+  {
+   "line": 634,
+   "path": "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+   "what": "_update (line 613): centroid_values[k] += timestep * explicit_update[k], the stage update on double*"
+  },
+  {
+   "line": 2250,
+   "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+   "what": "combination saxpy_conserved_quantities(0.5, 0.5) -> Quantity.saxpy_centroid_values (quantity.py:2552) -> quantity_openmp_ext.pyx:119 -> C _saxpy_centroid_values (quantity_openmp.c:606)"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "anuga/abstract_2d_finite_volumes/generic_domain.py:2179",
+   "value": "Generic_Domain.evolve_one_rk2_step (generic_domain.py:2179), whose state updates run in C _update (quantity_openmp.c:634) and _saxpy_centroid_values (quantity_openmp.c:606)",
+   "what": "resolution",
+   "why_not_forced": "Other sites with the same name: the Domain.evolve_one_rk2_step override in shallow_water/shallow_water_domain.py:6748 (same Quantity.update / saxpy C kernels on CPU; GPU dispatch to _evolve_one_rk2_step_c/_gpu at 6762/6764), gpu_evolve_one_rk2_step in shallow_water/gpu/gpu_kernels.c:686 and its Cython wrapper evolve_one_rk2_step_gpu in shallow_water/sw_domain_gpu_ext.pyx:2275. All perform the state arithmetic in compiled code; the generic one is chosen as the most direct, solver-agnostic owner of the name."
+  }
+ ],
+ "contract": null,
+ "function": "evolve_one_rk2_step",
+ "language": "c",
+ "no_adapter_reason": "compiled",
+ "notes": "The Python method only orchestrates; every update of the state (y + dt*explicit_update in each Euler stage, and 0.5*Q + 0.5*Q_backup for the combination) is executed by C kernels on double* arrays through Cython typed buffers, so the step site is compiled and the caller's number type could not be preserved. A fixed dt would otherwise be reachable through set_fixed_flux_timestep (generic_domain.py:2551) with yieldstep/finaltime set far away.",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 634,
+  "path": "anuga/abstract_2d_finite_volumes/quantity_openmp.c"
+ }
+}
