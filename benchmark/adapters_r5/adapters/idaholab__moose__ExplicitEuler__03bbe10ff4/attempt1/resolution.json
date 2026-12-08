@@ -1,0 +1,50 @@
+{
+ "adapter_file": null,
+ "call_path": [
+  {
+   "line": 14,
+   "path": "framework/src/timeintegrators/ExplicitEuler.C",
+   "what": "registerMooseObject(\"MooseApp\", ExplicitEuler): the MOOSE object named by the string"
+  },
+  {
+   "line": 749,
+   "path": "framework/src/executioners/TransientBase.C",
+   "what": "Transient executioner maps scheme 'explicit-euler' to the ExplicitEuler time integrator"
+  },
+  {
+   "line": 180,
+   "path": "framework/src/systems/SolverSystem.C",
+   "what": "SolverSystem calls ti->computeTimeDerivatives() during residual evaluation of the time step"
+  },
+  {
+   "line": 36,
+   "path": "framework/src/timeintegrators/ExplicitEuler.C",
+   "what": "ExplicitEuler::computeTimeDerivatives sets u_dot = solution"
+  },
+  {
+   "line": 44,
+   "path": "framework/src/timeintegrators/ExplicitEuler.C",
+   "what": "computeTimeDerivativeHelper(u_dot, _solution_old): u_dot = (u - u_old)/dt (framework/include/timeintegrators/ExplicitEuler.h:45-46); the step is completed by the nonlinear system solve with postResidual (ExplicitEuler.C:58)"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "framework/src/timeintegrators/ExplicitEuler.C:44",
+   "value": "ExplicitEuler time integrator class, framework/src/timeintegrators/ExplicitEuler.C:44",
+   "what": "resolution",
+   "why_not_forced": "Alternatives seen: ActuallyExplicitEuler (framework/src/timeintegrators/ActuallyExplicitEuler.C), a different class whose name only contains the string; CentralDifference derives from ActuallyExplicitEuler; TransientBase.C:749 scheme selection. The string names the class ExplicitEuler directly. All are C++."
+  }
+ ],
+ "contract": null,
+ "function": "ExplicitEuler",
+ "language": "c++",
+ "no_adapter_reason": "compiled",
+ "notes": "The step is defined by C++ code in the MOOSE framework (time derivative u_dot=(u-u_old)/dt plus the nonlinear system solve); no Python or Julia entry for this integrator exists in src/python.",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 44,
+  "path": "framework/src/timeintegrators/ExplicitEuler.C"
+ }
+}
