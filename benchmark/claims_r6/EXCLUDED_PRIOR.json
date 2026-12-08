@@ -1,0 +1,2099 @@
+{
+ "files_scanned": 3220,
+ "kinds": [
+  "dir-name",
+  "github-url",
+  "json-field",
+  "md-row"
+ ],
+ "names": {
+  "3dg1luk43/ha_washdata": [
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json"
+  ],
+  "adrhill/sparseconnectivitytracer.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md"
+  ],
+  "anuga-community/anuga-clinic": [
+   "github-url benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/README.rst"
+  ],
+  "anuga-community/anuga-viewer": [
+   "github-url benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/README.rst",
+   "github-url benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/visualisation/index.rst"
+  ],
+  "anuga-community/anuga_core": [
+   "github-url benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/README.rst"
+  ],
+  "anuga-community/anuga_user_manual": [
+   "github-url benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/parallel/index.rst",
+   "github-url benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/reference/file_formats.rst"
+  ],
+  "articles/adding-a-new-ssh-key-to-your-github-account": [
+   "github-url benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/README.rst"
+  ],
+  "articles/fork-a-repo": [
+   "github-url benchmark/claims_r5/dev/docs/xgcm__xgcm/docs/installation.md"
+  ],
+  "battmoteam/battmo": [
+   "github-url benchmark/claims_r5/docs/sintefmath__Jutul.jl/README.md"
+  ],
+  "battmoteam/battmo.jl": [
+   "github-url benchmark/claims_r5/docs/sintefmath__Jutul.jl/README.md"
+  ],
+  "buildbot/buildbot": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/versioneer.py.md"
+  ],
+  "cburstedde/p4est": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/meshes/p4est_mesh.md"
+  ],
+  "cfdml/hyperfsi.jl": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/README.md"
+  ],
+  "cfdml/kitamr.jl": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/README.md"
+  ],
+  "cheind/pytorch-blender": [
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/stepmap/population.json"
+  ],
+  "clima/atmosphericprofileslibrary.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/calibrateemulatesample.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/climaanalysis.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/climaartifacts": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/code-quality/glossary.md"
+  ],
+  "clima/climaatmos.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/clima_timesteppers_specific.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/index.md"
+  ],
+  "clima/climacalibrate.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/climacomms.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/index.md"
+  ],
+  "clima/climacore.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/index.md"
+  ],
+  "clima/climacoupler.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/clima_timesteppers_specific.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/index.md"
+  ],
+  "clima/climadiagnostics.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/climainterpolations.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/climaland.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/clima_timesteppers_specific.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/index.md"
+  ],
+  "clima/climaocean.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/code-quality/documentation_policy.md"
+  ],
+  "clima/climaparams.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/climaseaice.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/climatimesteppers.jl": [
+   "dir-name benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "dir-name benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+   "dir-name benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+   "dir-name benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "dir-name benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70",
+   "dir-name benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad",
+   "dir-name benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883",
+   "dir-name benchmark/artifact_harvest/extracted/CliMA__ClimaTimeSteppers.jl__c1of1",
+   "dir-name benchmark/artifact_harvest/extracted_v2/CliMA__ClimaTimeSteppers.jl__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_excl/CliMA__ClimaTimeSteppers.jl__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_input/CliMA__ClimaTimeSteppers.jl__c1of1",
+   "dir-name benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl",
+   "dir-name benchmark/claims_r5/out/CliMA__ClimaTimeSteppers.jl",
+   "dir-name benchmark/claims_r5/out_void/CliMA__ClimaTimeSteppers.jl",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/contributing.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/index.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/attempt1/smoke.json",
+   "json-field benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0/attempt1/smoke.json",
+   "json-field benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030/attempt1/smoke.json",
+   "json-field benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70/attempt1/smoke.json",
+   "json-field benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad/attempt1/smoke.json",
+   "json-field benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883/attempt1/smoke.json",
+   "json-field benchmark/adapters_r5/manifest_r5.json",
+   "json-field benchmark/artifact_harvest/collected/CliMA__ClimaTimeSteppers.jl__c1of1.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/exec_r2/manifest.json",
+   "json-field benchmark/artifact_harvest/exec_r2/out/CliMA__ClimaTimeSteppers.jl.json",
+   "json-field benchmark/artifact_harvest/exec_r2/run/agreement_ab.json",
+   "json-field benchmark/artifact_harvest/exec_r2/run/route_b.jsonl",
+   "json-field benchmark/artifact_harvest/exec_spike/out/CliMA__ClimaTimeSteppers.jl.json",
+   "json-field benchmark/artifact_harvest/exec_spike/results.json",
+   "json-field benchmark/artifact_harvest/extracted/CliMA__ClimaTimeSteppers.jl__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/CliMA__ClimaTimeSteppers.jl__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/CliMA__ClimaTimeSteppers.jl__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/CliMA__ClimaTimeSteppers.jl__c1of1/readj.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/CliMA__ClimaTimeSteppers.jl__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/CliMA__ClimaTimeSteppers.jl__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/CliMA__ClimaTimeSteppers.jl__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/round1/loader_S6.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/CliMA__ClimaTimeSteppers.jl__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/CliMA__ClimaTimeSteppers.jl__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/CliMA__ClimaTimeSteppers.jl__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/CliMA__ClimaTimeSteppers.jl__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/CliMA__ClimaTimeSteppers.jl__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/CliMA__ClimaTimeSteppers.jl__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/CliMA__ClimaTimeSteppers.jl__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/CliMA__ClimaTimeSteppers.jl__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/loader_v2.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/loader_v2_r56.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/verdicts.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/verdicts.jsonl",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out/CliMA__ClimaTimeSteppers.jl/w1/claims.json",
+   "json-field benchmark/claims_r5/out/CliMA__ClimaTimeSteppers.jl/w2/claims.json",
+   "json-field benchmark/claims_r5/out_void/CliMA__ClimaTimeSteppers.jl/w2-orig/claims.json",
+   "json-field benchmark/claims_r5/out_void/INDEX.json",
+   "json-field benchmark/claims_r5/runs/stage_b_20261208/controls.json",
+   "json-field benchmark/claims_r5/runs/stage_b_20261208/state.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/adapters/harvest_r4/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/delegate_sample_r4.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/harvest_report_r4.json",
+   "json-field benchmark/stepmap/mutants/mutants_jl.json",
+   "json-field benchmark/stepmap/out/harvest_r4_run/state.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "json-field benchmark/stepmap/rejection_sample_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "clima/climautilities.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/cloudmicrophysics.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/cubedsphere.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/developerguides": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/AGENTS.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/index.md"
+  ],
+  "clima/ensemblekalmanprocesses.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/insolation.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/lazybroadcast.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/performance/gpu_performance.md"
+  ],
+  "clima/multibroadcastfusion.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/mypackage.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/code-quality/changelogs_and_versions.md"
+  ],
+  "clima/nullbroadcasts.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/oceananigans.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/code-quality/documentation_policy.md",
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/README.md",
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/contribution.md"
+  ],
+  "clima/randomfeatures.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/rootsolvers.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/performance/branchless_code.md"
+  ],
+  "clima/rrtmgp.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/seawaterpolynomials.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/surfacefluxes.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/thermodynamics.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "clima/unrolledutilities.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/architecture/architectural_boundaries.md"
+  ],
+  "code-saturne/code_saturne": [
+   "dir-name benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c1of3",
+   "dir-name benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c2of3",
+   "dir-name benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c3of3",
+   "dir-name benchmark/artifact_harvest/extracted_v2/code-saturne__code_saturne__c3of3",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_excl/code-saturne__code_saturne__c3of3",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_input/code-saturne__code_saturne__c3of3",
+   "dir-name benchmark/claims_r5/docs/code-saturne__code_saturne",
+   "dir-name benchmark/claims_r5/out_pending/code-saturne__code_saturne",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/collected/code-saturne__code_saturne__c1of3.json",
+   "json-field benchmark/artifact_harvest/collected/code-saturne__code_saturne__c2of3.json",
+   "json-field benchmark/artifact_harvest/collected/code-saturne__code_saturne__c3of3.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/exec_r2/manifest.json",
+   "json-field benchmark/artifact_harvest/exec_r2/run/route_b.jsonl",
+   "json-field benchmark/artifact_harvest/exec_spike/results.json",
+   "json-field benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c1of3/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c1of3/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c1of3/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c2of3/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c2of3/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c2of3/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c3of3/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c3of3/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c3of3/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/code-saturne__code_saturne__c3of3/readj.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/code-saturne__code_saturne__c3of3/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/code-saturne__code_saturne__c3of3/e1.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/code-saturne__code_saturne__c3of3/e2.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/round1/loader_S6.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/code-saturne__code_saturne__c3of3/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/code-saturne__code_saturne__c3of3/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/code-saturne__code_saturne__c3of3/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/code-saturne__code_saturne__c3of3/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/code-saturne__code_saturne__c3of3/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/code-saturne__code_saturne__c3of3/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/code-saturne__code_saturne__c3of3/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/code-saturne__code_saturne__c3of3/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/loader_v2.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/loader_v2_r56.jsonl",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/code-saturne__code_saturne/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out_pending/INDEX.json",
+   "json-field benchmark/claims_r5/out_pending/code-saturne__code_saturne/w1-orig/claims.json",
+   "json-field benchmark/claims_r5/out_pending/code-saturne__code_saturne/w2-orig/claims.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "codespaces/badge.svg": [
+   "github-url benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/README.rst"
+  ],
+  "conda-forge/fipy-feedstock": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/source/ADMINISTRATA.rst"
+  ],
+  "conda-forge/miniforge": [
+   "github-url benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/BUILD_MAC.md"
+  ],
+  "conda-forge/versioneer-feedstock": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/versioneer.py.md"
+  ],
+  "conda-forge/xgcm-feedstock": [
+   "github-url benchmark/claims_r5/dev/docs/xgcm__xgcm/docs/contributor_guide.md"
+  ],
+  "conda/conda": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/source/ADMINISTRATA.rst"
+  ],
+  "conda/conda-lock": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/source/ADMINISTRATA.rst"
+  ],
+  "conservation-laws/ryujin": [
+   "dir-name benchmark/artifact_harvest/extracted/conservation-laws__ryujin__c1of1",
+   "dir-name benchmark/artifact_harvest/extracted_v2/conservation-laws__ryujin__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_excl/conservation-laws__ryujin__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_input/conservation-laws__ryujin__c1of1",
+   "dir-name benchmark/claims_r5/docs/conservation-laws__ryujin",
+   "dir-name benchmark/claims_r5/out/conservation-laws__ryujin",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/collected/conservation-laws__ryujin__c1of1.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/exec_r2/manifest.json",
+   "json-field benchmark/artifact_harvest/exec_r2/run/route_b.jsonl",
+   "json-field benchmark/artifact_harvest/exec_spike/results.json",
+   "json-field benchmark/artifact_harvest/extracted/conservation-laws__ryujin__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/conservation-laws__ryujin__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/conservation-laws__ryujin__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/conservation-laws__ryujin__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/conservation-laws__ryujin__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/conservation-laws__ryujin__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/conservation-laws__ryujin__c1of1/readj.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/round1/loader_S6.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/conservation-laws__ryujin__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/conservation-laws__ryujin__c1of1/readj.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/conservation-laws__ryujin__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/conservation-laws__ryujin__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/conservation-laws__ryujin__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/conservation-laws__ryujin__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/conservation-laws__ryujin__c1of1/readj.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/conservation-laws__ryujin__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/conservation-laws__ryujin__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/conservation-laws__ryujin__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/loader_v2.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/loader_v2_r56.jsonl",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/conservation-laws__ryujin/MANIFEST.json",
+   "json-field benchmark/stepmap/population.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "cormullion/juliamono": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/troubleshooting.md"
+  ],
+  "cselab/aphros": [
+   "dir-name benchmark/artifact_harvest/extracted/cselab__aphros__c1of1",
+   "dir-name benchmark/claims_r5/docs/cselab__aphros",
+   "dir-name benchmark/claims_r5/out/cselab__aphros",
+   "github-url benchmark/claims_r5/docs/cselab__aphros/README.md",
+   "github-url benchmark/claims_r5/docs/cselab__aphros/doc/codeocean/code/README.md",
+   "github-url benchmark/claims_r5/docs/cselab__aphros/doc/sphinx/src/intro.rst",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/collected/cselab__aphros__c1of1.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/extracted/cselab__aphros__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/cselab__aphros__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/cselab__aphros__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/cselab__aphros/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out/cselab__aphros/w1/claims.json",
+   "json-field benchmark/claims_r5/out/cselab__aphros/w2/claims.json",
+   "json-field benchmark/stepmap/population.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "danielvandh/finitevolumemethod.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "danielvandh/naturalneighbours.jl": [
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/interface.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/overview.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/piecewise_linear_and_natural_neighbour_interpolation_for_an_advection_diffusion_equation.md"
+  ],
+  "davidbrust/multicomponentreactivemixtureproject": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "dealii/dealii": [
+   "github-url benchmark/claims_r5/docs/conservation-laws__ryujin/README.md"
+  ],
+  "devsim/devsim": [
+   "dir-name benchmark/claims_r5/docs/devsim__devsim",
+   "dir-name benchmark/claims_r5/out/devsim__devsim",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/devsim__devsim/MANIFEST.json",
+   "json-field benchmark/stepmap/population.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "devsim/devsim_3dmos": [
+   "github-url benchmark/claims_r5/docs/devsim__devsim/README.md"
+  ],
+  "devsim/devsim_bjt_example": [
+   "github-url benchmark/claims_r5/docs/devsim__devsim/README.md"
+  ],
+  "devsim/devsim_density_gradient": [
+   "github-url benchmark/claims_r5/docs/devsim__devsim/README.md"
+  ],
+  "devsim/devsim_documentation": [
+   "github-url benchmark/claims_r5/docs/devsim__devsim/README.md"
+  ],
+  "devsim/devsim_misc": [
+   "github-url benchmark/claims_r5/docs/devsim__devsim/README.md"
+  ],
+  "devsim/symdiff": [
+   "github-url benchmark/claims_r5/docs/devsim__devsim/README.md"
+  ],
+  "domluna/juliaformatter.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/contributing.md"
+  ],
+  "doriandarko/deepseek-engineer": [
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json"
+  ],
+  "en/articles": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/source/ADMINISTRATA.rst"
+  ],
+  "en/search-github": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/dev-guides/workflow/cross_repo_issue_pr_search.md"
+  ],
+  "facebookresearch/hgnn": [
+   "json-field benchmark/artifact_harvest/excluded_by_v2.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json"
+  ],
+  "ferrite-fem/ferrite.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "finitevolumetransportphenomena/jfvtool.jl": [
+   "dir-name benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl",
+   "dir-name benchmark/claims_r5/out/FiniteVolumeTransportPhenomena__JFVTool.jl",
+   "github-url benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl/README.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out/FiniteVolumeTransportPhenomena__JFVTool.jl/w1/claims.json",
+   "json-field benchmark/claims_r5/out/FiniteVolumeTransportPhenomena__JFVTool.jl/w2/claims.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "flexi-framework/flexi": [
+   "dir-name benchmark/artifact_harvest/extracted/flexi-framework__flexi__c1of1",
+   "dir-name benchmark/artifact_harvest/extracted_v2/flexi-framework__flexi__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_excl/flexi-framework__flexi__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_input/flexi-framework__flexi__c1of1",
+   "dir-name benchmark/claims_r5/docs/flexi-framework__flexi",
+   "dir-name benchmark/claims_r5/out/flexi-framework__flexi",
+   "github-url benchmark/claims_r5/docs/flexi-framework__flexi/README.md",
+   "github-url benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/00_quickstart.md",
+   "github-url benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/01_installation.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/collected/flexi-framework__flexi__c1of1.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/extracted/flexi-framework__flexi__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/flexi-framework__flexi__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/flexi-framework__flexi__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/flexi-framework__flexi__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/flexi-framework__flexi__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/flexi-framework__flexi__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/round1/loader_S6.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/flexi-framework__flexi__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/flexi-framework__flexi__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/flexi-framework__flexi__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/flexi-framework__flexi__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/flexi-framework__flexi__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/flexi-framework__flexi__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/flexi-framework__flexi__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/flexi-framework__flexi__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/loader_v2.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/loader_v2_r56.jsonl",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/flexi-framework__flexi/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out/flexi-framework__flexi/w1/claims.json",
+   "json-field benchmark/claims_r5/out/flexi-framework__flexi/w2/claims.json",
+   "json-field benchmark/stepmap/population.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "fluxml/flux.jl": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/kitml1.md"
+  ],
+  "fluxml/zygote.jl": [
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs/src/tutorials/RK_order_conditions.md"
+  ],
+  "fonsp/pluto.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/notebooks.md"
+  ],
+  "fortran-foss-programmers/ford": [
+   "github-url benchmark/claims_r5/docs/jacobwilliams__Fortran-Astrodynamics-Toolkit/README.md"
+  ],
+  "fortran-lang/fpm": [
+   "github-url benchmark/claims_r5/docs/jacobwilliams__Fortran-Astrodynamics-Toolkit/README.md"
+  ],
+  "fppimenta/rheotool": [
+   "dir-name benchmark/claims_r5/docs/fppimenta__rheoTool",
+   "dir-name benchmark/claims_r5/out/fppimenta__rheoTool",
+   "github-url benchmark/claims_r5/docs/fppimenta__rheoTool/README.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/fppimenta__rheoTool/MANIFEST.json",
+   "json-field benchmark/stepmap/population.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "fredrikekre/literate.jl": [
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/diffusion_equation_in_a_wedge_with_mixed_boundary_conditions.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/diffusion_equation_on_a_square_plate.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/diffusion_equation_on_an_annulus.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/equilibrium_temperature_distribution_with_mixed_boundary_conditions_and_using_ensembleproblems.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/gray_scott_model_turing_patterns_from_a_coupled_reaction_diffusion_system.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/helmholtz_equation_with_inhomogeneous_boundary_conditions.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/keller_segel_chemotaxis.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/laplaces_equation_with_internal_dirichlet_conditions.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/mean_exit_time.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/piecewise_linear_and_natural_neighbour_interpolation_for_an_advection_diffusion_equation.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/porous_fisher_equation_and_travelling_waves.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/porous_medium_equation.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/reaction_diffusion_brusselator_system_of_pdes.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/reaction_diffusion_equation_with_a_time_dependent_dirichlet_boundary_condition_on_a_disk.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/solving_mazes_with_laplaces_equation.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/diffusion_equations.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/laplaces_equation.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/linear_reaction_diffusion_equations.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/mean_exit_time.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/poissons_equation.md"
+  ],
+  "fredrikekre/runic.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md",
+   "github-url benchmark/claims_r5/docs/sintefmath__Jutul.jl/README.md"
+  ],
+  "gauravsingh9356/j.a.r.v.i.s": [
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json"
+  ],
+  "geoscienceaustralia/anuga_core": [
+   "dir-name benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE1__cc802437b6",
+   "dir-name benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE2__58e96ecda0",
+   "dir-name benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+   "dir-name benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+   "dir-name benchmark/artifact_harvest/extracted/GeoscienceAustralia__anuga_core__c1of2",
+   "dir-name benchmark/artifact_harvest/extracted/GeoscienceAustralia__anuga_core__c2of2",
+   "dir-name benchmark/artifact_harvest/extracted_v2/GeoscienceAustralia__anuga_core__c1of2",
+   "dir-name benchmark/artifact_harvest/extracted_v2/GeoscienceAustralia__anuga_core__c2of2",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_excl/GeoscienceAustralia__anuga_core__c1of2",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_excl/GeoscienceAustralia__anuga_core__c2of2",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_input/GeoscienceAustralia__anuga_core__c1of2",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_input/GeoscienceAustralia__anuga_core__c2of2",
+   "dir-name benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core",
+   "dir-name benchmark/claims_r5/out/GeoscienceAustralia__anuga_core",
+   "dir-name benchmark/claims_r5/out_void/GeoscienceAustralia__anuga_core",
+   "github-url benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/README.rst",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE1__cc802437b6/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE2__58e96ecda0/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/manifest_r5.json",
+   "json-field benchmark/artifact_harvest/collected/GeoscienceAustralia__anuga_core__c1of2.json",
+   "json-field benchmark/artifact_harvest/collected/GeoscienceAustralia__anuga_core__c2of2.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/exec_r2/manifest.json",
+   "json-field benchmark/artifact_harvest/exec_r2/run/route_b.jsonl",
+   "json-field benchmark/artifact_harvest/exec_spike/out/GeoscienceAustralia__anuga_core.json",
+   "json-field benchmark/artifact_harvest/exec_spike/results.json",
+   "json-field benchmark/artifact_harvest/extracted/GeoscienceAustralia__anuga_core__c1of2/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/GeoscienceAustralia__anuga_core__c1of2/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/GeoscienceAustralia__anuga_core__c1of2/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/GeoscienceAustralia__anuga_core__c2of2/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/GeoscienceAustralia__anuga_core__c2of2/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/GeoscienceAustralia__anuga_core__c2of2/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/GeoscienceAustralia__anuga_core__c1of2/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/GeoscienceAustralia__anuga_core__c1of2/e1.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/GeoscienceAustralia__anuga_core__c1of2/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/GeoscienceAustralia__anuga_core__c2of2/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/GeoscienceAustralia__anuga_core__c2of2/e1.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/GeoscienceAustralia__anuga_core__c2of2/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/GeoscienceAustralia__anuga_core__c2of2/readj.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/round1/loader_S6.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/GeoscienceAustralia__anuga_core__c1of2/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/GeoscienceAustralia__anuga_core__c1of2/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/GeoscienceAustralia__anuga_core__c1of2/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/GeoscienceAustralia__anuga_core__c1of2/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/GeoscienceAustralia__anuga_core__c2of2/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/GeoscienceAustralia__anuga_core__c2of2/readj.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/GeoscienceAustralia__anuga_core__c2of2/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/GeoscienceAustralia__anuga_core__c2of2/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/GeoscienceAustralia__anuga_core__c2of2/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/GeoscienceAustralia__anuga_core__c1of2/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/GeoscienceAustralia__anuga_core__c1of2/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/GeoscienceAustralia__anuga_core__c1of2/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/GeoscienceAustralia__anuga_core__c1of2/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/GeoscienceAustralia__anuga_core__c2of2/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/GeoscienceAustralia__anuga_core__c2of2/readj.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/GeoscienceAustralia__anuga_core__c2of2/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/GeoscienceAustralia__anuga_core__c2of2/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/GeoscienceAustralia__anuga_core__c2of2/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/loader_v2.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/loader_v2_r56.jsonl",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out/GeoscienceAustralia__anuga_core/w1/claims.json",
+   "json-field benchmark/claims_r5/out_void/GeoscienceAustralia__anuga_core/w2-orig/claims.json",
+   "json-field benchmark/claims_r5/out_void/GeoscienceAustralia__anuga_core/w2-rerun/claims.json",
+   "json-field benchmark/claims_r5/out_void/INDEX.json",
+   "json-field benchmark/claims_r5/runs/stage_b_20261208/state.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "gimli-org/gimli": [
+   "github-url benchmark/claims_r5/docs/gimli-org__pyGIMLi/README.md",
+   "github-url benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/BUILD_MAC.md",
+   "github-url benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/about/authors.md"
+  ],
+  "gimli-org/pygimli": [
+   "dir-name benchmark/artifact_harvest/extracted/gimli-org__pyGIMLi__c1of1",
+   "dir-name benchmark/artifact_harvest/extracted_v2/gimli-org__pyGIMLi__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_excl/gimli-org__pyGIMLi__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_input/gimli-org__pyGIMLi__c1of1",
+   "dir-name benchmark/claims_r5/docs/gimli-org__pyGIMLi",
+   "dir-name benchmark/claims_r5/out/gimli-org__pyGIMLi",
+   "github-url benchmark/claims_r5/docs/gimli-org__pyGIMLi/README.md",
+   "github-url benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/BUILD_LINUX.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/collected/gimli-org__pyGIMLi__c1of1.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/exec_r2/control.json",
+   "json-field benchmark/artifact_harvest/exec_r2/manifest.json",
+   "json-field benchmark/artifact_harvest/exec_r2/out/gimli-org__pyGIMLi.json",
+   "json-field benchmark/artifact_harvest/exec_r2/run/route_b.jsonl",
+   "json-field benchmark/artifact_harvest/exec_r2/run/verdicts.jsonl",
+   "json-field benchmark/artifact_harvest/exec_spike/out/gimli-org__pyGIMLi.json",
+   "json-field benchmark/artifact_harvest/exec_spike/results.json",
+   "json-field benchmark/artifact_harvest/extracted/gimli-org__pyGIMLi__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/gimli-org__pyGIMLi__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/gimli-org__pyGIMLi__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/gimli-org__pyGIMLi__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/gimli-org__pyGIMLi__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/gimli-org__pyGIMLi__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/gimli-org__pyGIMLi__c1of1/readj.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/round1/loader_S6.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/gimli-org__pyGIMLi__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/gimli-org__pyGIMLi__c1of1/readj.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/gimli-org__pyGIMLi__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/gimli-org__pyGIMLi__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/gimli-org__pyGIMLi__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/gimli-org__pyGIMLi__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/gimli-org__pyGIMLi__c1of1/readj.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/gimli-org__pyGIMLi__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/gimli-org__pyGIMLi__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/gimli-org__pyGIMLi__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/loader_v2.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/loader_v2_r56.jsonl",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/control_claim_pygimli_o3.json",
+   "json-field benchmark/claims_r5/docs/gimli-org__pyGIMLi/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out/gimli-org__pyGIMLi/w1/claims.json",
+   "json-field benchmark/claims_r5/out/gimli-org__pyGIMLi/w2/claims.json",
+   "json-field benchmark/claims_r5/runs/stage_b_20261208/controls.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/adapters/harvest_r4/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/delegate_sample_r4.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/harvest_report_r4.json",
+   "json-field benchmark/stepmap/out/harvest_r4_run/state.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "json-field benchmark/stepmap/trace_list_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "grapheneos/hardened_malloc": [
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json"
+  ],
+  "gregoirepourtier/skeelberzins.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "gridap/gridap.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "gudastudio/groksearch": [
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json"
+  ],
+  "guyer/sphinx-readme": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/requirements.txt"
+  ],
+  "haxl0p4/l0p4map": [
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json"
+  ],
+  "hazyresearch/hgcn": [
+   "json-field benchmark/artifact_harvest/excluded_by_v2.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json"
+  ],
+  "hazyresearch/hyperbolics": [
+   "json-field benchmark/artifact_harvest/excluded_by_v2.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json"
+  ],
+  "hazyresearch/kgemb": [
+   "json-field benchmark/artifact_harvest/excluded_by_v2.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json"
+  ],
+  "helgee/llea": [
+   "github-url benchmark/claims_r5/docs/jacobwilliams__Fortran-Astrodynamics-Toolkit/README.md"
+  ],
+  "hopr-framework/hopr": [
+   "github-url benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/00_quickstart.md",
+   "github-url benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/03_workflow.md",
+   "github-url benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/04_tutorials/10_naca0012/index.md"
+  ],
+  "hopr-framework/pyhope": [
+   "github-url benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/00_quickstart.md",
+   "github-url benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/03_workflow.md"
+  ],
+  "hypre-space/hypre": [
+   "github-url benchmark/claims_r5/docs/cselab__aphros/README.md"
+  ],
+  "idaholab/moose": [
+   "dir-name benchmark/adapters_r5/adapters/idaholab__moose__ActuallyExplicitEuler__2a011ed080",
+   "dir-name benchmark/adapters_r5/adapters/idaholab__moose__ExplicitEuler__03bbe10ff4",
+   "dir-name benchmark/adapters_r5/adapters/idaholab__moose__ExplicitMidpoint__a9763168da",
+   "dir-name benchmark/adapters_r5/adapters/idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+   "dir-name benchmark/adapters_r5/adapters/idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+   "dir-name benchmark/adapters_r5/adapters/idaholab__moose__Heun__e20840b164",
+   "dir-name benchmark/adapters_r5/adapters/idaholab__moose__Ralston__10e38ebe0f",
+   "dir-name benchmark/artifact_harvest/extracted/idaholab__moose__c1of1",
+   "dir-name benchmark/artifact_harvest/extracted_v2/idaholab__moose__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_excl/idaholab__moose__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_input/idaholab__moose__c1of1",
+   "dir-name benchmark/claims_r5/docs/idaholab__moose",
+   "dir-name benchmark/claims_r5/out_void/idaholab__moose",
+   "github-url benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/finite_volumes/fv_design.md",
+   "github-url benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/sqa/framework_scs.md",
+   "github-url benchmark/claims_r5/docs/idaholab__moose/framework/doc/content/syntax/MFEM/index.md",
+   "github-url benchmark/claims_r5/docs/idaholab__moose/modules/doc/content/index.md",
+   "github-url benchmark/claims_r5/docs/idaholab__moose/modules/doc/content/training/index.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/adapters_r5/adapters/idaholab__moose__ActuallyExplicitEuler__2a011ed080/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/idaholab__moose__ExplicitEuler__03bbe10ff4/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/idaholab__moose__ExplicitMidpoint__a9763168da/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/idaholab__moose__ExplicitTVDRK2__c2fa28ebec/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/idaholab__moose__Heun__e20840b164/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/idaholab__moose__Ralston__10e38ebe0f/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/manifest_r5.json",
+   "json-field benchmark/artifact_harvest/collected/idaholab__moose__c1of1.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/exec_r2/manifest.json",
+   "json-field benchmark/artifact_harvest/exec_r2/out/idaholab__moose.json",
+   "json-field benchmark/artifact_harvest/exec_r2/run/route_b.jsonl",
+   "json-field benchmark/artifact_harvest/exec_spike/out/idaholab__moose.json",
+   "json-field benchmark/artifact_harvest/exec_spike/results.json",
+   "json-field benchmark/artifact_harvest/extracted/idaholab__moose__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/idaholab__moose__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/idaholab__moose__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/idaholab__moose__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/idaholab__moose__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/idaholab__moose__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/round1/loader_S6.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/idaholab__moose__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/idaholab__moose__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/idaholab__moose__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/idaholab__moose__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/idaholab__moose__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/idaholab__moose__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/idaholab__moose__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/idaholab__moose__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/loader_v2.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/loader_v2_r56.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/verdicts.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/verdicts.jsonl",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/idaholab__moose/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out_void/INDEX.json",
+   "json-field benchmark/claims_r5/out_void/idaholab__moose/w1-orig/claims.json",
+   "json-field benchmark/claims_r5/out_void/idaholab__moose/w1-rerun/claims.json",
+   "json-field benchmark/claims_r5/out_void/idaholab__moose/w2-orig/claims.json",
+   "json-field benchmark/claims_r5/out_void/idaholab__moose/w2-rerun/claims.json",
+   "json-field benchmark/claims_r5/runs/stage_b_20261208/controls.json",
+   "json-field benchmark/claims_r5/runs/stage_b_20261208/state.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/adapters/harvest_r4/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/delegate_sample_r4.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/harvest_report_r4.json",
+   "json-field benchmark/stepmap/out/harvest_r4_run/state.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "json-field benchmark/stepmap/rejection_sample_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "imicknl/ha-nest-protect": [
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json"
+  ],
+  "insigneo/openbf": [
+   "dir-name benchmark/claims_r5/docs/INSIGNEO__openBF",
+   "dir-name benchmark/claims_r5/out/INSIGNEO__openBF",
+   "github-url benchmark/claims_r5/docs/INSIGNEO__openBF/README.md",
+   "github-url benchmark/claims_r5/docs/INSIGNEO__openBF/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/INSIGNEO__openBF/docs/src/man/quickstart.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/INSIGNEO__openBF/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out/INSIGNEO__openBF/w1/claims.json",
+   "json-field benchmark/claims_r5/out/INSIGNEO__openBF/w2/claims.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "ipam-ech2025/augmentedpoissonboltzmann.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "isomorph-electrochemical-cells/rfbscfvm": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "ithaca-fv/ithaca-fv": [
+   "dir-name benchmark/claims_r5/docs/ITHACA-FV__ITHACA-FV",
+   "dir-name benchmark/claims_r5/out/ITHACA-FV__ITHACA-FV",
+   "github-url benchmark/claims_r5/docs/ITHACA-FV__ITHACA-FV/README.md",
+   "github-url benchmark/claims_r5/docs/ITHACA-FV__ITHACA-FV/docs/examples.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/ITHACA-FV__ITHACA-FV/MANIFEST.json",
+   "json-field benchmark/stepmap/population.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "j-fu/liquidelectrolytes.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "j-fu/plutovista.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "jacobwilliams/astro-fortran": [
+   "github-url benchmark/claims_r5/docs/jacobwilliams__Fortran-Astrodynamics-Toolkit/README.md"
+  ],
+  "jacobwilliams/fortran-astrodynamics-toolkit": [
+   "dir-name benchmark/artifact_harvest/extracted/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "dir-name benchmark/artifact_harvest/extracted_v2/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_excl/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_input/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1",
+   "dir-name benchmark/claims_r5/docs/jacobwilliams__Fortran-Astrodynamics-Toolkit",
+   "dir-name benchmark/claims_r5/out/jacobwilliams__Fortran-Astrodynamics-Toolkit",
+   "github-url benchmark/claims_r5/docs/jacobwilliams__Fortran-Astrodynamics-Toolkit/README.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/collected/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/exec_r2/manifest.json",
+   "json-field benchmark/artifact_harvest/exec_r2/run/route_b.jsonl",
+   "json-field benchmark/artifact_harvest/exec_spike/results.json",
+   "json-field benchmark/artifact_harvest/extracted/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/readj.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/round1/loader_S6.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/readj.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/readj.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/jacobwilliams__Fortran-Astrodynamics-Toolkit__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/loader_v2.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/loader_v2_r56.jsonl",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/jacobwilliams__Fortran-Astrodynamics-Toolkit/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out/jacobwilliams__Fortran-Astrodynamics-Toolkit/w1/claims.json",
+   "json-field benchmark/claims_r5/out/jacobwilliams__Fortran-Astrodynamics-Toolkit/w2/claims.json",
+   "json-field benchmark/stepmap/population.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "jacobwilliams/pyplot-fortran": [
+   "github-url benchmark/claims_r5/docs/jacobwilliams__Fortran-Astrodynamics-Toolkit/README.md"
+  ],
+  "jbweston/miniver": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/versioneer.py.md"
+  ],
+  "jdldeauna/demo_notebooks_cmip6": [
+   "github-url benchmark/claims_r5/dev/docs/xgcm__xgcm/docs/grid_metrics.ipynb.md"
+  ],
+  "jlchan/startupdg.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/meshes/dgmulti_mesh.md"
+  ],
+  "juliaarrays/staticarrays.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/conventions.md"
+  ],
+  "juliaci/benchmarktools.jl": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/fortran2.md"
+  ],
+  "juliaci/pkgbenchmark.jl": [
+   "github-url benchmark/claims_r5/docs/INSIGNEO__openBF/docs/src/man/benchmarking.md"
+  ],
+  "juliadebug/infiltrator.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/auxiliary/auxiliary.jl.md"
+  ],
+  "juliadiff/abstractdifferentiation.jl": [
+   "github-url benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src/optimization.md"
+  ],
+  "juliadiff/diffresults.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "juliadiff/forwarddiff.jl": [
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/README.md",
+   "github-url benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs/src/tutorials/RK_order_conditions.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/method.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md"
+  ],
+  "juliageometry/delaunaytriangulation.jl": [
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/interface.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/math.md"
+  ],
+  "juliageometry/tetgen.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/method.md"
+  ],
+  "juliageometry/triangulate.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/method.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/meshes/dgmulti_mesh.md"
+  ],
+  "juliagpu/adapt.jl": [
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/1_preprocessing.md"
+  ],
+  "juliagpu/amdgpu.jl": [
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/1_preprocessing.md"
+  ],
+  "juliagpu/cuda.jl": [
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/1_preprocessing.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/para_cuda.md"
+  ],
+  "julialang/julia": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/_docstrings/src/VoronoiFVM.jl.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/internal.md"
+  ],
+  "julialinearalgebra/arpack.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/time_integration.md"
+  ],
+  "juliapackaging/preferences.jl": [
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/_docstrings/src/RootedTrees.jl.md",
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/_docstrings/src/latexify.jl.md"
+  ],
+  "juliaparallel/distributedarrays.jl": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/para_dist.md"
+  ],
+  "juliaparallel/petsc.jl": [
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/6_distributed_mpi.md"
+  ],
+  "juliapde/surveyofpdepackages": [
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/README.md"
+  ],
+  "juliaphysics/dynamicquantities.jl": [
+   "github-url benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src/units.md"
+  ],
+  "juliaphysics/unitful.jl": [
+   "github-url benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src/units.md"
+  ],
+  "juliaplots/cairomakie.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/visualization.md"
+  ],
+  "juliaplots/glmakie.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/visualization.md"
+  ],
+  "juliaplots/makie.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/visualization.md"
+  ],
+  "juliaplots/plots.jl": [
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/README.md",
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs/src/introduction.md",
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs/src/tutorials/basics.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/callbacks_step/visualization.jl.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/visualization.md"
+  ],
+  "juliapy/pyjulia": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/README.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/index.md"
+  ],
+  "juliaregistries/general": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/README.md",
+   "github-url benchmark/stepmap/out/harvest_env/logs/CliMA__ClimaTimeSteppers.jl.Manifest.toml",
+   "github-url benchmark/stepmap/out/harvest_env/logs/FiniteVolumeTransportPhenomena__JFVTool.jl.Manifest.toml",
+   "github-url benchmark/stepmap/out/harvest_env/logs/SciML__FiniteVolumeMethod.jl.Manifest.toml",
+   "github-url benchmark/stepmap/out/harvest_env/logs/SciML__RootedTrees.jl.Manifest.toml",
+   "github-url benchmark/stepmap/out/harvest_env/logs/WIAS-PDELib__VoronoiFVM.jl.Manifest.toml",
+   "github-url benchmark/stepmap/out/harvest_env/logs/mberto79__XCALibre.jl.Manifest.toml",
+   "github-url benchmark/stepmap/out/harvest_env/logs/sintefmath__Jutul.jl.Manifest.toml",
+   "github-url benchmark/stepmap/out/harvest_env/logs/trixi-framework__Trixi.jl.Manifest.toml"
+  ],
+  "juliasimd/polyester.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/auxiliary/auxiliary.jl.md"
+  ],
+  "juliasmoothoptimizers/krylov.jl": [
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/user_guide/3_numerical_setup.md"
+  ],
+  "juliastrings/latexstrings.jl": [
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/_docstrings/src/RootedTrees.jl.md",
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs/src/tutorials/basics.md"
+  ],
+  "juliatesting/aqua.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md"
+  ],
+  "juliatesting/retest.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/devel.md"
+  ],
+  "jump-dev/convex.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/time_integration.md"
+  ],
+  "jwodder/versioningit": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/versioneer.py.md"
+  ],
+  "ketch/nodepy": [
+   "github-url benchmark/ssp54_source_check.md"
+  ],
+  "korsbo/latexify.jl": [
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/README.md",
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs/src/introduction.md"
+  ],
+  "leymir/hyperbolic-image-embeddings": [
+   "json-field benchmark/artifact_harvest/excluded_by_v2.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json"
+  ],
+  "llnl/fpzip": [
+   "github-url benchmark/claims_r5/docs/cselab__aphros/README.md"
+  ],
+  "llnl/sundials": [
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json"
+  ],
+  "mamba-org/mamba": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/source/ADMINISTRATA.rst"
+  ],
+  "marichardson137/verletintegration": [
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json"
+  ],
+  "mberto79/xcalibre.jl": [
+   "dir-name benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK2__53e3562b01",
+   "dir-name benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK3__683fa16633",
+   "dir-name benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK4__2b0758db70",
+   "dir-name benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+   "dir-name benchmark/artifact_harvest/extracted/mberto79__XCALibre.jl__c1of1",
+   "dir-name benchmark/artifact_harvest/extracted_v2/mberto79__XCALibre.jl__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_excl/mberto79__XCALibre.jl__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_input/mberto79__XCALibre.jl__c1of1",
+   "dir-name benchmark/claims_r5/docs/mberto79__XCALibre.jl",
+   "dir-name benchmark/claims_r5/out_pending/mberto79__XCALibre.jl",
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/README.md",
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/quick_start.md",
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/release_notes.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK2__53e3562b01/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK3__683fa16633/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK4__2b0758db70/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK5__5e8d0c43b8/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/manifest_r5.json",
+   "json-field benchmark/artifact_harvest/collected/mberto79__XCALibre.jl__c1of1.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/exec_r2/manifest.json",
+   "json-field benchmark/artifact_harvest/exec_r2/out/mberto79__XCALibre.jl.json",
+   "json-field benchmark/artifact_harvest/exec_r2/run/route_b.jsonl",
+   "json-field benchmark/artifact_harvest/exec_spike/out/mberto79__XCALibre.jl.json",
+   "json-field benchmark/artifact_harvest/exec_spike/results.json",
+   "json-field benchmark/artifact_harvest/extracted/mberto79__XCALibre.jl__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/mberto79__XCALibre.jl__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/mberto79__XCALibre.jl__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/mberto79__XCALibre.jl__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/mberto79__XCALibre.jl__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/mberto79__XCALibre.jl__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/round1/loader_S6.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/mberto79__XCALibre.jl__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/mberto79__XCALibre.jl__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/mberto79__XCALibre.jl__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/mberto79__XCALibre.jl__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/mberto79__XCALibre.jl__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/mberto79__XCALibre.jl__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/mberto79__XCALibre.jl__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/mberto79__XCALibre.jl__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/loader_v2.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/loader_v2_r56.jsonl",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/mberto79__XCALibre.jl/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out_pending/INDEX.json",
+   "json-field benchmark/claims_r5/out_pending/mberto79__XCALibre.jl/w1-orig/claims.json",
+   "json-field benchmark/claims_r5/out_pending/mberto79__XCALibre.jl/w1-rerun/claims.json",
+   "json-field benchmark/claims_r5/out_pending/mberto79__XCALibre.jl/w2-orig/claims.json",
+   "json-field benchmark/claims_r5/out_pending/mberto79__XCALibre.jl/w2-rerun/claims.json",
+   "json-field benchmark/claims_r5/runs/stage_b_20261208/state.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "mberto79/xcalibre_benchmarks": [
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/benchmarks.md"
+  ],
+  "mdolab/adflow": [
+   "dir-name benchmark/artifact_harvest/extracted/mdolab__adflow__c1of1",
+   "dir-name benchmark/artifact_harvest/extracted_v2/mdolab__adflow__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_excl/mdolab__adflow__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_input/mdolab__adflow__c1of1",
+   "dir-name benchmark/claims_r5/docs/mdolab__adflow",
+   "dir-name benchmark/claims_r5/out/mdolab__adflow",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/collected/mdolab__adflow__c1of1.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/extracted/mdolab__adflow__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/mdolab__adflow__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/mdolab__adflow__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/mdolab__adflow__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/mdolab__adflow__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/mdolab__adflow__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/round1/loader_S6.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/mdolab__adflow__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/mdolab__adflow__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/mdolab__adflow__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/mdolab__adflow__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/mdolab__adflow__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/mdolab__adflow__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/mdolab__adflow__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/mdolab__adflow__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/loader_v2.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/loader_v2_r56.jsonl",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/mdolab__adflow/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out/mdolab__adflow/w1/claims.json",
+   "json-field benchmark/claims_r5/out/mdolab__adflow/w2/claims.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/adapters/harvest_r4/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/delegate_sample_r4.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/harvest_report_r4.json",
+   "json-field benchmark/stepmap/out/harvest_r4_run/state.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "mdolab/complexify": [
+   "github-url benchmark/claims_r5/docs/mdolab__adflow/doc/install.rst"
+  ],
+  "mdolab/idwarp": [
+   "github-url benchmark/claims_r5/docs/mdolab__adflow/doc/install.rst"
+  ],
+  "mdolab/pygeo": [
+   "github-url benchmark/claims_r5/docs/mdolab__adflow/doc/install.rst"
+  ],
+  "niessner/bundlefusion": [
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json"
+  ],
+  "nschloe/meshio": [
+   "github-url benchmark/claims_r5/docs/gimli-org__pyGIMLi/README.md",
+   "github-url benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/meshtools/mesh.py.md",
+   "github-url benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/about/index.md"
+  ],
+  "nvidia/amgx": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/source/SOLVERS.rst"
+  ],
+  "nvmd/libkdtree": [
+   "github-url benchmark/claims_r5/docs/gimli-org__pyGIMLi/README.md",
+   "github-url benchmark/claims_r5/docs/gimli-org__pyGIMLi/doc/about/index.md"
+  ],
+  "omerfaruk-aran/esphome_samsung_hvac_bus": [
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json"
+  ],
+  "patriciofarrell/chargetransport.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "petrkryslucsd/finetools.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "petsc/petsc": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/matrices/petscMatrix.py.md"
+  ],
+  "pmocz/finitevolume-python": [
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/stepmap/population.json"
+  ],
+  "poliastro/poliastro": [
+   "github-url benchmark/claims_r5/docs/jacobwilliams__Fortran-Astrodynamics-Toolkit/README.md"
+  ],
+  "pypa/pip": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/versioneer.py.md"
+  ],
+  "pypa/setuptools_scm": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/versioneer.py.md"
+  ],
+  "python-versioneer/python-versioneer": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/versioneer.py.md"
+  ],
+  "python/black": [
+   "github-url benchmark/claims_r5/dev/docs/xgcm__xgcm/README.rst"
+  ],
+  "ranocha/bseries.jl": [
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/README.md",
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs/src/index.md",
+   "json-field benchmark/artifact_harvest/excluded_by_v2.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json"
+  ],
+  "ranocha/summationbypartsoperators.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/meshes/dgmulti_mesh.md"
+  ],
+  "rapos0/moslab.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "reggie-framework/reggie2.0": [
+   "github-url benchmark/claims_r5/docs/flexi-framework__flexi/README.md"
+  ],
+  "rjwalia/navier-stokes-numerical-solution-using-fdm-fvm-lbm-solver-python-scripting": [
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/stepmap/population.json"
+  ],
+  "ronisbr/prettytables.jl": [
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs/src/tutorials/basics.md"
+  ],
+  "sciml/colprac": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/README.md"
+  ],
+  "sciml/diffeqflux.jl": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/kitml1.md"
+  ],
+  "sciml/differentialequations.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/_docstrings/src/vfvm_diffeq_interface.jl.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/internal.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/method.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/solver.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/kitml1.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/solver_update.md"
+  ],
+  "sciml/finitevolumemethod.jl": [
+   "dir-name benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl",
+   "dir-name benchmark/claims_r5/out/SciML__FiniteVolumeMethod.jl",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/README.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/diffusion_equation_in_a_wedge_with_mixed_boundary_conditions.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/diffusion_equation_on_a_square_plate.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/diffusion_equation_on_an_annulus.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/equilibrium_temperature_distribution_with_mixed_boundary_conditions_and_using_ensembleproblems.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/gray_scott_model_turing_patterns_from_a_coupled_reaction_diffusion_system.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/helmholtz_equation_with_inhomogeneous_boundary_conditions.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/laplaces_equation_with_internal_dirichlet_conditions.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/mean_exit_time.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/piecewise_linear_and_natural_neighbour_interpolation_for_an_advection_diffusion_equation.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/porous_fisher_equation_and_travelling_waves.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/porous_medium_equation.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/reaction_diffusion_brusselator_system_of_pdes.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/reaction_diffusion_equation_with_a_time_dependent_dirichlet_boundary_condition_on_a_disk.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/tutorials/solving_mazes_with_laplaces_equation.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/diffusion_equations.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/laplaces_equation.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/linear_reaction_diffusion_equations.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/mean_exit_time.md",
+   "github-url benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/docs/src/wyos/poissons_equation.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/SciML__FiniteVolumeMethod.jl/MANIFEST.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "sciml/ordinarydiffeq.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/solver.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/callbacks.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/conventions.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/time_integration.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/troubleshooting.md"
+  ],
+  "sciml/rootedtrees.jl": [
+   "dir-name benchmark/artifact_harvest/extracted/SciML__RootedTrees.jl__c1of1",
+   "dir-name benchmark/artifact_harvest/extracted_v2/SciML__RootedTrees.jl__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_excl/SciML__RootedTrees.jl__c1of1",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_input/SciML__RootedTrees.jl__c1of1",
+   "dir-name benchmark/claims_r5/docs/SciML__RootedTrees.jl",
+   "dir-name benchmark/claims_r5/out/SciML__RootedTrees.jl",
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/README.md",
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs/src/tutorials/ARK_order_conditions.md",
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs/src/tutorials/RK_order_conditions.md",
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs/src/tutorials/Rosenbrock_order_conditions.md",
+   "github-url benchmark/claims_r5/docs/SciML__RootedTrees.jl/docs/src/tutorials/basics.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/collected/SciML__RootedTrees.jl__c1of1.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/exec_r2/manifest.json",
+   "json-field benchmark/artifact_harvest/exec_r2/out/SciML__RootedTrees.jl.json",
+   "json-field benchmark/artifact_harvest/exec_r2/run/agreement_ab.json",
+   "json-field benchmark/artifact_harvest/exec_r2/run/route_b.jsonl",
+   "json-field benchmark/artifact_harvest/exec_spike/out/SciML__RootedTrees.jl.json",
+   "json-field benchmark/artifact_harvest/exec_spike/results.json",
+   "json-field benchmark/artifact_harvest/extracted/SciML__RootedTrees.jl__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/SciML__RootedTrees.jl__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/SciML__RootedTrees.jl__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/SciML__RootedTrees.jl__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/SciML__RootedTrees.jl__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/SciML__RootedTrees.jl__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/round1/id_map.json",
+   "json-field benchmark/artifact_harvest/round1/loader_S6.jsonl",
+   "json-field benchmark/artifact_harvest/round1/results_S10.jsonl",
+   "json-field benchmark/artifact_harvest/round1/results_S4.jsonl",
+   "json-field benchmark/artifact_harvest/round1/results_S6.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/SciML__RootedTrees.jl__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/SciML__RootedTrees.jl__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/SciML__RootedTrees.jl__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/SciML__RootedTrees.jl__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/SciML__RootedTrees.jl__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/SciML__RootedTrees.jl__c1of1/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/SciML__RootedTrees.jl__c1of1/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/SciML__RootedTrees.jl__c1of1/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/loader_v2.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/loader_v2_r56.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/verdicts.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/verdicts.jsonl",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/SciML__RootedTrees.jl/MANIFEST.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "scipy/scipy": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/source/SOLVERS.rst"
+  ],
+  "search/repositories": [
+   "github-url benchmark/artifact_harvest/phrase_check.py"
+  ],
+  "severinstrobl/overlap": [
+   "github-url benchmark/claims_r5/docs/cselab__aphros/README.md"
+  ],
+  "simpeg/discretize": [
+   "dir-name benchmark/claims_r5/docs/simpeg__discretize",
+   "dir-name benchmark/claims_r5/out_pending/simpeg__discretize",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/README.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.10.0-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.11.0-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.11.1-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.11.2-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.11.3-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.12.0-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.13.0-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.4.12-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.4.13-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.4.14-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.4.15-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.5.0-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.5.1-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.6.0-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.6.1-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.6.2-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.6.3-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.7.0-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.7.1-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.7.2-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.7.3-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.7.4-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__discretize/docs/release/0.8.0-notes.rst",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/simpeg__discretize/MANIFEST.json",
+   "json-field benchmark/claims_r5/out_pending/INDEX.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "simpeg/pymatsolver": [
+   "github-url benchmark/claims_r5/docs/simpeg__simpeg/docs/content/user-guide/contributing/advanced.rst"
+  ],
+  "simpeg/simpeg": [
+   "dir-name benchmark/claims_r5/docs/simpeg__simpeg",
+   "dir-name benchmark/claims_r5/out/simpeg__simpeg",
+   "dir-name benchmark/claims_r5/out_pending/simpeg__simpeg",
+   "github-url benchmark/claims_r5/docs/simpeg__simpeg/README.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__simpeg/docs/content/release/0.23.0-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__simpeg/docs/content/release/0.25.0-notes.rst",
+   "github-url benchmark/claims_r5/docs/simpeg__simpeg/docs/index.rst",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/simpeg__simpeg/MANIFEST.json",
+   "json-field benchmark/claims_r5/out_pending/INDEX.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/adapters/harvest_r4/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/delegate_sample_r4.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/harvest_report_r4.json",
+   "json-field benchmark/stepmap/out/harvest_r4_run/state.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "simulkade/foamfingering": [
+   "github-url benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl/README.md"
+  ],
+  "simulkade/fvtool": [
+   "github-url benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl/README.md"
+  ],
+  "simulkade/jfvmvis.jl": [
+   "github-url benchmark/claims_r5/docs/FiniteVolumeTransportPhenomena__JFVTool.jl/README.md"
+  ],
+  "sintefmath/jutul.jl": [
+   "dir-name benchmark/claims_r5/docs/sintefmath__Jutul.jl",
+   "dir-name benchmark/claims_r5/out/sintefmath__Jutul.jl",
+   "github-url benchmark/claims_r5/docs/sintefmath__Jutul.jl/README.md",
+   "github-url benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src/index.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/sintefmath__Jutul.jl/MANIFEST.json",
+   "json-field benchmark/claims_r5/out/sintefmath__Jutul.jl/w1/claims.json",
+   "json-field benchmark/claims_r5/out/sintefmath__Jutul.jl/w2/claims.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "sintefmath/jutuldarcy.jl": [
+   "github-url benchmark/claims_r5/docs/sintefmath__Jutul.jl/README.md",
+   "github-url benchmark/claims_r5/docs/sintefmath__Jutul.jl/docs/src/index.md"
+  ],
+  "sintefmath/mocca.jl": [
+   "github-url benchmark/claims_r5/docs/sintefmath__Jutul.jl/README.md"
+  ],
+  "slimgroup/jutuldarcyrules.jl": [
+   "github-url benchmark/claims_r5/docs/sintefmath__Jutul.jl/README.md"
+  ],
+  "softwareunderground/subsurface": [
+   "github-url benchmark/claims_r5/docs/gimli-org__pyGIMLi/_docstrings/pygimli/meshtools/mesh.py.md"
+  ],
+  "sonicloudtech/sonicloud_opensdk": [
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json"
+  ],
+  "sphinx-doc/sphinx": [
+   "github-url benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/index.md",
+   "github-url benchmark/claims_r5/docs/stfc__PSyclone/doc/developer_guide/working_practises.rst"
+  ],
+  "stfc/psyclone": [
+   "dir-name benchmark/artifact_harvest/extracted/stfc__PSyclone__c1of1",
+   "dir-name benchmark/claims_r5/docs/stfc__PSyclone",
+   "dir-name benchmark/claims_r5/out/stfc__PSyclone",
+   "github-url benchmark/claims_r5/docs/stfc__PSyclone/README.md",
+   "github-url benchmark/claims_r5/docs/stfc__PSyclone/doc/developer_guide/working_practises.rst",
+   "github-url benchmark/claims_r5/docs/stfc__PSyclone/doc/user_guide/psy_data.rst",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/collected/stfc__PSyclone__c1of1.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/extracted/stfc__PSyclone__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/stfc__PSyclone__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/stfc__PSyclone__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/stfc__PSyclone/MANIFEST.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "svaksha/julia.jl": [
+   "github-url benchmark/claims_r5/docs/INSIGNEO__openBF/README.md"
+  ],
+  "trilinos/trilinos": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/source/USAGE.rst"
+  ],
+  "trixi-framework/hohqmesh": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/meshes/p4est_mesh.md"
+  ],
+  "trixi-framework/hohqmesh.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/meshes/p4est_mesh.md"
+  ],
+  "trixi-framework/p4est.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/meshes/p4est_mesh.md"
+  ],
+  "trixi-framework/paper-self-gravitating-gas-dynamics": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md"
+  ],
+  "trixi-framework/talk-2022-juliacon_toolchain": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md"
+  ],
+  "trixi-framework/trixi.jl": [
+   "dir-name benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f",
+   "dir-name benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+   "dir-name benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c10of14",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c11of14",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c12of14",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c13of14",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c14of14",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c1of14",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c2of14",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c3of14",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c4of14",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c5of14",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c6of14",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c7of14",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c8of14",
+   "dir-name benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c9of14",
+   "dir-name benchmark/artifact_harvest/extracted_v2/trixi-framework__Trixi.jl__c14of14",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_excl/trixi-framework__Trixi.jl__c14of14",
+   "dir-name benchmark/artifact_harvest/round2_text/agree_input/trixi-framework__Trixi.jl__c14of14",
+   "dir-name benchmark/claims_r5/docs/trixi-framework__Trixi.jl",
+   "dir-name benchmark/claims_r5/out_void/trixi-framework__Trixi.jl",
+   "github-url benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c14of14/e1.json",
+   "github-url benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c14of14/e2.json",
+   "github-url benchmark/artifact_harvest/extracted_v2/trixi-framework__Trixi.jl__c14of14/adjudicated.json",
+   "github-url benchmark/artifact_harvest/extracted_v2/trixi-framework__Trixi.jl__c14of14/e1.json",
+   "github-url benchmark/artifact_harvest/extracted_v2/trixi-framework__Trixi.jl__c14of14/e2.json",
+   "github-url benchmark/artifact_harvest/round2_text/agree_excl/trixi-framework__Trixi.jl__c14of14/adjudicated.json",
+   "github-url benchmark/artifact_harvest/round2_text/agree_excl/trixi-framework__Trixi.jl__c14of14/record_P.json",
+   "github-url benchmark/artifact_harvest/round2_text/agree_excl/trixi-framework__Trixi.jl__c14of14/record_Q.json",
+   "github-url benchmark/artifact_harvest/round2_text/agree_input/trixi-framework__Trixi.jl__c14of14/adjudicated.json",
+   "github-url benchmark/artifact_harvest/round2_text/agree_input/trixi-framework__Trixi.jl__c14of14/record_P.json",
+   "github-url benchmark/artifact_harvest/round2_text/agree_input/trixi-framework__Trixi.jl__c14of14/record_Q.json",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md",
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/README.md",
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/equations.jl.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/callbacks.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/conventions.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/meshes/dgmulti_mesh.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/meshes/p4est_mesh.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/overview.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/troubleshooting.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/visualization.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e/attempt1/attempt.json",
+   "json-field benchmark/adapters_r5/manifest_r5.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c10of14.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c11of14.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c12of14.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c13of14.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c14of14.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c1of14.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c2of14.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c3of14.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c4of14.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c5of14.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c6of14.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c7of14.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c8of14.json",
+   "json-field benchmark/artifact_harvest/collected/trixi-framework__Trixi.jl__c9of14.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/exec_r2/manifest.json",
+   "json-field benchmark/artifact_harvest/exec_r2/run/route_b.jsonl",
+   "json-field benchmark/artifact_harvest/exec_spike/results.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c10of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c10of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c10of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c11of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c11of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c11of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c12of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c12of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c12of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c12of14/readj.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c13of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c13of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c13of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c14of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c14of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c14of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c1of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c1of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c1of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c2of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c2of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c2of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c3of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c3of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c3of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c4of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c4of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c4of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c5of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c5of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c5of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c6of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c6of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c6of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c7of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c7of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c7of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c8of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c8of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c8of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c9of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c9of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/trixi-framework__Trixi.jl__c9of14/e2.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/trixi-framework__Trixi.jl__c14of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/trixi-framework__Trixi.jl__c14of14/e1.json",
+   "json-field benchmark/artifact_harvest/extracted_v2/trixi-framework__Trixi.jl__c14of14/e2.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/round1/loader_S6.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/trixi-framework__Trixi.jl__c14of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/trixi-framework__Trixi.jl__c14of14/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/trixi-framework__Trixi.jl__c14of14/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_excl/trixi-framework__Trixi.jl__c14of14/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/trixi-framework__Trixi.jl__c14of14/adjudicated.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/trixi-framework__Trixi.jl__c14of14/record_L.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/trixi-framework__Trixi.jl__c14of14/record_P.json",
+   "json-field benchmark/artifact_harvest/round2_text/agree_input/trixi-framework__Trixi.jl__c14of14/record_Q.json",
+   "json-field benchmark/artifact_harvest/round2_text/loader_v2.jsonl",
+   "json-field benchmark/artifact_harvest/round2_text/r56/loader_v2_r56.jsonl",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/trixi-framework__Trixi.jl/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out_void/INDEX.json",
+   "json-field benchmark/claims_r5/out_void/trixi-framework__Trixi.jl/w1-orig/claims.json",
+   "json-field benchmark/claims_r5/out_void/trixi-framework__Trixi.jl/w1-rerun/claims.json",
+   "json-field benchmark/claims_r5/out_void/trixi-framework__Trixi.jl/w2-orig/claims.json",
+   "json-field benchmark/claims_r5/out_void/trixi-framework__Trixi.jl/w2-rerun/claims.json",
+   "json-field benchmark/claims_r5/runs/stage_b_20261208/controls.json",
+   "json-field benchmark/claims_r5/runs/stage_b_20261208/state.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/adapters/harvest_r4/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/delegate_sample_r4.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/harvest_report_r4.json",
+   "json-field benchmark/stepmap/out/harvest_r4_run/state.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "json-field benchmark/stepmap/rejection_sample_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "trixi-framework/trixi2vtk.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/visualization.md"
+  ],
+  "trixi-framework/trixiatmo.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/equations.jl.md"
+  ],
+  "trixi-framework/trixishallowwater.jl": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/_docstrings/src/equations/equations.jl.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md"
+  ],
+  "unidata/metpy": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/contribution.md"
+  ],
+  "universal-ctags/ctags": [
+   "github-url benchmark/claims_r5/docs/flexi-framework__flexi/docs/documentation/02_codeoverview.md"
+  ],
+  "unofficial-extend-project-mirror/foam-extend-foam-extend-4.0": [
+   "github-url benchmark/claims_r5/docs/fppimenta__rheoTool/README.md"
+  ],
+  "unofficial-extend-project-mirror/unofficial-extend-project-mirror.github.io": [
+   "github-url benchmark/claims_r5/docs/fppimenta__rheoTool/README.md"
+  ],
+  "user-attachments/assets": [
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/README.md",
+   "github-url benchmark/claims_r5/docs/trixi-framework__Trixi.jl/docs/src/index.md"
+  ],
+  "usnistgov/fipy": [
+   "dir-name benchmark/artifact_harvest/extracted/usnistgov__fipy__c1of1",
+   "dir-name benchmark/claims_r5/docs/usnistgov__fipy",
+   "dir-name benchmark/claims_r5/out/usnistgov__fipy",
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/README.rst",
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/meshes/cylindricalUniformGrid2D.py.md",
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/_docstrings/fipy/terms/abstractConvectionTerm.py.md",
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/source/ADMINISTRATA.rst",
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/source/FAQ.rst",
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/source/SOLVERS.rst",
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/source/USAGE.rst",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/collected/usnistgov__fipy__c1of1.json",
+   "json-field benchmark/artifact_harvest/collector_chunks.json",
+   "json-field benchmark/artifact_harvest/extracted/usnistgov__fipy__c1of1/adjudicated.json",
+   "json-field benchmark/artifact_harvest/extracted/usnistgov__fipy__c1of1/e1.json",
+   "json-field benchmark/artifact_harvest/extracted/usnistgov__fipy__c1of1/e2.json",
+   "json-field benchmark/artifact_harvest/extracted/usnistgov__fipy__c1of1/readj.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/usnistgov__fipy/MANIFEST.json",
+   "json-field benchmark/claims_r5/ood_other/ood_other.json",
+   "json-field benchmark/claims_r5/out/usnistgov__fipy/w1/claims.json",
+   "json-field benchmark/claims_r5/out/usnistgov__fipy/w2/claims.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/adapters/harvest_r4/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/delegate_sample_r4.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/harvest_report_r4.json",
+   "json-field benchmark/stepmap/out/harvest_r4_run/state.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "usnistgov/mpilogging": [
+   "github-url benchmark/claims_r5/docs/usnistgov__fipy/docs/source/USAGE.rst"
+  ],
+  "vavrines/fluxreconstruction.jl": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/README.md"
+  ],
+  "vavrines/kinetic.jl": [
+   "dir-name benchmark/claims_r5/docs/vavrines__Kinetic.jl",
+   "dir-name benchmark/claims_r5/out/vavrines__Kinetic.jl",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/README.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/tutorial.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/vavrines__Kinetic.jl/MANIFEST.json",
+   "json-field benchmark/claims_r5/out/vavrines__Kinetic.jl/w1/claims.json",
+   "json-field benchmark/claims_r5/out/vavrines__Kinetic.jl/w2/claims.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "vavrines/kineticpy": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/README.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/python.md"
+  ],
+  "vavrines/kitbase.jl": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/README.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/contribution.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/tutorial.md"
+  ],
+  "vavrines/kitfort.jl": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/README.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/fortran1.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/fortran2.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/index.md"
+  ],
+  "vavrines/kitml.jl": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/README.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/contribution.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/index.md",
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/tutorial.md"
+  ],
+  "vavrines/langevin.jl": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/README.md"
+  ],
+  "vectorclass/version2": [
+   "github-url benchmark/claims_r5/docs/conservation-laws__ryujin/README.md"
+  ],
+  "waterlily-jl/waterlily.jl": [
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/README.md",
+   "github-url benchmark/claims_r5/docs/mberto79__XCALibre.jl/docs/src/index.md"
+  ],
+  "wias-pdelib/extendablefem.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/_docstrings/ext/VoronoiFVMExtendableFEMBaseExt.jl.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/extensions.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/physics.md"
+  ],
+  "wias-pdelib/extendablefembase.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/extensions.md"
+  ],
+  "wias-pdelib/extendablegrids.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/method.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/system.md"
+  ],
+  "wias-pdelib/extendablesparse.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "wias-pdelib/gridvisualize.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/post.md"
+  ],
+  "wias-pdelib/pdelib.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md"
+  ],
+  "wias-pdelib/simplexgridfactory.jl": [
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/method.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/system.md"
+  ],
+  "wias-pdelib/voronoifvm.jl": [
+   "dir-name benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl",
+   "dir-name benchmark/claims_r5/out/WIAS-PDELib__VoronoiFVM.jl",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/README.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/_docstrings/src/vfvm_functions.jl.md",
+   "github-url benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/docs/src/physics.md",
+   "json-field benchmark/adapters_r5/QUEUE.json",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/artifact_harvest/source_list_v2_unquoted.json",
+   "json-field benchmark/claims_r5/REPORT_R5_STAGE_B.json",
+   "json-field benchmark/claims_r5/SLOTS.json",
+   "json-field benchmark/claims_r5/audit_primary/SESSIONS.json",
+   "json-field benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl/MANIFEST.json",
+   "json-field benchmark/claims_r5/out/WIAS-PDELib__VoronoiFVM.jl/w1/claims.json",
+   "json-field benchmark/claims_r5/out/WIAS-PDELib__VoronoiFVM.jl/w2/claims.json",
+   "json-field benchmark/stepmap/adapters/harvest/manifest.json",
+   "json-field benchmark/stepmap/adapters/harvest_r4/manifest.json",
+   "json-field benchmark/stepmap/delegate_sample.json",
+   "json-field benchmark/stepmap/delegate_sample_r4.json",
+   "json-field benchmark/stepmap/dev_check_r4.json",
+   "json-field benchmark/stepmap/harvest_report.json",
+   "json-field benchmark/stepmap/harvest_report_r4.json",
+   "json-field benchmark/stepmap/out/harvest_r4_run/state.json",
+   "json-field benchmark/stepmap/out/harvest_run/state.json",
+   "json-field benchmark/stepmap/population.json",
+   "json-field benchmark/stepmap/population_r4.json",
+   "md-row benchmark/claims_r5/REPOS.md"
+  ],
+  "xgcm/xgcm": [
+   "dir-name benchmark/claims_r5/dev/docs/xgcm__xgcm",
+   "dir-name benchmark/claims_r5/dev/out/xgcm__xgcm",
+   "github-url benchmark/claims_r5/dev/docs/xgcm__xgcm/README.rst",
+   "github-url benchmark/claims_r5/dev/docs/xgcm__xgcm/docs/contributor_guide.md",
+   "github-url benchmark/claims_r5/dev/docs/xgcm__xgcm/docs/grid_topology.md",
+   "github-url benchmark/claims_r5/dev/docs/xgcm__xgcm/docs/installation.md",
+   "github-url benchmark/claims_r5/dev/docs/xgcm__xgcm/docs/whats-new.md",
+   "json-field benchmark/artifact_harvest/hits.json",
+   "json-field benchmark/artifact_harvest/source_list.json",
+   "json-field benchmark/artifact_harvest/source_list_v1.json",
+   "json-field benchmark/claims_r5/dev/docs/xgcm__xgcm/MANIFEST.json",
+   "json-field benchmark/claims_r5/dev/out/xgcm__xgcm/w1/claims.json",
+   "json-field benchmark/stepmap/population.json"
+  ],
+  "xgcm/xgcm-examples": [
+   "github-url benchmark/claims_r5/dev/docs/xgcm__xgcm/docs/contributor_guide.md",
+   "github-url benchmark/claims_r5/dev/docs/xgcm__xgcm/docs/whats-new.md"
+  ],
+  "your-user-name/kitbase.jl": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/contribution.md"
+  ],
+  "your-user-name/kitml.jl": [
+   "github-url benchmark/claims_r5/docs/vavrines__Kinetic.jl/docs/src/contribution.md"
+  ]
+ },
+ "required_sources": [
+  "benchmark/artifact_harvest/source_list.json",
+  "benchmark/artifact_harvest/source_list_v1.json",
+  "benchmark/artifact_harvest/source_list_v2_unquoted.json",
+  "benchmark/claims_r5/REPOS.md",
+  "benchmark/stepmap/population.json"
+ ],
+ "what": "Repositories of earlier rounds, excluded from the round 6 sample (rule S3 of benchmark/claims_r6/sample_r6.py). Names lower-cased; per name, the kind of mention and the file."
+}
