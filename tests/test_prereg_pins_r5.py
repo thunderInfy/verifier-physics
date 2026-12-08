@@ -49,6 +49,28 @@ def test_line_comes_after_stage_a_inputs():
     assert len(stage_a) == 1 and len(pin) == 1 and stage_a[0] < pin[0]
 
 
+DEVIATION = "- 2026-12-08 DEVIATION R5 REPORT ("
+REPLACED = re.compile(r"(\S+) pinned by PIN R5 ADAPTER TOOLING at sha256 ([0-9a-f]{64}) is replaced by sha256 "
+                      r"([0-9a-f]{64})")
+
+
+def _replaced() -> dict:
+    """{path: (old, new)} for the pins a later DEVIATION R5 REPORT entry replaces."""
+    out = {}
+    for ln in prereg_index().lines():
+        if ln.startswith(DEVIATION):
+            for rel, old, new in REPLACED.findall(ln):
+                out[rel] = (old, new)
+    return out
+
+
 def test_pinned_files_match_tree():
+    """Each named file hashes to the line's sha256, or, where a dated DEVIATION entry replaces that value (naming the
+    old one), to the replacement."""
+    rep = _replaced()
+    assert set(rep) == {"benchmark/claims_r5/report_r5.py"}
     for rel, h in _pins().items():
+        if rel in rep:
+            assert rep[rel][0] == h, rel
+            h = rep[rel][1]
         assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == h, rel

@@ -18,6 +18,8 @@ sys.path.insert(0, str(ROOT / "benchmark" / "claims_r5"))
 
 import run_r5 as RR  # noqa: E402
 import claims_v0 as C  # noqa: E402
+import domain  # noqa: E402
+from domain import classify as ORIG_CLASSIFY  # noqa: E402
 import report_r5 as RP  # noqa: E402
 import verdict_r5 as V  # noqa: E402
 from synthetic import claim_obj  # noqa: E402
@@ -78,13 +80,19 @@ def controls(o3=(3, 1), negative=None):
 # ---------------------------------------------------------------- 1. pins
 
 def test_pins_table_is_the_prereg_lines():
-    """Every sha256 in the five pin lines is in PINS (or is the s15 text / bundle digest), and every PINS sha256
-    occurs in the line it is filed under."""
+    """Every sha256 in the six pin lines is in PINS, SUPERSEDED (the old value, in its own line and in the
+    superseding one) or is the s15 text / bundle digest, and every PINS sha256 occurs in the line it is filed under."""
     named = set()
     for tag in RR.PIN_LINES:
         named |= {(tag, h) for h in re.findall(r"\b[0-9a-f]{64}\b", RR.prereg_line(tag))}
     table = {(t, h) for t, _, h in RR.PINS} | {RR.S15_TEXT, RR.BUNDLES_COMBINED}
+    table |= {(t, h) for t, _, h, _ in RR.SUPERSEDED} | {(new, h) for _, _, h, new in RR.SUPERSEDED}
     assert table == named
+
+
+REPORT_REL = "benchmark/claims_r5/report_r5.py"
+OLD_REPORT = "ffbeb5eee0468c669be9cfec7e8b9095204af85c6faa14a7140f7fd37b88b725"
+DEVIATION_FILE = "20261208T044835Z-deviation-r5-report-compiled-stratum.md"
 
 
 def test_check_pins_ok_on_this_tree(tmp_path):
@@ -92,6 +100,63 @@ def test_check_pins_ok_on_this_tree(tmp_path):
     assert d["ok"], d["mismatches"]
     assert d["driver_entry"] is None
     assert json.loads((tmp_path / "pins.json").read_text())["ok"]
+    rows = [r for r in d["rows"] if r["path"] == REPORT_REL]
+    # the report_r5.py row wants the DEVIATION entry's sha256; the old PIN R5 ADAPTER TOOLING value is kept as a
+    # superseded row, not dropped
+    assert [(r["line"], r["want"], r.get("superseded_by")) for r in rows] == [
+        ("DEVIATION R5 REPORT", sha(ROOT / REPORT_REL), None),
+        ("PIN R5 ADAPTER TOOLING", OLD_REPORT, "DEVIATION R5 REPORT")]
+    assert all(r["in_line"] for r in rows)
+    assert (ROOT / "benchmark/prereg" / DEVIATION_FILE).read_text().startswith(RR.PIN_LINES["DEVIATION R5 REPORT"])
+
+
+def flipped_report(monkeypatch):
+    """RR.sha256 sees report_r5.py with its first byte flipped (the file on disk is not touched)."""
+    real = RR.sha256
+
+    def fake(p):
+        if os.path.abspath(p) == os.path.abspath(RR.REPORT_R5):
+            b = bytearray(Path(p).read_bytes())
+            b[0] ^= 1
+            return hashlib.sha256(bytes(b)).hexdigest()
+        return real(p)
+    monkeypatch.setattr(RR, "sha256", fake)
+
+
+def test_check_pins_report_byte_flip_is_mismatch(monkeypatch):
+    flipped_report(monkeypatch)
+    d = RR.check_pins()
+    assert not d["ok"] and [r["path"] for r in d["mismatches"]] == [REPORT_REL]
+
+
+def test_check_pins_without_deviation_entry_is_mismatch(tmp_path):
+    """A tree whose benchmark/prereg/ lacks the DEVIATION R5 REPORT entry: the report_r5.py row (and the superseded
+    row, which needs the superseding line) mismatch; so does the manifest row the entry pins."""
+    for p in (ROOT / "benchmark/prereg").glob("2*.md"):
+        if p.name != DEVIATION_FILE:
+            shutil.copy(p, tmp_path / p.name)
+    d = RR.check_pins(entries_dir=str(tmp_path))
+    assert not d["ok"]
+    bad = [(r["line"], r["path"]) for r in d["mismatches"]]
+    assert ("DEVIATION R5 REPORT", REPORT_REL) in bad and ("PIN R5 ADAPTER TOOLING", REPORT_REL) in bad
+    assert {p for _, p in bad} == {REPORT_REL, "benchmark/adapters_r5/manifest_r5.json"}
+
+
+def test_probe_paths_refuse_on_report_byte_flip(tmp_path, monkeypatch):
+    """run and controls refuse before any probe when report_r5.py differs from its pins."""
+    pre = tmp_path / "prereg"
+    pre.mkdir()
+    (pre / "20261208T000000Z-pin-r5-driver.md").write_text(entry_text())
+    run = str(tmp_path / "run")
+    gate_copy(run)
+    flipped_report(monkeypatch)
+    with pytest.raises(SystemExit, match=re.escape(REPORT_REL)):
+        RR.require_driver_pin(str(pre))
+    with pytest.raises(SystemExit, match="REFUSED"):
+        RR.harvest_run(run, prereg_dir=str(pre), probe=no_probe)
+    with pytest.raises(SystemExit, match="REFUSED"):
+        RR.run_controls(run, prereg_dir=str(pre), env={}, probe=no_probe)
+    assert not os.path.exists(os.path.join(run, "controls.json"))
 
 
 def test_pin_mismatch_is_stop(monkeypatch):
@@ -311,10 +376,24 @@ def test_outcomes_copied_to_every_claim_key():
     assert o["a#0"]["map"] == "k" and o["a#0"]["config"] == "c"
 
 
+def syn_records(key, status=MF.COMPILED, path="src/step.c", language="c", res_language=None, reason="compiled"):
+    """A synthetic adapter-stage record pair (manifest dict, {resolution path: resolution}) for one key."""
+    site = {"path": path, "line": 1}
+    rp = f"{MF.ADAPTERS_REL}/{key}/attempt1/resolution.json"
+    man = {"entries": {key: {"status": status, "repo": DEV, "function": "CompiledStep", "language": language,
+                             "step_site": site, "final_attempt": 1,
+                             "attempts": [{"resolution": rp, "resolution_sha256": "0" * 64}]}}}
+    res = {rp: {"status": "RESOLVED", "adapter_file": None, "no_adapter_reason": reason, "step_site": site,
+                "language": res_language or language}}
+    return man, res
+
+
 def test_compiled_at_adapter_stage_is_out_of_domain(monkeypatch):
     """s15 CLARIFICATION, LANGUAGE: a manifest entry 'NO ADAPTER: compiled' gets no probe; its claim is OUT OF DOMAIN
     on its own row ('resolved to compiled at adapter stage', labelled 'language from resolution, not docs'), not in
-    stage A's 'compiled' row and not NOT REACHED; the NOT REACHED count holds only the real resolution failure."""
+    stage A's 'compiled' row and not NOT REACHED; the NOT REACHED count holds only the real resolution failure. The
+    stratum reaches report_r5.build as an explicit argument, from the adapter-stage records; both denominators are
+    reported."""
     monkeypatch.setattr(RR.H, "_probe_config", no_probe)
     repos = [{"repo": DEV, "writer_a": [cl(DEV, function=f, scheme=f"scheme {f}", order=2)
                                        for f in ("HalfStepHeun", "CompiledStep", "LostStep")], "writer_b": None},
@@ -330,9 +409,16 @@ def test_compiled_at_adapter_stage_is_out_of_domain(monkeypatch):
     q = {"entries": [{"key": "ready", "claim_keys": [key["HalfStepHeun"]]},
                      {"key": "comp", "claim_keys": [key["CompiledStep"]]},
                      {"key": "lost", "claim_keys": [key["LostStep"]]}]}
-    rep = RR.assemble(repos, RR.outcomes_of(q, recs), controls(), classes=CLASSES)
+    ac = RR.adapter_compiled_claims(RR.adapter_compiled_keys(*syn_records("comp")), q)
+    assert set(ac) == {key["CompiledStep"]}
+    rep = RR.assemble(repos, RR.outcomes_of(q, recs), controls(), adapter_compiled=ac, classes=CLASSES)
     b = rep["repos"][0]
     ind, ood = b["in_domain"], b["out_of_domain"]
+    assert ind["queue_time"]["n"] == 3 and ind["reclassified_at_adapter_stage"] == 1
+    assert ind["reached_share"]["n"] == 2 and ind["queue_time"]["reached_share"]["n"] == 3
+    assert rep["denominators"]["per_repo"][DEV] == {
+        "in_domain_queue_time": 3, "reclassified_at_adapter_stage": 1, "in_domain_after_resolution": 2,
+        "stage_b_population_queue_time": 3, "stage_b_population_after_resolution": 2}
     assert ind["n"] == 2 and ind["reached"]["n"] == 1
     assert ind["not_reached"]["n"] == 1 and ind["not_reached_causes"] == {MF.NOT_REACHED: 1}
     assert ood["n"] == 1 and ood["by_reason"]["compiled"]["n"] == 0
@@ -347,12 +433,142 @@ def test_compiled_at_adapter_stage_is_out_of_domain(monkeypatch):
     md = RP.render_md(rep)
     assert "resolved to compiled at adapter stage (language from resolution, not docs): 1" in md
     assert "  - compiled: 0" in md
-    assert RR.D.classify.__module__ == "domain"     # the move is scoped to one build
+    assert "IN DOMAIN at queue time (before adapter-stage resolution): 3" in md
+    assert "IN DOMAIN after adapter-stage resolution (the denominator of every rate below): 2" in md
+    assert "share 2/3 = " in md and "(queue-time basis: 3/3 = " in md
+    assert "reach 1/2 = " in md and "(queue-time basis: 1/3 = " in md
+    assert "all repositories: IN DOMAIN at queue time 3, after adapter-stage resolution 2 (1 resolved" in md
+    assert RR.RP.DENOMINATOR_RULE in md
+    assert RR.D.classify is ORIG_CLASSIFY
 
 
-def test_compiled_at_adapter_stage_unknown_key_refused():
-    with pytest.raises(SystemExit, match="unknown claim keys"):
-        RR.adapter_compiled_claims(one_repo(), {f"{DEV}#7": {"out_of_domain": "compiled"}}, CLASSES)
+def test_stratum_and_outcomes_must_agree():
+    """report_r5.build refuses a stratum key that is not an IN DOMAIN claim; assemble refuses when the claims whose
+    outcome is 'NO ADAPTER: compiled' are not exactly the rule's claims."""
+    rec = {"key": "k", "repo": DEV, "status": MF.READY, "default_config": False, "config": "c",
+           "result": syn("c", 2, 2)}
+    with pytest.raises(ValueError, match="not IN DOMAIN at queue time"):
+        RP.build(one_repo(), {f"{DEV}#0": RR.outcome_of(rec)}, classes=CLASSES,
+                 adapter_compiled={f"{DEV}#7": {"key": "x"}})
+    with pytest.raises(ValueError, match="resolved to compiled at adapter stage, but its stage B outcome"):
+        RP.build(one_repo(), {f"{DEV}#0": RR.outcome_of(rec)}, classes=CLASSES,
+                 adapter_compiled={f"{DEV}#0": {"key": "x"}})
+    comp = {f"{DEV}#0": {"out_of_domain": "compiled", "label": RR.LANGUAGE_LABEL, "cause": MF.COMPILED}}
+    repos = one_repo() + [{"repo": RP.PYGIMLI, "writer_a": [], "writer_b": []}]
+    with pytest.raises(SystemExit, match="disagree"):
+        RR.assemble(repos, comp, controls(), classes=CLASSES)
+    with pytest.raises(ValueError, match="no adapter-stage compiled record"):
+        RP.build(repos, comp, classes=CLASSES)
+
+
+# ---------------------------------------------------------------- 4b. the reclassification rule (records only)
+
+def test_rule_takes_only_the_adapter_stage_records():
+    """Structural: the rule's only inputs are the parsed manifest and resolution records (no RUN, probe, checker
+    result or verdict parameter), and it opens no file."""
+    import inspect
+    assert list(inspect.signature(RR.adapter_compiled_keys).parameters) == ["manifest", "resolutions"]
+    src = inspect.getsource(RR.adapter_compiled_keys).split('"""')[2]
+    assert "open(" not in src and "run" not in re.findall(r"\b\w+\b", src)
+
+
+@pytest.mark.parametrize("over", [
+    {"path": "src/step.py", "language": "python"},            # NO ADAPTER: compiled, but the cited file is Python
+    {"path": "src/step.jl", "language": "julia"},             # ... Julia
+    {"path": "src/step.py", "language": "c"},                 # language says compiled, the cited file is not
+    {"path": "src/step.txt", "language": "other"},            # extension of no known language
+    {"status": MF.NOT_REACHED},                               # a compiled file but another manifest status
+    {"reason": "no fixed dt"},                                # the resolution's reason is not 'compiled'
+    {"res_language": "c++", "path": "src/step.cpp"},          # manifest and resolution languages differ
+])
+def test_rule_does_not_fire(over):
+    man, res = syn_records("k", **over)
+    assert RR.adapter_compiled_keys(man, res) == {}
+
+
+@pytest.mark.parametrize("path,language", [("src/a.c", "c"), ("src/a.h", "c++"), ("src/a.C", "c"),
+                                           ("src/a.pyx", "cython"), ("src/a.f90", "fortran"), ("src/a.cu", "cuda")])
+def test_rule_fires_on_compiled_cited_file(path, language):
+    man, res = syn_records("k", path=path, language=language)
+    assert list(RR.adapter_compiled_keys(man, res)) == ["k"]
+
+
+# The frozen manifest (benchmark/adapters_r5/manifest_r5.json) and the resolutions it lists, read as committed JSON.
+FROZEN_KEYS = {
+    "GeoscienceAustralia__anuga_core__DE1__cc802437b6",
+    "GeoscienceAustralia__anuga_core__DE2__58e96ecda0",
+    "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+    "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+    "idaholab__moose__ActuallyExplicitEuler__2a011ed080",
+    "idaholab__moose__ExplicitEuler__03bbe10ff4",
+    "idaholab__moose__ExplicitMidpoint__a9763168da",
+    "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+    "idaholab__moose__Heun__e20840b164",
+    "idaholab__moose__Ralston__10e38ebe0f",
+}
+ANUGA, MOOSE = "GeoscienceAustralia/anuga_core", "idaholab/moose"
+FROZEN_CLAIMS = {
+    f"{ANUGA}#3": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+    f"{ANUGA}#11": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+    f"{ANUGA}#4": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+    f"{ANUGA}#12": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+    f"{ANUGA}#7": "GeoscienceAustralia__anuga_core__DE1__cc802437b6",
+    f"{ANUGA}#9": "GeoscienceAustralia__anuga_core__DE2__58e96ecda0",
+    f"{MOOSE}#1": "idaholab__moose__ExplicitEuler__03bbe10ff4",
+    f"{MOOSE}#2": "idaholab__moose__ActuallyExplicitEuler__2a011ed080",
+    f"{MOOSE}#5": "idaholab__moose__ExplicitMidpoint__a9763168da",
+    f"{MOOSE}#6": "idaholab__moose__Heun__e20840b164",
+    f"{MOOSE}#7": "idaholab__moose__Ralston__10e38ebe0f",
+    f"{MOOSE}#20": "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+    f"{MOOSE}#21": "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+}
+
+
+def test_rule_on_the_frozen_manifest():
+    """On the committed manifest_r5.json and resolutions (sha256-checked, read-only; no adapter imported, nothing
+    probed) the rule fires on exactly 10 keys, anuga_core 4 + moose 6, and on nothing else. Through the pinned queue
+    they are 13 claims (anuga_core 6, moose 7: three keys carry two claims each)."""
+    before = set(sys.modules)
+    man, res = RR.adapter_stage_records()
+    assert sha(ROOT / MF.MANIFEST_REL) == "547acad912af25a20793a5e19c3cea2d04b87e86e5b99048ff6fa59832772b39"
+    fired = RR.adapter_compiled_keys(man, res)
+    assert set(fired) == FROZEN_KEYS
+    assert sum(k.startswith("GeoscienceAustralia__anuga_core__") for k in fired) == 4
+    assert sum(k.startswith("idaholab__moose__") for k in fired) == 6
+    assert {k for k, e in man["entries"].items() if e["status"] == MF.COMPILED} == FROZEN_KEYS
+    claims = RR.adapter_compiled_claims(fired, RR.QR.load_queue(RR.QUEUE))
+    assert {k: v["key"] for k, v in claims.items()} == FROZEN_CLAIMS
+    assert all(MF.ADAPTERS_REL not in m and "adapter" not in m.split(".")[-1] for m in set(sys.modules) - before)
+
+
+def test_real_denominators_and_classify_untouched():
+    """The PRIMARY claims (read, never probed), the pinned queue and the frozen adapter-stage records through a full
+    assemble: the denominators are counted, and domain.classify is the original function object afterwards (no
+    module attribute of domain is replaced)."""
+    before = dict(vars(domain))
+    q = RR.QR.load_queue(RR.QUEUE)
+    ac = RR.adapter_compiled_claims(RR.adapter_compiled_keys(*RR.adapter_stage_records()), q)
+    outcomes = {ck: ({"out_of_domain": "compiled", "label": RR.LANGUAGE_LABEL, "cause": MF.COMPILED} if ck in ac
+                     else {"reached": False, "cause": MF.NOT_REACHED}) for e in q["entries"] for ck in e["claim_keys"]}
+    rep = RR.assemble(RR.load_repos(), outcomes, controls(), adapter_compiled=ac)
+    assert domain.classify is ORIG_CLASSIFY and RR.D.classify is ORIG_CLASSIFY and RP.D.classify is ORIG_CLASSIFY
+    after = {k: v for k, v in vars(domain).items() if not k.startswith("__")}
+    assert after == {k: v for k, v in before.items() if not k.startswith("__")}
+    assert all(after[k] is v for k, v in before.items() if not k.startswith("__"))
+    assert not hasattr(RR, "language_from_resolution")
+    d = rep["denominators"]
+    assert d["all"]["in_domain_queue_time"] == q["counts"]["claims_need_adapter"] == 36
+    assert d["all"]["reclassified_at_adapter_stage"] == len(FROZEN_CLAIMS) == 13
+    assert d["all"]["in_domain_after_resolution"] == 23
+    assert {r: (x["in_domain_queue_time"], x["in_domain_after_resolution"]) for r, x in d["per_repo"].items()} == {
+        "CliMA/ClimaTimeSteppers.jl": (10, 10), ANUGA: (6, 0), MOOSE: (10, 3), "mberto79/XCALibre.jl": (7, 7),
+        "trixi-framework/Trixi.jl": (3, 3)}
+    assert rep["totals"]["all"]["in_domain"] == 23 and rep["totals"]["all"]["in_domain_queue_time"] == 36
+    assert rep["totals"]["all"]["out_of_domain"][RR.ADAPTER_COMPILED] == 13
+    assert rep["totals"]["all"]["out_of_domain"]["compiled"] == 13      # stage A's repository-class row, unchanged
+    assert sorted(rep["language_from_resolution"]["claim_keys"]) == sorted(FROZEN_CLAIMS)
+    md = RP.render_md(rep)
+    assert "IN DOMAIN at queue time 36, after adapter-stage resolution 23 (13 resolved to compiled" in md
 
 
 def test_queue_manifest_disagreement_refused():
