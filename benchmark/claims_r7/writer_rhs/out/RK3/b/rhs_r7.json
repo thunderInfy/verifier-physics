@@ -1,0 +1,21 @@
+{
+ "schema": "claims_r7/writer_rhs v1",
+ "method": "RK3",
+ "answer": "no injectable right-hand side",
+ "injection_point": null,
+ "step": {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1455, "function": "step!(scheme::RKJST{N}, ...)", "what": "Jameson multistage step (RK3 = RKJST{3}, alphas (0.1481, 0.4, 1)): for each stage k>1 calls refresh_stage! and compute_residuals!, then _rk_stage! sets W = W^n - alpha_k*(dt/V)*R."},
+ "stage_operator": {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1338, "line_end": 1370, "function": "compute_residuals!", "what": "Fixed compressible Euler/Navier-Stokes finite-volume residual: zeroes res_* then accumulates inviscid internal/boundary fluxes (Rusanov/HLLC via compute_inviscid_flux) and viscous fluxes into workspace res_rho, res_rhoU*, res_rhoE. No callback or function argument; the only selectable pieces are flux_scheme/recon_scheme types, whose behaviour is defined by package methods (compute_inviscid_flux, reconstruct)."},
+ "evidence": [
+  {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 60, "quote": "const RK3 = RKJST{3}", "supports": "identifies the method's type"},
+  {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 63, "quote": "_rk_alpha(::RKJST{3}) = (0.1481, 0.4, 1.0)", "supports": "stage coefficients of RK3"},
+  {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1455, "quote": "function step!(", "supports": "no injectable rhs: the step function for RKJST{N}; its arguments are solver state, no RHS callable"},
+  {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1475, "quote": "            compute_residuals!(workspace, flux_scheme, recon_scheme, boundaries, model,", "supports": "no injectable rhs: each stage evaluates the hard-coded residual operator"},
+  {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1338, "quote": "function compute_residuals!(", "supports": "no injectable rhs: stage operator, computes only Euler/viscous flux residuals"},
+  {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 451, "quote": "            F_rho, F_rhoU, F_rhoE = compute_inviscid_flux(", "supports": "the flux is obtained through a package function"},
+  {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 356, "quote": "@inline compute_inviscid_flux(::Rusanov, args...) = rusanov_flux(args...)", "supports": "flux_scheme only selects among package-defined methods; a custom flux type would need a new method of compute_inviscid_flux (forbidden by condition 1)"},
+  {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1545, "quote": "    flux_scheme  = get(schemes, :flux, Rusanov())", "supports": "counter-evidence considered: flux is a user option, but only Rusanov/HLLC have methods; not an injection point under condition 1"},
+  {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 880, "quote": "        factor = TF(alpha) * _dt_at(dt, i) / cells[i].volume", "supports": "stage update divides residual by cell volume and subtracts it (W^n - alpha*dt/V*R): even supplying R values would require the wrapper to negate/scale f by -V (condition 2)"},
+  {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1604, "quote": "        compute_residuals!(workspace, flux_scheme, recon_scheme, boundaries, model,", "supports": "counter-evidence considered: R(W^n) for stage 1 is precomputed into workspace by the caller, so a wrapper could fill workspace res arrays itself for stage 1; but it would need to write -V*f (arithmetic), and stages 2-3 overwrite them via compute_residuals!, so rejected"}
+ ],
+ "notes": "RK3 here is the Jameson low-storage multistage scheme RKJST{3} in the Godunov compressible solver. step! (line 1455) takes model/workspace/mesh state; stages k>1 call refresh_stage! (cons->prim recovery, interpolation, gradients) and compute_residuals!, which builds the finite-volume flux residual of the compressible Euler/NS equations. There is no function/callback argument for a right-hand side. Alternatives considered and rejected: (a) a custom flux_scheme type would need new methods of compute_inviscid_flux/reconstruct -> violates condition 1; (b) prefilling workspace res_* for stage 1 works only for stage 1, requires converting f to -V*f (arithmetic, condition 2), and later stages recompute residuals internally; also the stage clamps rho to >=1e-10 and state is the conserved-variable triple, not a generic y."
+}
