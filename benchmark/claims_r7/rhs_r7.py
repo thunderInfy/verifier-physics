@@ -18,11 +18,17 @@ SAME STAGE OPERATOR, mechanically. Each session gives the stage operator as {pat
     that, the one input path that ends with '/' + the given path (so 'a/b.jl' -> 'src/a/b.jl' if no other input path
     ends that way). A path that maps to no input path, or to several, is unresolved: the output is malformed.
   * FUNCTION: the text before the first '(' , stripped, last dotted component ('XCALibre.Solvers.f!(::T)' -> 'f!').
-  * SPAN: (line, line_end), with line_end = line when it is null.
-  Two operators are the same iff their paths map to the same input path AND (their functions are equal and
-  non-empty, OR their spans are equal). Known weakness: in a language with multiple dispatch one function name can
-  have several methods in one file; equal names count as the same operator even if the sessions meant different
-  methods of it. The step paths are recorded and reported but not compared (item 2(a) asks for the operator only).
+  * SPAN: [line, line_end], with line_end = line when it is null; both ends inclusive.
+  Two operators are the SAME STAGE OPERATOR iff ALL of:
+    (i)   their paths map to the same input path;
+    (ii)  their functions are equal and non-empty;
+    (iii) their spans overlap (a.line <= b.line_end and b.line <= a.line_end).
+  Equal names alone are not enough: in a language with multiple dispatch one function name covers several methods
+  in one file, and two sessions naming different methods of it must not count as agreeing; (iii) tells such methods
+  apart when their definitions do not overlap. Equal spans alone are not enough either. A stage operator with a
+  function name but no line, or a line but no function name, gives no agreement: the output is malformed, with a
+  reason naming the missing field, and every claim of the method stays NOT REACHED. The step paths are recorded and
+  reported but not compared (item 2(a) asks for the operator only).
 """
 from __future__ import annotations
 
@@ -75,12 +81,27 @@ def span(loc) -> tuple:
     return (loc["line"], loc["line"] if end is None else end)
 
 
-def same_operator(a: dict, b: dict, known) -> bool:
+def operator_mismatch(a: dict, b: dict, known) -> str | None:
+    """Why two stage operators are not the same stage operator (see the module docstring), or None if they are."""
     pa, pb = norm_path(a.get("path"), known), norm_path(b.get("path"), known)
     if pa is None or pa != pb:
-        return False
+        return "different files"
     fa, fb = norm_function(a.get("function")), norm_function(b.get("function"))
-    return bool(fa) and fa == fb or span(a) == span(b)
+    if not fa or not fb:
+        return "a function name is missing"
+    if fa != fb:
+        return "different function names"
+    if not (_int(a.get("line")) and _int(b.get("line"))):
+        return "a line is missing"
+    (a0, a1), (b0, b1) = span(a), span(b)
+    if not (a0 <= b1 and b0 <= a1):
+        return "same function name but disjoint line spans"
+    return None
+
+
+def same_operator(a: dict, b: dict, known) -> bool:
+    """Same input file AND equal non-empty function names AND overlapping line spans."""
+    return operator_mismatch(a, b, known) is None
 
 
 # ---------------------------------------------------------------- validation
@@ -139,7 +160,15 @@ def validate(doc, method: str, known) -> list[str]:
         if doc.get("injection_point") is not None:
             p.append("injection_point must be null with the fixed reason")
         p += _loc_problems(doc.get("step"), "step", known)
-        p += _loc_problems(doc.get("stage_operator"), "stage_operator", known, need_function=True, allow_end=True)
+        op = doc.get("stage_operator")
+        p += _loc_problems(op, "stage_operator", known, need_function=True, allow_end=True)
+        if isinstance(op, dict):
+            has_name, has_line = bool(norm_function(op.get("function"))), _int(op.get("line"))
+            if has_name and not has_line:
+                p.append("stage_operator has a function name but no line: field 'line' missing, no span to compare")
+            elif has_line and not has_name:
+                p.append("stage_operator has a line but no function name: field 'function' missing, no name to "
+                         "compare")
     return p
 
 
@@ -204,8 +233,8 @@ def decide_method(method: str, outputs: dict, known) -> dict:
             reason = "; ".join([f"session {s} returned an injection point at "
                                 f"{_where(outputs[s]['injection_point'], known)}" for s in inj]
                                + [f"session {s} answered undetermined" for s in und])
-        elif not same_operator(a["stage_operator"], b["stage_operator"], known):
-            reason = (f"the sessions name different stage operators: a {_where(a['stage_operator'], known)}, "
+        elif (why := operator_mismatch(a["stage_operator"], b["stage_operator"], known)) is not None:
+            reason = (f"the sessions name different stage operators ({why}): a {_where(a['stage_operator'], known)}, "
                       f"b {_where(b['stage_operator'], known)}")
     return {"decision": KEPT if reason else MOVED, "reason_kept": reason, "call_paths": cps}
 

@@ -44,26 +44,73 @@ def test_agree_moves_every_claim_of_the_method():
 
 
 def test_agree_after_normalising_path_and_function():
+    a = no_rhs(op_line=100, op_end=120)
     b = no_rhs(op_path="/work/M3/repo/src/Solvers/./residuals.jl", op_fn="Pkg.Solvers.compute_residuals!(::Model)",
                op_line=105)
-    assert one(no_rhs(), b)["decision"] == R.MOVED
+    assert one(a, b)["decision"] == R.MOVED
 
 
-def test_agree_on_span_without_function_name_match():
+def test_same_name_and_overlapping_spans_agree():
+    for (a0, a1), (b0, b1) in [((100, 120), (110, 130)), ((100, 120), (120, None)), ((100, None), (90, 100)),
+                               ((100, 120), (100, 120))]:
+        a, b = no_rhs(op_line=a0, op_end=a1), no_rhs(op_line=b0, op_end=b1)
+        assert R.same_operator(a["stage_operator"], b["stage_operator"], KNOWN), ((a0, a1), (b0, b1))
+        assert one(a, b)["decision"] == R.MOVED
+
+
+def test_same_name_disjoint_spans_disagree():
+    # two methods of one function in one file, e.g. compute_residuals!(::A) at 100-120 and (::B) at 140-160
+    a = no_rhs(op_line=100, op_end=120, op_fn="compute_residuals!(::A)")
+    b = no_rhs(op_line=140, op_end=160, op_fn="compute_residuals!(::B)")
+    assert not R.same_operator(a["stage_operator"], b["stage_operator"], KNOWN)
+    d = one(a, b)
+    assert d["decision"] == R.KEPT
+    assert "same function name but disjoint line spans" in d["reason_kept"]
+    assert one(no_rhs(op_line=100, op_end=120), no_rhs(op_line=121))["decision"] == R.KEPT   # adjacent, not overlapping
+
+
+def test_same_span_different_names_disagree():
+    # was test_agree_on_span_without_function_name_match: equal spans alone no longer make the same operator
     a = no_rhs(op_line=100, op_end=120, op_fn="compute_residuals!")
     b = no_rhs(op_line=100, op_end=120, op_fn="residual kernel")
-    assert one(a, b)["decision"] == R.MOVED
+    d = one(a, b)
+    assert d["decision"] == R.KEPT
+    assert "different function names" in d["reason_kept"]
+
+
+def test_name_without_span_keeps():
+    d = no_rhs()
+    d["stage_operator"]["line"] = None
+    r = one(no_rhs(), d)
+    assert r["decision"] == R.KEPT
+    assert r["reason_kept"].startswith("session b output malformed: ")
+    assert "function name but no line: field 'line' missing" in r["reason_kept"]
+    del d["stage_operator"]["line"]
+    assert "field 'line' missing" in one(d, no_rhs())["reason_kept"]
+    assert not R.same_operator(d["stage_operator"], no_rhs()["stage_operator"], KNOWN)
+
+
+def test_span_without_name_keeps():
+    for fn in (None, "", "  "):
+        d = no_rhs()
+        d["stage_operator"]["function"] = fn
+        r = one(no_rhs(), d)
+        assert r["decision"] == R.KEPT
+        assert "a line but no function name: field 'function' missing" in r["reason_kept"]
+        assert not R.same_operator(d["stage_operator"], no_rhs()["stage_operator"], KNOWN)
 
 
 def test_disagree_on_the_operator_keeps():
     d = one(no_rhs(), no_rhs(op_fn="refresh_stage!", op_line=300))
     assert d["decision"] == R.KEPT
-    assert "different stage operators" in d["reason_kept"] and "refresh_stage!" in d["reason_kept"]
+    assert "different stage operators (different function names)" in d["reason_kept"]
+    assert "refresh_stage!" in d["reason_kept"]
 
 
 def test_same_function_in_another_file_keeps():
     d = one(no_rhs(), no_rhs(op_path="src/Other/solver.jl"))
     assert d["decision"] == R.KEPT
+    assert "(different files)" in d["reason_kept"]
 
 
 def test_one_injection_point_keeps():
