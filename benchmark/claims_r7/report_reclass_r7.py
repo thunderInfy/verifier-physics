@@ -9,7 +9,9 @@ and returns both denominators, the moved claims by key, and the two separate lin
 What the report always contains (entry: status paragraph, items 1, 2(b), 3):
   * the preregistered denominator (23) and the one after the entry, with every moved claim listed by key;
   * a separate UNDER-SPECIFIED line (count, keys, why) and a separate no-injectable-RHS line (count, keys, both call
-    paths per key), with LIMITATION and SAME_OPERATOR printed next to the latter, verbatim, whatever the count;
+    paths per key), with LIMITATION and SAME_OPERATOR printed next to the latter, verbatim, whatever the count, and on
+    the line after it the rule it was decided under (the tightened-rule commit by subject, rhs_r7.py by sha256,
+    flagged when the file is no longer the one the committed outputs were decided with: `rhs_rule_provenance`);
   * next to the UNDER-SPECIFIED line, when the link-chain record was built (2026-12-08, after the expected answer was
     known; the commit by subject, the record by sha256) and whether the record agrees with the hand check of
     benchmark/claims_r6/DESIGN_FAMILY_CLAIMS.md section 4.3 on the three Trixi.jl claims, computed from the record
@@ -43,6 +45,12 @@ LINK_CHAIN_SHA256 = "ec340b21ec1578d76b10a6665caf09d2b59a69d2458495c0cbbfb9a3878
 HAND_CHECK_4_3 = {"trixi-framework/Trixi.jl#0": False, "trixi-framework/Trixi.jl#1": False,
                   "trixi-framework/Trixi.jl#2": True}
 EXPECTED = frozenset(["trixi-framework/Trixi.jl#2"] + [f"mberto79/XCALibre.jl#{i}" for i in range(3, 10)])
+# The rule the no-injectable-RHS line was decided under: the tightened same-operator rule, by commit subject, and
+# rhs_r7.py by sha256 as it was when the committed writer outputs were decided (REPORT_RECLASS_R7.md).
+RHS_RULE = os.path.join(HERE, "rhs_r7.py")
+RHS_RULE_SUBJECT = ("R7 same stage operator tightened: two writers' stage operators agree only if they are in the same "
+                    "input file AND have equal non-empty function names AND overlapping line spans")
+RHS_RULE_SHA256 = "533babd5da8d4d78c74391265352e40ac74d452ee3245c5bae260a7517c56cda"
 
 
 def baseline_ids(path: str = BASELINE) -> list[str]:
@@ -67,12 +75,19 @@ def link_chain_provenance(path: str = LINK_CHAIN) -> dict:
             "agrees": all(v["in_record"] and v["hand"] == v["record"] for v in per.values())}
 
 
+def rhs_rule_provenance(path: str = RHS_RULE) -> dict:
+    """sha256 of rhs_r7.py now, and whether it is the file the committed outputs were decided with."""
+    with open(path, "rb") as fh:
+        sha = hashlib.sha256(fh.read()).hexdigest()
+    return {"subject": RHS_RULE_SUBJECT, "sha256": sha, "as_decided": sha == RHS_RULE_SHA256}
+
+
 def _order(ids, pre):
     return sorted(ids, key=lambda c: (pre.index(c) if c in pre else len(pre), c))
 
 
 def build(pre: list[str], under_specified: dict, rhs_rows: list[dict], expected=EXPECTED,
-          link_chain_path: str = LINK_CHAIN) -> dict:
+          link_chain_path: str = LINK_CHAIN, rhs_rule_path: str = RHS_RULE) -> dict:
     us = _order([c for c, d in under_specified.items() if d.get("class") == UNDER_SPECIFIED and c in pre], pre)
     rhs = [r for r in rhs_rows if r["decision"] == MOVED_RHS and r["claim"] in pre]
     kept = [r for r in rhs_rows if r["decision"] != MOVED_RHS and r["claim"] in pre]
@@ -89,6 +104,7 @@ def build(pre: list[str], under_specified: dict, rhs_rows: list[dict], expected=
         "under_specified": {"count": len(us), "claims": [{"claim": c, "why": under_specified[c]["why"]} for c in us]},
         "link_chain": link_chain_provenance(link_chain_path),
         "no_injectable_rhs": {"count": len(rhs), "limitation": LIMITATION, "same_operator": SAME_OPERATOR,
+                              "rule": rhs_rule_provenance(rhs_rule_path),
                               "claims": [{"claim": r["claim"], "method": r["method"], "call_paths": r["call_paths"]}
                                          for r in sorted(rhs, key=lambda r: pre.index(r["claim"]))]},
         "kept_not_reached": [{"claim": r["claim"], "method": r["method"], "reason": r["reason_kept"]}
@@ -138,6 +154,13 @@ def _link_chain_line(lc: dict) -> str:
             f"({hand}) on: " + "; ".join(bad) + ".")
 
 
+def _rhs_rule_line(rule: dict) -> str:
+    s = (f"Decided under the rule of the commit whose subject starts \"{rule['subject']}\"; "
+         f"benchmark/claims_r7/rhs_r7.py sha256 {rule['sha256']}")
+    return s + ("." if rule["as_decided"] else
+                f", which is NOT the rhs_r7.py the committed outputs were decided with (sha256 {RHS_RULE_SHA256}).")
+
+
 def render_md(rep: dict) -> str:
     d = rep["denominators"]
     lines = ["# Round 7: classifications of PREREG_R7.md (UNDER-SPECIFIED; no injectable right-hand side)", ""]
@@ -161,7 +184,7 @@ def render_md(rep: dict) -> str:
     r = rep["no_injectable_rhs"]
     lines += [f"OUT OF DOMAIN, no injectable right-hand side: {r['count']} ({r['limitation']}; {r['same_operator']})"
               + (": " + "; ".join(f"{c['claim']} [{c['method']}]: {_paths(c['call_paths'])}" for c in r["claims"])
-                 if r["claims"] else "") + ".", ""]
+                 if r["claims"] else "") + ".", _rhs_rule_line(r["rule"]), ""]
     if rep["kept_not_reached"]:
         lines += ["Considered under item 2 and kept NOT REACHED:", ""]
         lines += [f"- {k['claim']} [{k['method']}]: {k['reason']}" for k in rep["kept_not_reached"]]

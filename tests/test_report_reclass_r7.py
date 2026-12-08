@@ -1,5 +1,5 @@
-"""Round 7 report plumbing for PREREG_R7.md (benchmark/claims_r7/report_reclass_r7.py), on synthetic input only:
-no writer output exists yet, so no real round 7 number is produced here."""
+"""Round 7 report plumbing for PREREG_R7.md (benchmark/claims_r7/report_reclass_r7.py), on synthetic input only.
+The report from the real writer outputs is regenerated and checked in tests/test_make_reclass_r7.py."""
 import hashlib
 import json
 import os
@@ -151,3 +151,33 @@ def test_link_chain_line_reports_a_changed_record(tmp_path):
     line = P._link_chain_line(lc)
     assert "which is NOT the record as built" in line
     assert "It DISAGREES with the hand check" in line and "#0: record UNDER-SPECIFIED" in line
+
+
+RULE_SUBJECT = ("R7 same stage operator tightened: two writers' stage operators agree only if they are in the same "
+                "input file AND have equal non-empty function names AND overlapping line spans")
+
+
+def test_rule_line_is_next_to_the_rhs_line_always():
+    with open(P.RHS_RULE, "rb") as fh:
+        sha = hashlib.sha256(fh.read()).hexdigest()
+    assert P.RHS_RULE_SUBJECT == RULE_SUBJECT
+    assert P.RHS_RULE == os.path.join(ROOT, "benchmark", "claims_r7", "rhs_r7.py")
+    assert sha == P.RHS_RULE_SHA256          # rhs_r7.py changed: the committed report was decided under another file
+    for moved in (set(), set(XC)):
+        rep = P.build(PRE, us(TRIXI2), rows(moved))
+        assert rep["no_injectable_rhs"]["rule"] == {"subject": RULE_SUBJECT, "sha256": sha, "as_decided": True}
+        lines = P.render_md(rep).splitlines()
+        i = next(k for k, x in enumerate(lines) if x.startswith("OUT OF DOMAIN, no injectable right-hand side:"))
+        assert lines[i + 1] == (f"Decided under the rule of the commit whose subject starts \"{RULE_SUBJECT}\"; "
+                                f"benchmark/claims_r7/rhs_r7.py sha256 {sha}.")
+
+
+def test_rule_line_flags_a_changed_rhs_module(tmp_path):
+    path = tmp_path / "rhs_r7.py"
+    with open(P.RHS_RULE, "rb") as fh:
+        path.write_bytes(fh.read() + b"\n# changed\n")
+    rep = P.build(PRE, us(TRIXI2), rows(set(XC)), rhs_rule_path=str(path))
+    assert rep["no_injectable_rhs"]["rule"]["as_decided"] is False
+    line = next(x for x in P.render_md(rep).splitlines() if x.startswith("Decided under the rule"))
+    assert line.endswith(", which is NOT the rhs_r7.py the committed outputs were decided with "
+                         f"(sha256 {P.RHS_RULE_SHA256}).")

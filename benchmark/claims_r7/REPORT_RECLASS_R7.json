@@ -1,0 +1,326 @@
+{
+ "denominators": {
+  "after_entry": 15,
+  "preregistered": 23
+ },
+ "differs_from_expected": null,
+ "expected": [
+  "mberto79/XCALibre.jl#3",
+  "mberto79/XCALibre.jl#4",
+  "mberto79/XCALibre.jl#5",
+  "mberto79/XCALibre.jl#6",
+  "mberto79/XCALibre.jl#7",
+  "mberto79/XCALibre.jl#8",
+  "mberto79/XCALibre.jl#9",
+  "trixi-framework/Trixi.jl#2"
+ ],
+ "ignored_not_in_population": [],
+ "kept_not_reached": [],
+ "link_chain": {
+  "agrees": true,
+  "as_built": true,
+  "built": "2026-12-08",
+  "hand_check": {
+   "trixi-framework/Trixi.jl#0": {
+    "hand": false,
+    "in_record": true,
+    "record": false
+   },
+   "trixi-framework/Trixi.jl#1": {
+    "hand": false,
+    "in_record": true,
+    "record": false
+   },
+   "trixi-framework/Trixi.jl#2": {
+    "hand": true,
+    "in_record": true,
+    "record": true
+   }
+  },
+  "sha256": "ec340b21ec1578d76b10a6665caf09d2b59a69d2458495c0cbbfb9a3878eb6c2",
+  "subject": "R7 UNDER-SPECIFIED rule (PREREG_R7.md item 1), decided from the link-chain record only"
+ },
+ "moved": [
+  "mberto79/XCALibre.jl#3",
+  "mberto79/XCALibre.jl#4",
+  "mberto79/XCALibre.jl#5",
+  "mberto79/XCALibre.jl#6",
+  "mberto79/XCALibre.jl#7",
+  "mberto79/XCALibre.jl#8",
+  "mberto79/XCALibre.jl#9",
+  "trixi-framework/Trixi.jl#2"
+ ],
+ "no_injectable_rhs": {
+  "claims": [
+   {
+    "call_paths": {
+     "a": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1370,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!(::RK2, workspace, model, boundaries, flux_scheme, recon_scheme, ...)",
+       "line": 1488,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     },
+     "b": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1370,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!",
+       "line": 1488,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     }
+    },
+    "claim": "mberto79/XCALibre.jl#3",
+    "method": "RK2"
+   },
+   {
+    "call_paths": {
+     "a": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1370,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!",
+       "line": 1455,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     },
+     "b": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1370,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!(scheme::RKJST{N}, ...)",
+       "line": 1455,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     }
+    },
+    "claim": "mberto79/XCALibre.jl#4",
+    "method": "RK3"
+   },
+   {
+    "call_paths": {
+     "a": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1370,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!(scheme::RKJST{N}, ...)",
+       "line": 1455,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     },
+     "b": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1370,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!",
+       "line": 1455,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     }
+    },
+    "claim": "mberto79/XCALibre.jl#5",
+    "method": "RK4"
+   },
+   {
+    "call_paths": {
+     "a": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1370,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!(scheme::RKJST{N}, ...)",
+       "line": 1455,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     },
+     "b": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1369,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!",
+       "line": 1455,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     }
+    },
+    "claim": "mberto79/XCALibre.jl#6",
+    "method": "RK5"
+   },
+   {
+    "call_paths": {
+     "a": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1370,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!",
+       "line": 1455,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     },
+     "b": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1370,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!(scheme::RKJST{N}, ...)",
+       "line": 1455,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     }
+    },
+    "claim": "mberto79/XCALibre.jl#7",
+    "method": "RK3"
+   },
+   {
+    "call_paths": {
+     "a": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1370,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!(scheme::RKJST{N}, ...)",
+       "line": 1455,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     },
+     "b": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1370,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!",
+       "line": 1455,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     }
+    },
+    "claim": "mberto79/XCALibre.jl#8",
+    "method": "RK4"
+   },
+   {
+    "call_paths": {
+     "a": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1370,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!(scheme::RKJST{N}, ...)",
+       "line": 1455,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     },
+     "b": {
+      "answer": "no injectable right-hand side",
+      "stage_operator": {
+       "function": "compute_residuals!",
+       "line": 1338,
+       "line_end": 1369,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      },
+      "step": {
+       "function": "step!",
+       "line": 1455,
+       "line_end": null,
+       "path": "src/Solvers/Solvers_4_Godunov.jl"
+      }
+     }
+    },
+    "claim": "mberto79/XCALibre.jl#9",
+    "method": "RK5"
+   }
+  ],
+  "count": 7,
+  "limitation": "two blind sessions of the same model; errors may be correlated; agreement is weaker than independent review",
+  "rule": {
+   "as_decided": true,
+   "sha256": "533babd5da8d4d78c74391265352e40ac74d452ee3245c5bae260a7517c56cda",
+   "subject": "R7 same stage operator tightened: two writers' stage operators agree only if they are in the same input file AND have equal non-empty function names AND overlapping line spans"
+  },
+  "same_operator": "same operator means same file, same function name and overlapping line span"
+ },
+ "under_specified": {
+  "claims": [
+   {
+    "claim": "trixi-framework/Trixi.jl#2",
+    "why": "open range (docs/src/time_integration.md:220 'at least five'; docs/src/time_integration.md:220 'at least five'), no docs-named member, no reachable example names the data"
+   }
+  ],
+  "count": 1
+ }
+}
