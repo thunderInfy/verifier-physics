@@ -146,3 +146,60 @@ though, so a later rerun can return a different list; the hash pins the list thi
   4. **Seal.** The frozen list is held outside the repository on the machine that drew it, where a worker could in
      principle read it, and the reach-build instructions do not say where it is; the seal shows the list was fixed
      before the build, and it cannot show that nobody looked.
+
+- 2026-12-08, addition: probe-ran measures and the M3 gate; added after the reach build and before any round 6
+  adapter writer runs; the frozen list and its sha256 do not depend on it.
+
+  Why. `run_r5.outcome_of` gives reached = True to an UNKNOWN whose cause is 'adapter construction failed': the
+  adapter was built far enough to fail, and no step of the repository's code was probed. The round 6 probe-typed
+  smoke (`benchmark/adapters_r6/smoke_r6.py`) moves those failures from probe time to smoke time, so a better
+  pipeline can change the preregistered figures for reasons that have nothing to do with reach. The preregistered
+  measures stay as they are; the measures below are reported beside them.
+
+  1. **PROBE-RAN.** A claim is probe-ran reached iff `run_r5.outcome_of` gives reached = True AND its checker
+     outcome came from a probe that ran. "The probe ran" is read from the stage B record of the claim's key: its
+     `status` and, for a READY record, `result.verdict` and `result.cause`, looked up in the closed cause table
+     `CAUSE_TABLE` of `benchmark/claims_r6/m3p_r5.py` (sha256
+     `caa5721ce7f251851257d1cd7b80dd84300e70ab79fd0414785c93760ff739a2`). Each row maps one cause class to probe
+     ran yes or no with a one-line reason. ACCEPTED is yes; 'adapter construction failed' is NO; a probe that
+     started and then crashed ('crash') or timed out ('timeout') is yes, each on its own row; the statuses
+     `outcome_of` counts as reached without a probe (no fixed-dt entry, UNKNOWN (adapter), NOT RUN (environment),
+     and an environment failure at run time) are no. The rule is closed-world: a record that matches no row stops
+     the count. A cause that appears in a later round and is not in the table is an error. It is resolved by a new
+     dated entry here that adds its row, never by a default.
+  2. **Added measures.** Each is reported on its own line with its n, BESIDE the preregistered M1a, M1b and M3 and
+     never instead of them:
+     - **M1a-p** = probe-ran reached / all reader-in-domain claims (the M1a denominator).
+     - **M1b-p** = probe-ran reached / claims surviving the compiled pre-check (the M1b denominator).
+     - **M3p** = probe-ran reached on the round 5 claims after the round 6 pipeline: the same 23 claims as
+       `REACH_BASELINE.json` (sha256 `d7a53c7e87aade8a7149f53f6490725609ceef3f8fc173addc3206686c95253f`).
+  3. **Gate.** No claim is drawn from the round 6 sample until both hold:
+     - M3 >= 10 of 23, with reached as `run_r5.outcome_of` gives it (as preregistered; 10 is REACH_BASELINE's
+       would-be-reached count, the figure the reach build's README sets for measured M3); and
+     - M3p >= round 5's M3p, which is **3 of 23** (`benchmark/claims_r6/M3P_R5.json`, sha256
+       `038f16e97fa40b6aebcf4c56819d391748cf9445728606bb62d8be60bed6dabf`: ClimaTimeSteppers #79, #80, #81, the
+       three ACCEPTED claims. The other four claims reached in round 5, #0, #1, #45 and #82, ended 'adapter
+       construction failed' on three keys).
+
+     Why both: `outcome_of` counts a construction failure as reached. With M3 alone, a run in which every new key
+     failed construction would pass the gate, and we would know the run was empty only by reading the causes.
+     With M3p alone, the gate would drop the preregistered measure. Together they require the preregistered reach
+     and at least as many claims actually probed as in round 5.
+  4. **Which adapter each would-be-reached round 6 key uses** (the 10 round 6 keys that would be reached in
+     `benchmark/adapters_r6/REPLAY_R5.json`, sha256 `ee02bc03bd336be8331a24bec2a12447d3e5c0ffa414b9ecac0ce4145ee86d07`;
+     smoke results from `benchmark/adapters_r6/SMOKE_R5_FROZEN.json`, sha256
+     `5a36e21d0a23ea903fda6f28269eeb1ad02abe7eb04664dbb05e6f9da507bbe4`; computed by `queue_r6.writer_groups`).
+     A key whose claims equal its round 5 key's and whose frozen round 5 adapter passes the probe-typed smoke keeps
+     that adapter unchanged. Every other would-be-reached key (no round 5 adapter for the key, or one that fails the
+     typed smoke) gets a fresh round 6 writer session under `CONTRACT_R6.md`, with the one-rewrite rule.
+     - Keep the round 5 adapter (3 keys): ClimaTimeSteppers `RK4|RK4` (#81), `SSP22Heuns|SSP22Heuns` (#79),
+       `SSP33ShuOsher|SSP33ShuOsher` (#80).
+     - Fresh round 6 writer (7 keys): ClimaTimeSteppers `ExplicitAlgorithm|RK4` (#44),
+       `ExplicitAlgorithm|SSP22Heuns` (#42), `ExplicitAlgorithm|SSP33ShuOsher` (#43),
+       `LSRKEulerMethod|LSRKEulerMethod` (#45) and `LSRKEulerMethod|forward Euler` (#82) (new keys: their claims
+       differ from their round 5 key's); `LSRK144NiegemannDiehlBusch|LSRK144NiegemannDiehlBusch` (#1) and
+       `LSRK54CarpenterKennedy|LSRK54CarpenterKennedy` (#0) (round 5 adapter fails the typed smoke). Their input
+       folders are built the same way as the new keys' (fresh folder, no round 5 adapter, no traceback) and recorded
+       in `benchmark/adapters_r6/INPUTS_R6.json` (sha256
+       `ab55693c44600ec4bd076aedcaa25baa53b4b16a1ce3f28a0b9fd849b763f9e1`).
+  5. Definitions are fixed from this entry on.
