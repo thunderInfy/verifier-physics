@@ -32,3 +32,41 @@ listed by key.
 
 4. Not decided here: the duplicate rows (the 7 XCALibre claims are 4 methods, writer A/B scheme names unmatched) and
    any coefficient-level adapter (G3b). Both stay open; if G3b is ever built it gets its own evidence grade and entry.
+
+## 2026-12-08 Round 7: two evidence grades for compiled code, defined before any code for them exists
+
+1. COMPUTED-TRANSCRIBED (route (b), "shadow trace").
+   Statement it licenses: "the coefficient table of the shipped Python orchestration, computed on exact types, with
+   the state arithmetic of the named C helpers replaced by our transcription; the transcription agreed bit for bit with
+   the shipped C on doubles at the probed inputs."
+   - The trusted step is named in the grade and in every row: the transcription (file:line of each C helper and of our
+     replacement). The bitwise agreement is an inductive check at the probed inputs, not a proof of the transcription.
+   - Required before any claim is graded: (i) a mutation control: each transcribed helper, with one seeded fault per
+     helper (sign, index, coefficient), must FAIL the bitwise check; a fault the check misses voids the grade for that
+     helper; (ii) the probed inputs exercise every branch of each helper (stated by line coverage of the C source, or the
+     helper has no branches); (iii) the shipped code is the release wheel whose files equal the record commit (hashes);
+     (iv) trace completeness: replaying the whole recorded trace on doubles, with the transcription, reproduces the
+     shipped state bit for bit after every stage, so no write to the state escaped the trace; (v) any array operation
+     the Python orchestration applies to the state itself (e.g. a numpy division) runs on our exact types, or is
+     transcribed and named like a C helper.
+   - Ordering: reported on its own line. We do not rank it against COMPUTED-WITHIN-BOUND: they rest on different
+     assumptions (a faithful transcription vs a rounding bound). Never counted as VERIFIED or as COMPUTED.
+2. RECOVERED (route (c), doubles black box): defined now, NOT scheduled.
+   - Input family fixed in advance: y' = λ y at a stated set of λ, plus at least one non-autonomous scalar input
+     (y' = f(t)) so stage times c are constrained; fit, then round to rationals with denominator <= D and a stated
+     residual bound; any coefficient outside the bound = no verdict.
+   - The residual bound accounts for every source of error in the output, not only rounding: where the shipped step
+     includes an iterative solve (a nonlinear or linear solver with a tolerance), the solver tolerances are set and
+     stated and enter the bound; if they cannot be set tightly enough to separate the candidate rationals, no verdict.
+   - Statement it licenses is narrowed to what the inputs determine: the linear stability polynomial (and c, from the
+     non-autonomous input). For a claim of order p <= 2 this decides the order; for p >= 3 it is necessary, not
+     sufficient, and the row says so. A claim naming a specific scheme (Heun vs Midpoint vs Ralston share a stability
+     polynomial) is decided only if the inputs separate them; otherwise "order decided, scheme not identified".
+   - Never VERIFIED, never COMPUTED.
+3. Scope decisions: anuga generic RK2/RK3 (#3, #11, #4, #12) by COMPUTED-TRANSCRIBED, after G1. moose (6 keys, 7
+   claims) parked; RECOVERED is defined so that a later run cannot invent its grade after seeing data. moose #20 states
+   no scheme or order: OUT OF DOMAIN (nothing to check), a post-hoc label applied in this entry; reported by key and under both denominators. anuga DE1/DE2 stay NOT REACHED (compiled):
+   their state update computes x*c/c at each stage (core_kernels.c:2453 at the record commit), a nonlinear operation
+   on exact types; their public forcing_terms hook is noted as a possible route; they are not moved to "no injectable
+   RHS".
+   Basis: benchmark/claims_r7/SCOPE_COMPILED_R7.md.
