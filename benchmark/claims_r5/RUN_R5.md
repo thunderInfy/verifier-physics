@@ -96,11 +96,17 @@ the sha256 it records, and refuses to start on any difference. Each control is p
    one. The claims appear on their own OUT OF DOMAIN row, "compiled, resolved to compiled at adapter stage
    (language from resolution, not docs)", per repository and in the totals. They are not added to stage A's
    `compiled` row (repository class) and are not counted as NOT REACHED. On the frozen manifest the rule fires on
-   10 keys (anuga_core 4, moose 6), which are 13 claims (anuga_core 6, moose 7).
+   10 keys (anuga_core 4, moose 6), which are 13 claims (anuga_core 6, moose 7); this exact set is asserted by
+   `tests/test_run_r5.py::test_rule_on_the_frozen_manifest`.
    **Denominators.** The report states the IN DOMAIN count at queue time (36) and after adapter-stage resolution
    (23), per repository and in the summary, both counted from the data. Every rate (IN DOMAIN share, reach,
    coverage) uses the post-resolution count, with the queue-time figure printed once beside it; P1' and P4 use the
    post-resolution counts. The Q17 figure (stage A, domain.probed by repository class) is left as it is.
+   `tests/test_run_r5.py::test_real_denominators_and_classify_untouched` asserts these denominators and that
+   domain.classify is still the original function after a build.
+   **Counting unit.** Every count in report_r5's output is a count of claims; manifest keys appear only as named
+   key lists (`manifest_keys`). In particular the per-repository line "resolved to compiled at adapter stage: N"
+   counts claims: 13 in total on the frozen records, from 10 manifest keys.
 3. **No fixed-dt entry / second smoke failure.** Reached, UNKNOWN, with cause `adapter: no fixed-dt entry`
    (15.B2) or `adapter: second smoke failure`.
 4. **FUNCTION-NOT-A-STEP** is never set by the driver. It needs a reading of the trace, done by hand.
