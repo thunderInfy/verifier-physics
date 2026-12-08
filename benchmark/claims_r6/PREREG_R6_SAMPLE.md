@@ -160,13 +160,31 @@ though, so a later rerun can return a different list; the hash pins the list thi
      outcome came from a probe that ran. "The probe ran" is read from the stage B record of the claim's key: its
      `status` and, for a READY record, `result.verdict` and `result.cause`, looked up in the closed cause table
      `CAUSE_TABLE` of `benchmark/claims_r6/m3p_r5.py` (sha256
-     `3965a1f61dd9cb9b51a082f7825a14580698db4e53a8bff1397e3153026d059a`). Each row maps one cause class to probe
-     ran yes or no with a one-line reason. ACCEPTED is yes; 'adapter construction failed' is NO; a probe that
-     started and then crashed ('crash') or timed out ('timeout') is yes, each on its own row; the statuses
-     `outcome_of` counts as reached without a probe (no fixed-dt entry, UNKNOWN (adapter), NOT RUN (environment),
-     and an environment failure at run time) are no. The rule is closed-world: a record that matches no row stops
-     the count. A cause that appears in a later round and is not in the table is an error. It is resolved by a new
-     dated entry here that adds its row, never by a default.
+     `65c58ac172d581e3c05498b7231fc55620d2ad30dc7ef96e44fd4873a4f43914`). Each row maps one cause class to probe
+     ran yes or no, with a one-line reason and a column saying whether round 5's records contain it. The table
+     covers every cause the harvest code called by `run_r5.probe_entry` can write (`benchmark/stepmap/harvest.py`
+     lines 466-484 and 520-576, `benchmark/stepmap/harvest_r4.py` lines 199-219) and every status `outcome_of`
+     knows. Yes: ACCEPTED; REJECTED (the probe ran and stopped on a raise in repository code, so the checker says
+     the claim is wrong); AFFINE-BUT-INCONSISTENT (the probe completed and the checker cannot decide; this is the
+     harvest's record of an inconclusive completed probe, because the harvest writes an UNKNOWN from a completed
+     probe with cause 'crash'); 'timeout'; and 'crash' when the key's trace records a right-hand-side call. NO:
+     'adapter construction failed'; 'crash' with no trace or no recorded call; 'other' (a rejection whose raise
+     site is outside repository code, so the raise may be in the adapter before any repository call); 'probe
+     coverage' (a Trixi.jl relabelling that also covers construction failures); and the statuses `outcome_of`
+     counts as reached without a probe (no fixed-dt entry, UNKNOWN (adapter), NOT RUN (environment), and an
+     environment failure at run time). 'other' and 'probe coverage' are NO because the cause does not say whether
+     a step of the repository's code ran, and we prefer an undercount to a silent overcount. The 'crash' split
+     uses the trace, not the record, and it undercounts: a crash inside the repository's step before its first
+     right-hand-side call, or a probe process that died before writing its trace, counts as no. Round 5's records
+     contain only the accepted, construction, not reached and compiled rows. Round 5's count under this table is
+     unchanged, 3 of 23 (`benchmark/claims_r6/M3P_R5.json`, sha256
+     `189f212ad6fa99f3bc3923e852fb5b70e4ee98b1c93a581b113efb1cb916a187`). The rule is closed-world: a record that
+     matches no row stops the count. A cause that appears in a later round and is not in the table is an error. It
+     is resolved by a new dated entry here that adds its row, never by a default. The 'other' row is a catch-all
+     inside the harvest, so every record that maps to it is listed in `M3P_R5.{json,md}` (and in any round 6 report
+     the script produces) by claim, key and raw cause, with the count on its own line (0 in round 5). A non-zero
+     `other` count must be reviewed, and each such cause given its own row by a dated entry, before the next round
+     starts.
   2. **Added measures.** Each is reported on its own line with its n, BESIDE the preregistered M1a, M1b and M3 and
      never instead of them:
      - **M1a-p** = probe-ran reached / all reader-in-domain claims (the M1a denominator).
@@ -176,15 +194,24 @@ though, so a later rerun can return a different list; the hash pins the list thi
   3. **Gate.** No claim is drawn from the round 6 sample until both hold:
      - M3 >= 10 of 23, with reached as `run_r5.outcome_of` gives it (as preregistered; 10 is REACH_BASELINE's
        would-be-reached count, the figure the reach build's README sets for measured M3); and
-     - M3p >= round 5's M3p, which is **3 of 23** (`benchmark/claims_r6/M3P_R5.json`, sha256
-       `48b9c7a650585bcaf63dcc64e4c15e8a4211a6892ca6a9623cbf3d5be08d777b`: ClimaTimeSteppers #79, #80, #81, the
+     - M3p >= **7 of 23**: at least as many claims actually probed as round 5 REPORTED reached (7, by
+       `outcome_of`). For reference, round 5's own M3p is 3 of 23 (`benchmark/claims_r6/M3P_R5.json`, sha256
+       `189f212ad6fa99f3bc3923e852fb5b70e4ee98b1c93a581b113efb1cb916a187`: ClimaTimeSteppers #79, #80, #81, the
        three ACCEPTED claims. The other four claims reached in round 5, #0, #1, #45 and #82, ended 'adapter
        construction failed' on three keys).
 
-     Why both: `outcome_of` counts a construction failure as reached. With M3 alone, a run in which every new key
-     failed construction would pass the gate, and we would know the run was empty only by reading the causes.
-     With M3p alone, the gate would drop the preregistered measure. Together they require the preregistered reach
-     and at least as many claims actually probed as in round 5.
+     The gate is `gate(m3, m3p)` in `benchmark/claims_r6/gate_r6.py` (sha256
+     `56ca40141c5352b0503756655905c19acf138e99cce47fa1484e831b197ac48f`), which returns pass or fail with its reason.
+
+     Why both, and why 7: `outcome_of` counts a construction failure as reached. Take a run in which the 3 kept
+     adapters probe and all 7 fresh-writer keys fail construction: M3 = 3 + 7 = 10 and M3p = 3. That run is empty
+     of new probes, yet it meets M3 >= 10, and it would also meet a bar of M3p >= round 5's M3p (3), because the 3
+     kept adapters alone reach it. A bar of 7 rules this out. The three ExplicitAlgorithm keys (#42, #43, #44) wrap
+     schemes whose round 5 adapters already pass the typed smoke, so if they probe and all four LSRK keys (#0, #1,
+     #45, #82) fail, M3p = 6 and the gate fails. Passing therefore needs at least one round 5 construction failure
+     actually fixed. Why not 10: one failed writer would sink the round. Why not 3 or less: that is no bar, as the
+     empty run shows. With M3p alone, the gate would drop the preregistered measure; together they require the
+     preregistered reach and more claims actually probed than round 5 had.
   4. **Which adapter each would-be-reached round 6 key uses** (the 10 round 6 keys that would be reached in
      `benchmark/adapters_r6/REPLAY_R5.json`, sha256 `ee02bc03bd336be8331a24bec2a12447d3e5c0ffa414b9ecac0ce4145ee86d07`;
      smoke results from `benchmark/adapters_r6/SMOKE_R5_FROZEN.json`, sha256
