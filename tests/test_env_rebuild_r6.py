@@ -95,3 +95,28 @@ def test_committed_report_checks_every_interpreter():
         assert e["identical"] <= it["identical"]
     assert doc["all_identical"] == all(e["identical"] for e in doc["environments"]) and doc["julia"]["tarball_ok"]
 
+
+
+def _recorded_python():
+    return {json.loads(p.read_text()).get("python") for p in (R2 / "out").glob("*.json")} - {None}
+
+
+def test_install_sh_pins_the_recorded_venv_interpreter():
+    """install.sh's venv step names exactly round 2's recorded interpreter (exec_r2/out/*.json 'python')."""
+    rec = _recorded_python()
+    assert rec == {"3.12.3"}
+    text = (R2 / "scripts" / "install.sh").read_text()
+    asked = re.findall(r"uv venv[^\n]*--python (\S+)", text)
+    assert asked == ["3.12.3"]
+
+
+def test_h3_install_scripts_pin_the_recorded_h3_interpreter():
+    """install_harvest_envs.sh (round 3) and rebuild_env_r6.sh (h3 venvs) name the round 3 logs' interpreter."""
+    logs = ROOT / "benchmark" / "stepmap" / "out" / "harvest_env" / "logs"
+    rec = {v for p in logs.glob("*.log") for v in re.findall(r"Using Python (\S+) environment at", p.read_text())}
+    assert rec == {"3.12.15"}
+    for script in (ROOT / "benchmark" / "stepmap" / "install_harvest_envs.sh", C6 / "rebuild_env_r6.sh"):
+        asked = re.findall(r"uv venv[^\n]*--managed-python --python (\S+)", script.read_text())
+        assert asked == ["3.12.15"], script
+    asked = re.findall(r"uv venv[^\n]*--python (\S+) \"\$ROOT/venv-py\"", (C6 / "rebuild_env_r6.sh").read_text())
+    assert asked == sorted(_recorded_python())

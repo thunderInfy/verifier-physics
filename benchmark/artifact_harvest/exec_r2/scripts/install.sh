@@ -26,7 +26,10 @@ step_julia() {
 }
 
 step_venv() {
-  uv venv --python 3.12 $ROOT/venv-py || return 1
+  # interpreter pinned to round 2's recorded one (exec_r2/out/*.json "python": "3.12.3"; tests/test_env_rebuild_r6.py
+  # checks the pin against that record). `--python 3.12` drifted: on 2026-12-08 it picked uv's managed 3.12.15.
+  uv venv --python 3.12.3 $ROOT/venv-py || return 1
+  [ "$($ROOT/venv-py/bin/python -c 'import platform; print(platform.python_version())')" = 3.12.3 ] || return 1
   VIRTUAL_ENV=$ROOT/venv-py uv pip install $PY_PACKAGES || return 1
   VIRTUAL_ENV=$ROOT/venv-py uv pip freeze
 }

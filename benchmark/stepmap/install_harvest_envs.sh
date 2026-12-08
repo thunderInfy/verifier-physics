@@ -40,7 +40,9 @@ checkout() {  # checkout REPO DIR
 }
 
 venv() {  # venv DIR -> creates h3/py/DIR
-  uv venv -q --clear --managed-python --python 3.12 "$H3/py/$1"
+  # interpreter pinned to the one round 3 recorded (logs/*.log "Using Python 3.12.15 environment at"; checked by
+  # tests/test_env_rebuild_r6.py); this was `--python 3.12`, which drifts with uv's managed releases
+  uv venv -q --clear --managed-python --python 3.12.15 "$H3/py/$1"
 }
 
 pipi() {  # pipi DIR args...

@@ -122,7 +122,8 @@ EOF
 py_locked() {  # py_locked DIR PYTHONPATH_EXTRA MODULE...
   local d=$1 extra=$2 f=$LOCK/$1.freeze.txt mod; shift 2
   if grep -q '@ file://' "$f"; then echo "REFUSED: $f has a local package line (needs a build step)"; return 1; fi
-  uv venv -q --clear --managed-python --python 3.12 "$H3/py/$d" \
+  # interpreter pinned to round 3's recorded 3.12.15 (harvest_env/logs/<repo>.log; tests/test_env_rebuild_r6.py)
+  uv venv -q --clear --managed-python --python 3.12.15 "$H3/py/$d" \
     && uv pip install --python "$H3/py/$d/bin/python" --no-deps -r "$f" \
     && uv pip check --python "$H3/py/$d/bin/python" || return 1
   for mod in "$@"; do
