@@ -1,0 +1,31 @@
+{
+  "schema": "claims_r7/writer_rhs v1",
+  "method": "RK5",
+  "answer": "no injectable right-hand side",
+  "injection_point": null,
+  "step": {
+    "path": "src/Solvers/Solvers_4_Godunov.jl",
+    "line": 1455,
+    "function": "step!(scheme::RKJST{N}, ...)",
+    "what": "Jameson multistage step (RK5 = RKJST{5}); for k>1 each stage calls refresh_stage! and compute_residuals!, then _rk_stage! sets W = W^n - alpha_k*(dt/V)*R"
+  },
+  "stage_operator": {
+    "path": "src/Solvers/Solvers_4_Godunov.jl",
+    "line": 1338,
+    "line_end": 1370,
+    "function": "compute_residuals!",
+    "what": "Assembles the finite-volume compressible Euler/Navier-Stokes residual R from fixed kernels (_inviscid_flux_internal!, _viscous_flux_internal!, _inviscid_bc_flux!, _viscous_bc_flux!). No function argument/field for a user f; the only pluggable piece, flux_scheme, dispatches through compute_inviscid_flux, which has methods only for Rusanov and HLLC."
+  },
+  "evidence": [
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 62, "quote": "const RK5 = RKJST{5}", "supports": "no injectable rhs: RK5 is the Jameson multistage selector type used by the Godunov solver"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1455, "quote": "function step!(", "supports": "no injectable rhs: the RKJST step; its signature takes model/workspace/flux_scheme, no rhs callback"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1475, "quote": "            compute_residuals!(workspace, flux_scheme, recon_scheme, boundaries, model,", "supports": "no injectable rhs: every stage k>1 recomputes the stage value with the hardwired residual routine, overwriting any residual a caller pre-filled"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1338, "quote": "function compute_residuals!(", "supports": "no injectable rhs: stage operator, composed of fixed flux kernels"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 451, "quote": "            F_rho, F_rhoU, F_rhoE = compute_inviscid_flux(", "supports": "no injectable rhs: the flux is computed via compute_inviscid_flux on face states (an Euler flux, not a pointwise f(t,y))"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 356, "quote": "@inline compute_inviscid_flux(::Rusanov, args...) = rusanov_flux(args...)", "supports": "no injectable rhs: flux_scheme only dispatches to package fluxes; a custom flux type would require adding a method to compute_inviscid_flux (violates condition 1)"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 357, "quote": "@inline compute_inviscid_flux(::HLLC,    args...) = hllc_flux(args...)", "supports": "no injectable rhs: the only other flux method"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1453, "quote": "# Jameson multistage step: W^(k) = W^n - α_k*(dt/V)*R(W^(k-1)); R(W^n) is pre-computed.", "supports": "different answer considered: stage-1 residual R(W^n) is pre-computed by the caller, so a caller could fill workspace.res_* for stage 1 only; but it would need to write -V*f (negation and scaling by volume, forbidden by condition 2), and stages 2..5 recompute R via compute_residuals! anyway"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1480, "quote": "                res_rho, res_rhoUx, res_rhoUy, res_rhoUz, res_rhoE, mesh.cells, dt, alphas[k])", "supports": "no injectable rhs: the stage update uses the residual arrays with the package's sign/volume convention W = W^n - alpha*dt/V*R"}
+  ],
+  "notes": "RK5 is RKJST{5} in src/Solvers/Solvers_4_Godunov.jl, a Jameson low-storage multistage scheme for the density-based Godunov solver. The step (step!, line 1455) recomputes the residual for stages 2..N with compute_residuals! (lines 1338-1370). That routine is built from fixed compressible-flow kernels operating on model fields (rho, U, p, T) and mesh geometry. Things that point the other way, and why I rejected them: (1) flux_scheme is an argument, but compute_inviscid_flux has methods only for Rusanov and HLLC (lines 356-357), so a user flux would need a new method on a package function, which breaks condition 1. Even then it would be a face flux, not f(t,y), and the viscous kernels still run. (2) The stage-1 residual is precomputed by the caller, but filling it in would need arithmetic (R = -V*f) under the package's sign and volume convention, which breaks condition 2, and later stages overwrite it. (3) DirichletFunction boundary conditions take user functions, but they only set ghost/boundary values, not the right-hand side. No Source term enters the Godunov residual."
+}
