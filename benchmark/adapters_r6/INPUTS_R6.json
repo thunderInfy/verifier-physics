@@ -1,0 +1,95 @@
+{
+ "contract": {
+  "CONTRACT_R6.md": "4a6cf0400ecd0835c8ad05f790247e0cb73a482a12f5c1d59874fc78eff6997e",
+  "templates/adapter_template.jl": "c16856bb643031a51f119502b1381918b80a217a741675a023dbbe22f4069608",
+  "templates/adapter_template.py": "ff6f0bcc728dc018aaf6f1110e79ee637d4cf1d2d2a4046b300169667fb4b02f"
+ },
+ "keys": [
+  {
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ],
+   "folder": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__RK4__4dad47504d",
+   "function": "ExplicitAlgorithm",
+   "inputs_manifest_sha256": "b1604df0a31b306c43223102d1841dd94abf33d787fc7888f30fb3850a6dc7e4",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|RK4",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "RK4",
+   "src_files": 29
+  },
+  {
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#42"
+   ],
+   "folder": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP22Heuns__7a6945324a",
+   "function": "ExplicitAlgorithm",
+   "inputs_manifest_sha256": "20b9000ecec45169b6331988f406444945c4bbafea333a5517fc7d2581e88fbd",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP22Heuns",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "SSP22Heuns",
+   "src_files": 29
+  },
+  {
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#43"
+   ],
+   "folder": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+   "function": "ExplicitAlgorithm",
+   "inputs_manifest_sha256": "688146c1a4e1390cc0cb2af9d21dda7ecacfe609b71416eab0b5e155ad4e2661",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP33ShuOsher",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "SSP33ShuOsher",
+   "src_files": 29
+  },
+  {
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#45"
+   ],
+   "folder": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1",
+   "function": "LSRKEulerMethod",
+   "inputs_manifest_sha256": "e7b7996d426d1f79418ec7bae3613e097a898a0bfee866b34cf3d83541a776fd",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|LSRKEulerMethod",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "LSRKEulerMethod",
+   "src_files": 29
+  },
+  {
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#82"
+   ],
+   "folder": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4",
+   "function": "LSRKEulerMethod",
+   "inputs_manifest_sha256": "b45ba6bfe9c5e4229c5d7e41b5b5ae781c15eb0a3b17b35312591bd8a0e9305d",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|forward Euler",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "forward Euler",
+   "src_files": 29
+  }
+ ],
+ "schema": "adapters_r6/inputs record v1",
+ "split_keys": [
+  {
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r6_keys": [
+    "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|RK4",
+    "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP22Heuns",
+    "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP33ShuOsher"
+   ],
+   "sessions": 3
+  },
+  {
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "r6_keys": [
+    "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|LSRKEulerMethod",
+    "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|forward Euler"
+   ],
+   "sessions": 2
+  }
+ ],
+ "what": "adapter-writer input folders of the new round 6 keys (queue_r6.py inputs); no writer started"
+}
