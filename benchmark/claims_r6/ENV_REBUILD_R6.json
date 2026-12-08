@@ -132,13 +132,32 @@
     "py_pygimli.jsonl": "33da80757a4deded5ec212dfa2125827fc0c3173d3fc3a1424cd79d05900dccf"
    },
    "verdict_changes": 0
+  },
+  {
+   "at": "2026-12-08T17:21:22Z",
+   "differences": [],
+   "items": 195,
+   "label": "probe rerun, fresh scratch RUN (archived as run_r6/)",
+   "ok": true,
+   "run_r6_py_sha256": "d3f3f5c310c0c114cba29e64a705e36518e763ebbac3631b0bc94c63858f3ef0",
+   "sha256": {
+    "gate_r6.json": "005b8cc784b341e57bd5c93420970ce0f4fdffc4a3f3b087e3aebab910ab05dd",
+    "gate_score.json": "39ca63da0b3a7139068944ee55a50d8b54613ed9ef91e2d17ebb0e2cd21744f6",
+    "jl_fixtures.jsonl": "d2583ddb60f0e5309f1eeda3696ea7e33e76b2fe8fd40750e1bf5dbd0505b8a5",
+    "jl_mutants.jsonl": "2826a8d202b427003adb5ee1635bd8e09482a1cbc999c0d1aa576314817e04d4",
+    "py_fixtures.jsonl": "1c3757284b267410e363e9b4c3ebd90c87c985653cff4050f2ccc17a9ce358ab",
+    "py_moose.jsonl": "ee6ec781fe30ced0958121a33dad61b1c70cea1026fb3a043677d15cbff94ffa",
+    "py_pygimli.jsonl": "33da80757a4deded5ec212dfa2125827fc0c3173d3fc3a1424cd79d05900dccf"
+   },
+   "verdict_changes": 0
   }
  ],
  "history": [
-  "First build (2026-12-08 ~15:55 UTC): venv-py was created with install.sh's own interpreter request (`uv venv --python 3.12`), which today picks uv's managed CPython 3.12.15. The lockfile comparison did not check interpreters then, and found 4 of 4 identical; the 13.5 gate (195 / 0) and the round 6 probe (run_r6/) ran on that build.",
+  "First build (2026-12-08 ~15:55 UTC): venv-py was created with install.sh's own interpreter request (`uv venv --python 3.12`), which today picks uv's managed CPython 3.12.15. The lockfile comparison did not check interpreters then, and found 4 of 4 identical; the 13.5 gate (195 / 0) and the round 6 probe (archived first as run_r6/, now run_r6_first/) ran on that build; the first gate record below is that RUN's.",
   "The full test suite afterwards ran tests/test_exec_r2_manifest.py's adapter reruns, which skip when /tmp/w0708 is absent: 2 failures, only in the 'python' field (3.12.15 against the committed 3.12.3 of benchmark/artifact_harvest/exec_r2/out/*.json). On 2026-12-04 the same request had given the system CPython 3.12.3. So the first build's venv-py differed from round 2's in the interpreter patch version.",
   "venv-py was rebuilt on the system CPython 3.12.3 (rebuild_env_r6.sh now names it), the comparison now checks interpreters (venv-py against exec_r2/out, the h3 venvs against their round 3 install logs), and the gate was run again in a fresh scratch RUN: 195 / 0, and its pyGIMLi traces and gate score are byte-identical to the first run's (sha256 below). The probe was NOT rerun. jl_mutants.jsonl differs only in each record's 'file' field, which names the RUN directory (/tmp/r6_run_r5claims against the scratch RUN); every other field of all 60 records is equal.",
-  "What venv-py touches: harvest.VPY is read only by the gate step py_pygimli.jsonl (harvest.gate). The probe of the 10 READY keys (all CliMA/ClimaTimeSteppers.jl) runs Julia with the h3 project; no probe record read venv-py. The h3 Python venvs were on 3.12.15 in round 3 and are now."
+  "What venv-py touches: harvest.VPY is read only by the gate step py_pygimli.jsonl (harvest.gate). The probe of the 10 READY keys (all CliMA/ClimaTimeSteppers.jl) runs Julia with the h3 project; no probe record read venv-py. The h3 Python venvs were on 3.12.15 in round 3 and are now.",
+  "Then (PREREG_R6_SAMPLE.md, 2026-12-08 entry 'interpreter deviation found after the round 5 claims probe', committed before the rerun): the comparison checks the interpreter of every environment, fail closed (table above), the install scripts pin the recorded interpreters, and the probe was rerun in a fresh scratch RUN on this environment: gate 195 / 0 (third gate record below), then the probe, archived as run_r6/ (the result of record). RERUN_COMPARE_R6.md compares it with run_r6_first/ claim by claim. The rerun gate's pyGIMLi traces and gate score are byte-identical to the first run's; py_fixtures.jsonl and jl_fixtures.jsonl differ from it only in the raise sites of 6 traces each, which name the source file under the worktree the gate ran from (another worktree directory), and jl_fixtures/jl_mutants also in the 'file' field (the RUN directory); every other field is equal."
  ],
  "julia": {
   "bin_julia_sha256": "43613f711868069fa3603cdef76d4f9c235a9f5dfe7ffd3156793d9993c7e506",

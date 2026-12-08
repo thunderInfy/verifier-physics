@@ -36,7 +36,7 @@ HISTORY = (
     "First build (2026-12-08 ~15:55 UTC): venv-py was created with install.sh's own interpreter request "
     "(`uv venv --python 3.12`), which today picks uv's managed CPython 3.12.15. The lockfile comparison did not "
     "check interpreters then, and found 4 of 4 identical; the 13.5 gate (195 / 0) and the round 6 probe "
-    "(run_r6/) ran on that build.",
+    "(archived first as run_r6/, now run_r6_first/) ran on that build; the first gate record below is that RUN's.",
     "The full test suite afterwards ran tests/test_exec_r2_manifest.py's adapter reruns, which skip when /tmp/w0708 "
     "is absent: 2 failures, only in the 'python' field (3.12.15 against the committed 3.12.3 of "
     "benchmark/artifact_harvest/exec_r2/out/*.json). On 2026-12-04 the same request had given the system CPython "
@@ -50,6 +50,15 @@ HISTORY = (
     "What venv-py touches: harvest.VPY is read only by the gate step py_pygimli.jsonl (harvest.gate). The probe of "
     "the 10 READY keys (all CliMA/ClimaTimeSteppers.jl) runs Julia with the h3 project; no probe record read "
     "venv-py. The h3 Python venvs were on 3.12.15 in round 3 and are now.",
+    "Then (PREREG_R6_SAMPLE.md, 2026-12-08 entry 'interpreter deviation found after the round 5 claims probe', "
+    "committed before the rerun): the comparison checks the interpreter of every environment, fail closed (table "
+    "above), the install scripts pin the recorded interpreters, and the probe was rerun in a fresh scratch RUN on "
+    "this environment: gate 195 / 0 (third gate record below), then the probe, archived as run_r6/ (the result of "
+    "record). RERUN_COMPARE_R6.md compares it with run_r6_first/ claim by claim. The rerun gate's pyGIMLi traces and "
+    "gate score are byte-identical to the first run's; py_fixtures.jsonl and jl_fixtures.jsonl differ from it only in "
+    "the raise sites of 6 traces each, which name the source file under the worktree the gate ran from (another "
+    "worktree directory), and jl_fixtures/jl_mutants also in the 'file' field (the RUN directory); every other "
+    "field is equal.",
 )
 OUT_JSON = os.path.join(HERE, "ENV_REBUILD_R6.json")
 OUT_MD = os.path.join(HERE, "ENV_REBUILD_R6.md")

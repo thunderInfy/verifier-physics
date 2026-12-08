@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-08T16:11:13Z",
+ "counts": {
+  "FAILED": 0,
+  "OK": 1
+ },
+ "repositories": {
+  "CliMA/ClimaTimeSteppers.jl": {
+   "reason": null,
+   "status": "OK"
+  }
+ },
+ "what": "round 5 environment check (benchmark/adapters_r5/smoke.py env_check; the round-4 installs at /tmp/w0708/h3)"
+}

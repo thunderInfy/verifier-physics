@@ -1,0 +1,42 @@
+{
+ "at": "2026-12-08T16:09:51Z",
+ "compare": {
+  "harvest_gate_r4_ii": {
+   "rows_equal": true,
+   "summary_equal": true
+  },
+  "harvest_gate_r4_iib": {
+   "rows_equal": true,
+   "summary_equal": true
+  },
+  "increment_as_state": [
+   {
+    "flag": "INCREMENT-ONLY",
+    "item": "benchmark/stepmap/false_accept/increment_as_state.py",
+    "rule_decision": "AFFINE-BUT-INCONSISTENT"
+   },
+   {
+    "flag": "INCREMENT-ONLY",
+    "item": "benchmark/stepmap/julia/false_accept/increment_as_state.jl",
+    "rule_decision": "AFFINE-BUT-INCONSISTENT"
+   }
+  ],
+  "increment_as_state_refused": true,
+  "increment_only": [
+   "J037 LSRKEulerMethod",
+   "M077 ssprk11",
+   "benchmark/stepmap/false_accept/increment_as_state.py",
+   "benchmark/stepmap/julia/false_accept/increment_as_state.jl"
+  ],
+  "increment_only_as_expected": true,
+  "items": 195,
+  "ok": true,
+  "stop": false,
+  "verdict_changes": 0
+ },
+ "differences": [],
+ "harvest_py_sha256": "5eb06a33e63e2633d65a52b432c72a5a5c2f2fe199a7a8ba81450e5cdecf6406",
+ "ok": true,
+ "run_r5_py_sha256": "133c425723686b0bc68f3368600ac0e761fd5e3e9bd3de666abdf6fd5efa929c",
+ "what": "round 5 15.B5 GATE (13.5 fixtures and mutants under run_r5.py; compared as round-4 Step 0 item 1)"
+}

@@ -1,0 +1,475 @@
+{
+ "agree_all": true,
+ "claims": [
+  {
+   "agree": true,
+   "claim": "CliMA/ClimaTimeSteppers.jl#0",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   },
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__LSRK54CarpenterKennedy__4878c187a5",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   }
+  },
+  {
+   "agree": true,
+   "claim": "CliMA/ClimaTimeSteppers.jl#1",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   },
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__LSRK144NiegemannDiehlBusch__a3a589e7d7",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   }
+  },
+  {
+   "agree": true,
+   "claim": "CliMA/ClimaTimeSteppers.jl#42",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   },
+   "key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP22Heuns__7a6945324a",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   }
+  },
+  {
+   "agree": true,
+   "claim": "CliMA/ClimaTimeSteppers.jl#43",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   },
+   "key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   }
+  },
+  {
+   "agree": true,
+   "claim": "CliMA/ClimaTimeSteppers.jl#44",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   },
+   "key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__RK4__4dad47504d",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   }
+  },
+  {
+   "agree": true,
+   "claim": "CliMA/ClimaTimeSteppers.jl#45",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   },
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   }
+  },
+  {
+   "agree": true,
+   "claim": "CliMA/ClimaTimeSteppers.jl#79",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   },
+   "key": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__SSP22Heuns__a33d572160",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   }
+  },
+  {
+   "agree": true,
+   "claim": "CliMA/ClimaTimeSteppers.jl#80",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   },
+   "key": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__SSP33ShuOsher__37be69573d",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   }
+  },
+  {
+   "agree": true,
+   "claim": "CliMA/ClimaTimeSteppers.jl#81",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   },
+   "key": "CliMA__ClimaTimeSteppers.jl__RK4__RK4__15f46627b5",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   }
+  },
+  {
+   "agree": true,
+   "claim": "CliMA/ClimaTimeSteppers.jl#82",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   },
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": true,
+    "reached": true,
+    "verdict": "ACCEPTED"
+   }
+  },
+  {
+   "agree": true,
+   "claim": "idaholab/moose#11",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   },
+   "key": "idaholab__moose__ExplicitSSPRungeKutta__explicit-Strong-Stability-Preserving-SSP__1878238d6b",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   }
+  },
+  {
+   "agree": true,
+   "claim": "idaholab/moose#12",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   },
+   "key": "idaholab__moose__ExplicitSSPRungeKutta__explicit-Strong-Stability-Preserving-SSP__1878238d6b",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   }
+  },
+  {
+   "agree": true,
+   "claim": "idaholab/moose#13",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   },
+   "key": "idaholab__moose__ExplicitSSPRungeKutta__explicit-Strong-Stability-Preserving-SSP__1878238d6b",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   }
+  },
+  {
+   "agree": true,
+   "claim": "mberto79/XCALibre.jl#3",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   },
+   "key": "mberto79__XCALibre.jl__RK2__SSP-RK2-Heun-s-method__9f3327adcf",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   }
+  },
+  {
+   "agree": true,
+   "claim": "mberto79/XCALibre.jl#4",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   },
+   "key": "mberto79__XCALibre.jl__RK3__RK3__22e3f7ca08",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   }
+  },
+  {
+   "agree": true,
+   "claim": "mberto79/XCALibre.jl#5",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   },
+   "key": "mberto79__XCALibre.jl__RK4__RK4__3705ffa12a",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   }
+  },
+  {
+   "agree": true,
+   "claim": "mberto79/XCALibre.jl#6",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   },
+   "key": "mberto79__XCALibre.jl__RK5__RK5__476183d278",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   }
+  },
+  {
+   "agree": true,
+   "claim": "mberto79/XCALibre.jl#7",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   },
+   "key": "mberto79__XCALibre.jl__RK3__Multistage-Runge-Kutta-schemes-of-Jameso__798da02079",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   }
+  },
+  {
+   "agree": true,
+   "claim": "mberto79/XCALibre.jl#8",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   },
+   "key": "mberto79__XCALibre.jl__RK4__Multistage-Runge-Kutta-schemes-of-Jameso__b3724b9bc6",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   }
+  },
+  {
+   "agree": true,
+   "claim": "mberto79/XCALibre.jl#9",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   },
+   "key": "mberto79__XCALibre.jl__RK5__Multistage-Runge-Kutta-schemes-of-Jameso__97b35c247f",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   }
+  },
+  {
+   "agree": true,
+   "claim": "trixi-framework/Trixi.jl#0",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   },
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   }
+  },
+  {
+   "agree": true,
+   "claim": "trixi-framework/Trixi.jl#1",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   },
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   }
+  },
+  {
+   "agree": true,
+   "claim": "trixi-framework/Trixi.jl#2",
+   "first": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   },
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__PairedExplicitRK4__c2c079fa58",
+   "rerun": {
+    "cause": null,
+    "probe_ran_reached": false,
+    "reached": false,
+    "verdict": null
+   }
+  }
+ ],
+ "differences": [],
+ "fields": [
+  "verdict",
+  "cause",
+  "reached",
+  "probe_ran_reached"
+ ],
+ "gates": {
+  "first": {
+   "differences": [],
+   "items": 195,
+   "ok": true,
+   "verdict_changes": 0
+  },
+  "rerun": {
+   "differences": [],
+   "items": 195,
+   "ok": true,
+   "verdict_changes": 0
+  }
+ },
+ "inputs": {
+  "benchmark/claims_r6/m3_r6.py": "fd415f08e05731098cfb766595da60265a4af41fb9d0209984e1386ab2d8af4c",
+  "benchmark/claims_r6/rerun_compare_r6.py": "25ac92bbdbff87759f158520765a684d3a669c184190bb42d531851979357776",
+  "benchmark/claims_r6/run_r6/gate_r6.json": "005b8cc784b341e57bd5c93420970ce0f4fdffc4a3f3b087e3aebab910ab05dd",
+  "benchmark/claims_r6/run_r6/state.json": "323cb8d70f3ecb2f658bda0875312b4835f354230d6994cc478b16c9c720be53",
+  "benchmark/claims_r6/run_r6_first/gate_r6.json": "336d5d881b0fc68dffc6c0b1893a071582435aa82c0e4791a3ada2490ddf6e0a",
+  "benchmark/claims_r6/run_r6_first/state.json": "462d8fbe3192942e9466b5dc1f76bdd8ad0cb1756a4dcc1785f89d2f454ce91c"
+ },
+ "n": 23,
+ "totals": {
+  "first": {
+   "gate_a": true,
+   "gate_b": false,
+   "m3": 10,
+   "m3p_a": 10,
+   "m3p_b": 6
+  },
+  "rerun": {
+   "gate_a": true,
+   "gate_b": false,
+   "m3": 10,
+   "m3p_a": 10,
+   "m3p_b": 6
+  }
+ },
+ "traces": {
+  "w/22f1c53325bd2203/0/trace.jsonl": [
+   "file"
+  ],
+  "w/3680700478640fac/0/trace.jsonl": [
+   "file"
+  ],
+  "w/38a39a0e4a251291/0/trace.jsonl": [
+   "file"
+  ],
+  "w/872e225295b469d5/0/trace.jsonl": [
+   "file"
+  ],
+  "w/9217ff95f057e90d/0/trace.jsonl": [
+   "file"
+  ],
+  "w/9bbe3cf561a569a6/0/trace.jsonl": [
+   "file"
+  ],
+  "w/b84b17deef59af90/0/trace.jsonl": [
+   "file"
+  ],
+  "w/bf790c7df74f23b0/0/trace.jsonl": [
+   "file"
+  ],
+  "w/c02f4b410956b5e6/0/trace.jsonl": [
+   "file"
+  ],
+  "w/d333cc1be29b547e/0/trace.jsonl": [
+   "file"
+  ]
+ },
+ "what": "round 6 probe of the 23 round 5 claims: first run (venv-py on 3.12.15) against the rerun on the corrected environment (venv-py on 3.12.3), per claim (benchmark/claims_r6/rerun_compare_r6.py)"
+}
