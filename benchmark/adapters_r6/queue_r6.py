@@ -20,7 +20,8 @@ domain, not reached, reason 'compiled'.
 WHICH RESOLUTION. `build` takes resolution_of(entry) -> resolution record or None. In a live round it is the
 pre-queue resolution of the round 6 key, the same record the key's claims come from. On the replay (`replay`) no
 round 6 resolution exists, and the final-attempt resolution.json of the round 5 key the round 6 key refines stands
-in (manifest_r5.json names it with its sha256; checked here).
+in (manifest_r5.json names it with its sha256; checked here). A key with no resolution record is not queued: it is
+listed under `removed` with reason 'no resolution record' (fail closed).
 
 `replay` runs build over the round 5 records, classifies each claim by D4/D5 of REACH_BASELINE.md, compares with
 REACH_BASELINE.json claim by claim and writes REPLAY_R5.json and REPLAY_R5.md. `inputs` builds the adapter-writer
@@ -62,6 +63,7 @@ PROBED_LANGS = ("python", "julia")
 MEMBER_NOT_NAMED = "step needs a method/order the function string does not name"
 REACHED, REMOVED, NOT_REACHED = "would be reached (upper bound)", "removed by the compiled pre-check", \
     "still not reached"
+NO_RESOLUTION = "no resolution record"   # build(): a key whose resolution is missing is excluded, never queued
 
 
 def _sha(path) -> str:
@@ -159,13 +161,20 @@ def precheck(res: dict | None) -> dict:
 
 def build(queue: dict, claims: dict, resolution_of) -> dict:
     """The round 6 queue: rekey, then the pre-check on each key's resolution (resolution_of(entry)). Keys the
-    pre-check removes are listed under `removed` with reason 'compiled' and are not queued."""
+    pre-check removes are listed under `removed` with reason 'compiled' and are not queued. Fail closed: a key with
+    no resolution record (resolution_of gives None, or anything but a non-empty dict) cannot be pre-checked, so it is
+    listed under `removed` with reason NO_RESOLUTION and is not queued either."""
     ents, removed = [], []
     for e in rekey(queue, claims):
-        e = dict(e, precheck=precheck(resolution_of(e)))
-        (removed if e["precheck"]["removed"] else ents).append(e)
-    for e in removed:
-        e["reason"] = "compiled"
+        res = resolution_of(e)
+        if not isinstance(res, dict) or not res:
+            removed.append(dict(e, precheck=precheck(None), reason=NO_RESOLUTION))
+            continue
+        e = dict(e, precheck=precheck(res))
+        if e["precheck"]["removed"]:
+            removed.append(dict(e, reason="compiled"))
+        else:
+            ents.append(e)
     return {"schema": SCHEMA, "key": "(repository, function, scheme) of the resolved claim (D1); no order",
             "entries": ents, "removed": removed,
             "counts": {"entries": len(ents), "removed_keys": len(removed),

@@ -91,11 +91,26 @@ def test_precheck_d3_reads_every_cited_file_d3s_only_the_site():
 def test_build_removes_compiled_keys_before_queueing():
     claims = {"o/r#0": Claim("o/r", "F", "A"), "o/r#1": Claim("o/r", "F", "B"), "o/r#2": Claim("o/r", "H", None)}
     q = _queue(("kF", "o/r", "F", ["o/r#0", "o/r#1"]), ("kH", "o/r", "H", ["o/r#2"]))
-    res = {"o/r|F|A": _res("f.jl"), "o/r|F|B": _res("f.jl", ["g.cpp"]), "o/r|H|None": None}
+    res = {"o/r|F|A": _res("f.jl"), "o/r|F|B": _res("f.jl", ["g.cpp"]), "o/r|H|None": _res("h.jl")}
     d = Q6.build(q, claims, lambda e: res[e["key"]])
     assert [e["key"] for e in d["entries"]] == ["o/r|F|A", "o/r|H|None"]
     assert [(e["key"], e["reason"]) for e in d["removed"]] == [("o/r|F|B", "compiled")]
     assert d["counts"] == {"entries": 2, "removed_keys": 1, "claims_queued": 2, "claims_removed": 1}
+
+
+def test_build_fails_closed_on_a_key_without_resolution_record():
+    """A key with no resolution record cannot be pre-checked: it is excluded with an explicit reason, never queued."""
+    claims = {"o/r#0": Claim("o/r", "F", "A"), "o/r#1": Claim("o/r", "G", None), "o/r#2": Claim("o/r", "H", "B")}
+    q = _queue(("kF", "o/r", "F", ["o/r#0"]), ("kG", "o/r", "G", ["o/r#1"]), ("kH", "o/r", "H", ["o/r#2"]))
+    for missing in (None, {}, False):
+        res = {"o/r|F|A": _res("f.jl"), "o/r|G|None": missing, "o/r|H|B": _res("h.jl", ["h.cpp"])}
+        d = Q6.build(q, claims, lambda e: res[e["key"]])
+        assert [e["key"] for e in d["entries"]] == ["o/r|F|A"], missing
+        assert [(e["key"], e["reason"]) for e in d["removed"]] == [("o/r|G|None", Q6.NO_RESOLUTION),
+                                                                   ("o/r|H|B", "compiled")]
+        gone = d["removed"][0]
+        assert gone["precheck"]["resolution"] is False and gone["claim_keys"] == ["o/r#1"]
+        assert d["counts"] == {"entries": 1, "removed_keys": 2, "claims_queued": 1, "claims_removed": 2}
 
 
 # ------------------------------------------------------------------------------------------------ replay
