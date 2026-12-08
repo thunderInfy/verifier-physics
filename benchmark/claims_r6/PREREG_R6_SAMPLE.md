@@ -160,25 +160,27 @@ though, so a later rerun can return a different list; the hash pins the list thi
      outcome came from a probe that ran. "The probe ran" is read from the stage B record of the claim's key: its
      `status` and, for a READY record, `result.verdict` and `result.cause`, looked up in the closed cause table
      `CAUSE_TABLE` of `benchmark/claims_r6/m3p_r5.py` (sha256
-     `65c58ac172d581e3c05498b7231fc55620d2ad30dc7ef96e44fd4873a4f43914`). Each row maps one cause class to probe
+     `07793e9c2cf0b0cdb2fde729d15eefff86c39904ee3ef1da08d27ca57ca0df30`). Each row maps one cause class to probe
      ran yes or no, with a one-line reason and a column saying whether round 5's records contain it. The table
      covers every cause the harvest code called by `run_r5.probe_entry` can write (`benchmark/stepmap/harvest.py`
      lines 466-484 and 520-576, `benchmark/stepmap/harvest_r4.py` lines 199-219) and every status `outcome_of`
      knows. Yes: ACCEPTED; REJECTED (the probe ran and stopped on a raise in repository code, so the checker says
      the claim is wrong); AFFINE-BUT-INCONSISTENT (the probe completed and the checker cannot decide; this is the
      harvest's record of an inconclusive completed probe, because the harvest writes an UNKNOWN from a completed
-     probe with cause 'crash'); 'timeout'; and 'crash' when the key's trace records a right-hand-side call. NO:
-     'adapter construction failed'; 'crash' with no trace or no recorded call; 'other' (a rejection whose raise
-     site is outside repository code, so the raise may be in the adapter before any repository call); 'probe
-     coverage' (a Trixi.jl relabelling that also covers construction failures); and the statuses `outcome_of`
-     counts as reached without a probe (no fixed-dt entry, UNKNOWN (adapter), NOT RUN (environment), and an
-     environment failure at run time). 'other' and 'probe coverage' are NO because the cause does not say whether
-     a step of the repository's code ran, and we prefer an undercount to a silent overcount. The 'crash' split
-     uses the trace, not the record, and it undercounts: a crash inside the repository's step before its first
-     right-hand-side call, or a probe process that died before writing its trace, counts as no. Round 5's records
-     contain only the accepted, construction, not reached and compiled rows. Round 5's count under this table is
-     unchanged, 3 of 23 (`benchmark/claims_r6/M3P_R5.json`, sha256
-     `189f212ad6fa99f3bc3923e852fb5b70e4ee98b1c93a581b113efb1cb916a187`). The rule is closed-world: a record that
+     probe with cause 'crash'); and 'crash' or 'timeout' when the key's trace records a right-hand-side call. NO:
+     'adapter construction failed'; 'crash' or 'timeout' with no trace or no recorded call (a timeout can be spent
+     before the repository's step is called, in Julia precompilation or adapter construction); 'other' (a
+     rejection whose raise site is outside repository code, so the raise may be in the adapter before any
+     repository call); 'probe coverage' (a Trixi.jl relabelling that also covers construction failures); and the
+     statuses `outcome_of` counts as reached without a probe (no fixed-dt entry, UNKNOWN (adapter), NOT RUN
+     (environment), and an environment failure at run time). 'other' and 'probe coverage' are NO because the cause
+     does not say whether a step of the repository's code ran, and we prefer an undercount to a silent overcount.
+     The 'crash' and 'timeout' splits use the trace, not the record (a 'crash' or 'timeout' record given without
+     its trace facts stops the count), and they undercount: a crash or timeout inside the repository's step before
+     its first right-hand-side call, or a probe process that died or was stopped before writing its trace, counts
+     as no. Round 5's records contain only the accepted, construction, not reached and compiled rows. Round 5's
+     count under this table is unchanged, 3 of 23 (`benchmark/claims_r6/M3P_R5.json`, sha256
+     `85543fa8c048b7f65a45ff9ceb8b1152670a746e9993ca796f4bd3d4f7b21a36`). The rule is closed-world: a record that
      matches no row stops the count. A cause that appears in a later round and is not in the table is an error. It
      is resolved by a new dated entry here that adds its row, never by a default. The 'other' row is a catch-all
      inside the harvest, so every record that maps to it is listed in `M3P_R5.{json,md}` (and in any round 6 report
@@ -196,7 +198,7 @@ though, so a later rerun can return a different list; the hash pins the list thi
        would-be-reached count, the figure the reach build's README sets for measured M3); and
      - M3p >= **7 of 23**: at least as many claims actually probed as round 5 REPORTED reached (7, by
        `outcome_of`). For reference, round 5's own M3p is 3 of 23 (`benchmark/claims_r6/M3P_R5.json`, sha256
-       `189f212ad6fa99f3bc3923e852fb5b70e4ee98b1c93a581b113efb1cb916a187`: ClimaTimeSteppers #79, #80, #81, the
+       `85543fa8c048b7f65a45ff9ceb8b1152670a746e9993ca796f4bd3d4f7b21a36`: ClimaTimeSteppers #79, #80, #81, the
        three ACCEPTED claims. The other four claims reached in round 5, #0, #1, #45 and #82, ended 'adapter
        construction failed' on three keys).
 

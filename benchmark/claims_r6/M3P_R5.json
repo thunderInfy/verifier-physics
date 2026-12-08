@@ -66,13 +66,27 @@
    "verdict": "UNKNOWN"
   },
   {
+   "calls": true,
    "cause": [
     "exact",
     "timeout"
    ],
-   "id": "timeout",
+   "id": "timeout after a call",
    "probe_ran": true,
-   "reason": "harvest.py 477-483: the probe run started and hit its time limit: it ran",
+   "reason": "harvest.py 477-483: the probe run hit its time limit, and the trace records a right-hand-side call, so the repository's step was running",
+   "seen_in_r5": false,
+   "status": "READY",
+   "verdict": "UNKNOWN"
+  },
+  {
+   "calls": false,
+   "cause": [
+    "exact",
+    "timeout"
+   ],
+   "id": "timeout before a call",
+   "probe_ran": false,
+   "reason": "the same time limit, but no trace or no recorded right-hand-side call: the limit may have been spent before the repository's step was called (Julia precompilation, adapter construction); a timeout inside the step before its first call also lands here: an undercount",
    "seen_in_r5": false,
    "status": "READY",
    "verdict": "UNKNOWN"

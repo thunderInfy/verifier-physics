@@ -56,7 +56,7 @@ PROBE_COVERAGE = "probe coverage"                         # harvest_r4.PROBE_COV
 
 # The closed table. One row per cause class: status of the stage B record; for READY records the result's verdict
 # and its cause, matched exactly ('exact') or by prefix ('prefix'), or required absent (None); and for the two crash
-# rows, `calls`: whether the key's trace records a right-hand-side call in some pair (True), or there is no trace or
+# rows and the two timeout rows, `calls`: whether the key's trace records a right-hand-side call in some pair (True), or there is no trace or
 # none of its pairs records one (False). `seen_in_r5` says whether the class occurs in the round 5 stage B records
 # (checked by the script; a row marked True that occurs nowhere, or a row marked False that occurs, stops it). Rows
 # not seen in round 5 are fixed here so that round 6 reads them the same way: every cause string the harvest code
@@ -86,8 +86,15 @@ CAUSE_TABLE = (
      "probe_ran": False, "seen_in_r5": False,
      "reason": "the same causes, but no trace or no recorded right-hand-side call: nothing shows a step of the "
                "repository's code ran (a crash inside it before its first call also lands here: an undercount)"},
-    {"id": "timeout", "status": READY, "verdict": UNKNOWN, "cause": ("exact", "timeout"), "probe_ran": True,
-     "seen_in_r5": False, "reason": "harvest.py 477-483: the probe run started and hit its time limit: it ran"},
+    {"id": "timeout after a call", "status": READY, "verdict": UNKNOWN, "cause": ("exact", "timeout"),
+     "calls": True, "probe_ran": True, "seen_in_r5": False,
+     "reason": "harvest.py 477-483: the probe run hit its time limit, and the trace records a right-hand-side call, "
+               "so the repository's step was running"},
+    {"id": "timeout before a call", "status": READY, "verdict": UNKNOWN, "cause": ("exact", "timeout"),
+     "calls": False, "probe_ran": False, "seen_in_r5": False,
+     "reason": "the same time limit, but no trace or no recorded right-hand-side call: the limit may have been "
+               "spent before the repository's step was called (Julia precompilation, adapter construction); a "
+               "timeout inside the step before its first call also lands here: an undercount"},
     {"id": "other", "status": READY, "verdict": UNKNOWN, "cause": ("exact", OTHER), "probe_ran": False,
      "seen_in_r5": False,
      "reason": "harvest.py 553-555: a rejection whose raise site is not in repository code; the raise may be in the "
@@ -155,8 +162,8 @@ def row_matches(row, rec, facts=None):
 
 
 def classify(rec, table=CAUSE_TABLE, facts=None):
-    """The one CAUSE_TABLE row a stage B record matches (facts: trace_facts of its key, needed for 'crash');
-    UnmappedCause if none or several."""
+    """The one CAUSE_TABLE row a stage B record matches (facts: trace_facts of its key, needed for 'crash'
+    and 'timeout'); UnmappedCause if none or several."""
     hits = [r for r in table if row_matches(r, rec, facts)]
     if len(hits) != 1:
         res = rec.get("result") or {}
@@ -360,7 +367,7 @@ def render_md(doc, json_sha):
     out += ["", "## The closed cause table", "",
             "A record matching no row (or several) stops the script. `seen in round 5` is checked against the "
             "records. `trace call` is read from the key's trace (some pair records a right-hand-side call) and is used "
-            "only by the crash rows.", "",
+            "only by the crash and timeout rows.", "",
             "| row | status | verdict | cause | trace call | probe ran | seen in round 5 | reason |",
             "|---|---|---|---|---|---|---|---|"]
     for t in doc["cause_table"]:

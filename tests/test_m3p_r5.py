@@ -54,7 +54,10 @@ CASES = [
     (_ready("UNKNOWN", "crash", detail="analyse: pair error"), CALLED, "crash after a call", True, True),
     (_ready("UNKNOWN", "crash", detail="segfault"), NO_CALL, "crash before a call", True, False),
     (_ready("UNKNOWN", "crash", detail="exit 1"), NO_TRACE, "crash before a call", True, False),
-    (_ready("UNKNOWN", "timeout"), None, "timeout", True, True),
+    (_ready("UNKNOWN", "timeout", detail="analyse: pair timed out"), CALLED, "timeout after a call", True, True),
+    # a timeout before the repository's step is called (precompilation, adapter construction) is not probe-ran
+    (_ready("UNKNOWN", "timeout", detail="precompile"), NO_CALL, "timeout before a call", True, False),
+    (_ready("UNKNOWN", "timeout", detail="no trace"), NO_TRACE, "timeout before a call", True, False),
     (_ready("UNKNOWN", "other", detail="rejection (x) without a raise site in repository code: None"), None, "other",
      True, False),
     (_ready("UNKNOWN", "probe coverage", probe_cause="crash"), None, "probe coverage", True, False),
@@ -81,7 +84,8 @@ def test_every_table_row_has_a_case():
 
 def test_probe_ran_column():
     t = {r["id"]: r["probe_ran"] for r in M.CAUSE_TABLE}
-    assert {k for k, v in t.items() if v} == {"accepted", "rejected", "inconclusive", "crash after a call", "timeout"}
+    assert {k for k, v in t.items() if v} == {"accepted", "rejected", "inconclusive", "crash after a call",
+                                                 "timeout after a call"}
 
 
 def test_seen_in_round_5_column():
@@ -90,10 +94,13 @@ def test_seen_in_round_5_column():
     assert all(isinstance(v, bool) for v in t.values())
 
 
-def test_crash_needs_the_trace():
-    """'crash' is decided by the trace; without trace facts it matches no row and stops."""
+@pytest.mark.parametrize("cause", ["crash", "timeout"])
+def test_crash_and_timeout_need_the_trace(cause):
+    """'crash' and 'timeout' are decided by the trace; without trace facts they match no row and stop."""
     with pytest.raises(M.UnmappedCause):
-        M.classify(_ready("UNKNOWN", "crash"))
+        M.classify(_ready("UNKNOWN", cause))
+    with pytest.raises(M.UnmappedCause):
+        M.probe_ran_reached(_ready("UNKNOWN", cause))
 
 
 @pytest.mark.parametrize("rec", [
@@ -105,10 +112,11 @@ def test_crash_needs_the_trace():
     _ready("INCONCLUSIVE"),                                   # a verdict not in the table
     _ready("ACCEPTED", "something"),                          # ACCEPTED with a cause
     _ready("UNKNOWN", "crashed"),                             # 'crash' is matched exactly
+    _ready("UNKNOWN", "timeout: 600 s"),                      # 'timeout' is matched exactly
     _status("PENDING SMOKE"),
     _status("SOMETHING NEW"),
 ], ids=["probe coverage prefix", "others", "unknown no cause", "rejected with cause", "abi with cause",
-        "inconclusive verdict", "accepted with cause", "crashed", "pending", "new status"])
+        "inconclusive verdict", "accepted with cause", "crashed", "timeout suffix", "pending", "new status"])
 def test_unmapped_cause_raises(rec):
     with pytest.raises(M.UnmappedCause):
         M.classify(rec, facts=CALLED)
