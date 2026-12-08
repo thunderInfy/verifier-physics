@@ -1,0 +1,803 @@
+{
+ "builder_sha256": "dbb441113baab88050bfef803961de1f4517d41dc3ca41a91e888b1e5f554901",
+ "records": [
+  {
+   "claim": "CliMA/ClimaTimeSteppers.jl#0",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "LSRK54CarpenterKennedy",
+   "name": "LSRK54CarpenterKennedy",
+   "open_range": [],
+   "pages": {
+    "_docstrings/src/solvers/lsrk.jl.md": {
+     "lines": [
+      8,
+      43,
+      44,
+      45,
+      46
+     ],
+     "n_lines": 62,
+     "sha256": "cac57ecc97f797fc171abe286f96f81553e65d5a7426862bcd7ba51d40e255e9"
+    },
+    "docs/src/algorithm_formulations/lsrk.md": {
+     "lines": [
+      43
+     ],
+     "n_lines": 51,
+     "sha256": "a8aa588da4142e6fe2d2ff2172632f76d4f704e5e25d59bbe5a15dbfb5c6ba8d"
+    },
+    "docs/src/api/ode_solvers.md": {
+     "lines": [
+      874,
+      875,
+      876,
+      897,
+      898,
+      899,
+      900
+     ],
+     "n_lines": 1128,
+     "sha256": "cd56a8c92523038eb23ce85116bd45fb835518784c7a857b348cbc7057c3a92b"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1"
+  },
+  {
+   "claim": "CliMA/ClimaTimeSteppers.jl#1",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "LSRK144NiegemannDiehlBusch",
+   "name": "LSRK144NiegemannDiehlBusch",
+   "open_range": [],
+   "pages": {
+    "_docstrings/src/solvers/lsrk.jl.md": {
+     "lines": [
+      8,
+      51,
+      52,
+      53,
+      54
+     ],
+     "n_lines": 62,
+     "sha256": "cac57ecc97f797fc171abe286f96f81553e65d5a7426862bcd7ba51d40e255e9"
+    },
+    "docs/src/algorithm_formulations/lsrk.md": {
+     "lines": [
+      44
+     ],
+     "n_lines": 51,
+     "sha256": "a8aa588da4142e6fe2d2ff2172632f76d4f704e5e25d59bbe5a15dbfb5c6ba8d"
+    },
+    "docs/src/api/ode_solvers.md": {
+     "lines": [
+      874,
+      875,
+      876,
+      905,
+      906,
+      907,
+      908
+     ],
+     "n_lines": 1128,
+     "sha256": "cd56a8c92523038eb23ce85116bd45fb835518784c7a857b348cbc7057c3a92b"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1"
+  },
+  {
+   "claim": "CliMA/ClimaTimeSteppers.jl#42",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "ExplicitAlgorithm",
+   "name": "ExplicitAlgorithm",
+   "open_range": [],
+   "pages": {
+    "docs/src/api/ode_solvers.md": {
+     "lines": [
+      810,
+      811,
+      812,
+      835,
+      836,
+      837,
+      838,
+      852,
+      853,
+      854,
+      855
+     ],
+     "n_lines": 1128,
+     "sha256": "cd56a8c92523038eb23ce85116bd45fb835518784c7a857b348cbc7057c3a92b"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1"
+  },
+  {
+   "claim": "CliMA/ClimaTimeSteppers.jl#43",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "ExplicitAlgorithm",
+   "name": "ExplicitAlgorithm",
+   "open_range": [],
+   "pages": {
+    "docs/src/api/ode_solvers.md": {
+     "lines": [
+      810,
+      811,
+      812,
+      835,
+      836,
+      837,
+      838,
+      860,
+      861,
+      862,
+      863
+     ],
+     "n_lines": 1128,
+     "sha256": "cd56a8c92523038eb23ce85116bd45fb835518784c7a857b348cbc7057c3a92b"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1"
+  },
+  {
+   "claim": "CliMA/ClimaTimeSteppers.jl#44",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "ExplicitAlgorithm",
+   "name": "ExplicitAlgorithm",
+   "open_range": [],
+   "pages": {
+    "docs/src/api/ode_solvers.md": {
+     "lines": [
+      810,
+      811,
+      812,
+      835,
+      836,
+      837,
+      838,
+      868,
+      869,
+      870,
+      871
+     ],
+     "n_lines": 1128,
+     "sha256": "cd56a8c92523038eb23ce85116bd45fb835518784c7a857b348cbc7057c3a92b"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1"
+  },
+  {
+   "claim": "CliMA/ClimaTimeSteppers.jl#45",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "LSRKEulerMethod",
+   "name": "LSRKEulerMethod",
+   "open_range": [],
+   "pages": {
+    "docs/src/algorithm_formulations/lsrk.md": {
+     "lines": [
+      45
+     ],
+     "n_lines": 51,
+     "sha256": "a8aa588da4142e6fe2d2ff2172632f76d4f704e5e25d59bbe5a15dbfb5c6ba8d"
+    },
+    "docs/src/api/ode_solvers.md": {
+     "lines": [
+      874,
+      875,
+      876,
+      912,
+      913,
+      914,
+      915
+     ],
+     "n_lines": 1128,
+     "sha256": "cd56a8c92523038eb23ce85116bd45fb835518784c7a857b348cbc7057c3a92b"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1"
+  },
+  {
+   "claim": "CliMA/ClimaTimeSteppers.jl#79",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "SSP22Heuns",
+   "name": "SSP22Heuns",
+   "open_range": [],
+   "pages": {
+    "_docstrings/src/solvers/explicit_tableaus.jl.md": {
+     "lines": [
+      27,
+      42,
+      43,
+      44
+     ],
+     "n_lines": 60,
+     "sha256": "b7d7ccf38b4b6e02e7f4327511484f3aac111f92e14bb4afee3926ca6d3461c3"
+    },
+    "docs/src/api/ode_solvers.md": {
+     "lines": [
+      810
+     ],
+     "n_lines": 1128,
+     "sha256": "cd56a8c92523038eb23ce85116bd45fb835518784c7a857b348cbc7057c3a92b"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1"
+  },
+  {
+   "claim": "CliMA/ClimaTimeSteppers.jl#80",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "SSP33ShuOsher",
+   "name": "SSP33ShuOsher",
+   "open_range": [],
+   "pages": {
+    "_docstrings/src/solvers/explicit_tableaus.jl.md": {
+     "lines": [
+      27,
+      31,
+      50,
+      51,
+      52
+     ],
+     "n_lines": 60,
+     "sha256": "b7d7ccf38b4b6e02e7f4327511484f3aac111f92e14bb4afee3926ca6d3461c3"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1"
+  },
+  {
+   "claim": "CliMA/ClimaTimeSteppers.jl#81",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "RK4",
+   "name": "RK4",
+   "open_range": [],
+   "pages": {
+    "_docstrings/src/solvers/explicit_tableaus.jl.md": {
+     "lines": [
+      27,
+      31,
+      57,
+      58,
+      59,
+      60
+     ],
+     "n_lines": 60,
+     "sha256": "b7d7ccf38b4b6e02e7f4327511484f3aac111f92e14bb4afee3926ca6d3461c3"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1"
+  },
+  {
+   "claim": "CliMA/ClimaTimeSteppers.jl#82",
+   "docs_named_members": [],
+   "docstrings": [
+    {
+     "files": [
+      {
+       "definition_lines": [
+        216
+       ],
+       "path": "src/solvers/lsrk.jl",
+       "sha256": "00c9b120756bd5afcc1809343968d20a7951f4e0e752161bb7a410e673c24aff"
+      }
+     ],
+     "ref": "LSRKEulerMethod"
+    }
+   ],
+   "example_links": [],
+   "function": "LSRKEulerMethod",
+   "name": "LSRKEulerMethod",
+   "open_range": [],
+   "pages": {
+    "_docstrings/src/solvers/lsrk.jl.md": {
+     "lines": [
+      8,
+      13,
+      61
+     ],
+     "n_lines": 62,
+     "sha256": "cac57ecc97f797fc171abe286f96f81553e65d5a7426862bcd7ba51d40e255e9"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1"
+  },
+  {
+   "claim": "idaholab/moose#11",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "ExplicitSSPRungeKutta",
+   "name": "ExplicitSSPRungeKutta",
+   "open_range": [],
+   "pages": {
+    "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md": {
+     "lines": [
+      1,
+      5,
+      6,
+      7,
+      16,
+      39
+     ],
+     "n_lines": 233,
+     "sha256": "616bcc5e6ebd5ea5a564594aca5a35b5629b25e4ecd7d64530e63310e47b995c"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66"
+  },
+  {
+   "claim": "idaholab/moose#12",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "ExplicitSSPRungeKutta",
+   "name": "ExplicitSSPRungeKutta",
+   "open_range": [],
+   "pages": {
+    "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md": {
+     "lines": [
+      1,
+      5,
+      6,
+      7,
+      16,
+      39
+     ],
+     "n_lines": 233,
+     "sha256": "616bcc5e6ebd5ea5a564594aca5a35b5629b25e4ecd7d64530e63310e47b995c"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66"
+  },
+  {
+   "claim": "idaholab/moose#13",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "ExplicitSSPRungeKutta",
+   "name": "ExplicitSSPRungeKutta",
+   "open_range": [],
+   "pages": {
+    "framework/doc/content/source/timeintegrators/ExplicitSSPRungeKutta.md": {
+     "lines": [
+      1,
+      5,
+      6,
+      7,
+      16,
+      39
+     ],
+     "n_lines": 233,
+     "sha256": "616bcc5e6ebd5ea5a564594aca5a35b5629b25e4ecd7d64530e63310e47b995c"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66"
+  },
+  {
+   "claim": "mberto79/XCALibre.jl#3",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [
+    {
+     "from": "docs/src/user_guide/3_numerical_setup.md",
+     "line": 108,
+     "target": "examples/2D_cylinder_supersonic.jl"
+    },
+    {
+     "from": "docs/src/user_guide/3_numerical_setup.md",
+     "line": 110,
+     "target": "examples/2D_cylinder_supersonic_LTS.jl"
+    },
+    {
+     "from": "docs/src/user_guide/3_numerical_setup.md",
+     "line": 139,
+     "target": "examples/0_GRIDS"
+    }
+   ],
+   "function": "RK2",
+   "name": "RK2",
+   "open_range": [],
+   "pages": {
+    "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md": {
+     "lines": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+     ],
+     "n_lines": 114,
+     "sha256": "549ecb900dd5410814c969fbed8fceae44e3c369aeaae479656984b6c081cd91"
+    },
+    "docs/src/user_guide/3_numerical_setup.md": {
+     "lines": [
+      106
+     ],
+     "n_lines": 292,
+     "sha256": "4564b5c29a7e1eb79ff16d05559b9f6b710159b7a754c2a4f269f8dd78edb8f9"
+    }
+   },
+   "reachable_examples": [
+    {
+     "calls": [],
+     "in_tree": false,
+     "names_data": false,
+     "path": null,
+     "target": "examples/0_GRIDS"
+    },
+    {
+     "calls": [
+      {
+       "line": 88,
+       "text": "time_stepping = FEuler(),         # or RK2() for 2nd-order in time"
+      }
+     ],
+     "in_tree": true,
+     "names_data": true,
+     "path": "examples/2D_cylinder_supersonic.jl",
+     "sha256": "5c60f74e3226f0a15d37bef3028bdaeadbf5e1061ec6465450f67e45cc499d20",
+     "target": "examples/2D_cylinder_supersonic.jl"
+    },
+    {
+     "calls": [
+      {
+       "line": 46,
+       "text": "\"global dt, RK2, CFL 0.5\"    => (RK2(),    AdaptiveTimeStepping(dt=1e-7, maxCo=0.5)),"
+      },
+      {
+       "line": 47,
+       "text": "\"LTS, RK2, CFL 0.5\"          => (RK2(),    LocalTimeStepping(maxCo=0.5, startCo=0.1, ramp=200)),"
+      }
+     ],
+     "in_tree": true,
+     "names_data": true,
+     "path": "examples/2D_cylinder_supersonic_LTS.jl",
+     "sha256": "e6445b94621d4381bde102bb322b708e5395ec551d85e08ee7b876bf18f527e2",
+     "target": "examples/2D_cylinder_supersonic_LTS.jl"
+    }
+   ],
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45"
+  },
+  {
+   "claim": "mberto79/XCALibre.jl#4",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "RK3",
+   "name": "RK3",
+   "open_range": [],
+   "pages": {
+    "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md": {
+     "lines": [
+      52,
+      53,
+      54
+     ],
+     "n_lines": 114,
+     "sha256": "549ecb900dd5410814c969fbed8fceae44e3c369aeaae479656984b6c081cd91"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45"
+  },
+  {
+   "claim": "mberto79/XCALibre.jl#5",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "RK4",
+   "name": "RK4",
+   "open_range": [],
+   "pages": {
+    "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md": {
+     "lines": [
+      52,
+      53,
+      54
+     ],
+     "n_lines": 114,
+     "sha256": "549ecb900dd5410814c969fbed8fceae44e3c369aeaae479656984b6c081cd91"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45"
+  },
+  {
+   "claim": "mberto79/XCALibre.jl#6",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "RK5",
+   "name": "RK5",
+   "open_range": [],
+   "pages": {
+    "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md": {
+     "lines": [
+      52,
+      53,
+      54,
+      55
+     ],
+     "n_lines": 114,
+     "sha256": "549ecb900dd5410814c969fbed8fceae44e3c369aeaae479656984b6c081cd91"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45"
+  },
+  {
+   "claim": "mberto79/XCALibre.jl#7",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "RK3",
+   "name": "RK3",
+   "open_range": [],
+   "pages": {
+    "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md": {
+     "lines": [
+      52,
+      53,
+      54
+     ],
+     "n_lines": 114,
+     "sha256": "549ecb900dd5410814c969fbed8fceae44e3c369aeaae479656984b6c081cd91"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45"
+  },
+  {
+   "claim": "mberto79/XCALibre.jl#8",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "RK4",
+   "name": "RK4",
+   "open_range": [],
+   "pages": {
+    "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md": {
+     "lines": [
+      52,
+      53,
+      54
+     ],
+     "n_lines": 114,
+     "sha256": "549ecb900dd5410814c969fbed8fceae44e3c369aeaae479656984b6c081cd91"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45"
+  },
+  {
+   "claim": "mberto79/XCALibre.jl#9",
+   "docs_named_members": [],
+   "docstrings": [],
+   "example_links": [],
+   "function": "RK5",
+   "name": "RK5",
+   "open_range": [],
+   "pages": {
+    "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md": {
+     "lines": [
+      52,
+      53,
+      54,
+      55
+     ],
+     "n_lines": 114,
+     "sha256": "549ecb900dd5410814c969fbed8fceae44e3c369aeaae479656984b6c081cd91"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45"
+  },
+  {
+   "claim": "trixi-framework/Trixi.jl#0",
+   "docs_named_members": [
+    {
+     "file": "docs/src/time_integration.md",
+     "line": 165,
+     "text": "ode_algorithm = Trixi.PairedExplicitRK2(6, tspan, semi)"
+    }
+   ],
+   "docstrings": [
+    {
+     "files": [
+      {
+       "definition_lines": [
+        139,
+        152,
+        166,
+        177
+       ],
+       "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+       "sha256": "3c796c38fd21e82c41de07155ce6ecaf4ec2258df4b470a7d1b6689fc24f1597"
+      }
+     ],
+     "ref": "Trixi.PairedExplicitRK2"
+    }
+   ],
+   "example_links": [],
+   "function": "Trixi.PairedExplicitRK2",
+   "name": "PairedExplicitRK2",
+   "open_range": [
+    {
+     "file": "docs/src/time_integration.md",
+     "line": 218,
+     "match": "at least two",
+     "text": "[`Trixi.PairedExplicitRK2`](@ref): Second-order PERK method with at least two stages.",
+     "where": "claim quote"
+    },
+    {
+     "file": "docs/src/time_integration.md",
+     "line": 218,
+     "match": "at least two",
+     "text": "- [`Trixi.PairedExplicitRK2`](@ref): Second-order PERK method with at least two stages.",
+     "where": "cited line"
+    }
+   ],
+   "pages": {
+    "docs/src/time_integration.md": {
+     "lines": [
+      79,
+      80,
+      163,
+      165,
+      218
+     ],
+     "n_lines": 309,
+     "sha256": "443cc2baf4872e6fa0da9972703e5d29f717fce8480bc5b057c9a69b297edef2"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "bf8b8f74d37311527e0cd5a83a212543689bb077"
+  },
+  {
+   "claim": "trixi-framework/Trixi.jl#1",
+   "docs_named_members": [
+    {
+     "file": "docs/src/time_integration.md",
+     "line": 192,
+     "text": "ode_algorithm = Trixi.PairedExplicitRK3(8, tspan, semi)"
+    }
+   ],
+   "docstrings": [
+    {
+     "files": [
+      {
+       "definition_lines": [
+        142,
+        152,
+        164,
+        173
+       ],
+       "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+       "sha256": "7ad1097718f161c6b96614f568a9283ba6069fff2acfa5a68d1b00e38285bac1"
+      }
+     ],
+     "ref": "Trixi.PairedExplicitRK3"
+    }
+   ],
+   "example_links": [],
+   "function": "Trixi.PairedExplicitRK3",
+   "name": "PairedExplicitRK3",
+   "open_range": [
+    {
+     "file": "docs/src/time_integration.md",
+     "line": 219,
+     "match": "at least three",
+     "text": "[`Trixi.PairedExplicitRK3`](@ref): Third-order PERK method with at least three stages.",
+     "where": "claim quote"
+    },
+    {
+     "file": "docs/src/time_integration.md",
+     "line": 219,
+     "match": "at least three",
+     "text": "- [`Trixi.PairedExplicitRK3`](@ref): Third-order PERK method with at least three stages.",
+     "where": "cited line"
+    }
+   ],
+   "pages": {
+    "docs/src/time_integration.md": {
+     "lines": [
+      79,
+      80,
+      191,
+      192,
+      219
+     ],
+     "n_lines": 309,
+     "sha256": "443cc2baf4872e6fa0da9972703e5d29f717fce8480bc5b057c9a69b297edef2"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "bf8b8f74d37311527e0cd5a83a212543689bb077"
+  },
+  {
+   "claim": "trixi-framework/Trixi.jl#2",
+   "docs_named_members": [],
+   "docstrings": [
+    {
+     "files": [
+      {
+       "definition_lines": [
+        138,
+        152,
+        164,
+        173
+       ],
+       "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+       "sha256": "b4979421868ebd57c3476056f167159ec95cd27a18ed99482e70f1344ba9ca09"
+      }
+     ],
+     "ref": "Trixi.PairedExplicitRK4"
+    }
+   ],
+   "example_links": [],
+   "function": "Trixi.PairedExplicitRK4",
+   "name": "PairedExplicitRK4",
+   "open_range": [
+    {
+     "file": "docs/src/time_integration.md",
+     "line": 220,
+     "match": "at least five",
+     "text": "[`Trixi.PairedExplicitRK4`](@ref): Fourth-order PERK method with at least five stages.",
+     "where": "claim quote"
+    },
+    {
+     "file": "docs/src/time_integration.md",
+     "line": 220,
+     "match": "at least five",
+     "text": "- [`Trixi.PairedExplicitRK4`](@ref): Fourth-order PERK method with at least five stages.",
+     "where": "cited line"
+    }
+   ],
+   "pages": {
+    "docs/src/time_integration.md": {
+     "lines": [
+      79,
+      80,
+      220
+     ],
+     "n_lines": 309,
+     "sha256": "443cc2baf4872e6fa0da9972703e5d29f717fce8480bc5b057c9a69b297edef2"
+    }
+   },
+   "reachable_examples": [],
+   "record_commit": "bf8b8f74d37311527e0cd5a83a212543689bb077"
+  }
+ ],
+ "schema": "claims_r7/link_chain v1",
+ "what": "link-chain records (DESIGN_FAMILY_CLAIMS.md decision 7(i)) of the 23 in-domain claims of REACH_BASELINE.json, built by link_chain_r7.py build"
+}
