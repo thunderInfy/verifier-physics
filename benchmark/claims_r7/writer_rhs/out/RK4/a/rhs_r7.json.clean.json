@@ -1,0 +1,1300 @@
+{
+  "team": "founders",
+  "worker": "w0945",
+  "staged_at": "2026-12-08T21:10:07Z",
+  "repo_main": "6c51cb2ff428158c4c7d0218dc618dc25288645f",
+  "files": [
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/MANIFEST.json",
+      "sha256": "ae1c51c6b37ee9d865e328d58f5906120645e1ba5459ad3a1a2eecf5ebebc601"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/OUTPUT_SCHEMA.json",
+      "sha256": "7443333673fc485985693befe1b8702e9aecf6f34a504fda79f1bb0ff94afbfd"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/METHOD.txt",
+      "sha256": "2b0758db7097fd893f4a2391b7f4616c476e62a7c1d189217c58e23f93887179"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/changelog/assemble.jl",
+      "sha256": "7322ef073b804eaa150e297d7090006fe05128fd6b683cd0191f4f9763d0ae0e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/ext/XCALibrePETScExt.jl",
+      "sha256": "c4e9f1b856b616aa0d9def591db92ed4cf0592454021871a0ea0d43fe60a048f"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/ext/XCALibre_AMDExt.jl",
+      "sha256": "d9f592d3dd1f967f9809f6e7df99c28c6d7858eb7b07ba36007ff4430cef1508"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/ext/XCALibre_CUDAExt.jl",
+      "sha256": "94b5003079843d98e40e778f53e07b2d0b3337cfd83490a8a434524e1a803755"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/ext/XCALibre_oneAPIExt.jl",
+      "sha256": "4b76dcd276bc40f7d655e92263f1af2e26be7ea5d23d503b2177e72709c1a95f"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/XCALibre.jl",
+      "sha256": "8b3d4a48a098cb9b6e2915c3438480a957ed2487debc0ecab1b77d876e0da06e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/2_viscosity_models.jl",
+      "sha256": "c8063a50900ae438e76a970f588f76801c7b3921f69e3c1b14a3770a5d2d7d5b"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/ModelPhysics.jl",
+      "sha256": "f98974a88aa52e04794984921ecc5a2f13d3fc6865d5c688e2ca83776ca28a12"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/2_multiphase_sources.jl",
+      "sha256": "002e662b7dcaa9d54844152b570556f322aea57e0facef8b55582e5979c1474e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/2_solid_models.jl",
+      "sha256": "54f10752b1986b76c6964c40e62b5eee97656912bea2aae1badfdb8242736293"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/3_physics_API.jl",
+      "sha256": "2839b4171db643240b9b5e7d2ad95f271a72cb410dad99ac4c0c2565c2fefbcb"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/0_type_definition.jl",
+      "sha256": "385a13763f4c0775bbeb75f1236c8c73daadbddce44d6561ce2d299b5f848afc"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/2_fluid_models.jl",
+      "sha256": "94d85d5a71002fb899ec002da40bb31cf56bd686a07c9d099cb50d79c4c239f9"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/2_thermophysical_models.jl",
+      "sha256": "7bac544a9e0787db1a573e599a141f9d02c35df98208574de19a192fb3361f05"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/1_flow_types.jl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/0_convection_gradient.jl",
+      "sha256": "85d08e1cf9d3bbb363624715b204615c0045fff5859cf0aecba349c8e84a21e0"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Energy/energy_types.jl",
+      "sha256": "68fe253477813aef2dbe5a63fb89e7b128e6e8e39eef9cbfc61056761b98002c"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Energy/he_energy.jl",
+      "sha256": "499b8b86df7562af8648a4d5c14ebde2f7847a2b8956144fe72968c39bcec9fc"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Energy/Conduction.jl",
+      "sha256": "3ca7ce9974334e1fa1505dc39de7f5ca6282b1da1aeecfdca239c23c215afd15"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Energy/Energy.jl",
+      "sha256": "2b06b2b26bd675f9560c676bc2916a33fe4ff42e18919e915dc23ffcf757d569"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Energy/PropertyModels/Cryogenic_metal_properties.jl",
+      "sha256": "e3f1d3f69078abb4490eacc5fba9dbf655966d3629d590df60ba5da7a94bf492"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/RANS_kOmega.jl",
+      "sha256": "72d4fda9082d74182461ec15e86e68c099729b05749f83a642bff45b9818077d"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/RANS_laminar.jl",
+      "sha256": "216572172a11bfa82dfea7c69d6958b2ac1c6f295cd828fbe9ce7ba8f76a3110"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/LES_functions.jl",
+      "sha256": "6db8474c3641cb98edc63c8594f276ed87c57652553a387cbb340050a411a5dc"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/LES_filters.jl",
+      "sha256": "c2275554fd1a39ac1fb1804573590467ed0f22c86c991f5e2d53a1999f535e15"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/LES_KEquation.jl",
+      "sha256": "ba91a5ae16bafc3875feb346527608909ea7fe58470cb676c2f4b68910230c31"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/Turbulence.jl",
+      "sha256": "938b9ea1426e7f75b3764707693582d8fc8d9647838732fdae26b0edd6c50fcb"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/RANS_kOmegaSST.jl",
+      "sha256": "3046572ddeb64508b5994936f6c78853a15c785a4cbaf5c7b54a459792c04dc7"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/LES_Smagorinsky.jl",
+      "sha256": "a9cc4ef101930f98b140a971a62ae8472af73c46a94bae71ea2c8a5ab58026a6"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/LES_KEquation_dynamic.jl",
+      "sha256": "57e5e9aa7f95f632ea03f5d78894b25ca8f36b174e7cab617ab5fe7e160d7329"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/LES_filters_PREV.jl",
+      "sha256": "9954e23bbaa5081daa28f6efc57df1176202003bda4d0542282b7c2218e455dc"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/RANS_kOmegaLKE.jl",
+      "sha256": "bb1baaf7267c2539ddc48f72ce890d8fc8097cb3a7174c665874491dc8906346"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/RANS_functions.jl",
+      "sha256": "e7dcfcf90099af522e8696a2b7191fff731a533391d0c072f55d68abd2d6591c"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/LES_WALE.jl",
+      "sha256": "4c30626e27c44ad0a7032c7082c067925df3fef0ccf5d26caea5e0b9f4aec83c"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/RANS_tensor_algebra.jl",
+      "sha256": "62453b17dab2b1e60d4edd94a8b5499278a99a4f7b6bb217660855bec50de2f8"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/Turbulence/turbulence_types.jl",
+      "sha256": "f142fd4c7b792a00dd97e56fba58df2625e55d6c4c8e4c530f4ba089288e411e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/FluidProperties/FluidProperties.jl",
+      "sha256": "92441ef910dbf5e30ae1ec52db5c135b809600db960a42f6ed5b38480d8045cf"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/FluidProperties/surface_tension.jl",
+      "sha256": "685c26e2c79aad3078f47319c827abe1e39d3c0fb69d4d3673f92841fdb4d7e6"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/FluidProperties/HighFidelity_Closure.jl",
+      "sha256": "d82c095a9ea691befdfec716087ec5c42502f994044e34c876a61447bfdab651"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/FluidProperties/HelmholtzEnergy/HelmholtzFunctions.jl",
+      "sha256": "a369d0ce046dc516881ab50da852f30a658dcc3aa9d78e352667f66a1bb81aac"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/FluidProperties/HelmholtzEnergy/Helmholtz_H2.jl",
+      "sha256": "a4e79cb6d6d674c06b71651042611628507d73a934464c4663a69a41a84e0536"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/FluidProperties/HelmholtzEnergy/Helmholtz_N2.jl",
+      "sha256": "1dfef3ee6434fb077f94350526eb55d226022620ae6a13d0a7bca7fc3848fdc2"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/FluidProperties/Viscosity/high_fidelity_mu_N2.jl",
+      "sha256": "9c303ee59a2e8810a3b00bbe132a6666ce1d42d9c7a6c2194ba1d147177ccf92"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/FluidProperties/Viscosity/high_fidelity_mu_H2.jl",
+      "sha256": "6757c5884951f2d613dc8b78626c51455809d25301709e41f499b306870b4bc4"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/FluidProperties/ThermalConductivity/thermal_conductivity_N2.jl",
+      "sha256": "9dc6838e640b5c73c6ff0d27ef728b40836badad54d48eb56eeda39ffdd810f2"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelPhysics/FluidProperties/ThermalConductivity/thermal_conductivity_H2.jl",
+      "sha256": "7a241cbd56f98e75676a7a3ec130c71ef9eac250ca20ad32420d1b17cba3307b"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Multithread/spmvm.jl",
+      "sha256": "d9192ab38b6dd5b9a6435ba5fb4ece962bb535f33d5c7f34e37db9a75f3e7090"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Multithread/firsttouch.jl",
+      "sha256": "6f544fab540a00fb71cc111a9a64fd814b66d1ab60b32704cd095204b04685ce"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Multithread/xvector.jl",
+      "sha256": "32827c242c735967b4f173d77b62233a186a30e8ea99f6c0e2a48beaa337aa0b"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Multithread/Multithread.jl",
+      "sha256": "d6cc227041bd5e24d5d1f5bff455cfa3977358ef4abacf7fa134954e5444760a"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ReferenceFrames/ReferenceFrames_1_output_functions.jl",
+      "sha256": "6874346bb32ccd09709277f503de1422f13113bbdfd2509beb69195da485793c"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ReferenceFrames/ReferenceFrames.jl",
+      "sha256": "b0fcf4a846665c72a1347e1220043480ed91cc550adf626a51aedfd028176738"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ReferenceFrames/ReferenceFrames_1_zone_functions.jl",
+      "sha256": "effa5da9cb274bbceda9ce65b7c2cb0e965876ab12f1ebd304c37be9b9b4353e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ReferenceFrames/ReferenceFrames_0_type_definition.jl",
+      "sha256": "904db850edbb27e6e2d11ab49287613061713a4b3ce51d14c94fe38621873981"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/Mesh_2_reorder.jl",
+      "sha256": "6dff6ea3ff900c96ff50c81558da49e18efea4ef09d551fbd671c2551830f227"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/Mesh.jl",
+      "sha256": "7c1fdfeeece092f3b23dbbce129996114ee343d82ac25564bf41bf3fc56a83f3"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/Mesh_1_functions.jl",
+      "sha256": "0dcc0791b9e9f213a8593dca6d47a12c0e7ad96b784985924e921c27c07c9688"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/Mesh_0_types.jl",
+      "sha256": "7252c61ba2e5acf004ea7edaf019800907162ecda521a428c1b1c0c798c28737"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/BlockMesher2D/7_access_functions.jl",
+      "sha256": "5ba465f66dc08709dac159559cb4936f3eb6ba08fafa257e58c7b86c308045a3"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/BlockMesher2D/2_builder.jl",
+      "sha256": "574257294aee417629eca9739cee1d9082cad5ad19a9bcea5bb7b34b9624f601"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/BlockMesher2D/BlockMesher2D.jl",
+      "sha256": "9c5e5e45db1e57207f616de511c330adc987974e8dd6201ff66926084fda3cb9"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/BlockMesher2D/1_builder_types.jl",
+      "sha256": "640af6cc426b39f7c21849d30101dcf6e2497be539e4fd89af4e558097e7f856"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/BlockMesher2D/0_Mesh2_types_old.jl",
+      "sha256": "8a6e343c5d59085115902e167de2f788a84de9ad73de65db64145796182a5b87"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/BlockMesher2D/4_geometry.jl",
+      "sha256": "2c302815388d6aac84dea8c215a8a9c4a85383992045e129f2ce1087fbb10763"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/BlockMesher2D/6_generate.jl",
+      "sha256": "aea5af1c507539cf42946a13eb111b68f8ed3150236cfa9a5017913f5a062361"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/BlockMesher2D/5_elements.jl",
+      "sha256": "4b16aa83c1fef3d2c40d6d2dbdb73b3d3f0387bd7d50e86710369697a7bf6d35"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/BlockMesher2D/3_connectivity.jl",
+      "sha256": "5fd8e7bdb1736eabed2a84f6f79060f26cf71593af6332da7b5ffe1d38af878b"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/gmsh/meshmain.jl",
+      "sha256": "63feba26615f1ec1f93972312cf4c48e301e8c454c7284e656bb2ebbe26f29db"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/gmsh/readgmesh.jl",
+      "sha256": "a9bf5caa244026b439589fa26b27e86eef75b79e1e02d5675078020766d4376f"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/gmsh/Refined_2D/mesh_reader_gmsh.jl",
+      "sha256": "36d2baa2a78578f21645b342714443e4639f168ceec5173b26cca4de80a583be"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Mesh/gmsh/Refined_2D/mesh_reader.jl",
+      "sha256": "24f5f2b07a093f5263464f5acf233cfd3eb172d3a7f523eae19329efef78e39e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/Solve_1_api.jl",
+      "sha256": "c82281246ee4add208fc717efda38ef8f1d7910b45fcfca574922daec8af0da2"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/Solve_1_Krylov_solvers.jl",
+      "sha256": "e53ece64d3eb5551b5c52a3af9681dd7322009fb9b7bb5f4aba2c2e0ca455ba1"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/Solve.jl",
+      "sha256": "f3d2e085009705e6022763f6a9304fafe941ce4e4b4c388d0c6e70191a90312c"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/Solve_1_mixed_precision.jl",
+      "sha256": "0d54d9c01bce496f7c128726049d6f8209fdd2504a0d8ebd41acd156a4728e88"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/Solve_2_lagged_terms.jl",
+      "sha256": "5ab7272981017e770f7bc7a2760091b90269c992a229b4537881efb61f194179"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/Solve_3_preconditioner_table.jl",
+      "sha256": "cbb519e62c144a9ac776a27190e1a22828b62d3b4f04659a413b6d58c24add8f"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/Preconditioners/Preconditioners.jl",
+      "sha256": "449f882d5095574871ac0551ce2cd327afe6538d5612ea2aec8eb330290103c2"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/Preconditioners/preconditioners_2_functions.jl",
+      "sha256": "4782db91c121ea3b73318d0bcf4ca9eb32c5b211ffcaff7bc09341cfc097cb91"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/Preconditioners/preconditioners_1_DILU.jl",
+      "sha256": "f9b113187cf7225a977a7ed45f6831b0a0a06e7b98b2c463b3c346ef7d4adf8e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/Preconditioners/preconditioners_0_types.jl",
+      "sha256": "7661b2b2b97de849c0683f1c3c3df069f1bdb79e902bcea864f761d890d28b78"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/3_AMG_transfer.jl",
+      "sha256": "949c3e64630e1846a1c86a0a1adf3a23a87144881e701d40661209d7943435fe"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/7_AMG_matrix_free_hierarchy.jl",
+      "sha256": "a43765247bc2d67a82218ed61e224ae1cd2c8e62a22e9f813a89d055bce4c848"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/6b_AMG_bicgstab.jl",
+      "sha256": "0a84257aa0ce42c232fae49bc4109bfa17f0b1299f880077733f99e94f9443a6"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/10_AMG_validation.jl",
+      "sha256": "80d3d3c39a4df99bc72fe279adbd63c8c1f261c0c9f7f217d92c573e791bec33"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/AMG.jl",
+      "sha256": "3f1dc43969d6eec2203e2b4b233d4f5253eefedf28106d8137da2e536d96ccdf"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/4_AMG_smoothers.jl",
+      "sha256": "79a4cd6b1e75066e43d5c1f6548dd04b7514ccc5322c1257cd8d448600f58332"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/0_AMG_types.jl",
+      "sha256": "25a489e6182b3dcb7ea82d1686f53efdaab28620b39f339408418ac02dfba03c"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/5_AMG_cycle.jl",
+      "sha256": "5c32b10cb95cefe1efea23c2b269c2f276abd9c731aa9b0737e4fbdeada9c52e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/8_AMG_matrix_free_refresh.jl",
+      "sha256": "87927bdd7a434fe33578b5e7b82bf2b1e009c1b156a764813aa63714d786df88"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/9_AMG_update.jl",
+      "sha256": "d5ef8bd6e29b76cef96fef0e2f151450f11d469b93e24ec8b27c24dcce3acd6d"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/11_AMG_deprecated.jl",
+      "sha256": "011b57eb263c7368cc5dbf367a50637570e7ca6dff40e324f5b0f2bf9d10c334"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/2_AMG_coarsening.jl",
+      "sha256": "fc9b72c8f727efd562f9dfd6ddfca16203a4dd989d7e5a1e475eb94cd4f804ab"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/6_AMG_cg.jl",
+      "sha256": "e6c95eaf607f7d267c2cb86cdcbae99b63e3d5cd5dff8178dcb1a58190572c2f"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/AMG/1_AMG_setup.jl",
+      "sha256": "b83950a28a2e99b744fe4a6768130a6b3b542b5a14ae89045b627b93558c597b"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/Smoothers/Smoothers.jl",
+      "sha256": "be7fc02f68f4010a5d56245d17f4ba50ee9eb0b1cc56c6616f27b1fdb8ef06f4"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solve/Smoothers/Smoothers_jacobi.jl",
+      "sha256": "17dff4938d507ba80e0757d7b0e73a21521e8def14fe2ebab1c4c1431ea7d73f"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/Discretise_0_types.jl",
+      "sha256": "15a6a68ce463817e7b4674736fa7cae4be34752438e02bc48f9b75a1ac98456e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/Discretise.jl",
+      "sha256": "b64fa20a9345790abc8c4812538268f276df4601d0572af8d00640be59dbfae4"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/Discretise_1_schemes.jl",
+      "sha256": "9685f260d7f9d006f4282538b9a34adca12ef7080e916c9a7d13fedf90fd9b57"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/Discretise_3_boundary_conditions.jl",
+      "sha256": "33c3915b06c8b762eebda436261f5645740decc167894ec3febaddd082bb8af6"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/Discretise_2_generated_distretisation.jl",
+      "sha256": "0a720317908ab14b9a1135561e3eff3cda43a2231b64f9662d1909607318847e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/Discretise_5_apply_bcs.jl",
+      "sha256": "1e986019f1db690d1a8675300366ed620836eec3cda4ff7062dd5994f6934eef"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/Discretise_4_assign_boundaries.jl",
+      "sha256": "c98adbbb95bb8485f17d990640a0cff34feb76bc53251022bc4219808c7833b7"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/Discretise_6_time_levels.jl",
+      "sha256": "2e9d11d9924f9d38c11a13a7c22c6366149317fbdee3d6ee58c80c3a6a732719"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/robin_interpolation.jl",
+      "sha256": "be371d0e08854b86b9be7319deff6369e9f9a3c7dc7846b2dbc76da6e4784f04"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/rotating_wall.jl",
+      "sha256": "4ef6116055a5c01e8d7881f581c6fa0120064762b4f8ad2e01c871b28ce72321"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/dirichletFunction_interpolation.jl",
+      "sha256": "3ce91e602611f454a72ace9393d7e1ad3fa325554aeca0429cb870504bde4456"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/fixedHeatFlux.jl",
+      "sha256": "cc931eace53bae4b978d6ea1bf769f3ef342d43a222876272243a4e793dbd854"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/outlet.jl",
+      "sha256": "e248c2066f05218698ff288b5ca72882dfc08c7c9c24807ad1fe7f626687711f"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/slip.jl",
+      "sha256": "107527feb75b5826a026df2cd7d4147bf2ba3a37ed2547d83b5ec3fc6d0a90f7"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/periodic.jl",
+      "sha256": "f871923bc3712fe07b4471702deb64b53971f4b76d27a4c0c5c8cb85f195a114"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/empty_interpolation.jl",
+      "sha256": "6160290d4225c3fb686c37faa790adf1861821b2cc6143e223606de735dbe9b1"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/neumannFunction.jl",
+      "sha256": "006505e8104b17bdd0bdf908fe521e7409e4715108587cbad65e65572474ca62"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/symmetry.jl",
+      "sha256": "5900243e3f972ea403b0e477facf02a85980431e7e65cd16d8afd727bf3602ff"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/robin.jl",
+      "sha256": "d05330c960a76005f3835579f8d9d4660c6c3826bf8b9245fb64cd769b97fe48"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/periodic_interpolation.jl",
+      "sha256": "4c7210dcfbb962fa66cb1dff7837d85991d18c87581af694b7883e8f7944ca18"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/0_definition_macro.jl",
+      "sha256": "ad807873ea0be56151caaa0855e9aa5b61847eadfe1308bed8d26f2362ae87c5"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/fixedTemperature_interpolation.jl",
+      "sha256": "c0a0fcd650b7d64520618fc489d7df159b9d7cc0ae37f8b7f7e5f779d30295f9"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/1_boundary_interpolation.jl",
+      "sha256": "e4c07b62e86bbddd76e1a0fba477e96fb56863fc937b696935e3df7a0230ed0e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/symmetry_interpolation.jl",
+      "sha256": "8bef6bb9656587d55750b633298e83caf23ba36cd8e4e1c18e6fd01bc8697cf3"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/dirichlet.jl",
+      "sha256": "59327072648deac45cb442790c0faaeb8238a52762822d3e78d18d14c711f284"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/extrapolated.jl",
+      "sha256": "522869f09f16e24b4812e994d0b50a0979d31f97b6e68c82f76690f917fd4890"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/outlet_interpolation.jl",
+      "sha256": "5be3032169d3e23248606afb7996a0f0d980cacf3f9b5ce0f1e8c9492381f6c4"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/neumannFunction_interpolation.jl",
+      "sha256": "9a10d9f50418e4be9127b368a394b4c59b4773c9a31b7252a48bd8a674c7e548"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/slip_interpolation.jl",
+      "sha256": "457f22979be1bf6111551a11fd1d0d264cd3549498026cedfdba805d621f2a81"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/empty.jl",
+      "sha256": "65ce694bc6bb781cf96a66d812b6f652f23b99862a8014e102fbb24ccec45db3"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/wall.jl",
+      "sha256": "6d75909a32247667ef5a33aafdf5733752acf8d6d2d3d0ef71f61f256a94a691"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/fixedTemperature.jl",
+      "sha256": "36e0c08ae74e8a51a7c521652697cafef913e31ebd8ca8757052b82b8457cee8"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/wall_interpolation.jl",
+      "sha256": "31f241ed004c31d1b50cb410f5e95b311ea67f4d12fff5a0d1a087ddb4ebbf1a"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/fixedHeatFlux_interpolation.jl",
+      "sha256": "cf060052c412c5c7c20ffb875e15a9905022e078b9bac8a9c3b70e3d29f60cd1"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/rotating_wall_interpolation.jl",
+      "sha256": "11f481ea5784b215db5bd0d50031104de68532df9ebb35f51a723d92402d01c4"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/dirichletFunction.jl",
+      "sha256": "043b66617d83db5c6e79e81b534838a5d7607d04da96a3ebaac711d130a5d20f"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/neumann.jl",
+      "sha256": "51ac2796883c513257d78202770ce31de66c219755d6c62595d62da7a4cf2e6d"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/zerogradient_interpolation.jl",
+      "sha256": "62ef2345eaded7eb3082c684de31e381a833c821d937ad83f6576960dcd13cf8"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/zerogradient.jl",
+      "sha256": "662bc742d8dc0db9cd1e08c29a0271d547c885ce0642b4357085be87227dfe9d"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/neumann_interpolation.jl",
+      "sha256": "373edc9e9d9911f3b020eaf57c3be6553f3a653ebef65ac4ad5828d3afd4b11e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Discretise/boundary_conditions/dirichlet_interpolation.jl",
+      "sha256": "7fcc861f97bed76034a214fc5460870c615a22f3e8d13e4cd10a626d00531912"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Preprocess/setFields.jl",
+      "sha256": "797328941d08295a911728443ccfd3ef128160f214b82f4a87038f9f18ffd0f2"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Preprocess/Preprocess.jl",
+      "sha256": "ace71556c1d32c9f0e1ae85b392e9438d8276375a9ca1cf4e99cedba0014a6c2"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers.jl",
+      "sha256": "40c790055f1387e1deac3695a41963ed8e6238abe4ae403a63afef214b19507b"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_0_viscous_stress.jl",
+      "sha256": "52e75e3fbf8984a314f15110ae9b5af3c82fc590043d27732159c997c34247f9"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_1_SIMPLE.jl",
+      "sha256": "44696752c1dd49b4eb8d9da334fe8cdd1a0b772683298443728ad983a1f51fb4"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_4_Godunov.jl",
+      "sha256": "dd52b43334d06d240bea001a1ae06c1d7e9f6cdaad4502b47735b35a79cfb4f2"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_1_FilmModel.jl",
+      "sha256": "ec4a565623327682c88484813a2b36fdafb6bbde53cb914efd033a46bd45f85c"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_6_potential_flow.jl",
+      "sha256": "9d1221f99d1efc2d8ce3f4450c6171052be366af6927d2e31ed688cacc47618a"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_5_Multiphase.jl",
+      "sha256": "5811224af6d57c204ee068e55884c6203806bb9787189d8c0f4ba161efd33f44"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_1_CSIMPLE.jl",
+      "sha256": "675c7ad5d220b70e46d052972ea9061a85eef916c521542c18c44e09309c4f05"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_2_CPISO.jl",
+      "sha256": "bc24d1d8de2fadaec7f2d00680d998d93ff6be885784aa19ec769e415694b87a"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_1_SIMPLE-MRF.jl",
+      "sha256": "3837c08549c1508f6f3b38116a1ead2cea81505e8003b2b9be62e71a8f9bb013"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_2_PISO.jl",
+      "sha256": "1484fde041e75026b169573dfffbcf606200dd99b6d534577d2115ca8c83f5fd"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_3_solver_dispatch.jl",
+      "sha256": "a27e5ed7fee8c171f39d883ae0f8e10a2ac6a566ce52012639e76c912b7fad44"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_0_time_step.jl",
+      "sha256": "2e25523e98d3fea4e9687557151ffe2d61902205820875fa24d4e6588b3a6bfb"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_0_functions.jl",
+      "sha256": "b3ebc146676cd0f1868bdf8c2c6b7b24f40fd8bf2649aaf847c417c713b7ae47"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Solvers/Solvers_1_LAPLACE.jl",
+      "sha256": "7c08f9a95d07ba597648f25be4537df5a0ed5be655c89209e975844fadc2eabf"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Postprocess/Postprocess.jl",
+      "sha256": "bb219abf01f7633f8008c4a1bf10483cd3c38739181e7e340192a5d2936f0392"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Postprocess/Postprocess_0_field_average.jl",
+      "sha256": "c5ccfc33b441dd201320d40ac890c0875607e9bd70c339c66ab34dba698fe255"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Postprocess/Postprocess_3_Q-criterion.jl",
+      "sha256": "7a36b57dff3b9e96a8c102d34c3b4a7d983f4dbd91e0ce82ab43f8b2082aa2bd"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Postprocess/Postprocess_4_probe.jl",
+      "sha256": "117f6d492edbdb13ef4444dca196411905348b6dba373ca30098241920dee308"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Postprocess/Postprocess_2_reynolds_stress_tensor.jl",
+      "sha256": "8a8c01d7fdf4a9a74ed586511260686c3e0b65768677f52bd41a3078a0099b02"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Postprocess/Postprocess_functions.jl",
+      "sha256": "74394cccd4d9fcac273ccaa30b9c5c75a7742cdf928bb6f6df9b15b3ccdf177a"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Postprocess/Postprocess_1_field_rms.jl",
+      "sha256": "46b04424724c9e194ae8aa665d82944610c62cb43556dc1bd99ee0e46d611513"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/UNV3/UNV3.jl",
+      "sha256": "c69242e36c442e8d54c78da287774f2150782d09448c626eef421fae706f3011"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/UNV3/UNV3_check_connectivity.jl",
+      "sha256": "2f3c99bd1cbaaa9bd14b80fc0ca1a373daa212837fa84fb5b9db73a29c505739"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/UNV3/UNV3_0_types.jl",
+      "sha256": "839051834a7516e50835cc25e733edc280c320b3e5c0d28b765598da299f82ae"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/UNV3/UNV3_1_reader.jl",
+      "sha256": "d22941b6760f0b0c7ffc553ee7353eacd5771037e141f0893afb8ff79fc3bad3"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/UNV3/UNV3_2_builder.jl",
+      "sha256": "22e0bf6f3f08eb860232234374f23dcb171360d20dace8c5ba11e0b55674e4ee"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/prototype/demo_solver_mod.jl",
+      "sha256": "2ff22aafae713556c8459ef9482b4f8ce0145ca0bf8c03100c505fb6155fea0e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/prototype/parallelKernelLaunch.jl",
+      "sha256": "879a123a194eef533e94bac56ccf00de6a3e32b8b546633ffe8b64246bcff221"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/prototype/gradient_calculation.jl",
+      "sha256": "5d0d1e7b65fd812d32eeaa77d3848a1246634ff1ac6ceb298e53a25ea5cbb6b1"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/prototype/field_broadcast.jl",
+      "sha256": "09caff35aa262c54d423edf652cfb987f7b589cadc1a1f666b2895b5c026eb35"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/prototype/load_foam_mesh.jl",
+      "sha256": "9e401952c67812feb08d4b0842f5d9735c55bde15773c1efa9c1aae70aa6e2a9"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/prototype/case_run.jl",
+      "sha256": "ef909505ed963467ff1f944f9d51c26445b7eb16e5f497e29d395c29a1714d72"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/prototype/precompileTests.jl",
+      "sha256": "448ed4e475cb1b8fb5908f9dd0fb461780553e8aba8e02bcf65c8efc4a054994"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/prototype/nonorthogonal_correction.jl",
+      "sha256": "c6483eb1f8d7c974328fac1695ae4c927938137e6bfe22c0b717605ccfb143ed"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/prototype/new_BCs.jl",
+      "sha256": "73e893cf7f577089ca2434096a3438d44a8b89a4c22b48ad79248f228f14cfc8"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/prototype/gradient_calculation_vector.jl",
+      "sha256": "add131bb9c1e229418b02ff2a8971a0bc06c3c7931cff1411b3e38b88f2682ca"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/IOFormats/IOFormats.jl",
+      "sha256": "2d0fe2a60760333dd1562ec08a71476c1a258a21aae1ae178a885707b632c285"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/IOFormats/0_save_postprocessing.jl",
+      "sha256": "8055d73ca39177c6354f9781c9ffcb4585f2e4d423a753c3a5b757160adae650"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/IOFormats/VTK/VTK_types.jl",
+      "sha256": "773dca6835c524240a39f88ef1a71005b6b8081814c1ab72ed90c4d5b4245175"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/IOFormats/VTK/VTK_writer.jl",
+      "sha256": "47bdcdda7e23ac2bbe546f93c66eec7d5f8df0018e448d9790df5cfb9e5c3198"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/IOFormats/VTK/VTK_writer_3D.jl",
+      "sha256": "76b1f2bf40f2b6351570e752d99ddf68895ac2fbf89edaec55d389ddca1332ca"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/IOFormats/OpenFOAM/OpenFOAM_writer.jl",
+      "sha256": "0a62d7d0bde08a2b00760d28f88c70f8611b0ef3fa0049c885e12538587fdcc0"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/IOFormats/OpenFOAM/OpenFOAM_types.jl",
+      "sha256": "0168399c38e83d150bb175244bf8631b0011338e4ee9d7e827d5036145aa5249"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelFramework/ModelFramework_2_access_functions.jl",
+      "sha256": "7697ad871af5d296a6a562c2ba07bc90b18a31f05419a3238947db538d04b761"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelFramework/ModelFramework.jl",
+      "sha256": "f06522b7dfc773591f5dcd6bf5f8daeee2b9127cb3c9421fc6846e8785b4a711"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelFramework/ModelFramework_0_types.jl",
+      "sha256": "79e8326de0f852981660a2953d8b948d4dbde7dba5c3d6fd9a65d090ab5b01dc"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/ModelFramework/ModelFramework_1_operations.jl",
+      "sha256": "eb6ae1a16410ffb18f5edb5c69a4eaaf4dfbf18beeb56b48c14b05a7c5f3bc6f"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/UNV2/UNV2_2_geometry.jl",
+      "sha256": "e8dc5492b616bb3f9234ba3667ff6873d78b97a5c95376deef1fd17a68071c50"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/UNV2/UNV2_1_loader.jl",
+      "sha256": "ed59d144156eea06eb69e1fc21c90782015fd13789012f994c9375a09f2b23e5"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/UNV2/UNV2_3_builder.jl",
+      "sha256": "188a16eb58bca4b83188335bf54b26cfff03775bcb7834df07a962e46ea6f6c7"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/UNV2/UNV2_4_update_format.jl",
+      "sha256": "4d92e74f2685f490c8e6ff301d3ab172fa2bbe44c9e6dd67c2d48b0b4120d6ee"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/UNV2/UNV2_0_types.jl",
+      "sha256": "44fc8fc1eb56e6bbecb240b41dc3d0bd74a839abb01076cab4e45b8ac46dd214"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/UNV2/UNV2.jl",
+      "sha256": "8a802244b21cfd2d5810dbd536d28cb8a3394ced8214da7ed5ae2d5c16b112c4"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Distribute/Distribute_2_halo.jl",
+      "sha256": "78e34aaa624fd1112aceb94528c2d804a1ac269f35b67f1599f340376e926548"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Distribute/Distribute.jl",
+      "sha256": "5c2e2691db813ab4885075a6eaa7b3fe5c3a024228705bc31be157cbcefdf37f"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Distribute/Distribute_8_foam.jl",
+      "sha256": "ef9ad64ab768d0bb1a195a38edf7c6b90716efd1e74652c40a546c702e12703d"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Distribute/Distribute_5_mixed_precision.jl",
+      "sha256": "bc82931eb40492a48e4ec3b31a7fee8ba6704c9b5d6886808676f2a03599397b"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Distribute/Distribute_6_format.jl",
+      "sha256": "52a338665b6f20815b3073063c39a9a22bfecc2799c9148eda89efd59c976e45"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Distribute/Distribute_4_linalg.jl",
+      "sha256": "4ef1fcc24e4c33303e20042b519fb7b2b5000a6a04eda4fa917fd4516fa53f96"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Distribute/Distribute_5_solvers.jl",
+      "sha256": "5b7fe980412ffeedf591ff0b3b76ddccf954d1f44e0c32f95c24dc61f48f046f"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Distribute/Distribute_9_repartition.jl",
+      "sha256": "b8139bac1320d93f6310dcec28275c6a62eeac5ee2e9a3dd72aa5153e0995dc3"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Distribute/Distribute_1_partition.jl",
+      "sha256": "a47dc1ccc7199e8658e6f559b42b3ad8bbcb93a246b4cf575de49499c0fc2bbb"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Distribute/Distribute_0_types.jl",
+      "sha256": "afc2751756ff3f5d2c6c75cb589e17a67c4555cc7d83dcf148dc513fe0dc210c"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Distribute/Distribute_7_io.jl",
+      "sha256": "7c8d485e97a9d498d2158ce3d843017bfd6be00791f99fa6b09120094d667a64"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Distribute/Distribute_3_fields.jl",
+      "sha256": "f85cd7ec9d7bf0c4a8238abfd79a63db9eedbdc8f286eebb2a25ac495260be83"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/FoamMesh/FoamMesh_4_geometry.jl",
+      "sha256": "0b91f1a11f891cc19633c44993a3a9d32d3c8a9033f09d885a2d7004299b8d1f"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/FoamMesh/FoamMesh.jl",
+      "sha256": "e73c504094ac2b063179a1bb9943b7f8d4fa5d796f29cd7b80dff66ec0378cf0"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/FoamMesh/FoamMesh_0_types.jl",
+      "sha256": "691db98fedd3c13088f93f42add58bb6ead0472bbb268bf744a2653cb341aa1d"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/FoamMesh/FoamMesh_5_build.jl",
+      "sha256": "211c544a269872af5845fe3b6e95b342cd2d58f103564bd9b0783750ab70f423"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/FoamMesh/FoamMesh_3_generate.jl",
+      "sha256": "6e5f0fd4c8ca150e551e870e66201bb2222950224f4634112adaefd28fd71c11"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/FoamMesh/FoamMesh_1_read.jl",
+      "sha256": "b281da2b0c5a60ce34d2a9dc7d4160c01c8b64f3ef6b6b818cb747fba2045873"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/FoamMesh/FoamMesh_2_connect.jl",
+      "sha256": "6f89c08e6f56c576684193274a30b4800dd89b5f2bb300b54b23a15f891db075"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_0_types.jl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_0_gradient_mface_limiter.jl",
+      "sha256": "ebdd588a828423ecbf4a2e957000ae861d537c2a63042d4c6fdba8e19849557d"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_6_integrals.jl",
+      "sha256": "ca7b5e14c9cbde2280b8aec2880b5bc902487367385a20bb2bd1d58556d0640b"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_1_least_squares.jl",
+      "sha256": "ac445c60550fbe235b8c7cc6f44c981d43c25ba16b7ed6aeb3ade5a01f5e265c"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_0_gradient_venkat_limiter.jl",
+      "sha256": "95510482f96b4bf50a355d337e28dee6d3027c36f7e1823107516037546de3cc"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_0_laplacian.jl",
+      "sha256": "eb868d11ff855c656e3340eae4c628742b9944fa88f7e7ed1e0648c768de419b"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_5_surface_normal_gradient.jl",
+      "sha256": "d530f9fa9083f131c6f06eef1df4e0cdab5163016f55969cbf54cabf1f9cc5d1"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_4_wall_distance.jl",
+      "sha256": "5b0c0503ef5a6029e74fec9ffbe296636b0717f0fb1406032cf359dc697f693a"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_0_divergence.jl",
+      "sha256": "a1e812331bbc70357bdf2c2d11e2c3cca1cc11f8308bdf033cf2154821141561"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_3_orthogonality_correction.jl",
+      "sha256": "07e8e7a0609cbd8cfaa8e0b402522be2697084dfa571c760204066109162065e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_2_interpolation.jl",
+      "sha256": "6184a80f229f8b481f7d80c316eee0b87cc44711ea08d2091ec0fba3e5d79007"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_0_gradient_cell_limiter.jl",
+      "sha256": "123669f182e29325f074cf2e1a84ed0d541ec4b8148200f1f89624e8dd276591"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate.jl",
+      "sha256": "a52e413ff2495a56d56f0f454ab34cc879de7052c9b1d929962bbc1e62325061"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_0_gradient.jl",
+      "sha256": "4de7e2cba9104d5aaa9293487d6fd2d9388c705dc78e9310e536a118165bfd38"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_1_green_gauss.jl",
+      "sha256": "d4a24ecc7e7e09f47790c09f7f57ef6a3a93b031b16a254d9b8c828d56131c1d"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Calculate/Calculate_0_gradient_face_limiter.jl",
+      "sha256": "cb2b7ef0a958d58bbd6d0c409c77f2a6f98bf3701b30041aa649dde1e07b6d4e"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Simulate/Simulate.jl",
+      "sha256": "9f39034f58c501dca470f1f8409c69bf0d5d2b31f24233d133887499d4803723"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Simulate/Simulate_0_types.jl",
+      "sha256": "ef8e74cfe3943276f83d969fe94b87b0bd98945cc276cb72899350fcc1fb3f7b"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Fields/Fields.jl",
+      "sha256": "5a6ef0b118ad49240db07694aeff6febfa180d4fa213fb552c692210e2312ba2"
+    },
+    {
+      "from": "local:RK4",
+      "path": "/work/RK4/repo/src/Fields/Fields_0_types.jl",
+      "sha256": "f06e08c9f6f5767ccf56449817882dea128027066571a1d89e7f4f517b8a89a3"
+    }
+  ],
+  "output": "rhs_r7.json",
+  "save_as": "benchmark/claims_r7/writer_rhs/out/RK4/a/rhs_r7.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "1d711010-5d56-416c-b2a1-2372d1743aee",
+  "started": "2026-12-08T21:11:14Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0945/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0945/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "ec68f7e4154637f7de23411987b70cf4d7e0c3de34d2a6c4c76c4d5dd574ca80",
+  "prompt_sha256": "b1ec22c27f16778853979019233e939b78e86dfee6edd534f5bdf50a4a976ced",
+  "ended": "2026-12-08T21:12:29Z",
+  "session_ok": true,
+  "tool_calls": 14,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "w0945.jsonl",
+  "output_sha256": "29387eb0293fe27300de5d0646007bbd4062799fed00275dbc1dd85b0e59a624"
+}
