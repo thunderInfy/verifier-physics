@@ -1,0 +1,105 @@
+{
+ "adapter": {
+  "file": "adapter.jl",
+  "sha256": "d8e78d2363d9be7c6d3357cd23e60113617e107795ad3ce6c45f1c6269fcfd28",
+  "source": "# Round 6 adapter (Julia). Read CONTRACT.md first.\n#\n# Function string (FUNCTION.txt, verbatim): LSRK54CarpenterKennedy\n# Scheme string (SCHEME.txt, verbatim): LSRK54CarpenterKennedy\n# Step site (path:line of the code that executes one step): src/solvers/lsrk.jl:56 (step_u!(int, cache::LowStorageRungeKutta2NIncCache))\n# Call path, one line per hop from the function string to the step site, each with path:line:\n#   src/solvers/lsrk.jl:115  struct LSRK54CarpenterKennedy <: LowStorageRungeKutta2N\n#   src/solvers/lsrk.jl:117  tableau(::LSRK54CarpenterKennedy, RT) -> LowStorageRungeKutta2NTableau (exact rational literals)\n#   src/solvers/lsrk.jl:49   init_cache(prob, alg::LowStorageRungeKutta2N): du = zero(u0); cache(tableau(alg, eltype(du)), du)\n#   src/integrators.jl:189   init(prob, alg; dt) builds TimeStepperIntegrator (struct at src/integrators.jl:86)\n#   src/integrators.jl:417   __step! -> step_u!(integrator) (src/integrators.jl:449) -> step_u!(integrator, integrator.cache)\n#   src/solvers/lsrk.jl:56   step_u!(int, cache::LowStorageRungeKutta2NIncCache): the 5 stages of one step\n# Non-forced choices (each also in resolution.json \"choices\"):\n#   COEF_TYPE = Rational{BigInt}; SHAPE = (2,); p = nothing; tspan = (t0, t0) (not read by step_u!; no tstops);\n#   integrator built with its struct constructor instead of init (init's init_cache builds the tableau in eltype(u)),\n#   cache built as the code's init_cache does but with tableau(alg, COEF_TYPE);\n#   RHS wrapped in IncrementingODEFunction{true} with the code's incrementing form du .= α .* f .+ β .* du.\n\nusing ClimaTimeSteppers\nconst CTS = ClimaTimeSteppers\n\nconst CONTRACT = \"state\"\nconst SHAPE = (2,)\n\n# The code writes the LSRK54CarpenterKennedy coefficients as exact integer ratios (src/solvers/lsrk.jl:118-140).\nconst COEF_TYPE = Rational{BigInt}\n\nfunction _construction_failed(e)\n    nameof(typeof(e)) === :BudgetHit && rethrow(e)\n    msg = first(split(sprint(showerror, e), '\\n'))\n    open(io -> println(io, msg), \"adapter_construction_errors.txt\", \"a\")\n    error(\"AdapterConstructionFailed: \" * msg)\nend\n\nfunction step(t, y, h, f)\n    integ, cache = try\n        alg = CTS.LSRK54CarpenterKennedy()\n        # Calling convention required by LowStorageRungeKutta2N (src/problems.jl:64-67, src/solvers/lsrk.jl:64):\n        # f(du, u, p, t, α, β) computes du .= α .* f(u,p,t) .+ β .* du.\n        rhs = CTS.IncrementingODEFunction{true}(\n            (du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing),\n        )\n        t0, dt = promote(t, h)                 # as init does (src/integrators.jl:208)\n        T = typeof(t0)\n        u = copy(y)\n        prob = CTS.ODEProblem(rhs, u, (t0, t0), nothing)\n        # init_cache (src/solvers/lsrk.jl:49-52) with the tableau built in COEF_TYPE instead of eltype(du)\n        cache = CTS.LowStorageRungeKutta2NIncCache(CTS.tableau(alg, COEF_TYPE), zero(u))\n        sol = CTS.ODESolution(T[], typeof(u)[], prob, alg)\n        integ = CTS.TimeStepperIntegrator(\n            alg, u, nothing, t0, dt, dt, false,\n            CTS.SortedQueue{T}(T[], true), (),\n            CTS.SortedQueue{T}(T[], true), nothing,\n            0, -1, CTS.CallbackSet(()), false, cache, sol, 1,\n        )\n        (integ, cache)\n    catch e\n        _construction_failed(e)\n    end\n    CTS.step_u!(integ, cache)   # src/solvers/lsrk.jl:56, one step of size integ.dt == h\n    return integ.u\nend\n"
+ },
+ "inputs_manifest_sha256": "9f1055c865174d553f32ef74177f429b5b1b039622d1f9119b2ced189ce48ee0",
+ "resolution": {
+  "adapter_file": "adapter.jl",
+  "call_path": [
+   {
+    "line": 115,
+    "path": "src/solvers/lsrk.jl",
+    "what": "struct LSRK54CarpenterKennedy <: LowStorageRungeKutta2N (the type both strings name)"
+   },
+   {
+    "line": 117,
+    "path": "src/solvers/lsrk.jl",
+    "what": "tableau(::LSRK54CarpenterKennedy, RT): low-storage A/B/C coefficients as exact integer ratios converted to RT"
+   },
+   {
+    "line": 49,
+    "path": "src/solvers/lsrk.jl",
+    "what": "init_cache(prob, alg::LowStorageRungeKutta2N): LowStorageRungeKutta2NIncCache(tableau(alg, eltype(du)), du) with du = zero(u0)"
+   },
+   {
+    "line": 189,
+    "path": "src/integrators.jl",
+    "what": "init(prob, alg; dt) builds the TimeStepperIntegrator (struct at src/integrators.jl:86) with init_cache"
+   },
+   {
+    "line": 417,
+    "path": "src/integrators.jl",
+    "what": "__step! sets integrator.dt and calls step_u!(integrator)"
+   },
+   {
+    "line": 449,
+    "path": "src/integrators.jl",
+    "what": "step_u!(integrator) = step_u!(integrator, integrator.cache)"
+   },
+   {
+    "line": 56,
+    "path": "src/solvers/lsrk.jl",
+    "what": "step_u!(int, cache::LowStorageRungeKutta2NIncCache): runs the stages of one step, updating int.u in place"
+   }
+  ],
+  "choices": [
+   {
+    "cite": "src/solvers/lsrk.jl:56",
+    "value": "FUNCTION 'LSRK54CarpenterKennedy' and SCHEME 'LSRK54CarpenterKennedy' -> ClimaTimeSteppers.LSRK54CarpenterKennedy (src/solvers/lsrk.jl:115) with tableau at src/solvers/lsrk.jl:117; step site step_u!(int, ::LowStorageRungeKutta2NIncCache) at src/solvers/lsrk.jl:56",
+    "what": "resolution",
+    "why_not_forced": "Other members of the LowStorageRungeKutta2N family share the same step_u! (LSRK144NiegemannDiehlBusch src/solvers/lsrk.jl:151, LSRKEulerMethod src/solvers/lsrk.jl:216) and are not used; the LSRK cache is also used as the outer method of Multirate via update_inner! (src/solvers/lsrk.jl:73), which is not what the strings name."
+   },
+   {
+    "cite": "src/solvers/lsrk.jl:118",
+    "value": "Rational{BigInt}",
+    "what": "coefficient type",
+    "why_not_forced": "The code writes the coefficients as exact integer ratios converted to RT; init_cache would use eltype(du) (src/solvers/lsrk.jl:51), which fails for non-real state elements, so tableau(alg, Rational{BigInt}) is called directly."
+   },
+   {
+    "cite": "src/integrators.jl:236",
+    "value": "TimeStepperIntegrator built with its struct constructor (src/integrators.jl:86) and LowStorageRungeKutta2NIncCache(tableau(alg, COEF_TYPE), zero(u)) as in init_cache; step_u!(integ, cache) called directly instead of init + step!",
+    "what": "integrator construction",
+    "why_not_forced": "init calls init_cache, which builds the tableau in eltype(u0); building the same objects by hand is the only way to keep coefficients in COEF_TYPE. Calling step_u! directly avoids tstop-based dt clipping and callbacks; t and dt are promoted together as init does (src/integrators.jl:208)."
+   },
+   {
+    "cite": "src/problems.jl:67",
+    "value": "IncrementingODEFunction{true}((du,u,p,tau,alpha,beta) -> du .= alpha .* f(tau,u) .+ beta .* du)",
+    "what": "right-hand side wrapper",
+    "why_not_forced": "LowStorageRungeKutta2N requires the incrementing call form f(du,u,p,t,alpha,beta) defined as du .= alpha .* f(u,p,t) .+ beta .* du (src/problems.jl:67, used at src/solvers/lsrk.jl:64); the wrapper implements exactly that documented convention and nothing else; the package offers no converter from a plain f."
+   },
+   {
+    "cite": "src/solvers/lsrk.jl:65",
+    "value": "(2,)",
+    "what": "state shape",
+    "why_not_forced": "step_u! updates u with in-place broadcasting (u .+= ...), so the state must be a mutable array; a length-2 vector is a small choice."
+   },
+   {
+    "cite": null,
+    "value": "p = nothing",
+    "what": "parameters",
+    "why_not_forced": "p is only forwarded to the right-hand side, which ignores it."
+   },
+   {
+    "cite": "src/solvers/lsrk.jl:59",
+    "value": "tspan = (t0, t0); no tstops, dtchangeable = false, tdir = 1",
+    "what": "time span / end time",
+    "why_not_forced": "step_u! reads only int.u, int.p, int.t, int.dt and int.sol.prob.f; prob.tspan and tstops are never read on the path used, so nothing can clip dt."
+   }
+  ],
+  "contract": "state",
+  "function": "LSRK54CarpenterKennedy",
+  "language": "julia",
+  "no_adapter_reason": null,
+  "notes": "One call returns integ.u, the new state after step_u! updated a copy of y in place. Coefficients are multiplied with h inside the code (t + C[stage]*dt, dt*B[stage]); with Float64 h this promotes to BigFloat inside the code and the result is stored back in the state's element type by u .+=. The RHS wrapper contains the scale-and-add of the code's incrementing ODE-function convention (src/problems.jl:67), which LowStorageRungeKutta2N requires.",
+  "reason": null,
+  "schema": "adapters_r5/resolution v1",
+  "status": "RESOLVED",
+  "step_site": {
+   "line": 56,
+   "path": "src/solvers/lsrk.jl"
+  }
+ },
+ "schema": "adapters_r5/output v1"
+}
