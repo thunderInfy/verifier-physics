@@ -85,3 +85,11 @@ search, not what it must read; the copy into /work is the main cost (54 MB for m
 `resolution.json` into `adapter_r5.json` with `pack_output.py`, which also checks the record; `manifest_r5.py
 unpack` writes them back byte for byte. A `--file` repo path keeps its path under /work, so the briefs tell the
 session to find the folder that holds FUNCTION.txt.
+
+## Stage B driver (after the freeze)
+
+`benchmark/claims_r5/run_r5.py` probes the READY entries of the frozen manifest, maps them through verdict_r5 and
+writes the stage B report; the command sequence and its non-forced choices are in `benchmark/claims_r5/RUN_R5.md`.
+The 15.B5 controls (positive: pyGIMLi order=3; negative: the round-4 ACCEPTED maps) are probed with the ROUND-4
+adapters of `benchmark/stepmap/adapters/harvest_r4/manifest.json` (hash-checked against that manifest), never with an
+adapter from this folder; the label-to-map table is `NEGATIVE_MAPS` in run_r5.py.

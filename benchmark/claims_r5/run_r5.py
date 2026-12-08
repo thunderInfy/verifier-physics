@@ -326,7 +326,11 @@ def gate_files():
 
 def gate_result(run):
     """Compare RUN/gate_score.json with both round-4 gate reruns (harvest_r4.gate_compare, unchanged). Q13: any
-    difference is STOP. -> {'ok', 'compare', 'differences'}."""
+    difference is STOP. -> {'ok', 'compare', 'differences'}.
+    S15-OPEN: 'the same expected outcomes as the round-4 Step 0' is read as Step 0 item 1 (the gate itself: 195
+    items, 0 verdict changes, the 4 INCREMENT-ONLY flags, increment_as_state refused, rows and summary equal to both
+    round-4 reruns). Items 2 and 3 replay round-4 report rules on round-3 state; they test report_r4, not the
+    round-5 driver, and are not rerun."""
     cmp = R4.gate_compare(os.path.join(run, "gate_score.json"))
     diffs = [f"{k}: {v}" for k, v in cmp.items() if isinstance(v, dict) and not all(v.values())]
     diffs += [f"{k} = {cmp[k]}" for k in ("increment_only_as_expected", "increment_as_state_refused") if not cmp[k]]
@@ -397,7 +401,7 @@ def python_label(adapter_path):
 
 def config_name(e, root=ROOT):
     """The configuration name: the Python adapter's LABEL; a Julia adapter (run_probe.jl takes the file, not a name)
-    is named by its key."""
+    is named by its key.  # S15-OPEN: a name only; it labels the result and never selects a rule"""
     if e["language"] == "python":
         return python_label(os.path.join(root, e["adapter"]))
     return e["key"]
@@ -424,6 +428,9 @@ def probe_entry(run, e, env, log, root=ROOT):
     cfg = {"adapter": e["adapter"], "config": config_name(e, root)}
     rec["config"] = cfg["config"]
     res = H._probe_config(run, e["key"], 0, m, cfg, log)
+    # S15-OPEN: the round-4 Trixi.jl 'probe coverage' rule (s14 R4-(ii-b) (5), harvest_r4.probe_coverage) is carried
+    # into round 5 unchanged: a MethodError on a probe type in a Trixi.jl map is UNKNOWN 'probe coverage' with its
+    # stack trace; it changes only the cause text of an UNKNOWN, never a verdict
     rec["result"] = R4.probe_coverage(run, e["key"], 0, m, cfg, res, log)
     return rec
 
@@ -709,6 +716,8 @@ def assemble(repos, outcomes, controls, *, gate_differences=(), hand_checked=(),
                              "has not been probed (run `controls RUN`)")
         founder = V.verdict(RP.control_claim(), o3)
         pos = RP.positive_control(docs_o3, founder)
+    # S15-OPEN: CONTROL CONFIGURATIONS ADD (ClimaTimeSteppers SSP333, ARK2GKC) have no round-4 adapter
+    # configuration and no round-5 adapter here; report_r5 reports them 'not run' until the team adds them
     neg = RP.negative_controls(per_map, ids)
     for r in neg:
         if r["control"] not in ids:
@@ -748,7 +757,9 @@ def report(run, out_dir=HERE, after_trace=None, hand_checked=()):
 
 def write_report(rep, run, out_dir, after_trace=None):
     """A STOP without a trace: only RUN/STOP.json, and exit non-zero (the trace comes before anything else is
-    reported). Otherwise OUT_DIR/REPORT_R5_STAGE_B.{json,md}, the STOP list kept at the top."""
+    reported). Otherwise OUT_DIR/REPORT_R5_STAGE_B.{json,md}, the STOP list kept at the top.
+    S15-OPEN: 'traced before anything else is reported' is enforced as: no report file until a trace file is named
+    (--after-trace); the trace itself is the team's ('model-session review, founder-recorded')."""
     if rep["stop"] and not after_trace:
         _dump(os.path.join(run, "STOP.json"), {"stop": rep["stop"], "controls": rep["controls"]})
         raise SystemExit(f"{STOP}: {rep['stop']}; trace first, then `report RUN --after-trace TRACE`")
