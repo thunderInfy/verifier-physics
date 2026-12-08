@@ -135,6 +135,28 @@ def test_population_is_reach_baselines(doc):
         hashlib.sha256((C6 / "REACH_BASELINE.json").read_bytes()).hexdigest()
 
 
+def test_prereg_entry_pins_the_current_files():
+    """The 2026-12-08 probe-ran entry of PREREG_R6_SAMPLE.md pins m3p_r5.py, M3P_R5.json and the files item 4 reads."""
+    text = (C6 / "PREREG_R6_SAMPLE.md").read_text()
+    entry = text.split("addition: probe-ran measures and the M3 gate", 1)[1]
+    for p in (C6 / "m3p_r5.py", C6 / "M3P_R5.json", C6 / "REACH_BASELINE.json",
+              ROOT / "benchmark/adapters_r6/REPLAY_R5.json", ROOT / "benchmark/adapters_r6/SMOKE_R5_FROZEN.json",
+              ROOT / "benchmark/adapters_r6/INPUTS_R6.json"):
+        assert hashlib.sha256(p.read_bytes()).hexdigest() in entry, p.name
+    assert "**3 of 23**" in entry
+
+
+def test_no_json_string_ends_in_a_zero_path_segment(doc):
+    """tests/test_division_by_zero.py parses every JSON string; a path ending in '/0' reads as a division by 0."""
+    def strings(x):
+        if isinstance(x, str):
+            yield x
+        elif isinstance(x, (dict, list)):
+            for v in (x.values() if isinstance(x, dict) else x):
+                yield from strings(v)
+    assert not [s for s in strings(doc) if s.endswith("/0")]
+
+
 def test_traces_agree(doc):
     assert len(doc["traces"]) == 6 and all(f["agrees"] for f in doc["traces"].values())
     for k, f in doc["traces"].items():

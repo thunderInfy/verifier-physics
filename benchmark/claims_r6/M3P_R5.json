@@ -436,8 +436,9 @@
  "traces": {
   "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315": {
    "agrees": true,
+   "config_index": 0,
    "construction_log": "MethodError: no method matching LinearForm(::Int64)",
-   "dir": "benchmark/claims_r5/runs/stage_b_20261208/w/ba02865e52c1b5f4/0",
+   "dir": "benchmark/claims_r5/runs/stage_b_20261208/w/ba02865e52c1b5f4",
    "first_error": "ErrorException: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)",
    "pair_status": [
     "error"
@@ -448,8 +449,9 @@
   },
   "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0": {
    "agrees": true,
+   "config_index": 0,
    "construction_log": "MethodError: no method matching LinearForm(::Int64)",
-   "dir": "benchmark/claims_r5/runs/stage_b_20261208/w/5d71d4d7580440a6/0",
+   "dir": "benchmark/claims_r5/runs/stage_b_20261208/w/5d71d4d7580440a6",
    "first_error": "ErrorException: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)",
    "pair_status": [
     "error"
@@ -460,8 +462,9 @@
   },
   "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030": {
    "agrees": true,
+   "config_index": 0,
    "construction_log": "MethodError: no method matching LinearForm(::Int64)",
-   "dir": "benchmark/claims_r5/runs/stage_b_20261208/w/953ca61213f5ccf1/0",
+   "dir": "benchmark/claims_r5/runs/stage_b_20261208/w/953ca61213f5ccf1",
    "first_error": "ErrorException: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)",
    "pair_status": [
     "error"
@@ -472,8 +475,9 @@
   },
   "CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70": {
    "agrees": true,
+   "config_index": 0,
    "construction_log": null,
-   "dir": "benchmark/claims_r5/runs/stage_b_20261208/w/8918d643b47ee9c3/0",
+   "dir": "benchmark/claims_r5/runs/stage_b_20261208/w/8918d643b47ee9c3",
    "first_error": null,
    "pair_status": [
     "ok",
@@ -486,8 +490,9 @@
   },
   "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad": {
    "agrees": true,
+   "config_index": 0,
    "construction_log": null,
-   "dir": "benchmark/claims_r5/runs/stage_b_20261208/w/e2c4b51dbbe97e51/0",
+   "dir": "benchmark/claims_r5/runs/stage_b_20261208/w/e2c4b51dbbe97e51",
    "first_error": null,
    "pair_status": [
     "ok",
@@ -500,8 +505,9 @@
   },
   "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883": {
    "agrees": true,
+   "config_index": 0,
    "construction_log": null,
-   "dir": "benchmark/claims_r5/runs/stage_b_20261208/w/fbc6f1c5f3f0bd53/0",
+   "dir": "benchmark/claims_r5/runs/stage_b_20261208/w/fbc6f1c5f3f0bd53",
    "first_error": null,
    "pair_status": [
     "ok",

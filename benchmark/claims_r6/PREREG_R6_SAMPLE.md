@@ -160,7 +160,7 @@ though, so a later rerun can return a different list; the hash pins the list thi
      outcome came from a probe that ran. "The probe ran" is read from the stage B record of the claim's key: its
      `status` and, for a READY record, `result.verdict` and `result.cause`, looked up in the closed cause table
      `CAUSE_TABLE` of `benchmark/claims_r6/m3p_r5.py` (sha256
-     `caa5721ce7f251851257d1cd7b80dd84300e70ab79fd0414785c93760ff739a2`). Each row maps one cause class to probe
+     `3965a1f61dd9cb9b51a082f7825a14580698db4e53a8bff1397e3153026d059a`). Each row maps one cause class to probe
      ran yes or no with a one-line reason. ACCEPTED is yes; 'adapter construction failed' is NO; a probe that
      started and then crashed ('crash') or timed out ('timeout') is yes, each on its own row; the statuses
      `outcome_of` counts as reached without a probe (no fixed-dt entry, UNKNOWN (adapter), NOT RUN (environment),
@@ -177,7 +177,7 @@ though, so a later rerun can return a different list; the hash pins the list thi
      - M3 >= 10 of 23, with reached as `run_r5.outcome_of` gives it (as preregistered; 10 is REACH_BASELINE's
        would-be-reached count, the figure the reach build's README sets for measured M3); and
      - M3p >= round 5's M3p, which is **3 of 23** (`benchmark/claims_r6/M3P_R5.json`, sha256
-       `038f16e97fa40b6aebcf4c56819d391748cf9445728606bb62d8be60bed6dabf`: ClimaTimeSteppers #79, #80, #81, the
+       `48b9c7a650585bcaf63dcc64e4c15e8a4211a6892ca6a9623cbf3d5be08d777b`: ClimaTimeSteppers #79, #80, #81, the
        three ACCEPTED claims. The other four claims reached in round 5, #0, #1, #45 and #82, ended 'adapter
        construction failed' on three keys).
 

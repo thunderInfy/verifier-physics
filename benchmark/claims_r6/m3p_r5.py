@@ -148,7 +148,9 @@ def trace_facts(run, key):
     and the template's construction log (first line)."""
     w = work_dir(run, key)
     tp = os.path.join(w, "trace.jsonl")
-    out = {"dir": _rel(w), "trace": os.path.exists(tp)}
+    # the key's directory and the configuration index apart: a path ending in '/0' parses as a division by zero
+    # (tests/test_division_by_zero.py reads every JSON string)
+    out = {"dir": _rel(os.path.dirname(w)), "config_index": int(os.path.basename(w)), "trace": os.path.exists(tp)}
     if out["trace"]:
         tr = json.loads(open(tp, encoding="utf-8").readline())["trace"]
         pairs = tr.get("pairs", [])
@@ -231,9 +233,11 @@ def build(state, baseline, run=RUN):
         "records": by_key,
         "traces": traces,
         "inputs": {_rel(p): _sha(p) for p in sorted([STATE, BASELINE, os.path.join(R5, "run_r5.py")]
-                                                    + [os.path.join(ROOT, f["dir"], n_) for f in traces.values()
+                                                    + [os.path.join(ROOT, f["dir"], str(f["config_index"]), n_)
+                                                       for f in traces.values()
                                                        for n_ in ("trace.jsonl", CONSTRUCTION_LOG)
-                                                       if os.path.exists(os.path.join(ROOT, f["dir"], n_))])},
+                                                       if os.path.exists(os.path.join(ROOT, f["dir"],
+                                                                                      str(f["config_index"]), n_))])},
     }
 
 
