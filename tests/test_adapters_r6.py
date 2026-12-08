@@ -308,3 +308,218 @@ def test_julia_fixture_old_fails_typed_new_passes(tmp_path):
     assert "no method matching LinearForm(::Int64)" in old["result"]["traceback"]
     new = S6.smoke(str(FX / "new_pattern.jl"), str(tmp_path / "new.json"), fixture=True, work=str(tmp_path / "wn"))
     assert new["result"]["status"] == "pass" and new["typed"]["probe_stopped"] is False
+
+
+# ------------------------------------------------------------------------------------------------ post (round 6 smoke)
+# No test below needs Julia or a network: the smoke and observation calls are stand-ins.
+
+LSRK_SRC = """using ClimaTimeSteppers
+const CTS = ClimaTimeSteppers
+const COEF_TYPE = Rational{BigInt}
+function step(t, y, h, f)
+    rhs = CTS.IncrementingODEFunction{true}(
+        (du, uu, p, s, a, b) -> (du .= a .* f(s, uu) .+ b .* du; nothing),
+    )
+    return y
+end
+"""
+EXPLICIT_SRC = """function step(t, y, h, f)
+    T_exp! = (du, u, p, tt) -> (du .= f(tt, u); nothing)
+    return y
+end
+"""
+
+
+def _packed(src, man_sha="m" * 64, file="adapter.jl"):
+    return {"schema": "adapters_r5/output v1", "inputs_manifest_sha256": man_sha,
+            "resolution": {"adapter_file": file, "status": "RESOLVED"},
+            "adapter": {"file": file, "source": src, "sha256": hashlib.sha256(src.encode()).hexdigest()}}
+
+
+def test_verify_record_accepts_a_sound_record():
+    assert Q6.verify_record(_packed(LSRK_SRC), "m" * 64) == []
+
+
+@pytest.mark.parametrize("break_it,why", [
+    (lambda d: d["adapter"].update(sha256="0" * 64), "adapter sha256"),
+    (lambda d: d.update(inputs_manifest_sha256="n" * 64), "inputs_manifest_sha256"),
+    (lambda d: d.update(schema="adapters_r6/output v9"), "schema"),
+    (lambda d: d["adapter"].update(source=d["adapter"]["source"] + "#"), "adapter sha256"),
+    (lambda d: d["adapter"].update(file="adapter.py"), "adapter file"),
+], ids=["bad sha", "wrong manifest sha", "wrong schema", "edited source", "file not the resolution's"])
+def test_verify_record_rejects(break_it, why):
+    d = _packed(LSRK_SRC)
+    break_it(d)
+    bad = Q6.verify_record(d, "m" * 64)
+    assert bad and any(why in b for b in bad), bad
+
+
+def _one_key(tmp_path, src, function="LSRK54CarpenterKennedy", record_sha="m" * 64):
+    folder = "o__r__" + function + "__x__0123456789"
+    kd = tmp_path / "adapters" / folder
+    kd.mkdir(parents=True)
+    (kd / "adapter_r6.json").write_text(json.dumps(_packed(src)))
+    return {"folder": folder, "r6_key": f"o/r|{function}|x", "repo": "o/r", "function": function, "scheme": "x",
+            "claims": ["o/r#0"], "r5_key": "o__r__k", "inputs_manifest_sha256": record_sha}
+
+
+def _never(*a, **k):
+    raise AssertionError("must not run")
+
+
+def _quiet(m):
+    pass
+
+
+@pytest.mark.parametrize("record_sha,src_edit,why", [
+    ("z" * 64, None, "inputs_manifest_sha256"),
+    ("m" * 64, "sha", "adapter sha256"),
+    ("m" * 64, "schema", "schema"),
+], ids=["wrong manifest sha", "bad sha", "wrong schema"])
+def test_post_refuses_a_bad_record_before_any_smoke_call(tmp_path, record_sha, src_edit, why):
+    k = _one_key(tmp_path, LSRK_SRC, record_sha=record_sha)
+    p = tmp_path / "adapters" / k["folder"] / "adapter_r6.json"
+    d = json.loads(p.read_text())
+    if src_edit == "sha":
+        d["adapter"]["sha256"] = "0" * 64
+    elif src_edit == "schema":
+        d["schema"] = "x"
+    p.write_text(json.dumps(d))
+    with pytest.raises(SystemExit, match=why):
+        Q6.post({"keys": [k]}, adapters=tmp_path / "adapters", smoke=_never, ab=_never, builder=_never, log=_quiet)
+    assert not (p.parent / "adapter.jl").exists()
+
+
+def _fake_smoke(status, failed_call=None, tb=None):
+    def run(adapter, out, repo, work):
+        lg = {"result": {"status": status, "failed_call": failed_call, "traceback": tb},
+              "float": {"result": {"status": "fail" if failed_call == "float" else "pass"}, "wall_s": 1.0},
+              "typed": {"status": "pass" if status == "pass" else "fail", "construction_logged": failed_call == "typed",
+                        "probe_stopped": False, "wall_s": 1.0}}
+        Path(out).write_text(json.dumps(lg))
+        return lg
+    return run
+
+
+def _ab(ok, mismatches=()):
+    def run(adapter, alg, work, repo):
+        return {"ok": ok, "observed": True, "stages": 2, "step_calls": 1, "coef_type": "Rational{BigInt}",
+                "pairs": [[{"alpha": "1", "beta": "0//1"}, {"alpha": "1", "beta": "1//2"}]],
+                "expected": [{"alpha": "1", "beta": "0//1"}, {"alpha": "1", "beta": "-1//2"}],
+                "mismatches": [{"step_call": 1, "stage": s} for s in mismatches],
+                "reason": None if ok else "observed (alpha, beta) differ"}
+    return run
+
+
+def _builder(seen):
+    def build(key, tb):
+        seen["tb"] = tb
+        return {"inputs": "/tmp/r6_rewrite_inputs/" + key["folder"], "inputs_manifest_sha256": "a" * 64,
+                "traceback_sha256": hashlib.sha256(tb.encode()).hexdigest(),
+                "spawn": Q6.spawn_line(key["folder"], Path("/tmp/r6_rewrite_inputs"), rewrite=True)}
+    return build
+
+
+def test_post_unpacks_smokes_and_passes(tmp_path):
+    k = _one_key(tmp_path, LSRK_SRC)
+    doc = Q6.post({"keys": [k]}, adapters=tmp_path / "adapters", smoke=_fake_smoke("pass"), ab=_ab(True),
+                  builder=_never, log=_quiet)
+    r = doc["rows"][0]
+    kd = tmp_path / "adapters" / k["folder"]
+    assert (kd / "adapter.jl").read_text() == LSRK_SRC
+    assert json.loads((kd / "resolution.json").read_text())["adapter_file"] == "adapter.jl"
+    assert r["overall"] == "PASS" and r["fail_reasons"] == [] and doc["failed"] == []
+    assert r["checks"]["wrapper_text"]["match"] and r["checks"]["alpha_beta_static"]["ok"]
+    assert r["checks"]["alpha_beta"]["provenance"] == "observed"
+    assert Q6.rewrite_script(doc, Path("/tmp/r6_rewrite_inputs"), check=False) is None
+    # a rerun verifies the unpacked files and reads the logs; nothing runs again
+    doc2 = Q6.post({"keys": [k]}, adapters=tmp_path / "adapters", smoke=_never, ab=_never, builder=_never,
+                   log=_quiet)
+    assert doc2["rows"][0]["overall"] == "PASS"
+
+
+def test_post_typed_failure_gets_a_rewrite_from_the_traceback_only(tmp_path):
+    k = _one_key(tmp_path, LSRK_SRC)
+    seen = {}
+    doc = Q6.post({"keys": [k]}, adapters=tmp_path / "adapters",
+                  smoke=_fake_smoke("fail", "typed", "AdapterConstructionFailed: boom\nStacktrace:\n [1] x"),
+                  ab=_never, builder=_builder(seen), log=_quiet)
+    r = doc["rows"][0]
+    assert r["overall"] == "FAIL" and r["fail_reasons"] == ["typed"] and r["failed_call"] == "typed"
+    assert r["first_error"] == "AdapterConstructionFailed: boom"
+    assert seen["tb"].startswith("AdapterConstructionFailed: boom") and "uu" not in seen["tb"]
+    assert r["checks"]["alpha_beta"]["ok"] is None and r["rewrite"]["inputs_manifest_sha256"] == "a" * 64
+
+
+def test_post_alpha_beta_mismatch_fails_and_the_traceback_has_no_adapter_text(tmp_path):
+    k = _one_key(tmp_path, LSRK_SRC)
+    seen = {}
+    doc = Q6.post({"keys": [k]}, adapters=tmp_path / "adapters", smoke=_fake_smoke("pass"), ab=_ab(False, [2]),
+                  builder=_builder(seen), log=_quiet)
+    r = doc["rows"][0]
+    assert r["overall"] == "FAIL" and r["fail_reasons"] == ["alpha-beta"]
+    assert "stages [2]" in seen["tb"] and "uu" not in seen["tb"] and "1//2" not in seen["tb"]
+    md = Q6.render_smoke_md(doc, "0" * 64)
+    assert "| key | claims | Float64 call | typed call | wrapper-text | alpha-beta | overall | first error |" in md
+    text = Q6.rewrite_script(doc, Path("/tmp/r6_rewrite_inputs"), check=False)
+    assert text.count("office spawn") == 1
+
+
+@pytest.mark.parametrize("lam,text_ok,static_ok", [
+    ("(du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing)", True, True),
+    ("(x, y, q, s, a, b) -> (x .= a .* f(s, y) .+ b .* x; nothing)", True, True),
+    ("(du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du .* 2; nothing)", False, False),
+    ("(du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ (-1//2) .* du; nothing)", False, False),
+    ("(du, u, p, τ, α, β) -> (β = 0; du .= α .* f(τ, u) .+ β .* du; nothing)", False, False),
+    ("(du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .- β .* du; nothing)", False, True),
+    ("(du, u, p, τ, α, β) -> (du .= ((α, β) -> α .* f(τ, u) .+ β .* du)(α, β); nothing)", False, False),
+], ids=["canonical", "renamed", "extra arithmetic", "hard-coded beta", "beta reassigned", "minus", "shadowed"])
+def test_wrapper_text_and_static_checks(lam, text_ok, static_ok):
+    src = "rhs = CTS.IncrementingODEFunction{true}(\n    " + lam + ",\n)\n"
+    w = Q6.wrapper_text_check(src)
+    s = Q6.static_ab_check(src)
+    assert w["match"] is text_ok and s["ok"] is static_ok, (w, s)
+    assert w["strict_match"] is False and w["trailing_comma_dropped"]   # the strict reading keeps the comma
+
+
+def test_wrapper_check_needs_exactly_one_wrapper():
+    one = "CTS.IncrementingODEFunction{true}((du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing))"
+    assert Q6.wrapper_text_check(one)["match"] and Q6.wrapper_text_check(one)["strict_match"]
+    assert not Q6.wrapper_text_check(one + "\n" + one)["match"]
+    assert not Q6.wrapper_text_check("rhs = f")["match"]
+    assert not Q6.static_ab_check("rhs = f")["ok"]
+
+
+def test_texp_check():
+    assert Q6.texp_text_check(EXPLICIT_SRC)["match"]
+    assert not Q6.texp_text_check(EXPLICIT_SRC.replace("f(tt, u)", "2 .* f(tt, u)"))["match"]
+    assert not Q6.texp_text_check("x = 1")["match"]
+
+
+def test_wrapper_canon_is_the_addendums_text():
+    text = (ROOT / "benchmark/claims_r6/PREREG_R6_SAMPLE.md").read_text()
+    entry = text.split("addition: LSRK wrapper convention", 1)[1]
+    assert "`" + Q6.WRAPPER_CANON + "`" in entry
+    assert "(1, A[stage])" in entry and "#0, #1, #45, #82" in entry
+
+
+def test_rewrite_script_format_on_a_synthetic_failure():
+    rows = [{"key": "o__r__F__x__0123456789", "overall": "FAIL", "rewrite": {"inputs_manifest_sha256": "a" * 64}},
+            {"key": "o__r__G__y__9876543210", "overall": "PASS"}]
+    text = Q6.rewrite_script({"rows": rows}, Path("/tmp/r6_rewrite_inputs"), check=False)
+    lines = text.splitlines()
+    assert lines[0] == "#!/bin/sh" and "set -e" in lines
+    assert [x for x in lines if x.startswith("office spawn")] == [
+        "office spawn --clean --title 'R6 adapter o__r__F__x__0123456789 (rewrite)' --task-file "
+        "benchmark/adapters_r6/REWRITE_BRIEF_R6.md --file /tmp/r6_rewrite_inputs/o__r__F__x__0123456789 --output "
+        "adapter_r6.json --save-as benchmark/adapters_r6/adapters/o__r__F__x__0123456789/adapter_r6_rewrite.json"]
+    assert Q6.REWRITE_OUTPUT != Q6.OUTPUT        # never overwrites the first attempt
+    with pytest.raises(SystemExit):
+        Q6.rewrite_script({"rows": rows}, Path("rel"), check=False)
+    assert Q6.rewrite_script({"rows": rows[1:]}, Path("/tmp/x"), check=False) is None
+
+
+def test_rewrite_script_checks_the_folder(tmp_path):
+    rows = [{"key": "k", "overall": "FAIL", "rewrite": {"inputs_manifest_sha256": "a" * 64}}]
+    with pytest.raises(SystemExit, match="not built"):
+        Q6.rewrite_script({"rows": rows}, tmp_path)

@@ -38,7 +38,9 @@ import json
 import os
 import re
 import shlex
+import shutil
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -489,12 +491,13 @@ def mk_r6():
     return MK
 
 
-def write_inputs(out: Path, repo: str, commit: str, tree: str, files: dict, function: str, scheme) -> dict:
+def write_inputs(out: Path, repo: str, commit: str, tree: str, files: dict, function: str, scheme,
+                 traceback: str | None = None) -> dict:
     """The round 6 input folder: make_adapter_inputs.write_folder (round 6 templates and CONTRACT_R6.md), plus
     SCHEME.txt (the claim's scheme string, exactly; the word null for a null scheme), MANIFEST.json rewritten last
-    with SCHEME.txt listed."""
+    with SCHEME.txt listed. With traceback (a rewrite folder), TRACEBACK.txt as round 5's rewrite folders have it."""
     MK = mk_r6()
-    man = MK.write_folder(out, repo, commit, tree, files, function, MK.template_languages(files))
+    man = MK.write_folder(out, repo, commit, tree, files, function, MK.template_languages(files), traceback)
     data = (NULL_SCHEME if scheme is None else scheme).encode("utf-8")
     MK._write(out / "SCHEME.txt", data)
     man["files"] = sorted(man["files"] + [{"path": "SCHEME.txt", "sha256": MK.sha256_bytes(data),
@@ -594,6 +597,615 @@ def spawn_script(record: dict, root: Path, check: bool = True) -> str:
     return "\n".join(lines) + "\n"
 
 
+# ------------------------------------------------------------------------------------------------ post (round 6 smoke)
+#
+# For each key of INPUTS_R6.json (the fresh-writer group): verify the packed record adapters/<folder>/adapter_r6.json,
+# unpack adapter.jl and resolution.json next to it, run smoke_r6.smoke (Float64 call + probe-typed call) against the
+# pinned clone as `smoke_r6.py frozen` does, and run the static and observed checks of the 2026-12-08 addition "LSRK
+# wrapper convention" of PREREG_R6_SAMPLE.md. A failed key gets a rewrite input folder under REWRITE_ROOT, built as
+# round 5 built its rewrite folders (fresh subtree read, TRACEBACK.txt, never the failed adapter).
+
+INPUTS_RECORD = HERE / "INPUTS_R6.json"
+ADAPTERS = HERE / "adapters"
+PREREG_R6 = ROOT / "benchmark/claims_r6/PREREG_R6_SAMPLE.md"
+SMOKE_JSON, SMOKE_MD = HERE / "SMOKE_R6.json", HERE / "SMOKE_R6.md"
+REWRITE_ROOT = Path("/tmp/r6_rewrite_inputs")
+REWRITE_SCRIPT = HERE / "spawn_rewrites_r6.sh"
+AB_JL = HERE / "smoke_lsrk_ab.jl"
+SMOKE_TIMEOUT = 1200        # s: a smoke call longer than 20 minutes is a FAIL (timeout)
+SMOKE_LOG, AB_LOG = "smoke_r6.json", "lsrk_ab_r6.json"
+POST_SCHEMA = "adapters_r6/smoke r6 v1"
+LSRK_FUNCTIONS = ("LSRK144NiegemannDiehlBusch", "LSRK54CarpenterKennedy", "LSRKEulerMethod")
+EXPLICIT_FUNCTIONS = ("ExplicitAlgorithm",)
+WRAPPER_HEAD = "CTS.IncrementingODEFunction{true}"
+WRAPPER_PARAMS = ("du", "u", "p", "τ", "α", "β")
+WRAPPER_CANON = WRAPPER_HEAD + "((du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing))"
+TEXP_PARAMS = ("du", "u", "p", "τ")
+TEXP_CANON = "(du, u, p, τ) -> (du .= f(τ, u); nothing)"
+TEXP_STATEMENT = "du .= f(τ, u)"
+PROVENANCE_INFERRED = "provenance inferred from output plus static check, not observed"
+AB_METHOD = ("observed: a method overlay, added by the harness in the Julia process only, on the code's 6-argument "
+             "call of IncrementingODEFunction (src/problems.jl line 85) records each (alpha, beta) step_u! passes "
+             "(src/solvers/lsrk.jl line 64) and then calls o.f exactly as the code's method does; the adapter and "
+             "the repository files are not edited (benchmark/adapters_r6/smoke_lsrk_ab.jl). Observation is "
+             "possible because every call reaches the wrapper through that one method, so the 2N-recurrence "
+             "fallback is not used")
+_ID = r"[^\W\d][\w!′]*"
+_KEYWORDS = ("let", "for", "local", "global", "function", "do", "begin", "while", "macro", "struct", "const",
+             "where", "if", "try")
+
+
+def smoke_mod():
+    return _load("smoke_r6_for_queue_r6", HERE / "smoke_r6.py")
+
+
+# ---------------------------------------------------------------- record verification and unpack
+
+def verify_record(doc: dict, want_manifest_sha: str) -> list[str]:
+    """Problems of a packed writer output (empty list = sound): the schema pack_output.py writes, the input folder's
+    MANIFEST sha256 equal to INPUTS_R6.json's for the key, and an adapter that matches its own record (file named by
+    the resolution, sha256 of its source)."""
+    bad = []
+    if doc.get("schema") != PO.OUT_SCHEMA:
+        bad.append(f"schema {doc.get('schema')!r} != {PO.OUT_SCHEMA!r}")
+    if doc.get("inputs_manifest_sha256") != want_manifest_sha:
+        bad.append(f"inputs_manifest_sha256 {doc.get('inputs_manifest_sha256')} != INPUTS_R6.json's "
+                   f"{want_manifest_sha}")
+    res, ad = doc.get("resolution"), doc.get("adapter")
+    if not isinstance(res, dict):
+        bad.append("no resolution record")
+    elif ad is not None:
+        if not isinstance(ad, dict) or not isinstance(ad.get("source"), str):
+            bad.append("adapter record without a source")
+        else:
+            if ad.get("file") != res.get("adapter_file") or ad.get("file") not in PO.ADAPTER_OF.values():
+                bad.append(f"adapter file {ad.get('file')!r} is not the resolution's {res.get('adapter_file')!r}")
+            if hashlib.sha256(ad["source"].encode("utf-8")).hexdigest() != ad.get("sha256"):
+                bad.append("adapter sha256 does not match its source")
+    elif res.get("adapter_file"):
+        bad.append("the resolution names an adapter file and the record has none")
+    return bad
+
+
+def _unpack_file(path: Path, data: bytes) -> str:
+    if path.exists():
+        if path.read_bytes() != data:
+            raise SystemExit(f"{path} exists and differs from the packed record; never edited here")
+        return "verified"
+    path.write_bytes(data)
+    return "unpacked"
+
+
+def unpack_record(doc: dict, kd: Path) -> dict:
+    """adapter.jl (or .py) and resolution.json next to adapter_r6.json, in the bytes round 5's unpack writes; an
+    existing file must equal them byte for byte."""
+    out = {"resolution.json": _unpack_file(kd / "resolution.json", _dump(doc["resolution"]).encode("utf-8"))}
+    ad = doc["adapter"]
+    if ad is not None:
+        out[ad["file"]] = _unpack_file(kd / ad["file"], ad["source"].encode("utf-8"))
+    return out
+
+
+def clean_manifest_check(out: Path) -> bool | None:
+    """True/False: the clean-room manifest (<output>.clean.json) records this output's sha256; None: no manifest."""
+    cm = Path(str(out) + ".clean.json")
+    if not cm.exists():
+        return None
+    return json.loads(cm.read_text(encoding="utf-8")).get("output_sha256") == _sha(out)
+
+
+# ---------------------------------------------------------------- static text checks
+
+def _match_paren(s: str, i: int) -> int:
+    """Index of the bracket closing s[i] ('(' / '[' / '{'), skipping string literals; -1 if unbalanced."""
+    pairs = {"(": ")", "[": "]", "{": "}"}
+    stack, j, n = [], i, len(s)
+    while j < n:
+        c = s[j]
+        if c == '"':
+            j += 1
+            while j < n and s[j] != '"':
+                j += 2 if s[j] == "\\" else 1
+        elif c in pairs:
+            stack.append(pairs[c])
+        elif c in ")]}":
+            if not stack or stack.pop() != c:
+                return -1
+            if not stack:
+                return j
+        j += 1
+    return -1
+
+
+def parse_lambda(text: str) -> dict | None:
+    """'(a, b, ...) -> body' (the whole text) -> {params, body}; None if the text is not one such lambda with a
+    parenthesised body."""
+    t = text.strip()
+    if not t.startswith("("):
+        return None
+    e = _match_paren(t, 0)
+    if e < 0:
+        return None
+    rest = t[e + 1:].lstrip()
+    if not rest.startswith("->"):
+        return None
+    body = rest[2:].strip()
+    if not body.startswith("(") or _match_paren(body, 0) != len(body) - 1:
+        return None
+    params = [x.strip() for x in t[1:e].split(",")]
+    return {"params": params, "body": body}
+
+
+def rename(text: str, old: list, new: tuple) -> str:
+    """Rename identifiers positionally (old[i] -> new[i]) at identifier boundaries, all at once."""
+    m = dict(zip(old, new))
+    if not m:
+        return text
+    rx = re.compile(r"(?<![\w!′])(" + "|".join(re.escape(o) for o in sorted(m, key=len, reverse=True)) +
+                    r")(?![\w!′])")
+    return rx.sub(lambda g: m[g.group(1)], text)
+
+
+def norm_ws(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _calls(src: str, name: str) -> list[tuple[int, int, int]]:
+    """(start of the qualified head, index of '(', index of ')') of every call `[Q.]name(...)` in src."""
+    out = []
+    for m in re.finditer(r"(?<![\w!.])((?:\w+\.)*" + re.escape(name) + r")\s*\(", src):
+        o = m.end() - 1
+        out.append((m.start(), o, _match_paren(src, o)))
+    return out
+
+
+def wrapper_text_check(src: str) -> dict:
+    """The LSRK wrapper text check: the one `IncrementingODEFunction{true}(...)` expression of the adapter, its
+    lambda's six parameters renamed positionally to (du, u, p, τ, α, β), whitespace runs collapsed to one space,
+    compared character for character with the addendum's expression. The call's single argument is taken with the
+    whitespace around it and the argument list's trailing comma removed (both are punctuation of the call, not of the
+    wrapper); `strict_match` is the comparison with them kept."""
+    calls = _calls(src, "IncrementingODEFunction{true}")
+    r = {"canonical": WRAPPER_CANON, "found": len(calls), "raw": None, "normalised": None, "match": False,
+         "strict_normalised": None, "strict_match": False, "trailing_comma_dropped": False, "params": None,
+         "problem": None}
+    if len(calls) != 1:
+        r["problem"] = f"{len(calls)} IncrementingODEFunction{{true}}(...) expressions (need exactly 1)"
+        return r
+    a, o, c = calls[0]
+    if c < 0:
+        r["problem"] = "unbalanced parentheses"
+        return r
+    raw = src[a:c + 1]
+    head = src[a:o]
+    arg = src[o + 1:c].strip()
+    if arg.endswith(","):
+        arg, r["trailing_comma_dropped"] = arg[:-1].rstrip(), True
+    lam = parse_lambda(arg)
+    r["raw"] = raw
+    if lam is None:
+        r["problem"] = "the argument is not one lambda with a parenthesised body"
+        return r
+    r["params"] = lam["params"]
+    if len(lam["params"]) != 6:
+        r["problem"] = f"the lambda has {len(lam['params'])} parameters (need 6)"
+        return r
+    r["normalised"] = norm_ws(head + "(" + rename(arg, lam["params"], WRAPPER_PARAMS) + ")")
+    r["strict_normalised"] = norm_ws(rename(raw, lam["params"], WRAPPER_PARAMS))
+    r["match"] = r["normalised"] == WRAPPER_CANON
+    r["strict_match"] = r["strict_normalised"] == WRAPPER_CANON
+    if not r["match"]:
+        r["problem"] = "differs from the addendum's expression"
+    return r
+
+
+def static_ab_check(src: str) -> dict:
+    """The static provenance check on the wrapper lambda: six distinct plain parameters; the body has no numeric
+    literal; the 5th and 6th parameters are read in the body and never assigned (no `=`, `.=` or op-assignment to
+    them), and nothing in the body can shadow them (no nested lambda, no block keyword, no macro)."""
+    r = {"ok": False, "problems": []}
+    calls = _calls(src, "IncrementingODEFunction{true}")
+    if len(calls) != 1 or calls[0][2] < 0:
+        r["problems"].append(f"{len(calls)} IncrementingODEFunction{{true}}(...) expressions (need exactly 1)")
+        return r
+    _a, o, c = calls[0]
+    arg = src[o + 1:c].strip()
+    arg = arg[:-1].rstrip() if arg.endswith(",") else arg
+    lam = parse_lambda(arg)
+    if lam is None:
+        r["problems"].append("the argument is not one lambda with a parenthesised body")
+        return r
+    ps, body = lam["params"], lam["body"]
+    if len(ps) != 6 or not all(re.fullmatch(_ID, p) for p in ps) or len(set(ps)) != 6:
+        r["problems"].append(f"parameters {ps} are not six distinct plain identifiers")
+        return r
+    if re.search(r"(?<![\w!′.])(\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+)", body):
+        r["problems"].append("numeric literal in the body")
+    for p in ps[4:]:
+        uses = re.findall(r"(?<![\w!′])" + re.escape(p) + r"(?![\w!′])", body)
+        if not uses:
+            r["problems"].append(f"{p} (parameter {ps.index(p) + 1}) is not read in the body")
+        if re.search(r"(?<![\w!′])" + re.escape(p) + r"\s*(?:\.?[-+*/^÷%]?=)(?!=)", body):
+            r["problems"].append(f"{p} (parameter {ps.index(p) + 1}) is assigned in the body")
+    if "->" in body:
+        r["problems"].append("nested lambda in the body (may shadow a parameter)")
+    kw = [k for k in _KEYWORDS if re.search(r"(?<![\w!])" + k + r"(?![\w!])", body)]
+    if kw:
+        r["problems"].append(f"block keyword(s) {kw} in the body (may shadow a parameter)")
+    if "@" in body:
+        r["problems"].append("macro in the body")
+    r["ok"] = not r["problems"]
+    r["params"], r["body"] = ps, body
+    return r
+
+
+def texp_text_check(src: str) -> dict:
+    """ExplicitAlgorithm keys: the T_exp! lambda, parameters renamed positionally to (du, u, p, τ), whitespace
+    collapsed, must be exactly TEXP_CANON, i.e. its one statement is `du .= f(τ, u)` (then `nothing`): pure argument
+    adaptation."""
+    r = {"canonical": TEXP_CANON, "statement": TEXP_STATEMENT, "found": 0, "raw": None, "normalised": None,
+         "match": False, "problem": None}
+    hits = list(re.finditer(r"(?<![\w!])T_exp!\s*=\s*(?=\()", src))
+    r["found"] = len(hits)
+    if len(hits) != 1:
+        r["problem"] = f"{len(hits)} `T_exp! = (...) -> (...)` definitions (need exactly 1)"
+        return r
+    i = hits[0].end()
+    pe = _match_paren(src, i)
+    m = re.compile(r"\s*->\s*").match(src, pe + 1) if pe > 0 else None
+    be = _match_paren(src, m.end()) if m and src[m.end():m.end() + 1] == "(" else -1
+    if be < 0:
+        r["problem"] = "T_exp! is not a lambda with a parenthesised body"
+        return r
+    raw = src[i:be + 1]
+    lam = parse_lambda(raw)
+    r["raw"] = raw
+    if lam is None or len(lam["params"]) != 4:
+        r["problem"] = "T_exp! is not a 4-parameter lambda"
+        return r
+    r["normalised"] = norm_ws(rename(raw, lam["params"], TEXP_PARAMS))
+    r["match"] = r["normalised"] == TEXP_CANON
+    if not r["match"]:
+        r["problem"] = "differs from pure argument adaptation"
+    return r
+
+
+# ---------------------------------------------------------------- the observed (alpha, beta) call
+
+def ab_call(adapter: str, alg: str, work: str, repo: str, timeout: int = SMOKE_TIMEOUT) -> dict:
+    """smoke_lsrk_ab.jl under sb.sh with the repository's environment, the same command line as the probe-typed
+    call (smoke_r6.typed_command) with this runner in its place and the algorithm name appended."""
+    S = smoke_mod()
+    H = S.S5._harvest()
+    if os.path.exists(work):
+        shutil.rmtree(work)
+    os.makedirs(work)
+    copy = os.path.join(work, os.path.basename(adapter))
+    Path(copy).write_bytes(Path(adapter).read_bytes())
+    out = os.path.join(work, "ab_result.json")
+    cmd = list(S.typed_command("julia", copy, out, repo=repo, H=H))
+    cmd[cmd.index(S.RUN_JL)] = str(AB_JL)
+    cmd.append(alg)
+    t = time.monotonic()
+    with open(os.path.join(work, "sandbox.log"), "a") as lf:
+        st, tail = H._timed_sb(work, timeout, tuple(cmd), lf)
+    r = {"wall_s": round(time.monotonic() - t, 2), "sandbox_exit": st}
+    if not os.path.exists(out):
+        r.update(ok=False, observed=False, reason=f"timeout after {timeout} s" if st == "timeout" else
+                 "the observer wrote no result", traceback=tail[-4000:] if st != "timeout" else None)
+        return r
+    r.update(json.loads(Path(out).read_text(encoding="utf-8")))
+    r["ok"] = bool(r.get("ok")) and st == "ok"
+    return r
+
+
+# ---------------------------------------------------------------- one key
+
+def first_line(tb) -> str | None:
+    return smoke_mod().first_line(tb)
+
+
+def kind_of(function: str) -> str:
+    return "lsrk" if function in LSRK_FUNCTIONS else "explicit" if function in EXPLICIT_FUNCTIONS else "other"
+
+
+def check_traceback(reasons: list, checks: dict) -> str:
+    """The TRACEBACK.txt of a key whose smoke calls passed and a check failed: what failed, never the adapter's text."""
+    L = ["Round 6 smoke check: the Float64 call and the probe-typed call passed; the adapter failed these checks:"]
+    for x in reasons:
+        if x == "wrapper-text":
+            L.append("wrapper-text: the adapter's IncrementingODEFunction{true}(...) expression, its lambda's six "
+                     "parameters renamed to (du, u, p, τ, α, β), is not character for character " + WRAPPER_CANON +
+                     " (the only wrapper PREREG_R6_SAMPLE.md, 2026-12-08 addition 'LSRK wrapper convention', "
+                     "permits for a LowStorageRungeKutta2N method): " + str(checks["wrapper_text"]["problem"]))
+        elif x == "alpha-beta-static":
+            L.append("alpha-beta-static: " + "; ".join(checks["alpha_beta_static"]["problems"]))
+        elif x == "alpha-beta":
+            ab = checks["alpha_beta"]
+            st = sorted({m["stage"] for m in ab.get("mismatches") or []})
+            L.append("alpha-beta: " + str(ab.get("reason")) + (f" (stages {st})" if st else ""))
+        elif x == "texp-text":
+            L.append("texp-text: the T_exp! wrapper, parameters renamed to (du, u, p, τ), is not " + TEXP_CANON +
+                     ": " + str(checks["texp_text"]["problem"]))
+    return "\n".join(L) + "\n"
+
+
+def smoke_key(k: dict, adapters: Path = ADAPTERS, smoke=None, ab=None, log=print) -> dict:
+    """Verify, unpack, smoke and check one key of INPUTS_R6.json. Resumable: an existing smoke or observation log next
+    to the record is read, not re-run. -> the key's row of SMOKE_R6.json (without the rewrite part)."""
+    kd = adapters / k["folder"]
+    out = kd / OUTPUT
+    row = {"key": k["folder"], "r6_key": k["r6_key"], "claims": k["claims"], "function": k["function"],
+           "scheme": k["scheme"], "kind": kind_of(k["function"]), "record": adapters_rel(k["folder"], OUTPUT)}
+    if not out.exists():
+        raise SystemExit(f"{out}: no writer output")
+    doc = json.loads(out.read_text(encoding="utf-8"))
+    bad = verify_record(doc, k["inputs_manifest_sha256"])
+    if bad:
+        raise SystemExit(f"{out}: refused: {bad}")
+    cm = clean_manifest_check(out)
+    if cm is False:
+        raise SystemExit(f"{out}: its .clean.json manifest records another output sha256")
+    row.update(record_sha256=_sha(out), clean_manifest_output_sha256_ok=cm, unpacked=unpack_record(doc, kd))
+    ad = doc["adapter"]
+    if ad is None:
+        row.update(adapter=None, overall="NO ADAPTER", fail_reasons=[], first_error=None,
+                   no_adapter_reason=doc["resolution"].get("no_adapter_reason"))
+        return row
+    adapter = kd / ad["file"]
+    row.update(adapter=adapters_rel(k["folder"], ad["file"]), adapter_sha256=ad["sha256"])
+    src = ad["source"]
+    sj = kd / SMOKE_LOG
+    if sj.exists():
+        lg = json.loads(sj.read_text(encoding="utf-8"))
+        log(f"{k['folder']}: {SMOKE_LOG} exists ({lg['result']['status']}); not re-run")
+    else:
+        work = os.path.join("/tmp/adapters_r6_post", k["folder"])
+        lg = (smoke or (lambda a, o, repo, work: smoke_mod().smoke(a, o, repo=repo, work=work,
+                                                                    timeout=SMOKE_TIMEOUT)))(
+            str(adapter), str(sj), k["repo"], work)
+        log(f"{k['folder']}: smoke {lg['result']['status']} ({lg['result'].get('failed_call')})")
+        flog = os.path.join(work, "float", "adapter_construction_errors.txt")
+        lg["float_construction_logged"] = os.path.exists(flog) and any(x.strip() for x in open(flog))
+        sj.write_text(_dump(lg), encoding="utf-8")
+    res = lg["result"]
+    typed = lg.get("typed") or {}
+    row["smoke_log"] = adapters_rel(k["folder"], SMOKE_LOG)
+    row["float"] = lg["float"]["result"]["status"] if lg.get("float") else res["status"]
+    row["typed"] = typed.get("status") or ("not run" if res["status"] == "not run" else None)
+    row["failed_call"] = res.get("failed_call")
+    row["construction_log_gained"] = {"float": lg.get("float_construction_logged"),
+                                      "typed": typed.get("construction_logged")}
+    row["probe_stopped"] = typed.get("probe_stopped")
+    row["wall_s"] = {"float": (lg.get("float") or {}).get("wall_s"), "typed": typed.get("wall_s")}
+    reasons, checks = [], {}
+    if res["status"] == "not run":
+        reasons.append("not run (environment)")
+    elif res["status"] != "pass":
+        tb = res.get("traceback") or ""
+        reasons.append("timeout" if tb.startswith("timeout after") else res.get("failed_call") or "smoke")
+    if row["kind"] == "lsrk":
+        checks["wrapper_text"] = wrapper_text_check(src)
+        checks["alpha_beta_static"] = static_ab_check(src)
+        if not checks["wrapper_text"]["match"]:
+            reasons.append("wrapper-text")
+        if not checks["alpha_beta_static"]["ok"]:
+            reasons.append("alpha-beta-static")
+        if res["status"] == "pass":
+            aj = kd / AB_LOG
+            if aj.exists():
+                abr = json.loads(aj.read_text(encoding="utf-8"))
+                log(f"{k['folder']}: {AB_LOG} exists (ok={abr.get('ok')}); not re-run")
+            else:
+                abr = (ab or ab_call)(str(adapter), k["function"], os.path.join("/tmp/adapters_r6_post",
+                                                                                k["folder"], "ab"), k["repo"])
+                aj.write_text(_dump(abr), encoding="utf-8")
+                log(f"{k['folder']}: alpha-beta observation ok={abr.get('ok')}")
+            checks["alpha_beta"] = dict(abr, method=AB_METHOD, provenance="observed",
+                                        log=adapters_rel(k["folder"], AB_LOG))
+            if not abr.get("ok"):
+                reasons.append("alpha-beta")
+        else:
+            checks["alpha_beta"] = {"ok": None, "method": AB_METHOD, "reason": "not run: a smoke call failed"}
+    elif row["kind"] == "explicit":
+        checks["texp_text"] = texp_text_check(src)
+        if not checks["texp_text"]["match"]:
+            reasons.append("texp-text")
+    row["checks"] = checks
+    row["fail_reasons"] = reasons
+    row["overall"] = "PASS" if not reasons else "NOT RUN" if reasons == ["not run (environment)"] else "FAIL"
+    if res["status"] == "fail":
+        row["first_error"] = first_line(res.get("traceback"))
+        row["traceback"] = res.get("traceback")
+    elif reasons:
+        row["traceback"] = check_traceback(reasons, checks)
+        row["first_error"] = first_line(row["traceback"].split("\n", 1)[1])
+    else:
+        row["first_error"], row["traceback"] = None, None
+    return row
+
+
+# ---------------------------------------------------------------- rewrite folders
+
+def build_rewrite_inputs(k: dict, traceback: str, root: Path, clones: str, log=print) -> dict:
+    """<root>/<folder>: the round 6 input folder of the key (fresh subtree read, tree sha256 checked, round 6
+    templates, CONTRACT_R6.md, FUNCTION.txt, SCHEME.txt) with TRACEBACK.txt, as round 5's rewrite folders
+    (make_adapter_inputs.build(..., traceback=...)). An existing intact folder with this traceback is kept; one that
+    differs is refused."""
+    MK = mk_r6()
+    out = root / k["folder"]
+    if (out / "MANIFEST.json").exists():
+        bad = MK.check_folder(out)
+        tb = out / "TRACEBACK.txt"
+        if bad or not tb.exists() or tb.read_bytes() != traceback.encode("utf-8"):
+            raise SystemExit(f"{out}: exists and is not this key's rewrite folder ({bad or 'TRACEBACK.txt differs'});"
+                             " remove it by hand to rebuild")
+        log(f"{k['folder']}: rewrite inputs intact, kept")
+    else:
+        if out.exists():
+            shutil.rmtree(out)          # an interrupted build (MANIFEST.json is written last)
+        arch = MK.archives()[k["repo"]]
+        h, files, _ = MK.read_subtree(os.path.join(clones, MK.repo_dir(k["repo"])), arch["commit"])
+        if h != arch["tree_sha256"]:
+            raise SystemExit(f"{k['repo']}: tree sha256 {h} != population_archives.json: refused")
+        write_inputs(out, k["repo"], arch["commit"], h, files, k["function"], k["scheme"], traceback=traceback)
+        log(f"{k['folder']}: rewrite inputs built")
+    man = (out / "MANIFEST.json").read_bytes()
+    return {"inputs": str(out), "inputs_manifest_sha256": hashlib.sha256(man).hexdigest(),
+            "traceback_sha256": hashlib.sha256(traceback.encode("utf-8")).hexdigest(),
+            "spawn": spawn_line(k["folder"], root, rewrite=True)}
+
+
+# ---------------------------------------------------------------- post
+
+def post(record: dict, adapters: Path = ADAPTERS, root: Path = REWRITE_ROOT, clones: str | None = None,
+         smoke=None, ab=None, builder=None, log=print) -> dict:
+    """SMOKE_R6.json's document: one row per key of the INPUTS_R6.json record, run sequentially; a FAIL row gets its
+    rewrite folder (builder(key record, traceback) -> rewrite part; default build_rewrite_inputs under root)."""
+    builder = builder or (lambda k, tb: build_rewrite_inputs(k, tb, root, clones or QR.DEFAULT_CLONES, log=log))
+    rows = []
+    for k in record["keys"]:
+        row = smoke_key(k, adapters, smoke=smoke, ab=ab, log=log)
+        if row["overall"] == "FAIL":
+            row["rewrite"] = builder(k, row["traceback"])
+        rows.append(row)
+    S = smoke_mod()
+    runners = [HERE / "queue_r6.py", HERE / "smoke_r6.py", Path(S.RUN_JL), AB_JL]
+    failed = [r["key"] for r in rows if r["overall"] == "FAIL"]
+    return {"schema": POST_SCHEMA,
+            "what": "round 6 smoke of the fresh writers' adapters (queue_r6.py post): record check, unpack, "
+                    "smoke_r6.smoke (Float64 call + probe-typed call, timeout 1200 s per call), the LSRK checks of "
+                    "PREREG_R6_SAMPLE.md's 2026-12-08 addition 'LSRK wrapper convention' and the T_exp! check",
+            "inputs": {os.path.relpath(p, ROOT): _sha(p) for p in [INPUTS_RECORD, PREREG_R6] + runners},
+            "wrapper_canonical": WRAPPER_CANON, "texp_canonical": TEXP_CANON,
+            "wrapper_comparison": "the call's argument without surrounding whitespace and the argument list's "
+                                  "trailing comma; whitespace runs collapsed to one space; nothing else "
+                                  "(strict_match keeps them)",
+            "alpha_beta_method": AB_METHOD,
+            "counts": {"keys": len(rows), "pass": sum(r["overall"] == "PASS" for r in rows), "fail": len(failed),
+                       "other": sum(r["overall"] not in ("PASS", "FAIL") for r in rows)},
+            "failed": failed, "rows": rows}
+
+
+def _yn(x) -> str:
+    return {True: "yes", False: "no", None: "n/a"}.get(x, str(x))
+
+
+def render_smoke_md(doc: dict, json_sha: str) -> str:
+    L = ["# Round 6 smoke of the fresh writers' adapters", "",
+         "Generated by `benchmark/adapters_r6/queue_r6.py post`; do not edit by hand.",
+         f"PIN: sha256 of `SMOKE_R6.json` = `{json_sha}`.", "",
+         "Per key: the packed record checked (schema, inputs MANIFEST sha256 = INPUTS_R6.json's, adapter sha256), "
+         "adapter and resolution unpacked next to it, round 5's Float64 call and the round 6 probe-typed call "
+         "(`smoke_r6.smoke`, pinned clone, round-4 sandbox, 1200 s per call). LowStorageRungeKutta2N keys also get "
+         "the checks of PREREG_R6_SAMPLE.md's 2026-12-08 addition 'LSRK wrapper convention'; ExplicitAlgorithm keys "
+         "the T_exp! check. No probe value is recorded.", "",
+         f"Keys: {doc['counts']['keys']}; PASS {doc['counts']['pass']}; FAIL {doc['counts']['fail']}; other "
+         f"{doc['counts']['other']}.", "",
+         "| key | claims | Float64 call | typed call | wrapper-text | alpha-beta | overall | first error |",
+         "|---|---|---|---|---|---|---|---|"]
+    for r in doc["rows"]:
+        c = r.get("checks") or {}
+        if r["kind"] == "lsrk":
+            wt = "match" if c["wrapper_text"]["match"] else "MISMATCH"
+            ab = c["alpha_beta"]
+            abs_ = "static ok" if c["alpha_beta_static"]["ok"] else "static FAIL"
+            abv = {True: "observed ok", False: "FAIL", None: "not run"}[ab.get("ok")]
+            abc = f"{abv}; {abs_}"
+        elif r["kind"] == "explicit":
+            wt = "n/a (T_exp! " + ("pure" if c["texp_text"]["match"] else "NOT pure") + ")"
+            abc = "n/a"
+        else:
+            wt = abc = "n/a"
+        L.append("| " + " | ".join(_cell(x) for x in (
+            r["key"], ", ".join(r["claims"]), r.get("float"), r.get("typed"), wt, abc,
+            r["overall"] + (f" ({', '.join(r['fail_reasons'])})" if r["fail_reasons"] else ""),
+            r.get("first_error") or "")) + " |")
+    L += ["", "## Construction log and probe stop", "",
+          "| key | construction log gained a line (Float64 / typed) | probe stopped in the typed call |", "|---|---|---|"]
+    for r in doc["rows"]:
+        g = r.get("construction_log_gained") or {}
+        L.append(f"| {r['key']} | {_yn(g.get('float'))} / {_yn(g.get('typed'))} | {_yn(r.get('probe_stopped'))} |")
+    lsrk = [r for r in doc["rows"] if r["kind"] == "lsrk"]
+    if lsrk:
+        L += ["", "## LSRK checks", "",
+              f"Addendum expression: `{doc['wrapper_canonical']}`.", "",
+              f"Comparison: {doc['wrapper_comparison']}.", "",
+              f"(alpha, beta) method: {doc['alpha_beta_method']}.", ""]
+        for r in lsrk:
+            c = r["checks"]
+            w, s, ab = c["wrapper_text"], c["alpha_beta_static"], c["alpha_beta"]
+            L += [f"### {r['key']}", "",
+                  f"- wrapper-text: {'match' if w['match'] else 'MISMATCH'} (strict, trailing comma and the "
+                  f"whitespace around the argument kept: {'match' if w['strict_match'] else 'mismatch'}; trailing "
+                  f"comma dropped: {_yn(w['trailing_comma_dropped'])}){'; ' + w['problem'] if w['problem'] else ''}",
+                  f"  - normalised: `{w['normalised']}`",
+                  f"- alpha-beta-static: {'ok' if s['ok'] else 'FAIL: ' + '; '.join(s['problems'])}",
+                  f"- alpha-beta: {ab.get('provenance', 'not observed')}; "
+                  + ({True: "ok", False: "FAIL: " + str(ab.get("reason")), None: str(ab.get("reason"))}
+                     [ab.get("ok")])]
+            if ab.get("pairs"):
+                exp = [(e["alpha"], e["beta"]) for e in ab.get("expected") or []]
+                L.append(f"  - stages {ab.get('stages')}; step calls {ab.get('step_calls')}; coefficient type "
+                         f"{ab.get('coef_type')}; observed pairs equal (1, A[stage]) at every stage: "
+                         f"{_yn(not ab.get('mismatches'))}")
+                for i, call in enumerate(ab["pairs"], 1):
+                    L.append(f"  - step call {i}: " + ", ".join(f"({p['alpha']}, {p['beta']})" for p in call))
+                L.append("  - expected: " + ", ".join(f"({a}, {b})" for a, b in exp))
+            L.append("")
+    exp_ = [r for r in doc["rows"] if r["kind"] == "explicit"]
+    if exp_:
+        L += ["## T_exp! check (ExplicitAlgorithm keys)", "", f"Canonical: `{doc['texp_canonical']}`.", ""]
+        for r in exp_:
+            t = r["checks"]["texp_text"]
+            L.append(f"- {r['key']}: {'pure argument adaptation' if t['match'] else 'NOT pure: ' + str(t['problem'])}"
+                     f"; normalised `{t['normalised']}`")
+        L.append("")
+    L += ["## Rewrite folders", ""]
+    fails = [r for r in doc["rows"] if r["overall"] == "FAIL"]
+    if not fails:
+        L.append("No key failed: no rewrite folder, no spawn_rewrites_r6.sh.")
+    for r in fails:
+        rw = r["rewrite"]
+        L.append(f"- {r['key']}: `{rw['inputs']}`, MANIFEST sha256 `{rw['inputs_manifest_sha256']}`, TRACEBACK.txt "
+                 f"sha256 `{rw['traceback_sha256']}`")
+    L += ["", "## Inputs (sha256)", ""] + [f"- `{p}` `{s}`" for p, s in doc["inputs"].items()]
+    return "\n".join(L) + "\n"
+
+
+def write_post(doc: dict, out_dir: Path = HERE):
+    jp = Path(out_dir) / SMOKE_JSON.name
+    jp.write_text(_dump(doc), encoding="utf-8")
+    (Path(out_dir) / SMOKE_MD.name).write_text(render_smoke_md(doc, _sha(jp)), encoding="utf-8")
+
+
+def rewrite_script(doc: dict, root: Path = REWRITE_ROOT, check: bool = True) -> str | None:
+    """spawn_rewrites_r6.sh: one `office spawn --clean` line per FAIL row of SMOKE_R6.json (REWRITE_BRIEF_R6.md, the
+    rewrite folder, output adapter_r6.json saved as adapter_r6_rewrite.json beside the first attempt). None if no key
+    failed. With check, each folder must be intact and its MANIFEST sha256 equal the recorded one."""
+    if not root.is_absolute():
+        raise SystemExit("--root must be an absolute path (the office copies an absolute --file from disk)")
+    fails = [r for r in doc["rows"] if r["overall"] == "FAIL"]
+    if not fails:
+        return None
+    MK = mk_r6() if check else None
+    lines = ["#!/bin/sh",
+             "# Round 6: one clean-room rewrite per key that failed the round 6 smoke (benchmark/adapters_r6/",
+             "# queue_r6.py rewrite-script, from SMOKE_R6.json); one rewrite per key. The session sees TRACEBACK.txt,",
+             "# never the failed adapter. Run from the physics repository checkout.",
+             "set -e"]
+    for r in fails:
+        rw = r.get("rewrite") or {}
+        out = root / r["key"]
+        if check:
+            if not (out / "MANIFEST.json").exists() or MK.check_folder(out) or not (out / "TRACEBACK.txt").exists():
+                raise SystemExit(f"{out}: rewrite inputs not built or not intact; run `queue_r6.py post` first")
+            if _sha(out / "MANIFEST.json") != rw.get("inputs_manifest_sha256"):
+                raise SystemExit(f"{r['key']}: folder MANIFEST sha256 != recorded {rw.get('inputs_manifest_sha256')}")
+        lines.append(spawn_line(r["key"], root, rewrite=True))
+    return "\n".join(lines) + "\n"
+
+
 # ------------------------------------------------------------------------------------------------ CLI
 
 def main(argv=None) -> int:
@@ -609,7 +1221,30 @@ def main(argv=None) -> int:
     sp.add_argument("--root", default="/tmp/r6_adapter_inputs")
     sp.add_argument("--record", default=str(HERE / "INPUTS_R6.json"))
     sp.add_argument("--out", default=str(SPAWN_SCRIPT))
+    po = sub.add_parser("post")
+    po.add_argument("--record", default=str(INPUTS_RECORD))
+    po.add_argument("--root", default=str(REWRITE_ROOT))
+    po.add_argument("--clones", default=QR.DEFAULT_CLONES)
+    po.add_argument("--out-dir", default=str(HERE))
+    rw = sub.add_parser("rewrite-script")
+    rw.add_argument("--smoke", default=str(SMOKE_JSON))
+    rw.add_argument("--root", default=str(REWRITE_ROOT))
+    rw.add_argument("--out", default=str(REWRITE_SCRIPT))
     a = ap.parse_args(argv)
+    if a.cmd == "post":
+        doc = post(json.loads(Path(a.record).read_text()), root=Path(a.root), clones=a.clones,
+                   log=lambda m: print(m, file=sys.stderr))
+        write_post(doc, Path(a.out_dir))
+        print(json.dumps({"counts": doc["counts"], "failed": doc["failed"]}, indent=1))
+        return 0
+    if a.cmd == "rewrite-script":
+        text = rewrite_script(json.loads(Path(a.smoke).read_text()), Path(a.root))
+        if text is None:
+            print("no key failed the round 6 smoke: no rewrite script written")
+            return 0
+        Path(a.out).write_text(text, encoding="utf-8")
+        print(text, end="")
+        return 0
     if a.cmd == "replay":
         doc = write_replay(Path(a.out))
         print(json.dumps({k: v["figures"] for k, v in doc["populations"].items()}, indent=1))
