@@ -249,3 +249,8 @@ though, so a later rerun can return a different list; the hash pins the list thi
   (1, A[stage]) of the code's tableau built in the adapter's COEF_TYPE. M3p is reported twice, under this entry and
   with these keys' claims (#0, #1, #45, #82) counted as not probe-ran; the gate is evaluated on the first, and if it
   passes only because of these keys the round 6 report says so in its first paragraph.
+
+- 2026-12-08, clarification of the LSRK wrapper convention entry, added after the round 6 smoke and before any round
+  6 probe run: the wrapper-text comparison also normalises whitespace runs and a trailing argument-list comma, as
+  implemented in `benchmark/adapters_r6/queue_r6.py`; the strict comparison's mismatches on all four keys were on
+  those only (SMOKE_R6.md, "LSRK checks").
