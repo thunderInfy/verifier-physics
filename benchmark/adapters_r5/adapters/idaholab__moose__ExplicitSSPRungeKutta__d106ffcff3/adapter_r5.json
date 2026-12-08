@@ -1,0 +1,45 @@
+{
+ "adapter": null,
+ "inputs_manifest_sha256": "ef14e359121a616cca8cdc9b029b3392be43f1f52eed023da165cfb15ed2733b",
+ "resolution": {
+  "adapter_file": null,
+  "call_path": [
+   {
+    "line": 18,
+    "path": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+    "what": "registerMooseObject(\"MooseApp\", ExplicitSSPRungeKutta)"
+   },
+   {
+    "line": 26,
+    "path": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+    "what": "params.addRequiredParam<MooseEnum>(\"order\", ...): required, no default"
+   },
+   {
+    "line": 40,
+    "path": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+    "what": "constructor: _n_stages = _order; tableau chosen by order at lines 42-61"
+   },
+   {
+    "line": 98,
+    "path": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+    "what": "ExplicitSSPRungeKutta::solve(): one time step, loops over stages"
+   },
+   {
+    "line": 133,
+    "path": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+    "what": "solveStage() per stage"
+   }
+  ],
+  "choices": [],
+  "contract": null,
+  "function": "ExplicitSSPRungeKutta",
+  "language": null,
+  "no_adapter_reason": null,
+  "notes": "Even with an order given, the step site (ExplicitSSPRungeKutta::solve, ExplicitSSPRungeKutta.C:98) is C++, so the outcome would be RESOLVED / compiled with no adapter file.",
+  "reason": "step needs a method/order the function string does not name: ExplicitSSPRungeKutta has a required 'order' parameter (MooseEnum 1, 2 or 3; addRequiredParam, no default) that selects the tableau (src/framework/src/timeintegrators/ExplicitSSPRungeKutta.C:25-26, :42-61), and the string names no order.",
+  "schema": "adapters_r5/resolution v1",
+  "status": "NOT REACHED",
+  "step_site": null
+ },
+ "schema": "adapters_r5/output v1"
+}
