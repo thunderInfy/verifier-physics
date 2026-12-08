@@ -1,0 +1,295 @@
+{
+  "team": "founders",
+  "worker": "w0919",
+  "staged_at": "2026-12-08T13:16:44Z",
+  "repo_main": "d713cc9ab87e101f075a30d19ece68feb66123c8",
+  "files": [
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/FUNCTION.txt",
+      "sha256": "ae2c32e955cc1d458faaedfd5be876c3445a2d46f4f820c421d4218e522ffe11"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/MANIFEST.json",
+      "sha256": "688146c1a4e1390cc0cb2af9d21dda7ecacfe609b71416eab0b5e155ad4e2661"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/adapter_template.jl",
+      "sha256": "c16856bb643031a51f119502b1381918b80a217a741675a023dbbe22f4069608"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/pack_output.py",
+      "sha256": "ae1c7a233a7fe16b4f2a3ff9150847df5007e3386fa819e18b125f3fe778f276"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/SCHEME.txt",
+      "sha256": "183903b883c6fbcb0c289542382a03b9279d1226bf3a041efea736ac8befb52c"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/CONTRACT.md",
+      "sha256": "4a6cf0400ecd0835c8ad05f790247e0cb73a482a12f5c1d59874fc78eff6997e"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/ext/benchmark_utils.jl",
+      "sha256": "aa55322f6840154dd25ca54e030f521c703774609f2201a5830191f5e5a7b5f8"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/ext/ClimaTimeSteppersClimaCoreExt.jl",
+      "sha256": "045940223392546e8a4a77ed2a200e0130b167bfc5cd16e7c40a97b79d6a925b"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/ext/ClimaTimeSteppersBenchmarkToolsExt.jl",
+      "sha256": "4ba2bbadef21720c077b0eac25efbce493907f90a0b6c786ff61e7245575e3c8"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/perf/flame.jl",
+      "sha256": "c91efc968ec34bd34f57eca432384972b7143aa64c031987986bf54cf73c2157"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/perf/benchmark.jl",
+      "sha256": "0a1966190d73e5e151ae91a209ec35afc55738bd203d3dbd58290e1bb6f699c6"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/perf/jet.jl",
+      "sha256": "ee02b6fb5632987d48c8622723b2b249e27fd4d2ffd072c08212ae408c692dd2"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/functions.jl",
+      "sha256": "e9c95f447283a66ab7a16d43290c91eec4cc8f1e273ad629818e73dbc82a52d4"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/integrators.jl",
+      "sha256": "e8f376e876b749f3655aaa81cb4383bbedb0c2357684008b1f6707492b43a17f"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/Callbacks.jl",
+      "sha256": "55058be03d6eaeb264b2a0f652038e608a3cbb4591a5e7b7d7ab2bb1933c03b9"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/sparse_containers.jl",
+      "sha256": "86a846f05284add32f4f8c8450bf439d896c96b08448c6a3005e28c17e7ea407"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/problems.jl",
+      "sha256": "873ab522bf3502ef700afc6abf8f517bad4371beaaae5ff8703789a5adc3d839"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/ClimaTimeSteppers.jl",
+      "sha256": "739e97a4d38c2f192bb1cbc1be3b7e77d372ad768443091a42a14ea8a1e52f24"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/nl_solvers/newtons_method.jl",
+      "sha256": "e33dd21fcf8c6803818bdde2c70c9f23de9b6077ecb10fd8f30c679e48894fbd"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/solvers/explicit_tableaus.jl",
+      "sha256": "28013e4c1ca52e2be40b61522079b8b88e0a63d073e88ad7aba9f588f239fc3b"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/solvers/wickerskamarock.jl",
+      "sha256": "b0273adc5e74a3d9c5721cf22daa85d8ffa366a3f405607dd2bb20d403aad96a"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/solvers/imex_ssprk.jl",
+      "sha256": "39c59cf89070bb31e0a2371ad21f4abebcf63f4840964dd616e7aab57ae80b8b"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/solvers/multirate.jl",
+      "sha256": "27f75559e51352525e3ab668d67da024adb833750592148a35769f4c84f16360"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/solvers/imex_ark.jl",
+      "sha256": "c1116c892b2a997388e98c163d66b274d35e4d8868f03ddc927690ab089fa52b"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/solvers/lsrk.jl",
+      "sha256": "00c9b120756bd5afcc1809343968d20a7951f4e0e752161bb7a410e673c24aff"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/solvers/mis.jl",
+      "sha256": "8a0c91f240a4b02655bb7e503729ad2b2ceca8a20e177b15f7aa761599f4c0b6"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/solvers/imex_tableaus.jl",
+      "sha256": "ee9833343fb8129bc9d93c318e78379cbd51dadf6d07c22b13c537965806c9ad"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/solvers/rosenbrock.jl",
+      "sha256": "5d5a8dca16a2c26b6e95354f53d469cb3b5f814558c195500921b1a1689e3b39"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/utilities/convergence_checker.jl",
+      "sha256": "90fcb0b4c23693793d752f8b861c2933a086faed09dbcee0264d8c138152a67d"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/utilities/sparse_coeffs.jl",
+      "sha256": "901dfd6eb1dbdf5475b976cea2b692e5b3bda61958da654ba057d05c0e5c279b"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/utilities/async_utils.jl",
+      "sha256": "46ff8c6fc6f7fd19f14e3398c5aa45264655f066c7f30de84f27dc41e261eab2"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/utilities/convergence_condition.jl",
+      "sha256": "9178203a3aac60aaeb26225dd6f682cf9260917f126aa1ad5865757e26d85c8f"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/utilities/update_signal_handler.jl",
+      "sha256": "93117881aff62e3ae41db15017b1777a3c6636e0a49b17d2f3f1c72e9164f9fe"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/utilities/fused_increment.jl",
+      "sha256": "e3b2eb9e41f84f7949826223a203136eb3b830827e2057992df3eaa466208141"
+    },
+    {
+      "from": "local:CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+      "path": "/work/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/src/src/utilities/line_search.jl",
+      "sha256": "686ff0c312215b653948e012e17ae435b34b46bf4cef58a7a9ad501b5ef6dcf7"
+    }
+  ],
+  "output": "adapter_r6.json",
+  "save_as": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/adapter_r6.json",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "session_id": "ac6aad61-f7dc-433c-8d85-693769724a2f",
+  "started": "2026-12-08T13:16:52Z",
+  "allowed_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(python3:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(sort:*)",
+    "Bash(diff:*)",
+    "Bash(mkdir:*)",
+    "Bash(sha256sum:*)"
+  ],
+  "denied_tools": [
+    "WebSearch",
+    "WebFetch",
+    "Agent",
+    "Skill",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(git:*)",
+    "Bash(ssh:*)",
+    "Bash(nc:*)"
+  ],
+  "sandbox": [
+    "/usr/bin/bwrap",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--symlink",
+    "usr/sbin",
+    "/sbin",
+    "--ro-bind",
+    "/etc/resolv.conf",
+    "/etc/resolv.conf",
+    "--ro-bind",
+    "/etc/ssl",
+    "/etc/ssl",
+    "--ro-bind",
+    "/etc/hosts",
+    "/etc/hosts",
+    "--ro-bind",
+    "/etc/passwd",
+    "/etc/passwd",
+    "--ro-bind",
+    "/etc/group",
+    "/etc/group",
+    "--ro-bind-try",
+    "/etc/ca-certificates",
+    "/etc/ca-certificates",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--ro-bind",
+    "~/.local/share/claude/versions/2.1.332",
+    "/opt/claude",
+    "--bind",
+    "<clean-room>/w0919/cfg",
+    "/cfg",
+    "--bind",
+    "<clean-room>/w0919/work",
+    "/work",
+    "--chdir",
+    "/work",
+    "--unshare-all",
+    "--share-net",
+    "--hostname",
+    "clean-room",
+    "/opt/claude",
+    "<claude args: see session log>"
+  ],
+  "env_names": [
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "CLAUDE_CONFIG_DIR",
+    "HOME",
+    "LANG",
+    "PATH"
+  ],
+  "brief_sha256": "de99581f5737ef25fd6c8dc8b1ebec9699a3ebd908a23e26562aa92d0dd01400",
+  "prompt_sha256": "8e4479710cb67e23b97bbce6c147db61e8c59efa2075b8e81b122e442f4c796e",
+  "ended": "2026-12-08T13:18:35Z",
+  "session_ok": true,
+  "tool_calls": 15,
+  "tool_calls_naming_outside_paths": 0,
+  "session_log": "w0919.jsonl",
+  "output_sha256": "2ac4ac62877b61d2e0f2943908282d9390fe08be0ab7ead09de178635999564d"
+}
