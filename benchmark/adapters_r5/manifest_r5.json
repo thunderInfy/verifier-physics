@@ -1,0 +1,2189 @@
+{
+ "counts": {
+  "NO ADAPTER: compiled": 10,
+  "NOT REACHED (resolution)": 9,
+  "READY": 6
+ },
+ "entries": {
+  "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955/attempt1/attempt.json",
+     "attempt_sha256": "59a64b6a050145ad7cba9db23bcebf95bf942eb6e2cb01cb96ac0663c5927bdb",
+     "dir": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955/attempt1/resolution.json",
+     "resolution_sha256": "5dd7348b2774ce93857602c17b80f420bf523e4363deeca09a030cb3ebcf3d32",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "NOT REACHED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 58,
+     "path": "src/solvers/explicit_tableaus.jl",
+     "what": "ExplicitAlgorithm(tableau::ExplicitTableau, constraint = Unconstrained()) -> IMEXAlgorithm; tableau argument required, no default"
+    },
+    {
+     "line": 66,
+     "path": "src/solvers/explicit_tableaus.jl",
+     "what": "ExplicitAlgorithm(name::ERKAlgorithmName, constraint = default_constraint(name)) -> IMEXAlgorithm; name argument required, no default"
+    }
+   ],
+   "choices": [],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "ExplicitAlgorithm",
+   "key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "language": null,
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "status": "NOT REACHED (resolution)",
+   "step_site": null,
+   "sub_code": "resolution"
+  },
+  "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315": {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/attempt1/adapter.jl",
+   "adapter_sha256": "ba9aa4770d4433987bdfbc274d8345231d28aa29fa41e974e6a8012ef08f549c",
+   "attempts": [
+    {
+     "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/attempt1/adapter.jl",
+     "adapter_sha256": "ba9aa4770d4433987bdfbc274d8345231d28aa29fa41e974e6a8012ef08f549c",
+     "attempt": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/attempt1/attempt.json",
+     "attempt_sha256": "24718ddbeff8d8bcbb6746864707ba208706452152efa044af9ff42fcb1fc1a9",
+     "dir": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/attempt1/resolution.json",
+     "resolution_sha256": "1b0dd82b4261ffc0873671bae64f85983580af421f91969a443a516e552da4a5",
+     "rewrite": false,
+     "smoke": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/attempt1/smoke.json",
+     "smoke_adapter_sha256": "ba9aa4770d4433987bdfbc274d8345231d28aa29fa41e974e6a8012ef08f549c",
+     "smoke_sha256": "22490af97a62693ba31bd93d6297e05b1d327f0e00bb8c201f5ad9b0948a8150",
+     "smoke_status": "pass",
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 151,
+     "path": "src/solvers/lsrk.jl",
+     "what": "struct LSRK144NiegemannDiehlBusch <: LowStorageRungeKutta2N (the named algorithm type)"
+    },
+    {
+     "line": 153,
+     "path": "src/solvers/lsrk.jl",
+     "what": "tableau(::LSRK144NiegemannDiehlBusch, RT): the 14-stage A/B/C coefficients, used by init_cache"
+    },
+    {
+     "line": 49,
+     "path": "src/solvers/lsrk.jl",
+     "what": "init_cache(prob, ::LowStorageRungeKutta2N): du = zero(u0), tableau(alg, eltype(du))"
+    },
+    {
+     "line": 189,
+     "path": "src/integrators.jl",
+     "what": "init(prob, alg; dt, dtchangeable, save, ...) builds the TimeStepperIntegrator"
+    },
+    {
+     "line": 372,
+     "path": "src/integrators.jl",
+     "what": "step!(integrator): single internal step via __step! (line 381)"
+    },
+    {
+     "line": 417,
+     "path": "src/integrators.jl",
+     "what": "__step!: dt = tdir*_dt when dtchangeable=false (lines 423-426), calls step_u!(integrator) at line 427"
+    },
+    {
+     "line": 449,
+     "path": "src/integrators.jl",
+     "what": "step_u!(integrator) dispatches to step_u!(integrator, integrator.cache) (line 450)"
+    },
+    {
+     "line": 56,
+     "path": "src/solvers/lsrk.jl",
+     "what": "step_u!(int, ::LowStorageRungeKutta2NIncCache): 14-stage low-storage loop updating int.u in place (lines 61-66)"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "src/solvers/lsrk.jl:56",
+     "value": "CTS.step!(integrator) on an integrator built by CTS.init with alg = LSRK144NiegemannDiehlBusch(); the step is executed by step_u!(int, ::LowStorageRungeKutta2NIncCache) at src/solvers/lsrk.jl:56",
+     "what": "resolution",
+     "why_not_forced": "The string names an algorithm type only. Alternatives seen: calling step_u!(integrator) directly (src/integrators.jl:449), step!(integrator, dt) (src/integrators.jl:385), solve (src/integrators.jl:330). step!(integrator) is the public one-step entry. The same LSRK cache is also used as a Multirate component (src/solvers/lsrk.jl:70-105), not used here."
+    },
+    {
+     "cite": "src/solvers/lsrk.jl:65",
+     "value": "SHAPE = (1,)",
+     "what": "state shape",
+     "why_not_forced": "The step updates u in place (u .+= ...), so a mutable array is needed; the smallest is a length-1 vector."
+    },
+    {
+     "cite": "src/integrators.jl:208",
+     "value": "tspan = (t, t + 10*h)",
+     "what": "end time",
+     "why_not_forced": "Any tf > t gives forward direction (compute_tdir, src/integrators.jl:149); with dtchangeable=false the end time does not clip dt."
+    },
+    {
+     "cite": "src/integrators.jl:423",
+     "value": "false",
+     "what": "dtchangeable",
+     "why_not_forced": "Ensures __step! uses dt = tdir*_dt = h with no reduction toward a tstop."
+    },
+    {
+     "cite": "src/integrators.jl:225",
+     "value": "false",
+     "what": "save",
+     "why_not_forced": "The saving callback is not needed for the step and does not affect u."
+    },
+    {
+     "cite": "src/problems.jl:17",
+     "value": "nothing",
+     "what": "parameters p",
+     "why_not_forced": "p is only forwarded to the RHS, which ignores it."
+    },
+    {
+     "cite": "src/problems.jl:66",
+     "value": "CTS.IncrementingODEFunction{true}((du,u,p,s,α,β) -> (du .= α .* f(s,u) .+ β .* du; nothing))",
+     "what": "right-hand side wrapper",
+     "why_not_forced": "LowStorageRungeKutta2N requires the incrementing call form f(du,u,p,t,α,β) meaning du .= α .* f(u,p,t) .+ β .* du (src/problems.jl:64-66, src/solvers/lsrk.jl:8, src/solvers/lsrk.jl:64); the wrapper implements exactly that documented calling convention and no other arithmetic."
+    },
+    {
+     "cite": "src/integrators.jl:206",
+     "value": "u0 = copy(y)",
+     "what": "initial state copy",
+     "why_not_forced": "init uses prob.u0 as integrator.u and step_u! mutates it; copying keeps the caller's y untouched and preserves its element type."
+    }
+   ],
+   "contract": "state",
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "LSRK144NiegemannDiehlBusch",
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+   "language": "julia",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "status": "READY",
+   "step_site": {
+    "line": 56,
+    "path": "src/solvers/lsrk.jl"
+   }
+  },
+  "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0": {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0/attempt1/adapter.jl",
+   "adapter_sha256": "8766d876a07c816c9dd7be2ab42bf1ad71cf32a806037af610cbcb81763af127",
+   "attempts": [
+    {
+     "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0/attempt1/adapter.jl",
+     "adapter_sha256": "8766d876a07c816c9dd7be2ab42bf1ad71cf32a806037af610cbcb81763af127",
+     "attempt": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0/attempt1/attempt.json",
+     "attempt_sha256": "cf58c620f49d7785eef97fb5754247e9e2a820594dea03a94dff139d8d74ebcf",
+     "dir": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0/attempt1/resolution.json",
+     "resolution_sha256": "248e7a74bd7a19d2f8d899146f6a52420db439c61734a8a208c26c11a7fd81e7",
+     "rewrite": false,
+     "smoke": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0/attempt1/smoke.json",
+     "smoke_adapter_sha256": "8766d876a07c816c9dd7be2ab42bf1ad71cf32a806037af610cbcb81763af127",
+     "smoke_sha256": "c9e0e098033774a537db7280fbb0f4e64209cbc309868e255e8ef9a4828e4e79",
+     "smoke_status": "pass",
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 112,
+     "path": "src/solvers/lsrk.jl",
+     "what": "struct LSRK54CarpenterKennedy <: LowStorageRungeKutta2N"
+    },
+    {
+     "line": 114,
+     "path": "src/solvers/lsrk.jl",
+     "what": "tableau(::LSRK54CarpenterKennedy, RT): A, B, C coefficients of the named method"
+    },
+    {
+     "line": 51,
+     "path": "src/solvers/lsrk.jl",
+     "what": "init_cache(prob, alg::LowStorageRungeKutta2N) builds LowStorageRungeKutta2NIncCache(tableau(alg, eltype(du)), du)"
+    },
+    {
+     "line": 189,
+     "path": "src/integrators.jl",
+     "what": "init(prob, alg; dt, dtchangeable, save) builds TimeStepperIntegrator with the cache"
+    },
+    {
+     "line": 372,
+     "path": "src/integrators.jl",
+     "what": "step!(integrator) calls __step!(integrator) once (advance_to_tstop=false)"
+    },
+    {
+     "line": 417,
+     "path": "src/integrators.jl",
+     "what": "__step!: integrator.dt = _dt (dtchangeable=false, no clipping), calls step_u!(integrator)"
+    },
+    {
+     "line": 449,
+     "path": "src/integrators.jl",
+     "what": "step_u!(integrator) dispatches to step_u!(integrator, integrator.cache)"
+    },
+    {
+     "line": 56,
+     "path": "src/solvers/lsrk.jl",
+     "what": "step_u!(int, cache::LowStorageRungeKutta2NIncCache): 5-stage 2N low-storage loop updating u in place"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "src/solvers/lsrk.jl:56",
+     "value": "LSRK54CarpenterKennedy -> step_u!(int, ::LowStorageRungeKutta2NIncCache) at src/solvers/lsrk.jl:56 via CTS.init + CTS.step!",
+     "what": "resolution",
+     "why_not_forced": "The same type can also serve as the outer method of a Multirate algorithm (init_inner/update_inner! at src/solvers/lsrk.jl:72-108, src/solvers/multirate.jl); the string names the single-rate method, so the plain integrator path was used. step!(integrator, dt) (src/integrators.jl:385) was not used; step!(integrator) takes exactly one internal step."
+    },
+    {
+     "cite": "src/solvers/lsrk.jl:66",
+     "value": "(1,) mutable vector (copy(y) as u0)",
+     "what": "state shape",
+     "why_not_forced": "step_u! updates u in place with .+=, so a scalar is not accepted; a length-1 vector is the smallest accepted state."
+    },
+    {
+     "cite": "src/integrators.jl:206",
+     "value": "tspan = (t, t + 100*h)",
+     "what": "end time",
+     "why_not_forced": "init needs a tspan with tf > t0 for forward direction; any tf beyond t + h works, and with dtchangeable=false dt is never clipped."
+    },
+    {
+     "cite": "src/integrators.jl:424",
+     "value": "false",
+     "what": "dtchangeable",
+     "why_not_forced": "Keeps integrator.dt equal to h regardless of tstops."
+    },
+    {
+     "cite": "src/integrators.jl:222",
+     "value": "false",
+     "what": "save",
+     "why_not_forced": "The saving callback does not affect the step; disabled to avoid extra copies."
+    },
+    {
+     "cite": "src/solvers/lsrk.jl:63",
+     "value": "nothing",
+     "what": "parameters p",
+     "why_not_forced": "p is only forwarded to the right-hand side, which the wrapper ignores."
+    },
+    {
+     "cite": "src/problems.jl:66",
+     "value": "IncrementingODEFunction{true}((du,u,p,tau,alpha,beta) -> du .= alpha .* f(tau,u) .+ beta .* du)",
+     "what": "rhs wrapper",
+     "why_not_forced": "LowStorageRungeKutta2N requires the incrementing call form f(du,u,p,t,alpha,beta) documented at problems.jl:66-67; the wrapper implements exactly that calling convention around the caller's f."
+    }
+   ],
+   "contract": "state",
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "LSRK54CarpenterKennedy",
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+   "language": "julia",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "status": "READY",
+   "step_site": {
+    "line": 56,
+    "path": "src/solvers/lsrk.jl"
+   }
+  },
+  "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030": {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030/attempt1/adapter.jl",
+   "adapter_sha256": "46ffcd12d19d663539a399e80c682ab8ef209a97009a71cdfea813c8e7e6e668",
+   "attempts": [
+    {
+     "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030/attempt1/adapter.jl",
+     "adapter_sha256": "46ffcd12d19d663539a399e80c682ab8ef209a97009a71cdfea813c8e7e6e668",
+     "attempt": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030/attempt1/attempt.json",
+     "attempt_sha256": "6833bc8fc9b93d4975080f0d9140972b7962e1d80c73d0c7d682eb7041b802e7",
+     "dir": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030/attempt1/resolution.json",
+     "resolution_sha256": "dc84ec17587d0690df35f20b7c331d8eb3017a4c72a84f9a2e9c6c5aa918fc10",
+     "rewrite": false,
+     "smoke": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030/attempt1/smoke.json",
+     "smoke_adapter_sha256": "46ffcd12d19d663539a399e80c682ab8ef209a97009a71cdfea813c8e7e6e668",
+     "smoke_sha256": "2c2253f0af7a59135273ee920cd04b59e9d4902c2c43ab684b59b6cb53a70e58",
+     "smoke_status": "pass",
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 216,
+     "path": "src/solvers/lsrk.jl",
+     "what": "struct LSRKEulerMethod <: LowStorageRungeKutta2N"
+    },
+    {
+     "line": 217,
+     "path": "src/solvers/lsrk.jl",
+     "what": "tableau(::LSRKEulerMethod, RT): A=(0,), B=(1,), C=(0,); fixed by the type, no choice"
+    },
+    {
+     "line": 189,
+     "path": "src/integrators.jl",
+     "what": "CTS.init(prob, alg; dt) builds the TimeStepperIntegrator"
+    },
+    {
+     "line": 252,
+     "path": "src/integrators.jl",
+     "what": "init_cache(prob, alg; dt) -> src/solvers/lsrk.jl:49 builds LowStorageRungeKutta2NIncCache"
+    },
+    {
+     "line": 372,
+     "path": "src/integrators.jl",
+     "what": "CTS.step!(integrator): advance_to_tstop=false, so one __step! (line 381)"
+    },
+    {
+     "line": 427,
+     "path": "src/integrators.jl",
+     "what": "__step! sets dt=_dt (tstop far away) and calls step_u!(integrator)"
+    },
+    {
+     "line": 450,
+     "path": "src/integrators.jl",
+     "what": "step_u!(integrator, integrator.cache) dispatches on the LSRK cache"
+    },
+    {
+     "line": 56,
+     "path": "src/solvers/lsrk.jl",
+     "what": "step_u!(int, ::LowStorageRungeKutta2NIncCache): per stage f(du,u,p,t+C*dt,1,A) (line 64) and u .+= (dt*B) .* du (line 65)"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "src/solvers/lsrk.jl:216",
+     "value": "LSRKEulerMethod -> step_u!(int, ::LowStorageRungeKutta2NIncCache) at src/solvers/lsrk.jl:56, driven by CTS.init + CTS.step!",
+     "what": "resolution",
+     "why_not_forced": "Alternatives seen: the same LSRK cache is also used as the outer method of multirate stepping (init_inner/update_inner! at src/solvers/lsrk.jl:69-103, src/solvers/multirate.jl), which the string does not name; CTS.solve/solve! would run multiple steps. The single-step public entry CTS.step! is the direct path."
+    },
+    {
+     "cite": "src/solvers/lsrk.jl:65",
+     "value": "(1,)",
+     "what": "state shape",
+     "why_not_forced": "The step updates u in place (u .+= ...), so a scalar state is not accepted; a length-1 vector is the smallest mutable state."
+    },
+    {
+     "cite": "src/integrators.jl:425",
+     "value": "t + 10*h",
+     "what": "end time",
+     "why_not_forced": "tf only enters as a tstop that could shorten dt; any tf beyond t+h keeps dt = h."
+    },
+    {
+     "cite": "src/problems.jl:17",
+     "value": "nothing",
+     "what": "parameters p",
+     "why_not_forced": "p is only forwarded to the right-hand side, which ignores it."
+    },
+    {
+     "cite": "src/problems.jl:64",
+     "value": "IncrementingODEFunction{true}((du,u,p,tau,alpha,beta) -> du .= alpha .* f(tau,u) .+ beta .* du)",
+     "what": "right-hand side wrapper",
+     "why_not_forced": "LowStorageRungeKutta2N requires the incrementing call form f(du,u,p,t,alpha,beta) documented as du .= alpha .* f(u,p,t) .+ beta .* du; the wrapper only implements that calling convention."
+    },
+    {
+     "cite": "src/integrators.jl:206",
+     "value": "u0 = copy(y)",
+     "what": "initial state copy",
+     "why_not_forced": "The integrator mutates u0 in place; copying keeps the caller's y unchanged and keeps its element type."
+    },
+    {
+     "cite": "src/integrators.jl:189",
+     "value": "defaults (dtchangeable=true, advance_to_tstop=false, save=true, no callbacks)",
+     "what": "init options",
+     "why_not_forced": "Left at the code's defaults; none of them changes dt when tf is beyond t+h."
+    }
+   ],
+   "contract": "state",
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "LSRKEulerMethod",
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "language": "julia",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "status": "READY",
+   "step_site": {
+    "line": 56,
+    "path": "src/solvers/lsrk.jl"
+   }
+  },
+  "CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70": {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70/attempt1/adapter.jl",
+   "adapter_sha256": "12cc0fbf712709b5c19d5895919f5dda02bd712d8ce04e0c90cd6873b4fd7bd0",
+   "attempts": [
+    {
+     "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70/attempt1/adapter.jl",
+     "adapter_sha256": "12cc0fbf712709b5c19d5895919f5dda02bd712d8ce04e0c90cd6873b4fd7bd0",
+     "attempt": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70/attempt1/attempt.json",
+     "attempt_sha256": "ddcf46b484d86220e0d2dcca9127f7a9c2c1f1f4a7ae87a0c1add260bdfd09ae",
+     "dir": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70/attempt1/resolution.json",
+     "resolution_sha256": "827316f0406d5dd6e93745c0876ebc8159ac58f6cf5e921fc08ee294d933c668",
+     "rewrite": false,
+     "smoke": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70/attempt1/smoke.json",
+     "smoke_adapter_sha256": "12cc0fbf712709b5c19d5895919f5dda02bd712d8ce04e0c90cd6873b4fd7bd0",
+     "smoke_sha256": "5b3b268c70597084f63d7b605fbe8ff2763f215adcb16a66a12a56f4d275ba72",
+     "smoke_status": "pass",
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 121,
+     "path": "src/solvers/explicit_tableaus.jl",
+     "what": "struct RK4 <: ERKAlgorithmName"
+    },
+    {
+     "line": 122,
+     "path": "src/solvers/explicit_tableaus.jl",
+     "what": "ExplicitTableau(::RK4) defines the RK4 Butcher tableau"
+    },
+    {
+     "line": 66,
+     "path": "src/solvers/explicit_tableaus.jl",
+     "what": "ExplicitAlgorithm(name::ERKAlgorithmName, constraint = default_constraint(name)) builds an IMEXAlgorithm with IMEXTableau(name) and no Newton solver"
+    },
+    {
+     "line": 189,
+     "path": "src/integrators.jl",
+     "what": "init(prob, alg; dt, ...) builds the TimeStepperIntegrator, calling init_cache at line 252"
+    },
+    {
+     "line": 35,
+     "path": "src/solvers/imex_ark.jl",
+     "what": "init_cache(prob, alg::IMEXAlgorithm{Unconstrained}) returns an IMEXARKCache"
+    },
+    {
+     "line": 372,
+     "path": "src/integrators.jl",
+     "what": "step!(integrator) calls __step!(integrator) once (advance_to_tstop = false)"
+    },
+    {
+     "line": 417,
+     "path": "src/integrators.jl",
+     "what": "__step! sets dt = tdir * _dt (line 426, dtchangeable = false) and calls step_u!(integrator) (line 427)"
+    },
+    {
+     "line": 450,
+     "path": "src/integrators.jl",
+     "what": "step_u!(integrator) dispatches to step_u!(integrator, integrator.cache)"
+    },
+    {
+     "line": 69,
+     "path": "src/solvers/imex_ark.jl",
+     "what": "step_u!(integrator, cache::IMEXARKCache): runs the stages (step_stages!) and updates u in place"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "src/solvers/explicit_tableaus.jl:66",
+     "value": "RK4 -> CTS.ExplicitAlgorithm(CTS.RK4()) advanced with CTS.step!(integrator), step site step_u!(integrator, ::IMEXARKCache)",
+     "what": "resolution",
+     "why_not_forced": "RK4 is an algorithm name; the only documented wrapper for ERK names is ExplicitAlgorithm (explicit_tableaus.jl:50). Alternatives seen: building IMEXAlgorithm directly from IMEXTableau(RK4()) (explicit_tableaus.jl:75, imex_tableaus.jl:152, which requires a NewtonsMethod), and ExplicitAlgorithm(RK4(), SSP()) routing to the IMEXSSPRKCache step_u! at src/solvers/imex_ssprk.jl:95; the default constraint path was taken."
+    },
+    {
+     "cite": "src/ClimaTimeSteppers.jl:120",
+     "value": "constraint = default_constraint(RK4()) = Unconstrained()",
+     "what": "default method/order",
+     "why_not_forced": "ExplicitAlgorithm takes an optional constraint argument; the string names none, so the code's default is used (RK4 is not an SSPRKAlgorithmName)."
+    },
+    {
+     "cite": "src/solvers/imex_ark.jl:69",
+     "value": "SHAPE = (1,), state is copy(y)",
+     "what": "state shape",
+     "why_not_forced": "The step mutates u in place and allocates work arrays with zero(u0), so a mutable array is required; a length-1 vector is the smallest. copy(y) keeps y's element type and protects the caller's array (init stores u0 itself as integrator.u, integrators.jl:238)."
+    },
+    {
+     "cite": "src/functions.jl:135",
+     "value": "ClimaODEFunction(; T_exp! = (du, u, p, t) -> (du .= f(t, u); nothing)), p = nothing",
+     "what": "right-hand side wiring",
+     "why_not_forced": "The code accepts tendencies as T_exp!, T_lim! or T_imp!; T_exp! (unlimited explicit tendency) is the plain explicit RHS. Parameters are only forwarded, so nothing is passed."
+    },
+    {
+     "cite": "src/integrators.jl:207",
+     "value": "tspan = (t, t + h + h)",
+     "what": "end time",
+     "why_not_forced": "The problem needs a time span; any tf > t + h works. Together with dtchangeable = false the step size is never clipped."
+    },
+    {
+     "cite": "src/integrators.jl:426",
+     "value": "false",
+     "what": "dtchangeable",
+     "why_not_forced": "With dtchangeable = false, __step! uses dt = tdir * _dt exactly, so h is never reduced to hit a tstop."
+    },
+    {
+     "cite": "src/integrators.jl:372",
+     "value": "CTS.step!(integrator) with default advance_to_tstop = false",
+     "what": "entry call",
+     "why_not_forced": "step!(integrator) takes exactly one internal step; step!(integrator, dt) and solve! were alternatives that may loop."
+    },
+    {
+     "cite": "src/integrators.jl:189",
+     "value": "init defaults otherwise (save = true, saveat = nothing, no callback); cast_tableau_to_state_eltype = false as set by ExplicitAlgorithm",
+     "what": "solver options",
+     "why_not_forced": "Left at defaults; they do not change the step."
+    }
+   ],
+   "contract": "state",
+   "default_config": true,
+   "final_attempt": 1,
+   "function": "RK4",
+   "key": "CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70",
+   "language": "julia",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "status": "READY",
+   "step_site": {
+    "line": 69,
+    "path": "src/solvers/imex_ark.jl"
+   }
+  },
+  "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad": {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad/attempt1/adapter.jl",
+   "adapter_sha256": "1b4584264360b63a3fa9a8c323d1cb5814813aa0fc67ddb77643dfd207c29b63",
+   "attempts": [
+    {
+     "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad/attempt1/adapter.jl",
+     "adapter_sha256": "1b4584264360b63a3fa9a8c323d1cb5814813aa0fc67ddb77643dfd207c29b63",
+     "attempt": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad/attempt1/attempt.json",
+     "attempt_sha256": "6af011c384adabbe05c5bea065cee27299a1419d75e02e236d45ac3436ecac91",
+     "dir": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad/attempt1/resolution.json",
+     "resolution_sha256": "6f6fc82886aa84765077689833180d8c27bcca608a32acfacde24cef50b1962e",
+     "rewrite": false,
+     "smoke": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad/attempt1/smoke.json",
+     "smoke_adapter_sha256": "1b4584264360b63a3fa9a8c323d1cb5814813aa0fc67ddb77643dfd207c29b63",
+     "smoke_sha256": "7448fd0694fb3c92ce340d61e4ecd82e287c7ec32054af68e2fee20cbfd6df74",
+     "smoke_status": "pass",
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 90,
+     "path": "src/solvers/explicit_tableaus.jl",
+     "what": "struct SSP22Heuns <: SSPRKAlgorithmName (exported at line 2)"
+    },
+    {
+     "line": 91,
+     "path": "src/solvers/explicit_tableaus.jl",
+     "what": "ExplicitTableau(::SSP22Heuns) defines the 2-stage tableau"
+    },
+    {
+     "line": 66,
+     "path": "src/solvers/explicit_tableaus.jl",
+     "what": "ExplicitAlgorithm(name::ERKAlgorithmName, constraint = default_constraint(name)) builds IMEXAlgorithm with IMEXTableau(name)"
+    },
+    {
+     "line": 82,
+     "path": "src/solvers/explicit_tableaus.jl",
+     "what": "default_constraint(::SSPRKAlgorithmName) = SSP() selects the IMEXAlgorithm{SSP} path"
+    },
+    {
+     "line": 189,
+     "path": "src/integrators.jl",
+     "what": "init(prob, alg; dt, ...) builds TimeStepperIntegrator and calls init_cache (line 252)"
+    },
+    {
+     "line": 33,
+     "path": "src/solvers/imex_ssprk.jl",
+     "what": "init_cache(prob, alg::IMEXAlgorithm{SSP}) returns IMEXSSPRKCache"
+    },
+    {
+     "line": 372,
+     "path": "src/integrators.jl",
+     "what": "step!(integrator) calls __step!(integrator) once (line 381) when advance_to_tstop = false"
+    },
+    {
+     "line": 417,
+     "path": "src/integrators.jl",
+     "what": "__step! sets dt = tdir * _dt when dtchangeable = false and calls step_u!(integrator) (line 427), which dispatches on the cache (line 450)"
+    },
+    {
+     "line": 95,
+     "path": "src/solvers/imex_ssprk.jl",
+     "what": "step_u!(integrator, cache::IMEXSSPRKCache): stages via step_stages! (line 103), final in-place update of u (lines 120/122)"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "src/solvers/explicit_tableaus.jl:66",
+     "value": "SSP22Heuns -> ExplicitAlgorithm(SSP22Heuns()) -> step_u!(integrator, ::IMEXSSPRKCache) at src/solvers/imex_ssprk.jl:95",
+     "what": "resolution",
+     "why_not_forced": "SSP22Heuns is an algorithm name; ExplicitAlgorithm is the constructor for ERK names. Alternatives seen: ExplicitAlgorithm(ExplicitTableau(SSP22Heuns())) (explicit_tableaus.jl:58), which defaults to Unconstrained() and steps through the IMEX-ARK step_u! in src/solvers/imex_ark.jl; building IMEXAlgorithm directly. The name constructor with its own default constraint is the most direct mapping."
+    },
+    {
+     "cite": "src/solvers/explicit_tableaus.jl:82",
+     "value": "SSP() (default of ExplicitAlgorithm for an SSPRKAlgorithmName)",
+     "what": "constraint",
+     "why_not_forced": "ExplicitAlgorithm accepts a constraint argument; left at its default, which selects the SSP step path"
+    },
+    {
+     "cite": "src/solvers/imex_ssprk.jl:120",
+     "value": "SHAPE = (1,), a 1-element array",
+     "what": "state shape",
+     "why_not_forced": "the code updates u in place by broadcasting and builds work arrays with zero(u0), so a mutable array is needed; the smallest is length 1"
+    },
+    {
+     "cite": "src/functions.jl:164",
+     "value": "ClimaODEFunction(; T_exp! = (du, u, p, t) -> du .= f(t, u)); no T_lim!, T_imp!, limiter, dss or cache functions",
+     "what": "right-hand side wiring",
+     "why_not_forced": "ClimaODEFunction takes several optional tendencies; f is supplied as the explicit tendency only, other hooks left at their no-op defaults"
+    },
+    {
+     "cite": "src/integrators.jl:423",
+     "value": "tspan = (t, t + h) with dtchangeable = false",
+     "what": "end time",
+     "why_not_forced": "with dtchangeable = false __step! uses dt = tdir * _dt regardless of tstops, so h is never clipped; tf only sets the direction (tf > t0)"
+    },
+    {
+     "cite": "src/problems.jl:17",
+     "value": "p = nothing",
+     "what": "parameters",
+     "why_not_forced": "p is only forwarded to T_exp!, which ignores it"
+    },
+    {
+     "cite": "src/integrators.jl:200",
+     "value": "save = false",
+     "what": "saving",
+     "why_not_forced": "the saving callback is optional and does not affect the step"
+    }
+   ],
+   "contract": "state",
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "SSP22Heuns",
+   "key": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad",
+   "language": "julia",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "status": "READY",
+   "step_site": {
+    "line": 95,
+    "path": "src/solvers/imex_ssprk.jl"
+   }
+  },
+  "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883": {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883/attempt1/adapter.jl",
+   "adapter_sha256": "3f26651b6868fc795869debf3d43cafd69490115d338e333e1b8aeb526403d2d",
+   "attempts": [
+    {
+     "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883/attempt1/adapter.jl",
+     "adapter_sha256": "3f26651b6868fc795869debf3d43cafd69490115d338e333e1b8aeb526403d2d",
+     "attempt": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883/attempt1/attempt.json",
+     "attempt_sha256": "3b2b90698f62aedf8d5302aa98586526d7612b4d41dc8d1fc7ab0d3d67cee4f7",
+     "dir": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883/attempt1/resolution.json",
+     "resolution_sha256": "1e66faa44bb4eedeca12d376fa598090ca03a75780e3b0a2c7c303d989e736a9",
+     "rewrite": false,
+     "smoke": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883/attempt1/smoke.json",
+     "smoke_adapter_sha256": "3f26651b6868fc795869debf3d43cafd69490115d338e333e1b8aeb526403d2d",
+     "smoke_sha256": "ea89c05c350ced71df4723a6ea53708e35eaff503e138b1a71c68a7843be0ce9",
+     "smoke_status": "pass",
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 103,
+     "path": "src/solvers/explicit_tableaus.jl",
+     "what": "struct SSP33ShuOsher <: SSPRKAlgorithmName"
+    },
+    {
+     "line": 104,
+     "path": "src/solvers/explicit_tableaus.jl",
+     "what": "ExplicitTableau(::SSP33ShuOsher): the tableau of the name"
+    },
+    {
+     "line": 66,
+     "path": "src/solvers/explicit_tableaus.jl",
+     "what": "ExplicitAlgorithm(name, constraint = default_constraint(name)) builds an IMEXAlgorithm with IMEXTableau(name)"
+    },
+    {
+     "line": 82,
+     "path": "src/solvers/explicit_tableaus.jl",
+     "what": "default_constraint(::SSPRKAlgorithmName) = SSP()"
+    },
+    {
+     "line": 189,
+     "path": "src/integrators.jl",
+     "what": "init(prob, alg; dt, ...) builds the TimeStepperIntegrator; calls init_cache at line 252"
+    },
+    {
+     "line": 33,
+     "path": "src/solvers/imex_ssprk.jl",
+     "what": "init_cache(prob, alg::IMEXAlgorithm{SSP}) returns IMEXSSPRKCache"
+    },
+    {
+     "line": 372,
+     "path": "src/integrators.jl",
+     "what": "step!(integrator) calls __step!(integrator) once (line 381, advance_to_tstop=false)"
+    },
+    {
+     "line": 417,
+     "path": "src/integrators.jl",
+     "what": "__step! sets integrator.dt = tdir * _dt (dtchangeable=false) and calls step_u!(integrator) at line 427"
+    },
+    {
+     "line": 449,
+     "path": "src/integrators.jl",
+     "what": "step_u!(integrator) dispatches to step_u!(integrator, integrator.cache)"
+    },
+    {
+     "line": 95,
+     "path": "src/solvers/imex_ssprk.jl",
+     "what": "step_u!(integrator, ::IMEXSSPRKCache): one SSPRK step updating integrator.u in place"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "src/solvers/explicit_tableaus.jl:66",
+     "value": "SSP33ShuOsher via ExplicitAlgorithm(SSP33ShuOsher()) with its default SSP constraint -> step_u!(integrator, ::IMEXSSPRKCache) at src/solvers/imex_ssprk.jl:95",
+     "what": "resolution",
+     "why_not_forced": "The name is an algorithm-name tag, not an algorithm. Alternatives seen: ExplicitAlgorithm(SSP33ShuOsher(), Unconstrained()) or IMEXAlgorithm(Unconstrained(), ...) with IMEXTableau(SSP33ShuOsher()) (explicit_tableaus.jl:75) would run the Butcher-form IMEX-ARK step in src/solvers/imex_ark.jl; ExplicitAlgorithm is the constructor the docstring (explicit_tableaus.jl:55) pairs with this name."
+    },
+    {
+     "cite": "src/solvers/explicit_tableaus.jl:82",
+     "value": "constraint = default_constraint(SSP33ShuOsher()) = SSP() (Shu-Osher low-storage SSPRK form)",
+     "what": "default method/order",
+     "why_not_forced": "The string does not name the constraint; ExplicitAlgorithm's default argument (explicit_tableaus.jl:66) is used."
+    },
+    {
+     "cite": "src/solvers/imex_ssprk.jl:122",
+     "value": "SHAPE = (1,): a 1-element vector",
+     "what": "state shape",
+     "why_not_forced": "The step updates u in place with broadcast assignment, so a scalar is not accepted; a length-1 vector is the smallest accepted state."
+    },
+    {
+     "cite": "src/integrators.jl:207",
+     "value": "tspan = (t, t + 10*h)",
+     "what": "end time",
+     "why_not_forced": "Any end time beyond t + h works; with dtchangeable=false dt is never clipped anyway."
+    },
+    {
+     "cite": "src/integrators.jl:423",
+     "value": "false",
+     "what": "dtchangeable",
+     "why_not_forced": "Keeps integrator.dt equal to h regardless of tstops."
+    },
+    {
+     "cite": "src/integrators.jl:225",
+     "value": "false (no saving callback)",
+     "what": "save",
+     "why_not_forced": "Saving does not affect the step; disabled to avoid extra work."
+    },
+    {
+     "cite": "src/problems.jl:17",
+     "value": "nothing",
+     "what": "parameters p",
+     "why_not_forced": "p is only forwarded to the tendency, which ignores it."
+    },
+    {
+     "cite": "src/functions.jl:135",
+     "value": "ClimaODEFunction(; T_exp! = (du, u, p, t) -> (du .= f(t, u); nothing)), no T_imp!, T_lim!, defaults for all others",
+     "what": "right-hand side wrapper",
+     "why_not_forced": "A purely explicit tendency is the smallest ODE function the explicit SSP step accepts."
+    },
+    {
+     "cite": "src/integrators.jl:372",
+     "value": "CTS.step!(integrator) (one __step!)",
+     "what": "step call",
+     "why_not_forced": "Public one-step entry; calling step_u! directly would also do one step."
+    }
+   ],
+   "contract": "state",
+   "default_config": true,
+   "final_attempt": 1,
+   "function": "SSP33ShuOsher",
+   "key": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883",
+   "language": "julia",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "status": "READY",
+   "step_site": {
+    "line": 95,
+    "path": "src/solvers/imex_ssprk.jl"
+   }
+  },
+  "GeoscienceAustralia__anuga_core__DE1__cc802437b6": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE1__cc802437b6/attempt1/attempt.json",
+     "attempt_sha256": "5338f2230aa1df1d20209b5388d64e7c625a98fe565d59458a118295dc2370bb",
+     "dir": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE1__cc802437b6/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE1__cc802437b6/attempt1/resolution.json",
+     "resolution_sha256": "dada9022ee80df0d3742d6cee3ae4819c17ccc11a3fb1c46be6c9843edf9b567",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 4818,
+     "path": "anuga/shallow_water/shallow_water_domain.py",
+     "what": "set_flow_algorithm: flow_algorithm == 'DE1' calls _set_DE1_defaults()"
+    },
+    {
+     "line": 3882,
+     "path": "anuga/shallow_water/shallow_water_domain.py",
+     "what": "_set_DE1_defaults: set_timestepping_method(2), i.e. 'rk2'"
+    },
+    {
+     "line": 2052,
+     "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+     "what": "_evolve_base: timestepping_method 'rk2' calls self.evolve_one_rk2_step(yieldstep, finaltime)"
+    },
+    {
+     "line": 6748,
+     "path": "anuga/shallow_water/shallow_water_domain.py",
+     "what": "Domain.evolve_one_rk2_step: backup, two Euler stages (compute_fluxes, update_conserved_quantities), saxpy(0.5, 0.5)"
+    },
+    {
+     "line": 6228,
+     "path": "anuga/shallow_water/shallow_water_domain.py",
+     "what": "update_conserved_quantities: calls the compiled sw_domain_openmp_ext.update_conserved_quantities(self, timestep)"
+    },
+    {
+     "line": 1637,
+     "path": "anuga/shallow_water/sw_domain_openmp_ext.pyx",
+     "what": "Cython wrapper calls _openmp_update_conserved_quantities(D, timestep)"
+    },
+    {
+     "line": 405,
+     "path": "anuga/shallow_water/sw_domain_openmp.c",
+     "what": "_openmp_update_conserved_quantities calls core_update_conserved_quantities"
+    },
+    {
+     "line": 2400,
+     "path": "anuga/shallow_water/gpu/core_kernels.c",
+     "what": "core_update_conserved_quantities: the state update Q += dt * explicit_update of each RK2 stage (combined by core_saxpy_conserved_quantities, core_kernels.c:2714)"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "anuga/shallow_water/shallow_water_domain.py:4818",
+     "value": "DE1 -> flow_algorithm 'DE1' of the shallow-water Domain, whose time step is evolve_one_rk2_step; the arithmetic of the step is in core_update_conserved_quantities (C)",
+     "what": "resolution",
+     "why_not_forced": "Alternatives seen: the Python orchestrator Domain.evolve_one_rk2_step (shallow_water_domain.py:6748), which itself performs no arithmetic on the state; generic_domain.py:2179 evolve_one_rk2_step (base class, overridden); the GPU paths _evolve_one_rk2_step_c (shallow_water_domain.py:7540) and evolve_one_rk2_step_gpu (sw_domain_gpu_ext.pyx:2275); DE1_7 (shallow_water_domain.py:4049) is a different flow algorithm. The CPU OpenMP path was picked as the default multiprocessor mode."
+    }
+   ],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "DE1",
+   "key": "GeoscienceAustralia__anuga_core__DE1__cc802437b6",
+   "language": "c",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "status": "NO ADAPTER: compiled",
+   "step_site": {
+    "line": 2400,
+    "path": "anuga/shallow_water/gpu/core_kernels.c"
+   }
+  },
+  "GeoscienceAustralia__anuga_core__DE2__58e96ecda0": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE2__58e96ecda0/attempt1/attempt.json",
+     "attempt_sha256": "861c459289fb7c754e78f41fc24f84b6ad4ea2687d1a4216d851a009253d7ea2",
+     "dir": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE2__58e96ecda0/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE2__58e96ecda0/attempt1/resolution.json",
+     "resolution_sha256": "88cafd7e116eb72f56fde31a7e9aa089fbea7f553f6d65b989689cfbdfecab71",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 4821,
+     "path": "anuga/shallow_water/shallow_water_domain.py",
+     "what": "set_flow_algorithm('DE2') dispatches to _set_DE2_defaults"
+    },
+    {
+     "line": 3998,
+     "path": "anuga/shallow_water/shallow_water_domain.py",
+     "what": "_set_DE2_defaults sets timestepping method 3"
+    },
+    {
+     "line": 1753,
+     "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+     "what": "set_timestepping_method maps 3 to 'rk3'"
+    },
+    {
+     "line": 2055,
+     "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+     "what": "evolve loop calls evolve_one_rk3_step for 'rk3'"
+    },
+    {
+     "line": 7902,
+     "path": "anuga/shallow_water/shallow_water_domain.py",
+     "what": "Domain.evolve_one_rk3_step: Python orchestration of three Euler stages"
+    },
+    {
+     "line": 7948,
+     "path": "anuga/shallow_water/shallow_water_domain.py",
+     "what": "stage update via self.update_conserved_quantities()"
+    },
+    {
+     "line": 6228,
+     "path": "anuga/shallow_water/shallow_water_domain.py",
+     "what": "Domain.update_conserved_quantities calls compiled sw_domain_openmp_ext.update_conserved_quantities (other modes raise 'Not implemented' at 6226)"
+    },
+    {
+     "line": 1637,
+     "path": "anuga/shallow_water/sw_domain_openmp_ext.pyx",
+     "what": "Cython calls C _openmp_update_conserved_quantities(D, timestep); stage combination via _openmp_saxpy_conserved_quantities at 1651"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "anuga/shallow_water/sw_domain_openmp_ext.pyx:1637",
+     "value": "DE2 flow algorithm -> Domain.evolve_one_rk3_step, whose state updates execute in the compiled kernel called at sw_domain_openmp_ext.pyx:1637",
+     "what": "resolution",
+     "why_not_forced": "DE2 is a flow_algorithm name of the shallow-water Domain. Alternatives seen: the GPU path (_evolve_one_rk3_step_gpu / _evolve_one_rk3_step_c, shallow_water_domain.py:7639 and 7803, C/GPU kernels) and Generic_Domain.evolve_one_rk3_step (generic_domain.py:2258), which is not the DE2 shallow-water path. The Python method only orchestrates; every state update and stage combination runs in compiled Cython/C on the Domain's float64 centroid arrays."
+    }
+   ],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "DE2",
+   "key": "GeoscienceAustralia__anuga_core__DE2__58e96ecda0",
+   "language": "cython",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "status": "NO ADAPTER: compiled",
+   "step_site": {
+    "line": 1637,
+    "path": "anuga/shallow_water/sw_domain_openmp_ext.pyx"
+   }
+  },
+  "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841/attempt1/attempt.json",
+     "attempt_sha256": "4cff4310f897657b7195aa834446dc3059829c26c89abb67830a6b1a2ad0c7b1",
+     "dir": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841/attempt1/resolution.json",
+     "resolution_sha256": "bf69b6557024f1e0bb5400d26f1e2868f99ec0c410cbb14522fb858645266c0d",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 2179,
+     "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+     "what": "Generic_Domain.evolve_one_rk2_step(yieldstep, finaltime): Python orchestration of the two Euler stages and the combination"
+    },
+    {
+     "line": 2210,
+     "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+     "what": "first stage: self.update_conserved_quantities()"
+    },
+    {
+     "line": 2698,
+     "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+     "what": "update_conserved_quantities calls Q.update(timestep) for each conserved quantity"
+    },
+    {
+     "line": 2469,
+     "path": "anuga/abstract_2d_finite_volumes/quantity.py",
+     "what": "Quantity.update calls quantity_openmp_ext.update(self, timestep)"
+    },
+    {
+     "line": 84,
+     "path": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+     "what": "Cython wrapper update (typed np.ndarray[double] buffers, line 38) calls C _update"
+    },
+    {
+     "line": 634,
+     "path": "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+     "what": "_update (line 613): centroid_values[k] += timestep * explicit_update[k], the stage update on double*"
+    },
+    {
+     "line": 2250,
+     "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+     "what": "combination saxpy_conserved_quantities(0.5, 0.5) -> Quantity.saxpy_centroid_values (quantity.py:2552) -> quantity_openmp_ext.pyx:119 -> C _saxpy_centroid_values (quantity_openmp.c:606)"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "anuga/abstract_2d_finite_volumes/generic_domain.py:2179",
+     "value": "Generic_Domain.evolve_one_rk2_step (generic_domain.py:2179), whose state updates run in C _update (quantity_openmp.c:634) and _saxpy_centroid_values (quantity_openmp.c:606)",
+     "what": "resolution",
+     "why_not_forced": "Other sites with the same name: the Domain.evolve_one_rk2_step override in shallow_water/shallow_water_domain.py:6748 (same Quantity.update / saxpy C kernels on CPU; GPU dispatch to _evolve_one_rk2_step_c/_gpu at 6762/6764), gpu_evolve_one_rk2_step in shallow_water/gpu/gpu_kernels.c:686 and its Cython wrapper evolve_one_rk2_step_gpu in shallow_water/sw_domain_gpu_ext.pyx:2275. All perform the state arithmetic in compiled code; the generic one is chosen as the most direct, solver-agnostic owner of the name."
+    }
+   ],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "evolve_one_rk2_step",
+   "key": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+   "language": "c",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "status": "NO ADAPTER: compiled",
+   "step_site": {
+    "line": 634,
+    "path": "anuga/abstract_2d_finite_volumes/quantity_openmp.c"
+   }
+  },
+  "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102/attempt1/attempt.json",
+     "attempt_sha256": "e5ea85a563a9a5b8c6eba4cdbd0601001ee0c605f8922134fe8b06ae0d918f7d",
+     "dir": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102/attempt1/resolution.json",
+     "resolution_sha256": "b62d0e42ed83cb66e005f5c1f881680d1fa744fcaceef6829cefe36a30f72923",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 2258,
+     "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+     "what": "Generic_Domain.evolve_one_rk3_step(yieldstep, finaltime): Python orchestration of the three Euler stages and their combinations"
+    },
+    {
+     "line": 2268,
+     "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+     "what": "backup_conserved_quantities -> Quantity.backup_centroid_values -> Cython backup_centroid_values (quantity_openmp_ext.pyx:89)"
+    },
+    {
+     "line": 2283,
+     "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+     "what": "compute_fluxes: the right-hand side is the domain's own flux computation; abstract here (generic_domain.py:2527), compiled in the shallow-water subclass"
+    },
+    {
+     "line": 2292,
+     "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+     "what": "update_conserved_quantities (generic_domain.py:2685) -> Q.update(timestep) at generic_domain.py:2698"
+    },
+    {
+     "line": 2469,
+     "path": "anuga/abstract_2d_finite_volumes/quantity.py",
+     "what": "Quantity.update imports quantity_openmp_ext.update and calls it"
+    },
+    {
+     "line": 84,
+     "path": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+     "what": "_update(N, timestep, centroid_values, explicit_update, semi_implicit_update) on double* buffers: the Euler stage applied to the state"
+    },
+    {
+     "line": 2331,
+     "path": "anuga/abstract_2d_finite_volumes/generic_domain.py",
+     "what": "saxpy_conserved_quantities(0.25, 0.75) -> Quantity.saxpy_centroid_values -> Cython _saxpy_centroid_values (quantity_openmp_ext.pyx:119); same at 2372 with (2.0, 1.0, 3.0)"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "anuga/abstract_2d_finite_volumes/generic_domain.py:2258",
+     "value": "Generic_Domain.evolve_one_rk3_step (generic_domain.py:2258), whose state updates run in the Cython quantity_openmp_ext.update (quantity_openmp_ext.pyx:84)",
+     "what": "resolution",
+     "why_not_forced": "Other sites with this name: shallow_water/shallow_water_domain.py:7902 (Domain.evolve_one_rk3_step override, same structure, same Q.update/saxpy Cython kernels, RHS from the compiled shallow-water flux kernels); shallow_water/sw_domain_gpu_ext.pyx:2296 evolve_one_rk3_step_gpu and gpu/gpu_kernels.c:823 gpu_evolve_one_rk3_step (GPU path, C). The generic one is the base definition and is the most directly named."
+    }
+   ],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "evolve_one_rk3_step",
+   "key": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+   "language": "cython",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "status": "NO ADAPTER: compiled",
+   "step_site": {
+    "line": 84,
+    "path": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+   }
+  },
+  "idaholab__moose__ActuallyExplicitEuler__2a011ed080": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/idaholab__moose__ActuallyExplicitEuler__2a011ed080/attempt1/attempt.json",
+     "attempt_sha256": "f9a3da12ed3767770d4d893a82a6ebbacf963b9c7b170db62abd368a5207da19",
+     "dir": "benchmark/adapters_r5/adapters/idaholab__moose__ActuallyExplicitEuler__2a011ed080/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/idaholab__moose__ActuallyExplicitEuler__2a011ed080/attempt1/resolution.json",
+     "resolution_sha256": "85da416bd05a0969c397c28f1fd36bf2866a3a7eefc65f8d636bfa14e44b31da",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 18,
+     "path": "framework/src/timeintegrators/ActuallyExplicitEuler.C",
+     "what": "registerMooseObject(\"MooseApp\", ActuallyExplicitEuler): the name maps to the C++ class ActuallyExplicitEuler"
+    },
+    {
+     "line": 30,
+     "path": "framework/include/timeintegrators/ActuallyExplicitEuler.h",
+     "what": "declares ActuallyExplicitEuler::solve() override, the per-time-step entry of the time integrator"
+    },
+    {
+     "line": 64,
+     "path": "framework/src/timeintegrators/ActuallyExplicitEuler.C",
+     "what": "ActuallyExplicitEuler::solve(): computes residual at old time (line 78), mass matrix (line 92), calls performExplicitSolve (line 98), sets solution = solution_old + solution_update (lines 101-102)"
+    },
+    {
+     "line": 197,
+     "path": "framework/src/timeintegrators/ExplicitTimeIntegrator.C",
+     "what": "ExplicitTimeIntegrator::performExplicitSolve: solves the mass-matrix system for _solution_update (consistent/lumped)"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "framework/src/timeintegrators/ActuallyExplicitEuler.C:64",
+     "value": "framework/src/timeintegrators/ActuallyExplicitEuler.C:64 (ActuallyExplicitEuler::solve)",
+     "what": "resolution",
+     "why_not_forced": "The step is split across solve() (line 64), performExplicitSolve (ExplicitTimeIntegrator.C:197) and the state update at ActuallyExplicitEuler.C:101-102; solve() is the single per-step entry of the class the string names. Also seen: computeTimeDerivatives (ActuallyExplicitEuler.C:42), which only fills u_dot."
+    }
+   ],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "ActuallyExplicitEuler",
+   "key": "idaholab__moose__ActuallyExplicitEuler__2a011ed080",
+   "language": "c++",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "repo": "idaholab/moose",
+   "status": "NO ADAPTER: compiled",
+   "step_site": {
+    "line": 64,
+    "path": "framework/src/timeintegrators/ActuallyExplicitEuler.C"
+   }
+  },
+  "idaholab__moose__ExplicitEuler__03bbe10ff4": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitEuler__03bbe10ff4/attempt1/attempt.json",
+     "attempt_sha256": "7d5562c6d1a508e6907be835ea91a6f7f2ba92c021a8b8db3c50dec6181de2a0",
+     "dir": "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitEuler__03bbe10ff4/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitEuler__03bbe10ff4/attempt1/resolution.json",
+     "resolution_sha256": "b7e098dcfa94f8b79ba128be56bf5eb3fb8ed816008c1439c5fd66e9440a6cf0",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 14,
+     "path": "framework/src/timeintegrators/ExplicitEuler.C",
+     "what": "registerMooseObject(\"MooseApp\", ExplicitEuler): the MOOSE object named by the string"
+    },
+    {
+     "line": 749,
+     "path": "framework/src/executioners/TransientBase.C",
+     "what": "Transient executioner maps scheme 'explicit-euler' to the ExplicitEuler time integrator"
+    },
+    {
+     "line": 180,
+     "path": "framework/src/systems/SolverSystem.C",
+     "what": "SolverSystem calls ti->computeTimeDerivatives() during residual evaluation of the time step"
+    },
+    {
+     "line": 36,
+     "path": "framework/src/timeintegrators/ExplicitEuler.C",
+     "what": "ExplicitEuler::computeTimeDerivatives sets u_dot = solution"
+    },
+    {
+     "line": 44,
+     "path": "framework/src/timeintegrators/ExplicitEuler.C",
+     "what": "computeTimeDerivativeHelper(u_dot, _solution_old): u_dot = (u - u_old)/dt (framework/include/timeintegrators/ExplicitEuler.h:45-46); the step is completed by the nonlinear system solve with postResidual (ExplicitEuler.C:58)"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "framework/src/timeintegrators/ExplicitEuler.C:44",
+     "value": "ExplicitEuler time integrator class, framework/src/timeintegrators/ExplicitEuler.C:44",
+     "what": "resolution",
+     "why_not_forced": "Alternatives seen: ActuallyExplicitEuler (framework/src/timeintegrators/ActuallyExplicitEuler.C), a different class whose name only contains the string; CentralDifference derives from ActuallyExplicitEuler; TransientBase.C:749 scheme selection. The string names the class ExplicitEuler directly. All are C++."
+    }
+   ],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "ExplicitEuler",
+   "key": "idaholab__moose__ExplicitEuler__03bbe10ff4",
+   "language": "c++",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "repo": "idaholab/moose",
+   "status": "NO ADAPTER: compiled",
+   "step_site": {
+    "line": 44,
+    "path": "framework/src/timeintegrators/ExplicitEuler.C"
+   }
+  },
+  "idaholab__moose__ExplicitMidpoint__a9763168da": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitMidpoint__a9763168da/attempt1/attempt.json",
+     "attempt_sha256": "9e3d9db1120f7ba86329ec847bade423ebfc33d18eb4817a981108bf1cc582f9",
+     "dir": "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitMidpoint__a9763168da/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitMidpoint__a9763168da/attempt1/resolution.json",
+     "resolution_sha256": "b62cfc58661c8704452603c7d067bf69a8e9f191987cb28ea46b7c2a78a1ef26",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 12,
+     "path": "framework/src/timeintegrators/ExplicitMidpoint.C",
+     "what": "registerMooseObject registers the ExplicitMidpoint TimeIntegrator type"
+    },
+    {
+     "line": 25,
+     "path": "framework/include/timeintegrators/ExplicitMidpoint.h",
+     "what": "class ExplicitMidpoint derives from ExplicitRK2"
+    },
+    {
+     "line": 35,
+     "path": "framework/include/timeintegrators/ExplicitMidpoint.h",
+     "what": "a() override supplies the midpoint coefficient used by the RK2 stages"
+    },
+    {
+     "line": 68,
+     "path": "framework/src/timeintegrators/ExplicitRK2.C",
+     "what": "ExplicitRK2::solve() performs the two stage solves of one time step (inherited by ExplicitMidpoint)"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "framework/src/timeintegrators/ExplicitMidpoint.C:23",
+     "value": "ExplicitMidpoint -> ExplicitRK2::solve (framework/src/timeintegrators/ExplicitRK2.C:68)",
+     "what": "resolution",
+     "why_not_forced": "ExplicitMidpoint has no solve() of its own; the step is the inherited ExplicitRK2::solve. Also seen: the string 'ExplicitMidpoint' in framework/src/executioners/TransientBase.C:758 (only a name used for reporting the time integrator), and sibling RK2 classes that share ExplicitRK2::solve."
+    }
+   ],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "ExplicitMidpoint",
+   "key": "idaholab__moose__ExplicitMidpoint__a9763168da",
+   "language": "c++",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "repo": "idaholab/moose",
+   "status": "NO ADAPTER: compiled",
+   "step_site": {
+    "line": 68,
+    "path": "framework/src/timeintegrators/ExplicitRK2.C"
+   }
+  },
+  "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3/attempt1/attempt.json",
+     "attempt_sha256": "fdd3f262bf370d14695d111e20261287641e8ca45abb0b5d1b3a5959e5f4e789",
+     "dir": "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3/attempt1/resolution.json",
+     "resolution_sha256": "a7a0a3557a1a7557877c1b19902290d03e5e02bdcb205f07defc856cb6a98d84",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "NOT REACHED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 18,
+     "path": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "what": "registerMooseObject(\"MooseApp\", ExplicitSSPRungeKutta)"
+    },
+    {
+     "line": 26,
+     "path": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "what": "params.addRequiredParam<MooseEnum>(\"order\", ...): required, no default"
+    },
+    {
+     "line": 40,
+     "path": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "what": "constructor: _n_stages = _order; tableau chosen by order at lines 42-61"
+    },
+    {
+     "line": 98,
+     "path": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "what": "ExplicitSSPRungeKutta::solve(): one time step, loops over stages"
+    },
+    {
+     "line": 133,
+     "path": "framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+     "what": "solveStage() per stage"
+    }
+   ],
+   "choices": [],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "ExplicitSSPRungeKutta",
+   "key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+   "language": null,
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "repo": "idaholab/moose",
+   "status": "NOT REACHED (resolution)",
+   "step_site": null,
+   "sub_code": "resolution"
+  },
+  "idaholab__moose__ExplicitTVDRK2__c2fa28ebec": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitTVDRK2__c2fa28ebec/attempt1/attempt.json",
+     "attempt_sha256": "e1b22737d500f2f12d12a898f8b7260dd156be4f9213f45696e6e92cda1bdc10",
+     "dir": "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitTVDRK2__c2fa28ebec/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitTVDRK2__c2fa28ebec/attempt1/resolution.json",
+     "resolution_sha256": "d47dc7b54a3b7eb47668228b03c820c2d537cfc98fb84d3971d9ce0226012868",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 15,
+     "path": "framework/src/timeintegrators/ExplicitTVDRK2.C",
+     "what": "registerMooseObject(MooseApp, ExplicitTVDRK2): the type name in the function string"
+    },
+    {
+     "line": 45,
+     "path": "framework/include/timeintegrators/ExplicitTVDRK2.h",
+     "what": "class ExplicitTVDRK2 : public TimeIntegrator"
+    },
+    {
+     "line": 59,
+     "path": "framework/include/timeintegrators/ExplicitTVDRK2.h",
+     "what": "virtual void solve() override: the time-integrator step entry"
+    },
+    {
+     "line": 72,
+     "path": "framework/src/timeintegrators/ExplicitTVDRK2.C",
+     "what": "ExplicitTVDRK2::solve(): executes one step (stage 2 solve at line 91, update stage solve at line 110); residual combination in postResidual at line 125"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "framework/src/timeintegrators/ExplicitTVDRK2.C:72",
+     "value": "framework/src/timeintegrators/ExplicitTVDRK2.C:72 ExplicitTVDRK2::solve()",
+     "what": "resolution",
+     "why_not_forced": "The string names the C++ class directly. Other references seen: framework/src/executioners/TransientBase.C and modules/thermal_hydraulics/src/base/Simulation.C only mention the type name; they do not execute the step."
+    }
+   ],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "ExplicitTVDRK2",
+   "key": "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+   "language": "c++",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "repo": "idaholab/moose",
+   "status": "NO ADAPTER: compiled",
+   "step_site": {
+    "line": 72,
+    "path": "framework/src/timeintegrators/ExplicitTVDRK2.C"
+   }
+  },
+  "idaholab__moose__Heun__e20840b164": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/idaholab__moose__Heun__e20840b164/attempt1/attempt.json",
+     "attempt_sha256": "635f58c9330b40d36546f1f2e221dfce6a2338a88f9c7eac7796848b374412ff",
+     "dir": "benchmark/adapters_r5/adapters/idaholab__moose__Heun__e20840b164/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/idaholab__moose__Heun__e20840b164/attempt1/resolution.json",
+     "resolution_sha256": "143ce302c045725572e98d42cdf8cda6596d2563cf87af8ce54dddc3017e1887",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 12,
+     "path": "framework/src/timeintegrators/Heun.C",
+     "what": "registerMooseObject(MooseApp, Heun): the TimeIntegrator type named Heun"
+    },
+    {
+     "line": 25,
+     "path": "framework/include/timeintegrators/Heun.h",
+     "what": "class Heun : public ExplicitRK2, overriding a()=1, b1()=b2()=0.5 (lines 34-36)"
+    },
+    {
+     "line": 22,
+     "path": "framework/src/timeintegrators/Heun.C",
+     "what": "Heun constructor forwards to ExplicitRK2"
+    },
+    {
+     "line": 179,
+     "path": "framework/src/systems/NonlinearSystem.C",
+     "what": "NonlinearSystem::solve calls _time_integrators.front()->solve()"
+    },
+    {
+     "line": 68,
+     "path": "framework/src/timeintegrators/ExplicitRK2.C",
+     "what": "ExplicitRK2::solve: two stage solves (lines 87, 106) with stage residuals assembled in postResidual (lines 121-170)"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "framework/src/timeintegrators/ExplicitRK2.C:68",
+     "value": "Heun TimeIntegrator (framework/include/timeintegrators/Heun.h:25), whose step is ExplicitRK2::solve (framework/src/timeintegrators/ExplicitRK2.C:68)",
+     "what": "resolution",
+     "why_not_forced": "Only Heun.h/Heun.C name Heun; ExplicitRK2.C/.h mention it only as a subclass. No Python code in src/ implements Heun. Sibling ExplicitRK2 subclasses (ExplicitMidpoint, Ralston) share the same solve but are not named by the string."
+    }
+   ],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "Heun",
+   "key": "idaholab__moose__Heun__e20840b164",
+   "language": "c++",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "repo": "idaholab/moose",
+   "status": "NO ADAPTER: compiled",
+   "step_site": {
+    "line": 68,
+    "path": "framework/src/timeintegrators/ExplicitRK2.C"
+   }
+  },
+  "idaholab__moose__Ralston__10e38ebe0f": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/idaholab__moose__Ralston__10e38ebe0f/attempt1/attempt.json",
+     "attempt_sha256": "3eb6322392d80d675af663d5727bd02d3d8d7f9995bbc81cf0321e5d2d8e2a0f",
+     "dir": "benchmark/adapters_r5/adapters/idaholab__moose__Ralston__10e38ebe0f/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/idaholab__moose__Ralston__10e38ebe0f/attempt1/resolution.json",
+     "resolution_sha256": "2a41c29dce05f9f710bb209ce7939716ea74738207aead409fe2c4c00bd8cf07",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "RESOLVED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 12,
+     "path": "framework/src/timeintegrators/Ralston.C",
+     "what": "registerMooseObject(MooseApp, Ralston): the TimeIntegrator type named Ralston"
+    },
+    {
+     "line": 25,
+     "path": "framework/include/timeintegrators/Ralston.h",
+     "what": "class Ralston : public ExplicitRK2, overrides a()=2/3, b1()=1/4, b2()=3/4 (lines 34-36)"
+    },
+    {
+     "line": 68,
+     "path": "framework/include/timeintegrators/ExplicitRK2.h",
+     "what": "ExplicitRK2::solve() declaration, inherited by Ralston"
+    },
+    {
+     "line": 68,
+     "path": "framework/src/timeintegrators/ExplicitRK2.C",
+     "what": "ExplicitRK2::solve(): executes both stages of one time step (two nonlinear system solves, lines 87 and 106)"
+    }
+   ],
+   "choices": [
+    {
+     "cite": "framework/src/timeintegrators/ExplicitRK2.C:68",
+     "value": "Ralston TimeIntegrator (framework/src/timeintegrators/Ralston.C) -> ExplicitRK2::solve()",
+     "what": "resolution",
+     "why_not_forced": "Only Ralston class in src; alternatives seen were the sibling ExplicitRK2-derived integrators (ExplicitMidpoint, Heun), which are different methods; the step is in the base class ExplicitRK2::solve together with postResidual (ExplicitRK2.C:121), which assembles the stage residuals."
+    }
+   ],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "Ralston",
+   "key": "idaholab__moose__Ralston__10e38ebe0f",
+   "language": "c++",
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "repo": "idaholab/moose",
+   "status": "NO ADAPTER: compiled",
+   "step_site": {
+    "line": 68,
+    "path": "framework/src/timeintegrators/ExplicitRK2.C"
+   }
+  },
+  "mberto79__XCALibre.jl__RK2__53e3562b01": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK2__53e3562b01/attempt1/attempt.json",
+     "attempt_sha256": "46325606af05ba16c6c59b90997d5ddef44baa559362646f9c97c1af065da281",
+     "dir": "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK2__53e3562b01/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK2__53e3562b01/attempt1/resolution.json",
+     "resolution_sha256": "7a5fe76e5bcd39ad8300e45ec7b19f93807843c673b49177f680e6f6c578e04f",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "NOT REACHED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 49,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "struct RK2 end: time-stepping selector type named by the string"
+    },
+    {
+     "line": 1546,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "GODUNOV reads schemes.time_stepping (default FEuler())"
+    },
+    {
+     "line": 1627,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "main loop calls step!(time_scheme, ...) with dt"
+    },
+    {
+     "line": 1488,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "step!(::RK2, ...): two forward-Euler stages on conserved variables using flux residuals, then _rk2_average!"
+    },
+    {
+     "line": 1517,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "stage 2 right-hand side is compute_residuals! (finite-volume fluxes), not an injectable f"
+    }
+   ],
+   "choices": [],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "RK2",
+   "key": "mberto79__XCALibre.jl__RK2__53e3562b01",
+   "language": null,
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "repo": "mberto79/XCALibre.jl",
+   "status": "NOT REACHED (resolution)",
+   "step_site": null,
+   "sub_code": "resolution"
+  },
+  "mberto79__XCALibre.jl__RK3__683fa16633": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK3__683fa16633/attempt1/attempt.json",
+     "attempt_sha256": "2e98d91eaff8a6931ebbf3302ef00c7391be3aaf79aaf395ccabcb21aa5f3004",
+     "dir": "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK3__683fa16633/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK3__683fa16633/attempt1/resolution.json",
+     "resolution_sha256": "950e252157a3cec2165b2a24c19c628f5ed1087e540ab5c40372fca4f89b8cd6",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "NOT REACHED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 60,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "const RK3 = RKJST{3}: the type the string names"
+    },
+    {
+     "line": 63,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "_rk_alpha(::RKJST{3}) = (0.1481, 0.4, 1.0): stage coefficients"
+    },
+    {
+     "line": 1546,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "GODUNOV reads schemes.time_stepping (default FEuler())"
+    },
+    {
+     "line": 1627,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "GODUNOV calls step!(time_scheme, workspace, model, boundaries, flux_scheme, ...)"
+    },
+    {
+     "line": 1455,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "step!(scheme::RKJST{N}, ...): Jameson multistage step"
+    },
+    {
+     "line": 1475,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "stage residual from compute_residuals! (hard-wired Euler/NS flux residual, defined at :1338)"
+    },
+    {
+     "line": 1479,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "_rk_stage! kernel: W = W0 - alpha_k*(dt/V)*R (kernel body :874-886, rho clamped to 1e-10)"
+    }
+   ],
+   "choices": [],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "RK3",
+   "key": "mberto79__XCALibre.jl__RK3__683fa16633",
+   "language": null,
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "repo": "mberto79/XCALibre.jl",
+   "status": "NOT REACHED (resolution)",
+   "step_site": null,
+   "sub_code": "resolution"
+  },
+  "mberto79__XCALibre.jl__RK4__2b0758db70": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK4__2b0758db70/attempt1/attempt.json",
+     "attempt_sha256": "92bbe8dd821870c52bea3409f82f3cb3f1b93e71f7b1dd315211a513e09588e3",
+     "dir": "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK4__2b0758db70/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK4__2b0758db70/attempt1/resolution.json",
+     "resolution_sha256": "1399fbb83bfa6efddadeae8e26d2e513260c46ea1491db60e8fa967bcf1cf7e7",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "NOT REACHED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 61,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "const RK4 = RKJST{4} (exported at line 1)"
+    },
+    {
+     "line": 64,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "_rk_alpha(::RKJST{4}) = (1/4, 1/3, 1/2, 1.0) stage coefficients"
+    },
+    {
+     "line": 1546,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "GODUNOV selects time_scheme from schemes.time_stepping"
+    },
+    {
+     "line": 1627,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "GODUNOV loop calls step!(time_scheme, workspace, model, ..., dt, time, config)"
+    },
+    {
+     "line": 1455,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "step!(scheme::RKJST{N}, ...) multistage step; RHS is compute_residuals! (line 1475) of the Euler flux"
+    },
+    {
+     "line": 1478,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "_rk_stage! kernel (defined line 874) applies W = W0 - alpha*dt/V*R on mesh fields"
+    }
+   ],
+   "choices": [],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "RK4",
+   "key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+   "language": null,
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "repo": "mberto79/XCALibre.jl",
+   "status": "NOT REACHED (resolution)",
+   "step_site": null,
+   "sub_code": "resolution"
+  },
+  "mberto79__XCALibre.jl__RK5__5e8d0c43b8": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK5__5e8d0c43b8/attempt1/attempt.json",
+     "attempt_sha256": "9d0a16ff4960e847e430c5a4ab7933d31b2e39423c6e244f047d5d982d96dcaf",
+     "dir": "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK5__5e8d0c43b8/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK5__5e8d0c43b8/attempt1/resolution.json",
+     "resolution_sha256": "1bc6da32b98b302e75dfc48329f6ae3aa845105ce3a3452ee711e36cf5982cd1",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "NOT REACHED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 62,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "const RK5 = RKJST{5}"
+    },
+    {
+     "line": 65,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "_rk_alpha(::RKJST{5}) = (1/4, 1/6, 3/8, 1/2, 1.0): stage coefficients"
+    },
+    {
+     "line": 1546,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "GODUNOV picks time_scheme from schemes.time_stepping"
+    },
+    {
+     "line": 1604,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "R(W^n) computed by compute_residuals! (flux residual, not a user RHS)"
+    },
+    {
+     "line": 1627,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "step!(time_scheme, workspace, model, boundaries, ..., dt, time, config)"
+    },
+    {
+     "line": 1455,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "step!(scheme::RKJST{N}, ...): one multistage step; stages recompute R via compute_residuals! (:1475)"
+    },
+    {
+     "line": 874,
+     "path": "src/Solvers/Solvers_4_Godunov.jl",
+     "what": "_rk_stage!: W = max(W^n - alpha*(dt/V)*R) on conserved fields; density clipped at 1e-10"
+    }
+   ],
+   "choices": [],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "RK5",
+   "key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+   "language": null,
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "repo": "mberto79/XCALibre.jl",
+   "status": "NOT REACHED (resolution)",
+   "step_site": null,
+   "sub_code": "resolution"
+  },
+  "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f/attempt1/attempt.json",
+     "attempt_sha256": "903b627f19b05ec80f25dca0b3f34fd7edf6dd27e742a6578839d3b5dd14e7cf",
+     "dir": "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f/attempt1/resolution.json",
+     "resolution_sha256": "5169e66dfbed52e50ce99c894d1044b7f94e6b8adb539c526c2388a56e854823",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "NOT REACHED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 139,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+     "what": "struct PairedExplicitRK2 (num_stages, a_matrix, c, b1, bS, cS, dt_opt)"
+    },
+    {
+     "line": 152,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+     "what": "constructor PairedExplicitRK2(num_stages, base_path_monomial_coeffs; ...) - num_stages and coefficient path have no default"
+    },
+    {
+     "line": 177,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+     "what": "constructor PairedExplicitRK2(num_stages, tspan, eig_vals; ...) - num_stages and eigenvalues have no default; coefficients from stability-polynomial optimization"
+    },
+    {
+     "line": 217,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+     "what": "init(ode::ODEProblem, alg::PairedExplicitRK2; dt, ...) builds PairedExplicitRK2Integrator"
+    },
+    {
+     "line": 244,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+     "what": "step!(integrator::PairedExplicitRK2Integrator) would execute one step (update at line 270) if an algorithm object could be built without choosing num_stages/coefficients"
+    }
+   ],
+   "choices": [],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "Trixi.PairedExplicitRK2",
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f",
+   "language": null,
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+   "repo": "trixi-framework/Trixi.jl",
+   "status": "NOT REACHED (resolution)",
+   "step_site": null,
+   "sub_code": "resolution"
+  },
+  "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/attempt1/attempt.json",
+     "attempt_sha256": "66e38bcdd03cc27c2312adc5854f6e34f1847af0439dff48eb40aaaef52caaad",
+     "dir": "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/attempt1/resolution.json",
+     "resolution_sha256": "823a23aca44faddd1e03699f6615b7c97a19819c96ed8520dadfbf09894309da",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "NOT REACHED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 142,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+     "what": "struct PairedExplicitRK3 (num_stages, a_matrix, c, dt_opt), the type the string names"
+    },
+    {
+     "line": 152,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+     "what": "constructor PairedExplicitRK3(num_stages, base_path_a_coeffs, dt_opt=nothing; cS2=1.0): num_stages and coefficient file path required, no default"
+    },
+    {
+     "line": 173,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+     "what": "constructor PairedExplicitRK3(num_stages, tspan, eig_vals; ...): num_stages and eigenvalues required, coefficients come from an optimization over them"
+    },
+    {
+     "line": 212,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+     "what": "init(ode::ODEProblem, alg::PairedExplicitRK3; dt, ...) builds PairedExplicitRK3Integrator"
+    },
+    {
+     "line": 241,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+     "what": "step!(integrator::PairedExplicitRK3Integrator) would execute one step (stage loop 258-270, update 276) once an algorithm object exists"
+    }
+   ],
+   "choices": [],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "Trixi.PairedExplicitRK3",
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+   "language": null,
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+   "repo": "trixi-framework/Trixi.jl",
+   "status": "NOT REACHED (resolution)",
+   "step_site": null,
+   "sub_code": "resolution"
+  },
+  "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "attempts": [
+    {
+     "adapter": null,
+     "adapter_sha256": null,
+     "attempt": "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e/attempt1/attempt.json",
+     "attempt_sha256": "e8c6657ccde8690c5d8d64aed3046e6ed54fb7f792ac6aecce8be6d90c526797",
+     "dir": "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e/attempt1",
+     "resolution": "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e/attempt1/resolution.json",
+     "resolution_sha256": "f54b98c1c5e3bb8bb9fc3031f029f1d7376b0997523e9b5431d51981e9a330b1",
+     "rewrite": false,
+     "smoke": null,
+     "smoke_adapter_sha256": null,
+     "smoke_sha256": null,
+     "smoke_status": null,
+     "status": "NOT REACHED"
+    }
+   ],
+   "call_path": [
+    {
+     "line": 138,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+     "what": "struct PairedExplicitRK4 (num_stages, a_matrix, a_matrix_constant, c, dt_opt)"
+    },
+    {
+     "line": 152,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+     "what": "constructor from coefficient file: num_stages required, no default; reads a_<num_stages>.txt"
+    },
+    {
+     "line": 173,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+     "what": "constructor from eigenvalues: num_stages, tspan and eig_vals required; coefficients obtained by optimization"
+    },
+    {
+     "line": 212,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+     "what": "init(ode::ODEProblem, alg::PairedExplicitRK4; dt, ...) builds PairedExplicitRK4Integrator"
+    },
+    {
+     "line": 282,
+     "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl",
+     "what": "step!(integrator::PairedExplicitRK4Integrator): would execute one step (not reachable without a chosen tableau)"
+    }
+   ],
+   "choices": [],
+   "contract": null,
+   "default_config": false,
+   "final_attempt": 1,
+   "function": "Trixi.PairedExplicitRK4",
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e",
+   "language": null,
+   "language_label": "language from resolution, not docs",
+   "problems": [],
+   "record_commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+   "repo": "trixi-framework/Trixi.jl",
+   "status": "NOT REACHED (resolution)",
+   "step_site": null,
+   "sub_code": "resolution"
+  }
+ },
+ "excluded_dir_candidates": {
+  "CliMA/ClimaTimeSteppers.jl": {
+   "in_scope": 60,
+   "outside": 5
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl": {
+   "in_scope": 33,
+   "outside": 1
+  },
+  "GeoscienceAustralia/anuga_core": {
+   "in_scope": 111,
+   "outside": 85
+  },
+  "INSIGNEO/openBF": {
+   "in_scope": 2,
+   "outside": 0
+  },
+  "SciML/FiniteVolumeMethod.jl": {
+   "in_scope": 10,
+   "outside": 0
+  },
+  "SciML/RootedTrees.jl": {
+   "in_scope": 9,
+   "outside": 0
+  },
+  "WIAS-PDELib/VoronoiFVM.jl": {
+   "in_scope": 33,
+   "outside": 1
+  },
+  "code-saturne/code_saturne": {
+   "in_scope": 134,
+   "outside": 0
+  },
+  "gimli-org/pyGIMLi": {
+   "in_scope": 116,
+   "outside": 6
+  },
+  "idaholab/moose": {
+   "in_scope": 114,
+   "outside": 28
+  },
+  "mberto79/XCALibre.jl": {
+   "in_scope": 76,
+   "outside": 11
+  },
+  "mdolab/adflow": {
+   "in_scope": 16,
+   "outside": 4
+  },
+  "simpeg/discretize": {
+   "in_scope": 3,
+   "outside": 3
+  },
+  "simpeg/simpeg": {
+   "in_scope": 28,
+   "outside": 19
+  },
+  "sintefmath/Jutul.jl": {
+   "in_scope": 371,
+   "outside": 9
+  },
+  "stfc/PSyclone": {
+   "in_scope": 33,
+   "outside": 19
+  },
+  "trixi-framework/Trixi.jl": {
+   "in_scope": 205,
+   "outside": 46
+  },
+  "usnistgov/fipy": {
+   "in_scope": 9,
+   "outside": 1
+  },
+  "vavrines/Kinetic.jl": {
+   "in_scope": 2,
+   "outside": 2
+  }
+ },
+ "schema": "adapters_r5/manifest v1",
+ "tooling_sha256": {
+  "benchmark/adapters_r5/ADAPTER_WRITER_BRIEF.md": "3cfbfc210bdef4d8dd41b104e48bd45795de274f3c66774e868106a7fc3226e4",
+  "benchmark/adapters_r5/CONTRACT.md": "b1878f108e6a82802fdee89f07ab4b14991f11fd7d5608786f47c5d3c84d16f7",
+  "benchmark/adapters_r5/EXCLUDED_CANDIDATES.json": "111ec32f8d578fd33e81dd5a3cb043138fd5f40dcbcf73219062b99e9c76bcda",
+  "benchmark/adapters_r5/REWRITE_BRIEF.md": "0b0524a09b1346543dd398efcd61a8dded3b60822190339a38dd8e5e678441fd",
+  "benchmark/adapters_r5/SUBTREE_SIZES.json": "9b497f32fc7a8258023fbd7c25d3ab420804356cb4a84f2b1e4310541bafefa9",
+  "benchmark/adapters_r5/make_adapter_inputs.py": "2f6b4a6d07a6521d9775a2dd08f72778f6481052383ffe908b50883bb72cd328",
+  "benchmark/adapters_r5/manifest_r5.py": "b45de34a14d04e93cdcdfefdae3b8598bb0b32c4fc9e66ed162f83f6abca8720",
+  "benchmark/adapters_r5/pack_output.py": "ae1c7a233a7fe16b4f2a3ff9150847df5007e3386fa819e18b125f3fe778f276",
+  "benchmark/adapters_r5/smoke.py": "3c73a48d32dd091aae45a65907cd63a39ae54b97eecaa8507d8ca92648110483",
+  "benchmark/adapters_r5/smoke_run.jl": "b5372b1922cfa73e4dc5ea40936fb91d1de5b111ced29374145b89fdcb2a8bfd",
+  "benchmark/adapters_r5/smoke_run.py": "01f69bf6b00a216768ca7d0f8eec2738a479b0da889457d4463d6a168d7768ee",
+  "benchmark/adapters_r5/templates/adapter_template.jl": "e03fd1fd263be6f70f8e551e233469b6b0b875ff95c036e6ac09d73bb02dc962",
+  "benchmark/adapters_r5/templates/adapter_template.py": "bb25433dfc8aea1f12186e8fee7e57931e7785fa623eed5785e9b49da4dd9637",
+  "benchmark/stepmap/sb.sh": "0f583bd48f063143dd641ed233c34c3cdc9930eb9b6a613b18bf69149d6ca2b9"
+ },
+ "what": "round 5 adapters: every (repository, function string) with its attempts, resolution, adapter and smoke log (benchmark/adapters_r5/manifest_r5.py)"
+}
