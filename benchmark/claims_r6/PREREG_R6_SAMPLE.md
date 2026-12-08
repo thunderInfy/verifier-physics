@@ -238,3 +238,14 @@ though, so a later rerun can return a different list; the hash pins the list thi
        in `benchmark/adapters_r6/INPUTS_R6.json` (sha256
        `ab55693c44600ec4bd076aedcaa25baa53b4b16a1ce3f28a0b9fd849b763f9e1`).
   5. Definitions are fixed from this entry on.
+
+- 2026-12-08, addition: LSRK wrapper convention; added after the round 6 writers finished and before any round 6
+  smoke or probe run. An adapter for a LowStorageRungeKutta2N method of ClimaTimeSteppers.jl may wrap f as exactly
+  `CTS.IncrementingODEFunction{true}((du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing))`, with α and
+  β supplied by the code at its call site (`src/solvers/lsrk.jl` line 64); this is the only arithmetic permitted in a
+  wrapper, and any other arithmetic in a wrapper is a contract fail. Each adapter's wrapper is compared to this text
+  character for character after renaming the lambda's six parameters to the names above. The probe-typed smoke of
+  each such key also records the (α, β) the code passes at each stage and fails the key unless they equal
+  (1, A[stage]) of the code's tableau built in the adapter's COEF_TYPE. M3p is reported twice, under this entry and
+  with these keys' claims (#0, #1, #45, #82) counted as not probe-ran; the gate is evaluated on the first, and if it
+  passes only because of these keys the round 6 report says so in its first paragraph.
