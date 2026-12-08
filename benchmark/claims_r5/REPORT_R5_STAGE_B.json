@@ -1,0 +1,6088 @@
+{
+ "controls": {
+  "cts_configurations": [
+   {
+    "config": "SSP333",
+    "status": "not run"
+   },
+   {
+    "config": "ARK2GKC",
+    "status": "not run"
+   }
+  ],
+  "negative": [
+   {
+    "claims": 4,
+    "control": "CTS step_u!",
+    "map": "CliMA/ClimaTimeSteppers.jl:src/solvers/lsrk.jl:56:step_u!",
+    "status": "no ORDER-BELOW, as expected",
+    "trace_first": false
+   },
+   {
+    "control": "Trixi 2N",
+    "map": "trixi-framework/Trixi.jl:src/time_integration/methods_2N.jl:131:step!",
+    "status": "not named"
+   },
+   {
+    "control": "Trixi SSP",
+    "map": "trixi-framework/Trixi.jl:src/time_integration/methods_SSP.jl:170:step!",
+    "status": "not named"
+   },
+   {
+    "control": "Trixi 3Sstar",
+    "map": "trixi-framework/Trixi.jl:src/time_integration/methods_3Sstar.jl:175:step!",
+    "status": "not named"
+   },
+   {
+    "claims": 1,
+    "control": "Trixi PERK2",
+    "map": "trixi-framework/Trixi.jl:src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244:step!",
+    "status": "no ORDER-BELOW, as expected",
+    "trace_first": false
+   },
+   {
+    "control": "moose",
+    "map": "idaholab/moose:test/tests/time_integrators/explicit_ssp_runge_kutta/compute_gold_values.py:35:SSPRK.solveStep",
+    "status": "not named"
+   },
+   {
+    "control": "pyGIMLi order=1",
+    "map": "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step",
+    "status": "not named"
+   },
+   {
+    "control": "pyGIMLi order=2",
+    "map": null,
+    "note": "no round-4 configuration with this name (round 4 ran pyGIMLi order=1, 3, 4, 5)",
+    "status": "not named"
+   }
+  ],
+  "positive": {
+   "docs": [],
+   "docs_status": "NOT REACHED: no docs claim reaches the configuration (reach failure, reported)",
+   "founder_needed": true,
+   "founder_status": "control claim, not docs-derived: CANDIDATE ORDER-BELOW, as expected (outside every rate)",
+   "stop": false
+  },
+  "source": "control maps probed with the round-4 adapters of benchmark/stepmap/adapters/harvest_r4/manifest.json; the founder control claim is 'control claim, not docs-derived', outside every rate"
+ },
+ "coverage": {
+  "all_26_headline": {
+   "k": 23,
+   "n": 188,
+   "share": 0.12234042553191489,
+   "wilson95": [
+    0.08292140932912902,
+    0.17688405257198575
+   ]
+  },
+  "all_excluding_pygimli": {
+   "k": 23,
+   "n": 180,
+   "share": 0.12777777777777777,
+   "wilson95": [
+    0.08667497947852411,
+    0.18443611341867666
+   ]
+  },
+  "in_scope_19_second": {
+   "k": 23,
+   "n": 170,
+   "share": 0.13529411764705881,
+   "wilson95": [
+    0.09187383491178215,
+    0.19483256503911944
+   ]
+  },
+  "in_scope_excluding_pygimli": {
+   "k": 23,
+   "n": 162,
+   "share": 0.1419753086419753,
+   "wilson95": [
+    0.09650495969871556,
+    0.20403182510237647
+   ]
+  },
+  "note": "pooled over repositories as ANSWERS P1'/Q16 ask for the coverage of documented time-stepping claims; not a stage B rate. REPOS.md 'in-scope' means the repository has Python/Julia step-map candidates (e.g. code_saturne, anuga glue code); P1' is about docs claims; both hold at once.",
+  "queue_time": {
+   "all_26_headline": {
+    "k": 36,
+    "n": 188,
+    "share": 0.19148936170212766,
+    "wilson95": [
+     0.14164627861962834,
+     0.2536877606798739
+    ]
+   },
+   "all_excluding_pygimli": {
+    "k": 36,
+    "n": 180,
+    "share": 0.2,
+    "wilson95": [
+     0.14810873506719885,
+     0.26442856368576895
+    ]
+   },
+   "in_scope_19_second": {
+    "k": 36,
+    "n": 170,
+    "share": 0.21176470588235294,
+    "wilson95": [
+     0.1570677147116808,
+     0.27920024653983816
+    ]
+   },
+   "in_scope_excluding_pygimli": {
+    "k": 36,
+    "n": 162,
+    "share": 0.2222222222222222,
+    "wilson95": [
+     0.16505652900979678,
+     0.29225649368070566
+    ]
+   }
+  }
+ },
+ "denominators": {
+  "all": {
+   "in_domain_after_resolution": 23,
+   "in_domain_queue_time": 36,
+   "reclassified_at_adapter_stage": 13,
+   "stage_b_population_after_resolution": 18,
+   "stage_b_population_queue_time": 29
+  },
+  "excluding_pygimli": {
+   "in_domain_after_resolution": 23,
+   "in_domain_queue_time": 36,
+   "reclassified_at_adapter_stage": 13,
+   "stage_b_population_after_resolution": 18,
+   "stage_b_population_queue_time": 29
+  },
+  "per_repo": {
+   "CliMA/ClimaTimeSteppers.jl": {
+    "in_domain_after_resolution": 10,
+    "in_domain_queue_time": 10,
+    "reclassified_at_adapter_stage": 0,
+    "stage_b_population_after_resolution": 10,
+    "stage_b_population_queue_time": 10
+   },
+   "GeoscienceAustralia/anuga_core": {
+    "in_domain_after_resolution": 0,
+    "in_domain_queue_time": 6,
+    "reclassified_at_adapter_stage": 6,
+    "stage_b_population_after_resolution": 0,
+    "stage_b_population_queue_time": 6
+   },
+   "idaholab/moose": {
+    "in_domain_after_resolution": 3,
+    "in_domain_queue_time": 10,
+    "reclassified_at_adapter_stage": 7,
+    "stage_b_population_after_resolution": 3,
+    "stage_b_population_queue_time": 8
+   },
+   "mberto79/XCALibre.jl": {
+    "in_domain_after_resolution": 7,
+    "in_domain_queue_time": 7,
+    "reclassified_at_adapter_stage": 0,
+    "stage_b_population_after_resolution": 2,
+    "stage_b_population_queue_time": 2
+   },
+   "trixi-framework/Trixi.jl": {
+    "in_domain_after_resolution": 3,
+    "in_domain_queue_time": 3,
+    "reclassified_at_adapter_stage": 0,
+    "stage_b_population_after_resolution": 3,
+    "stage_b_population_queue_time": 3
+   }
+  },
+  "rule": "every rate uses the IN DOMAIN count after adapter-stage resolution (queue time minus the claims resolved to compiled at adapter stage) as its denominator; the figure on the queue-time count is printed once beside it"
+ },
+ "driver": {
+  "manifest_r5_json": "547acad912af25a20793a5e19c3cea2d04b87e86e5b99048ff6fa59832772b39",
+  "report_r5_py": "7cdf302de8651619d81724c0ec8945d836e9ac80425576f32f5c0444df64475b",
+  "run_r5_py": "133c425723686b0bc68f3368600ac0e761fd5e3e9bd3de666abdf6fd5efa929c",
+  "state_starts": [
+   {
+    "at": "2026-12-08T06:53:19Z",
+    "done_before": 0,
+    "driver_entry": "benchmark/prereg/20261208T055757Z-pin-r5-driver.md",
+    "driver_entry_sha256": "efef92149a341d53161807b7653eb5fc945d0d4a475b917eb3fd6149eb7556cf",
+    "sha256": {
+     "manifest": "547acad912af25a20793a5e19c3cea2d04b87e86e5b99048ff6fa59832772b39",
+     "report_r5.py": "7cdf302de8651619d81724c0ec8945d836e9ac80425576f32f5c0444df64475b",
+     "run_r5.py": "133c425723686b0bc68f3368600ac0e761fd5e3e9bd3de666abdf6fd5efa929c",
+     "verdict_r5.py": "def2b34cf775a8328dcb59e65046cd5cb3ad1763680fb5527a05b38cb7c054e4"
+    }
+   }
+  ],
+  "verdict_r5_py": "def2b34cf775a8328dcb59e65046cd5cb3ad1763680fb5527a05b38cb7c054e4"
+ },
+ "gate": {
+  "differences": [],
+  "status": "identical"
+ },
+ "language_from_resolution": {
+  "claim_keys": [
+   "GeoscienceAustralia/anuga_core#11",
+   "GeoscienceAustralia/anuga_core#12",
+   "GeoscienceAustralia/anuga_core#3",
+   "GeoscienceAustralia/anuga_core#4",
+   "GeoscienceAustralia/anuga_core#7",
+   "GeoscienceAustralia/anuga_core#9",
+   "idaholab/moose#1",
+   "idaholab/moose#2",
+   "idaholab/moose#20",
+   "idaholab/moose#21",
+   "idaholab/moose#5",
+   "idaholab/moose#6",
+   "idaholab/moose#7"
+  ],
+  "label": "language from resolution, not docs",
+  "row": "compiled, resolved to compiled at adapter stage (language from resolution, not docs)",
+  "rule": "s15 CLARIFICATION, LANGUAGE: a claim whose adapter-stage resolution cites a compiled file is OUT OF DOMAIN 'compiled'; counted on its own row, not in stage A's 'compiled' (repository class) and not in NOT REACHED"
+ },
+ "predictions": {
+  "P1'": {
+   "note": "REPOS.md 'in-scope' means the repository has Python/Julia step-map candidates (e.g. code_saturne, anuga glue code); P1' is about docs claims; both hold at once.",
+   "per_repo": [
+    {
+     "class": "in-scope",
+     "in_domain": 0,
+     "repo": "code-saturne/code_saturne",
+     "status": "MET"
+    },
+    {
+     "class": "compiled-only",
+     "in_domain": 0,
+     "repo": "conservation-laws/ryujin",
+     "status": "MET"
+    },
+    {
+     "class": "compiled-only",
+     "in_domain": 0,
+     "repo": "cselab/aphros",
+     "status": "MET"
+    },
+    {
+     "class": "compiled-only",
+     "in_domain": 0,
+     "repo": "devsim/devsim",
+     "status": "MET"
+    },
+    {
+     "class": "compiled-only",
+     "in_domain": 0,
+     "repo": "flexi-framework/flexi",
+     "status": "MET"
+    },
+    {
+     "class": "compiled-only",
+     "in_domain": 0,
+     "repo": "fppimenta/rheoTool",
+     "status": "MET"
+    },
+    {
+     "class": "compiled-only",
+     "in_domain": 0,
+     "repo": "ITHACA-FV/ITHACA-FV",
+     "status": "MET"
+    },
+    {
+     "class": "compiled-only",
+     "in_domain": 0,
+     "repo": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+     "status": "MET"
+    }
+   ],
+   "status": "MET"
+  },
+  "P2": {
+   "implicit_out": {
+    "k": 1,
+    "n": 1,
+    "share": 1.0,
+    "wilson95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "status": "MET"
+  },
+  "P3": {
+   "status": "not evaluated (no predicate for 'names the order-3 SSP RK stepper' given)"
+  },
+  "P4": {
+   "per_repo": {
+    "CliMA/ClimaTimeSteppers.jl": {
+     "with_list": 10,
+     "without_list": 10
+    },
+    "trixi-framework/Trixi.jl": {
+     "with_list": 3,
+     "without_list": 3
+    }
+   },
+   "status": "MISSED",
+   "with_list_fill": "not met"
+  },
+  "P5": {
+   "below_0_8": {
+    "k": 11,
+    "n": 16,
+    "share": 0.6875,
+    "wilson95": [
+     0.44404355834740666,
+     0.8583535614521796
+    ]
+   },
+   "status": "MET"
+  }
+ },
+ "repos": [
+  {
+   "agreement": {
+    "k": 10,
+    "n": 84,
+    "share": 0.11904761904761904,
+    "wilson95": [
+     0.0659654924759903,
+     0.2054491577447029
+    ]
+   },
+   "claims": {
+    "n": 84,
+    "not_via_list": 84,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 60,
+    "outside": 5
+   },
+   "in_domain": {
+    "n": 10,
+    "not_reached": {
+     "n": 3,
+     "not_via_list": 3,
+     "via_list": 0
+    },
+    "not_reached_causes": {
+     "NOT REACHED (resolution)": 3
+    },
+    "not_via_list": 10,
+    "queue_time": {
+     "n": 10,
+     "not_via_list": 10,
+     "reached_share": {
+      "k": 7,
+      "n": 10,
+      "share": 0.7,
+      "wilson95": [
+       0.39677814746114537,
+       0.8922087325936989
+      ]
+     },
+     "share_of_claims": {
+      "k": 10,
+      "n": 84,
+      "share": 0.11904761904761904,
+      "wilson95": [
+       0.0659654924759903,
+       0.2054491577447029
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 7,
+     "not_via_list": 7,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 7,
+     "n": 10,
+     "share": 0.7,
+     "wilson95": [
+      0.39677814746114537,
+      0.8922087325936989
+     ]
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 10,
+     "n": 84,
+     "share": 0.11904761904761904,
+     "wilson95": [
+      0.0659654924759903,
+      0.2054491577447029
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 64,
+      "not_via_list": 64,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 2,
+      "not_via_list": 2,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 8,
+      "not_via_list": 8,
+      "via_list": 0
+     }
+    },
+    "n": 74,
+    "not_via_list": 74,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 84,
+    "n": 84,
+    "share": 1.0,
+    "wilson95": [
+     0.95626827158534,
+     0.9999999999999999
+    ]
+   },
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "rows": [
+    {
+     "classes": [],
+     "config": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+     "dc_unchecked": false,
+     "default_config": false,
+     "key": "CliMA/ClimaTimeSteppers.jl#0",
+     "lines": [
+      "LSRK54CarpenterKennedy: UNKNOWN (adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)); compared side non-autonomous; R5-1: time dependence unstated, read as non-autonomous",
+      "  UNKNOWN: adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)"
+     ],
+     "map": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "verdict": "UNKNOWN"
+    },
+    {
+     "classes": [],
+     "config": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+     "dc_unchecked": false,
+     "default_config": false,
+     "key": "CliMA/ClimaTimeSteppers.jl#1",
+     "lines": [
+      "LSRK144NiegemannDiehlBusch: UNKNOWN (adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)); compared side non-autonomous; R5-1: time dependence unstated, read as non-autonomous",
+      "  UNKNOWN: adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)"
+     ],
+     "map": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+     "order_source": "docs-stated",
+     "provenance": "both writers",
+     "verdict": "UNKNOWN"
+    },
+    {
+     "classes": [],
+     "config": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+     "dc_unchecked": false,
+     "default_config": false,
+     "key": "CliMA/ClimaTimeSteppers.jl#45",
+     "lines": [
+      "LSRKEulerMethod: UNKNOWN (adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)); compared side non-autonomous; R5-1: time dependence unstated, read as non-autonomous",
+      "  UNKNOWN: adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)"
+     ],
+     "map": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "verdict": "UNKNOWN"
+    },
+    {
+     "classes": [],
+     "config": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad",
+     "dc_unchecked": false,
+     "default_config": false,
+     "key": "CliMA/ClimaTimeSteppers.jl#79",
+     "lines": [
+      "SSP22Heuns: ACCEPTED; compared side non-autonomous; R5-1: time dependence unstated, read as non-autonomous",
+      "  non-autonomous certified order 2 (extended non-autonomous conditions: exactly up to 2, within the rounding bound up to 2) meets claim 2"
+     ],
+     "map": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "verdict": "ACCEPTED"
+    },
+    {
+     "classes": [],
+     "config": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883",
+     "dc_unchecked": false,
+     "default_config": true,
+     "key": "CliMA/ClimaTimeSteppers.jl#80",
+     "lines": [
+      "SSP33ShuOsher: ACCEPTED; compared side non-autonomous; R5-1: time dependence unstated, read as non-autonomous, DEFAULT-CONFIG",
+      "  non-autonomous order 3 within the rounding bound, not certified (extended non-autonomous conditions: exactly up to 0, within the rounding bound up to 3) meets claim 3"
+     ],
+     "map": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "verdict": "ACCEPTED"
+    },
+    {
+     "classes": [],
+     "config": "CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70",
+     "dc_unchecked": false,
+     "default_config": true,
+     "key": "CliMA/ClimaTimeSteppers.jl#81",
+     "lines": [
+      "RK4: ACCEPTED; compared side non-autonomous; R5-1: time dependence unstated, read as non-autonomous, DEFAULT-CONFIG",
+      "  non-autonomous order 4 within the rounding bound, not certified (extended non-autonomous conditions: exactly up to 0, within the rounding bound up to 4) meets claim 4",
+      "  tableau: the table read differs from the defining tableau of 'rk4' but is not table-exact; not compared (no class)"
+     ],
+     "map": "CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "verdict": "ACCEPTED"
+    },
+    {
+     "classes": [],
+     "config": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+     "dc_unchecked": false,
+     "default_config": false,
+     "key": "CliMA/ClimaTimeSteppers.jl#82",
+     "lines": [
+      "forward Euler: UNKNOWN (adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)); compared side non-autonomous; R5-1: time dependence unstated, read as non-autonomous",
+      "  UNKNOWN: adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)"
+     ],
+     "map": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+     "order_source": "docs-stated",
+     "provenance": "single-writer",
+     "verdict": "UNKNOWN"
+    }
+   ],
+   "single_writer_claims": 74,
+   "stage_b_population": {
+    "n": 10,
+    "not_via_list": 10,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 10,
+    "not_via_list": 10,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 3,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 4,
+     "candidate_rate": {
+      "k": 0,
+      "n": 7,
+      "share": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.35433043506668743
+      ]
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 2,
+      "hand_checked_candidate": 0,
+      "n": 2,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 3,
+     "map_accepted_old_state_exact": 2,
+     "map_accepted_table_exact": 1,
+     "n": 7
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 2,
+    "n": 5,
+    "share": 0.4,
+    "wilson95": [
+     0.11762077423264783,
+     0.769275718723987
+    ]
+   },
+   "claims": {
+    "n": 5,
+    "not_via_list": 5,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 134,
+    "outside": 0
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 5,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.43448246478317476
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 5,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.43448246478317476
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 3,
+      "not_via_list": 3,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 1,
+      "not_via_list": 1,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 1,
+      "not_via_list": 1,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 5,
+    "not_via_list": 5,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 2,
+    "n": 5,
+    "share": 0.4,
+    "wilson95": [
+     0.11762077423264783,
+     0.769275718723987
+    ]
+   },
+   "repo": "code-saturne/code_saturne",
+   "rows": [],
+   "single_writer_claims": 3,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "claims": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "class": "compiled-only",
+   "excluded_dir_candidates": null,
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "repo": "conservation-laws/ryujin",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 3,
+    "n": 3,
+    "share": 1.0,
+    "wilson95": [
+     0.4385029682449546,
+     1.0
+    ]
+   },
+   "claims": {
+    "n": 3,
+    "not_via_list": 3,
+    "via_list": 0
+   },
+   "class": "compiled-only",
+   "excluded_dir_candidates": null,
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 3,
+      "share": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 3,
+     "share": 0.0,
+     "wilson95": [
+      5.551115123125783e-17,
+      0.5614970317550454
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 2,
+      "not_via_list": 2,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 1,
+      "not_via_list": 1,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 3,
+    "not_via_list": 3,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 3,
+    "share": 0.0,
+    "wilson95": [
+     5.551115123125783e-17,
+     0.5614970317550454
+    ]
+   },
+   "repo": "cselab/aphros",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "claims": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "class": "compiled-only",
+   "excluded_dir_candidates": null,
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "repo": "devsim/devsim",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 1,
+    "n": 1,
+    "share": 1.0,
+    "wilson95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "claims": {
+    "n": 1,
+    "not_via_list": 1,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 33,
+    "outside": 1
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 1,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 1,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506856227626
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 1,
+      "not_via_list": 1,
+      "via_list": 0
+     }
+    },
+    "n": 1,
+    "not_via_list": 1,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 1,
+    "n": 1,
+    "share": 1.0,
+    "wilson95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "repo": "FiniteVolumeTransportPhenomena/JFVTool.jl",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 9,
+    "n": 14,
+    "share": 0.6428571428571429,
+    "wilson95": [
+     0.38764423103907397,
+     0.8365526824644587
+    ]
+   },
+   "claims": {
+    "n": 14,
+    "not_via_list": 14,
+    "via_list": 0
+   },
+   "class": "compiled-only",
+   "excluded_dir_candidates": null,
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 14,
+      "share": 0.0,
+      "wilson95": [
+       1.3877787807814457e-17,
+       0.2153108027376358
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 14,
+     "share": 0.0,
+     "wilson95": [
+      1.3877787807814457e-17,
+      0.2153108027376358
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 10,
+      "not_via_list": 10,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 1,
+      "not_via_list": 1,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 3,
+      "n": 3,
+      "not_via_list": 3,
+      "via_list": 0
+     }
+    },
+    "n": 14,
+    "not_via_list": 14,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 14,
+    "share": 0.0,
+    "wilson95": [
+     1.3877787807814457e-17,
+     0.2153108027376358
+    ]
+   },
+   "repo": "flexi-framework/flexi",
+   "rows": [],
+   "single_writer_claims": 2,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "claims": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "class": "compiled-only",
+   "excluded_dir_candidates": null,
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "repo": "fppimenta/rheoTool",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 2,
+    "n": 14,
+    "share": 0.14285714285714285,
+    "wilson95": [
+     0.040093921271464966,
+     0.39941379496970353
+    ]
+   },
+   "claims": {
+    "n": 14,
+    "not_via_list": 13,
+    "via_list": 1
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 111,
+    "outside": 85
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 6,
+     "not_via_list": 6,
+     "reached_share": {
+      "k": 0,
+      "n": 6,
+      "share": 0.0,
+      "wilson95": [
+       2.7755575615628914e-17,
+       0.3903342879021653
+      ]
+     },
+     "share_of_claims": {
+      "k": 6,
+      "n": 14,
+      "share": 0.42857142857142855,
+      "wilson95": [
+       0.21380798904474121,
+       0.6740935542034926
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 6,
+    "share_of_claims": {
+     "k": 0,
+     "n": 14,
+     "share": 0.0,
+     "wilson95": [
+      1.3877787807814457e-17,
+      0.2153108027376358
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [
+       "GeoscienceAustralia/anuga_core#3",
+       "GeoscienceAustralia/anuga_core#4",
+       "GeoscienceAustralia/anuga_core#7",
+       "GeoscienceAustralia/anuga_core#9",
+       "GeoscienceAustralia/anuga_core#11",
+       "GeoscienceAustralia/anuga_core#12"
+      ],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [
+       "GeoscienceAustralia__anuga_core__DE1__cc802437b6",
+       "GeoscienceAustralia__anuga_core__DE2__58e96ecda0",
+       "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+       "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102"
+      ],
+      "method_class_disagreement": 0,
+      "n": 6,
+      "not_via_list": 6,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 1,
+      "not_via_list": 1,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 7,
+      "not_via_list": 6,
+      "via_list": 1
+     }
+    },
+    "n": 14,
+    "not_via_list": 13,
+    "via_list": 1
+   },
+   "q17": {
+    "k": 14,
+    "n": 14,
+    "share": 1.0,
+    "wilson95": [
+     0.7846891972623643,
+     1.0
+    ]
+   },
+   "repo": "GeoscienceAustralia/anuga_core",
+   "rows": [],
+   "single_writer_claims": 12,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 6,
+    "not_via_list": 6,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 8,
+    "n": 8,
+    "share": 1.0,
+    "wilson95": [
+     0.6755924351161198,
+     1.0
+    ]
+   },
+   "claims": {
+    "n": 8,
+    "not_via_list": 7,
+    "via_list": 1
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 116,
+    "outside": 6
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 8,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.32440756488388023
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 8,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.32440756488388023
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 2,
+      "not_via_list": 2,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 6,
+      "not_via_list": 5,
+      "via_list": 1
+     }
+    },
+    "n": 8,
+    "not_via_list": 7,
+    "via_list": 1
+   },
+   "q17": {
+    "k": 8,
+    "n": 8,
+    "share": 1.0,
+    "wilson95": [
+     0.6755924351161198,
+     1.0
+    ]
+   },
+   "repo": "gimli-org/pyGIMLi",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 4,
+    "n": 27,
+    "share": 0.14814814814814814,
+    "wilson95": [
+     0.05915927776244326,
+     0.3247868542781298
+    ]
+   },
+   "claims": {
+    "n": 27,
+    "not_via_list": 26,
+    "via_list": 1
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 114,
+    "outside": 28
+   },
+   "in_domain": {
+    "n": 3,
+    "not_reached": {
+     "n": 3,
+     "not_via_list": 3,
+     "via_list": 0
+    },
+    "not_reached_causes": {
+     "NOT REACHED (resolution)": 3
+    },
+    "not_via_list": 3,
+    "queue_time": {
+     "n": 10,
+     "not_via_list": 9,
+     "reached_share": {
+      "k": 0,
+      "n": 10,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.2775327998628892
+      ]
+     },
+     "share_of_claims": {
+      "k": 10,
+      "n": 27,
+      "share": 0.37037037037037035,
+      "wilson95": [
+       0.21532512960965597,
+       0.5577076558789761
+      ]
+     },
+     "via_list": 1
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 3,
+     "share": 0.0,
+     "wilson95": [
+      5.551115123125783e-17,
+      0.5614970317550454
+     ]
+    },
+    "reclassified_at_adapter_stage": 7,
+    "share_of_claims": {
+     "k": 3,
+     "n": 27,
+     "share": 0.1111111111111111,
+     "wilson95": [
+      0.038520348283098374,
+      0.2805780081827982
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [
+       "idaholab/moose#1",
+       "idaholab/moose#2",
+       "idaholab/moose#5",
+       "idaholab/moose#6",
+       "idaholab/moose#7",
+       "idaholab/moose#20",
+       "idaholab/moose#21"
+      ],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [
+       "idaholab__moose__ActuallyExplicitEuler__2a011ed080",
+       "idaholab__moose__ExplicitEuler__03bbe10ff4",
+       "idaholab__moose__ExplicitMidpoint__a9763168da",
+       "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+       "idaholab__moose__Heun__e20840b164",
+       "idaholab__moose__Ralston__10e38ebe0f"
+      ],
+      "method_class_disagreement": 0,
+      "n": 7,
+      "not_via_list": 6,
+      "via_list": 1
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 6,
+      "not_via_list": 6,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 1,
+      "not_via_list": 1,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 10,
+      "not_via_list": 10,
+      "via_list": 0
+     }
+    },
+    "n": 24,
+    "not_via_list": 23,
+    "via_list": 1
+   },
+   "q17": {
+    "k": 26,
+    "n": 27,
+    "share": 0.9629629629629629,
+    "wilson95": [
+     0.8171653406642414,
+     0.9934318540192149
+    ]
+   },
+   "repo": "idaholab/moose",
+   "rows": [],
+   "single_writer_claims": 11,
+   "stage_b_population": {
+    "n": 3,
+    "not_via_list": 3,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 8,
+    "not_via_list": 7,
+    "via_list": 1
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.6576197724933469
+    ]
+   },
+   "claims": {
+    "n": 2,
+    "not_via_list": 2,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 2,
+    "outside": 0
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 2,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 2,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.6576197724933469
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 2,
+      "not_via_list": 2,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 2,
+    "not_via_list": 2,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.6576197724933469
+    ]
+   },
+   "repo": "INSIGNEO/openBF",
+   "rows": [],
+   "single_writer_claims": 2,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "claims": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "class": "compiled-only",
+   "excluded_dir_candidates": null,
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "repo": "ITHACA-FV/ITHACA-FV",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 1,
+    "n": 1,
+    "share": 1.0,
+    "wilson95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "claims": {
+    "n": 1,
+    "not_via_list": 1,
+    "via_list": 0
+   },
+   "class": "compiled-only",
+   "excluded_dir_candidates": null,
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 1,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 1,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506856227626
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 1,
+      "not_via_list": 1,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 1,
+    "not_via_list": 1,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 1,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.7934506856227626
+    ]
+   },
+   "repo": "jacobwilliams/Fortran-Astrodynamics-Toolkit",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 4,
+    "n": 10,
+    "share": 0.4,
+    "wilson95": [
+     0.16818032970623614,
+     0.6873262302663417
+    ]
+   },
+   "claims": {
+    "n": 10,
+    "not_via_list": 9,
+    "via_list": 1
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 76,
+    "outside": 11
+   },
+   "in_domain": {
+    "n": 7,
+    "not_reached": {
+     "n": 7,
+     "not_via_list": 6,
+     "via_list": 1
+    },
+    "not_reached_causes": {
+     "NOT REACHED (resolution)": 7
+    },
+    "not_via_list": 6,
+    "queue_time": {
+     "n": 7,
+     "not_via_list": 6,
+     "reached_share": {
+      "k": 0,
+      "n": 7,
+      "share": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.35433043506668743
+      ]
+     },
+     "share_of_claims": {
+      "k": 7,
+      "n": 10,
+      "share": 0.7,
+      "wilson95": [
+       0.39677814746114537,
+       0.8922087325936989
+      ]
+     },
+     "via_list": 1
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 7,
+     "share": 0.0,
+     "wilson95": [
+      5.551115123125783e-17,
+      0.35433043506668743
+     ]
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 7,
+     "n": 10,
+     "share": 0.7,
+     "wilson95": [
+      0.39677814746114537,
+      0.8922087325936989
+     ]
+    },
+    "via_list": 1
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 2,
+      "not_via_list": 2,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 1,
+      "not_via_list": 1,
+      "via_list": 0
+     }
+    },
+    "n": 3,
+    "not_via_list": 3,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 10,
+    "n": 10,
+    "share": 1.0,
+    "wilson95": [
+     0.7224672001371107,
+     0.9999999999999999
+    ]
+   },
+   "repo": "mberto79/XCALibre.jl",
+   "rows": [],
+   "single_writer_claims": 6,
+   "stage_b_population": {
+    "n": 2,
+    "not_via_list": 1,
+    "via_list": 1
+   },
+   "stage_b_population_queue_time": {
+    "n": 2,
+    "not_via_list": 1,
+    "via_list": 1
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 3,
+    "n": 7,
+    "share": 0.42857142857142855,
+    "wilson95": [
+     0.15821985525146975,
+     0.7495416354723428
+    ]
+   },
+   "claims": {
+    "n": 7,
+    "not_via_list": 7,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 16,
+    "outside": 4
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 7,
+      "share": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.35433043506668743
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 7,
+     "share": 0.0,
+     "wilson95": [
+      5.551115123125783e-17,
+      0.35433043506668743
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 3,
+      "not_via_list": 3,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 2,
+      "not_via_list": 2,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 2,
+      "not_via_list": 2,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 7,
+    "not_via_list": 7,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 7,
+    "share": 0.0,
+    "wilson95": [
+     5.551115123125783e-17,
+     0.35433043506668743
+    ]
+   },
+   "repo": "mdolab/adflow",
+   "rows": [],
+   "single_writer_claims": 4,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "claims": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 10,
+    "outside": 0
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "repo": "SciML/FiniteVolumeMethod.jl",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "claims": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 9,
+    "outside": 0
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "repo": "SciML/RootedTrees.jl",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "claims": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 3,
+    "outside": 3
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "repo": "simpeg/discretize",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "claims": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 28,
+    "outside": 19
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "repo": "simpeg/simpeg",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 1,
+    "n": 1,
+    "share": 1.0,
+    "wilson95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "claims": {
+    "n": 1,
+    "not_via_list": 1,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 371,
+    "outside": 9
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 1,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 1,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506856227626
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 1,
+      "not_via_list": 1,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 1,
+    "not_via_list": 1,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 1,
+    "n": 1,
+    "share": 1.0,
+    "wilson95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "repo": "sintefmath/Jutul.jl",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "claims": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 33,
+    "outside": 19
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 0,
+    "n": 0,
+    "share": null,
+    "wilson95": null
+   },
+   "repo": "stfc/PSyclone",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 3,
+    "n": 7,
+    "share": 0.42857142857142855,
+    "wilson95": [
+     0.15821985525146975,
+     0.7495416354723428
+    ]
+   },
+   "claims": {
+    "n": 7,
+    "not_via_list": 7,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 205,
+    "outside": 46
+   },
+   "in_domain": {
+    "n": 3,
+    "not_reached": {
+     "n": 3,
+     "not_via_list": 3,
+     "via_list": 0
+    },
+    "not_reached_causes": {
+     "NOT REACHED (resolution)": 3
+    },
+    "not_via_list": 3,
+    "queue_time": {
+     "n": 3,
+     "not_via_list": 3,
+     "reached_share": {
+      "k": 0,
+      "n": 3,
+      "share": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "share_of_claims": {
+      "k": 3,
+      "n": 7,
+      "share": 0.42857142857142855,
+      "wilson95": [
+       0.15821985525146975,
+       0.7495416354723428
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 3,
+     "share": 0.0,
+     "wilson95": [
+      5.551115123125783e-17,
+      0.5614970317550454
+     ]
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 3,
+     "n": 7,
+     "share": 0.42857142857142855,
+     "wilson95": [
+      0.15821985525146975,
+      0.7495416354723428
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 4,
+      "n": 4,
+      "not_via_list": 4,
+      "via_list": 0
+     }
+    },
+    "n": 4,
+    "not_via_list": 4,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 7,
+    "n": 7,
+    "share": 1.0,
+    "wilson95": [
+     0.6456695649333126,
+     1.0
+    ]
+   },
+   "repo": "trixi-framework/Trixi.jl",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 3,
+    "not_via_list": 3,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 3,
+    "not_via_list": 3,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": null,
+   "claims": {
+    "n": 1,
+    "not_via_list": 1,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 9,
+    "outside": 1
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 1,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 1,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506856227626
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 1,
+      "not_via_list": 1,
+      "via_list": 0
+     }
+    },
+    "n": 1,
+    "not_via_list": 1,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 1,
+    "n": 1,
+    "share": 1.0,
+    "wilson95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "repo": "usnistgov/fipy",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "single-writer repository",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 0,
+    "n": 2,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.6576197724933469
+    ]
+   },
+   "claims": {
+    "n": 2,
+    "not_via_list": 2,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 2,
+    "outside": 2
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 2,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 2,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.6576197724933469
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 2,
+      "not_via_list": 2,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 2,
+    "not_via_list": 2,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 2,
+    "n": 2,
+    "share": 1.0,
+    "wilson95": [
+     0.34238022750665303,
+     1.0
+    ]
+   },
+   "repo": "vavrines/Kinetic.jl",
+   "rows": [],
+   "single_writer_claims": 2,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  },
+  {
+   "agreement": {
+    "k": 0,
+    "n": 1,
+    "share": 0.0,
+    "wilson95": [
+     0.0,
+     0.7934506856227626
+    ]
+   },
+   "claims": {
+    "n": 1,
+    "not_via_list": 1,
+    "via_list": 0
+   },
+   "class": "in-scope",
+   "excluded_dir_candidates": {
+    "in_scope": 33,
+    "outside": 1
+   },
+   "in_domain": {
+    "n": 0,
+    "not_reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "not_reached_causes": {},
+    "not_via_list": 0,
+    "queue_time": {
+     "n": 0,
+     "not_via_list": 0,
+     "reached_share": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "share_of_claims": {
+      "k": 0,
+      "n": 1,
+      "share": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     },
+     "via_list": 0
+    },
+    "reached": {
+     "n": 0,
+     "not_via_list": 0,
+     "via_list": 0
+    },
+    "reached_share": {
+     "k": 0,
+     "n": 0,
+     "share": null,
+     "wilson95": null
+    },
+    "reclassified_at_adapter_stage": 0,
+    "share_of_claims": {
+     "k": 0,
+     "n": 1,
+     "share": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506856227626
+     ]
+    },
+    "via_list": 0
+   },
+   "out_of_domain": {
+    "by_reason": {
+     "compiled": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": {
+      "claim_keys": [],
+      "label": "language from resolution, not docs",
+      "manifest_keys": [],
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "imex_implicit_part": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "implicit": {
+      "method_class_disagreement": 0,
+      "n": 1,
+      "not_via_list": 1,
+      "via_list": 0
+     },
+     "multistep": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "no_function_named": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     },
+     "other": {
+      "method_class_disagreement": 0,
+      "n": 0,
+      "not_via_list": 0,
+      "via_list": 0
+     }
+    },
+    "n": 1,
+    "not_via_list": 1,
+    "via_list": 0
+   },
+   "q17": {
+    "k": 1,
+    "n": 1,
+    "share": 1.0,
+    "wilson95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "rows": [],
+   "single_writer_claims": 0,
+   "stage_b_population": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "stage_b_population_queue_time": {
+    "n": 0,
+    "not_via_list": 0,
+    "via_list": 0
+   },
+   "status": "both writers",
+   "verdicts": {
+    "docs-stated": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    },
+    "order via closed list": {
+     "ACCEPTED": 0,
+     "CANDIDATE": 0,
+     "INCONCLUSIVE": 0,
+     "UNKNOWN": 0,
+     "candidate_rate": {
+      "k": 0,
+      "n": 0,
+      "share": null,
+      "wilson95": null
+     },
+     "classes": {
+      "CONTRACT-MISMATCH": 0,
+      "FUNCTION-NOT-A-STEP": 0,
+      "ORDER-ABOVE": 0,
+      "ORDER-BELOW": 0,
+      "TABLEAU-MISMATCH": 0
+     },
+     "default_config": {
+      "agree": 0,
+      "hand_checked_candidate": 0,
+      "n": 0,
+      "other": 0,
+      "unchecked": 0,
+      "unchecked_classes": {
+       "ORDER-BELOW": 0,
+       "TABLEAU-MISMATCH": 0
+      }
+     },
+     "map_accepted": 0,
+     "map_accepted_old_state_exact": 0,
+     "map_accepted_table_exact": 0,
+     "n": 0
+    }
+   }
+  }
+ ],
+ "stop": [],
+ "totals": {
+  "all": {
+   "claims": 188,
+   "in_domain": 23,
+   "in_domain_queue_time": 36,
+   "not_reached": 16,
+   "out_of_domain": {
+    "compiled": 13,
+    "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": 13,
+    "imex_implicit_part": 66,
+    "implicit": 23,
+    "multistep": 4,
+    "no_function_named": 5,
+    "other": 41
+   },
+   "reached": 7,
+   "reclassified_at_adapter_stage": 13,
+   "repos": 26,
+   "via_list": 4
+  },
+  "excluding_pygimli": {
+   "claims": 180,
+   "in_domain": 23,
+   "in_domain_queue_time": 36,
+   "not_reached": 16,
+   "out_of_domain": {
+    "compiled": 13,
+    "compiled, resolved to compiled at adapter stage (language from resolution, not docs)": 13,
+    "imex_implicit_part": 66,
+    "implicit": 21,
+    "multistep": 4,
+    "no_function_named": 5,
+    "other": 35
+   },
+   "reached": 7,
+   "reclassified_at_adapter_stage": 13,
+   "repos": 25,
+   "via_list": 3
+  }
+ },
+ "what": "round 5 stage B report (benchmark/claims_r5/run_r5.py; report_r5.build)"
+}
