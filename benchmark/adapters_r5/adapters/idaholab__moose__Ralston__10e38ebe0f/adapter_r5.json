@@ -1,0 +1,50 @@
+{
+ "adapter": null,
+ "inputs_manifest_sha256": "3748c5f02fe217eaa1fca7482fea3bc0210ca937292fb843f2753565ae743465",
+ "resolution": {
+  "adapter_file": null,
+  "call_path": [
+   {
+    "line": 12,
+    "path": "framework/src/timeintegrators/Ralston.C",
+    "what": "registerMooseObject(MooseApp, Ralston): the TimeIntegrator type named Ralston"
+   },
+   {
+    "line": 25,
+    "path": "framework/include/timeintegrators/Ralston.h",
+    "what": "class Ralston : public ExplicitRK2, overrides a()=2/3, b1()=1/4, b2()=3/4 (lines 34-36)"
+   },
+   {
+    "line": 68,
+    "path": "framework/include/timeintegrators/ExplicitRK2.h",
+    "what": "ExplicitRK2::solve() declaration, inherited by Ralston"
+   },
+   {
+    "line": 68,
+    "path": "framework/src/timeintegrators/ExplicitRK2.C",
+    "what": "ExplicitRK2::solve(): executes both stages of one time step (two nonlinear system solves, lines 87 and 106)"
+   }
+  ],
+  "choices": [
+   {
+    "cite": "framework/src/timeintegrators/ExplicitRK2.C:68",
+    "value": "Ralston TimeIntegrator (framework/src/timeintegrators/Ralston.C) -> ExplicitRK2::solve()",
+    "what": "resolution",
+    "why_not_forced": "Only Ralston class in src; alternatives seen were the sibling ExplicitRK2-derived integrators (ExplicitMidpoint, Heun), which are different methods; the step is in the base class ExplicitRK2::solve together with postResidual (ExplicitRK2.C:121), which assembles the stage residuals."
+   }
+  ],
+  "contract": null,
+  "function": "Ralston",
+  "language": "c++",
+  "no_adapter_reason": "compiled",
+  "notes": "Step site is C++ (MOOSE framework TimeIntegrator); no Python entry exists, so no adapter file.",
+  "reason": null,
+  "schema": "adapters_r5/resolution v1",
+  "status": "RESOLVED",
+  "step_site": {
+   "line": 68,
+   "path": "framework/src/timeintegrators/ExplicitRK2.C"
+  }
+ },
+ "schema": "adapters_r5/output v1"
+}
