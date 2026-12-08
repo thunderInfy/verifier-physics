@@ -105,3 +105,44 @@ though, so a later rerun can return a different list; the hash pins the list thi
 ## Appended entries
 
 - 2026-12-08, the run (once): query time 2026-12-08T08:20:25Z, finished 08:26:27Z (365 s, 5 search requests, unauthenticated, exit 0). SAMPLE_R6.json sha256 `0b8c92f066b96aa0ad76c1c2b38c6614862bfd41ccce076db639c7fe2654662b` (in SAMPLE_R6.sha256; --verify: canonical). Included: Python 14, Julia 14, C/C++/Fortran 12 (no pool short). Examined 124 (Python 49, Julia 36, C/C++/Fortran 39); rejected F1 31 (all in EXCLUDED_PRIOR.json; no fork, no empty), F2 49, F3 4. F3 class of the 40: in-scope 28, compiled-only 12. Pins in the output equal the ones above.
+
+- 2026-12-08, correction, added after the sample run and before any claim extraction; the frozen list and its sha256
+  do not depend on it.
+
+  Items 1 and 2 CHANGE what the text above says. This is a correction, not a restatement. The reason: the measure
+  must not be movable by the pipeline being measured. As written above, both the stop rule and the M1 denominator
+  depend on resolution and on the compiled pre-check, which are parts of the round 6 build. A build that resolved
+  fewer claims, or removed more of them, could then shrink the denominator and raise its own score.
+
+  1. **Stop rule.** IN DOMAIN means READER-LEVEL in domain: the classification fixed at clean-room extraction and
+     adjudication, as round 5's readers produced it, known before any pipeline step (resolution, the compiled
+     pre-check, adapters). This replaces "as `benchmark/claims_r5/domain.py` classifies a resolved claim" in the
+     consumption and stop rule above. There is no extra requirement that a numeric order be stated. Everything else
+     in that rule (consumption order, stop at 30, the repository at which 30 is reached is finished, later
+     repositories are not read) stands.
+  2. **M1 is reported two ways, both fixed now.**
+     - **M1a (primary)**: reached / all reader-in-domain claims. Claims removed by the compiled pre-check count as
+       not reached, with reason 'compiled'. Neither the pre-check nor resolution can move this denominator.
+     - **M1b**: reached / claims surviving the compiled pre-check. This is the figure comparable to REACH_BASELINE.
+       Read from `benchmark/claims_r6/REACH_BASELINE.json` (`headline`): of the 23 round 5 claims in domain after
+       adapter-stage resolution, 7 were reached in round 5 and 3 are removed by the pre-check, so 7 of the 20
+       survivors were reached (measured), and 10 of the 20 would be reached under the replay (an upper bound by
+       definition, not a measurement). The 23 is itself a post-resolution count (36 were in domain at queue time),
+       so it is a pipeline-level population, which is why M1b and not M1a is the comparable figure.
+     - Pins, since the text above names these files without a hash (they were not on the base this file was
+       written from): `REACH_BASELINE.json` sha256
+       `d7a53c7e87aade8a7149f53f6490725609ceef3f8fc173addc3206686c95253f`, `REACH_BASELINE.md` sha256
+       `17a68c94dfa17500905ccde1139f18559a77b4555a7f8e51dae7c8fbf111c90d`.
+     - M2 and M3 are unchanged. M3's baseline is the same pinned `REACH_BASELINE.json`.
+     - **Consequence.** 12 of the 40 included repositories are compiled-only (the run entry above), so M1a partly
+       measures the sample's language mix. The report therefore gives, each on its own line: M1a with its n; M1b
+       with its own n (however many claims survive the pre-check, not 30); and the compiled share of
+       reader-in-domain claims (k of n). A low M1a driven by compiled claims is not an adapter failure, and the
+       report must make that readable at a glance.
+  3. **Limits.** The source is GitHub search sorted by stars, descending, over query version 2, so the sample is of
+     popular, well-known codes. Results generalise to those, not to the long tail of research codes. Also, a
+     repository renamed since an earlier round is not caught by the exclusion, because names, not repository ids,
+     are compared.
+  4. **Seal.** The frozen list is held outside the repository on the machine that drew it, where a worker could in
+     principle read it, and the reach-build instructions do not say where it is; the seal shows the list was fixed
+     before the build, and it cannot show that nobody looked.
