@@ -7,6 +7,26 @@
    "env": "h3/jl/CliMA__ClimaTimeSteppers.jl",
    "failed_marker": false,
    "identical": true,
+   "interpreter": {
+    "got": "1.13.4",
+    "identical": true,
+    "recorded": {
+     "CliMA__ClimaTimeSteppers.jl.Manifest.toml julia_version": [
+      "1.13.4"
+     ],
+     "env.sh JULIA_VERSION": [
+      "1.13.4"
+     ],
+     "exec_r2/out/*.json 'julia'": [
+      "1.13.4"
+     ]
+    },
+    "sha256": {
+     "got": "cf1658f13b91facccd57d41464d7125a0e48a1d24f49062d71532d04d4ec4130",
+     "recorded": "cf1658f13b91facccd57d41464d7125a0e48a1d24f49062d71532d04d4ec4130"
+    },
+    "status": "ok"
+   },
    "kind": "julia",
    "lockfile": "benchmark/stepmap/out/harvest_env/logs/CliMA__ClimaTimeSteppers.jl.Manifest.toml",
    "packages": 71
@@ -17,6 +37,17 @@
    "env": "venv-py",
    "failed_marker": false,
    "identical": true,
+   "interpreter": {
+    "got": "3.12.3",
+    "identical": true,
+    "recorded": {
+     "exec_r2/out/*.json 'python'": [
+      "3.12.3"
+     ]
+    },
+    "sha256": null,
+    "status": "ok"
+   },
    "kind": "python",
    "lockfile": "no committed freeze: env.sh PY_PACKAGES + benchmark/stepmap/out/harvest_env/logs/gimli-org__pyGIMLi.freeze.txt",
    "packages": 15
@@ -27,6 +58,17 @@
    "env": "h3/py/gimli-org__pyGIMLi",
    "failed_marker": false,
    "identical": true,
+   "interpreter": {
+    "got": "3.12.15",
+    "identical": true,
+    "recorded": {
+     "harvest_env/logs/gimli-org__pyGIMLi.log": [
+      "3.12.15"
+     ]
+    },
+    "sha256": null,
+    "status": "ok"
+   },
    "kind": "python",
    "lockfile": "benchmark/stepmap/out/harvest_env/logs/gimli-org__pyGIMLi.freeze.txt",
    "packages": 13
@@ -37,6 +79,17 @@
    "env": "h3/py/idaholab__moose",
    "failed_marker": false,
    "identical": true,
+   "interpreter": {
+    "got": "3.12.15",
+    "identical": true,
+    "recorded": {
+     "harvest_env/logs/idaholab__moose.log": [
+      "3.12.15"
+     ]
+    },
+    "sha256": null,
+    "status": "ok"
+   },
    "kind": "python",
    "lockfile": "benchmark/stepmap/out/harvest_env/logs/idaholab__moose.freeze.txt",
    "packages": 20

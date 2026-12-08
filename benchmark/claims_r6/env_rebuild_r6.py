@@ -6,7 +6,9 @@ and write benchmark/claims_r6/ENV_REBUILD_R6.{json,md}.
 Julia projects (h3/jl/<repo>/Manifest.toml) against benchmark/stepmap/out/harvest_env/logs/<repo>.Manifest.toml:
 the header (julia_version, manifest_format, project_hash) and, per package name, every field (uuid, version,
 git-tree-sha1, path, deps, ...). Python environments (`uv pip freeze`) against <repo>.freeze.txt; venv-py (no
-committed freeze) against env.sh's PY_PACKAGES plus the pyGIMLi freeze, the set rebuild_env_r6.sh installs. The real
+committed freeze) against env.sh's PY_PACKAGES plus the pyGIMLi freeze, the set rebuild_env_r6.sh installs. The
+interpreter of every environment against the committed round 2/3 record (`interpreter_records`, `compare_interpreter`):
+an environment with no recorded interpreter is NOT identical ("fails: no record"). The real
 directory behind the /tmp/w0708 symlink is reported only as 'outside /tmp' plus its sha256 (the path is not written).
 """
 from __future__ import annotations
@@ -119,6 +121,57 @@ def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True).stdout.strip()
 
 
+# ---------------------------------------------------------------- interpreters (fail closed)
+OK, DIFFERS, NO_RECORD = "ok", "differs", "fails: no record"
+
+
+def compare_interpreter(got, recorded, sha=None):
+    """Compare an environment's interpreter with the committed round 2/3 record.
+
+    got: the rebuilt interpreter's version string. recorded: {source: [version, ...]} from the committed records (a
+    source with no values counts as absent). sha: optional (recorded sha256, rebuilt sha256) when a record of the
+    interpreter's bytes exists. Fail closed: no recorded version at all -> NO_RECORD (not identical); any recorded
+    version other than got (or two sources disagreeing), or a sha256 mismatch -> DIFFERS; else OK."""
+    sources = {s: sorted(set(v)) for s, v in recorded.items() if v}
+    versions = sorted({x for v in sources.values() for x in v})
+    row = {"got": got, "recorded": sources, "sha256": None}
+    if sha is not None:
+        row["sha256"] = {"recorded": sha[0], "got": sha[1]}
+    if not versions:
+        return {**row, "status": NO_RECORD, "identical": False}
+    bad = versions != [got] or (sha is not None and (not sha[0] or sha[0] != sha[1]))
+    return {**row, "status": DIFFERS if bad else OK, "identical": not bad}
+
+
+def interpreter_records(env, lock=LOCK, r2_out=R2_OUT, env_sh=None):
+    """{source: [versions]} of the committed record for one environment of the comparison.
+
+    * Julia projects (h3/jl/<repo>): env.sh JULIA_VERSION (install.sh's tarball), the 'julia' field of the round 2
+      adapter outputs exec_r2/out/*.json, and the lockfile's julia_version.
+    * venv-py: the 'python' field of exec_r2/out/*.json (round 2's adapter runs used it).
+    * h3/py/<repo>: "Using Python X environment at" in the round 3 install log <repo>.log.
+    Any other environment has no record."""
+    env_sh = env_sh if env_sh is not None else env_sh_value
+    outs = [json.load(open(os.path.join(r2_out, f))) for f in sorted(os.listdir(r2_out)) if f.endswith(".json")]
+    if env.startswith("h3/jl/"):
+        d = env.split("/", 2)[2]
+        rec = {"env.sh JULIA_VERSION": [v for v in [env_sh("JULIA_VERSION")] if v],
+               "exec_r2/out/*.json 'julia'": [o["julia"] for o in outs if o.get("julia")]}
+        mf = os.path.join(lock, f"{d}.Manifest.toml")
+        if os.path.exists(mf):
+            rec[f"{d}.Manifest.toml julia_version"] = [v for v in [tomllib.load(open(mf, "rb")).get("julia_version")]
+                                                        if v]
+        return rec
+    if env == "venv-py":
+        return {"exec_r2/out/*.json 'python'": [o["python"] for o in outs if o.get("python")]}
+    if env.startswith("h3/py/"):
+        d = env.split("/", 2)[2]
+        log = os.path.join(lock, f"{d}.log")
+        found = re.findall(r"Using Python (\S+) environment at", open(log).read()) if os.path.exists(log) else []
+        return {f"harvest_env/logs/{d}.log": found}
+    return {}
+
+
 def build(gates=None):
     real = os.path.realpath(W)
     doc = {"what": "round 6 rebuild of the probe environment /tmp/w0708 (benchmark/claims_r6/rebuild_env_r6.sh) "
@@ -167,20 +220,26 @@ def build(gates=None):
             lock = f"benchmark/stepmap/out/harvest_env/logs/{d}.freeze.txt"
             marker, failed = os.path.exists(f"{H3}/done.{d}"), os.path.exists(f"{H3}/failed.{d}")
         diffs = freeze_diff(old, new)
-        # the interpreter: venv-py's round 2 version is recorded in the committed adapter outputs; the h3 venvs'
-        # in their round 3 install logs ("Using Python X environment at")
-        got = doc["python"][k]["version"]
-        if k == "venv-py":
-            want = {json.load(open(os.path.join(R2_OUT, f))).get("python") for f in sorted(os.listdir(R2_OUT))}
-            want.discard(None)
-        else:
-            want = set(re.findall(r"Using Python (\S+) environment at", open(os.path.join(LOCK, f"{d}.log")).read()))
-        if want != {got}:
-            diffs.append(("(interpreter)", ", ".join(sorted(want)) or None, got))
         doc["environments"].append({"env": k, "kind": "python", "lockfile": lock, "packages": len(new),
                                     "identical": not diffs,
                                     "differences": [{"what": w, "old": o, "new": x} for w, o, x in diffs],
                                     "done_marker": marker, "failed_marker": failed})
+    # the interpreter of EVERY environment compared (fail closed: no record = not identical). Julia's bytes are
+    # recorded only as the tarball's sha256 (env.sh JULIA_SHA256); the Python interpreters' bytes are recorded
+    # nowhere, so only their version is compared.
+    for e in doc["environments"]:
+        if e["kind"] == "julia":
+            got = doc["julia"]["version"].replace("julia version", "").strip()
+            sha = (doc["julia"]["tarball_sha256_pinned"], doc["julia"]["tarball_sha256"])
+        else:
+            got, sha = doc["python"][e["env"]]["version"], None
+        it = compare_interpreter(got, interpreter_records(e["env"]), sha)
+        e["interpreter"] = it
+        if not it["identical"]:
+            e["identical"] = False
+            e["differences"].append({"what": f"(interpreter: {it['status']})",
+                                     "old": "; ".join(f"{s}: {', '.join(v)}" for s, v in it["recorded"].items())
+                                     or "no record", "new": got})
     doc["all_identical"] = all(e["identical"] for e in doc["environments"]) and doc["julia"]["tarball_ok"]
     doc["gates"] = []
     for spec in gates or []:
@@ -214,6 +273,17 @@ def markdown(doc):
     for e in doc["environments"]:
         L.append(f"| {e['env']} | {e['lockfile']} | {e['packages']} | "
                  f"{'identical' if e['identical'] else 'DIFFERS (' + str(len(e['differences'])) + ')'} |")
+    L += ["", "## Interpreters (fail closed: no committed record = not identical)", "",
+          "| environment | rebuilt | committed record | sha256 | result |", "|---|---|---|---|---|"]
+    for e in doc["environments"]:
+        it = e.get("interpreter")
+        if it is None:
+            L.append(f"| {e['env']} | - | not compared | - | fails: not compared |")
+            continue
+        rec = "; ".join(f"{s}: {', '.join(v)}" for s, v in it["recorded"].items()) or "no record"
+        sh = (f"tarball: recorded `{it['sha256']['recorded']}`, rebuilt `{it['sha256']['got']}`"
+              if it["sha256"] else "no recorded sha256 (version only)")
+        L.append(f"| {e['env']} | {it['got']} | {rec} | {sh} | {it['status']} |")
     for e in doc["environments"]:
         if e["differences"]:
             L += ["", f"### {e['env']}: differences", "", "| what | old | new |", "|---|---|---|"]
@@ -247,8 +317,12 @@ def markdown(doc):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--gate", action="append", metavar="LABEL=RUN/gate_r6.json")
+    ap.add_argument("--keep-gates", action="store_true",
+                    help="carry over the gate records of the committed ENV_REBUILD_R6.json (before any --gate)")
     a = ap.parse_args(argv)
+    kept = json.load(open(OUT_JSON))["gates"] if a.keep_gates and os.path.exists(OUT_JSON) else []
     doc = build(a.gate)
+    doc["gates"] = kept + doc["gates"]
     with open(OUT_JSON, "w") as fh:
         json.dump(doc, fh, indent=1, sort_keys=True)
         fh.write("\n")
