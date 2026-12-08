@@ -1,4 +1,181 @@
 {
+ "count_chain": {
+  "checks": [
+   {
+    "parts": [
+     1,
+     2,
+     3
+    ],
+    "whole": 0
+   },
+   {
+    "equals": 7,
+    "minus": [
+     5,
+     6
+    ],
+    "start": 4
+   },
+   {
+    "parts": [
+     8,
+     9,
+     10
+    ],
+    "whole": 7
+   },
+   {
+    "equals": 13,
+    "minus": [
+     12
+    ],
+    "start": 11
+   },
+   {
+    "parts": [
+     14,
+     15,
+     16
+    ],
+    "whole": 13
+   },
+   {
+    "parts": [
+     4
+    ],
+    "whole": 1
+   },
+   {
+    "parts": [
+     11
+    ],
+    "whole": 2
+   }
+  ],
+  "moose20_line": "moose#20 is not one of the 23; it changes the 13, not the 23.",
+  "rows": [
+   {
+    "count": 36,
+    "label": "round 5 claims IN DOMAIN at queue time",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "benchmark/claims_r6/REACH_BASELINE.json report_crosscheck (agrees with benchmark/claims_r5/REPORT_R5_STAGE_B.json)"
+   },
+   {
+    "count": 23,
+    "label": "of these: in domain after adapter-stage resolution (the preregistered population)",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "benchmark/claims_r6/REACH_BASELINE.json claims"
+   },
+   {
+    "count": 13,
+    "label": "of these: round 5 adapter-stage reclassifications, OUT OF DOMAIN 'compiled' (not among the 23)",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "benchmark/claims_r6/REACH_BASELINE.json reclassified_claims; benchmark/claims_r7/SCOPE_COMPILED_R7.md section 0"
+   },
+   {
+    "count": 0,
+    "label": "of these: anything else",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "benchmark/claims_r6/REACH_BASELINE.json: in_domain_queue_time - claims - reclassified_claims"
+   },
+   {
+    "count": 23,
+    "label": "preregistered denominator",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "benchmark/claims_r6/REACH_BASELINE.json claims"
+   },
+   {
+    "count": 1,
+    "label": "minus UNDER-SPECIFIED (trixi-framework/Trixi.jl #2)",
+    "licensed_by": "PREREG_R7.md 2026-12-08 \"Round 7: two classifications applied before queueing (UNDER-SPECIFIED; OUT OF DOMAIN: no injectable right-hand side)\", item 3",
+    "post_hoc": true,
+    "source": "benchmark/claims_r7/LINK_CHAIN_R7.json, classified by link_chain_r7"
+   },
+   {
+    "count": 7,
+    "label": "minus OUT OF DOMAIN: no injectable right-hand side (mberto79/XCALibre.jl #3, #4, #5, #6, #7, #8, #9)",
+    "licensed_by": "PREREG_R7.md 2026-12-08 \"Round 7: two classifications applied before queueing (UNDER-SPECIFIED; OUT OF DOMAIN: no injectable right-hand side)\", item 3",
+    "post_hoc": true,
+    "source": "benchmark/claims_r7/writer_rhs/out, decided by rhs_r7.decide"
+   },
+   {
+    "count": 15,
+    "label": "denominator after the entry",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "benchmark/claims_r6/REACH_BASELINE.json claims less the two rows above"
+   },
+   {
+    "count": 10,
+    "label": "of the 15: reached in round 6 (CliMA/ClimaTimeSteppers.jl #0, #1, #42, #43, #44, #45, #79, #80, #81, #82)",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "benchmark/claims_r6/REPORT_R6_M3.json claims, reached = true (run_r5.outcome_of); of these, M3p (b) counts 4 as not probe-ran (LSRK wrapper convention: CliMA/ClimaTimeSteppers.jl #0, #1, #45, #82)"
+   },
+   {
+    "count": 3,
+    "label": "of the 15: removed by the compiled pre-check, still counted (idaholab/moose #11, #12, #13)",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "benchmark/claims_r6/REACH_BASELINE.json claims, precheck.removed = true"
+   },
+   {
+    "count": 2,
+    "label": "of the 15: pending G1 (NOT REACHED in round 6) (trixi-framework/Trixi.jl #0, #1)",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "PREREG_R7.md heading \"## 2026-12-08 Round 7, G1: the Trixi.jl PERK member channel (claims trixi-framework/Trixi.jl #0 and #1)\""
+   },
+   {
+    "count": 13,
+    "label": "round 5 adapter-stage reclassifications (not among the 23)",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "benchmark/claims_r6/REACH_BASELINE.json reclassified_claims"
+   },
+   {
+    "count": 1,
+    "label": "minus idaholab/moose#20: OUT OF DOMAIN (nothing to check; no scheme or order stated)",
+    "licensed_by": "PREREG_R7.md 2026-12-08 \"Round 7: two evidence grades for compiled code, defined before any code for them exists\", item 3",
+    "post_hoc": true,
+    "source": "benchmark/claims_r6/REACH_BASELINE.json reclassified_claims (scheme null); PREREG_R7.md compiled-grades entry item 3"
+   },
+   {
+    "count": 12,
+    "label": "reclassifications after the entry",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "benchmark/claims_r6/REACH_BASELINE.json reclassified_claims less idaholab/moose#20"
+   },
+   {
+    "count": 4,
+    "label": "of the 12: in scope for COMPUTED-TRANSCRIBED, after G1 (anuga generic RK2/RK3) (GeoscienceAustralia/anuga_core #3, #4, #11, #12)",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "PREREG_R7.md compiled-grades entry item 3 (claim numbers)"
+   },
+   {
+    "count": 6,
+    "label": "of the 12: parked (moose: the entry's 7 claims on 6 keys, less idaholab/moose#20) (idaholab/moose #1, #2, #5, #6, #7, #21)",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "benchmark/claims_r6/REACH_BASELINE.json reclassified_claims; PREREG_R7.md compiled-grades entry item 3"
+   },
+   {
+    "count": 2,
+    "label": "of the 12: NOT REACHED (compiled) (anuga DE1/DE2) (GeoscienceAustralia/anuga_core #7, #9)",
+    "licensed_by": null,
+    "post_hoc": false,
+    "source": "benchmark/claims_r6/REACH_BASELINE.json reclassified_claims, function DE1 or DE2"
+   }
+  ]
+ },
  "denominators": {
   "after_entry": 15,
   "preregistered": 23
@@ -312,7 +489,8 @@
    "sha256": "533babd5da8d4d78c74391265352e40ac74d452ee3245c5bae260a7517c56cda",
    "subject": "R7 same stage operator tightened: two writers' stage operators agree only if they are in the same input file AND have equal non-empty function names AND overlapping line spans"
   },
-  "same_operator": "same operator means same file, same function name and overlapping line span"
+  "same_operator": "same operator means same file, same function name and overlapping line span",
+  "stated_in_advance": "the expected set was stated in advance (PREREG_R7.md item 3); the two writers per method are blind, not independent"
  },
  "under_specified": {
   "claims": [

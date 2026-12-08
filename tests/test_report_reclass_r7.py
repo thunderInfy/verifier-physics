@@ -15,6 +15,8 @@ import rhs_r7 as R  # noqa: E402
 SAME_OP = "same operator means same file, same function name and overlapping line span"
 TRIXI = [f"trixi-framework/Trixi.jl#{i}" for i in range(3)]
 LIMIT = "two blind sessions of the same model; errors may be correlated; agreement is weaker than independent review"
+ADVANCE = ("the expected set was stated in advance (PREREG_R7.md item 3); the two writers per method are blind, not "
+           "independent")
 TRIXI2 = "trixi-framework/Trixi.jl#2"
 XC = [f"mberto79/XCALibre.jl#{i}" for i in range(3, 10)]
 PRE = [f"other/Pkg.jl#{i}" for i in range(15)] + XC + [TRIXI2]
@@ -77,7 +79,7 @@ def test_nothing_moved_differs_too():
     assert rep["denominators"]["after_entry"] == 23 and rep["moved"] == []
     md = P.render_md(rep)
     assert "Moved but not expected: none." in md
-    assert "OUT OF DOMAIN, no injectable right-hand side: 0 (" + LIMIT + "; " + SAME_OP + ")." in md
+    assert "OUT OF DOMAIN, no injectable right-hand side: 0 (" + LIMIT + "; " + SAME_OP + "; " + ADVANCE + ")." in md
 
 
 def test_limitation_line_is_next_to_the_rhs_count_always():
@@ -102,7 +104,8 @@ def test_limitations_line_states_the_same_operator_definition():
     for moved in (set(), set(XC)):
         md = P.render_md(P.build(PRE, us(TRIXI2), rows(moved)))
         line = next(x for x in md.splitlines() if x.startswith("OUT OF DOMAIN, no injectable right-hand side:"))
-        assert line.startswith(f"OUT OF DOMAIN, no injectable right-hand side: {len(moved)} ({LIMIT}; {SAME_OP})")
+        assert line.startswith(f"OUT OF DOMAIN, no injectable right-hand side: {len(moved)} ({LIMIT}; {SAME_OP}; "
+                               f"{ADVANCE})")
     # the rule the line describes is the rule rhs_r7 applies
     a = {"path": "src/s.jl", "line": 100, "line_end": 120, "function": "op!"}
     known = ["src/s.jl", "src/t.jl"]
@@ -181,3 +184,68 @@ def test_rule_line_flags_a_changed_rhs_module(tmp_path):
     line = next(x for x in P.render_md(rep).splitlines() if x.startswith("Decided under the rule"))
     assert line.endswith(", which is NOT the rhs_r7.py the committed outputs were decided with "
                          f"(sha256 {P.RHS_RULE_SHA256}).")
+
+
+def test_stated_in_advance_sits_next_to_the_rhs_count():
+    assert P.STATED_IN_ADVANCE == ADVANCE
+    for moved in (set(), set(XC)):
+        md = P.render_md(P.build(PRE, us(TRIXI2), rows(moved)))
+        line = next(x for x in md.splitlines() if x.startswith("OUT OF DOMAIN, no injectable right-hand side:"))
+        assert line.startswith(f"OUT OF DOMAIN, no injectable right-hand side: {len(moved)} ({LIMIT}; {SAME_OP}; "
+                               f"{ADVANCE})")
+
+
+# --- count chain: fail closed on records that do not fit (copies in tmp_path; the committed files are not touched)
+
+def _real_rep():
+    import make_reclass_r7 as M
+    return P.build(P.baseline_ids(), L.classify_all(L.load()), M.decide_rows())
+
+
+def test_chain_raises_if_moose20_were_among_the_23(tmp_path):
+    base = json.load(open(P.BASELINE))
+    m20 = next(c for c in base["reclassified_claims"] if c["claim"] == P.MOOSE20)
+    base["claims"].append(m20)
+    p = tmp_path / "REACH_BASELINE.json"
+    p.write_text(json.dumps(base))
+    try:
+        P.count_chain(_real_rep(), baseline_path=str(p))
+    except P.ChainError:
+        return
+    raise AssertionError("count_chain accepted moose#20 among the 23")
+
+
+def test_chain_raises_without_the_licensing_entry(tmp_path):
+    text = open(P.PREREG).read()
+    for old in ("## 2026-12-08 Round 7: two evidence grades for compiled code",      # the 13 -> 12 entry is gone
+                "The denominator moves from 23 to 15"):                             # item 3 no longer says 23 -> 15
+        p = tmp_path / "PREREG_R7.md"
+        p.write_text(text.replace(old, "## 2026-12-08 something else" if old.startswith("##") else "x"))
+        try:
+            P.count_chain(_real_rep(), prereg_path=str(p))
+        except P.ChainError:
+            continue
+        raise AssertionError(f"count_chain ran without {old!r}")
+
+
+def test_chain_raises_when_a_claim_of_the_15_has_no_status(tmp_path):
+    r6 = json.load(open(P.R6_M3))
+    for c in r6["claims"]:
+        if c["claim"] == "CliMA/ClimaTimeSteppers.jl#79":
+            c["reached"] = False
+    p = tmp_path / "REPORT_R6_M3.json"
+    p.write_text(json.dumps(r6))
+    try:
+        P.count_chain(_real_rep(), r6_path=str(p))
+    except P.ChainError as e:
+        assert "CliMA/ClimaTimeSteppers.jl#79" in str(e)
+        return
+    raise AssertionError("count_chain left a claim of the 15 without a status")
+
+
+def test_chain_adds_up_catches_a_wrong_row():
+    ch = P.count_chain(_real_rep())
+    assert P.chain_adds_up(ch["rows"], ch["checks"])
+    for i in range(len(ch["rows"])):
+        bad = [dict(r, count=r["count"] + (k == i)) for k, r in enumerate(ch["rows"])]
+        assert not P.chain_adds_up(bad, ch["checks"]), f"row {i} is in no check"

@@ -74,3 +74,93 @@ def test_an_edited_output_keeps_the_method(tmp_path):
     kept = [r for r in rows if r["decision"] == R.KEPT]
     assert {r["method"] for r in kept} == {"RK5"} and len(kept) == 2
     assert "output sha256 differs from the committed output" in kept[0]["reason_kept"]
+
+
+# --- the count chain of the committed report, checked against the records by a second, plain path
+
+BASELINE = os.path.join(ROOT, "benchmark", "claims_r6", "REACH_BASELINE.json")
+R6_M3 = os.path.join(ROOT, "benchmark", "claims_r6", "REPORT_R6_M3.json")
+PREREG = os.path.join(ROOT, "benchmark", "claims_r7", "PREREG_R7.md")
+MOOSE20 = "idaholab/moose#20"
+
+
+def _load(path):
+    with open(path) as fh:
+        return json.load(fh)
+
+
+def _chain():
+    return _load(M.REPORT_JSON)["count_chain"]
+
+
+def test_chain_rows_have_stable_plain_fields():
+    for r in _chain()["rows"]:
+        assert set(r) == {"label", "count", "source", "licensed_by", "post_hoc"}
+        assert isinstance(r["count"], int) and isinstance(r["post_hoc"], bool)
+
+
+def test_chain_adds_up():
+    ch = _chain()
+    n = [r["count"] for r in ch["rows"]]
+    assert n == [36, 23, 13, 0, 23, 1, 7, 15, 10, 3, 2, 13, 1, 12, 4, 6, 2]
+    assert n[0] == n[1] + n[2] + n[3] and n[4] - n[5] - n[6] == n[7] == n[8] + n[9] + n[10]
+    assert n[11] - n[12] == n[13] == n[14] + n[15] + n[16]
+    for c in ch["checks"]:            # the checks the module ran hold on the committed rows
+        if "parts" in c:
+            assert n[c["whole"]] == sum(n[i] for i in c["parts"])
+        else:
+            assert n[c["start"]] - sum(n[i] for i in c["minus"]) == n[c["equals"]]
+
+
+def test_chain_matches_the_records():
+    base, r6, rep = _load(BASELINE), _load(R6_M3), _load(M.REPORT_JSON)
+    pre = [c["claim"] for c in base["claims"]]
+    recl = [c["claim"] for c in base["reclassified_claims"]]
+    n = [r["count"] for r in rep["count_chain"]["rows"]]
+    assert n[0] == base["report_crosscheck"]["report"]["in_domain_queue_time"]
+    assert n[1] == n[4] == len(pre) == rep["denominators"]["preregistered"]
+    assert n[2] == n[11] == len(recl)
+    assert n[7] == rep["denominators"]["after_entry"] == len(pre) - len(rep["moved"])
+    after = [c for c in pre if c not in rep["moved"]]
+    assert n[8] == sum(1 for c in r6["claims"] if c["reached"] and c["claim"] in after)
+    assert n[9] == sum(1 for c in base["claims"] if c["precheck"]["removed"] and c["claim"] in after)
+    assert n[12] == 1 and n[13] == len(recl) - 1
+
+
+def test_moose20_is_in_the_13_and_not_the_23():
+    base = _load(BASELINE)
+    assert MOOSE20 in [c["claim"] for c in base["reclassified_claims"]]
+    assert MOOSE20 not in [c["claim"] for c in base["claims"]]
+    # moose#11-#13 are among the 23 (removed by the pre-check, still counted)
+    assert {f"idaholab/moose#{i}" for i in (11, 12, 13)} <= {c["claim"] for c in base["claims"]}
+    ch = _chain()
+    assert ch["moose20_line"] == "moose#20 is not one of the 23; it changes the 13, not the 23."
+    with open(M.REPORT_MD) as fh:
+        assert ch["moose20_line"] in fh.read().splitlines()
+    m = ch["rows"][12]
+    assert MOOSE20 in m["label"] and m["post_hoc"] is True
+    assert all(MOOSE20 not in r["label"] for r in ch["rows"][4:11])
+
+
+def test_every_subtraction_carries_its_entry_from_the_prereg():
+    with open(PREREG) as fh:
+        headings = [x[3:] for x in fh.read().splitlines() if x.startswith("## ")]
+    first = next(h for h in headings if h.startswith("2026-12-08 Round 7: two classifications applied before queueing"))
+    compiled = next(h for h in headings if h.startswith("2026-12-08 Round 7: two evidence grades for compiled code"))
+    rows = _chain()["rows"]
+    for i, r in enumerate(rows):
+        assert (r["licensed_by"] is not None) == r["label"].startswith("minus "), i
+    d, t = first.split(" ", 1)
+    assert rows[5]["licensed_by"] == rows[6]["licensed_by"] == f"PREREG_R7.md {d} \"{t}\", item 3"
+    d, t = compiled.split(" ", 1)
+    assert rows[12]["licensed_by"] == f"PREREG_R7.md {d} \"{t}\", item 3"
+    assert [i for i, r in enumerate(rows) if r["post_hoc"]] == [5, 6, 12]
+
+
+def test_stated_in_advance_is_next_to_the_rhs_count_in_the_report():
+    with open(M.REPORT_MD) as fh:
+        line = next(x for x in fh.read().splitlines() if x.startswith("OUT OF DOMAIN, no injectable right-hand side:"))
+    assert line.startswith("OUT OF DOMAIN, no injectable right-hand side: 7 (two blind sessions of the same model; "
+                           "errors may be correlated; agreement is weaker than independent review; same operator means "
+                           "same file, same function name and overlapping line span; the expected set was stated in "
+                           "advance (PREREG_R7.md item 3); the two writers per method are blind, not independent)")

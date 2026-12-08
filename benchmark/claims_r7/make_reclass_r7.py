@@ -5,7 +5,9 @@
 
 Inputs, all committed: the 23 claims of benchmark/claims_r6/REACH_BASELINE.json, the link-chain record
 (LINK_CHAIN_R7.json, classified by link_chain_r7), and the 8 writer outputs writer_rhs/out/<method>/<a|b>/rhs_r7.json
-decided by rhs_r7.decide, one method at a time with that method's input paths.
+decided by rhs_r7.decide, one method at a time with that method's input paths. The count-chain section
+(report_reclass_r7.count_chain) also reads REACH_BASELINE.json's reclassified claims, benchmark/claims_r6/
+REPORT_R6_M3.json, SCOPE_COMPILED_R7.md section 0 and the entries of PREREG_R7.md.
 
 Before a method is decided, both sessions' clean-room manifests (rhs_r7.json.clean.json) are checked against
 writer_rhs/inputs.json: the brief sha256, the set of input files with their sha256, and the manifest's output sha256
@@ -92,6 +94,7 @@ def decide_rows(inputs: dict | None = None, out_dir: str = OUT_DIR) -> list[dict
 def build_report(out_dir: str = OUT_DIR) -> tuple[str, str]:
     """-> (markdown, json) of the report, as written to REPORT_MD and REPORT_JSON."""
     rep = P.build(P.baseline_ids(), L.classify_all(L.load()), decide_rows(out_dir=out_dir))
+    rep["count_chain"] = P.count_chain(rep)
     return P.render_md(rep), json.dumps(rep, indent=1, sort_keys=True) + "\n"
 
 
