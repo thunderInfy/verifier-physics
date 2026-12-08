@@ -3,6 +3,8 @@ tools/harvest_numbers.py, every macro the paper uses is defined, and the guard t
 from __future__ import annotations
 
 import importlib.util
+import json
+import math
 import re
 from pathlib import Path
 
@@ -47,6 +49,52 @@ def test_guard_sites_hold_their_anchor():
         text = (ROOT / f).read_text().splitlines()
         assert anchor in text[line - 1], f"{f}:{line} no longer holds {anchor!r} ({cause})"
         assert designed in {"A-r1", "A-rev", "B-r2", "A-r2"}
+
+
+def _numbers() -> dict:
+    out = {}
+    for line in (PAPER / "numbers.tex").read_text().splitlines():
+        m = re.match(r"\\hnset\{(\w+)\}\{(.*)\}% ", line)
+        if m:
+            out[m.group(1)] = m.group(2)
+    return out
+
+
+def test_round5_stage_b_numbers_add_up_and_match_the_report():
+    """The sec:r5b counts: read back from the report and the run records by a second, plain path."""
+    num = _numbers()
+    rep = json.loads((ROOT / "benchmark" / "claims_r5" / "REPORT_R5_STAGE_B.json").read_text())
+    t = rep["totals"]["all"]
+    assert rep["stop"] == [] and rep["gate"]["status"] == "identical"
+    for key, val in (("rFiveInDomainQueue", t["in_domain_queue_time"]), ("rFiveInDomain", t["in_domain"]),
+                     ("rFiveReclassified", t["reclassified_at_adapter_stage"]), ("rFiveReached", t["reached"]),
+                     ("rFiveNotReached", t["not_reached"])):
+        assert int(num[key]) == val, key
+    i = {k: int(v) for k, v in num.items() if k.startswith("rFive") and v.isdigit()}
+    assert i["rFiveInDomainQueue"] - i["rFiveReclassified"] == i["rFiveInDomain"]
+    assert i["rFiveReached"] + i["rFiveNotReached"] == i["rFiveInDomain"]
+    assert i["rFiveReclassAnugaClaims"] + i["rFiveReclassMooseClaims"] == i["rFiveReclassified"]
+    assert i["rFiveReclassAnugaKeys"] + i["rFiveReclassMooseKeys"] == i["rFiveReclassKeys"]
+    assert i["rFiveScored"] == i["rFiveReached"]
+    assert i["rFiveAccepted"] + i["rFiveUnknown"] + i["rFiveCandidate"] + i["rFiveInconclusive"] == i["rFiveScored"]
+    assert i["rFiveAcceptedCertified"] + i["rFiveAcceptedWithinBound"] == i["rFiveAccepted"]
+    groups = ("Xcal", "Cts", "Moose", "Trixi")
+    assert sum(i[f"rFiveNr{g}Claims"] for g in groups) == i["rFiveNotReached"]
+    assert sum(i[f"rFiveNr{g}Keys"] for g in groups) == i["rFiveNrFamilyKeys"] + i["rFiveNrNoFKeys"]
+    assert i["rFiveNrFamilyClaims"] + i["rFiveNrNoFClaims"] == i["rFiveNotReached"]
+    assert i["rFiveNegAccepted"] == i["rFiveNegConfigs"] and i["rFiveNegOrderBelow"] == 0
+    assert i["rFiveGateDifferences"] == 0 and i["rFiveGateReruns"] == 2
+    # the one CANDIDATE interval: Wilson 95% for 0 of n, recomputed here
+    k, n, z = i["rFiveCandidate"], i["rFiveScored"], 1.959963984540054
+    p = k / n
+    c = (p + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    assert num["rFiveCandidateWilson"] == f"[{max(0.0, c - h):.3f}, {c + h:.3f}]"
+    # sec:r5b prints no percentage
+    body = (PAPER / "main.tex").read_text()
+    sec = body.split(r"\label{sec:r5b}", 1)[1].split(r"\section{", 1)[0]
+    sec = "\n".join(l for l in sec.splitlines() if not l.lstrip().startswith("%"))
+    assert "%" not in sec and "percent" not in sec.lower()
 
 
 def test_dated_lines_cover_section_12():

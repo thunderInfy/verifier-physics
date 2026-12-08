@@ -656,9 +656,10 @@ the rational \hn{bExSixA}, while execution stores the double \hn{bExSixBDouble},
 \hn{spikeExecOnlyC} coefficients that appeared only on execution were all stage times\gE.
 
 % =====================================================================================================
-\section{Round 3: the executed step map (design only)}\label{sec:r3}
+\section{Round 3: the executed step map (design)}\label{sec:r3}
 
-Nothing from round~3 has been reported yet. What follows is the preregistered design (s13, commit \code{1bb04dc}),
+This section gives the design; the first results of the step-map probe in this paper, from round~5 stage~B, are in
+Section~\ref{sec:r5b}. What follows is the preregistered design (s13, commit \code{1bb04dc}),
 quoted by subsection\gD.
 
 \begin{description}
@@ -708,6 +709,189 @@ and be recorded as REJECTED with the class ``implicit solve'' and the file:line 
 here, since none has been recorded.
 
 % =====================================================================================================
+\section{Round 5 stage B: the step-map probe on the claim population}\label{sec:r5b}
+
+\textbf{Headline}\gP. Of \hn{rFiveInDomain} in-domain claims, \hn{rFiveReached} were reached and scored
+(\hn{rFiveScoredKeys} keys, \hn{rFiveScoredRepos} repository). \hn{rFiveAccepted} of \hn{rFiveScored} claims
+\vw{ACCEPTED}, \hn{rFiveUnknown} of \hn{rFiveScored} claims \vw{UNKNOWN} because of our round-5 adapter,
+\hn{rFiveCandidate} of \hn{rFiveScored} claims \vw{CANDIDATE} (Wilson interval at confidence level 0.95:
+\hn{rFiveCandidateWilson}). \hn{rFiveNotReached} of \hn{rFiveInDomain} claims not reached at resolution. Positive
+control flagged; all \hn{rFiveNegConfigs} negative-control configurations \vw{ACCEPTED}.
+
+Round~5 starts from what documentation says rather than from tables in code (preregistration s15). Stage~A wrote
+claim files from each repository's documentation: a function string (an API name as the docs write it) and, where
+the docs state one, an order. Stage~B gives each \emph{key}, one (repository, function string) pair of the adapter
+queue (\fp{benchmark/adapters_r5/QUEUE.json}), to a clean-room adapter-writer session. That session reads the
+repository's source without running it, follows the string to the code that executes one step, and either writes an
+adapter that makes that code take one step with a right-hand side we supply, or records why it cannot
+(\fp{benchmark/adapters_r5/CONTRACT.md}). One key can carry several claims. A claim is \emph{reached} if its key has
+an adapter that passed the smoke check before the freeze (status READY). Reached claims are probed with the step-map probe of Section~\ref{sec:r3} and given a verdict
+(\vw{ACCEPTED}, \vw{CANDIDATE}, \vw{UNKNOWN}, \vw{INCONCLUSIVE}) against the order the docs state. The run followed
+\fp{benchmark/claims_r5/RUN_R5.md} with a driver pinned by sha256 before any stage~B probe
+(\fp{benchmark/prereg/20261208T055757Z-pin-r5-driver.md}). The counts below are from its report,
+\fp{benchmark/claims_r5/REPORT_R5_STAGE_B.json}, and the run records in
+\fp{benchmark/claims_r5/runs/stage_b_20261208/}\gP. Where we read something into a record, we say so.
+
+The scored repository is \hn{rFiveScoredRepo}. Of its \hn{rFiveAccepted} \vw{ACCEPTED} claims, \hn{rFiveAcceptedCertified} claim
+meets the documented order with a certified order and \hn{rFiveAcceptedWithinBound} claims meet it ``within the rounding
+bound, not certified'', in the report's words: the step computes its weights in floating point, as pyGIMLi's
+order-4 step did in Section~\ref{sec:routeb}. No claim was \vw{INCONCLUSIVE} (\hn{rFiveInconclusive} of
+\hn{rFiveScored} claims).
+
+\textbf{Denominators}\gP. At queue time \hn{rFiveInDomainQueue} claims were in domain. At the adapter stage,
+\hn{rFiveReclassified} of them (\hn{rFiveReclassKeys} keys: anuga\_core \hn{rFiveReclassAnugaKeys} keys /
+\hn{rFiveReclassAnugaClaims} claims, moose \hn{rFiveReclassMooseKeys} keys / \hn{rFiveReclassMooseClaims} claims)
+resolved to a step in a compiled file. By the s15 clarification on language, these are OUT OF DOMAIN ``compiled'',
+with the language taken from the resolution, not from the docs. They sit on their own row of the report, not in
+stage~A's \code{compiled} row and not in NOT REACHED. That left \hn{rFiveInDomain} in-domain claims after
+resolution, the denominator of every rate here. The report code that counts this stratum was changed for it under a
+dated DEVIATION entry written before any stage~B probe
+(\fp{benchmark/prereg/20261208T044835Z-deviation-r5-report-compiled-stratum.md}); the entry states that it changes no
+prediction, threshold or verdict rule.
+
+\subsection*{The \hn{rFiveNotReached} of \hn{rFiveInDomain} claims that were not reached}
+
+\begin{table}[!tbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+repository: function strings & keys & claims & recorded cause (resolution.json \code{reason}, our summary)\\
+\midrule
+XCALibre.jl: \code{RK2}, \code{RK3}, \code{RK4}, \code{RK5} & \hn{rFiveNrXcalKeys} & \hn{rFiveNrXcalClaims} &
+  the step is the compressible finite-volume solver's; its right-hand side is the solver's own flux residual, and no
+  argument takes a caller's $f(t, y)$\\
+ClimaTimeSteppers.jl: \code{ExplicitAlgorithm} & \hn{rFiveNrCtsKeys} & \hn{rFiveNrCtsClaims} & family: every
+  constructor needs a tableau or a method name, with no default\\
+moose: \code{ExplicitSSPRungeKutta} & \hn{rFiveNrMooseKeys} & \hn{rFiveNrMooseClaims} & family: a required
+  \code{order} parameter with no default\\
+Trixi.jl: \code{Trixi.PairedExplicitRK2}, \code{3}, \code{4} & \hn{rFiveNrTrixiKeys} & \hn{rFiveNrTrixiClaims} &
+  family: a required stage count with no default, and coefficients from a file or an optimisation\\
+\midrule
+all & & \hn{rFiveNotReached} & \\
+\bottomrule
+\end{tabularx}
+\caption{The claims not reached at resolution, by repository\gP. Keys and statuses:
+\fp{runs/stage_b_20261208/state.json} and \fp{benchmark/adapters_r5/manifest_r5.json}; claims per key:
+\fp{benchmark/adapters_r5/QUEUE.json}; causes: the final attempt's \fp{resolution.json} of each key. ``family'' marks
+the reason the contract prescribes, quoted in the text.}
+\label{tab:r5nr}
+\end{table}
+
+These claims, not the verdicts, are most of this round. Every one has status NOT REACHED (resolution): the
+adapter-writer session found no code it could make take one step of $y' = f(t, y)$ with our $f$ and a fixed $h$
+without choosing something the function string does not name. None was recorded with either of the other no-adapter outcomes
+(a compiled step site, or code with no fixed-step entry). Table~\ref{tab:r5nr} groups them. The causes are of two
+kinds, and the script that writes this paper checks the split against the records\gP.
+
+\textbf{The string names a family, not a method} (\hn{rFiveNrFamilyKeys} keys, \hn{rFiveNrFamilyClaims} claims). The
+contract tells the writer not to pick a method, tableau or order the string does not name; where the code has no
+default it must write NOT REACHED with the reason ``\hn{rFiveNrFamilyPrefix}''. The reasons of all \hn{rFiveNrFamilyKeys} keys start
+with that sentence.
+\begin{itemize}
+\item \emph{ClimaTimeSteppers.jl, \code{ExplicitAlgorithm}} (\hn{rFiveNrCtsKeys} key, \hn{rFiveNrCtsClaims}
+  claims). The record: ``ExplicitAlgorithm has only the constructors ExplicitAlgorithm(\allowbreak tableau::\allowbreak ExplicitTableau,
+  constraint) and ExplicitAlgorithm(\allowbreak name::\allowbreak ERKAlgorithmName, constraint) (src/\allowbreak solvers/\allowbreak explicit\_tableaus.jl:58, :66);
+  the tableau/name argument is required and has no default''. Picking \code{RK4()} or \code{SSP33ShuOsher()} would be
+  choosing a method the string does not name.
+\item \emph{moose, \code{ExplicitSSPRungeKutta}} (\hn{rFiveNrMooseKeys} key, \hn{rFiveNrMooseClaims} claims). The
+  record: a required \code{order} parameter (``MooseEnum 1, 2 or 3; addRequiredParam, no default'') selects the
+  tableau, ``and the string names no order''. Its notes add that even with an order the step site
+  (\code{ExplicitSSPRungeKutta::solve}) is C++, so the key would have resolved to compiled.
+\item \emph{Trixi.jl, \code{Trixi.PairedExplicitRK2}, \code{-RK3}, \code{-RK4}} (\hn{rFiveNrTrixiKeys} keys,
+  \hn{rFiveNrTrixiClaims} claims). Every constructor needs \code{num\_stages} with no default, and the free part of
+  the Butcher matrix comes either from a coefficient file under a user-given path or from a stability-polynomial
+  optimisation over user-supplied eigenvalues. In the PERK4 record's words, ``Taking a step would require the adapter
+  to choose the stage count and the coefficient set''.
+\end{itemize}
+
+\textbf{The string names a step, but not a step of $y' = f(t, y)$} (\hn{rFiveNrNoFKeys} keys,
+\hn{rFiveNrNoFClaims} claims, all XCALibre.jl). Each name resolves to a step of the package's density-based
+compressible solver: \code{step!(::RK2, ...)} at \fp{Solvers_4_Godunov.jl}:1488, and the Jameson multistage
+\code{step!(::RKJST\{N\}, ...)} at :1455 for \code{RK3}, \code{RK4} and \code{RK5}. That step updates the conserved
+fields on a mesh, gets its stage operator from \code{compute\_residuals!} (the flux residual) and clamps the density
+from below. In the RK2 record's words, ``No argument or entry point accepts a caller-supplied f(t, y). Injecting one
+would mean redefining the repository's residual methods and adding our own arithmetic''. The contract forbids both.
+
+\textbf{What these records are.} Each reason is one model session's reading of the source; by the brief, the writer
+ran no code. We have not re-derived the reasons. As a spot check, ours and outside the pinned procedure, we read one
+cited site per group in our clones at the recorded commits (\fp{explicit_tableaus.jl}:58 and :66, the \code{order}
+parameter of \fp{ExplicitSSPRungeKutta.C}, the \code{PairedExplicitRK2} constructors, \fp{Solvers_4_Godunov.jl}:1455--1482),
+and each says what the reason says.
+
+\textbf{Reach is the bottleneck.} In this round, reach, not the verdict logic, limits what we can say:
+\hn{rFiveNotReached} of \hn{rFiveInDomain} in-domain claims never reached a probe, and the verdict logic decided every
+claim whose adapter constructed. Our reading of the two groups: for \hn{rFiveNrFamilyClaims} claims the docs name a
+family of methods where the contract needs one method, and for \hn{rFiveNrNoFClaims} claims the named step is wired to
+one PDE's residual. How a round could reach these claims without choosing what the docs do not name is the open
+question for the next round. We do not answer it here.
+
+\subsection*{The \hn{rFiveUnknown} of \hn{rFiveScored} claims that are UNKNOWN}
+
+\begin{sloppypar}\noindent All \hn{rFiveUnknown} \vw{UNKNOWN} claims are on the \hn{rFiveUnknownKeys} low-storage keys of
+ClimaTimeSteppers.jl, and all have one cause: our round-5 adapters failed at construction, with
+\code{\hn{rFiveUnknownCause}}\gP. The keys are \code{LSRK54CarpenterKennedy}, \code{LSRK144NiegemannDiehlBusch} and
+\code{LSRKEulerMethod}. The round-4 adapters probe the
+same map, \code{step\_u!} at \fp{src/solvers/lsrk.jl}:56, and the round-4 control run gives it \vw{ACCEPTED} (below). A fix
+would be a separate, dated secondary rerun, reported beside these numbers and never replacing them.\end{sloppypar}
+
+\textbf{The cause, diagnosed read-only after the run} (not part of the pinned procedure). The round-5 adapters call
+\code{CTS.init} (each \fp{adapter.jl}:39 under \fp{benchmark/adapters_r5/adapters/}), which builds the cache in
+upstream \fp{src/solvers/lsrk.jl}:50--51 as \code{du = zero(prob.u0)} and
+\code{LowStorageRungeKutta2NIncCache(tableau(alg, eltype(du)), du)}, at the recorded commit. Each \code{tableau}
+method builds its entries as \code{RT(...)} with \code{RT} that element type, starting with \code{RT(0)} (lines 119,
+156 and 217 for the three methods). Under the probe the state holds the probe's linear forms, so \code{RT} is
+\code{LinearForm} (\fp{benchmark/stepmap/julia/StepProbe.jl}:229), which has no constructor from a number. That
+matches the recorded \code{MethodError} on \code{LinearForm(::Int64)}; that it was the first \code{RT(0)} that raised
+is our reading. Round~4's adapters built the cache directly, with a Float64 tableau and only the state as forms
+(\fp{benchmark/stepmap/adapters/harvest/cts_lsrk_step_u__LSRK54CarpenterKennedy.jl}:25,
+\code{tableau(CTS.LSRK54CarpenterKennedy(), Float64)}). The round-5 contract forbids that choice: ``Keep y's element
+type: no conversion to Float64'' (\fp{benchmark/adapters_r5/CONTRACT.md}:25--26). The smoke check before the freeze
+built the state as Float64 (\fp{benchmark/adapters_r5/smoke_run.jl}:59, \code{ones(Float64, shape...)}), so it could
+not see this.
+
+The failure was loud. The form type converts only zero (\fp{StepProbe.jl}:428--431 raises on a nonzero number) and
+has no constructor from a number, so no number was silently coerced into a form, and the claims came out
+\vw{UNKNOWN}, never with a wrong verdict. This is an observation about this failure only, not a general guarantee.
+
+\subsection*{Controls and the gate}
+
+\textbf{Positive}\gP. pyGIMLi \code{RungeKutta.step} with order=3, probed with its round-4 adapter as a control claim
+(not docs-derived, outside every rate; \hn{rFivePosDocsReached} docs claims reached it): \vw{\hn{rFivePosVerdict}}, as
+required. The probe read $c = \hn{rFivePosC}$ while the rows of $A$ sum to \hn{rFivePosRowSums}, the stage-time
+reading of Section~\ref{sec:routeb}. Layer~2 measured order \hn{rFivePosDecayOrder} on the decay test and
+\hn{rFivePosForcedOrder} on the forced test, one of the record's non-autonomous problems (empirical, never a
+certificate).
+
+\textbf{Negative}\gP. \hn{rFiveNegConfigs} configurations under \hn{rFiveNegLabels} control labels, all probed with
+round-4 adapters: \hn{rFiveNegAccepted} of \hn{rFiveNegConfigs} configurations \vw{ACCEPTED}, and
+\hn{rFiveNegOrderBelow} labels with an ORDER-BELOW. \hn{rFiveNegPaired} labels were paired with docs claims: CTS \code{step\_u!}
+(\hn{rFiveNegCtsConfigs} configurations, \hn{rFiveNegCtsClaims} paired claims; by the queue, the
+\hn{rFiveUnknown} \vw{UNKNOWN} claims above) and Trixi PERK2 (\hn{rFiveNegPerkConfigs} configuration,
+\hn{rFiveNegPerkClaims} paired claim, one of the Trixi.jl claims not reached). The other \hn{rFiveNegNotNamed}
+labels are ``not named'': no docs claim names them. The \hn{rFiveCtsNotRun} ClimaTimeSteppers configurations the design adds
+(SSP333, ARK2GKC) were not run: no adapter exists for them.
+
+\textbf{Gate}\gP. The 13.5 fixtures and mutants, rerun under the stage~B driver and compared with both round-4
+reruns (\hn{rFiveGateReruns} reruns, \hn{rFiveGateItems} items): \hn{rFiveGateDifferences} differences and
+\hn{rFiveGateVerdictChanges} verdict changes.
+
+\textbf{DEFAULT-CONFIG claims}, counted apart\gP: \hn{rFiveDefaultConfig} claims, where the adapter used the code's
+default method because the string names none; \hn{rFiveDefaultConfigAgree} of \hn{rFiveDefaultConfig} claims agree.
+
+No STOP applied, so the report was written without a trace file.\footnote{RUN\_R5.md, under the heading ``STOP and
+trace'', point~11: ``No report file until a trace file is named (\code{-{}-after-trace})''. The driver,
+\fp{benchmark/claims_r5/run_r5.py} lines 907--909 on main:\par
+{\raggedright\ttfamily\small
+\ \ \ \ S15-OPEN: 'traced before anything else is reported' is enforced as: no report file until a trace file is
+named\par
+\ \ \ \ (-{}-after-trace); the trace itself is the team's ('model-session review, founder-recorded')."""\par
+\ \ \ \ if rep["stop"] and not after\_trace:\par}
+\noindent Our reading: a trace is required only when a STOP applies, as RUN\_R5.md lines 38--41 say (``\code{report}
+refuses to write the report when a STOP applies \ldots{} After the trace \ldots{} is committed, run \code{report RUN
+-{}-after-trace <trace file>}''), and the code above checks for a trace only inside \code{if rep["stop"]}. No STOP
+applied (the report's \code{stop} list is empty), so the report was written without a trace file.}
+
+% =====================================================================================================
 \section{Limits}\label{sec:limits}
 
 \begin{itemize}
@@ -734,6 +918,9 @@ here, since none has been recorded.
 \item \textbf{The population is by rule, not a random sample.} The \hn{rOneTypeT} come from the top repositories by
   stars under one query and one grep rule, and one repository holds \hn{popTrixiTPercent}\% of the regions. No rate
   here generalises beyond that population.
+\item \textbf{Round~5 stage~B scored one repository.} Its verdicts cover \hn{rFiveScored} claims, all in
+  \hn{rFiveScoredRepo}; \hn{rFiveNotReached} of \hn{rFiveInDomain} in-domain claims were not reached
+  (Section~\ref{sec:r5b}).
 \item \textbf{Grep recall was not measured.}
 \item \textbf{Guards are not blind to round~1.} They were designed after several repositories' extraction outputs
   were seen (s12). Round~2's blind loader is blind to round-2 records only.
@@ -760,6 +947,20 @@ uv run python benchmark/artifact_harvest/run_round2_text.py --rules both \
     --out benchmark/artifact_harvest/round2_text --pq-seed '20261204:pq2:{chunk}'
 uv run python benchmark/artifact_harvest/exec_r2/run_route_b.py \
     --dest benchmark/artifact_harvest/exec_r2/run
+\end{verbatim}}
+\noindent Round~5 stage~B (Section~\ref{sec:r5b}), by \fp{benchmark/claims_r5/RUN_R5.md}, with \code{RUN} a scratch
+directory outside the repository; the records of our run are in \fp{benchmark/claims_r5/runs/stage_b_20261208/}:
+{\small
+\begin{verbatim}
+uv run python benchmark/claims_r5/run_r5.py freeze-check
+uv run python benchmark/claims_r5/run_r5.py check-pins RUN/pins_before.json
+uv run python benchmark/claims_r5/run_r5.py gate RUN
+uv run python benchmark/claims_r5/run_r5.py env-check RUN/env_check.json
+uv run python benchmark/claims_r5/run_r5.py run RUN
+uv run python benchmark/claims_r5/run_r5.py controls RUN
+uv run python benchmark/claims_r5/run_r5.py check-pins RUN/pins_after.json
+uv run python benchmark/claims_r5/run_r5.py report RUN
+uv run pytest -q tests/test_run_r5.py
 \end{verbatim}}
 \noindent The pins of every run:
 {\small
