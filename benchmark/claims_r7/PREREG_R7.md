@@ -70,3 +70,47 @@ listed by key.
    on exact types; their public forcing_terms hook is noted as a possible route; they are not moved to "no injectable
    RHS".
    Basis: benchmark/claims_r7/SCOPE_COMPILED_R7.md.
+
+## 2026-12-08 Round 7, G1: the Trixi.jl PERK member channel (claims trixi-framework/Trixi.jl #0 and #1)
+
+Written after both G1 spikes (SPIKE_G1_R7.md parts 1 and 2), so after we know the coefficients and their order
+residuals at three BLAS settings. Everything below is a rule chosen knowing those residuals; it is labelled so.
+
+1. What the docs name is not one method. `PairedExplicitRK2(6, tspan, semi)` and `PairedExplicitRK3(8, tspan, semi)`
+   build their coefficients from an optimiser over the eigenvalues of the semidiscretisation's Jacobian. On this VM the
+   Jacobian is bitwise stable but `eigvals` under multithreaded OpenBLAS moves the spectrum at about 1e-14 relative, and
+   the optimiser turns that into different members: three distinct members at BLAS threads 1, 2 and 4, each
+   byte-reproducible at its own setting [tested, one machine]. Julia's default BLAS thread count is half the CPUs, so
+   the member a run gets depends on the machine [read from source]. The member on the published docs page is almost
+   certainly none of ours (Julia 1.10, unknown runner, no docs manifest) [conjecture]. This is reported as a result in
+   its own right, graded as above. It is not a defect claim against the package: the docs promise an order, and the
+   spread we see is in the optimiser's free choices.
+2. The member is defined by FROZEN COEFFICIENT BYTES, not by the constructor call. MEMBER.txt for each claim records:
+   the docs lines (file:line at the record commit), the constructor call, the environment (lockfile sha, Julia,
+   OpenBLAS_jll, OPENBLAS_NUM_THREADS=1, CPU model), and the sha256 of the coefficient doubles (a_matrix, c, b fields,
+   dt_opt) with their shortest round-trip decimals. The hashed bytes are the IEEE 754 binary64 little-endian encodings
+   in a fixed order written in MEMBER.txt (field by field, arrays column-major), so the hash is not a property of a
+   printer.
+3. Which member: the BLAS = 1 member, chosen by a rule that does not look at residuals: it is the single-threaded
+   build, it is the member part 1 built before part 2 existed, and it reproduces part 1's tables byte for byte (part 1
+   ran with 2 CPUs, part 2 with 4, so this member already survived one change of machine size [tested]). We do NOT
+   choose the BLAS = 2 member, although it is the one that is exactly order 3 for #1: choosing it would be selecting
+   the member by its outcome. Expected outcomes, stated now from the spike residuals: #0 order 2 exact (all three
+   members; a VERIFIED-eligible verdict if the probe agrees); #1 order 3 only to about 2^-55, so at best
+   COMPUTED-WITHIN-BOUND, never VERIFIED. The grade line for #1 says whether "within bound" is on the order conditions
+   or on the row sums (agreed 2026-12-08).
+4. Fail closed. The probe for #0 and #1 pins OPENBLAS_NUM_THREADS=1 (only these two probes; every other claim's
+   launcher environment is unchanged), constructs the member from the docs call inside the pinned
+   environment, and compares the coefficient sha256 with MEMBER.txt. A mismatch is NOT REACHED (member mismatch, with
+   both hashes), never a substitution of the frozen bytes. The claim's verdict is worded "for the member with sha256
+   ...", not "for PairedExplicitRK3(8, tspan, semi)".
+5. Secondary line, not a verdict: the order residuals of all three members we built (BLAS 1, 2, 4), as measured in the
+   spike, so a reader sees that #1's grade depends on the member. No claim is scored on the BLAS 2 or 4 members.
+6. Environment change (prereg-visible): rebuild the Trixi h3 project from its committed lockfile, add Convex, ECOS and
+   NLsolve from the spike's manifest entries (no fresh resolve), commit the new lockfile, keep the round 3 lockfile as
+   round 3's record, add an ENV_REBUILD comparison line, and re-run the 13.5 gate after the change; any gate change
+   stops the round before a probe runs.
+7. Contract: the member channel lets the adapter build `semi` from the docs lines named in MEMBER.txt, past the
+   contract's five inputs. Nothing else in the contract moves. Trixi.jl #2 stays UNDER-SPECIFIED (earlier entry).
+8. Reporting: both denominators, as in the earlier entries; #0 and #1 by key, with the member sha.
+Basis: benchmark/claims_r7/SPIKE_G1_R7.md (parts 1 and 2).
