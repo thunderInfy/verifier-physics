@@ -93,20 +93,24 @@ def test_pins_table_is_the_prereg_lines():
 REPORT_REL = "benchmark/claims_r5/report_r5.py"
 OLD_REPORT = "ffbeb5eee0468c669be9cfec7e8b9095204af85c6faa14a7140f7fd37b88b725"
 DEVIATION_FILE = "20261208T044835Z-deviation-r5-report-compiled-stratum.md"
+DRIVER_FILE = "20261208T055757Z-pin-r5-driver.md"
+DRIVER_REL = "benchmark/prereg/" + DRIVER_FILE
+DRIVER_SHA256 = "efef92149a341d53161807b7653eb5fc945d0d4a475b917eb3fd6149eb7556cf"
 
 
 def test_check_pins_ok_on_this_tree(tmp_path):
     d = RR.check_pins(str(tmp_path / "pins.json"))
     assert d["ok"], d["mismatches"]
-    assert d["driver_entry"] is None
+    assert d["driver_entry"] == DRIVER_REL
     assert json.loads((tmp_path / "pins.json").read_text())["ok"]
     rows = [r for r in d["rows"] if r["path"] == REPORT_REL]
     # the report_r5.py row wants the DEVIATION entry's sha256; the old PIN R5 ADAPTER TOOLING value is kept as a
-    # superseded row, not dropped
+    # superseded row, not dropped; the driver entry pins the same file again in its own row
     assert [(r["line"], r["want"], r.get("superseded_by")) for r in rows] == [
         ("DEVIATION R5 REPORT", sha(ROOT / REPORT_REL), None),
-        ("PIN R5 ADAPTER TOOLING", OLD_REPORT, "DEVIATION R5 REPORT")]
-    assert all(r["in_line"] for r in rows)
+        ("PIN R5 ADAPTER TOOLING", OLD_REPORT, "DEVIATION R5 REPORT"),
+        (DRIVER_FILE, sha(ROOT / REPORT_REL), None)]
+    assert all(r.get("in_line", True) for r in rows)
     assert (ROOT / "benchmark/prereg" / DEVIATION_FILE).read_text().startswith(RR.PIN_LINES["DEVIATION R5 REPORT"])
 
 
@@ -126,7 +130,9 @@ def flipped_report(monkeypatch):
 def test_check_pins_report_byte_flip_is_mismatch(monkeypatch):
     flipped_report(monkeypatch)
     d = RR.check_pins()
-    assert not d["ok"] and [r["path"] for r in d["mismatches"]] == [REPORT_REL]
+    # one mismatch row per entry that pins report_r5.py: the DEVIATION R5 REPORT row and the driver entry's row
+    assert not d["ok"] and [(r["line"], r["path"]) for r in d["mismatches"]] == [
+        ("DEVIATION R5 REPORT", REPORT_REL), (DRIVER_FILE, REPORT_REL)]
 
 
 def test_check_pins_without_deviation_entry_is_mismatch(tmp_path):
@@ -175,9 +181,12 @@ def entry_text(over=None):
 
 
 def test_population_is_guarded_today():
-    """No *-pin-r5-driver.md entry is committed yet, so `run` and `controls` refuse on this tree."""
-    with pytest.raises(SystemExit, match="no preregistration entry"):
-        RR.require_driver_pin()
+    """The driver entry is committed and every sha256 it names matches, so the guard passes on this tree and returns
+    that entry (refusals on a missing entry or a wrong hash are covered on tmp prereg dirs below). Nothing is run."""
+    e = RR.require_driver_pin()
+    assert os.path.relpath(e["file"], ROOT) == DRIVER_REL
+    assert e["entry_sha256"] == DRIVER_SHA256 == sha(ROOT / DRIVER_REL)
+    assert set(RR.DRIVER_FILES) <= set(e["pins"])
 
 
 def test_driver_pin_missing_entry_refused(tmp_path):

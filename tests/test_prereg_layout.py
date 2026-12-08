@@ -90,23 +90,86 @@ def _require_history():
         pytest.skip("shallow clone: the history of benchmark/prereg/ entries cannot be checked here")
 
 
+def _git_in(root, *args):
+    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+
+
+def _history_problems(root, entry_files, name_re, directory="benchmark/prereg/"):
+    """What is wrong with the history of the entry files under `directory` of the git repo at `root`.
+
+    The history of each entry is that of its exact path with rename and copy detection off (`--no-renames`, no
+    `--follow`): an entry written as a copy of a similar draft is a plain add, not the draft's history. A rename or a
+    deletion of an entry shows as that entry's path being added once and no longer existing (the last check)."""
+    out = []
+    for p in entry_files:
+        rel = str(Path(p).relative_to(root))
+        commits = _git_in(root, "log", "--no-renames", "--format=%H", "--", rel).stdout.split()
+        if not commits:
+            continue              # not committed yet (the branch that adds it)
+        if len(commits) != 1:
+            out.append(f"{rel} was changed after it landed ({len(commits)} commits); add a new entry")
+            continue
+        added = _git_in(root, "log", "--no-renames", "--diff-filter=A", "--format=%H", "--", rel).stdout.split()
+        if added != commits:
+            out.append(f"{rel}: its one commit does not add it")
+        head = _git_in(root, "show", f"HEAD:{rel}")
+        if head.returncode != 0 or head.stdout != Path(p).read_text(encoding="utf-8"):
+            out.append(f"{rel} edited in the tree")
+    ever = _git_in(root, "log", "--no-renames", "--diff-filter=A", "--name-only", "--format=", "--",
+                   directory).stdout.split()
+    for rel in ever:
+        if name_re.match(Path(rel).name) and not (Path(root) / rel).is_file():
+            out.append(f"{rel} was added and then removed or renamed; entries are permanent")
+    return out
+
+
 def test_entries_are_never_edited_renamed_or_deleted():
-    """Each committed entry file has exactly one commit in `git log --follow` (the one that adds it) and matches
+    """Each committed entry file has exactly one commit touching its exact path (the one that adds it) and matches
     HEAD in the working tree; every entry path ever added under benchmark/prereg/ still exists."""
     _require_history()
     ix = prereg_index()
-    for p in ix.entry_files():
-        rel = str(p.relative_to(ROOT))
-        commits = _git("log", "--follow", "--format=%H", "--", rel).stdout.split()
-        if not commits:
-            continue              # not committed yet (the branch that adds it)
-        assert len(commits) == 1, f"{rel} was changed after it landed ({len(commits)} commits); add a new entry"
-        added = _git("log", "--follow", "--diff-filter=A", "--format=%H", "--", rel).stdout.split()
-        assert added == commits, f"{rel}: its one commit does not add it (renamed from another entry?)"
-        head = _git("show", f"HEAD:{rel}")
-        assert head.returncode == 0 and head.stdout == p.read_text(encoding="utf-8"), f"{rel} edited in the tree"
-    ever = _git("log", "--no-renames", "--diff-filter=A", "--name-only", "--format=", "--",
-                "benchmark/prereg/").stdout.split()
-    for rel in ever:
-        if ix.NAME.match(Path(rel).name):
-            assert (ROOT / rel).is_file(), f"{rel} was added and then removed or renamed; entries are permanent"
+    assert _history_problems(ROOT, ix.entry_files(), ix.NAME) == []
+
+
+def _tmp_repo(tmp_path):
+    root = tmp_path / "repo"
+    (root / "benchmark" / "prereg").mkdir(parents=True)
+    (root / "drafts").mkdir()
+    for args in (("init", "-q"), ("config", "user.name", "t"), ("config", "user.email", "t@example.invalid"),
+                 ("config", "commit.gpgsign", "false"), ("config", "core.hooksPath", "/dev/null")):
+        assert _git_in(root, *args).returncode == 0
+
+    def commit(msg):
+        assert _git_in(root, "add", "-A").returncode == 0
+        r = _git_in(root, "commit", "-q", "-m", msg)
+        assert r.returncode == 0, r.stderr
+    return root, commit
+
+
+def test_history_check_on_a_tmp_repo(tmp_path):
+    """An entry copied from a similar draft passes; a later edit of an entry fails; a rename of an entry fails."""
+    ix = prereg_index()
+    root, commit = _tmp_repo(tmp_path)
+    body = "- 2026-12-08 PIN x: " + " ".join(f"line {i} of a long pinned body" for i in range(60)) + "\n"
+    draft = root / "drafts" / "DRAFT.md"
+    draft.write_text("DRAFT\n" + body)
+    commit("draft")
+    draft.write_text("DRAFT v2\n" + body)
+    commit("draft edited")
+    entry = root / "benchmark" / "prereg" / "20261208T000000Z-x.md"
+    entry.write_text(body)
+    commit("entry copied from the draft")
+    copies = _git_in(root, "log", "--follow", "--format=%H", "--", str(entry.relative_to(root))).stdout.split()
+    assert len(copies) > 1        # what --follow would have called the entry's history
+    entries = lambda: sorted((root / "benchmark" / "prereg").glob("*.md"))
+    assert _history_problems(root, entries(), ix.NAME) == []
+
+    entry.write_text(body + "  amended\n")
+    commit("entry edited")
+    assert any("changed after it landed" in m for m in _history_problems(root, entries(), ix.NAME))
+    assert _git_in(root, "reset", "-q", "--hard", "HEAD~1").returncode == 0
+    assert _history_problems(root, entries(), ix.NAME) == []
+
+    assert _git_in(root, "mv", str(entry), str(entry.with_name("20261208T000000Z-y.md"))).returncode == 0
+    commit("entry renamed")
+    assert any("removed or renamed" in m for m in _history_problems(root, entries(), ix.NAME))
