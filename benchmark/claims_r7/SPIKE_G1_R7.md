@@ -239,3 +239,202 @@ Remaining risks, not checked: the coefficients' bytes on another machine or BLAS
 time inside the real depot; and the member channel itself (G1 fix steps 1-2: `MEMBER.txt`, the prereg entry), which
 this spike does not touch. A writer still has to construct `semi` from the docs lines inside the adapter, which goes
 past the contract's "five inputs" and is exactly what the member channel has to permit.
+
+## Part 2 (2026-12-08): coefficient source, spectrum determinism, versions
+
+Labels as above, plus **[read from source]** = the Trixi source at the record commit (same as [code]).
+
+**Headline: the docs-named members are not fixed objects. Their coefficients depend on the OpenBLAS thread count,
+which Julia sets from the CPU count by default. On this VM we found three different PERK2(6) members and three
+different PERK3(8) members (BLAS threads 1, 2, 4). Each one is reproducible byte for byte at its own setting.
+Part 1's tables are the BLAS = 1 member.** Part 1 ran on 2 CPUs. Since the reboot this VM has 4 CPUs, so the default
+is now 2 BLAS threads and the default member differs from part 1's.
+
+Setup. The VM rebooted and the harvest clones were gone, so we cloned https://github.com/trixi-framework/Trixi.jl
+into our scratch directory and checked out the record commit. `git rev-parse HEAD` printed
+bf8b8f74d37311527e0cd5a83a212543689bb077 and Project.toml line 3 reads `version = "0.18.7-DEV"`. `spike_g1/setup.sh`
+now takes the clone path as its argument and reads the scratch directory from `G1_SCRATCH`. We rebuilt the env from
+part 1's resolved manifest with no resolve step (`spike_g1/install_pinned.{sh,jl}`): all 276 entries came out equal
+to `perk_env.Manifest.toml` (same version and tree hash, none missing, none extra), Julia 1.13.4 from the same
+sha256-checked tarball. Wall times on 4 CPUs: the whole install took 24 min 4 s (max RSS 2.0 GB), of which the
+locked `instantiate` took 26.0 s, `Pkg.precompile()` 1124.9 s and the first `using Convex, ECOS, NLsolve, Trixi`
+9.1 s. The probe environment was neither used nor changed.
+
+Reproduction: `G1_SCRATCH=<dir> setup.sh <clone>`, `install_pinned.sh perk_env.Manifest.toml`, then `spectrum.sh`.
+It runs `spectrum.jl` in fresh processes under each variation, then part 1's `construct.jl` and `compare.jl`.
+
+### (a) Where the coefficients come from [read from source; the rounding claims tested]
+
+Both docs calls compute the spectrum the same way, `eig_vals = eigvals(jacobian_ad_forward(semi))`
+(methods_PERK2.jl:170, methods_PERK3.jl:167). `filter_eig_vals` (polynomial_optimizer.jl:4-22) then keeps only
+eigenvalues with real part < 0, imaginary part > 0 and modulus >= 1e-12. Here that is 199 of 400 in every run.
+
+**Optimiser, both members** (ext/TrixiConvexECOSExt.jl:113-213). The code bisects on dt in [0, tspan length] until
+the interval is under 1e-9 (:146-192). At each midpoint, Convex + ECOS minimise max_k |P(dt lambda_k)| over the
+filtered spectrum, where P(z) = sum_{j<=p} z^j/j! + sum_{j>p} gamma_j z^j/j!. The Taylor terms up to the consistency
+order p are fixed constants added outside the variables (`polynomial_exponential_terms!`, :30-41). They are not
+constraints, so the optimiser chooses only the free monomial coefficients gamma: S - p of them, which is 4 for
+PERK2(6) (degrees 3-6) and 5 for PERK3(8) (degrees 4-8). Three details matter for determinism:
+- The ECOS termination status is never checked. `abs_p = problem.optval` (:178) alone decides the bisection branch
+  (:187-191).
+- The returned gamma is the solution from the last ECOS solve (:199). That last midpoint may have been on the
+  unstable side.
+- The returned `dt_opt` is that last midpoint `dt` (:212), not `dtmin`. It is a dyadic number, which is why
+  part 1's dt_opt bit patterns end in zeros.
+
+The gammas are divided by factorials (:23-28) before they are returned.
+
+**PERK2(6): closed form after the optimiser.**
+- c: `c[k] = cS * (k - 1) / (S - 1)` with cS = 0.5 (methods_PERK2.jl:8-15). The stored c[2..5] are the roundings
+  of 1/10, 1/5, 3/10, 2/5, off by 2^-57.3 to 2^-55.3. c[6] = 0.5 is exact.
+- a_{i,i-1}: computed from gamma in closed form by `compute_a_coeffs` (:19-30). Each step is a division by the stage
+  scaling factor `bS * c` and by the earlier a's. There is no root solve.
+- a_matrix: `a_matrix[1, :] = c[3:end]` (:43), then `a_matrix[1, :] -= A` (:60) and `a_matrix[2, :] = A` (:61). So
+  the k1 weight is fl(c_i - a_{i,i-1}).
+- Order 2 does not depend on the optimiser. b = (1 - bS, 0, ..., 0, bS) = e_S and c_S = 0.5 are constants, so
+  b.1 = 1 and b.c = 1/2 hold for any gamma. Optimised values enter order 2 only through the row sum
+  r_S = fl(c_S - a_{S,S-1}) + a_{S,S-1}.
+- **Tested**: in all three members, every subtraction fl(c_i - a_{i,i-1}) is exact. That follows from Sterbenz's
+  lemma, since c_i/2 <= a_{i,i-1} <= 2 c_i holds at every row. So every row sum equals its stored c_i and order 2
+  is exact in all three. This is luck of the values, not a guarantee: a member with a_{6,5} < 0.25 could round.
+- In the BLAS = 2 member, a_{6,5} = 0.5034, so the k1 weight of stage 6 is negative (-0.0034). PERK2 has no
+  nonnegativity check, unlike PERK3 (TrixiNLsolveExt.jl:111-113).
+
+**PERK3(8): an optimiser, then a root solve.**
+- c: closed form, `c[i] = cS2 * (i - 1) / (S - 3)` for i = 2..6 (rounded: 0.2, 0.4, 0.6, 0.8; c[6] = 1.0 exact),
+  with c[7] = 1 and c[8] = 0.5 (methods_PERK3.jl:9-23, cS2 = 1.0).
+- a_{i,i-1}, i = 3..8: from `nlsolve` (TrixiNLsolveExt.jl:76-126) with trust region, `ftol = 4e-16`,
+  `xtol = 1e-13`, from a seeded random start (`StableRNG(555)`, :93-99). It restarts until every a >= 0 and every
+  c_i - a >= 0 (:111-121). The 6 equations (:30-70) are: 5 that match the stability polynomial's free monomials to
+  ECOS's gamma, and the order-3 condition `1 - 4 a_{8,7} - a_{7,6} = 0` (:68-69).
+- **So the one order-3 condition that involves optimised values is an equation in a floating-point root solve. It
+  holds only to the solver's tolerance, not by construction.** The other conditions hold by construction:
+  - b = (1/6, 0, ..., 0, 1/6, 2/3) is fixed in the update (methods_PERK3.jl:272-279).
+  - With c7 = 1 and c8 = 1/2, b.1 = 1, b.c = 1/6 + 1/3 = 1/2 and b.c^2 = 1/6 + 1/6 = 1/3 hold for any solver output.
+  - b.(A c) = (a_{7,6} c_6 + 4 a_{8,7} c_7)/6 = (a_{7,6} + 4 a_{8,7})/6 because c_1 = 0 and c_6 = c_7 = 1. That is
+    exactly the NLsolve equation.
+- a_matrix: `a_matrix[1, :] = c[3:end]`, `-= a_unknown`, `a_matrix[2, :] = a_unknown` (methods_PERK3.jl:59-62).
+- **The rounding subtraction is fl(c_i - a_{i,i-1}) in `a_matrix[1, :] -= a_unknown` (line 61).** Sterbenz does
+  not apply at any row (a_{i,i-1} < c_i/2), so each row rounds or not by chance. Its error is exactly
+  r_i - c_i, the row-sum residual part 1 saw. The products in the stored c also round, but they never enter the
+  row consistency, which compares against the stored double.
+- Which rows matter. The autonomous order-3 conditions are b.r = 1/2, b.r^2 = 1/3 and
+  b.(A r) = (a_{7,6} r_6 + 4 a_{8,7} r_7)/6 = 1/6. They read only rows 6, 7 and 8. Errors in rows 3-5 never reach
+  order 3.
+
+Per member [tested, exact rationals of the stored doubles, `trace.txt` from `spectrum.jl`]:
+
+| BLAS threads | rows where fl(c_i - a_{i,i-1}) rounds (log2 of error) | NLsolve eq. 1 - 4a87 - a76 | order-<=3 conditions, stored c | order-<=3 conditions, row sums (autonomous) |
+|---|---|---|---|---|
+| 1 (part 1's member) | 3 (-56), 4 (-55), 6 (-55), 8 (-55) | 0 | all 0 | b.r - 1/2 = b.r^2 - 1/3 = 2^-55.6, b.(A r) - 1/6 = -2^-59.6 |
+| 2 (default on this 4-CPU VM) | 3 (-56), 4 (-56), 5 (-54) | 0 | all 0 | **all 0**: the method is exactly order 3 in the doubles |
+| 4 | 4 (-55), 5 (-55), 7 (-54), 8 (-55) | **2^-54** | **b.(A c) - 1/6 = -2^-56.6** | b.r - 1/2 = -2^-56.6, b.r^2 - 1/3 = 2^-109.6, b.(A r) - 1/6 = -2^-58.6 |
+
+The full set of order-3 conditions for y' = f(t, y) with time nodes c and row sums r includes b.r, b.r^2 and
+b.(A r), which read only A and b. **So no choice of c fixes the BLAS = 1 or BLAS = 4 member.** With the stored c,
+the c-only conditions are exact for BLAS = 1, but the autonomous ones stay about 2^-55 off. Taking c := r makes c and
+r agree but leaves the same autonomous residuals. For BLAS = 4, even the stored-c condition b.(A c) misses, because
+NLsolve stopped 2^-54 short on its own order-3 equation. Only the BLAS = 2 member has every subtraction in rows 6-8
+exact and the NLsolve equation exactly 0, so all eight conditions are exact with either c. That is luck, not
+construction. **Consequence for part 1's conjecture:** the reachable PERK3 outcome (VERIFIED at order 3 vs
+COMPUTED-WITHIN-BOUND) depends on which member a run gets [conjecture for the verdicts; the residuals are tested].
+PERK2's order 2 is exact in all three members.
+
+### (b) Spectrum determinism [tested]
+
+`spectrum.jl` builds the tutorial `semi`, computes `J = jacobian_ad_forward(semi)` and `eigvals(J)` as the
+constructors do, constructs both members from `semi`, and also constructs them from its own eigenvalues. In every
+run the two constructions were `isequal`, which ties each member to that process's spectrum. Every run was a fresh
+process. The first six rows below ran in two complete passes of `spectrum.sh`, with identical results. BLAS 4 ran
+once, in the second pass, which also ran BLAS 1 a third time with the same bytes. Comparisons are
+against the run with no thread settings ("default": `Threads.nthreads()` = 1, `BLAS.get_num_threads()` = 2,
+OpenBLAS 0.3.30 ILP64 through libblastrampoline, Intel Xeon @ 2.20 GHz, 4 CPUs):
+
+| variation | J (400 x 400) | eigenvalues (400) | PERK2(6) coefficients (18 doubles) | PERK3(8) coefficients (21 doubles) |
+|---|---|---|---|---|
+| default, second fresh process | identical | identical | identical | identical |
+| `JULIA_NUM_THREADS=1` | identical | identical | identical | identical |
+| `JULIA_NUM_THREADS=4` | identical | identical | identical | identical |
+| BLAS threads 1 | identical | **all 400 differ, max abs 1.02e-11** | **9 differ, max abs 0.0925** | **13 differ, max abs 2.04e-7** |
+| BLAS threads 1 + `JULIA_NUM_THREADS=4` | identical | same bytes as BLAS 1 | same as BLAS 1 | same as BLAS 1 |
+| BLAS threads 4 | identical | **all 400 differ, max abs 1.10e-11** | **9 differ, max abs 0.0494** | **13 differ, max abs 4.81e-7** |
+| BLAS 4 vs BLAS 1 | identical | all differ, max abs 1.01e-11 | 9 differ, max abs 0.0430 | 12 differ, max abs 2.77e-7 |
+
+(Coefficient vectors: a_matrix, c, and the Float64 fields: b1, bS, cS and dt_opt for PERK2, dt_opt for PERK3. The
+differing entries are all 8 or 12 a_matrix entries plus dt_opt, except that PERK3's dt_opt agrees between BLAS 1 and
+BLAS 4. The eigenvalue differences are the same max when both lists are sorted, so this is not only a reordering. The
+largest |lambda| is about 965, so 1e-11 is about 1e-14 relative.)
+
+- **The Jacobian is bitwise stable** under every variation, including Julia threads 4, where Trixi's `@threaded`
+  loops run in parallel. It is the LAPACK eigensolver under multithreaded OpenBLAS that changes the last bits of
+  the spectrum.
+- **The optimiser amplifies those 1e-14 relative changes into large coefficient changes.** PERK2's dt_opt is
+  0.0062179 with BLAS 1, 0.0039062 (just under 2^-8) with BLAS 2 and 0.0052984 with BLAS 4. Its a_{i,i-1} move by up
+  to 0.09 on values of 0.12-0.5. Two plausible causes:
+  - Part of this is bisection branches flipping: ECOS's `optval` sits near 1 at the optimal dt, and its status is
+    not checked [read from source].
+  - Part is a flat minimax optimum, so gamma is not unique [conjecture].
+
+  PERK3 moves less (a changes up to 5e-7, dt_opt changes at about 2e-9), but enough to change which rows round, per
+  the table in (a).
+- `JULIA_NUM_THREADS` alone changes nothing. Our probe launcher sets `JULIA_NUM_THREADS=1` and no BLAS variable
+  (`benchmark/stepmap/population_r4.py:774`) [record]. So under the probe, the BLAS thread count comes from Julia's
+  default, `max(1, Sys.EFFECTIVE_CPU_THREADS ÷ 2)` (LinearAlgebra.jl:904 in the 1.13.4 stdlib), unless
+  `OPENBLAS_NUM_THREADS`, `GOTO_NUM_THREADS` or `OMP_NUM_THREADS` is set (:900). In practice, the member a probe
+  run gets depends on the machine's CPU count [read from source]. Part 1's 2-CPU VM gives 1 BLAS thread, which
+  matches its table: our BLAS = 1 run reproduces every value in part 1's two coefficient tables, and the shortest
+  round-trip decimals match. Part 1's `coefficients.txt` sha256 (e2304b98...) differs from today's default run of
+  part 1's own `construct.jl` (27e2c15f6132b9b3e54e16ea362ffae15bc8f43fd3ce1da049347ab5d214a555), as expected.
+- **Plainly: `PairedExplicitRK2(6, tspan, semi)` and `PairedExplicitRK3(8, tspan, semi)` do not name one fixed
+  method each.** They name a function of the BLAS thread count, and almost certainly also of the OpenBLAS build and
+  the CPU kernel it picks [conjecture: not tested across machines]. A fixed member needs the BLAS thread count (and
+  the OpenBLAS version) pinned, or the coefficient bytes frozen into the member record. The member channel should
+  record the coefficients, not only the constructor call.
+- Wall times: each `spectrum.jl` run took 64-86 s, with one outlier of 264 s (a BLAS 1 repeat; probably load from another job on
+  the VM, not checked). In the first default run, `jacobian_ad_forward` took 8.1 s, `eigvals` 1.7 s, the first PERK2
+  33.4 s and the first PERK3 16.1 s. Part 1's `construct.jl` took 73-100 s. Each full `spectrum.sh` pass took about
+  10-15 min.
+
+### (c) Versions [record for ours; read from source for the docs build; differences partly conjecture]
+
+Our scratch env pins (`spike_g1/perk_env.Manifest.toml`, verified equal after today's rebuild): Julia 1.13.4; Trixi
+0.18.7-DEV at the record commit (path source); Convex 0.16.7, ECOS 1.2.0, ECOS_jll 200.0.801+0, NLsolve 5.0.2,
+NLSolversBase 8.0.1, LineSearches 7.8.2, MathOptInterface 1.56.1, MutableArithmetics 1.9.5, FiniteDiff 2.33.0;
+ForwardDiff 1.5.0, ADTypes 1.24.0, DifferentiationInterface 0.7.22, StableRNGs 1.1.0, Polyester 0.7.19, DiffEqBase
+7.23.0, SciMLBase 3.58.0; stdlibs LinearAlgebra 1.13.0, OpenBLAS_jll 0.3.30+1, libblastrampoline_jll 5.15.0+0.
+
+The docs tutorial's build environment, from the record commit:
+- **There is no docs Manifest.** `docs/` has only `Project.toml`, and `.gitignore` line 14 ignores
+  `**/Manifest.toml`. `git ls-files` lists no manifest anywhere.
+- `docs/Project.toml` gives compat ranges only: Convex "0.16", ECOS "1.1.2" (meaning [1.1.2, 2)), NLsolve "4.5.1, 5",
+  ForwardDiff "0.10, 1", ADTypes "1.16", julia "1.10". Trixi's own Project.toml has the same ranges for Convex,
+  ECOS and NLsolve, plus StableRNGs "1.0.2", Polyester "=0.7.16, 0.7.18" and ForwardDiff "0.10.38, 1".
+- The docs workflow (`.github/workflows/Documenter.yml`) runs on `ubuntu-latest` with `julia-actions/setup-julia`,
+  version '1.10' (the newest 1.10.x at build time). It then runs
+  `Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()` in `docs/`, which is a fresh resolve against the
+  registry on the day of the build, and `docs/make.jl`.
+
+Match or not:
+- Our pins satisfy every docs compat bound. So the docs build could have resolved the same versions of the Julia
+  packages, but nothing records what it did resolve [read from source].
+- **Julia differs for certain: 1.13.4 here vs 1.10.x there.** That brings different stdlibs: LinearAlgebra, and the
+  OpenBLAS_jll bundled with 1.10 (an older 0.3.2x series), against 0.3.30 here [conjecture on the exact 1.10
+  OpenBLAS version; not checked].
+- The GitHub runner's CPU count, and so its default BLAS thread count, is also unknown to us [conjecture].
+- By (b), both differences are enough to change the coefficients. So the tutorial output on the published docs page
+  almost certainly shows a different member from any of our three [conjecture].
+- The docs page prints the constructed `ode_algorithm` (Documenter `@example` blocks at time_integration.md:162-166
+  and 190-193). Its coefficients and the docs build's CI log (with the resolved versions) are online, but we did not
+  fetch them: this task allowed network access only for Julia packages and the clone.
+
+### What changes in part 1's conclusions
+
+- Part 1's "Deterministic on this VM" holds only at a fixed BLAS thread count. Part 1's "Remaining risks: the
+  coefficients' bytes on another ... BLAS setting" is now tested and real.
+- **#0 (PERK2(6)) is still feasible:** order 2 is exact in all three members we built, by Sterbenz at every row
+  [tested]. But which member counts has to be fixed by recording its coefficients.
+- **#1 (PERK3(8)): the reachable outcome depends on the member.** The BLAS 2 member is exactly order 3 in the
+  doubles. The BLAS 1 member (part 1's) and the BLAS 4 member are order 3 only to about 2^-55. For BLAS 4 this is
+  true even with the stored c [tested residuals; conjecture for the verdicts].
+- Before any prereg entry names these members, it has to say how the member is fixed: frozen coefficient bytes in
+  `MEMBER.txt`, or a pinned BLAS thread count, OpenBLAS version and CPU class.
