@@ -27,9 +27,11 @@ Commands (the order the team runs them is benchmark/claims_r5/RUN_R5.md):
   gate-files                    the files the 15.B5 gate reads, with sha256 (for the driver's prereg entry)
 
 POPULATION GUARD. `run` and `controls` refuse to start unless a committed preregistration entry
-benchmark/prereg/<timestamp>-pin-r5-driver.md exists and the sha256 it names for run_r5.py, report_r5.py and
-verdict_r5.py (and for every other file it names) equal the files on disk (`require_driver_pin`). `dev` and the
-tests do not need the entry; they never touch benchmark/adapters_r5/adapters/.
+benchmark/prereg/<timestamp>-pin-r5-driver.md exists and the sha256 it names for run_r5.py, report_r5.py,
+verdict_r5.py and the round-4 adapter manifest (DRIVER_FILES; and for every other file it names) equal the files on
+disk (`require_driver_pin`). `controls` also refuses unless every round-4 adapter, template and instance file equals
+the sha256 that manifest records (`require_r4_adapters`). `dev` and the tests do not need the entry; they never
+touch benchmark/adapters_r5/adapters/.
 """
 from __future__ import annotations
 
@@ -88,6 +90,10 @@ MANIFEST = os.path.join(ROOT, MF.MANIFEST_REL)
 R4_MANIFEST = R4.MANIFEST    # benchmark/stepmap/adapters/harvest_r4/manifest.json
 UNKNOWN, ACCEPTED = V.UNKNOWN, V.ACCEPTED
 NOT_RUN_ENV = "NOT RUN (environment)"
+LANGUAGE_LABEL = "language from resolution, not docs"
+# the OUT OF DOMAIN row of claims whose adapter-stage resolution cites a compiled file (manifest status
+# 'NO ADAPTER: compiled'); kept apart from stage A's 'compiled' (repository class) row
+ADAPTER_COMPILED = f"compiled, resolved to compiled at adapter stage ({LANGUAGE_LABEL})"
 STOP = RP.STOP
 sha256 = H.sha256
 now = H.now
@@ -246,7 +252,7 @@ def _sha_or_none(rel):
 
 DRIVER_SLUG = "pin-r5-driver"
 DRIVER_FILES = ("benchmark/claims_r5/run_r5.py", "benchmark/claims_r5/report_r5.py",
-                "benchmark/claims_r5/verdict_r5.py")
+                "benchmark/claims_r5/verdict_r5.py", "benchmark/stepmap/adapters/harvest_r4/manifest.json")
 _PIN_RE = re.compile(r"((?:benchmark|physverify)/[^\s;:,()`]+) sha256 `?([0-9a-f]{64})\b")
 
 
@@ -268,12 +274,14 @@ def driver_entry(prereg_dir=PREREG):
 
 def require_driver_pin(prereg_dir=PREREG):
     """Refuse (SystemExit) any population probe unless the driver's prereg entry exists, is committed and unchanged
-    (when it is the repository's own prereg directory), names run_r5.py, report_r5.py and verdict_r5.py, and every
-    sha256 it names equals the file on disk. Returns the entry."""
+    (when it is the repository's own prereg directory), names every DRIVER_FILES path (run_r5.py, report_r5.py,
+    verdict_r5.py, the round-4 adapter manifest), and every sha256 it names equals the file on disk. Returns the
+    entry."""
     e = driver_entry(prereg_dir)
     if e is None:
         raise SystemExit(f"REFUSED: no preregistration entry *-{DRIVER_SLUG}.md in {prereg_dir}: the driver, "
-                         "report_r5.py and verdict_r5.py must be pinned before any population probe")
+                         "report_r5.py, verdict_r5.py and the round-4 adapter manifest must be pinned before any "
+                         "population probe")
     missing = [p for p in DRIVER_FILES if p not in e["pins"]]
     if missing:
         raise SystemExit(f"REFUSED: {_rel(e['file'])} does not pin {missing}")
@@ -451,11 +459,10 @@ def outcome_of(rec):
     if st in (MF.NOT_REACHED, MF.NOT_REACHED_EXCLUDED):
         return {"reached": False, "cause": st}
     if st == MF.COMPILED:
-        # S15-OPEN: the CLARIFICATION's LANGUAGE clause makes a claim whose resolution cites a compiled file OUT OF
-        # DOMAIN 'compiled'; the pinned domain.py classifies by repository class, so report_r5.build still expects
-        # an outcome for it. It gets no probe and is NOT REACHED with the manifest status as its cause, so it is
-        # counted apart from resolution failures ('resolved to compiled at adapter stage').
-        return {"reached": False, "cause": st}
+        # s15 CLARIFICATION, LANGUAGE: the resolution cites a compiled file, so the claim is OUT OF DOMAIN
+        # 'compiled' (language from resolution, not docs). No probe; not an IN DOMAIN outcome. assemble() moves it
+        # out of IN DOMAIN (language_from_resolution) and reports it on its own row (ADAPTER_COMPILED).
+        return {"out_of_domain": "compiled", "label": LANGUAGE_LABEL, "cause": st}
     if st == MF.NO_FIXED_DT:
         # 15.B2: an adaptive-only API that cannot fix dt is UNKNOWN (adapter), cause 'no fixed-dt entry'
         res = V.CheckerResult(UNKNOWN, cause="adapter: no fixed-dt entry")
@@ -566,7 +573,8 @@ def harvest_run(run, *, root=ROOT, prereg_dir=PREREG, queue=None, manifest=None,
 # ================================================================ 6. controls (15.B5, ANSWERS Q1, Q2, Q14)
 
 # WHERE THE CONTROL MAPS COME FROM: the round-4 adapters, benchmark/stepmap/adapters/harvest_r4/manifest.json
-# (R4_MANIFEST), each configuration's adapter (and template) checked against the sha256 that manifest records; they
+# (R4_MANIFEST), every configuration's adapter (and template) checked against the sha256 that manifest records
+# before the first control probe (require_r4_adapters); they
 # are probed here with harvest._probe_config exactly as round 4 did. No round-5 adapter is used for a control.
 PYGIMLI_MAP = "gimli-org/pyGIMLi:pygimli/solver/solver.py:2763:RungeKutta.step"
 # S15-OPEN: the s15 labels -> round-4 maps. 'CTS step_u!' is the lsrk.jl:56 map (the one round 4's own Step 0 calls
@@ -601,15 +609,38 @@ def control_configs(r4_manifest=None):
     return out
 
 
+def r4_adapter_mismatches(r4_manifest=None):
+    """Every round-4 adapter, template and instance file (an instance is the adapter file a template configuration
+    names) whose sha256 differs from the one the round-4 manifest records, over ALL its configurations (as
+    harvest_r4.harvest_run checks before its first map), not only the control ones."""
+    man = r4_manifest or json.load(open(R4_MANIFEST))
+    bad = []
+    for m in man["maps"].values():
+        for cfg in m.get("configs", []):
+            for path, want in ((cfg["adapter"], cfg["sha256"]), (cfg.get("template"), cfg.get("template_sha256"))):
+                if path is not None and _sha_or_none(path) != want:
+                    bad.append(path)
+    return sorted(set(bad))
+
+
+def require_r4_adapters(r4_manifest=None):
+    bad = r4_adapter_mismatches(r4_manifest)
+    if bad:
+        raise SystemExit(f"REFUSED: round-4 adapter/template/instance files differ from {_rel(R4_MANIFEST)}: {bad}")
+
+
 def run_controls(run, *, prereg_dir=PREREG, env=None, probe=None, r4_manifest=None):
     """Probe each control configuration once (RUN/controls.json; a configuration already there is never rerun:
-    the founder control claim is evaluated on this one probe, Q1 'runs once')."""
+    the founder control claim is evaluated on this one probe, Q1 'runs once'). Refuses to start, before any probe,
+    if any round-4 adapter, template or instance file differs from the round-4 manifest (require_r4_adapters); the
+    manifest itself is pinned by the driver's prereg entry (DRIVER_FILES)."""
     os.makedirs(run, exist_ok=True)
     require_driver_pin(prereg_dir)
     require_gate(run)
     pins = check_pins(os.path.join(run, "pins_controls.json"), prereg_dir)
     if not pins["ok"]:
         raise SystemExit(f"{STOP}: pinned file mismatch")
+    require_r4_adapters(r4_manifest)
     path = os.path.join(run, "controls.json")
     doc = json.load(open(path)) if os.path.exists(path) else {"source": _rel(R4_MANIFEST), "configs": {}}
     env = env if env is not None else env_check(os.path.join(run, "env_check_controls.json"),
@@ -618,10 +649,7 @@ def run_controls(run, *, prereg_dir=PREREG, env=None, probe=None, r4_manifest=No
         for lab, mid, k, m, cfg in control_configs(r4_manifest):
             if cfg["config"] in doc["configs"]:
                 continue
-            if sha256(os.path.join(ROOT, cfg["adapter"])) != cfg["sha256"] or (
-                    "template" in cfg and sha256(os.path.join(ROOT, cfg["template"])) != cfg["template_sha256"]):
-                raise SystemExit(f"round-4 adapter differs from its manifest: {cfg['adapter']}")
-            ev = env.get(m["repo"], {"status": "FAILED", "reason": "no environment recorded"})
+            ev =env.get(m["repo"], {"status": "FAILED", "reason": "no environment recorded"})
             if ev["status"] != "OK":
                 res = {"config": cfg["config"], "verdict": UNKNOWN, "cause": f"{NOT_RUN_ENV}: {ev.get('reason')}"}
             else:
@@ -688,6 +716,74 @@ def load_repos(r5=HERE):
             for r in IH.repos()]
 
 
+def adapter_compiled_claims(repos, outcomes, classes=None):
+    """{repo: [(claim key, ResolvedClaim)]} of the claims whose outcome is OUT OF DOMAIN 'compiled' from the adapter
+    stage (outcome_of on 'NO ADAPTER: compiled'). Each must be IN DOMAIN under domain.classify (the queue holds only
+    IN DOMAIN claims); anything else is refused."""
+    classes = classes or D.repo_classes()
+    keys = {k for k, o in outcomes.items() if o.get("out_of_domain") == "compiled"}
+    out, seen = {}, set()
+    for e in repos:
+        rr = RS.resolve_repo(e["repo"], e.get("writer_a"), e.get("writer_b"))
+        for i, c in enumerate(rr.claims):
+            k = RP.claim_key(e["repo"], i)
+            if k in keys:
+                if D.classify(c, classes[e["repo"]]).status != D.IN_DOMAIN:
+                    raise SystemExit(f"{k}: 'NO ADAPTER: compiled' on a claim that is not IN DOMAIN")
+                out.setdefault(e["repo"], []).append((k, c))
+                seen.add(k)
+    if keys - seen:
+        raise SystemExit(f"'NO ADAPTER: compiled' outcomes for unknown claim keys: {sorted(keys - seen)}")
+    return out
+
+
+@contextlib.contextmanager
+def language_from_resolution(compiled):
+    """s15 CLARIFICATION, LANGUAGE: 'the language of a claim is the language of the file the blind adapter
+    session's resolution cites; a compiled file gives OUT OF DOMAIN compiled'. The pinned domain.py decides language
+    by repository class, and the pinned report_r5.build calls domain.classify; for the duration of one build the
+    claims in `compiled` ({repo: [(key, claim)]}, adapter_compiled_claims) classify as OUT OF DOMAIN with reason
+    ADAPTER_COMPILED instead of IN DOMAIN. Every other claim gets domain.classify's answer unchanged. ADAPTER_COMPILED
+    is not one of domain.REASON_CODES, so report_r5 counts these claims in OUT OF DOMAIN but in none of its stage A
+    reason rows; assemble() adds their row."""
+    targets = [c for v in compiled.values() for _, c in v]
+    orig = D.classify
+
+    def classify(rc, repo_class, spike_lines=None):
+        d = orig(rc, repo_class, spike_lines)
+        if d.status == D.IN_DOMAIN and rc in targets:
+            return D.Domain(D.OUT_OF_DOMAIN, ADAPTER_COMPILED, (ADAPTER_COMPILED,), None)
+        return d
+
+    D.classify = classify
+    try:
+        yield
+    finally:
+        D.classify = orig
+
+
+def add_adapter_compiled_rows(rep, compiled):
+    """The row 'compiled, resolved to compiled at adapter stage (language from resolution, not docs)' in each
+    repository's OUT OF DOMAIN by_reason and in both totals, apart from stage A's 'compiled'. Refuses if the
+    repository's OUT OF DOMAIN count is not the sum of its rows (a claim moved that should not have)."""
+    for b in rep["repos"]:
+        cs = [c for _, c in compiled.get(b["repo"], ())]
+        ood = b["out_of_domain"]
+        ood["by_reason"][ADAPTER_COMPILED] = {**RP._split(cs), "method_class_disagreement": 0,
+                                              "label": LANGUAGE_LABEL,
+                                              "claim_keys": [k for k, _ in compiled.get(b["repo"], ())]}
+        if sum(x["n"] for x in ood["by_reason"].values()) != ood["n"]:
+            raise SystemExit(f"{b['repo']}: OUT OF DOMAIN rows do not add up after the adapter-stage compiled move")
+    for name, excl in (("all", ()), ("excluding_pygimli", (RP.PYGIMLI,))):
+        rep["totals"][name]["out_of_domain"][ADAPTER_COMPILED] = sum(
+            len(v) for r, v in compiled.items() if r not in excl)
+    rep["language_from_resolution"] = {
+        "rule": "s15 CLARIFICATION, LANGUAGE: a claim whose adapter-stage resolution cites a compiled file is OUT OF "
+                "DOMAIN 'compiled'; counted on its own row, not in stage A's 'compiled' (repository class) and not "
+                "in NOT REACHED", "label": LANGUAGE_LABEL, "row": ADAPTER_COMPILED,
+        "claim_keys": sorted(k for v in compiled.values() for k, _ in v)}
+
+
 def stage_b_claims(repos, classes=None):
     """[(repo, claim key, ResolvedClaim)] of IN DOMAIN claims with a non-null order (resolve + domain, as report_r5)."""
     classes = classes or D.repo_classes()
@@ -705,9 +801,13 @@ def assemble(repos, outcomes, controls, *, gate_differences=(), hand_checked=(),
     """report_r5.build, then the controls from the round-4 control probes (report_r5.positive_control and
     negative_controls on the docs claims that name them), and the STOP list: the 13.5 gate (Q13), the positive
     control (soundness), and any ORDER-BELOW on a negative control (traced before anything else is reported)."""
-    rep = RP.build(repos, outcomes, classes=classes, gate_differences=gate_differences, hand_checked=hand_checked,
-                   excluded_counts=excluded_counts)
-    docs_o3, per_map, ids, o3 = control_verdicts(controls, stage_b_claims(repos, classes))
+    compiled = adapter_compiled_claims(repos, outcomes, classes)
+    with language_from_resolution(compiled):
+        rep = RP.build(repos, outcomes, classes=classes, gate_differences=gate_differences,
+                       hand_checked=hand_checked, excluded_counts=excluded_counts)
+        population = stage_b_claims(repos, classes)
+    add_adapter_compiled_rows(rep, compiled)
+    docs_o3, per_map, ids, o3 = control_verdicts(controls, population)
     pos = RP.positive_control(docs_o3, None)
     founder = None
     if pos["founder_needed"]:

@@ -260,7 +260,9 @@ def test_no_probe_unless_ready(monkeypatch, status):
     rec = RR.probe_entry("/nonexistent", rec_for(status), {DEV: {"status": "OK"}}, None)
     assert "result" not in rec
     o = RR.outcome_of(rec)
-    if status in (MF.COMPILED, MF.NOT_REACHED, MF.NOT_REACHED_EXCLUDED):
+    if status == MF.COMPILED:
+        assert o == {"out_of_domain": "compiled", "label": "language from resolution, not docs", "cause": status}
+    elif status in (MF.NOT_REACHED, MF.NOT_REACHED_EXCLUDED):
         assert o == {"reached": False, "cause": status}
     else:
         assert o["reached"] and o["result"].verdict == V.UNKNOWN and o["result"].cause.startswith("adapter")
@@ -305,8 +307,52 @@ def test_outcomes_copied_to_every_claim_key():
                   "result": syn("c", 2, 2)},
             "n": {"key": "n", "repo": DEV, "status": MF.COMPILED, "default_config": False}}
     o = RR.outcomes_of(q, recs)
-    assert set(o) == {"a#0", "a#1", "a#2"} and o["a#2"] == {"reached": False, "cause": MF.COMPILED}
+    assert set(o) == {"a#0", "a#1", "a#2"} and o["a#2"]["out_of_domain"] == "compiled"
     assert o["a#0"]["map"] == "k" and o["a#0"]["config"] == "c"
+
+
+def test_compiled_at_adapter_stage_is_out_of_domain(monkeypatch):
+    """s15 CLARIFICATION, LANGUAGE: a manifest entry 'NO ADAPTER: compiled' gets no probe; its claim is OUT OF DOMAIN
+    on its own row ('resolved to compiled at adapter stage', labelled 'language from resolution, not docs'), not in
+    stage A's 'compiled' row and not NOT REACHED; the NOT REACHED count holds only the real resolution failure."""
+    monkeypatch.setattr(RR.H, "_probe_config", no_probe)
+    repos = [{"repo": DEV, "writer_a": [cl(DEV, function=f, scheme=f"scheme {f}", order=2)
+                                       for f in ("HalfStepHeun", "CompiledStep", "LostStep")], "writer_b": None},
+             {"repo": RP.PYGIMLI, "writer_a": [], "writer_b": []}]
+    rr = RR.RS.resolve_repo(DEV, repos[0]["writer_a"], None)
+    key = {c.function: RP.claim_key(DEV, i) for i, c in enumerate(rr.claims)}
+    env = {DEV: {"status": "OK"}}
+    recs = {"ready": {"key": "ready", "repo": DEV, "status": MF.READY, "default_config": False,
+                      "config": "HalfStepHeun.step", "result": syn("HalfStepHeun.step", 2, 2)},
+            "comp": RR.probe_entry("/nonexistent", rec_for(MF.COMPILED, key="comp"), env, None),
+            "lost": RR.probe_entry("/nonexistent", rec_for(MF.NOT_REACHED, key="lost"), env, None)}
+    assert "result" not in recs["comp"]
+    q = {"entries": [{"key": "ready", "claim_keys": [key["HalfStepHeun"]]},
+                     {"key": "comp", "claim_keys": [key["CompiledStep"]]},
+                     {"key": "lost", "claim_keys": [key["LostStep"]]}]}
+    rep = RR.assemble(repos, RR.outcomes_of(q, recs), controls(), classes=CLASSES)
+    b = rep["repos"][0]
+    ind, ood = b["in_domain"], b["out_of_domain"]
+    assert ind["n"] == 2 and ind["reached"]["n"] == 1
+    assert ind["not_reached"]["n"] == 1 and ind["not_reached_causes"] == {MF.NOT_REACHED: 1}
+    assert ood["n"] == 1 and ood["by_reason"]["compiled"]["n"] == 0
+    row = ood["by_reason"][RR.ADAPTER_COMPILED]
+    assert row["n"] == 1 and row["label"] == "language from resolution, not docs"
+    assert row["claim_keys"] == [key["CompiledStep"]]
+    assert b["stage_b_population"]["n"] == 2
+    assert rep["totals"]["all"]["out_of_domain"][RR.ADAPTER_COMPILED] == 1
+    assert rep["totals"]["all"]["out_of_domain"]["compiled"] == 0
+    assert rep["totals"]["all"]["not_reached"] == 1
+    assert rep["language_from_resolution"]["claim_keys"] == [key["CompiledStep"]]
+    md = RP.render_md(rep)
+    assert "resolved to compiled at adapter stage (language from resolution, not docs): 1" in md
+    assert "  - compiled: 0" in md
+    assert RR.D.classify.__module__ == "domain"     # the move is scoped to one build
+
+
+def test_compiled_at_adapter_stage_unknown_key_refused():
+    with pytest.raises(SystemExit, match="unknown claim keys"):
+        RR.adapter_compiled_claims(one_repo(), {f"{DEV}#7": {"out_of_domain": "compiled"}}, CLASSES)
 
 
 def test_queue_manifest_disagreement_refused():
@@ -406,6 +452,29 @@ def test_run_controls_env_not_ok_probes_nothing(tmp_path):
     doc = RR.run_controls(run, prereg_dir=str(pre), env={}, probe=no_probe)
     assert {c["result"]["cause"].split(":")[0] for c in doc["configs"].values()} == {"NOT RUN (environment)"}
     assert RP.O3_CONFIG in doc["configs"]
+
+
+def test_round4_adapters_equal_their_manifest():
+    assert RR.r4_adapter_mismatches() == []
+    assert "benchmark/stepmap/adapters/harvest_r4/manifest.json" in RR.DRIVER_FILES
+
+
+@pytest.mark.parametrize("field", ["sha256", "template_sha256"])
+def test_run_controls_refuses_any_round4_file_mismatch(tmp_path, field):
+    """Any round-4 adapter, template or instance file that differs from the round-4 manifest (here a configuration
+    of a map that is not a control) refuses `controls` before any probe."""
+    man = json.loads(Path(RR.R4_MANIFEST).read_text())
+    cfg = next(c for mid, m in sorted(man["maps"].items()) if mid not in {v[0] for v in RR.NEGATIVE_MAPS.values()}
+               for c in m.get("configs", []) if "template" in c)
+    cfg[field] = "0" * 64
+    pre = tmp_path / "prereg"
+    pre.mkdir()
+    (pre / "20261208T000000Z-pin-r5-driver.md").write_text(entry_text())
+    run = str(tmp_path / "run")
+    gate_copy(run)
+    with pytest.raises(SystemExit, match="REFUSED: round-4 adapter/template/instance files differ"):
+        RR.run_controls(run, prereg_dir=str(pre), env={}, probe=no_probe, r4_manifest=man)
+    assert not os.path.exists(os.path.join(run, "controls.json"))
 
 
 # ---------------------------------------------------------------- 6. a whole synthetic run, then the report

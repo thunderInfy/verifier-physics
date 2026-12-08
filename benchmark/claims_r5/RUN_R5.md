@@ -10,9 +10,10 @@ adapter under `benchmark/adapters_r5/adapters/` was imported, probed or run whil
 
 1. All adapters smoke-checked and committed; `manifest_r5.py collect`; commit the manifest (the freeze commit).
 2. Commit the driver's prereg entry `benchmark/prereg/<UTC timestamp>-pin-r5-driver.md` (draft text:
-   `RUN_R5_PREREG_DRAFT.md`). It must name `benchmark/claims_r5/run_r5.py`, `report_r5.py` and `verdict_r5.py`
-   with their sha256 in the form `<path> sha256 <hex>`. `run` and `controls` read the entry and refuse to start
-   if it is missing, uncommitted, lacks one of the three, or any file it names differs from its sha256.
+   `RUN_R5_PREREG_DRAFT.md`). It must name `benchmark/claims_r5/run_r5.py`, `report_r5.py`, `verdict_r5.py` and
+   `benchmark/stepmap/adapters/harvest_r4/manifest.json` with their sha256 in the form `<path> sha256 <hex>`.
+   `run` and `controls` read the entry and refuse to start if it is missing, uncommitted, lacks one of the four,
+   or any file it names differs from its sha256.
 
 ## The command sequence
 
@@ -57,8 +58,10 @@ repository, not a population one, and is what the tests run.
 
 ## Where the control maps come from
 
-All controls are probed with the **round-4 adapters** of `benchmark/stepmap/adapters/harvest_r4/manifest.json`. Each
-configuration's adapter (and template) is checked against that manifest's sha256 and probed with
+All controls are probed with the **round-4 adapters** of `benchmark/stepmap/adapters/harvest_r4/manifest.json`. The
+manifest itself is pinned by the driver's entry. Before the first control probe, `controls` checks every
+configuration's adapter, template and instance file in that manifest (all of them, not only the controls') against
+the sha256 it records, and refuses to start on any difference. Each control is probed with
 `harvest._probe_config`, as round 4 probed it. No round-5 adapter is used for a control. The table is
 `NEGATIVE_MAPS` in run_r5.py:
 
@@ -79,12 +82,16 @@ configuration's adapter (and template) is checked against that manifest's sha256
 1. **Environment not OK.** At run time, or `NOT RUN (environment)` at smoke time: the claim counts as reached
    (its adapter resolved). Its result is UNKNOWN with cause `NOT RUN (environment): <reason>`, as round 4's UNKNOWN
    'environment', and no probe runs.
-2. **Compiled at the adapter stage.** `NO ADAPTER: compiled` gets no probe. The pinned domain.py classifies by
-   repository class, so report_r5.build still expects an outcome for such a claim. The driver records it as
-   NOT REACHED with cause `NO ADAPTER: compiled`, so it is counted apart from `NOT REACHED (resolution)` and
-   `(excluded_dir)` but sits under IN DOMAIN, not under OUT OF DOMAIN 'compiled' as the CLARIFICATION's LANGUAGE
-   clause says. Moving it would mean changing domain.py or report_r5.py, both pinned. The team decides (see the
-   doubts in the final report).
+2. **Compiled at the adapter stage.** Not a choice: the s15 CLARIFICATION's LANGUAGE clause binds (the language is
+   that of the file the resolution cites; a compiled file gives OUT OF DOMAIN 'compiled'). `NO ADAPTER: compiled`
+   gets no probe and its claims are OUT OF DOMAIN, labelled 'language from resolution, not docs'. The pinned
+   domain.py decides language by repository class and the pinned report_r5.build calls it, so `assemble`
+   reclassifies exactly these claims for the length of one build (`language_from_resolution`); no pinned file
+   changes. They appear on their own OUT OF DOMAIN row, "compiled, resolved to compiled at adapter stage (language
+   from resolution, not docs)", per repository and in the totals. They are not added to stage A's `compiled` row
+   (repository class) and are not counted as NOT REACHED. Moving them out of IN DOMAIN also changes the IN DOMAIN
+   share, the coverage figures, P1' and P4 that report_r5 computes from IN DOMAIN. The Q17 figure (stage A,
+   domain.probed by repository class) is left as it is.
 3. **No fixed-dt entry / second smoke failure.** Reached, UNKNOWN, with cause `adapter: no fixed-dt entry`
    (15.B2) or `adapter: second smoke failure`.
 4. **FUNCTION-NOT-A-STEP** is never set by the driver. It needs a reading of the trace, done by hand.
