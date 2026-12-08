@@ -1,0 +1,2 @@
+3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410  /tmp/w0708/venv-py/bin/python
