@@ -199,9 +199,13 @@ def trace_facts(run, key):
     tp = os.path.join(w, "trace.jsonl")
     # the key's directory and the configuration index apart: a path ending in '/0' parses as a division by zero
     # (tests/test_division_by_zero.py reads every JSON string)
-    out = {"dir": _rel(os.path.dirname(w)), "config_index": int(os.path.basename(w)), "trace": os.path.exists(tp)}
+    text = open(tp, encoding="utf-8").read() if os.path.exists(tp) else ""
+    # run_probe.jl opens the trace before collecting, so a probe that died during collection leaves it empty: an empty
+    # or whitespace-only trace is read as no trace (no recorded call)
+    out = {"dir": _rel(os.path.dirname(w)), "config_index": int(os.path.basename(w)), "trace": bool(text.strip())}
     if out["trace"]:
-        tr = json.loads(open(tp, encoding="utf-8").readline())["trace"]
+        # a non-empty trace whose first line is not JSON raises: a corrupt trace must be loud, never a silent no
+        tr = json.loads(text.splitlines()[0])["trace"]
         pairs = tr.get("pairs", [])
         out.update({"pairs": len(pairs), "pair_status": [p.get("status") for p in pairs],
                     "pairs_with_calls": sum(bool(p.get("calls")) for p in pairs),

@@ -148,6 +148,54 @@ def test_other_is_listed_with_its_raw_cause_and_counted():
     assert any("o/r#5" in x and "`o__r__F__0`" in x and "raw cause `other`" in x for x in lines[1:])
 
 
+# ------------------------------------------------------------------------------------------------ trace_facts on disk
+
+def _trace_dir(run, key, content):
+    w = Path(M.work_dir(str(run), key))
+    w.mkdir(parents=True)
+    if content is not None:
+        (w / "trace.jsonl").write_text(content, encoding="utf-8")
+    return w
+
+
+@pytest.mark.parametrize("cause,row", [("timeout", "timeout before a call"), ("crash", "crash before a call")])
+def test_empty_trace_is_no_call(tmp_path, cause, row):
+    """run_probe.jl opens trace.jsonl before collecting: a probe killed during collection leaves it empty. That reads
+    as no trace, so 'timeout' / 'crash' map to the before-a-call row: not probe-ran."""
+    _trace_dir(tmp_path, "o__r__F__0", "")
+    f = M.trace_facts(str(tmp_path), "o__r__F__0")
+    assert f["trace"] is False and "pairs" not in f
+    reached, got, pr = M.probe_ran_reached(_ready("UNKNOWN", cause), facts=f)
+    assert (got["id"], reached, pr) == (row, True, False)
+
+
+def test_whitespace_only_trace_is_no_call(tmp_path):
+    _trace_dir(tmp_path, "o__r__F__0", "\n  \n\t\n")
+    f = M.trace_facts(str(tmp_path), "o__r__F__0")
+    assert f["trace"] is False
+    assert M.probe_ran_reached(_ready("UNKNOWN", "timeout"), facts=f)[2] is False
+
+
+def test_missing_trace_is_no_call(tmp_path):
+    _trace_dir(tmp_path, "o__r__F__0", None)
+    assert M.trace_facts(str(tmp_path), "o__r__F__0")["trace"] is False
+
+
+def test_garbage_trace_first_line_raises(tmp_path):
+    """A non-empty trace whose first line is not JSON is corrupt: it must stop the build, not read as no call."""
+    _trace_dir(tmp_path, "o__r__F__0", "not json\n")
+    with pytest.raises(json.JSONDecodeError):
+        M.trace_facts(str(tmp_path), "o__r__F__0")
+
+
+def test_trace_with_a_call_is_read(tmp_path):
+    line = json.dumps({"trace": {"pairs": [{"status": "ok", "calls": [1]}, {"status": "ok", "calls": []}]}})
+    _trace_dir(tmp_path, "o__r__F__0", line + "\n")
+    f = M.trace_facts(str(tmp_path), "o__r__F__0")
+    assert (f["trace"], f["pairs"], f["pairs_with_calls"]) == (True, 2, 1)
+    assert M.probe_ran_reached(_ready("UNKNOWN", "timeout"), facts=f)[1]["id"] == "timeout after a call"
+
+
 # ------------------------------------------------------------------------------------------------ the real records
 
 @pytest.fixture(scope="module")

@@ -160,7 +160,7 @@ though, so a later rerun can return a different list; the hash pins the list thi
      outcome came from a probe that ran. "The probe ran" is read from the stage B record of the claim's key: its
      `status` and, for a READY record, `result.verdict` and `result.cause`, looked up in the closed cause table
      `CAUSE_TABLE` of `benchmark/claims_r6/m3p_r5.py` (sha256
-     `07793e9c2cf0b0cdb2fde729d15eefff86c39904ee3ef1da08d27ca57ca0df30`). Each row maps one cause class to probe
+     `0bf8d3168807eee65e9f90e531300808e72feef7adc8fae47775119fcf9daad6`). Each row maps one cause class to probe
      ran yes or no, with a one-line reason and a column saying whether round 5's records contain it. The table
      covers every cause the harvest code called by `run_r5.probe_entry` can write (`benchmark/stepmap/harvest.py`
      lines 466-484 and 520-576, `benchmark/stepmap/harvest_r4.py` lines 199-219) and every status `outcome_of`
@@ -181,8 +181,8 @@ though, so a later rerun can return a different list; the hash pins the list thi
      does not say whether a step of the repository's code ran, and we prefer an undercount to a silent overcount.
      The 'crash' and 'timeout' splits use the trace, not the record (a 'crash' or 'timeout' record given without
      its trace facts stops the count), and they undercount: a crash or timeout inside the repository's step before
-     its first right-hand-side call, or a probe process that died or was stopped before writing its trace, counts
-     as no. A timed-out probe never leaves a recorded call (the trace is written only after collection completes:
+     its first right-hand-side call, or a probe process that died or was stopped before writing its trace (no
+     trace file, or an empty one), counts as no. A timed-out probe never leaves a recorded call (the trace is written only after collection completes:
      `harvest.py` line 493, `julia/run_probe.jl` lines 13-27), so in practice every timeout counts as no; this
      undercounts M3p. Round 5's records contain only the accepted, construction, not reached and compiled rows.
      Round 5's count under this table is unchanged, 3 of 23 (`benchmark/claims_r6/M3P_R5.json`, sha256
