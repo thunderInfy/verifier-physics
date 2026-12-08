@@ -1,0 +1,50 @@
+{
+ "adapter": null,
+ "inputs_manifest_sha256": "490b2c51989b7cef12fc190e508aa80271b664869b950614849adb2fc0f35b05",
+ "resolution": {
+  "adapter_file": null,
+  "call_path": [
+   {
+    "line": 12,
+    "path": "framework/src/timeintegrators/ExplicitMidpoint.C",
+    "what": "registerMooseObject registers the ExplicitMidpoint TimeIntegrator type"
+   },
+   {
+    "line": 25,
+    "path": "framework/include/timeintegrators/ExplicitMidpoint.h",
+    "what": "class ExplicitMidpoint derives from ExplicitRK2"
+   },
+   {
+    "line": 35,
+    "path": "framework/include/timeintegrators/ExplicitMidpoint.h",
+    "what": "a() override supplies the midpoint coefficient used by the RK2 stages"
+   },
+   {
+    "line": 68,
+    "path": "framework/src/timeintegrators/ExplicitRK2.C",
+    "what": "ExplicitRK2::solve() performs the two stage solves of one time step (inherited by ExplicitMidpoint)"
+   }
+  ],
+  "choices": [
+   {
+    "cite": "framework/src/timeintegrators/ExplicitMidpoint.C:23",
+    "value": "ExplicitMidpoint -> ExplicitRK2::solve (framework/src/timeintegrators/ExplicitRK2.C:68)",
+    "what": "resolution",
+    "why_not_forced": "ExplicitMidpoint has no solve() of its own; the step is the inherited ExplicitRK2::solve. Also seen: the string 'ExplicitMidpoint' in framework/src/executioners/TransientBase.C:758 (only a name used for reporting the time integrator), and sibling RK2 classes that share ExplicitRK2::solve."
+   }
+  ],
+  "contract": null,
+  "function": "ExplicitMidpoint",
+  "language": "c++",
+  "no_adapter_reason": "compiled",
+  "notes": "Step site is C++ in the MOOSE framework; no Python/Julia entry exists, so no adapter file.",
+  "reason": null,
+  "schema": "adapters_r5/resolution v1",
+  "status": "RESOLVED",
+  "step_site": {
+   "line": 68,
+   "path": "framework/src/timeintegrators/ExplicitRK2.C"
+  }
+ },
+ "schema": "adapters_r5/output v1"
+}
