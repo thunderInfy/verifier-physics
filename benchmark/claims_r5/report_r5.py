@@ -11,12 +11,22 @@ outcomes: {claim key: {"reached": True, "map": map id, "config": configuration, 
            adapter manifest's flag, s15 ADAPTER RULES); a NOT REACHED cause is the manifest status, so
            'NOT REACHED (excluded_dir)' is counted apart from 'NOT REACHED (resolution)'.
 hand_checked (build): claim keys of DEFAULT-CONFIG disagreements with a hand-check record; default empty.
+adapter_compiled (build): {claim key: record} of the claims whose adapter-stage resolution is 'NO ADAPTER: compiled'
+           and cites a compiled file (s15 CLARIFICATION, LANGUAGE: the language is that of the file the resolution
+           cites). The caller derives it from the committed adapter-stage records only (manifest_r5.json and the
+           resolution.json files it lists; run_r5.adapter_compiled_keys); report_r5 reads nothing itself. Each key
+           must be IN DOMAIN under domain.classify (the queue-time classification); it is moved to OUT OF DOMAIN, row
+           ADAPTER_COMPILED only: not stage A's 'compiled' (repository class) row and not NOT REACHED. domain.py is
+           neither changed nor replaced. Default: none.
 
 Rules carried into every table:
 * per repository, never pooled across repositories for a headline (15.B6); the one pooled figure is the coverage of
   documented time-stepping claims over all 26 (headline) and over the 19 (second), as ANSWERS P1' asks, labelled;
 * n and a Wilson 95% interval on every proportion (report_r4.wilson_of, round 4's Wilson code);
 * IN DOMAIN reported once with sub-rows reached / NOT REACHED (Q8); OUT OF DOMAIN by reason code;
+* two IN DOMAIN denominators, both counted from the data: at queue time (domain.classify, before adapter-stage
+  resolution) and after adapter-stage resolution (queue time minus the adapter_compiled claims); every rate uses the
+  post-resolution one, and the queue-time figure is printed once beside it;
 * 'order via closed list' counted separately in every table (R5-2);
 * ACCEPTED split table-exact first, old-state-exact second (errata 2); COMPUTED-WITHIN-BOUND never called certified
   (errata 1); Rosenbrock J = 0 / IMEX without implicit part named only EXPLICIT_AS_RUN (errata 3);
@@ -55,6 +65,13 @@ REPOS_VS_P1 = ("REPOS.md 'in-scope' means the repository has Python/Julia step-m
                "anuga glue code); P1' is about docs claims; both hold at once.")
 VERDICTS = (V.ACCEPTED, V.CANDIDATE, V.UNKNOWN, V.INCONCLUSIVE)
 STOP = "STOP"
+LANGUAGE_LABEL = "language from resolution, not docs"
+# the OUT OF DOMAIN row of claims whose adapter-stage resolution cites a compiled file; not one of domain.REASON_CODES
+ADAPTER_COMPILED = f"compiled, resolved to compiled at adapter stage ({LANGUAGE_LABEL})"
+OOD_ROWS = D.REASON_CODES + (ADAPTER_COMPILED,)
+DENOMINATOR_RULE = ("every rate uses the IN DOMAIN count after adapter-stage resolution (queue time minus the claims "
+                    "resolved to compiled at adapter stage) as its denominator; the figure on the queue-time count is "
+                    "printed once beside it")
 
 
 def claim_key(repo, i):
@@ -198,20 +215,32 @@ def default_config_counts(vs):
             "other": sum(v.verdict in (V.UNKNOWN, V.INCONCLUSIVE) and not v.dc_unchecked for v in d)}
 
 
-def repo_block(entry, repo_class, outcomes, spike_lines=None, hand_checked=frozenset(), excluded_counts=None):
+def repo_block(entry, repo_class, outcomes, spike_lines=None, hand_checked=frozenset(), excluded_counts=None,
+               adapter_compiled=None):
+    adapter_compiled = adapter_compiled or {}
     rr = RS.resolve_repo(entry["repo"], entry.get("writer_a"), entry.get("writer_b"))
     blk = {"repo": rr.repo, "class": repo_class, "status": rr.status,
            "agreement": rate(rr.agreeing, rr.union) if rr.status == RS.BOTH else None,
            "claims": _split(rr.claims),
            "single_writer_claims": sum(c.provenance == RS.SINGLE_WRITER for c in rr.claims)}
     doms = [D.classify(c, repo_class, spike_lines) for c in rr.claims]
-    ind = [(i, c) for i, (c, d) in enumerate(zip(rr.claims, doms)) if d.status == D.IN_DOMAIN]
+    queue_ind = [(i, c) for i, (c, d) in enumerate(zip(rr.claims, doms)) if d.status == D.IN_DOMAIN]
+    # s15 CLARIFICATION, LANGUAGE: IN DOMAIN at queue time, resolved to a compiled file at the adapter stage
+    moved = [(i, c) for i, c in queue_ind if claim_key(rr.repo, i) in adapter_compiled]
+    ind = [(i, c) for i, c in queue_ind if claim_key(rr.repo, i) not in adapter_compiled]
     out = [(c, d) for c, d in zip(rr.claims, doms) if d.status == D.OUT_OF_DOMAIN]
+    for i, _ in moved:
+        o = outcomes.get(claim_key(rr.repo, i))
+        if o is not None and "out_of_domain" not in o:
+            raise ValueError(f"{claim_key(rr.repo, i)}: resolved to compiled at adapter stage, but its stage B "
+                             f"outcome is {o}")
     reached, not_reached, nr_causes = [], [], Counter()
     for i, c in ind:
         o = outcomes.get(claim_key(rr.repo, i))
         if o is None:
             raise KeyError(f"no stage B outcome for IN DOMAIN claim {claim_key(rr.repo, i)} ({c.scheme})")
+        if "out_of_domain" in o:
+            raise ValueError(f"{claim_key(rr.repo, i)}: outcome {o}, but no adapter-stage compiled record for it")
         if o["reached"]:
             reached.append((i, c, o))
         else:
@@ -220,16 +249,25 @@ def repo_block(entry, repo_class, outcomes, spike_lines=None, hand_checked=froze
     blk["in_domain"] = {**_split([c for _, c in ind]), "reached": _split([c for _, c, _ in reached]),
                         "not_reached": _split(not_reached), "not_reached_causes": dict(nr_causes),
                         "share_of_claims": rate(len(ind), len(rr.claims)),
-                        "reached_share": rate(len(reached), len(ind))}
+                        "reached_share": rate(len(reached), len(ind)),
+                        "queue_time": {**_split([c for _, c in queue_ind]),
+                                       "share_of_claims": rate(len(queue_ind), len(rr.claims)),
+                                       "reached_share": rate(len(reached), len(queue_ind))},
+                        "reclassified_at_adapter_stage": len(moved)}
     by_reason = {}
     for code in D.REASON_CODES:
         cs = [c for c, d in out if d.reason == code]
         by_reason[code] = {**_split(cs), "method_class_disagreement": sum(d.text is not None for c, d in out
                                                                           if d.reason == code)}
-    blk["out_of_domain"] = {**_split([c for c, _ in out]), "by_reason": by_reason}
+    by_reason[ADAPTER_COMPILED] = {**_split([c for _, c in moved]), "method_class_disagreement": 0,
+                                   "label": LANGUAGE_LABEL, "claim_keys": [claim_key(rr.repo, i) for i, _ in moved],
+                                   "manifest_keys": sorted({adapter_compiled[claim_key(rr.repo, i)]["key"]
+                                                            for i, _ in moved})}
+    blk["out_of_domain"] = {**_split([c for c, _ in out] + [c for _, c in moved]), "by_reason": by_reason}
     blk["q17"] = D.q17_figure(rr.claims, repo_class, spike_lines)
     stage_b = [(i, c, o) for i, c, o in reached if c.order is not None]
     blk["stage_b_population"] = _split([c for _, c in ind if c.order is not None])
+    blk["stage_b_population_queue_time"] = _split([c for _, c in queue_ind if c.order is not None])
     rows, per_map = [], {}
     for src in (RS.ORDER_STATED, RS.ORDER_VIA_LIST):
         sub = [(i, c, o) for i, c, o in stage_b if c.order_source == src]
@@ -328,9 +366,40 @@ def p5(blocks):
 
 # ---------------------------------------------------------------- the report
 
-def coverage(blocks, only_in_scope=False, exclude=()):
+def coverage(blocks, only_in_scope=False, exclude=(), queue_time=False):
     sel = [b for b in blocks if (not only_in_scope or b["class"] == D.IN_SCOPE) and b["repo"] not in exclude]
-    return rate(sum(b["in_domain"]["n"] for b in sel), sum(b["claims"]["n"] for b in sel))
+    ind = [b["in_domain"]["queue_time"]["n"] if queue_time else b["in_domain"]["n"] for b in sel]
+    return rate(sum(ind), sum(b["claims"]["n"] for b in sel))
+
+
+def coverages(blocks, queue_time=False):
+    return {"all_26_headline": coverage(blocks, queue_time=queue_time),
+            "in_scope_19_second": coverage(blocks, True, queue_time=queue_time),
+            "all_excluding_pygimli": coverage(blocks, exclude=(PYGIMLI,), queue_time=queue_time),
+            "in_scope_excluding_pygimli": coverage(blocks, True, exclude=(PYGIMLI,), queue_time=queue_time)}
+
+
+DENOMINATOR_KEYS = ("in_domain_queue_time", "reclassified_at_adapter_stage", "in_domain_after_resolution",
+                    "stage_b_population_queue_time", "stage_b_population_after_resolution")
+
+
+def denominators(blocks):
+    """The IN DOMAIN count at queue time and after adapter-stage resolution, overall and per repository (those with
+    any IN DOMAIN claim at queue time), both counted from the blocks, never constants. Refuses if after != queue
+    time - reclassified anywhere."""
+    per = {}
+    for b in blocks:
+        ind = b["in_domain"]
+        q, k, n = ind["queue_time"]["n"], ind["reclassified_at_adapter_stage"], ind["n"]
+        if n != q - k:
+            raise ValueError(f"{b['repo']}: IN DOMAIN {n} != queue time {q} - reclassified {k}")
+        if q:
+            per[b["repo"]] = dict(zip(DENOMINATOR_KEYS, (q, k, n, b["stage_b_population_queue_time"]["n"],
+                                                         b["stage_b_population"]["n"])))
+
+    def tot(excl=()):
+        return {k: sum(v[k] for r, v in per.items() if r not in excl) for k in DENOMINATOR_KEYS}
+    return {"rule": DENOMINATOR_RULE, "all": tot(), "excluding_pygimli": tot((PYGIMLI,)), "per_repo": per}
 
 
 def totals(blocks, exclude=()):
@@ -338,29 +407,39 @@ def totals(blocks, exclude=()):
     sel = [b for b in blocks if b["repo"] not in exclude]
     return {"repos": len(sel), "claims": sum(b["claims"]["n"] for b in sel),
             "in_domain": sum(b["in_domain"]["n"] for b in sel),
+            "in_domain_queue_time": sum(b["in_domain"]["queue_time"]["n"] for b in sel),
+            "reclassified_at_adapter_stage": sum(b["in_domain"]["reclassified_at_adapter_stage"] for b in sel),
             "reached": sum(b["in_domain"]["reached"]["n"] for b in sel),
             "not_reached": sum(b["in_domain"]["not_reached"]["n"] for b in sel),
             "out_of_domain": {code: sum(b["out_of_domain"]["by_reason"][code]["n"] for b in sel)
-                              for code in D.REASON_CODES},
+                              for code in OOD_ROWS},
             "via_list": sum(b["claims"]["via_list"] for b in sel)}
 
 
 def build(repos, outcomes, *, classes=None, spike_lines=None, negative_ids=None, founder_verdict=None,
-          cts_controls=None, gate_differences=(), names_o3_stepper=None, hand_checked=(), excluded_counts=None):
+          cts_controls=None, gate_differences=(), names_o3_stepper=None, hand_checked=(), excluded_counts=None,
+          adapter_compiled=None):
     """hand_checked: claim keys whose DEFAULT-CONFIG disagreement has a hand-check record (default none);
-    excluded_counts: {repo: {'outside', 'in_scope'}} (manifest_r5.py excluded_counts) or None."""
+    excluded_counts: {repo: {'outside', 'in_scope'}} (manifest_r5.py excluded_counts) or None;
+    adapter_compiled: {claim key: adapter-stage record with its manifest 'key'} (module docstring) or None."""
     classes = classes or D.repo_classes()
+    adapter_compiled = dict(adapter_compiled or {})
     hand_checked = frozenset(hand_checked)
     stray = {k for k in hand_checked if k not in outcomes}
     if stray:
         raise ValueError(f"hand-check records for claim keys with no stage B outcome: {sorted(stray)}")
     blocks, rrs, per_map = [], {}, {}
     for e in repos:
-        b, rr, pm = repo_block(e, classes[e["repo"]], outcomes, spike_lines, hand_checked, excluded_counts)
+        b, rr, pm = repo_block(e, classes[e["repo"]], outcomes, spike_lines, hand_checked, excluded_counts,
+                               adapter_compiled)
         blocks.append(b)
         rrs[e["repo"]] = rr
         for k, v in pm.items():
             per_map.setdefault(k, []).extend(v)
+    moved = {k for b in blocks for k in b["out_of_domain"]["by_reason"][ADAPTER_COMPILED]["claim_keys"]}
+    if set(adapter_compiled) != moved:
+        raise ValueError("adapter-stage compiled records for claims that are not IN DOMAIN at queue time: "
+                         f"{sorted(set(adapter_compiled) - moved)}")
     docs_o3 = [(c, v) for _, c, v in per_map.get(O3_CONFIG, [])]
     pos = positive_control(docs_o3, founder_verdict)
     stop = ["13.5 gate: a difference (Q13)"] if gate_differences else []
@@ -369,9 +448,13 @@ def build(repos, outcomes, *, classes=None, spike_lines=None, negative_ids=None,
     return {"what": "round 5 report (benchmark/ARTIFACT_PREREG.md s15), skeleton", "stop": stop,
             "gate": {"differences": list(gate_differences), "status": STOP if gate_differences else "identical"},
             "repos": blocks,
-            "coverage": {"all_26_headline": coverage(blocks), "in_scope_19_second": coverage(blocks, True),
-                         "all_excluding_pygimli": coverage(blocks, exclude=(PYGIMLI,)),
-                         "in_scope_excluding_pygimli": coverage(blocks, True, exclude=(PYGIMLI,)),
+            "denominators": denominators(blocks),
+            "language_from_resolution": {
+                "rule": "s15 CLARIFICATION, LANGUAGE: a claim whose adapter-stage resolution cites a compiled file is "
+                        "OUT OF DOMAIN 'compiled'; counted on its own row, not in stage A's 'compiled' (repository "
+                        "class) and not in NOT REACHED", "label": LANGUAGE_LABEL, "row": ADAPTER_COMPILED,
+                "claim_keys": sorted(moved)},
+            "coverage": {**coverages(blocks), "queue_time": coverages(blocks, queue_time=True),
                          "note": "pooled over repositories as ANSWERS P1'/Q16 ask for the coverage of documented "
                                  "time-stepping claims; not a stage B rate. " + REPOS_VS_P1},
             "totals": {"all": totals(blocks), "excluding_pygimli": totals(blocks, exclude=(PYGIMLI,))},
@@ -411,12 +494,27 @@ def render_md(rep):
     if rep["stop"]:
         L += [f"**{STOP}**: " + "; ".join(rep["stop"]), ""]
     L += [f"13.5 gate: {rep['gate']['status']}", ""]
-    c = rep["coverage"]
-    L += ["## Coverage of documented time-stepping claims (IN DOMAIN / claims)", "",
-          f"- all 26 repositories (headline): {rate_md(c['all_26_headline'])}",
-          f"- the 19 in-scope repositories (second): {rate_md(c['in_scope_19_second'])}",
-          f"- excluding pyGIMLi: all {rate_md(c['all_excluding_pygimli'])}; in-scope "
-          f"{rate_md(c['in_scope_excluding_pygimli'])}", f"- {c['note']}", ""]
+    dn = rep["denominators"]
+    L += ["## Denominators (IN DOMAIN at queue time and after adapter-stage resolution)", "",
+          f"- {DENOMINATOR_RULE}.", f"- {rep['language_from_resolution']['rule']}."]
+    for name, x in (("all repositories", dn["all"]), ("excluding pyGIMLi", dn["excluding_pygimli"])):
+        L.append(f"- {name}: IN DOMAIN at queue time {x['in_domain_queue_time']}, after adapter-stage resolution "
+                 f"{x['in_domain_after_resolution']} ({x['reclassified_at_adapter_stage']} resolved to compiled at "
+                 f"adapter stage); stage B population (order non-null) at queue time "
+                 f"{x['stage_b_population_queue_time']}, after resolution {x['stage_b_population_after_resolution']}")
+    for r, x in dn["per_repo"].items():
+        L.append(f"  - {r}: IN DOMAIN at queue time {x['in_domain_queue_time']}, after adapter-stage resolution "
+                 f"{x['in_domain_after_resolution']} ({x['reclassified_at_adapter_stage']} reclassified)")
+    L.append("")
+    c, cq = rep["coverage"], rep["coverage"]["queue_time"]
+
+    def cov(k):
+        return f"{rate_md(c[k])} (queue-time basis: {rate_md(cq[k])})"
+    L += ["## Coverage of documented time-stepping claims (IN DOMAIN after adapter-stage resolution / claims)", "",
+          f"- all 26 repositories (headline): {cov('all_26_headline')}",
+          f"- the 19 in-scope repositories (second): {cov('in_scope_19_second')}",
+          f"- excluding pyGIMLi: all {cov('all_excluding_pygimli')}; in-scope "
+          f"{cov('in_scope_excluding_pygimli')}", f"- {c['note']}", ""]
     L += ["## Per repository", ""]
     for b in rep["repos"]:
         ag = rate_md(b["agreement"]) if b["agreement"] else "n/a (" + b["status"] + ")"
@@ -424,8 +522,12 @@ def render_md(rep):
         L += [f"### {b['repo']} ({b['class']}; {b['status']})", "",
               f"- agreement (raw values, before fill and R5-1): {ag}",
               f"- claims: {_n(b['claims'])}; single-writer claims {b['single_writer_claims']}",
-              f"- IN DOMAIN: {_n(ind)}, share {rate_md(ind['share_of_claims'])}",
-              f"  - reached: {_n(ind['reached'])}; reach {rate_md(ind['reached_share'])}",
+              f"- IN DOMAIN at queue time (before adapter-stage resolution): {_n(ind['queue_time'])}; resolved to "
+              f"compiled at adapter stage: {ind['reclassified_at_adapter_stage']}",
+              f"- IN DOMAIN after adapter-stage resolution (the denominator of every rate below): {_n(ind)}, share "
+              f"{rate_md(ind['share_of_claims'])} (queue-time basis: {rate_md(ind['queue_time']['share_of_claims'])})",
+              f"  - reached: {_n(ind['reached'])}; reach {rate_md(ind['reached_share'])} (queue-time basis: "
+              f"{rate_md(ind['queue_time']['reached_share'])})",
               f"  - NOT REACHED: {_n(ind['not_reached'])}; causes {ind['not_reached_causes']}",
               "  - population candidates inside excluded directories: " + (
                   f"{b['excluded_dir_candidates']['outside']} of {b['excluded_dir_candidates']['in_scope']}"
@@ -436,7 +538,8 @@ def render_md(rep):
                      if x["method_class_disagreement"] else "")
             L.append(f"  - {code}: {_n(x)}{extra}")
         L += [f"- Q17 (non-null function in a probed language): {rate_md(b['q17'])}",
-              f"- stage B population: {_n(b['stage_b_population'])}",
+              f"- stage B population: {_n(b['stage_b_population'])} (at queue time "
+              f"{_n(b['stage_b_population_queue_time'])})",
               f"- verdicts, docs-stated order: {_vrow(b['verdicts'][RS.ORDER_STATED])}",
               f"- verdicts, {RS.ORDER_VIA_LIST}: {_vrow(b['verdicts'][RS.ORDER_VIA_LIST])}"]
         for r in b["rows"]:
