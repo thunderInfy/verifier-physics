@@ -254,3 +254,24 @@ though, so a later rerun can return a different list; the hash pins the list thi
   6 probe run: the wrapper-text comparison also normalises whitespace runs and a trailing argument-list comma, as
   implemented in `benchmark/adapters_r6/queue_r6.py`; the strict comparison's mismatches on all four keys were on
   those only (SMOKE_R6.md, "LSRK checks").
+
+- 2026-12-08, interpreter deviation found after the round 5 claims probe; added after the round 6 probe of the 23
+  round 5 claims (archived in `benchmark/claims_r6/run_r6/`) and before any rerun of it.
+  1. **What happened** (facts from `ENV_REBUILD_R6.md`, "History of this rebuild"). The probe environment was rebuilt
+     from the committed lockfiles, and venv-py was created with install.sh's own request `uv venv --python 3.12`,
+     which on 2026-12-08 picked uv's managed CPython 3.12.15; round 2's venv-py was CPython 3.12.3 (the 'python'
+     field of `benchmark/artifact_harvest/exec_r2/out/*.json`). The environment comparison checked packages only, so
+     it found 4 of 4 environments identical, and the 13.5 gate (195 items, 0 verdict changes) and the probe ran on
+     that build. `tests/test_exec_r2_manifest.py` caught the difference afterwards (2 failures, only in the 'python'
+     field). venv-py was then rebuilt on the system CPython 3.12.3 and the 13.5 gate, rerun in a fresh scratch RUN,
+     gave 195 / 0 with byte-identical pyGIMLi traces and gate score. Our rule is that any environment difference
+     needs a dated prereg entry before probing; this entry comes after the probe, so it is late.
+  2. **Decision.** The probe is rerun in a fresh RUN (a new scratch directory; the restart refusal forbids reusing the
+     old one) on the corrected environment, with the same committed manifest, adapters and driver, after the
+     environment comparison also checks the interpreter of every environment (fail closed: no recorded interpreter =
+     not identical) and install.sh pins the recorded interpreter. The rerun is the result of record. The first run is
+     kept as `benchmark/claims_r6/run_r6_first/` for comparison; the rerun is archived as `benchmark/claims_r6/run_r6/`.
+  3. **Fixed in advance.** If the two runs differ on any claim (verdict, cause, reached, probe-ran reached), the rerun
+     still stands; every differing claim is listed with both outcomes in `benchmark/claims_r6/RERUN_COMPARE_R6.md`,
+     and the disagreement is stated in the first paragraph of `REPORT_R6_M3.md`. If they agree on all 23, the
+     comparison says so. No measure, cause table, gate bar or adapter changes because of the rerun's outcome.
