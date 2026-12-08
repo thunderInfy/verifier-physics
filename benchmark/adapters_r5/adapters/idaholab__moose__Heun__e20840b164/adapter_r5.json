@@ -1,0 +1,55 @@
+{
+ "adapter": null,
+ "inputs_manifest_sha256": "2390f10997b5f92d558d2d790beaf7d18264785064f7fa0b3c3ba316a39b8908",
+ "resolution": {
+  "adapter_file": null,
+  "call_path": [
+   {
+    "line": 12,
+    "path": "framework/src/timeintegrators/Heun.C",
+    "what": "registerMooseObject(MooseApp, Heun): the TimeIntegrator type named Heun"
+   },
+   {
+    "line": 25,
+    "path": "framework/include/timeintegrators/Heun.h",
+    "what": "class Heun : public ExplicitRK2, overriding a()=1, b1()=b2()=0.5 (lines 34-36)"
+   },
+   {
+    "line": 22,
+    "path": "framework/src/timeintegrators/Heun.C",
+    "what": "Heun constructor forwards to ExplicitRK2"
+   },
+   {
+    "line": 179,
+    "path": "framework/src/systems/NonlinearSystem.C",
+    "what": "NonlinearSystem::solve calls _time_integrators.front()->solve()"
+   },
+   {
+    "line": 68,
+    "path": "framework/src/timeintegrators/ExplicitRK2.C",
+    "what": "ExplicitRK2::solve: two stage solves (lines 87, 106) with stage residuals assembled in postResidual (lines 121-170)"
+   }
+  ],
+  "choices": [
+   {
+    "cite": "framework/src/timeintegrators/ExplicitRK2.C:68",
+    "value": "Heun TimeIntegrator (framework/include/timeintegrators/Heun.h:25), whose step is ExplicitRK2::solve (framework/src/timeintegrators/ExplicitRK2.C:68)",
+    "what": "resolution",
+    "why_not_forced": "Only Heun.h/Heun.C name Heun; ExplicitRK2.C/.h mention it only as a subclass. No Python code in src/ implements Heun. Sibling ExplicitRK2 subclasses (ExplicitMidpoint, Ralston) share the same solve but are not named by the string."
+   }
+  ],
+  "contract": null,
+  "function": "Heun",
+  "language": "c++",
+  "no_adapter_reason": "compiled",
+  "notes": "The step is executed in C++ (MOOSE framework TimeIntegrator) and needs a full FEProblem/NonlinearSystem; there is no Python entry point, so there is no adapter file.",
+  "reason": null,
+  "schema": "adapters_r5/resolution v1",
+  "status": "RESOLVED",
+  "step_site": {
+   "line": 68,
+   "path": "framework/src/timeintegrators/ExplicitRK2.C"
+  }
+ },
+ "schema": "adapters_r5/output v1"
+}
