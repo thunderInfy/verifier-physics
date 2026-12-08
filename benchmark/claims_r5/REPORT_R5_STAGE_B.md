@@ -9,7 +9,9 @@ Docs-derived claims are not author-written claims (15.A7). A COMPUTED-WITHIN-BOU
 - every rate uses the IN DOMAIN count after adapter-stage resolution (queue time minus the claims resolved to compiled at adapter stage) as its denominator; the figure on the queue-time count is printed once beside it.
 - s15 CLARIFICATION, LANGUAGE: a claim whose adapter-stage resolution cites a compiled file is OUT OF DOMAIN 'compiled'; counted on its own row, not in stage A's 'compiled' (repository class) and not in NOT REACHED.
 - all repositories: IN DOMAIN at queue time 36, after adapter-stage resolution 23 (13 resolved to compiled at adapter stage); stage B population (order non-null) at queue time 29, after resolution 18
+  - Correction (2026-12-08): this count includes mberto79/XCALibre.jl #5, filled as order 4 from its name "RK4"; its true order is at most 2. Corrected count: 17 after resolution (28 at queue time, which counts it too). See benchmark/claims_r7/AUDIT_FILL_R7.md and docs/FAULTS.md.
 - excluding pyGIMLi: IN DOMAIN at queue time 36, after adapter-stage resolution 23 (13 resolved to compiled at adapter stage); stage B population (order non-null) at queue time 29, after resolution 18
+  - Correction (2026-12-08): this count includes mberto79/XCALibre.jl #5, filled as order 4 from its name "RK4"; its true order is at most 2. Corrected count: 17 after resolution (28 at queue time, which counts it too). See benchmark/claims_r7/AUDIT_FILL_R7.md and docs/FAULTS.md.
   - CliMA/ClimaTimeSteppers.jl: IN DOMAIN at queue time 10, after adapter-stage resolution 10 (0 reclassified)
   - GeoscienceAustralia/anuga_core: IN DOMAIN at queue time 6, after adapter-stage resolution 0 (6 reclassified)
   - idaholab/moose: IN DOMAIN at queue time 10, after adapter-stage resolution 3 (7 reclassified)
@@ -367,6 +369,7 @@ Docs-derived claims are not author-written claims (15.A7). A COMPUTED-WITHIN-BOU
   - compiled, resolved to compiled at adapter stage (language from resolution, not docs): 0 (0 order via closed list)
 - Q17 (non-null function in a probed language): 10/10 = 1.000 (Wilson 95% [0.722, 1.000])
 - stage B population: 2 (1 order via closed list) (at queue time 2 (1 order via closed list))
+  - Correction (2026-12-08): this count includes XCALibre.jl #5, filled as order 4 from its name "RK4"; its true order is at most 2. Corrected count: 1, 0 of them via the closed list (at queue time also 1). See benchmark/claims_r7/AUDIT_FILL_R7.md and docs/FAULTS.md.
 - verdicts, docs-stated order: 0 scored: ACCEPTED 0, CANDIDATE 0, UNKNOWN 0, INCONCLUSIVE 0; map ACCEPTED 0 (table-exact 0, old-state-exact 0); classes ORDER-BELOW 0, ORDER-ABOVE 0, TABLEAU-MISMATCH 0, CONTRACT-MISMATCH 0, FUNCTION-NOT-A-STEP 0; CANDIDATE rate 0/0 (n/a); DEFAULT-CONFIG 0
 - verdicts, order via closed list: 0 scored: ACCEPTED 0, CANDIDATE 0, UNKNOWN 0, INCONCLUSIVE 0; map ACCEPTED 0 (table-exact 0, old-state-exact 0); classes ORDER-BELOW 0, ORDER-ABOVE 0, TABLEAU-MISMATCH 0, CONTRACT-MISMATCH 0, FUNCTION-NOT-A-STEP 0; CANDIDATE rate 0/0 (n/a); DEFAULT-CONFIG 0
 
