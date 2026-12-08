@@ -84,14 +84,23 @@ the sha256 it records, and refuses to start on any difference. Each control is p
    'environment', and no probe runs.
 2. **Compiled at the adapter stage.** Not a choice: the s15 CLARIFICATION's LANGUAGE clause binds (the language is
    that of the file the resolution cites; a compiled file gives OUT OF DOMAIN 'compiled'). `NO ADAPTER: compiled`
-   gets no probe and its claims are OUT OF DOMAIN, labelled 'language from resolution, not docs'. The pinned
-   domain.py decides language by repository class and the pinned report_r5.build calls it, so `assemble`
-   reclassifies exactly these claims for the length of one build (`language_from_resolution`); no pinned file
-   changes. They appear on their own OUT OF DOMAIN row, "compiled, resolved to compiled at adapter stage (language
-   from resolution, not docs)", per repository and in the totals. They are not added to stage A's `compiled` row
-   (repository class) and are not counted as NOT REACHED. Moving them out of IN DOMAIN also changes the IN DOMAIN
-   share, the coverage figures, P1' and P4 that report_r5 computes from IN DOMAIN. The Q17 figure (stage A,
-   domain.probed by repository class) is left as it is.
+   gets no probe and its claims are OUT OF DOMAIN, labelled 'language from resolution, not docs'. The rule
+   (`adapter_compiled_keys`) fires on a key only when its manifest_r5.json entry has status `NO ADAPTER: compiled`
+   and its committed resolution.json cites a file whose language is compiled (extension per pack_output.py
+   EXT_LANGS / COMPILED); it takes only those parsed records, so no probe output, RUN directory, checker result or
+   verdict can reach it. `report` passes the claim keys (through QUEUE.json) to report_r5.build as an explicit
+   argument (`adapter_compiled`). domain.py is untouched and nothing is swapped at run time. report_r5.py was
+   changed for this under the dated entry
+   `benchmark/prereg/20261208T044835Z-deviation-r5-report-compiled-stratum.md` (DEVIATION R5 REPORT), which
+   replaces the PIN R5 ADAPTER TOOLING value; check-pins wants the new sha256 and keeps a row for the superseded
+   one. The claims appear on their own OUT OF DOMAIN row, "compiled, resolved to compiled at adapter stage
+   (language from resolution, not docs)", per repository and in the totals. They are not added to stage A's
+   `compiled` row (repository class) and are not counted as NOT REACHED. On the frozen manifest the rule fires on
+   10 keys (anuga_core 4, moose 6), which are 13 claims (anuga_core 6, moose 7).
+   **Denominators.** The report states the IN DOMAIN count at queue time (36) and after adapter-stage resolution
+   (23), per repository and in the summary, both counted from the data. Every rate (IN DOMAIN share, reach,
+   coverage) uses the post-resolution count, with the queue-time figure printed once beside it; P1' and P4 use the
+   post-resolution counts. The Q17 figure (stage A, domain.probed by repository class) is left as it is.
 3. **No fixed-dt entry / second smoke failure.** Reached, UNKNOWN, with cause `adapter: no fixed-dt entry`
    (15.B2) or `adapter: second smoke failure`.
 4. **FUNCTION-NOT-A-STEP** is never set by the driver. It needs a reading of the trace, done by hand.
