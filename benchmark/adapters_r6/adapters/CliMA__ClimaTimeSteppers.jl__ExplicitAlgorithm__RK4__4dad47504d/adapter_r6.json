@@ -1,0 +1,109 @@
+{
+ "adapter": {
+  "file": "adapter.jl",
+  "sha256": "120ed5981f4dffb9a3ca67a4293e1d16299fc4a1f8ff726b94b97dac507845dc",
+  "source": "# Round 6 adapter (Julia). Read CONTRACT.md first.\n#\n# Function string (FUNCTION.txt, verbatim): ExplicitAlgorithm\n# Scheme string (SCHEME.txt, verbatim): RK4\n# Step site (path:line of the code that executes one step): src/solvers/imex_ark.jl:69 (step_u!(integrator, cache::IMEXARKCache))\n# Call path, one line per hop from the function string to the step site, each with path:line:\n#   src/solvers/explicit_tableaus.jl:66  ExplicitAlgorithm(name::ERKAlgorithmName, constraint = default_constraint(name)) -> IMEXAlgorithm(..., IMEXTableau(name), nothing, (; cast_tableau_to_state_eltype = false))\n#   src/solvers/explicit_tableaus.jl:121 struct RK4 <: ERKAlgorithmName; :122 ExplicitTableau(::RK4) (Float64 literal coefficients)\n#   src/solvers/explicit_tableaus.jl:75  IMEXTableau(name::ERKAlgorithmName) = IMEXTableau(ExplicitTableau(name))\n#   src/ClimaTimeSteppers.jl:120         default_constraint(::AbstractAlgorithmName) = Unconstrained()\n#   src/integrators.jl:189               init(prob, alg; dt, ...) -> init_cache(prob, alg) (src/solvers/imex_ark.jl:35)\n#   src/integrators.jl:372               step!(integrator) -> __step!(integrator) (src/integrators.jl:417)\n#   src/integrators.jl:426               __step!: integrator.dt = tdir * _dt when dtchangeable = false; step_u!(integrator)\n#   src/integrators.jl:450               step_u!(integrator) -> step_u!(integrator, integrator.cache)\n#   src/solvers/imex_ark.jl:69           step_u!(integrator, cache::IMEXARKCache): stages + u update\n# Non-forced choices (each also in resolution.json \"choices\"): SHAPE (1,); end time t + 2h with dtchangeable = false;\n#   ClimaODEFunction(; T_exp!) only (no T_imp!, no limiter); p = nothing; save = false; COEF_TYPE Float64.\n\nimport ClimaTimeSteppers as CTS\n\nconst CONTRACT = \"state\"\nconst SHAPE = (1,)\n\n# ExplicitTableau(::RK4) writes its coefficients as Float64 literals (1/2, 1/6, 1/3), and\n# ExplicitAlgorithm sets cast_tableau_to_state_eltype = false, so the tableau is never rebuilt in eltype(y).\nconst COEF_TYPE = Float64\n\nfunction _construction_failed(e)\n    nameof(typeof(e)) === :BudgetHit && rethrow(e)\n    msg = first(split(sprint(showerror, e), '\\n'))\n    open(io -> println(io, msg), \"adapter_construction_errors.txt\", \"a\")\n    error(\"AdapterConstructionFailed: \" * msg)\nend\n\nfunction step(t, y, h, f)\n    integrator = try\n        alg = CTS.ExplicitAlgorithm(CTS.RK4())\n        T_exp! = (du, u, p, τ) -> (du .= f(τ, u); nothing)\n        odefun = CTS.ClimaODEFunction(; T_exp!)\n        u0 = copy(y)\n        prob = CTS.ODEProblem(odefun, u0, (t, t + 2 * h), nothing)\n        CTS.init(prob, alg; dt = h, dtchangeable = false, save = false)\n    catch e\n        _construction_failed(e)\n    end\n    CTS.step!(integrator)\n    return integrator.u\nend\n"
+ },
+ "inputs_manifest_sha256": "b1604df0a31b306c43223102d1841dd94abf33d787fc7888f30fb3850a6dc7e4",
+ "resolution": {
+  "adapter_file": "adapter.jl",
+  "call_path": [
+   {
+    "line": 66,
+    "path": "src/solvers/explicit_tableaus.jl",
+    "what": "ExplicitAlgorithm(name::ERKAlgorithmName, constraint = default_constraint(name)) builds IMEXAlgorithm with IMEXTableau(name), no Newton method, cast_tableau_to_state_eltype = false"
+   },
+   {
+    "line": 121,
+    "path": "src/solvers/explicit_tableaus.jl",
+    "what": "struct RK4 <: ERKAlgorithmName (scheme string RK4); ExplicitTableau(::RK4) at line 122 with Float64 literal coefficients"
+   },
+   {
+    "line": 75,
+    "path": "src/solvers/explicit_tableaus.jl",
+    "what": "IMEXTableau(name::ERKAlgorithmName) = IMEXTableau(ExplicitTableau(name))"
+   },
+   {
+    "line": 120,
+    "path": "src/ClimaTimeSteppers.jl",
+    "what": "default_constraint(::AbstractAlgorithmName) = Unconstrained(), so init_cache/step_u! for IMEXARKCache are used"
+   },
+   {
+    "line": 189,
+    "path": "src/integrators.jl",
+    "what": "init(prob, alg; dt, ...) builds the integrator and calls init_cache (src/solvers/imex_ark.jl:35)"
+   },
+   {
+    "line": 372,
+    "path": "src/integrators.jl",
+    "what": "step!(integrator) calls __step!(integrator) once (advance_to_tstop = false)"
+   },
+   {
+    "line": 426,
+    "path": "src/integrators.jl",
+    "what": "__step! sets integrator.dt = tdir * _dt (dtchangeable = false) and calls step_u!(integrator)"
+   },
+   {
+    "line": 450,
+    "path": "src/integrators.jl",
+    "what": "step_u!(integrator) dispatches to step_u!(integrator, integrator.cache)"
+   },
+   {
+    "line": 69,
+    "path": "src/solvers/imex_ark.jl",
+    "what": "step_u!(integrator, cache::IMEXARKCache): runs all stages and updates u in place"
+   }
+  ],
+  "choices": [
+   {
+    "cite": "src/solvers/explicit_tableaus.jl:66",
+    "value": "ExplicitAlgorithm(RK4()) -> IMEXAlgorithm{Unconstrained} stepped by step_u!(integrator, ::IMEXARKCache); scheme string RK4 maps to struct RK4",
+    "what": "resolution",
+    "why_not_forced": "ExplicitAlgorithm also accepts SSP22Heuns, SSP33ShuOsher or a raw ExplicitTableau (explicit_tableaus.jl:58); SSPRK names would route to the IMEXSSPRKCache step (imex_ssprk.jl:95). The scheme string names RK4, whose default constraint is Unconstrained."
+   },
+   {
+    "cite": "src/solvers/explicit_tableaus.jl:122",
+    "value": "Float64",
+    "what": "coefficient type",
+    "why_not_forced": "ExplicitTableau(::RK4) writes decimal-division literals (1/2, 1/6, 1/3) that are Float64; ExplicitAlgorithm sets cast_tableau_to_state_eltype = false so the tableau is never cast to eltype(u0)."
+   },
+   {
+    "cite": "src/solvers/imex_ark.jl:90",
+    "value": "(1,)",
+    "what": "state shape",
+    "why_not_forced": "The integrator updates u in place with broadcasting, so a mutable array is needed; a length-1 vector is the smallest."
+   },
+   {
+    "cite": "src/integrators.jl:426",
+    "value": "tspan = (t, t + 2h), dtchangeable = false",
+    "what": "end time and dt control",
+    "why_not_forced": "Any end time beyond t + h works; with dtchangeable = false __step! uses dt = _dt = h without clipping."
+   },
+   {
+    "cite": "src/functions.jl:135",
+    "value": "ClimaODEFunction(; T_exp!) with T_exp!(du,u,p,t) = (du .= f(t,u)); no T_imp!, no limiter, other hooks default no-ops",
+    "what": "ODE function form",
+    "why_not_forced": "The whole right-hand side is passed as the explicit tendency; with T_imp! = nothing the implicit tableau side is unused."
+   },
+   {
+    "cite": "src/integrators.jl:189",
+    "value": "p = nothing, save = false",
+    "what": "parameters and saving",
+    "why_not_forced": "p is only forwarded to T_exp!; saving is not needed for one step."
+   }
+  ],
+  "contract": "state",
+  "function": "ExplicitAlgorithm",
+  "language": "julia",
+  "no_adapter_reason": null,
+  "notes": "One call of CTS.step!(integrator) executes one __step!, which calls step_u! once; the new state is integrator.u (a copy of y passed as u0, updated in place).",
+  "reason": null,
+  "schema": "adapters_r5/resolution v1",
+  "status": "RESOLVED",
+  "step_site": {
+   "line": 69,
+   "path": "src/solvers/imex_ark.jl"
+  }
+ },
+ "schema": "adapters_r5/output v1"
+}
