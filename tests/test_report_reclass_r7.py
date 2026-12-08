@@ -1,5 +1,7 @@
 """Round 7 report plumbing for PREREG_R7.md (benchmark/claims_r7/report_reclass_r7.py), on synthetic input only:
 no writer output exists yet, so no real round 7 number is produced here."""
+import hashlib
+import json
 import os
 import sys
 
@@ -7,8 +9,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "benchmark", "claims_r7"))
 
 import report_reclass_r7 as P  # noqa: E402
+import link_chain_r7 as L  # noqa: E402
 import rhs_r7 as R  # noqa: E402
 
+SAME_OP = "same operator means same file, same function name and overlapping line span"
+TRIXI = [f"trixi-framework/Trixi.jl#{i}" for i in range(3)]
 LIMIT = "two blind sessions of the same model; errors may be correlated; agreement is weaker than independent review"
 TRIXI2 = "trixi-framework/Trixi.jl#2"
 XC = [f"mberto79/XCALibre.jl#{i}" for i in range(3, 10)]
@@ -33,7 +38,7 @@ def rows(moved):
 
 
 def test_rule_constants_agree():
-    assert P.MOVED_RHS == R.MOVED and P.LIMITATION == LIMIT
+    assert P.MOVED_RHS == R.MOVED and P.LIMITATION == LIMIT and P.SAME_OPERATOR == SAME_OP
     assert P.EXPECTED == {TRIXI2, *XC}
 
 
@@ -72,14 +77,14 @@ def test_nothing_moved_differs_too():
     assert rep["denominators"]["after_entry"] == 23 and rep["moved"] == []
     md = P.render_md(rep)
     assert "Moved but not expected: none." in md
-    assert "OUT OF DOMAIN, no injectable right-hand side: 0 (" + LIMIT + ")." in md
+    assert "OUT OF DOMAIN, no injectable right-hand side: 0 (" + LIMIT + "; " + SAME_OP + ")." in md
 
 
 def test_limitation_line_is_next_to_the_rhs_count_always():
     for moved in (set(), {XC[0]}, set(XC)):
         md = P.render_md(P.build(PRE, us(TRIXI2), rows(moved)))
         line = next(x for x in md.splitlines() if x.startswith("OUT OF DOMAIN, no injectable right-hand side:"))
-        assert line.startswith(f"OUT OF DOMAIN, no injectable right-hand side: {len(moved)} ({LIMIT})")
+        assert line.startswith(f"OUT OF DOMAIN, no injectable right-hand side: {len(moved)} ({LIMIT}; ")
 
 
 def test_claims_outside_the_population_are_not_moved():
@@ -91,3 +96,58 @@ def test_claims_outside_the_population_are_not_moved():
 def test_baseline_has_23_and_contains_the_expected_set():
     ids = P.baseline_ids()
     assert len(ids) == 23 and P.EXPECTED <= set(ids)
+
+
+def test_limitations_line_states_the_same_operator_definition():
+    for moved in (set(), set(XC)):
+        md = P.render_md(P.build(PRE, us(TRIXI2), rows(moved)))
+        line = next(x for x in md.splitlines() if x.startswith("OUT OF DOMAIN, no injectable right-hand side:"))
+        assert line.startswith(f"OUT OF DOMAIN, no injectable right-hand side: {len(moved)} ({LIMIT}; {SAME_OP})")
+    # the rule the line describes is the rule rhs_r7 applies
+    a = {"path": "src/s.jl", "line": 100, "line_end": 120, "function": "op!"}
+    known = ["src/s.jl", "src/t.jl"]
+    assert R.same_operator(a, dict(a, line=110, line_end=None), known)
+    assert not R.same_operator(a, dict(a, path="src/t.jl"), known)          # another file
+    assert not R.same_operator(a, dict(a, function="other!"), known)        # another name
+    assert not R.same_operator(a, dict(a, line=121, line_end=130), known)   # disjoint span
+
+
+def test_record_agrees_with_the_hand_check_of_section_4_3():
+    # read from the record, not asserted: the three Trixi.jl claims classified by link_chain_r7 on LINK_CHAIN_R7.json
+    got = L.classify_all(L.load())
+    assert {c: got[c]["class"] == L.UNDER_SPECIFIED for c in TRIXI} == {TRIXI[0]: False, TRIXI[1]: False,
+                                                                       TRIXI[2]: True}
+    assert P.HAND_CHECK_4_3 == {TRIXI[0]: False, TRIXI[1]: False, TRIXI[2]: True}
+    with open(P.LINK_CHAIN, "rb") as fh:
+        sha = hashlib.sha256(fh.read()).hexdigest()
+    lc = P.link_chain_provenance()
+    assert lc["agrees"] and lc["as_built"] and lc["sha256"] == sha == P.LINK_CHAIN_SHA256
+    assert all(v["in_record"] and v["record"] == v["hand"] for v in lc["hand_check"].values())
+
+
+def test_link_chain_line_is_next_to_the_under_specified_line():
+    md = P.render_md(P.build(PRE, us(TRIXI2), rows(set(XC))))
+    lines = md.splitlines()
+    i = next(k for k, x in enumerate(lines) if x.startswith("UNDER-SPECIFIED: "))
+    assert lines[i + 1] == (
+        "The link-chain record benchmark/claims_r7/LINK_CHAIN_R7.json was built on 2026-12-08, after the expected "
+        "answer was known, by the commit whose subject starts \"R7 UNDER-SPECIFIED rule (PREREG_R7.md item 1), "
+        f"decided from the link-chain record only\"; record sha256 {P.LINK_CHAIN_SHA256}. It agrees with the hand "
+        "check in benchmark/claims_r6/DESIGN_FAMILY_CLAIMS.md section 4.3 on all three Trixi.jl claims (#0 and #1 "
+        "not UNDER-SPECIFIED, #2 UNDER-SPECIFIED).")
+
+
+def test_link_chain_line_reports_a_changed_record(tmp_path):
+    # a record where #0 gets no docs-named member (so it would be UNDER-SPECIFIED): the line must say it disagrees
+    doc = L.load()
+    for r in doc["records"]:
+        if r["claim"] == TRIXI[0]:
+            r["docs_named_members"] = []
+            r["reachable_examples"] = []
+    path = tmp_path / "LINK_CHAIN_R7.json"
+    path.write_text(json.dumps(doc))
+    lc = P.link_chain_provenance(str(path))
+    assert not lc["agrees"] and not lc["as_built"]
+    line = P._link_chain_line(lc)
+    assert "which is NOT the record as built" in line
+    assert "It DISAGREES with the hand check" in line and "#0: record UNDER-SPECIFIED" in line
