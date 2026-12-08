@@ -1,0 +1,83 @@
+{
+ "all_identical": true,
+ "environments": [
+  {
+   "differences": [],
+   "done_marker": true,
+   "env": "h3/jl/CliMA__ClimaTimeSteppers.jl",
+   "failed_marker": false,
+   "identical": true,
+   "kind": "julia",
+   "lockfile": "benchmark/stepmap/out/harvest_env/logs/CliMA__ClimaTimeSteppers.jl.Manifest.toml",
+   "packages": 71
+  },
+  {
+   "differences": [],
+   "done_marker": true,
+   "env": "venv-py",
+   "failed_marker": false,
+   "identical": true,
+   "kind": "python",
+   "lockfile": "no committed freeze: env.sh PY_PACKAGES + benchmark/stepmap/out/harvest_env/logs/gimli-org__pyGIMLi.freeze.txt",
+   "packages": 15
+  },
+  {
+   "differences": [],
+   "done_marker": true,
+   "env": "h3/py/gimli-org__pyGIMLi",
+   "failed_marker": false,
+   "identical": true,
+   "kind": "python",
+   "lockfile": "benchmark/stepmap/out/harvest_env/logs/gimli-org__pyGIMLi.freeze.txt",
+   "packages": 13
+  },
+  {
+   "differences": [],
+   "done_marker": true,
+   "env": "h3/py/idaholab__moose",
+   "failed_marker": false,
+   "identical": true,
+   "kind": "python",
+   "lockfile": "benchmark/stepmap/out/harvest_env/logs/idaholab__moose.freeze.txt",
+   "packages": 20
+  }
+ ],
+ "gate": {
+  "at": "2026-12-08T16:09:51Z",
+  "differences": [],
+  "items": 195,
+  "ok": true,
+  "run_r6_py_sha256": "d3f3f5c310c0c114cba29e64a705e36518e763ebbac3631b0bc94c63858f3ef0",
+  "verdict_changes": 0
+ },
+ "julia": {
+  "bin_julia_sha256": "43613f711868069fa3603cdef76d4f9c235a9f5dfe7ffd3156793d9993c7e506",
+  "binary": "/tmp/w0708/julia/bin/julia",
+  "tarball_ok": true,
+  "tarball_sha256": "cf1658f13b91facccd57d41464d7125a0e48a1d24f49062d71532d04d4ec4130",
+  "tarball_sha256_pinned": "cf1658f13b91facccd57d41464d7125a0e48a1d24f49062d71532d04d4ec4130",
+  "version": "julia version 1.13.4"
+ },
+ "location": {
+  "is_symlink": true,
+  "note": "the real path is outside /tmp and outside every worktree; it is not written here",
+  "real_outside_tmp": true,
+  "real_path_sha256": "eeb3de1aa1e4f3cb3bf861313dfbf8cd77d7a4deff58c3b66ad361fa1f21c932",
+  "symlink": "/tmp/w0708"
+ },
+ "python": {
+  "h3/py/gimli-org__pyGIMLi": {
+   "base_executable_sha256": "eaaa308032c4aa063df5880c4c293cd458b4629d503fbc2c03ec163d71f7f790",
+   "version": "3.12.15"
+  },
+  "h3/py/idaholab__moose": {
+   "base_executable_sha256": "eaaa308032c4aa063df5880c4c293cd458b4629d503fbc2c03ec163d71f7f790",
+   "version": "3.12.15"
+  },
+  "venv-py": {
+   "base_executable_sha256": "eaaa308032c4aa063df5880c4c293cd458b4629d503fbc2c03ec163d71f7f790",
+   "version": "3.12.15"
+  }
+ },
+ "what": "round 6 rebuild of the probe environment /tmp/w0708 (benchmark/claims_r6/rebuild_env_r6.sh) compared with the committed round 3 lockfiles"
+}

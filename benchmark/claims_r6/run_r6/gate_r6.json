@@ -1,0 +1,11 @@
+{
+ "at": "2026-12-08T16:09:51Z",
+ "differences": [],
+ "harvest_py_sha256": "5eb06a33e63e2633d65a52b432c72a5a5c2f2fe199a7a8ba81450e5cdecf6406",
+ "items": 195,
+ "ok": true,
+ "run_r5_py_sha256": "133c425723686b0bc68f3368600ac0e761fd5e3e9bd3de666abdf6fd5efa929c",
+ "run_r6_py_sha256": "d3f3f5c310c0c114cba29e64a705e36518e763ebbac3631b0bc94c63858f3ef0",
+ "verdict_changes": 0,
+ "what": "round 5's 13.5 soundness gate (run_r5.gate) in the round 6 RUN, before any round 6 probe"
+}
