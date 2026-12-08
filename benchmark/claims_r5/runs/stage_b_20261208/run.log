@@ -1,0 +1,45 @@
+start 2026-12-08T06:53:19Z {'run_r5.py': '133c425723686b0bc68f3368600ac0e761fd5e3e9bd3de666abdf6fd5efa929c', 'report_r5.py': '7cdf302de8651619d81724c0ec8945d836e9ac80425576f32f5c0444df64475b', 'verdict_r5.py': 'def2b34cf775a8328dcb59e65046cd5cb3ad1763680fb5527a05b38cb7c054e4', 'manifest': '547acad912af25a20793a5e19c3cea2d04b87e86e5b99048ff6fa59832772b39'} pins ok (178 rows); 0 keys already done
+key CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955 NOT REACHED (resolution) 2026-12-08T06:53:19Z
+key CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315 READY 2026-12-08T06:53:19Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-08T06:53:19Z
+  exit 0 2026-12-08T06:53:32Z
+  -> UNKNOWN adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64) 2026-12-08T06:53:32Z
+key CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0 READY 2026-12-08T06:53:32Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-08T06:53:32Z
+  exit 0 2026-12-08T06:53:38Z
+  -> UNKNOWN adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64) 2026-12-08T06:53:38Z
+key CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030 READY 2026-12-08T06:53:38Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-08T06:53:38Z
+  exit 0 2026-12-08T06:53:44Z
+  -> UNKNOWN adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64) 2026-12-08T06:53:44Z
+key CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70 READY 2026-12-08T06:53:44Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-08T06:53:44Z
+  exit 0 2026-12-08T06:53:54Z
+  -> ACCEPTED  2026-12-08T06:53:55Z
+key CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad READY 2026-12-08T06:53:55Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-08T06:53:55Z
+  exit 0 2026-12-08T06:54:05Z
+  -> ACCEPTED  2026-12-08T06:54:05Z
+key CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883 READY 2026-12-08T06:54:05Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-08T06:54:05Z
+  exit 0 2026-12-08T06:54:15Z
+  -> ACCEPTED  2026-12-08T06:54:15Z
+key GeoscienceAustralia__anuga_core__DE1__cc802437b6 NO ADAPTER: compiled 2026-12-08T06:54:15Z
+key GeoscienceAustralia__anuga_core__DE2__58e96ecda0 NO ADAPTER: compiled 2026-12-08T06:54:15Z
+key GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841 NO ADAPTER: compiled 2026-12-08T06:54:15Z
+key GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102 NO ADAPTER: compiled 2026-12-08T06:54:15Z
+key idaholab__moose__ActuallyExplicitEuler__2a011ed080 NO ADAPTER: compiled 2026-12-08T06:54:15Z
+key idaholab__moose__ExplicitEuler__03bbe10ff4 NO ADAPTER: compiled 2026-12-08T06:54:16Z
+key idaholab__moose__ExplicitMidpoint__a9763168da NO ADAPTER: compiled 2026-12-08T06:54:16Z
+key idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3 NOT REACHED (resolution) 2026-12-08T06:54:16Z
+key idaholab__moose__ExplicitTVDRK2__c2fa28ebec NO ADAPTER: compiled 2026-12-08T06:54:16Z
+key idaholab__moose__Heun__e20840b164 NO ADAPTER: compiled 2026-12-08T06:54:16Z
+key idaholab__moose__Ralston__10e38ebe0f NO ADAPTER: compiled 2026-12-08T06:54:16Z
+key mberto79__XCALibre.jl__RK2__53e3562b01 NOT REACHED (resolution) 2026-12-08T06:54:16Z
+key mberto79__XCALibre.jl__RK3__683fa16633 NOT REACHED (resolution) 2026-12-08T06:54:16Z
+key mberto79__XCALibre.jl__RK4__2b0758db70 NOT REACHED (resolution) 2026-12-08T06:54:16Z
+key mberto79__XCALibre.jl__RK5__5e8d0c43b8 NOT REACHED (resolution) 2026-12-08T06:54:16Z
+key trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f NOT REACHED (resolution) 2026-12-08T06:54:16Z
+key trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7 NOT REACHED (resolution) 2026-12-08T06:54:16Z
+key trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e NOT REACHED (resolution) 2026-12-08T06:54:16Z
+run done 2026-12-08T06:54:16Z (25 keys); pins after the last map: ok

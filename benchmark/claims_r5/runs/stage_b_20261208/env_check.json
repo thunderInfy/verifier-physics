@@ -1,0 +1,26 @@
+{
+ "at": "2026-12-08T06:53:14Z",
+ "counts": {
+  "FAILED": 0,
+  "OK": 4
+ },
+ "repositories": {
+  "CliMA/ClimaTimeSteppers.jl": {
+   "reason": null,
+   "status": "OK"
+  },
+  "gimli-org/pyGIMLi": {
+   "reason": null,
+   "status": "OK"
+  },
+  "idaholab/moose": {
+   "reason": null,
+   "status": "OK"
+  },
+  "trixi-framework/Trixi.jl": {
+   "reason": null,
+   "status": "OK"
+  }
+ },
+ "what": "round 5 environment check (benchmark/adapters_r5/smoke.py env_check; the round-4 installs at /tmp/w0708/h3)"
+}

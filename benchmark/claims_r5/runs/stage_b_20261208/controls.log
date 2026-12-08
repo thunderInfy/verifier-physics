@@ -1,0 +1,40 @@
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-08T06:54:26Z
+  exit 0 2026-12-08T06:54:28Z
+  $ python -I run_layer2.py pygimli.py (timeout 300s) 2026-12-08T06:54:28Z
+  exit 0 2026-12-08T06:54:29Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-08T06:54:29Z
+  exit 0 2026-12-08T06:54:35Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-08T06:54:35Z
+  exit 0 2026-12-08T06:54:41Z
+  $ julia --startup-file=no CliMA__ClimaTimeSteppers.jl run_probe.jl (timeout 600s) 2026-12-08T06:54:41Z
+  exit 0 2026-12-08T06:54:47Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-08T06:54:47Z
+  exit 0 2026-12-08T06:55:36Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-08T06:55:36Z
+  exit 0 2026-12-08T06:55:50Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-08T06:55:50Z
+  exit 0 2026-12-08T06:56:03Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-08T06:56:03Z
+  exit 0 2026-12-08T06:56:16Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-08T06:56:16Z
+  exit 0 2026-12-08T06:56:29Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-08T06:56:29Z
+  exit 0 2026-12-08T06:56:42Z
+  $ julia --startup-file=no trixi-framework__Trixi.jl run_probe.jl (timeout 600s) 2026-12-08T06:56:42Z
+  exit 0 2026-12-08T06:56:56Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-08T06:56:56Z
+  exit 0 2026-12-08T06:56:57Z
+  $ python -I run_layer2.py moose.py (timeout 300s) 2026-12-08T06:56:57Z
+  exit 0 2026-12-08T06:56:57Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-08T06:56:57Z
+  exit 0 2026-12-08T06:56:58Z
+  $ python -I run_layer2.py moose.py (timeout 300s) 2026-12-08T06:56:58Z
+  exit 0 2026-12-08T06:56:58Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-08T06:56:58Z
+  exit 0 2026-12-08T06:56:58Z
+  $ python -I run_layer2.py moose.py (timeout 300s) 2026-12-08T06:56:58Z
+  exit 0 2026-12-08T06:56:59Z
+  $ python -I harvest.py trace-py-map (timeout 600s) 2026-12-08T06:56:59Z
+  exit 0 2026-12-08T06:56:59Z
+  $ python -I run_layer2.py pygimli.py (timeout 300s) 2026-12-08T06:56:59Z
+  exit 0 2026-12-08T06:57:00Z

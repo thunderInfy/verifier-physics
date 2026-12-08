@@ -1,0 +1,24 @@
+gate start 2026-12-08T06:52:22Z harvest.py sha256 5eb06a33e63e2633d65a52b432c72a5a5c2f2fe199a7a8ba81450e5cdecf6406
+=== python -I harvest.py start 2026-12-08T06:52:22Z
+=== exit 0 2026-12-08T06:52:23Z
+=== python -I harvest.py start 2026-12-08T06:52:23Z
+=== exit 0 2026-12-08T06:52:23Z
+=== python -I harvest.py start 2026-12-08T06:52:23Z
+SSPRK11: 0.684247900000000
+SSPRK22: 0.735714729975969
+SSPRK33: 0.731361247829440
+=== exit 0 2026-12-08T06:52:23Z
+=== python -I mutate.py start 2026-12-08T06:52:23Z
+=== exit 0 2026-12-08T06:52:25Z
+=== python -I harvest.py start 2026-12-08T06:52:25Z
+=== exit 0 2026-12-08T06:52:26Z
+=== julia --startup-file=no run_probe.jl start 2026-12-08T06:52:26Z
+=== exit 0 2026-12-08T06:52:44Z
+=== python -I mutate_jl.py start 2026-12-08T06:52:44Z
+=== exit 0 2026-12-08T06:52:45Z
+=== python -I run_mutants_jl.py start 2026-12-08T06:52:45Z
+60
+=== exit 0 2026-12-08T06:52:46Z
+=== julia --startup-file=no run_mutants.jl start 2026-12-08T06:52:46Z
+=== exit 0 2026-12-08T06:52:56Z
+gate traces done 2026-12-08T06:52:56Z
