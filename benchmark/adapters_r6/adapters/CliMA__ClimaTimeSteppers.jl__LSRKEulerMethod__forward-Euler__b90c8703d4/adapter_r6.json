@@ -1,0 +1,95 @@
+{
+ "adapter": {
+  "file": "adapter.jl",
+  "sha256": "71d0807817df580ac2a0cc97ad91cfc7c077ea8d08afeff07add3c5765cc0833",
+  "source": "# Round 6 adapter (Julia). Read CONTRACT.md first.\n#\n# Function string (FUNCTION.txt, verbatim): LSRKEulerMethod\n# Scheme string (SCHEME.txt, verbatim): forward Euler\n# Step site: src/src/solvers/lsrk.jl:56 (step_u!(int, cache::LowStorageRungeKutta2NIncCache); stage loop lines 60-66)\n# Call path:\n#   src/src/solvers/lsrk.jl:216  struct LSRKEulerMethod <: LowStorageRungeKutta2N\n#   src/src/solvers/lsrk.jl:217  tableau(::LSRKEulerMethod, RT): A=(0,), B=(1,), C=(0,)\n#   src/src/solvers/lsrk.jl:49   init_cache(prob, alg::LowStorageRungeKutta2N) -> LowStorageRungeKutta2NIncCache(tableau(alg, eltype(du)), du)\n#   src/src/integrators.jl:449   step_u!(integrator) -> step_u!(integrator, integrator.cache)\n#   src/src/solvers/lsrk.jl:56   step_u!(int, cache::LowStorageRungeKutta2NIncCache): f(du,u,p,t+C*dt,1,A); u .+= (dt*B) .* du\n# Non-forced choices: SHAPE (1,); COEF_TYPE Rational{BigInt}; end time t + 1000h; p = nothing;\n#   integrator built directly (no init) so the tableau is built in COEF_TYPE; dtchangeable = false.\n\nimport ClimaTimeSteppers as CTS\n\nconst CONTRACT = \"state\"\nconst SHAPE = (1,)\nconst COEF_TYPE = Rational{BigInt}\n\nfunction _construction_failed(e)\n    nameof(typeof(e)) === :BudgetHit && rethrow(e)\n    msg = first(split(sprint(showerror, e), '\\n'))\n    open(io -> println(io, msg), \"adapter_construction_errors.txt\", \"a\")\n    error(\"AdapterConstructionFailed: \" * msg)\nend\n\nfunction step(t, y, h, f)\n    integ = try\n        # Incrementing call form required by LowStorageRungeKutta2N (problems.jl:61-64):\n        # du .= α .* f(u,p,t) .+ β .* du.\n        f_inc = CTS.IncrementingODEFunction{true}(\n            (du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing),\n        )\n        u = copy(y)\n        t0, tf, dt = promote(t, t + 1000 * h, h)\n        prob = CTS.ODEProblem(f_inc, u, (t0, tf), nothing)\n        alg = CTS.LSRKEulerMethod()\n        # As init_cache (lsrk.jl:49-52), but the tableau in COEF_TYPE.\n        cache = CTS.LowStorageRungeKutta2NIncCache(CTS.tableau(alg, COEF_TYPE), zero(u))\n        tstops, saveat = CTS.tstops_and_saveat_queues(t0, tf, ())\n        sol = CTS.ODESolution(typeof(t0)[], typeof(u)[], prob, alg)\n        CTS.TimeStepperIntegrator(\n            alg, u, nothing, t0, dt, dt, false,\n            tstops, (), saveat, nothing, 0, -1,\n            CTS.CallbackSet(nothing), false, cache, sol, 1,\n        )\n    catch e\n        _construction_failed(e)\n    end\n    CTS.step_u!(integ, integ.cache)\n    return integ.u\nend\n"
+ },
+ "inputs_manifest_sha256": "b45ba6bfe9c5e4229c5d7e41b5b5ae781c15eb0a3b17b35312591bd8a0e9305d",
+ "resolution": {
+  "adapter_file": "adapter.jl",
+  "call_path": [
+   {
+    "line": 216,
+    "path": "src/solvers/lsrk.jl",
+    "what": "struct LSRKEulerMethod <: LowStorageRungeKutta2N"
+   },
+   {
+    "line": 217,
+    "path": "src/solvers/lsrk.jl",
+    "what": "tableau(::LSRKEulerMethod, RT) = LowStorageRungeKutta2NTableau((RT(0),), (RT(1),), (RT(0),))"
+   },
+   {
+    "line": 49,
+    "path": "src/solvers/lsrk.jl",
+    "what": "init_cache(prob, alg::LowStorageRungeKutta2N) builds LowStorageRungeKutta2NIncCache(tableau(alg, eltype(du)), zero(u0)); the adapter does the same with COEF_TYPE"
+   },
+   {
+    "line": 449,
+    "path": "src/integrators.jl",
+    "what": "step_u!(integrator) dispatches to step_u!(integrator, integrator.cache)"
+   },
+   {
+    "line": 56,
+    "path": "src/solvers/lsrk.jl",
+    "what": "step_u!(int, cache::LowStorageRungeKutta2NIncCache): per stage f(du,u,p,t+C*dt,1,A) (line 64) and u .+= (dt*B) .* du (line 65)"
+   }
+  ],
+  "choices": [
+   {
+    "cite": "src/solvers/lsrk.jl:216",
+    "value": "LSRKEulerMethod (scheme 'forward Euler' = the one-stage tableau of LSRKEulerMethod, lsrk.jl:217) stepped by step_u!(int, ::LowStorageRungeKutta2NIncCache) at src/solvers/lsrk.jl:56",
+    "what": "resolution",
+    "why_not_forced": "LSRKEulerMethod is a member of the LowStorageRungeKutta2N family (also LSRK54CarpenterKennedy, LSRK144NiegemannDiehlBusch); the function string names this member directly. Alternatives seen: the higher-level entries __step!/step!(integrator) (integrators.jl:417, :396) which wrap step_u! with dt clipping and callbacks, and init (integrators.jl), which builds the tableau in eltype(u0) and so is bypassed. ForwardEulerODEFunction (functions.jl:272) is an ODE-function call form, not a time-stepping algorithm."
+   },
+   {
+    "cite": "src/solvers/lsrk.jl:217",
+    "value": "Rational{BigInt}",
+    "what": "coefficient type",
+    "why_not_forced": "The tableau is written as exact integers RT(0), RT(1); the contract says Rational{BigInt} for exact coefficients."
+   },
+   {
+    "cite": "src/solvers/lsrk.jl:65",
+    "value": "SHAPE = (1,)",
+    "what": "state shape",
+    "why_not_forced": "step_u! updates u in place by broadcasting (u .+= ...), so a scalar is not accepted; a length-1 vector is the smallest array."
+   },
+   {
+    "cite": "src/integrators.jl:131",
+    "value": "tspan = (t, t + 1000*h)",
+    "what": "end time",
+    "why_not_forced": "The problem needs a time span; step_u! does not read it, and it is far enough that no clipping could apply. dtchangeable = false as well."
+   },
+   {
+    "cite": "src/problems.jl:17",
+    "value": "nothing",
+    "what": "parameters p",
+    "why_not_forced": "p is only forwarded to f, which ignores it."
+   },
+   {
+    "cite": "src/integrators.jl:86",
+    "value": "TimeStepperIntegrator built directly with the code's own pieces (ODEProblem, LowStorageRungeKutta2NIncCache, tstops_and_saveat_queues, ODESolution, CallbackSet(nothing)) instead of init",
+    "what": "integrator construction",
+    "why_not_forced": "init calls init_cache, which builds the tableau in eltype(u0) (lsrk.jl:51); the contract requires coefficients in COEF_TYPE. Work array du = zero(u) as in init_cache (lsrk.jl:50)."
+   },
+   {
+    "cite": "src/problems.jl:77",
+    "value": "IncrementingODEFunction{true}((du,u,p,τ,α,β) -> du .= α .* f(τ,u) .+ β .* du)",
+    "what": "right-hand side wrapper",
+    "why_not_forced": "LowStorageRungeKutta2N requires the incrementing call form f(du,u,p,t,α,β) defined in problems.jl:61-64 as du .= α .* f(u,p,t) .+ β .* du; the wrapper implements exactly that calling convention."
+   }
+  ],
+  "contract": "state",
+  "function": "LSRKEulerMethod",
+  "language": "julia",
+  "no_adapter_reason": null,
+  "notes": "One call of step_u!(integ, cache) at lsrk.jl:56 runs the single stage of LSRKEulerMethod; the adapter returns integ.u (the new state, updated in place by the code). The incrementing wrapper's α/β combination is the calling convention the 2N family imposes on the right-hand side, not arithmetic added by the adapter.",
+  "reason": null,
+  "schema": "adapters_r5/resolution v1",
+  "status": "RESOLVED",
+  "step_site": {
+   "line": 56,
+   "path": "src/solvers/lsrk.jl"
+  }
+ },
+ "schema": "adapters_r5/output v1"
+}
