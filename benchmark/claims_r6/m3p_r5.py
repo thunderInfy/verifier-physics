@@ -50,39 +50,69 @@ class UnmappedCause(Exception):
     """A stage B record whose (status, verdict, cause) matches no row of CAUSE_TABLE, or more than one."""
 
 
+REJECTED, ABI = R.H.REJECTED, R.H.ABI
+OTHER = "other"                                           # harvest._probe_config's cause for a rejection off-repo
+PROBE_COVERAGE = "probe coverage"                         # harvest_r4.PROBE_COVERAGE
+
 # The closed table. One row per cause class: status of the stage B record; for READY records the result's verdict
-# and its cause, matched exactly ('exact') or by prefix ('prefix'), or required absent (None). `in_r5` says whether
-# the class occurs in the round 5 stage B records (checked by the script; a row marked True that occurs nowhere, or a
-# row marked False that occurs, stops it). Rows not seen in round 5 are fixed here so that round 6 reads them the
-# same way: the fixed statuses run_r5.outcome_of knows, and the harvest's 'crash' and 'timeout' (a probe that
-# started; kept on their own lines so they stay visible).
+# and its cause, matched exactly ('exact') or by prefix ('prefix'), or required absent (None); and for the two crash
+# rows, `calls`: whether the key's trace records a right-hand-side call in some pair (True), or there is no trace or
+# none of its pairs records one (False). `seen_in_r5` says whether the class occurs in the round 5 stage B records
+# (checked by the script; a row marked True that occurs nowhere, or a row marked False that occurs, stops it). Rows
+# not seen in round 5 are fixed here so that round 6 reads them the same way: every cause string the harvest code
+# that run_r5.probe_entry calls can write (benchmark/stepmap/harvest.py _timed_sb lines 466-484 and _probe_config
+# lines 520-576; benchmark/stepmap/harvest_r4.py probe_coverage lines 199-219; run_r5.probe_entry lines 445-470) and
+# the fixed statuses run_r5.outcome_of knows (lines 482-513). Where a cause does not say whether a step of the
+# repository's code was probed, the row says no: we prefer an undercount to a silent overcount.
 CAUSE_TABLE = (
-    {"id": "accepted", "status": READY, "verdict": ACCEPTED, "cause": None, "probe_ran": True, "in_r5": True,
+    {"id": "accepted", "status": READY, "verdict": ACCEPTED, "cause": None, "probe_ran": True, "seen_in_r5": True,
      "reason": "the probe ran on every (t, h) pair and the checker decided from its trace"},
+    {"id": "rejected", "status": READY, "verdict": REJECTED, "cause": None, "probe_ran": True, "seen_in_r5": False,
+     "reason": "harvest.py 549-552: the probe ran and stopped on a probe raise whose site is in repository code; the "
+               "checker says the claim is wrong"},
+    {"id": "inconclusive", "status": READY, "verdict": ABI, "cause": None, "probe_ran": True, "seen_in_r5": False,
+     "reason": "harvest.py 544-546, 556-564: the probe completed on every pair and the state reading is affine but "
+               "not consistent, so the checker cannot decide (verdict_r5 reports it INCONCLUSIVE); it ran"},
     {"id": "construction", "status": READY, "verdict": UNKNOWN, "cause": ("prefix", "adapter construction failed: "),
-     "probe_ran": False, "in_r5": True,
+     "probe_ran": False, "seen_in_r5": True,
      "reason": "the adapter's own building of the repository objects failed inside step, before the repository's "
                "step was called; the outcome says the adapter was built far enough to fail, not that a step was "
                "probed"},
-    {"id": "crash", "status": READY, "verdict": UNKNOWN, "cause": ("exact", "crash"), "probe_ran": True,
-     "in_r5": False,
-     "reason": "the probe run started and then crashed (non-zero exit, no output, or an UNKNOWN probe state): it ran"},
+    {"id": "crash after a call", "status": READY, "verdict": UNKNOWN, "cause": ("exact", "crash"), "calls": True,
+     "probe_ran": True, "seen_in_r5": False,
+     "reason": "harvest.py 484, 534-537, 547-548: the probe crashed (non-zero exit, no trace, or an UNKNOWN state "
+               "reading), and the trace records a right-hand-side call, so the repository's step was running"},
+    {"id": "crash before a call", "status": READY, "verdict": UNKNOWN, "cause": ("exact", "crash"), "calls": False,
+     "probe_ran": False, "seen_in_r5": False,
+     "reason": "the same causes, but no trace or no recorded right-hand-side call: nothing shows a step of the "
+               "repository's code ran (a crash inside it before its first call also lands here: an undercount)"},
     {"id": "timeout", "status": READY, "verdict": UNKNOWN, "cause": ("exact", "timeout"), "probe_ran": True,
-     "in_r5": False, "reason": "the probe run started and hit its time limit: it ran"},
+     "seen_in_r5": False, "reason": "harvest.py 477-483: the probe run started and hit its time limit: it ran"},
+    {"id": "other", "status": READY, "verdict": UNKNOWN, "cause": ("exact", OTHER), "probe_ran": False,
+     "seen_in_r5": False,
+     "reason": "harvest.py 553-555: a rejection whose raise site is not in repository code; the raise may be in the "
+               "adapter before any repository call or in a dependency the step called, so whether the step was "
+               "probed is ambiguous: no. Every such record is listed with its raw cause"},
+    {"id": "probe coverage", "status": READY, "verdict": UNKNOWN, "cause": ("exact", PROBE_COVERAGE),
+     "probe_ran": False, "seen_in_r5": False,
+     "reason": "harvest_r4.py 199-219: a Trixi.jl UNKNOWN whose cause or detail holds a MethodError on a probe type, "
+               "relabelled; it replaces any earlier cause, construction failures included (round 5's were such "
+               "MethodErrors), so whether the step was probed is ambiguous: no"},
     {"id": "env at run", "status": READY, "verdict": UNKNOWN, "cause": ("prefix", R.NOT_RUN_ENV + ": "),
-     "probe_ran": False, "in_r5": False,
+     "probe_ran": False, "seen_in_r5": False,
      "reason": "environment not OK at run time: run_r5.probe_entry records UNKNOWN and starts no probe"},
     {"id": "no fixed dt", "status": MF.NO_FIXED_DT, "verdict": None, "cause": None, "probe_ran": False,
-     "in_r5": False, "reason": "outcome_of: reached, UNKNOWN 'adapter: no fixed-dt entry'; no probe"},
+     "seen_in_r5": False, "reason": "outcome_of: reached, UNKNOWN 'adapter: no fixed-dt entry'; no probe"},
     {"id": "unknown adapter", "status": MF.UNKNOWN_ADAPTER, "verdict": None, "cause": None, "probe_ran": False,
-     "in_r5": False, "reason": "outcome_of: reached, UNKNOWN 'adapter: second smoke failure'; no probe"},
-    {"id": "not run env", "status": MF.NOT_RUN, "verdict": None, "cause": None, "probe_ran": False, "in_r5": False,
-     "reason": "outcome_of: reached, UNKNOWN 'NOT RUN (environment) (at smoke time)'; no probe"},
+     "seen_in_r5": False, "reason": "outcome_of: reached, UNKNOWN 'adapter: second smoke failure'; no probe"},
+    {"id": "not run env", "status": MF.NOT_RUN, "verdict": None, "cause": None, "probe_ran": False,
+     "seen_in_r5": False, "reason": "outcome_of: reached, UNKNOWN 'NOT RUN (environment) (at smoke time)'; no probe"},
     {"id": "not reached", "status": MF.NOT_REACHED, "verdict": None, "cause": None, "probe_ran": False,
-     "in_r5": True, "reason": "outcome_of: not reached (the writer found no step for the function string); no probe"},
+     "seen_in_r5": True,
+     "reason": "outcome_of: not reached (the writer found no step for the function string); no probe"},
     {"id": "not reached excluded", "status": MF.NOT_REACHED_EXCLUDED, "verdict": None, "cause": None,
-     "probe_ran": False, "in_r5": False, "reason": "outcome_of: not reached (excluded directory); no probe"},
-    {"id": "compiled", "status": MF.COMPILED, "verdict": None, "cause": None, "probe_ran": False, "in_r5": True,
+     "probe_ran": False, "seen_in_r5": False, "reason": "outcome_of: not reached (excluded directory); no probe"},
+    {"id": "compiled", "status": MF.COMPILED, "verdict": None, "cause": None, "probe_ran": False, "seen_in_r5": True,
      "reason": "outcome_of: OUT OF DOMAIN 'compiled'; no probe (not in the 23)"},
 )
 
@@ -105,30 +135,42 @@ def _cause_matches(spec, cause):
     return cause == text if how == "exact" else cause.startswith(text)
 
 
-def row_matches(row, rec):
+def has_call(facts):
+    """Does the trace (trace_facts) record a right-hand-side call in some pair? None if no facts were given."""
+    if facts is None:
+        return None
+    return bool(facts.get("trace")) and (facts.get("pairs_with_calls") or 0) > 0
+
+
+def row_matches(row, rec, facts=None):
     if rec.get("status") != row["status"]:
         return False
     if row["status"] != READY:
         return True
     res = rec.get("result") or {}
-    return res.get("verdict") == row["verdict"] and _cause_matches(row["cause"], res.get("cause"))
+    if not (res.get("verdict") == row["verdict"] and _cause_matches(row["cause"], res.get("cause"))):
+        return False
+    # a row that reads the trace matches nothing when the trace facts were not given
+    return "calls" not in row or (facts is not None and has_call(facts) == row["calls"])
 
 
-def classify(rec, table=CAUSE_TABLE):
-    """The one CAUSE_TABLE row a stage B record matches; UnmappedCause if none or several."""
-    hits = [r for r in table if row_matches(r, rec)]
+def classify(rec, table=CAUSE_TABLE, facts=None):
+    """The one CAUSE_TABLE row a stage B record matches (facts: trace_facts of its key, needed for 'crash');
+    UnmappedCause if none or several."""
+    hits = [r for r in table if row_matches(r, rec, facts)]
     if len(hits) != 1:
         res = rec.get("result") or {}
         raise UnmappedCause(f"{rec.get('key')}: status {rec.get('status')!r}, verdict {res.get('verdict')!r}, cause "
-                            f"{res.get('cause')!r} matches {len(hits)} rows of the cause table "
-                            f"({[r['id'] for r in hits]}); add a row by a dated preregistration entry")
+                            f"{res.get('cause')!r} (trace facts {'given' if facts is not None else 'not given'}) "
+                            f"matches {len(hits)} rows of the cause table ({[r['id'] for r in hits]}); add a row by a "
+                            "dated preregistration entry")
     return hits[0]
 
 
-def probe_ran_reached(rec, table=CAUSE_TABLE):
+def probe_ran_reached(rec, table=CAUSE_TABLE, facts=None):
     """(reached by outcome_of, cause row, probe-ran reached). A reached outcome on a row with probe_ran False is not
     probe-ran reached; a not-reached outcome on a row with probe_ran True stops (the table and outcome_of disagree)."""
-    row = classify(rec, table)
+    row = classify(rec, table, facts)
     o = R.outcome_of(rec)
     reached = bool(o.get("reached"))
     if row["probe_ran"] and not reached:
@@ -176,15 +218,37 @@ def trace_agrees(row_id, f):
 
 # ---------------------------------------------------------------- build
 
-def records_table(state, table=CAUSE_TABLE):
-    """Every stage B record through the table: {key: row id}; stops on an unmapped record or on an `in_r5` flag the
-    records contradict."""
-    got = {k: classify(rec, table)["id"] for k, rec in sorted(state["keys"].items())}
+def records_table(state, table=CAUSE_TABLE, facts=None, check_seen=True):
+    """Every stage B record through the table: {key: row id}; stops on an unmapped record or (check_seen) on a
+    `seen_in_r5` flag the records contradict. facts: {key: trace_facts} for the READY keys."""
+    facts = facts or {}
+    got = {k: classify(rec, table, facts.get(k))["id"] for k, rec in sorted(state["keys"].items())}
     seen = set(got.values())
-    bad = [r["id"] for r in table if r["in_r5"] != (r["id"] in seen)]
-    if bad:
-        raise SystemExit(f"cause table rows whose in_r5 flag the records contradict: {bad}")
+    bad = [r["id"] for r in table if r["seen_in_r5"] != (r["id"] in seen)]
+    if check_seen and bad:
+        raise SystemExit(f"cause table rows whose seen_in_r5 flag the records contradict: {bad}")
     return got
+
+
+def other_listing(keys, by_key, claims_of):
+    """Every record that maps to the catch-all row 'other', with its claims, key and RAW cause and detail. keys:
+    {key: stage B record}; by_key: {key: row id}; claims_of: {key: [claim, ...]} (claims of the population)."""
+    rows = []
+    for k in sorted(by_key):
+        if by_key[k] == "other":
+            res = keys[k].get("result") or {}
+            rows.append({"r5_key": k, "claims": sorted(claims_of.get(k, [])), "raw_cause": res.get("cause"),
+                         "detail": res.get("detail")})
+    return {"count": len(rows), "records": rows}
+
+
+def render_other(listing):
+    """The markdown lines of the 'other' listing: the count on its own line, then one line per record."""
+    out = [f"Records mapped to `other`: {listing['count']}"] + ([""] if listing["records"] else [])
+    for r in listing["records"]:
+        out.append(f"- claims {', '.join(r['claims']) or '(none of the population)'}; key `{r['r5_key']}`; raw cause "
+                   f"`{r['raw_cause']}`; detail: {_cell(r['detail'])}")
+    return out
 
 
 def population(baseline):
@@ -196,19 +260,16 @@ def population(baseline):
 
 def build(state, baseline, run=RUN):
     keys = state["keys"]
-    by_key = records_table(state)
-    traces = {}
-    for k in sorted(keys):
-        if keys[k]["status"] == READY:
-            f = trace_facts(run, k)
-            f["agrees"] = trace_agrees(by_key[k], f)
-            if not f["agrees"]:
-                raise SystemExit(f"{k}: the trace contradicts the cause table's reading ({by_key[k]})")
-            traces[k] = f
+    traces = {k: trace_facts(run, k) for k in sorted(keys) if keys[k]["status"] == READY}
+    by_key = records_table(state, facts=traces)
+    for k, f in traces.items():
+        f["agrees"] = trace_agrees(by_key[k], f)
+        if not f["agrees"]:
+            raise SystemExit(f"{k}: the trace contradicts the cause table's reading ({by_key[k]})")
     claims = []
     for ck, key, base_reached in population(baseline):
         rec = keys[key]
-        reached, row, pr = probe_ran_reached(rec)
+        reached, row, pr = probe_ran_reached(rec, facts=traces.get(key))
         if reached != base_reached:
             raise SystemExit(f"{ck}: outcome_of reached {reached}, REACH_BASELINE {base_reached}")
         res = rec.get("result") or {}
@@ -230,6 +291,8 @@ def build(state, baseline, run=RUN):
             "claims": [c["claim"] for c in rr if not c["probe_ran_reached"]],
             "r5_keys": sorted({c["r5_key"] for c in rr if not c["probe_ran_reached"]})},
         "claims": claims,
+        "other": other_listing(keys, by_key, {c["r5_key"]: [x["claim"] for x in claims if x["r5_key"] == c["r5_key"]]
+                                              for c in claims}),
         "records": by_key,
         "traces": traces,
         "inputs": {_rel(p): _sha(p) for p in sorted([STATE, BASELINE, os.path.join(R5, "run_r5.py")]
@@ -295,13 +358,21 @@ def render_md(doc, json_sha):
             "yes" if c["probe_ran"] else "no", "yes" if c["probe_ran_reached"] else "no")) + " |")
     out += ["", NOTES.rstrip()]
     out += ["", "## The closed cause table", "",
-            "A record matching no row (or several) stops the script. `in round 5` is checked against the records.", "",
-            "| row | status | verdict | cause | probe ran | in round 5 | reason |", "|---|---|---|---|---|---|---|"]
+            "A record matching no row (or several) stops the script. `seen in round 5` is checked against the "
+            "records. `trace call` is read from the key's trace (some pair records a right-hand-side call) and is used "
+            "only by the crash rows.", "",
+            "| row | status | verdict | cause | trace call | probe ran | seen in round 5 | reason |",
+            "|---|---|---|---|---|---|---|---|"]
     for t in doc["cause_table"]:
         cause = f"{t['cause'][0]} `{t['cause'][1]}`" if t["cause"] else ("none" if t["status"] == READY else "-")
+        calls = "-" if "calls" not in t else ("yes" if t["calls"] else "no")
         out.append("| " + " | ".join(_cell(v) for v in (
-            t["id"], t["status"], t["verdict"] or "-", cause, "yes" if t["probe_ran"] else "no",
-            "yes" if t["in_r5"] else "no", t["reason"])) + " |")
+            t["id"], t["status"], t["verdict"] or "-", cause, calls, "yes" if t["probe_ran"] else "no",
+            "yes" if t["seen_in_r5"] else "no", t["reason"])) + " |")
+    out += ["", "## The catch-all row `other`", "",
+            "Every record that maps to `other`, by claim, key and raw cause. A non-zero count must be reviewed, and "
+            "each such cause given its own row by a dated preregistration entry, before the next round starts.", ""]
+    out += render_other(doc["other"])
     out += ["", f"## Every stage B record ({len(doc['records'])} keys) by cause row", ""]
     by = {}
     for k, v in doc["records"].items():
@@ -332,3 +403,4 @@ if __name__ == "__main__":
     d = write(sys.argv[1] if len(sys.argv) > 1 else HERE)
     print("\n".join(lines_by_claim(d)))
     print(f"M3p (round 5) = {d['m3p']['k']} of {d['m3p']['n']}")
+    print("\n".join(render_other(d["other"])))

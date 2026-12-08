@@ -3,11 +3,29 @@
   {
    "cause": null,
    "id": "accepted",
-   "in_r5": true,
    "probe_ran": true,
    "reason": "the probe ran on every (t, h) pair and the checker decided from its trace",
+   "seen_in_r5": true,
    "status": "READY",
    "verdict": "ACCEPTED"
+  },
+  {
+   "cause": null,
+   "id": "rejected",
+   "probe_ran": true,
+   "reason": "harvest.py 549-552: the probe ran and stopped on a probe raise whose site is in repository code; the checker says the claim is wrong",
+   "seen_in_r5": false,
+   "status": "READY",
+   "verdict": "REJECTED"
+  },
+  {
+   "cause": null,
+   "id": "inconclusive",
+   "probe_ran": true,
+   "reason": "harvest.py 544-546, 556-564: the probe completed on every pair and the state reading is affine but not consistent, so the checker cannot decide (verdict_r5 reports it INCONCLUSIVE); it ran",
+   "seen_in_r5": false,
+   "status": "READY",
+   "verdict": "AFFINE-BUT-INCONSISTENT"
   },
   {
    "cause": [
@@ -15,21 +33,35 @@
     "adapter construction failed: "
    ],
    "id": "construction",
-   "in_r5": true,
    "probe_ran": false,
    "reason": "the adapter's own building of the repository objects failed inside step, before the repository's step was called; the outcome says the adapter was built far enough to fail, not that a step was probed",
+   "seen_in_r5": true,
    "status": "READY",
    "verdict": "UNKNOWN"
   },
   {
+   "calls": true,
    "cause": [
     "exact",
     "crash"
    ],
-   "id": "crash",
-   "in_r5": false,
+   "id": "crash after a call",
    "probe_ran": true,
-   "reason": "the probe run started and then crashed (non-zero exit, no output, or an UNKNOWN probe state): it ran",
+   "reason": "harvest.py 484, 534-537, 547-548: the probe crashed (non-zero exit, no trace, or an UNKNOWN state reading), and the trace records a right-hand-side call, so the repository's step was running",
+   "seen_in_r5": false,
+   "status": "READY",
+   "verdict": "UNKNOWN"
+  },
+  {
+   "calls": false,
+   "cause": [
+    "exact",
+    "crash"
+   ],
+   "id": "crash before a call",
+   "probe_ran": false,
+   "reason": "the same causes, but no trace or no recorded right-hand-side call: nothing shows a step of the repository's code ran (a crash inside it before its first call also lands here: an undercount)",
+   "seen_in_r5": false,
    "status": "READY",
    "verdict": "UNKNOWN"
   },
@@ -39,9 +71,33 @@
     "timeout"
    ],
    "id": "timeout",
-   "in_r5": false,
    "probe_ran": true,
-   "reason": "the probe run started and hit its time limit: it ran",
+   "reason": "harvest.py 477-483: the probe run started and hit its time limit: it ran",
+   "seen_in_r5": false,
+   "status": "READY",
+   "verdict": "UNKNOWN"
+  },
+  {
+   "cause": [
+    "exact",
+    "other"
+   ],
+   "id": "other",
+   "probe_ran": false,
+   "reason": "harvest.py 553-555: a rejection whose raise site is not in repository code; the raise may be in the adapter before any repository call or in a dependency the step called, so whether the step was probed is ambiguous: no. Every such record is listed with its raw cause",
+   "seen_in_r5": false,
+   "status": "READY",
+   "verdict": "UNKNOWN"
+  },
+  {
+   "cause": [
+    "exact",
+    "probe coverage"
+   ],
+   "id": "probe coverage",
+   "probe_ran": false,
+   "reason": "harvest_r4.py 199-219: a Trixi.jl UNKNOWN whose cause or detail holds a MethodError on a probe type, relabelled; it replaces any earlier cause, construction failures included (round 5's were such MethodErrors), so whether the step was probed is ambiguous: no",
+   "seen_in_r5": false,
    "status": "READY",
    "verdict": "UNKNOWN"
   },
@@ -51,63 +107,63 @@
     "NOT RUN (environment): "
    ],
    "id": "env at run",
-   "in_r5": false,
    "probe_ran": false,
    "reason": "environment not OK at run time: run_r5.probe_entry records UNKNOWN and starts no probe",
+   "seen_in_r5": false,
    "status": "READY",
    "verdict": "UNKNOWN"
   },
   {
    "cause": null,
    "id": "no fixed dt",
-   "in_r5": false,
    "probe_ran": false,
    "reason": "outcome_of: reached, UNKNOWN 'adapter: no fixed-dt entry'; no probe",
+   "seen_in_r5": false,
    "status": "UNKNOWN (adapter): no fixed-dt entry",
    "verdict": null
   },
   {
    "cause": null,
    "id": "unknown adapter",
-   "in_r5": false,
    "probe_ran": false,
    "reason": "outcome_of: reached, UNKNOWN 'adapter: second smoke failure'; no probe",
+   "seen_in_r5": false,
    "status": "UNKNOWN (adapter)",
    "verdict": null
   },
   {
    "cause": null,
    "id": "not run env",
-   "in_r5": false,
    "probe_ran": false,
    "reason": "outcome_of: reached, UNKNOWN 'NOT RUN (environment) (at smoke time)'; no probe",
+   "seen_in_r5": false,
    "status": "NOT RUN (environment)",
    "verdict": null
   },
   {
    "cause": null,
    "id": "not reached",
-   "in_r5": true,
    "probe_ran": false,
    "reason": "outcome_of: not reached (the writer found no step for the function string); no probe",
+   "seen_in_r5": true,
    "status": "NOT REACHED (resolution)",
    "verdict": null
   },
   {
    "cause": null,
    "id": "not reached excluded",
-   "in_r5": false,
    "probe_ran": false,
    "reason": "outcome_of: not reached (excluded directory); no probe",
+   "seen_in_r5": false,
    "status": "NOT REACHED (excluded_dir)",
    "verdict": null
   },
   {
    "cause": null,
    "id": "compiled",
-   "in_r5": true,
    "probe_ran": false,
    "reason": "outcome_of: OUT OF DOMAIN 'compiled'; no probe (not in the 23)",
+   "seen_in_r5": true,
    "status": "NO ADAPTER: compiled",
    "verdict": null
   }
@@ -387,6 +443,10 @@
   "k": 3,
   "n": 23,
   "r5_keys": 3
+ },
+ "other": {
+  "count": 0,
+  "records": []
  },
  "reached_not_probe_ran": {
   "claims": [

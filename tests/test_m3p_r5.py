@@ -38,65 +38,106 @@ def _status(st):
     return {"key": "o__r__F__0", "repo": "o/r", "status": st, "default_config": False}
 
 
-# (record, expected row, reached by outcome_of, probe-ran reached)
+CALLED = {"trace": True, "pairs": 3, "pairs_with_calls": 1}       # trace facts: a right-hand-side call recorded
+NO_CALL = {"trace": True, "pairs": 1, "pairs_with_calls": 0}      # a trace, no recorded call
+NO_TRACE = {"trace": False}                                       # the probe process left no trace
+
+# (record, trace facts, expected row, reached by outcome_of, probe-ran reached)
 CASES = [
-    (_ready("ACCEPTED"), "accepted", True, True),
-    (_ready("UNKNOWN", "adapter construction failed: AdapterConstructionFailed: MethodError: x"), "construction",
+    (_ready("ACCEPTED"), None, "accepted", True, True),
+    # the probe ran and the checker says the claim is wrong (not seen in round 5)
+    (_ready("REJECTED", **{"class": "branch on opaque value", "site": "src/x.jl:3"}), None, "rejected", True, True),
+    # the probe completed and was inconclusive: AFFINE-BUT-INCONSISTENT, no cause (not seen in round 5)
+    (_ready("AFFINE-BUT-INCONSISTENT", flag=None), None, "inconclusive", True, True),
+    (_ready("UNKNOWN", "adapter construction failed: AdapterConstructionFailed: MethodError: x"), None, "construction",
      True, False),
-    (_ready("UNKNOWN", "crash", detail="segfault"), "crash", True, True),
-    (_ready("UNKNOWN", "timeout"), "timeout", True, True),
-    (_ready("UNKNOWN", "NOT RUN (environment): no venv"), "env at run", True, False),
-    (_status(MF.NO_FIXED_DT), "no fixed dt", True, False),
-    (_status(MF.UNKNOWN_ADAPTER), "unknown adapter", True, False),
-    (_status(MF.NOT_RUN), "not run env", True, False),
-    (_status(MF.NOT_REACHED), "not reached", False, False),
-    (_status(MF.NOT_REACHED_EXCLUDED), "not reached excluded", False, False),
-    (_status(MF.COMPILED), "compiled", False, False),
+    (_ready("UNKNOWN", "crash", detail="analyse: pair error"), CALLED, "crash after a call", True, True),
+    (_ready("UNKNOWN", "crash", detail="segfault"), NO_CALL, "crash before a call", True, False),
+    (_ready("UNKNOWN", "crash", detail="exit 1"), NO_TRACE, "crash before a call", True, False),
+    (_ready("UNKNOWN", "timeout"), None, "timeout", True, True),
+    (_ready("UNKNOWN", "other", detail="rejection (x) without a raise site in repository code: None"), None, "other",
+     True, False),
+    (_ready("UNKNOWN", "probe coverage", probe_cause="crash"), None, "probe coverage", True, False),
+    (_ready("UNKNOWN", "NOT RUN (environment): no venv"), None, "env at run", True, False),
+    (_status(MF.NO_FIXED_DT), None, "no fixed dt", True, False),
+    (_status(MF.UNKNOWN_ADAPTER), None, "unknown adapter", True, False),
+    (_status(MF.NOT_RUN), None, "not run env", True, False),
+    (_status(MF.NOT_REACHED), None, "not reached", False, False),
+    (_status(MF.NOT_REACHED_EXCLUDED), None, "not reached excluded", False, False),
+    (_status(MF.COMPILED), None, "compiled", False, False),
 ]
 
 
-@pytest.mark.parametrize("rec,row,reached,pr", CASES, ids=[c[1] for c in CASES])
-def test_each_cause_class(rec, row, reached, pr):
-    got_reached, got_row, got_pr = M.probe_ran_reached(rec)
+@pytest.mark.parametrize("rec,facts,row,reached,pr", CASES,
+                         ids=[f"{c[2]}-{i}" for i, c in enumerate(CASES)])
+def test_each_cause_class(rec, facts, row, reached, pr):
+    got_reached, got_row, got_pr = M.probe_ran_reached(rec, facts=facts)
     assert (got_row["id"], got_reached, got_pr) == (row, reached, pr)
 
 
 def test_every_table_row_has_a_case():
-    assert {r["id"] for r in M.CAUSE_TABLE} == {c[1] for c in CASES}
+    assert {r["id"] for r in M.CAUSE_TABLE} == {c[2] for c in CASES}
 
 
-def test_construction_is_no_crash_and_timeout_are_yes_on_their_own_rows():
-    t = {r["id"]: r for r in M.CAUSE_TABLE}
-    assert t["construction"]["probe_ran"] is False
-    assert t["crash"]["probe_ran"] is True and t["timeout"]["probe_ran"] is True
+def test_probe_ran_column():
+    t = {r["id"]: r["probe_ran"] for r in M.CAUSE_TABLE}
+    assert {k for k, v in t.items() if v} == {"accepted", "rejected", "inconclusive", "crash after a call", "timeout"}
+
+
+def test_seen_in_round_5_column():
+    t = {r["id"]: r["seen_in_r5"] for r in M.CAUSE_TABLE}
+    assert {k for k, v in t.items() if v} == {"accepted", "construction", "not reached", "compiled"}
+    assert all(isinstance(v, bool) for v in t.values())
+
+
+def test_crash_needs_the_trace():
+    """'crash' is decided by the trace; without trace facts it matches no row and stops."""
+    with pytest.raises(M.UnmappedCause):
+        M.classify(_ready("UNKNOWN", "crash"))
 
 
 @pytest.mark.parametrize("rec", [
-    _ready("UNKNOWN", "probe coverage"),                      # a harvest_r4 cause not in the table
-    _ready("UNKNOWN", "other"),
+    _ready("UNKNOWN", "probe coverage: x"),                   # 'probe coverage' is matched exactly
+    _ready("UNKNOWN", "others"),                              # 'other' is matched exactly
     _ready("UNKNOWN"),                                        # UNKNOWN with no cause
-    _ready("REJECTED", "ValueError"),                         # a verdict not in the table
+    _ready("REJECTED", "ValueError"),                         # REJECTED with a cause
+    _ready("AFFINE-BUT-INCONSISTENT", "x"),                   # ABI with a cause
+    _ready("INCONCLUSIVE"),                                   # a verdict not in the table
     _ready("ACCEPTED", "something"),                          # ACCEPTED with a cause
     _ready("UNKNOWN", "crashed"),                             # 'crash' is matched exactly
     _status("PENDING SMOKE"),
     _status("SOMETHING NEW"),
-], ids=["probe coverage", "other", "unknown no cause", "rejected", "accepted with cause", "crashed", "pending",
-        "new status"])
+], ids=["probe coverage prefix", "others", "unknown no cause", "rejected with cause", "abi with cause",
+        "inconclusive verdict", "accepted with cause", "crashed", "pending", "new status"])
 def test_unmapped_cause_raises(rec):
     with pytest.raises(M.UnmappedCause):
-        M.classify(rec)
+        M.classify(rec, facts=CALLED)
 
 
 def test_two_matching_rows_raise():
-    dup = M.CAUSE_TABLE + (dict(M.CAUSE_TABLE[1], id="dup"),)
+    dup = M.CAUSE_TABLE + (dict(M.CAUSE_TABLE[3], id="dup"),)
     with pytest.raises(M.UnmappedCause):
         M.classify(_ready("UNKNOWN", "adapter construction failed: x"), dup)
 
 
-def test_in_r5_flags_checked_against_records():
+def test_seen_in_r5_flags_checked_against_records():
     state = {"keys": {"k": _ready("ACCEPTED")}}
-    with pytest.raises(SystemExit):           # rows marked in_r5 (construction, not reached, compiled) are absent
+    with pytest.raises(SystemExit):           # rows marked seen_in_r5 (construction, not reached, compiled) are absent
         M.records_table(state)
+
+
+def test_other_is_listed_with_its_raw_cause_and_counted():
+    """A synthetic 'other' record appears in the listing by claim, key and raw cause; the count line reads 1."""
+    keys = {"o__r__F__0": _ready("UNKNOWN", "other", detail="rejection (c) without a raise site: Base.x"),
+            "o__r__G__0": _ready("ACCEPTED")}
+    by_key = M.records_table({"keys": keys}, check_seen=False)
+    lst = M.other_listing(keys, by_key, {"o__r__F__0": ["o/r#5"], "o__r__G__0": ["o/r#6"]})
+    assert lst["count"] == 1
+    assert lst["records"] == [{"r5_key": "o__r__F__0", "claims": ["o/r#5"], "raw_cause": "other",
+                               "detail": "rejection (c) without a raise site: Base.x"}]
+    lines = M.render_other(lst)
+    assert lines[0] == "Records mapped to `other`: 1"
+    assert any("o/r#5" in x and "`o__r__F__0`" in x and "raw cause `other`" in x for x in lines[1:])
 
 
 # ------------------------------------------------------------------------------------------------ the real records
@@ -128,6 +169,11 @@ def test_real_count(doc):
     assert {c["cause_row"] for c in doc["claims"] if c["reached"] and not c["probe_ran_reached"]} == {"construction"}
 
 
+def test_round_5_other_count_is_zero(doc):
+    assert doc["other"] == {"count": 0, "records": []}
+    assert "Records mapped to `other`: 0\n" in (C6 / "M3P_R5.md").read_text()
+
+
 def test_population_is_reach_baselines(doc):
     base = json.loads((C6 / "REACH_BASELINE.json").read_text())
     assert [(c["claim"], c["r5_key"]) for c in doc["claims"]] == [(r["claim"], r["r5_key"]) for r in base["claims"]]
@@ -139,11 +185,37 @@ def test_prereg_entry_pins_the_current_files():
     """The 2026-12-08 probe-ran entry of PREREG_R6_SAMPLE.md pins m3p_r5.py, M3P_R5.json and the files item 4 reads."""
     text = (C6 / "PREREG_R6_SAMPLE.md").read_text()
     entry = text.split("addition: probe-ran measures and the M3 gate", 1)[1]
-    for p in (C6 / "m3p_r5.py", C6 / "M3P_R5.json", C6 / "REACH_BASELINE.json",
+    for p in (C6 / "m3p_r5.py", C6 / "M3P_R5.json", C6 / "gate_r6.py", C6 / "REACH_BASELINE.json",
               ROOT / "benchmark/adapters_r6/REPLAY_R5.json", ROOT / "benchmark/adapters_r6/SMOKE_R5_FROZEN.json",
               ROOT / "benchmark/adapters_r6/INPUTS_R6.json"):
         assert hashlib.sha256(p.read_bytes()).hexdigest() in entry, p.name
-    assert "**3 of 23**" in entry
+    assert "**7 of 23**" in entry and "3 of 23" in entry
+    assert "non-zero\n     `other` count must be reviewed" in entry or "non-zero `other` count must be reviewed" in entry
+
+
+# ------------------------------------------------------------------------------------------------ the gate (item 3)
+
+G = _load("gate_r6_for_tests", C6 / "gate_r6.py")
+
+
+@pytest.mark.parametrize("m3,m3p,passes", [
+    (10, 3, False),     # 3 kept adapters probe + 7 fresh-writer keys fail construction: the empty run FAILS
+    (10, 6, False),     # 3 kept + 3 ExplicitAlgorithm keys probe + all 4 LSRK keys fail: FAILS
+    (10, 7, True),      # the same with 1 LSRK key fixed: PASSES
+    (10, 10, True),     # all 10 probe: PASSES
+    (9, 9, False),      # M3 9 with M3p 9: FAILS on M3
+], ids=["3 kept + 7 construction failures", "3 kept + 3 ExplicitAlgorithm + 4 LSRK fail", "1 LSRK fixed",
+        "all probe", "M3 9 M3p 9"])
+def test_gate(m3, m3p, passes):
+    ok, why = G.gate(m3, m3p)
+    assert ok is passes, why
+    assert why.startswith("gate passes" if passes else "gate FAILS")
+
+
+def test_gate_bars():
+    assert (G.N, G.M3_BAR, G.M3P_BAR, G.R5_M3P) == (23, 10, 7, 3)
+    with pytest.raises(ValueError):
+        G.gate(5, 6)                  # M3p cannot exceed M3
 
 
 def test_no_json_string_ends_in_a_zero_path_segment(doc):
