@@ -273,6 +273,65 @@
 \hnset{spikeExecOnlyC}{25}% benchmark/artifact_harvest/exec_spike/agreement.md :: line '| total | artifacts | compared | agree | mismatch | not comparable | exec-only c | exec-only other |' col 6 (EXPLORATORY)
 \hnset{findRkThreeObsOrderCos}{0.997}% benchmark/artifact_harvest/findings/pygimli_rk3_stage_time_output.txt :: block 'b1:' order=3, last row, observed order (EXPLORATORY)
 \hnset{findRkThreeObsOrderExp}{3.007}% benchmark/artifact_harvest/findings/pygimli_rk3_stage_time_output.txt :: block 'a:' order=3, last row, observed order (EXPLORATORY)
+\hnset{rFiveInDomainQueue}{36}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: totals.all.in_domain_queue_time
+\hnset{rFiveReclassified}{13}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: totals.all.reclassified_at_adapter_stage
+\hnset{rFiveInDomain}{23}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: totals.all.in_domain
+\hnset{rFiveReached}{7}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: totals.all.reached
+\hnset{rFiveNotReached}{16}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: totals.all.not_reached
+\hnset{rFiveReclassKeys}{10}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: language_from_resolution.claim_keys, mapped to keys by benchmark/adapters_r5/QUEUE.json entries[*].claim_keys
+\hnset{rFiveReclassAnugaClaims}{6}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: language_from_resolution.claim_keys of GeoscienceAustralia/anuga_core
+\hnset{rFiveReclassAnugaKeys}{4}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: language_from_resolution.claim_keys of GeoscienceAustralia/anuga_core, mapped to keys by benchmark/adapters_r5/QUEUE.json
+\hnset{rFiveReclassMooseClaims}{7}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: language_from_resolution.claim_keys of idaholab/moose
+\hnset{rFiveReclassMooseKeys}{6}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: language_from_resolution.claim_keys of idaholab/moose, mapped to keys by benchmark/adapters_r5/QUEUE.json
+\hnset{rFiveScored}{7}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: repos[*].verdicts[*].n summed
+\hnset{rFiveAccepted}{3}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: repos[*].verdicts[*].ACCEPTED summed
+\hnset{rFiveUnknown}{4}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: repos[*].verdicts[*].UNKNOWN summed
+\hnset{rFiveCandidate}{0}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: repos[*].verdicts[*].CANDIDATE summed
+\hnset{rFiveInconclusive}{0}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: repos[*].verdicts[*].INCONCLUSIVE summed
+\hnset{rFiveScoredRepos}{1}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: repos[*].verdicts[*]: repositories with n > 0
+\hnset{rFiveScoredKeys}{6}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: distinct repos[*].rows[*].config
+\hnset{rFiveCandidateWilson}{[0.000, 0.354]}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: repos[repo=CliMA/ClimaTimeSteppers.jl].verdicts['docs-stated'].candidate_rate.wilson95, 3 decimals
+\hnset{rFiveScoredRepo}{CliMA/ClimaTimeSteppers.jl}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: the one repository with scored claims
+\hnset{rFiveAcceptedWithinBound}{2}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: ACCEPTED rows whose lines say 'within the rounding bound, not certified'
+\hnset{rFiveAcceptedCertified}{1}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: ACCEPTED rows whose lines say 'certified order'
+\hnset{rFiveUnknownCause}{MethodError: no method matching LinearForm(::Int64)}% benchmark/claims_r5/runs/stage_b_20261208/state.json :: keys[*].result.detail of the UNKNOWN rows, minus 'AdapterConstructionFailed: '
+\hnset{rFiveUnknownKeys}{3}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: distinct config of UNKNOWN rows
+\hnset{rFiveDefaultConfig}{2}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: repos[*].verdicts[*].default_config.n summed
+\hnset{rFiveDefaultConfigAgree}{2}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: repos[*].verdicts[*].default_config.agree summed
+\hnset{rFiveNrXcalClaims}{7}% benchmark/claims_r5/runs/stage_b_20261208/state.json keys with status 'NOT REACHED (resolution)' of mberto79/XCALibre.jl, claims by benchmark/adapters_r5/QUEUE.json (= benchmark/claims_r5/REPORT_R5_STAGE_B.json repos[mberto79/XCALibre.jl].in_domain.not_reached.n)
+\hnset{rFiveNrXcalKeys}{4}% benchmark/claims_r5/runs/stage_b_20261208/state.json :: keys with status 'NOT REACHED (resolution)' of mberto79/XCALibre.jl
+\hnset{rFiveNrCtsClaims}{3}% benchmark/claims_r5/runs/stage_b_20261208/state.json keys with status 'NOT REACHED (resolution)' of CliMA/ClimaTimeSteppers.jl, claims by benchmark/adapters_r5/QUEUE.json (= benchmark/claims_r5/REPORT_R5_STAGE_B.json repos[CliMA/ClimaTimeSteppers.jl].in_domain.not_reached.n)
+\hnset{rFiveNrCtsKeys}{1}% benchmark/claims_r5/runs/stage_b_20261208/state.json :: keys with status 'NOT REACHED (resolution)' of CliMA/ClimaTimeSteppers.jl
+\hnset{rFiveNrMooseClaims}{3}% benchmark/claims_r5/runs/stage_b_20261208/state.json keys with status 'NOT REACHED (resolution)' of idaholab/moose, claims by benchmark/adapters_r5/QUEUE.json (= benchmark/claims_r5/REPORT_R5_STAGE_B.json repos[idaholab/moose].in_domain.not_reached.n)
+\hnset{rFiveNrMooseKeys}{1}% benchmark/claims_r5/runs/stage_b_20261208/state.json :: keys with status 'NOT REACHED (resolution)' of idaholab/moose
+\hnset{rFiveNrTrixiClaims}{3}% benchmark/claims_r5/runs/stage_b_20261208/state.json keys with status 'NOT REACHED (resolution)' of trixi-framework/Trixi.jl, claims by benchmark/adapters_r5/QUEUE.json (= benchmark/claims_r5/REPORT_R5_STAGE_B.json repos[trixi-framework/Trixi.jl].in_domain.not_reached.n)
+\hnset{rFiveNrTrixiKeys}{3}% benchmark/claims_r5/runs/stage_b_20261208/state.json :: keys with status 'NOT REACHED (resolution)' of trixi-framework/Trixi.jl
+\hnset{rFiveNrFamilyPrefix}{step needs a method/order the function string does not name}% benchmark/adapters_r5/manifest_r5.json entries[status='NOT REACHED (resolution)'] final attempt resolution.json 'reason' :: the common prefix (checked)
+\hnset{rFiveNrFamilyKeys}{5}% benchmark/adapters_r5/manifest_r5.json entries[status='NOT REACHED (resolution)'] final attempt resolution.json 'reason' starting with the prefix :: keys
+\hnset{rFiveNrFamilyClaims}{9}% benchmark/adapters_r5/manifest_r5.json entries[status='NOT REACHED (resolution)'] final attempt resolution.json 'reason' starting with the prefix :: claims by benchmark/adapters_r5/QUEUE.json
+\hnset{rFiveNrNoFKeys}{4}% benchmark/adapters_r5/manifest_r5.json entries[status='NOT REACHED (resolution)'] final attempt resolution.json 'reason' not starting with the prefix, naming f(t, y) :: keys
+\hnset{rFiveNrNoFClaims}{7}% benchmark/adapters_r5/manifest_r5.json entries[status='NOT REACHED (resolution)'] final attempt resolution.json 'reason' not starting with the prefix :: claims by benchmark/adapters_r5/QUEUE.json
+\hnset{rFiveNegConfigs}{14}% benchmark/claims_r5/runs/stage_b_20261208/controls.json :: configs with label != POSITIVE
+\hnset{rFiveNegAccepted}{14}% benchmark/claims_r5/runs/stage_b_20261208/controls.json :: configs with label != POSITIVE and result.verdict ACCEPTED
+\hnset{rFiveNegOrderBelow}{0}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: controls.negative[*].status naming ORDER-BELOW (other than 'no ORDER-BELOW')
+\hnset{rFiveNegLabels}{8}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: len(controls.negative)
+\hnset{rFiveNegNotNamed}{6}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: controls.negative[*] with status 'not named'
+\hnset{rFiveNegPaired}{2}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: controls.negative[*] with a nonzero 'claims' (docs claims paired)
+\hnset{rFiveNegCtsClaims}{4}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: controls.negative[control=CTS step_u!].claims
+\hnset{rFiveNegCtsConfigs}{3}% benchmark/claims_r5/runs/stage_b_20261208/controls.json :: configs with label CTS step_u!
+\hnset{rFiveNegPerkClaims}{1}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: controls.negative[control=Trixi PERK2].claims
+\hnset{rFiveNegPerkConfigs}{1}% benchmark/claims_r5/runs/stage_b_20261208/controls.json :: configs with label Trixi PERK2
+\hnset{rFiveCtsNotRun}{2}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: controls.cts_configurations with status 'not run'
+\hnset{rFivePosVerdict}{CANDIDATE ORDER-BELOW}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: controls.positive.founder_status, 'CANDIDATE <CLASS>, as expected'
+\hnset{rFivePosDocsReached}{0}% benchmark/claims_r5/REPORT_R5_STAGE_B.json :: len(controls.positive.docs)
+\hnset{rFivePosC}{(0, 0, 0)}% benchmark/claims_r5/runs/stage_b_20261208/controls.json :: POSITIVE result.c
+\hnset{rFivePosRowSums}{(0, 1, 1/2)}% benchmark/claims_r5/runs/stage_b_20261208/controls.json :: POSITIVE result.A, sum of each row
+\hnset{rFivePosDecayOrder}{3.001}% benchmark/claims_r5/runs/stage_b_20261208/controls.json :: POSITIVE result.layer2.decay.order, 3 decimals
+\hnset{rFivePosForcedOrder}{1.000}% benchmark/claims_r5/runs/stage_b_20261208/controls.json :: POSITIVE result.layer2.forced.order, 3 decimals
+\hnset{rFiveGateItems}{195}% benchmark/claims_r5/runs/stage_b_20261208/gate_r5.json :: compare.items
+\hnset{rFiveGateDifferences}{0}% benchmark/claims_r5/runs/stage_b_20261208/gate_r5.json :: len(differences) (= benchmark/claims_r5/REPORT_R5_STAGE_B.json gate.differences)
+\hnset{rFiveGateVerdictChanges}{0}% benchmark/claims_r5/runs/stage_b_20261208/gate_r5.json :: compare.verdict_changes
+\hnset{rFiveGateReruns}{2}% benchmark/claims_r5/runs/stage_b_20261208/gate_r5.json :: compare.harvest_gate_r4_* with rows_equal and summary_equal
 \hnset{preDated}{29}% benchmark/ARTIFACT_PREREG.md :: section 12, lines matching '^- YYYY-MM-DD '
 \hnset{preDatedAfter}{15}% benchmark/ARTIFACT_PREREG.md :: section 12, lines matching '^- YYYY-MM-DD ' classified AFTER (tools/harvest_numbers.py DATED)
 \hnset{preDatedBefore}{4}% benchmark/ARTIFACT_PREREG.md :: section 12, lines matching '^- YYYY-MM-DD ' classified BEFORE

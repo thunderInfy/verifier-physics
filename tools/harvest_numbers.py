@@ -688,6 +688,181 @@ def route_b(n: Numbers) -> dict:
     return {"summary": s, "manifest": mf}
 
 
+# ---------------------------------------------------------------------------------------------------- round 5 stage B
+R5 = ROOT / "benchmark" / "claims_r5"
+R5_RUN = R5 / "runs" / "stage_b_20261208"
+A5 = ROOT / "benchmark" / "adapters_r5"
+# the one prefix the adapter writers' resolution.json 'reason' uses for "the string names a family, not a method"
+R5_FAMILY = "step needs a method/order the function string does not name"
+# not-reached groups of the paper, one per repository (each repository's not-reached keys share one recorded cause)
+R5_NR_GROUPS = (("Xcal", "mberto79/XCALibre.jl"), ("Cts", "CliMA/ClimaTimeSteppers.jl"), ("Moose", "idaholab/moose"),
+                ("Trixi", "trixi-framework/Trixi.jl"))
+
+
+def wilson(lo_hi) -> str:
+    return f"[{lo_hi[0]:.3f}, {lo_hi[1]:.3f}]"
+
+
+def round5b(n: Numbers):
+    """Round 5 stage B: the report, the run records and the adapter-stage records it was built from."""
+    rp = R5 / "REPORT_R5_STAGE_B.json"
+    rep = jload(rp)
+    src = rel(rp)
+    if rep["stop"]:
+        raise SystemExit("round 5 stage B report carries a STOP: the paper section assumes none")
+    t = rep["totals"]["all"]
+    n.put("rFiveInDomainQueue", t["in_domain_queue_time"], f"{src} :: totals.all.in_domain_queue_time")
+    n.put("rFiveReclassified", t["reclassified_at_adapter_stage"], f"{src} :: totals.all.reclassified_at_adapter_stage")
+    n.put("rFiveInDomain", t["in_domain"], f"{src} :: totals.all.in_domain")
+    n.put("rFiveReached", t["reached"], f"{src} :: totals.all.reached")
+    n.put("rFiveNotReached", t["not_reached"], f"{src} :: totals.all.not_reached")
+    if t["in_domain"] != t["in_domain_queue_time"] - t["reclassified_at_adapter_stage"] or \
+            t["reached"] + t["not_reached"] != t["in_domain"]:
+        raise SystemExit("round 5 totals do not add up")
+    # claims and keys resolved to compiled at the adapter stage (DEVIATION 20261208T044835Z)
+    qp, mp = A5 / "QUEUE.json", A5 / "manifest_r5.json"
+    queue = {e["key"]: e for e in jload(qp)["entries"]}
+    man = jload(mp)["entries"]
+    comp = set(rep["language_from_resolution"]["claim_keys"])
+    ckeys = [k for k, e in queue.items() if set(e["claim_keys"]) & comp]
+    if any(not set(queue[k]["claim_keys"]) <= comp or man[k]["status"] != "NO ADAPTER: compiled" for k in ckeys) or \
+            sum(len(queue[k]["claim_keys"]) for k in ckeys) != len(comp) or len(comp) != t["reclassified_at_adapter_stage"]:
+        raise SystemExit("round 5: compiled stratum claims and manifest keys disagree")
+    srcl = f"{src} :: language_from_resolution.claim_keys"
+    n.put("rFiveReclassKeys", len(ckeys), f"{srcl}, mapped to keys by {rel(qp)} entries[*].claim_keys")
+    for key, repo in (("Anuga", "GeoscienceAustralia/anuga_core"), ("Moose", "idaholab/moose")):
+        n.put(f"rFiveReclass{key}Claims", sum(1 for c in comp if c.startswith(repo + "#")), f"{srcl} of {repo}")
+        n.put(f"rFiveReclass{key}Keys", sum(1 for k in ckeys if queue[k]["repo"] == repo),
+              f"{srcl} of {repo}, mapped to keys by {rel(qp)}")
+    # scored claims: the report's rows (one per reached claim), and its per-repository verdict counts
+    rows = [(x["repo"], row) for x in rep["repos"] for row in x["rows"]]
+    vs = collections.Counter()
+    for x in rep["repos"]:
+        for side in x["verdicts"].values():
+            for k in ("n", "ACCEPTED", "UNKNOWN", "CANDIDATE", "INCONCLUSIVE"):
+                vs[k] += side[k]
+    if vs["n"] != len(rows) or vs["n"] != t["reached"]:
+        raise SystemExit("round 5: scored claims differ from reached claims")
+    srcv = f"{src} :: repos[*].verdicts[*]"
+    n.put("rFiveScored", vs["n"], f"{srcv}.n summed")
+    for k in ("ACCEPTED", "UNKNOWN", "CANDIDATE", "INCONCLUSIVE"):
+        n.put("rFive" + cap(k.lower()), vs[k], f"{srcv}.{k} summed")
+    scored_repos = [x for x in rep["repos"] if any(s["n"] for s in x["verdicts"].values())]
+    n.put("rFiveScoredRepos", len(scored_repos), f"{srcv}: repositories with n > 0")
+    n.put("rFiveScoredKeys", len({row["config"] for _r, row in rows}), f"{src} :: distinct repos[*].rows[*].config")
+    if len(scored_repos) != 1 or [s["n"] for s in scored_repos[0]["verdicts"].values() if s["n"]] != [vs["n"]]:
+        raise SystemExit("round 5: the CANDIDATE interval below assumes one scored repository and one order source")
+    sr = scored_repos[0]
+    side = [k for k, s in sr["verdicts"].items() if s["n"]][0]
+    cr = sr["verdicts"][side]["candidate_rate"]
+    if (cr["k"], cr["n"]) != (vs["CANDIDATE"], vs["n"]):
+        raise SystemExit("round 5: candidate_rate is not k CANDIDATE of n scored")
+    n.put("rFiveCandidateWilson", wilson(cr["wilson95"]),
+          f"{src} :: repos[repo={sr['repo']}].verdicts['{side}'].candidate_rate.wilson95, 3 decimals")
+    n.put("rFiveScoredRepo", sr["repo"], f"{src} :: the one repository with scored claims")
+    acc = [row for _r, row in rows if row["verdict"] == "ACCEPTED"]
+    wb = sum(1 for row in acc if any("within the rounding bound, not certified" in l for l in row["lines"]))
+    n.put("rFiveAcceptedWithinBound", wb, f"{src} :: ACCEPTED rows whose lines say 'within the rounding bound, not certified'")
+    n.put("rFiveAcceptedCertified", sum(1 for row in acc if any("certified order" in l for l in row["lines"])),
+          f"{src} :: ACCEPTED rows whose lines say 'certified order'")
+    # the UNKNOWNs: adapter construction failures, cause read from the run records
+    unk = [row for _r, row in rows if row["verdict"] == "UNKNOWN"]
+    sp = R5_RUN / "state.json"
+    st = jload(sp)["keys"]
+    details = {st[row["config"]]["result"]["detail"] for row in unk}
+    if len(details) != 1:
+        raise SystemExit(f"round 5: UNKNOWN causes differ: {details}")
+    detail = details.pop().removeprefix("AdapterConstructionFailed: ")
+    n.put("rFiveUnknownCause", detail, f"{rel(sp)} :: keys[*].result.detail of the UNKNOWN rows, "
+          "minus 'AdapterConstructionFailed: '")
+    n.put("rFiveUnknownKeys", len({row["config"] for row in unk}), f"{src} :: distinct config of UNKNOWN rows")
+    dc = collections.Counter()
+    for x in rep["repos"]:
+        for s in x["verdicts"].values():
+            dc["n"] += s["default_config"]["n"]
+            dc["agree"] += s["default_config"]["agree"]
+    n.put("rFiveDefaultConfig", dc["n"], f"{srcv}.default_config.n summed")
+    n.put("rFiveDefaultConfigAgree", dc["agree"], f"{srcv}.default_config.agree summed")
+    # the claims not reached, per repository, with their keys and the recorded cause of each key
+    nr = [k for k, e in st.items() if e["status"] == "NOT REACHED (resolution)"]
+    nr_claims = 0
+    fam = collections.Counter()
+    for key, repo in R5_NR_GROUPS:
+        ks = [k for k in nr if st[k]["repo"] == repo]
+        c = sum(len(queue[k]["claim_keys"]) for k in ks)
+        per = [x for x in rep["repos"] if x["repo"] == repo][0]["in_domain"]["not_reached"]["n"]
+        if c != per:
+            raise SystemExit(f"round 5: {repo} not reached {c} by keys, {per} in the report")
+        nr_claims += c
+        n.put(f"rFiveNr{key}Claims", c, f"{rel(sp)} keys with status 'NOT REACHED (resolution)' of {repo}, claims "
+              f"by {rel(qp)} (= {src} repos[{repo}].in_domain.not_reached.n)")
+        n.put(f"rFiveNr{key}Keys", len(ks), f"{rel(sp)} :: keys with status 'NOT REACHED (resolution)' of {repo}")
+        for k in ks:
+            if man[k]["status"] != "NOT REACHED (resolution)":
+                raise SystemExit(f"round 5: {k} status differs between the manifest and the run state")
+            reason = jload(ROOT / man[k]["attempts"][-1]["resolution"])["reason"]
+            cls = "family" if reason.startswith(R5_FAMILY) else ("no f" if "f(t, y)" in reason else "other")
+            fam[(cls, "keys")] += 1
+            fam[(cls, "claims")] += len(queue[k]["claim_keys"])
+            fam[(cls, repo)] += 1
+    if nr_claims != t["not_reached"] or len(nr) != sum(fam[(c, "keys")] for c in ("family", "no f", "other")):
+        raise SystemExit("round 5: the not-reached groups do not cover the not-reached claims")
+    if fam[("other", "keys")] or fam[("no f", "keys")] != fam[("no f", "mberto79/XCALibre.jl")]:
+        raise SystemExit(f"round 5: not-reached causes are not the two recorded kinds: {dict(fam)}")
+    srcr = f"{rel(mp)} entries[status='NOT REACHED (resolution)'] final attempt resolution.json 'reason'"
+    n.put("rFiveNrFamilyPrefix", R5_FAMILY, f"{srcr} :: the common prefix (checked)")
+    n.put("rFiveNrFamilyKeys", fam[("family", "keys")], f"{srcr} starting with the prefix :: keys")
+    n.put("rFiveNrFamilyClaims", fam[("family", "claims")], f"{srcr} starting with the prefix :: claims by {rel(qp)}")
+    n.put("rFiveNrNoFKeys", fam[("no f", "keys")], f"{srcr} not starting with the prefix, naming f(t, y) :: keys")
+    n.put("rFiveNrNoFClaims", fam[("no f", "claims")], f"{srcr} not starting with the prefix :: claims by {rel(qp)}")
+    # controls (round-4 adapters), run record and report
+    cp = R5_RUN / "controls.json"
+    cf = jload(cp)["configs"]
+    neg = {k: v for k, v in cf.items() if v["label"] != "POSITIVE"}
+    pos = [v for v in cf.values() if v["label"] == "POSITIVE"]
+    if len(pos) != 1:
+        raise SystemExit("round 5: not exactly one positive control configuration")
+    n.put("rFiveNegConfigs", len(neg), f"{rel(cp)} :: configs with label != POSITIVE")
+    n.put("rFiveNegAccepted", sum(1 for v in neg.values() if v["result"]["verdict"] == "ACCEPTED"),
+          f"{rel(cp)} :: configs with label != POSITIVE and result.verdict ACCEPTED")
+    ctl = rep["controls"]
+    n.put("rFiveNegOrderBelow", sum(1 for x in ctl["negative"] if "ORDER-BELOW" in x["status"]
+                                    and not x["status"].startswith("no ORDER-BELOW")),
+          f"{src} :: controls.negative[*].status naming ORDER-BELOW (other than 'no ORDER-BELOW')")
+    n.put("rFiveNegLabels", len(ctl["negative"]), f"{src} :: len(controls.negative)")
+    n.put("rFiveNegNotNamed", sum(1 for x in ctl["negative"] if x["status"] == "not named"),
+          f"{src} :: controls.negative[*] with status 'not named'")
+    n.put("rFiveNegPaired", sum(1 for x in ctl["negative"] if x.get("claims")),
+          f"{src} :: controls.negative[*] with a nonzero 'claims' (docs claims paired)")
+    for key, lab in (("Cts", "CTS step_u!"), ("Perk", "Trixi PERK2")):
+        x = [x for x in ctl["negative"] if x["control"] == lab][0]
+        n.put(f"rFiveNeg{key}Claims", x["claims"], f"{src} :: controls.negative[control={lab}].claims")
+        n.put(f"rFiveNeg{key}Configs", sum(1 for v in neg.values() if v["label"] == lab),
+              f"{rel(cp)} :: configs with label {lab}")
+    n.put("rFiveCtsNotRun", sum(1 for x in ctl["cts_configurations"] if x["status"] == "not run"),
+          f"{src} :: controls.cts_configurations with status 'not run'")
+    m = re.search(r"(CANDIDATE [A-Z-]+), as expected", ctl["positive"]["founder_status"])
+    n.put("rFivePosVerdict", m.group(1), f"{src} :: controls.positive.founder_status, 'CANDIDATE <CLASS>, as expected'")
+    n.put("rFivePosDocsReached", len(ctl["positive"]["docs"]), f"{src} :: len(controls.positive.docs)")
+    pr = pos[0]["result"]
+    n.put("rFivePosC", "(" + ", ".join(pr["c"]) + ")", f"{rel(cp)} :: POSITIVE result.c")
+    n.put("rFivePosRowSums", "(" + ", ".join(str(sum(Fraction(a) for a in row)) for row in pr["A"]) + ")",
+          f"{rel(cp)} :: POSITIVE result.A, sum of each row")
+    for key, prob in (("Decay", "decay"), ("Forced", "forced")):
+        n.put(f"rFivePos{key}Order", f"{pr['layer2'][prob]['order']:.3f}",
+              f"{rel(cp)} :: POSITIVE result.layer2.{prob}.order, 3 decimals")
+    gp = R5_RUN / "gate_r5.json"
+    g = jload(gp)
+    if rep["gate"]["status"] != "identical" or rep["gate"]["differences"] or g["differences"] or not g["ok"]:
+        raise SystemExit("round 5: the gate is not identical")
+    n.put("rFiveGateItems", g["compare"]["items"], f"{rel(gp)} :: compare.items")
+    n.put("rFiveGateDifferences", len(g["differences"]), f"{rel(gp)} :: len(differences) (= {src} gate.differences)")
+    n.put("rFiveGateVerdictChanges", g["compare"]["verdict_changes"], f"{rel(gp)} :: compare.verdict_changes")
+    n.put("rFiveGateReruns", sum(1 for k, v in g["compare"].items() if k.startswith("harvest_gate_r4")
+                                 and v["rows_equal"] and v["summary_equal"]),
+          f"{rel(gp)} :: compare.harvest_gate_r4_* with rows_equal and summary_equal")
+
+
 # ---------------------------------------------------------------------------------------------------- prereg
 # Timing of each dated line, as the line itself states it. Each entry is (class, quote); the quote must occur in
 # the line (checked), so the class is traceable to the record's own words. AFTER = the line says it was written
@@ -972,6 +1147,7 @@ def build() -> dict[Path, str]:
     r2 = round2_text(n, r1)
     agreement2(n)
     rb = route_b(n)
+    round5b(n)
     dl = prereg(n)
     gt = guard_rows(n)
     return {OUT / "numbers.tex": n.text(), OUT / "repo_table.tex": repo_table(pop, r1, rb),
