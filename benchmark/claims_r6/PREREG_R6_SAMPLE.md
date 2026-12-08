@@ -103,3 +103,5 @@ mechanical, so anyone with the script could rerun it. GitHub's ranking moves wit
 though, so a later rerun can return a different list; the hash pins the list this run produced.
 
 ## Appended entries
+
+- 2026-12-08, the run (once): query time 2026-12-08T08:20:25Z, finished 08:26:27Z (365 s, 5 search requests, unauthenticated, exit 0). SAMPLE_R6.json sha256 `0b8c92f066b96aa0ad76c1c2b38c6614862bfd41ccce076db639c7fe2654662b` (in SAMPLE_R6.sha256; --verify: canonical). Included: Python 14, Julia 14, C/C++/Fortran 12 (no pool short). Examined 124 (Python 49, Julia 36, C/C++/Fortran 39); rejected F1 31 (all in EXCLUDED_PRIOR.json; no fork, no empty), F2 49, F3 4. F3 class of the 40: in-scope 28, compiled-only 12. Pins in the output equal the ones above.
