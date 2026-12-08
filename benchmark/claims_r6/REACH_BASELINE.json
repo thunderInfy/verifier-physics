@@ -1,0 +1,1809 @@
+{
+ "claims": [
+  {
+   "cause": "reached in round 5",
+   "cited_files": [
+    "src/solvers/lsrk.jl",
+    "src/integrators.jl"
+   ],
+   "claim": "CliMA/ClimaTimeSteppers.jl#0",
+   "function": "LSRK54CarpenterKennedy",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "checker": "UNKNOWN",
+    "checker_cause": "adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)",
+    "claim_verdict": "UNKNOWN",
+    "reached": true
+   },
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#0"
+   ],
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRK54CarpenterKennedy|LSRK54CarpenterKennedy",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#0"
+   ],
+   "replay": "would be reached (upper bound)",
+   "scheme": "LSRK54CarpenterKennedy"
+  },
+  {
+   "cause": "reached in round 5",
+   "cited_files": [
+    "src/solvers/lsrk.jl",
+    "src/integrators.jl"
+   ],
+   "claim": "CliMA/ClimaTimeSteppers.jl#1",
+   "function": "LSRK144NiegemannDiehlBusch",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "checker": "UNKNOWN",
+    "checker_cause": "adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)",
+    "claim_verdict": "UNKNOWN",
+    "reached": true
+   },
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#1"
+   ],
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRK144NiegemannDiehlBusch|LSRK144NiegemannDiehlBusch",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#1"
+   ],
+   "replay": "would be reached (upper bound)",
+   "scheme": "LSRK144NiegemannDiehlBusch"
+  },
+  {
+   "cause": "member not named in round 5; the (function, scheme) key names it",
+   "cited_files": [
+    "src/solvers/explicit_tableaus.jl"
+   ],
+   "claim": "CliMA/ClimaTimeSteppers.jl#42",
+   "function": "ExplicitAlgorithm",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#42",
+    "CliMA/ClimaTimeSteppers.jl#43",
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ],
+   "r5_reason": "step needs a method/order the function string does not name: ExplicitAlgorithm has only the constructors ExplicitAlgorithm(tableau::ExplicitTableau, constraint) and ExplicitAlgorithm(name::ERKAlgorithmName, constraint) (src/solvers/explicit_tableaus.jl:58, :66); the tableau/name argument is required and has no default, and no zero-argument ExplicitAlgorithm method exists anywhere in src/. Choosing e.g. RK4(), SSP22Heuns() or SSP33ShuOsher() would be choosing a method the string does not name.",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP22Heuns",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#42"
+   ],
+   "replay": "would be reached (upper bound)",
+   "scheme": "SSP22Heuns"
+  },
+  {
+   "cause": "member not named in round 5; the (function, scheme) key names it",
+   "cited_files": [
+    "src/solvers/explicit_tableaus.jl"
+   ],
+   "claim": "CliMA/ClimaTimeSteppers.jl#43",
+   "function": "ExplicitAlgorithm",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#42",
+    "CliMA/ClimaTimeSteppers.jl#43",
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ],
+   "r5_reason": "step needs a method/order the function string does not name: ExplicitAlgorithm has only the constructors ExplicitAlgorithm(tableau::ExplicitTableau, constraint) and ExplicitAlgorithm(name::ERKAlgorithmName, constraint) (src/solvers/explicit_tableaus.jl:58, :66); the tableau/name argument is required and has no default, and no zero-argument ExplicitAlgorithm method exists anywhere in src/. Choosing e.g. RK4(), SSP22Heuns() or SSP33ShuOsher() would be choosing a method the string does not name.",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP33ShuOsher",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#43"
+   ],
+   "replay": "would be reached (upper bound)",
+   "scheme": "SSP33ShuOsher"
+  },
+  {
+   "cause": "member not named in round 5; the (function, scheme) key names it",
+   "cited_files": [
+    "src/solvers/explicit_tableaus.jl"
+   ],
+   "claim": "CliMA/ClimaTimeSteppers.jl#44",
+   "function": "ExplicitAlgorithm",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#42",
+    "CliMA/ClimaTimeSteppers.jl#43",
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ],
+   "r5_reason": "step needs a method/order the function string does not name: ExplicitAlgorithm has only the constructors ExplicitAlgorithm(tableau::ExplicitTableau, constraint) and ExplicitAlgorithm(name::ERKAlgorithmName, constraint) (src/solvers/explicit_tableaus.jl:58, :66); the tableau/name argument is required and has no default, and no zero-argument ExplicitAlgorithm method exists anywhere in src/. Choosing e.g. RK4(), SSP22Heuns() or SSP33ShuOsher() would be choosing a method the string does not name.",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|RK4",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ],
+   "replay": "would be reached (upper bound)",
+   "scheme": "RK4"
+  },
+  {
+   "cause": "reached in round 5",
+   "cited_files": [
+    "src/solvers/lsrk.jl",
+    "src/integrators.jl"
+   ],
+   "claim": "CliMA/ClimaTimeSteppers.jl#45",
+   "function": "LSRKEulerMethod",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "checker": "UNKNOWN",
+    "checker_cause": "adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)",
+    "claim_verdict": "UNKNOWN",
+    "reached": true
+   },
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#45",
+    "CliMA/ClimaTimeSteppers.jl#82"
+   ],
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|LSRKEulerMethod",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#45"
+   ],
+   "replay": "would be reached (upper bound)",
+   "scheme": "LSRKEulerMethod"
+  },
+  {
+   "cause": "reached in round 5",
+   "cited_files": [
+    "src/solvers/imex_ssprk.jl",
+    "src/solvers/explicit_tableaus.jl",
+    "src/integrators.jl"
+   ],
+   "claim": "CliMA/ClimaTimeSteppers.jl#79",
+   "function": "SSP22Heuns",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "checker": "ACCEPTED",
+    "checker_cause": null,
+    "claim_verdict": "ACCEPTED",
+    "reached": true
+   },
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#79"
+   ],
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|SSP22Heuns|SSP22Heuns",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#79"
+   ],
+   "replay": "would be reached (upper bound)",
+   "scheme": "SSP22Heuns"
+  },
+  {
+   "cause": "reached in round 5",
+   "cited_files": [
+    "src/solvers/imex_ssprk.jl",
+    "src/solvers/explicit_tableaus.jl",
+    "src/integrators.jl"
+   ],
+   "claim": "CliMA/ClimaTimeSteppers.jl#80",
+   "function": "SSP33ShuOsher",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "checker": "ACCEPTED",
+    "checker_cause": null,
+    "claim_verdict": "ACCEPTED",
+    "reached": true
+   },
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#80"
+   ],
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|SSP33ShuOsher|SSP33ShuOsher",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#80"
+   ],
+   "replay": "would be reached (upper bound)",
+   "scheme": "SSP33ShuOsher"
+  },
+  {
+   "cause": "reached in round 5",
+   "cited_files": [
+    "src/solvers/imex_ark.jl",
+    "src/solvers/explicit_tableaus.jl",
+    "src/integrators.jl"
+   ],
+   "claim": "CliMA/ClimaTimeSteppers.jl#81",
+   "function": "RK4",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "checker": "ACCEPTED",
+    "checker_cause": null,
+    "claim_verdict": "ACCEPTED",
+    "reached": true
+   },
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#81"
+   ],
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|RK4|RK4",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#81"
+   ],
+   "replay": "would be reached (upper bound)",
+   "scheme": "RK4"
+  },
+  {
+   "cause": "reached in round 5",
+   "cited_files": [
+    "src/solvers/lsrk.jl",
+    "src/integrators.jl"
+   ],
+   "claim": "CliMA/ClimaTimeSteppers.jl#82",
+   "function": "LSRKEulerMethod",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "checker": "UNKNOWN",
+    "checker_cause": "adapter construction failed: AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)",
+    "claim_verdict": "UNKNOWN",
+    "reached": true
+   },
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#45",
+    "CliMA/ClimaTimeSteppers.jl#82"
+   ],
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|forward Euler",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#82"
+   ],
+   "replay": "would be reached (upper bound)",
+   "scheme": "forward Euler"
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "cited_files": [
+    "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+   ],
+   "claim": "idaholab/moose#11",
+   "function": "ExplicitSSPRungeKutta",
+   "precheck": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+   "r5_key_claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ],
+   "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+   "r6_key_claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "explicit Strong Stability Preserving (SSP) Runge-Kutta"
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "cited_files": [
+    "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+   ],
+   "claim": "idaholab/moose#12",
+   "function": "ExplicitSSPRungeKutta",
+   "precheck": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+   "r5_key_claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ],
+   "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+   "r6_key_claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "explicit Strong Stability Preserving (SSP) Runge-Kutta"
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "cited_files": [
+    "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+   ],
+   "claim": "idaholab/moose#13",
+   "function": "ExplicitSSPRungeKutta",
+   "precheck": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+   "r5_key_claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ],
+   "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+   "r6_key_claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "explicit Strong Stability Preserving (SSP) Runge-Kutta"
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "cited_files": [
+    "src/Solvers/Solvers_4_Godunov.jl"
+   ],
+   "claim": "mberto79/XCALibre.jl#3",
+   "function": "RK2",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "mberto79__XCALibre.jl__RK2__53e3562b01",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#3"
+   ],
+   "r5_reason": "RK2 maps to step!(::RK2, ...) in src/src/Solvers/Solvers_4_Godunov.jl:1488 (stage updates at lines 1509-1525). That step only advances the cell-wise conserved variables (rho, rhoU, rhoE) of the compressible Godunov finite-volume solver. Its right-hand side is fixed to -R/V: R is the flux residual that compute_residuals! (line 1338) builds from the inviscid and viscous flux kernels, and V is the cell volume (_forward_euler!, line 843). The step also clamps rho to at least 1e-10 (lines 857 and 896) and calls refresh_stage! (line 1430), which needs a full model, mesh, boundary conditions and gradients. No argument or entry point accepts a caller-supplied f(t, y). Injecting one would mean redefining the repository's residual methods and adding our own arithmetic (negating f and scaling it by V). The state element type is also tied to the mesh float type. So the string maps to an RK2 step of that one PDE, not to a step for a general ODE y' = f(t, y).",
+   "r6_key": "mberto79/XCALibre.jl|RK2|SSP-RK2 / Heun's method",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#3"
+   ],
+   "replay": "still not reached",
+   "scheme": "SSP-RK2 / Heun's method"
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "cited_files": [
+    "src/Solvers/Solvers_4_Godunov.jl"
+   ],
+   "claim": "mberto79/XCALibre.jl#4",
+   "function": "RK3",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "mberto79__XCALibre.jl__RK3__683fa16633",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#4",
+    "mberto79/XCALibre.jl#7"
+   ],
+   "r5_reason": "RK3 maps to the Jameson multistage step step!(::RKJST{3}, ...) of the compressible finite-volume Godunov solver, but that step has no injectable right-hand side: each stage's residual is hard-wired to compute_residuals! (Euler/Navier-Stokes flux residual over mesh faces, Solvers_4_Godunov.jl:1338, called at :1475), with refresh_stage! (primitive recovery, face interpolation, gradients) between stages, and the stage kernel _rk_stage! (:874-886) applies W = W0 - alpha*(dt/V)*R with a density clamp max(rho, 1e-10). Taking a step of y' = f(t, y) would require redefining the package's internal compute_residuals!/refresh_stage! for fake types and faking the mesh geometry (cell volume -1) or negating/scaling f (arithmetic of ours), i.e. forcing a mapping the code does not support. There is no generic ODE entry point that takes a user right-hand side.",
+   "r6_key": "mberto79/XCALibre.jl|RK3|RK3",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#4"
+   ],
+   "replay": "still not reached",
+   "scheme": "RK3"
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "cited_files": [
+    "src/Solvers/Solvers_4_Godunov.jl"
+   ],
+   "claim": "mberto79/XCALibre.jl#5",
+   "function": "RK4",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#5",
+    "mberto79/XCALibre.jl#8"
+   ],
+   "r5_reason": "RK4 maps to XCALibre's Jameson multistage scheme RKJST{4} (src/src/Solvers/Solvers_4_Godunov.jl:61), whose one-step code is step!(scheme::RKJST{N}, ...) at src/src/Solvers/Solvers_4_Godunov.jl:1455-1482. That step is hard-wired to the compressible Euler/Navier-Stokes finite-volume residual: stages 2..N call refresh_stage! (Solvers_4_Godunov.jl:1473, recovering primitives, gradients and thermo coefficients on a mesh) and compute_residuals! (Solvers_4_Godunov.jl:1475, inviscid/viscous flux kernels at :1339-1370), and the stage kernel _rk_stage! (Solvers_4_Godunov.jl:874-886) updates the conserved mesh fields rho, rhoU, rhoE as W0 - alpha*dt/V*R with a density floor. There is no parameter or hook through which a caller-supplied right-hand side f(t, y) can be passed as the derivative; the state must be a mesh/model/workspace of conserved flow variables, and feeding f would require writing R = -V*f (our own arithmetic) and overriding package internals. So the string maps to code, but that code cannot take one step of y' = f(t, y) for a given f.",
+   "r6_key": "mberto79/XCALibre.jl|RK4|RK4",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#5"
+   ],
+   "replay": "still not reached",
+   "scheme": "RK4"
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "cited_files": [
+    "src/Solvers/Solvers_4_Godunov.jl"
+   ],
+   "claim": "mberto79/XCALibre.jl#6",
+   "function": "RK5",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#6",
+    "mberto79/XCALibre.jl#9"
+   ],
+   "r5_reason": "RK5 maps to the Jameson multistage step step!(::RKJST{5}, ...) of the density-based compressible solver (src/src/Solvers/Solvers_4_Godunov.jl:1455). That step has no right-hand-side argument. Its stage operator R is always the finite-volume flux residual of the compressible Navier-Stokes equations, which compute_residuals! (Solvers_4_Godunov.jl:1338, called at :1475) assembles from the mesh, boundary conditions, flux and reconstruction schemes, and primitive variables recovered from the conserved fields (refresh_stage!, :1430). The state is fixed to five per-cell conserved fields (rho, rhoU x/y/z, rhoE) on a mesh, with element type taken from the mesh. Each stage scales R by alpha*dt/V and clips density to at least 1e-10 (_rk_stage!, :874). A caller-supplied f(t, y) cannot be passed in without replacing the repository's residual routine and adding our own arithmetic (R = -V*f), and the clipping changes the state. The code therefore offers no step of y' = f(t, y) for a given f.",
+   "r6_key": "mberto79/XCALibre.jl|RK5|RK5",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#6"
+   ],
+   "replay": "still not reached",
+   "scheme": "RK5"
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "cited_files": [
+    "src/Solvers/Solvers_4_Godunov.jl"
+   ],
+   "claim": "mberto79/XCALibre.jl#7",
+   "function": "RK3",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "mberto79__XCALibre.jl__RK3__683fa16633",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#4",
+    "mberto79/XCALibre.jl#7"
+   ],
+   "r5_reason": "RK3 maps to the Jameson multistage step step!(::RKJST{3}, ...) of the compressible finite-volume Godunov solver, but that step has no injectable right-hand side: each stage's residual is hard-wired to compute_residuals! (Euler/Navier-Stokes flux residual over mesh faces, Solvers_4_Godunov.jl:1338, called at :1475), with refresh_stage! (primitive recovery, face interpolation, gradients) between stages, and the stage kernel _rk_stage! (:874-886) applies W = W0 - alpha*(dt/V)*R with a density clamp max(rho, 1e-10). Taking a step of y' = f(t, y) would require redefining the package's internal compute_residuals!/refresh_stage! for fake types and faking the mesh geometry (cell volume -1) or negating/scaling f (arithmetic of ours), i.e. forcing a mapping the code does not support. There is no generic ODE entry point that takes a user right-hand side.",
+   "r6_key": "mberto79/XCALibre.jl|RK3|Multistage Runge-Kutta schemes of Jameson",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#7"
+   ],
+   "replay": "still not reached",
+   "scheme": "Multistage Runge-Kutta schemes of Jameson"
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "cited_files": [
+    "src/Solvers/Solvers_4_Godunov.jl"
+   ],
+   "claim": "mberto79/XCALibre.jl#8",
+   "function": "RK4",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#5",
+    "mberto79/XCALibre.jl#8"
+   ],
+   "r5_reason": "RK4 maps to XCALibre's Jameson multistage scheme RKJST{4} (src/src/Solvers/Solvers_4_Godunov.jl:61), whose one-step code is step!(scheme::RKJST{N}, ...) at src/src/Solvers/Solvers_4_Godunov.jl:1455-1482. That step is hard-wired to the compressible Euler/Navier-Stokes finite-volume residual: stages 2..N call refresh_stage! (Solvers_4_Godunov.jl:1473, recovering primitives, gradients and thermo coefficients on a mesh) and compute_residuals! (Solvers_4_Godunov.jl:1475, inviscid/viscous flux kernels at :1339-1370), and the stage kernel _rk_stage! (Solvers_4_Godunov.jl:874-886) updates the conserved mesh fields rho, rhoU, rhoE as W0 - alpha*dt/V*R with a density floor. There is no parameter or hook through which a caller-supplied right-hand side f(t, y) can be passed as the derivative; the state must be a mesh/model/workspace of conserved flow variables, and feeding f would require writing R = -V*f (our own arithmetic) and overriding package internals. So the string maps to code, but that code cannot take one step of y' = f(t, y) for a given f.",
+   "r6_key": "mberto79/XCALibre.jl|RK4|Multistage Runge-Kutta schemes of Jameson",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#8"
+   ],
+   "replay": "still not reached",
+   "scheme": "Multistage Runge-Kutta schemes of Jameson"
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "cited_files": [
+    "src/Solvers/Solvers_4_Godunov.jl"
+   ],
+   "claim": "mberto79/XCALibre.jl#9",
+   "function": "RK5",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#6",
+    "mberto79/XCALibre.jl#9"
+   ],
+   "r5_reason": "RK5 maps to the Jameson multistage step step!(::RKJST{5}, ...) of the density-based compressible solver (src/src/Solvers/Solvers_4_Godunov.jl:1455). That step has no right-hand-side argument. Its stage operator R is always the finite-volume flux residual of the compressible Navier-Stokes equations, which compute_residuals! (Solvers_4_Godunov.jl:1338, called at :1475) assembles from the mesh, boundary conditions, flux and reconstruction schemes, and primitive variables recovered from the conserved fields (refresh_stage!, :1430). The state is fixed to five per-cell conserved fields (rho, rhoU x/y/z, rhoE) on a mesh, with element type taken from the mesh. Each stage scales R by alpha*dt/V and clips density to at least 1e-10 (_rk_stage!, :874). A caller-supplied f(t, y) cannot be passed in without replacing the repository's residual routine and adding our own arithmetic (R = -V*f), and the clipping changes the state. The code therefore offers no step of y' = f(t, y) for a given f.",
+   "r6_key": "mberto79/XCALibre.jl|RK5|Multistage Runge-Kutta schemes of Jameson",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#9"
+   ],
+   "replay": "still not reached",
+   "scheme": "Multistage Runge-Kutta schemes of Jameson"
+  },
+  {
+   "cause": "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged",
+   "cited_files": [
+    "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl"
+   ],
+   "claim": "trixi-framework/Trixi.jl#0",
+   "function": "Trixi.PairedExplicitRK2",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f",
+   "r5_key_claims": [
+    "trixi-framework/Trixi.jl#0"
+   ],
+   "r5_reason": "step needs a method/order the function string does not name: every PairedExplicitRK2 constructor requires the positional argument num_stages, which has no default (methods_PERK2.jl:152, :166, :177), and the Butcher tableau (a_matrix) for num_stages > 2 additionally requires either a user-supplied monomial-coefficient file gamma_<num_stages>.txt (no default path, methods_PERK2.jl:152 and :82-86) or spectrum-dependent coefficients optimized from eigenvalues of a Jacobian (methods_PERK2.jl:177-181, 48-54). The string names neither the stage count nor the coefficient set, so the adapter would have to choose the method's tableau.",
+   "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK2|PairedExplicitRK2",
+   "r6_key_claims": [
+    "trixi-framework/Trixi.jl#0"
+   ],
+   "replay": "still not reached",
+   "scheme": "PairedExplicitRK2"
+  },
+  {
+   "cause": "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged",
+   "cited_files": [
+    "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl"
+   ],
+   "claim": "trixi-framework/Trixi.jl#1",
+   "function": "Trixi.PairedExplicitRK3",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+   "r5_key_claims": [
+    "trixi-framework/Trixi.jl#1"
+   ],
+   "r5_reason": "step needs a method/order the function string does not name: every PairedExplicitRK3 constructor (src/src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:152, :164, :173) takes the number of stages `num_stages` as a positional argument with no default, and additionally needs the free Butcher A-matrix coefficients, either read from a file `a_<num_stages>.txt` under a user-given path (methods_PERK3.jl:82-86) or computed by a stability-polynomial optimization from user-supplied eigenvalues or a semidiscretization's Jacobian (methods_PERK3.jl:27-65). The function string names neither the stage count nor the coefficient set, and the code has no default for either, so building the algorithm object would mean choosing the tableau ourselves.",
+   "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK3|PairedExplicitRK3",
+   "r6_key_claims": [
+    "trixi-framework/Trixi.jl#1"
+   ],
+   "replay": "still not reached",
+   "scheme": "PairedExplicitRK3"
+  },
+  {
+   "cause": "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged",
+   "cited_files": [
+    "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl"
+   ],
+   "claim": "trixi-framework/Trixi.jl#2",
+   "function": "Trixi.PairedExplicitRK4",
+   "precheck": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5": {
+    "cause": "NOT REACHED (resolution)",
+    "reached": false
+   },
+   "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e",
+   "r5_key_claims": [
+    "trixi-framework/Trixi.jl#2"
+   ],
+   "r5_reason": "step needs a method/order the function string does not name: PairedExplicitRK4 is a family of tableaus. Every constructor requires num_stages with no default (src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:152, :164, :173), and the free part of the Butcher matrix (a_matrix) must come either from a coefficient file a_<num_stages>.txt (methods_PERK4.jl:80-85, asserted to exist at :83) or from a stability-polynomial optimization over problem-specific eigenvalues (methods_PERK4.jl:28-47). Taking a step would require the adapter to choose the stage count and the coefficient set (or the eigenvalues that determine it), which the string does not name and the code does not default.",
+   "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK4|PairedExplicitRK4",
+   "r6_key_claims": [
+    "trixi-framework/Trixi.jl#2"
+   ],
+   "replay": "still not reached",
+   "scheme": "PairedExplicitRK4"
+  }
+ ],
+ "definition": "MEASURED from the records: \"reached in round 5\". A claim is reached in round 5 iff run_r5.outcome_of, applied to the\nstage B state.json record of its round 5 queue key, returns reached = True. The code is wider than \"got a probe\noutcome ACCEPTED, CANDIDATE or UNKNOWN\": outcome_of also gives reached = True, with an UNKNOWN and no probe, to the\nmanifest statuses NO ADAPTER: no fixed dt, UNKNOWN (adapter) and NOT RUN (environment). The code wins. In these\nrecords no key has any of those three statuses, so here every reached claim had a probe.\n\nThe population is the 23 claims IN DOMAIN after adapter-stage resolution: the claim keys of QUEUE.json (the 36\nIN DOMAIN at queue time) whose outcome_of is not OUT OF DOMAIN 'compiled'.\n\nOUR DEFINITIONS (design choices, not measurements):\nD1. Round 6 key = (repository, function, scheme) of the resolved claim, exact strings, null scheme a value\n    (resolve.ResolvedClaim.id). Two claims share a round 6 key iff they share all three.\nD2. Cited files of a claim = the step_site path and every call_path path of the final-attempt resolution.json of\n    its ROUND 5 key (manifest_r5.json names it, with its sha256). A replay has no round 6 resolution; the round 5\n    one stands in for it.\nD3. Compiled pre-check: the claim is REMOVED iff some cited file's extension maps, in pack_output.EXT_LANGS, only\n    to languages in pack_output.COMPILED (.c, .h, .C, .pyx, .cpp, .f90, ...). Extensions are lower-cased as\n    run_r5.cited_languages does, so '.C' counts as C/C++. Variant D3s (reported beside it): the step_site path\n    alone, as run_r5.adapter_compiled_keys reads it.\nD4. A claim not removed is WOULD BE REACHED (upper bound) iff either\n    (a) it was reached in round 5 (same function string, same round 5 resolution naming a non-compiled step site);\n    or (b) all of: its round 5 cause is NOT REACHED (resolution); its round 5 resolution's reason starts with the\n        CONTRACT.md text \"step needs a method/order the function string does not name\" (cause class 'member not\n        named'); its round 6 key holds a different set of claims than its round 5 key (keying changes\n        membership); its scheme is non-null; and at least one cited file is in a probed language (.py, .jl).\nD5. Every other claim is STILL NOT REACHED, with the first failing condition of D4(b) as its cause.\n\n\"Reached\", \"removed\" and \"still not reached\" partition the 23 claims. \"Would be reached\" is an UPPER BOUND on round\n6 reach under these two changes. It is not a prediction of any verdict, and not a prediction that an adapter will\nresolve the key: D4(b) only says the one recorded obstacle (the function string did not name a member) is removed by\nthe new key.\n",
+ "headline": {
+  "in_domain_claims": 23,
+  "keys": {
+   "r5": 15,
+   "r6": 21
+  },
+  "reached_r5": {
+   "claims": 7,
+   "of": 23,
+   "r5_keys": 6
+  },
+  "removed_by_precheck": {
+   "claims": 3,
+   "of": 23,
+   "r6_keys": 1
+  },
+  "still_not_reached": {
+   "by_cause": {
+    "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged": {
+     "claims": 3,
+     "ids": [
+      "trixi-framework/Trixi.jl#0",
+      "trixi-framework/Trixi.jl#1",
+      "trixi-framework/Trixi.jl#2"
+     ]
+    },
+    "NOT REACHED (resolution), reason other than member not named": {
+     "claims": 7,
+     "ids": [
+      "mberto79/XCALibre.jl#3",
+      "mberto79/XCALibre.jl#4",
+      "mberto79/XCALibre.jl#5",
+      "mberto79/XCALibre.jl#6",
+      "mberto79/XCALibre.jl#7",
+      "mberto79/XCALibre.jl#8",
+      "mberto79/XCALibre.jl#9"
+     ]
+    }
+   },
+   "claims": 10,
+   "of": 23,
+   "r6_keys": 10
+  },
+  "would_be_reached": {
+   "claims": 10,
+   "of": 23,
+   "of_which_reached_r5": 7,
+   "r6_keys": 10
+  }
+ },
+ "inputs": {
+  "benchmark/adapters_r5/QUEUE.json": "22165813db14755deb0e52e7d15fb074f1fd8d24f711334b9cb449a6460c5283",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955/attempt1/resolution.json": "5dd7348b2774ce93857602c17b80f420bf523e4363deeca09a030cb3ebcf3d32",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/attempt1/resolution.json": "1b0dd82b4261ffc0873671bae64f85983580af421f91969a443a516e552da4a5",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0/attempt1/resolution.json": "248e7a74bd7a19d2f8d899146f6a52420db439c61734a8a208c26c11a7fd81e7",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030/attempt1/resolution.json": "dc84ec17587d0690df35f20b7c331d8eb3017a4c72a84f9a2e9c6c5aa918fc10",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70/attempt1/resolution.json": "827316f0406d5dd6e93745c0876ebc8159ac58f6cf5e921fc08ee294d933c668",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad/attempt1/resolution.json": "6f6fc82886aa84765077689833180d8c27bcca608a32acfacde24cef50b1962e",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883/attempt1/resolution.json": "1e66faa44bb4eedeca12d376fa598090ca03a75780e3b0a2c7c303d989e736a9",
+  "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE1__cc802437b6/attempt1/resolution.json": "dada9022ee80df0d3742d6cee3ae4819c17ccc11a3fb1c46be6c9843edf9b567",
+  "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE2__58e96ecda0/attempt1/resolution.json": "88cafd7e116eb72f56fde31a7e9aa089fbea7f553f6d65b989689cfbdfecab71",
+  "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841/attempt1/resolution.json": "bf69b6557024f1e0bb5400d26f1e2868f99ec0c410cbb14522fb858645266c0d",
+  "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102/attempt1/resolution.json": "b62d0e42ed83cb66e005f5c1f881680d1fa744fcaceef6829cefe36a30f72923",
+  "benchmark/adapters_r5/adapters/idaholab__moose__ActuallyExplicitEuler__2a011ed080/attempt1/resolution.json": "85da416bd05a0969c397c28f1fd36bf2866a3a7eefc65f8d636bfa14e44b31da",
+  "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitEuler__03bbe10ff4/attempt1/resolution.json": "b7e098dcfa94f8b79ba128be56bf5eb3fb8ed816008c1439c5fd66e9440a6cf0",
+  "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitMidpoint__a9763168da/attempt1/resolution.json": "b62cfc58661c8704452603c7d067bf69a8e9f191987cb28ea46b7c2a78a1ef26",
+  "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3/attempt1/resolution.json": "a7a0a3557a1a7557877c1b19902290d03e5e02bdcb205f07defc856cb6a98d84",
+  "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitTVDRK2__c2fa28ebec/attempt1/resolution.json": "d47dc7b54a3b7eb47668228b03c820c2d537cfc98fb84d3971d9ce0226012868",
+  "benchmark/adapters_r5/adapters/idaholab__moose__Heun__e20840b164/attempt1/resolution.json": "143ce302c045725572e98d42cdf8cda6596d2563cf87af8ce54dddc3017e1887",
+  "benchmark/adapters_r5/adapters/idaholab__moose__Ralston__10e38ebe0f/attempt1/resolution.json": "2a41c29dce05f9f710bb209ce7939716ea74738207aead409fe2c4c00bd8cf07",
+  "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK2__53e3562b01/attempt1/resolution.json": "7a5fe76e5bcd39ad8300e45ec7b19f93807843c673b49177f680e6f6c578e04f",
+  "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK3__683fa16633/attempt1/resolution.json": "950e252157a3cec2165b2a24c19c628f5ed1087e540ab5c40372fca4f89b8cd6",
+  "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK4__2b0758db70/attempt1/resolution.json": "1399fbb83bfa6efddadeae8e26d2e513260c46ea1491db60e8fa967bcf1cf7e7",
+  "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK5__5e8d0c43b8/attempt1/resolution.json": "1bc6da32b98b302e75dfc48329f6ae3aa845105ce3a3452ee711e36cf5982cd1",
+  "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f/attempt1/resolution.json": "5169e66dfbed52e50ce99c894d1044b7f94e6b8adb539c526c2388a56e854823",
+  "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/attempt1/resolution.json": "823a23aca44faddd1e03699f6615b7c97a19819c96ed8520dadfbf09894309da",
+  "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e/attempt1/resolution.json": "f54b98c1c5e3bb8bb9fc3031f029f1d7376b0997523e9b5431d51981e9a330b1",
+  "benchmark/adapters_r5/manifest_r5.json": "547acad912af25a20793a5e19c3cea2d04b87e86e5b99048ff6fa59832772b39",
+  "benchmark/claims_r5/REPORT_R5_STAGE_B.json": "1a7ae48114f614039b31addfbbc3ecdadc20452db7212ba4c7811e3df05a6b21",
+  "benchmark/claims_r5/runs/stage_b_20261208/state.json": "ad7b61bed105dff21d9454a1fa7f4a942fca06015bd3b9a595527794417a0915"
+ },
+ "lists": {
+  "keying_changes": [
+   {
+    "change": "split: own key",
+    "claim": "CliMA/ClimaTimeSteppers.jl#42",
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+    "r5_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#42",
+     "CliMA/ClimaTimeSteppers.jl#43",
+     "CliMA/ClimaTimeSteppers.jl#44"
+    ],
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP22Heuns",
+    "r6_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#42"
+    ],
+    "replay": "would be reached (upper bound)"
+   },
+   {
+    "change": "split: own key",
+    "claim": "CliMA/ClimaTimeSteppers.jl#43",
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+    "r5_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#42",
+     "CliMA/ClimaTimeSteppers.jl#43",
+     "CliMA/ClimaTimeSteppers.jl#44"
+    ],
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP33ShuOsher",
+    "r6_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#43"
+    ],
+    "replay": "would be reached (upper bound)"
+   },
+   {
+    "change": "split: own key",
+    "claim": "CliMA/ClimaTimeSteppers.jl#44",
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+    "r5_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#42",
+     "CliMA/ClimaTimeSteppers.jl#43",
+     "CliMA/ClimaTimeSteppers.jl#44"
+    ],
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|RK4",
+    "r6_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#44"
+    ],
+    "replay": "would be reached (upper bound)"
+   },
+   {
+    "change": "split: own key",
+    "claim": "CliMA/ClimaTimeSteppers.jl#45",
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+    "r5_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#45",
+     "CliMA/ClimaTimeSteppers.jl#82"
+    ],
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|LSRKEulerMethod",
+    "r6_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#45"
+    ],
+    "replay": "would be reached (upper bound)"
+   },
+   {
+    "change": "split: own key",
+    "claim": "CliMA/ClimaTimeSteppers.jl#82",
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+    "r5_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#45",
+     "CliMA/ClimaTimeSteppers.jl#82"
+    ],
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|forward Euler",
+    "r6_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#82"
+    ],
+    "replay": "would be reached (upper bound)"
+   },
+   {
+    "change": "none: every claim of the round 5 key has this same scheme string",
+    "claim": "idaholab/moose#11",
+    "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+    "r5_key_claims": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+    "r6_key_claims": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "replay": "removed by the compiled pre-check"
+   },
+   {
+    "change": "none: every claim of the round 5 key has this same scheme string",
+    "claim": "idaholab/moose#12",
+    "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+    "r5_key_claims": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+    "r6_key_claims": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "replay": "removed by the compiled pre-check"
+   },
+   {
+    "change": "none: every claim of the round 5 key has this same scheme string",
+    "claim": "idaholab/moose#13",
+    "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+    "r5_key_claims": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+    "r6_key_claims": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "replay": "removed by the compiled pre-check"
+   },
+   {
+    "change": "split: own key",
+    "claim": "mberto79/XCALibre.jl#4",
+    "r5_key": "mberto79__XCALibre.jl__RK3__683fa16633",
+    "r5_key_claims": [
+     "mberto79/XCALibre.jl#4",
+     "mberto79/XCALibre.jl#7"
+    ],
+    "r6_key": "mberto79/XCALibre.jl|RK3|RK3",
+    "r6_key_claims": [
+     "mberto79/XCALibre.jl#4"
+    ],
+    "replay": "still not reached"
+   },
+   {
+    "change": "split: own key",
+    "claim": "mberto79/XCALibre.jl#5",
+    "r5_key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+    "r5_key_claims": [
+     "mberto79/XCALibre.jl#5",
+     "mberto79/XCALibre.jl#8"
+    ],
+    "r6_key": "mberto79/XCALibre.jl|RK4|RK4",
+    "r6_key_claims": [
+     "mberto79/XCALibre.jl#5"
+    ],
+    "replay": "still not reached"
+   },
+   {
+    "change": "split: own key",
+    "claim": "mberto79/XCALibre.jl#6",
+    "r5_key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+    "r5_key_claims": [
+     "mberto79/XCALibre.jl#6",
+     "mberto79/XCALibre.jl#9"
+    ],
+    "r6_key": "mberto79/XCALibre.jl|RK5|RK5",
+    "r6_key_claims": [
+     "mberto79/XCALibre.jl#6"
+    ],
+    "replay": "still not reached"
+   },
+   {
+    "change": "split: own key",
+    "claim": "mberto79/XCALibre.jl#7",
+    "r5_key": "mberto79__XCALibre.jl__RK3__683fa16633",
+    "r5_key_claims": [
+     "mberto79/XCALibre.jl#4",
+     "mberto79/XCALibre.jl#7"
+    ],
+    "r6_key": "mberto79/XCALibre.jl|RK3|Multistage Runge-Kutta schemes of Jameson",
+    "r6_key_claims": [
+     "mberto79/XCALibre.jl#7"
+    ],
+    "replay": "still not reached"
+   },
+   {
+    "change": "split: own key",
+    "claim": "mberto79/XCALibre.jl#8",
+    "r5_key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+    "r5_key_claims": [
+     "mberto79/XCALibre.jl#5",
+     "mberto79/XCALibre.jl#8"
+    ],
+    "r6_key": "mberto79/XCALibre.jl|RK4|Multistage Runge-Kutta schemes of Jameson",
+    "r6_key_claims": [
+     "mberto79/XCALibre.jl#8"
+    ],
+    "replay": "still not reached"
+   },
+   {
+    "change": "split: own key",
+    "claim": "mberto79/XCALibre.jl#9",
+    "r5_key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+    "r5_key_claims": [
+     "mberto79/XCALibre.jl#6",
+     "mberto79/XCALibre.jl#9"
+    ],
+    "r6_key": "mberto79/XCALibre.jl|RK5|Multistage Runge-Kutta schemes of Jameson",
+    "r6_key_claims": [
+     "mberto79/XCALibre.jl#9"
+    ],
+    "replay": "still not reached"
+   }
+  ],
+  "named_six": [
+   {
+    "change": "split: own key",
+    "claim": "CliMA/ClimaTimeSteppers.jl#42",
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+    "r5_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#42",
+     "CliMA/ClimaTimeSteppers.jl#43",
+     "CliMA/ClimaTimeSteppers.jl#44"
+    ],
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP22Heuns",
+    "r6_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#42"
+    ],
+    "replay": "would be reached (upper bound)"
+   },
+   {
+    "change": "split: own key",
+    "claim": "CliMA/ClimaTimeSteppers.jl#43",
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+    "r5_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#42",
+     "CliMA/ClimaTimeSteppers.jl#43",
+     "CliMA/ClimaTimeSteppers.jl#44"
+    ],
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP33ShuOsher",
+    "r6_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#43"
+    ],
+    "replay": "would be reached (upper bound)"
+   },
+   {
+    "change": "split: own key",
+    "claim": "CliMA/ClimaTimeSteppers.jl#44",
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+    "r5_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#42",
+     "CliMA/ClimaTimeSteppers.jl#43",
+     "CliMA/ClimaTimeSteppers.jl#44"
+    ],
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|RK4",
+    "r6_key_claims": [
+     "CliMA/ClimaTimeSteppers.jl#44"
+    ],
+    "replay": "would be reached (upper bound)"
+   },
+   {
+    "change": "none: every claim of the round 5 key has this same scheme string",
+    "claim": "idaholab/moose#11",
+    "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+    "r5_key_claims": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+    "r6_key_claims": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "replay": "removed by the compiled pre-check"
+   },
+   {
+    "change": "none: every claim of the round 5 key has this same scheme string",
+    "claim": "idaholab/moose#12",
+    "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+    "r5_key_claims": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+    "r6_key_claims": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "replay": "removed by the compiled pre-check"
+   },
+   {
+    "change": "none: every claim of the round 5 key has this same scheme string",
+    "claim": "idaholab/moose#13",
+    "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+    "r5_key_claims": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+    "r6_key_claims": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "replay": "removed by the compiled pre-check"
+   }
+  ],
+  "precheck_removed": [
+   {
+    "claim": "idaholab/moose#11",
+    "files": [
+     "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+    ],
+    "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+    "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta"
+   },
+   {
+    "claim": "idaholab/moose#12",
+    "files": [
+     "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+    ],
+    "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+    "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta"
+   },
+   {
+    "claim": "idaholab/moose#13",
+    "files": [
+     "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+    ],
+    "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+    "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta"
+   }
+  ],
+  "precheck_removed_reclassified": [
+   {
+    "claim": "GeoscienceAustralia/anuga_core#3",
+    "files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+    "r6_key": "GeoscienceAustralia/anuga_core|evolve_one_rk2_step|Heun's predictor–corrector"
+   },
+   {
+    "claim": "GeoscienceAustralia/anuga_core#4",
+    "files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+    "r6_key": "GeoscienceAustralia/anuga_core|evolve_one_rk3_step|SSP-RK3"
+   },
+   {
+    "claim": "GeoscienceAustralia/anuga_core#7",
+    "files": [
+     "anuga/shallow_water/gpu/core_kernels.c",
+     "anuga/shallow_water/sw_domain_openmp_ext.pyx",
+     "anuga/shallow_water/sw_domain_openmp.c"
+    ],
+    "r5_key": "GeoscienceAustralia__anuga_core__DE1__cc802437b6",
+    "r6_key": "GeoscienceAustralia/anuga_core|DE1|Heun's predictor–corrector"
+   },
+   {
+    "claim": "GeoscienceAustralia/anuga_core#9",
+    "files": [
+     "anuga/shallow_water/sw_domain_openmp_ext.pyx"
+    ],
+    "r5_key": "GeoscienceAustralia__anuga_core__DE2__58e96ecda0",
+    "r6_key": "GeoscienceAustralia/anuga_core|DE2|SSP-RK3"
+   },
+   {
+    "claim": "GeoscienceAustralia/anuga_core#11",
+    "files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+    "r6_key": "GeoscienceAustralia/anuga_core|evolve_one_rk2_step|RK"
+   },
+   {
+    "claim": "GeoscienceAustralia/anuga_core#12",
+    "files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+    "r6_key": "GeoscienceAustralia/anuga_core|evolve_one_rk3_step|RK"
+   },
+   {
+    "claim": "idaholab/moose#1",
+    "files": [
+     "framework/src/timeintegrators/ExplicitEuler.C",
+     "framework/src/executioners/TransientBase.C",
+     "framework/src/systems/SolverSystem.C"
+    ],
+    "r5_key": "idaholab__moose__ExplicitEuler__03bbe10ff4",
+    "r6_key": "idaholab/moose|ExplicitEuler|explicit Euler"
+   },
+   {
+    "claim": "idaholab/moose#2",
+    "files": [
+     "framework/src/timeintegrators/ActuallyExplicitEuler.C",
+     "framework/include/timeintegrators/ActuallyExplicitEuler.h",
+     "framework/src/timeintegrators/ExplicitTimeIntegrator.C"
+    ],
+    "r5_key": "idaholab__moose__ActuallyExplicitEuler__2a011ed080",
+    "r6_key": "idaholab/moose|ActuallyExplicitEuler|forward/explicit Euler"
+   },
+   {
+    "claim": "idaholab/moose#5",
+    "files": [
+     "framework/src/timeintegrators/ExplicitRK2.C",
+     "framework/src/timeintegrators/ExplicitMidpoint.C",
+     "framework/include/timeintegrators/ExplicitMidpoint.h"
+    ],
+    "r5_key": "idaholab__moose__ExplicitMidpoint__a9763168da",
+    "r6_key": "idaholab/moose|ExplicitMidpoint|explicit midpoint"
+   },
+   {
+    "claim": "idaholab/moose#6",
+    "files": [
+     "framework/src/timeintegrators/ExplicitRK2.C",
+     "framework/src/timeintegrators/Heun.C",
+     "framework/include/timeintegrators/Heun.h",
+     "framework/src/systems/NonlinearSystem.C"
+    ],
+    "r5_key": "idaholab__moose__Heun__e20840b164",
+    "r6_key": "idaholab/moose|Heun|Heun's (or \"improved Euler\")"
+   },
+   {
+    "claim": "idaholab/moose#7",
+    "files": [
+     "framework/src/timeintegrators/ExplicitRK2.C",
+     "framework/src/timeintegrators/Ralston.C",
+     "framework/include/timeintegrators/Ralston.h",
+     "framework/include/timeintegrators/ExplicitRK2.h"
+    ],
+    "r5_key": "idaholab__moose__Ralston__10e38ebe0f",
+    "r6_key": "idaholab/moose|Ralston|Ralston's"
+   },
+   {
+    "claim": "idaholab/moose#20",
+    "files": [
+     "framework/src/timeintegrators/ExplicitTVDRK2.C",
+     "framework/include/timeintegrators/ExplicitTVDRK2.h"
+    ],
+    "r5_key": "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+    "r6_key": "idaholab/moose|ExplicitTVDRK2|None"
+   },
+   {
+    "claim": "idaholab/moose#21",
+    "files": [
+     "framework/src/timeintegrators/ExplicitTVDRK2.C",
+     "framework/include/timeintegrators/ExplicitTVDRK2.h"
+    ],
+    "r5_key": "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+    "r6_key": "idaholab/moose|ExplicitTVDRK2|ExplicitTVDRK2"
+   }
+  ],
+  "still_not_reached": [
+   {
+    "cause": "NOT REACHED (resolution), reason other than member not named",
+    "claim": "mberto79/XCALibre.jl#3",
+    "r5_key": "mberto79__XCALibre.jl__RK2__53e3562b01",
+    "r5_reason": "RK2 maps to step!(::RK2, ...) in src/src/Solvers/Solvers_4_Godunov.jl:1488 (stage updates at lines 1509-1525). That step only advances the cell-wise conserved variables (rho, rhoU, rhoE) of the compressible Godunov finite-volume solver. Its right-hand side is fixed to -R/V: R is the flux residual that compute_residuals! (line 1338) builds from the inviscid and viscous flux kernels, and V is the cell volume (_forward_euler!, line 843). The step also clamps rho to at least 1e-10 (lines 857 and 896) and calls refresh_stage! (line 1430), which needs a full model, mesh, boundary conditions and gradients. No argument or entry point accepts a caller-supplied f(t, y). Injecting one would mean redefining the repository's residual methods and adding our own arithmetic (negating f and scaling it by V). The state element type is also tied to the mesh float type. So the string maps to an RK2 step of that one PDE, not to a step for a general ODE y' = f(t, y).",
+    "r6_key": "mberto79/XCALibre.jl|RK2|SSP-RK2 / Heun's method"
+   },
+   {
+    "cause": "NOT REACHED (resolution), reason other than member not named",
+    "claim": "mberto79/XCALibre.jl#4",
+    "r5_key": "mberto79__XCALibre.jl__RK3__683fa16633",
+    "r5_reason": "RK3 maps to the Jameson multistage step step!(::RKJST{3}, ...) of the compressible finite-volume Godunov solver, but that step has no injectable right-hand side: each stage's residual is hard-wired to compute_residuals! (Euler/Navier-Stokes flux residual over mesh faces, Solvers_4_Godunov.jl:1338, called at :1475), with refresh_stage! (primitive recovery, face interpolation, gradients) between stages, and the stage kernel _rk_stage! (:874-886) applies W = W0 - alpha*(dt/V)*R with a density clamp max(rho, 1e-10). Taking a step of y' = f(t, y) would require redefining the package's internal compute_residuals!/refresh_stage! for fake types and faking the mesh geometry (cell volume -1) or negating/scaling f (arithmetic of ours), i.e. forcing a mapping the code does not support. There is no generic ODE entry point that takes a user right-hand side.",
+    "r6_key": "mberto79/XCALibre.jl|RK3|RK3"
+   },
+   {
+    "cause": "NOT REACHED (resolution), reason other than member not named",
+    "claim": "mberto79/XCALibre.jl#5",
+    "r5_key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+    "r5_reason": "RK4 maps to XCALibre's Jameson multistage scheme RKJST{4} (src/src/Solvers/Solvers_4_Godunov.jl:61), whose one-step code is step!(scheme::RKJST{N}, ...) at src/src/Solvers/Solvers_4_Godunov.jl:1455-1482. That step is hard-wired to the compressible Euler/Navier-Stokes finite-volume residual: stages 2..N call refresh_stage! (Solvers_4_Godunov.jl:1473, recovering primitives, gradients and thermo coefficients on a mesh) and compute_residuals! (Solvers_4_Godunov.jl:1475, inviscid/viscous flux kernels at :1339-1370), and the stage kernel _rk_stage! (Solvers_4_Godunov.jl:874-886) updates the conserved mesh fields rho, rhoU, rhoE as W0 - alpha*dt/V*R with a density floor. There is no parameter or hook through which a caller-supplied right-hand side f(t, y) can be passed as the derivative; the state must be a mesh/model/workspace of conserved flow variables, and feeding f would require writing R = -V*f (our own arithmetic) and overriding package internals. So the string maps to code, but that code cannot take one step of y' = f(t, y) for a given f.",
+    "r6_key": "mberto79/XCALibre.jl|RK4|RK4"
+   },
+   {
+    "cause": "NOT REACHED (resolution), reason other than member not named",
+    "claim": "mberto79/XCALibre.jl#6",
+    "r5_key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+    "r5_reason": "RK5 maps to the Jameson multistage step step!(::RKJST{5}, ...) of the density-based compressible solver (src/src/Solvers/Solvers_4_Godunov.jl:1455). That step has no right-hand-side argument. Its stage operator R is always the finite-volume flux residual of the compressible Navier-Stokes equations, which compute_residuals! (Solvers_4_Godunov.jl:1338, called at :1475) assembles from the mesh, boundary conditions, flux and reconstruction schemes, and primitive variables recovered from the conserved fields (refresh_stage!, :1430). The state is fixed to five per-cell conserved fields (rho, rhoU x/y/z, rhoE) on a mesh, with element type taken from the mesh. Each stage scales R by alpha*dt/V and clips density to at least 1e-10 (_rk_stage!, :874). A caller-supplied f(t, y) cannot be passed in without replacing the repository's residual routine and adding our own arithmetic (R = -V*f), and the clipping changes the state. The code therefore offers no step of y' = f(t, y) for a given f.",
+    "r6_key": "mberto79/XCALibre.jl|RK5|RK5"
+   },
+   {
+    "cause": "NOT REACHED (resolution), reason other than member not named",
+    "claim": "mberto79/XCALibre.jl#7",
+    "r5_key": "mberto79__XCALibre.jl__RK3__683fa16633",
+    "r5_reason": "RK3 maps to the Jameson multistage step step!(::RKJST{3}, ...) of the compressible finite-volume Godunov solver, but that step has no injectable right-hand side: each stage's residual is hard-wired to compute_residuals! (Euler/Navier-Stokes flux residual over mesh faces, Solvers_4_Godunov.jl:1338, called at :1475), with refresh_stage! (primitive recovery, face interpolation, gradients) between stages, and the stage kernel _rk_stage! (:874-886) applies W = W0 - alpha*(dt/V)*R with a density clamp max(rho, 1e-10). Taking a step of y' = f(t, y) would require redefining the package's internal compute_residuals!/refresh_stage! for fake types and faking the mesh geometry (cell volume -1) or negating/scaling f (arithmetic of ours), i.e. forcing a mapping the code does not support. There is no generic ODE entry point that takes a user right-hand side.",
+    "r6_key": "mberto79/XCALibre.jl|RK3|Multistage Runge-Kutta schemes of Jameson"
+   },
+   {
+    "cause": "NOT REACHED (resolution), reason other than member not named",
+    "claim": "mberto79/XCALibre.jl#8",
+    "r5_key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+    "r5_reason": "RK4 maps to XCALibre's Jameson multistage scheme RKJST{4} (src/src/Solvers/Solvers_4_Godunov.jl:61), whose one-step code is step!(scheme::RKJST{N}, ...) at src/src/Solvers/Solvers_4_Godunov.jl:1455-1482. That step is hard-wired to the compressible Euler/Navier-Stokes finite-volume residual: stages 2..N call refresh_stage! (Solvers_4_Godunov.jl:1473, recovering primitives, gradients and thermo coefficients on a mesh) and compute_residuals! (Solvers_4_Godunov.jl:1475, inviscid/viscous flux kernels at :1339-1370), and the stage kernel _rk_stage! (Solvers_4_Godunov.jl:874-886) updates the conserved mesh fields rho, rhoU, rhoE as W0 - alpha*dt/V*R with a density floor. There is no parameter or hook through which a caller-supplied right-hand side f(t, y) can be passed as the derivative; the state must be a mesh/model/workspace of conserved flow variables, and feeding f would require writing R = -V*f (our own arithmetic) and overriding package internals. So the string maps to code, but that code cannot take one step of y' = f(t, y) for a given f.",
+    "r6_key": "mberto79/XCALibre.jl|RK4|Multistage Runge-Kutta schemes of Jameson"
+   },
+   {
+    "cause": "NOT REACHED (resolution), reason other than member not named",
+    "claim": "mberto79/XCALibre.jl#9",
+    "r5_key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+    "r5_reason": "RK5 maps to the Jameson multistage step step!(::RKJST{5}, ...) of the density-based compressible solver (src/src/Solvers/Solvers_4_Godunov.jl:1455). That step has no right-hand-side argument. Its stage operator R is always the finite-volume flux residual of the compressible Navier-Stokes equations, which compute_residuals! (Solvers_4_Godunov.jl:1338, called at :1475) assembles from the mesh, boundary conditions, flux and reconstruction schemes, and primitive variables recovered from the conserved fields (refresh_stage!, :1430). The state is fixed to five per-cell conserved fields (rho, rhoU x/y/z, rhoE) on a mesh, with element type taken from the mesh. Each stage scales R by alpha*dt/V and clips density to at least 1e-10 (_rk_stage!, :874). A caller-supplied f(t, y) cannot be passed in without replacing the repository's residual routine and adding our own arithmetic (R = -V*f), and the clipping changes the state. The code therefore offers no step of y' = f(t, y) for a given f.",
+    "r6_key": "mberto79/XCALibre.jl|RK5|Multistage Runge-Kutta schemes of Jameson"
+   },
+   {
+    "cause": "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged",
+    "claim": "trixi-framework/Trixi.jl#0",
+    "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f",
+    "r5_reason": "step needs a method/order the function string does not name: every PairedExplicitRK2 constructor requires the positional argument num_stages, which has no default (methods_PERK2.jl:152, :166, :177), and the Butcher tableau (a_matrix) for num_stages > 2 additionally requires either a user-supplied monomial-coefficient file gamma_<num_stages>.txt (no default path, methods_PERK2.jl:152 and :82-86) or spectrum-dependent coefficients optimized from eigenvalues of a Jacobian (methods_PERK2.jl:177-181, 48-54). The string names neither the stage count nor the coefficient set, so the adapter would have to choose the method's tableau.",
+    "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK2|PairedExplicitRK2"
+   },
+   {
+    "cause": "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged",
+    "claim": "trixi-framework/Trixi.jl#1",
+    "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+    "r5_reason": "step needs a method/order the function string does not name: every PairedExplicitRK3 constructor (src/src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:152, :164, :173) takes the number of stages `num_stages` as a positional argument with no default, and additionally needs the free Butcher A-matrix coefficients, either read from a file `a_<num_stages>.txt` under a user-given path (methods_PERK3.jl:82-86) or computed by a stability-polynomial optimization from user-supplied eigenvalues or a semidiscretization's Jacobian (methods_PERK3.jl:27-65). The function string names neither the stage count nor the coefficient set, and the code has no default for either, so building the algorithm object would mean choosing the tableau ourselves.",
+    "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK3|PairedExplicitRK3"
+   },
+   {
+    "cause": "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged",
+    "claim": "trixi-framework/Trixi.jl#2",
+    "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e",
+    "r5_reason": "step needs a method/order the function string does not name: PairedExplicitRK4 is a family of tableaus. Every constructor requires num_stages with no default (src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl:152, :164, :173), and the free part of the Butcher matrix (a_matrix) must come either from a coefficient file a_<num_stages>.txt (methods_PERK4.jl:80-85, asserted to exist at :83) or from a stability-polynomial optimization over problem-specific eigenvalues (methods_PERK4.jl:28-47). Taking a step would require the adapter to choose the stage count and the coefficient set (or the eigenvalues that determine it), which the string does not name and the code does not default.",
+    "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK4|PairedExplicitRK4"
+   }
+  ]
+ },
+ "reclassified_check": {
+  "caught_claims": 13,
+  "caught_r5_keys": 10,
+  "caught_r6_keys": 13,
+  "claims": 13,
+  "missed": [],
+  "r5_keys": 10,
+  "r6_keys": 13
+ },
+ "reclassified_claims": [
+  {
+   "cause": "compiled: anuga/abstract_2d_finite_volumes/quantity_openmp.c, anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+   "cited_files": [
+    "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+    "anuga/abstract_2d_finite_volumes/generic_domain.py",
+    "anuga/abstract_2d_finite_volumes/quantity.py",
+    "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+   ],
+   "claim": "GeoscienceAustralia/anuga_core#3",
+   "function": "evolve_one_rk2_step",
+   "precheck": {
+    "compiled_files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NO ADAPTER: compiled",
+    "out_of_domain": "compiled",
+    "reached": false
+   },
+   "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+   "r5_key_claims": [
+    "GeoscienceAustralia/anuga_core#3",
+    "GeoscienceAustralia/anuga_core#11"
+   ],
+   "r6_key": "GeoscienceAustralia/anuga_core|evolve_one_rk2_step|Heun's predictor–corrector",
+   "r6_key_claims": [
+    "GeoscienceAustralia/anuga_core#3"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "Heun's predictor–corrector"
+  },
+  {
+   "cause": "compiled: anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+   "cited_files": [
+    "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+    "anuga/abstract_2d_finite_volumes/generic_domain.py",
+    "anuga/abstract_2d_finite_volumes/quantity.py"
+   ],
+   "claim": "GeoscienceAustralia/anuga_core#4",
+   "function": "evolve_one_rk3_step",
+   "precheck": {
+    "compiled_files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NO ADAPTER: compiled",
+    "out_of_domain": "compiled",
+    "reached": false
+   },
+   "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+   "r5_key_claims": [
+    "GeoscienceAustralia/anuga_core#4",
+    "GeoscienceAustralia/anuga_core#12"
+   ],
+   "r6_key": "GeoscienceAustralia/anuga_core|evolve_one_rk3_step|SSP-RK3",
+   "r6_key_claims": [
+    "GeoscienceAustralia/anuga_core#4"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "SSP-RK3"
+  },
+  {
+   "cause": "compiled: anuga/shallow_water/gpu/core_kernels.c, anuga/shallow_water/sw_domain_openmp_ext.pyx, anuga/shallow_water/sw_domain_openmp.c",
+   "cited_files": [
+    "anuga/shallow_water/gpu/core_kernels.c",
+    "anuga/shallow_water/shallow_water_domain.py",
+    "anuga/abstract_2d_finite_volumes/generic_domain.py",
+    "anuga/shallow_water/sw_domain_openmp_ext.pyx",
+    "anuga/shallow_water/sw_domain_openmp.c"
+   ],
+   "claim": "GeoscienceAustralia/anuga_core#7",
+   "function": "DE1",
+   "precheck": {
+    "compiled_files": [
+     "anuga/shallow_water/gpu/core_kernels.c",
+     "anuga/shallow_water/sw_domain_openmp_ext.pyx",
+     "anuga/shallow_water/sw_domain_openmp.c"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NO ADAPTER: compiled",
+    "out_of_domain": "compiled",
+    "reached": false
+   },
+   "r5_key": "GeoscienceAustralia__anuga_core__DE1__cc802437b6",
+   "r5_key_claims": [
+    "GeoscienceAustralia/anuga_core#7"
+   ],
+   "r6_key": "GeoscienceAustralia/anuga_core|DE1|Heun's predictor–corrector",
+   "r6_key_claims": [
+    "GeoscienceAustralia/anuga_core#7"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "Heun's predictor–corrector"
+  },
+  {
+   "cause": "compiled: anuga/shallow_water/sw_domain_openmp_ext.pyx",
+   "cited_files": [
+    "anuga/shallow_water/sw_domain_openmp_ext.pyx",
+    "anuga/shallow_water/shallow_water_domain.py",
+    "anuga/abstract_2d_finite_volumes/generic_domain.py"
+   ],
+   "claim": "GeoscienceAustralia/anuga_core#9",
+   "function": "DE2",
+   "precheck": {
+    "compiled_files": [
+     "anuga/shallow_water/sw_domain_openmp_ext.pyx"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NO ADAPTER: compiled",
+    "out_of_domain": "compiled",
+    "reached": false
+   },
+   "r5_key": "GeoscienceAustralia__anuga_core__DE2__58e96ecda0",
+   "r5_key_claims": [
+    "GeoscienceAustralia/anuga_core#9"
+   ],
+   "r6_key": "GeoscienceAustralia/anuga_core|DE2|SSP-RK3",
+   "r6_key_claims": [
+    "GeoscienceAustralia/anuga_core#9"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "SSP-RK3"
+  },
+  {
+   "cause": "compiled: anuga/abstract_2d_finite_volumes/quantity_openmp.c, anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+   "cited_files": [
+    "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+    "anuga/abstract_2d_finite_volumes/generic_domain.py",
+    "anuga/abstract_2d_finite_volumes/quantity.py",
+    "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+   ],
+   "claim": "GeoscienceAustralia/anuga_core#11",
+   "function": "evolve_one_rk2_step",
+   "precheck": {
+    "compiled_files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NO ADAPTER: compiled",
+    "out_of_domain": "compiled",
+    "reached": false
+   },
+   "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+   "r5_key_claims": [
+    "GeoscienceAustralia/anuga_core#3",
+    "GeoscienceAustralia/anuga_core#11"
+   ],
+   "r6_key": "GeoscienceAustralia/anuga_core|evolve_one_rk2_step|RK",
+   "r6_key_claims": [
+    "GeoscienceAustralia/anuga_core#11"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "RK"
+  },
+  {
+   "cause": "compiled: anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+   "cited_files": [
+    "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+    "anuga/abstract_2d_finite_volumes/generic_domain.py",
+    "anuga/abstract_2d_finite_volumes/quantity.py"
+   ],
+   "claim": "GeoscienceAustralia/anuga_core#12",
+   "function": "evolve_one_rk3_step",
+   "precheck": {
+    "compiled_files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NO ADAPTER: compiled",
+    "out_of_domain": "compiled",
+    "reached": false
+   },
+   "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+   "r5_key_claims": [
+    "GeoscienceAustralia/anuga_core#4",
+    "GeoscienceAustralia/anuga_core#12"
+   ],
+   "r6_key": "GeoscienceAustralia/anuga_core|evolve_one_rk3_step|RK",
+   "r6_key_claims": [
+    "GeoscienceAustralia/anuga_core#12"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "RK"
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitEuler.C, framework/src/executioners/TransientBase.C, framework/src/systems/SolverSystem.C",
+   "cited_files": [
+    "framework/src/timeintegrators/ExplicitEuler.C",
+    "framework/src/executioners/TransientBase.C",
+    "framework/src/systems/SolverSystem.C"
+   ],
+   "claim": "idaholab/moose#1",
+   "function": "ExplicitEuler",
+   "precheck": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitEuler.C",
+     "framework/src/executioners/TransientBase.C",
+     "framework/src/systems/SolverSystem.C"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NO ADAPTER: compiled",
+    "out_of_domain": "compiled",
+    "reached": false
+   },
+   "r5_key": "idaholab__moose__ExplicitEuler__03bbe10ff4",
+   "r5_key_claims": [
+    "idaholab/moose#1"
+   ],
+   "r6_key": "idaholab/moose|ExplicitEuler|explicit Euler",
+   "r6_key_claims": [
+    "idaholab/moose#1"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "explicit Euler"
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ActuallyExplicitEuler.C, framework/include/timeintegrators/ActuallyExplicitEuler.h, framework/src/timeintegrators/ExplicitTimeIntegrator.C",
+   "cited_files": [
+    "framework/src/timeintegrators/ActuallyExplicitEuler.C",
+    "framework/include/timeintegrators/ActuallyExplicitEuler.h",
+    "framework/src/timeintegrators/ExplicitTimeIntegrator.C"
+   ],
+   "claim": "idaholab/moose#2",
+   "function": "ActuallyExplicitEuler",
+   "precheck": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ActuallyExplicitEuler.C",
+     "framework/include/timeintegrators/ActuallyExplicitEuler.h",
+     "framework/src/timeintegrators/ExplicitTimeIntegrator.C"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NO ADAPTER: compiled",
+    "out_of_domain": "compiled",
+    "reached": false
+   },
+   "r5_key": "idaholab__moose__ActuallyExplicitEuler__2a011ed080",
+   "r5_key_claims": [
+    "idaholab/moose#2"
+   ],
+   "r6_key": "idaholab/moose|ActuallyExplicitEuler|forward/explicit Euler",
+   "r6_key_claims": [
+    "idaholab/moose#2"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "forward/explicit Euler"
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitRK2.C, framework/src/timeintegrators/ExplicitMidpoint.C, framework/include/timeintegrators/ExplicitMidpoint.h",
+   "cited_files": [
+    "framework/src/timeintegrators/ExplicitRK2.C",
+    "framework/src/timeintegrators/ExplicitMidpoint.C",
+    "framework/include/timeintegrators/ExplicitMidpoint.h"
+   ],
+   "claim": "idaholab/moose#5",
+   "function": "ExplicitMidpoint",
+   "precheck": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitRK2.C",
+     "framework/src/timeintegrators/ExplicitMidpoint.C",
+     "framework/include/timeintegrators/ExplicitMidpoint.h"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NO ADAPTER: compiled",
+    "out_of_domain": "compiled",
+    "reached": false
+   },
+   "r5_key": "idaholab__moose__ExplicitMidpoint__a9763168da",
+   "r5_key_claims": [
+    "idaholab/moose#5"
+   ],
+   "r6_key": "idaholab/moose|ExplicitMidpoint|explicit midpoint",
+   "r6_key_claims": [
+    "idaholab/moose#5"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "explicit midpoint"
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitRK2.C, framework/src/timeintegrators/Heun.C, framework/include/timeintegrators/Heun.h, framework/src/systems/NonlinearSystem.C",
+   "cited_files": [
+    "framework/src/timeintegrators/ExplicitRK2.C",
+    "framework/src/timeintegrators/Heun.C",
+    "framework/include/timeintegrators/Heun.h",
+    "framework/src/systems/NonlinearSystem.C"
+   ],
+   "claim": "idaholab/moose#6",
+   "function": "Heun",
+   "precheck": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitRK2.C",
+     "framework/src/timeintegrators/Heun.C",
+     "framework/include/timeintegrators/Heun.h",
+     "framework/src/systems/NonlinearSystem.C"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NO ADAPTER: compiled",
+    "out_of_domain": "compiled",
+    "reached": false
+   },
+   "r5_key": "idaholab__moose__Heun__e20840b164",
+   "r5_key_claims": [
+    "idaholab/moose#6"
+   ],
+   "r6_key": "idaholab/moose|Heun|Heun's (or \"improved Euler\")",
+   "r6_key_claims": [
+    "idaholab/moose#6"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "Heun's (or \"improved Euler\")"
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitRK2.C, framework/src/timeintegrators/Ralston.C, framework/include/timeintegrators/Ralston.h, framework/include/timeintegrators/ExplicitRK2.h",
+   "cited_files": [
+    "framework/src/timeintegrators/ExplicitRK2.C",
+    "framework/src/timeintegrators/Ralston.C",
+    "framework/include/timeintegrators/Ralston.h",
+    "framework/include/timeintegrators/ExplicitRK2.h"
+   ],
+   "claim": "idaholab/moose#7",
+   "function": "Ralston",
+   "precheck": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitRK2.C",
+     "framework/src/timeintegrators/Ralston.C",
+     "framework/include/timeintegrators/Ralston.h",
+     "framework/include/timeintegrators/ExplicitRK2.h"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NO ADAPTER: compiled",
+    "out_of_domain": "compiled",
+    "reached": false
+   },
+   "r5_key": "idaholab__moose__Ralston__10e38ebe0f",
+   "r5_key_claims": [
+    "idaholab/moose#7"
+   ],
+   "r6_key": "idaholab/moose|Ralston|Ralston's",
+   "r6_key_claims": [
+    "idaholab/moose#7"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "Ralston's"
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitTVDRK2.C, framework/include/timeintegrators/ExplicitTVDRK2.h",
+   "cited_files": [
+    "framework/src/timeintegrators/ExplicitTVDRK2.C",
+    "framework/include/timeintegrators/ExplicitTVDRK2.h"
+   ],
+   "claim": "idaholab/moose#20",
+   "function": "ExplicitTVDRK2",
+   "precheck": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitTVDRK2.C",
+     "framework/include/timeintegrators/ExplicitTVDRK2.h"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NO ADAPTER: compiled",
+    "out_of_domain": "compiled",
+    "reached": false
+   },
+   "r5_key": "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+   "r5_key_claims": [
+    "idaholab/moose#20",
+    "idaholab/moose#21"
+   ],
+   "r6_key": "idaholab/moose|ExplicitTVDRK2|None",
+   "r6_key_claims": [
+    "idaholab/moose#20"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": null
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitTVDRK2.C, framework/include/timeintegrators/ExplicitTVDRK2.h",
+   "cited_files": [
+    "framework/src/timeintegrators/ExplicitTVDRK2.C",
+    "framework/include/timeintegrators/ExplicitTVDRK2.h"
+   ],
+   "claim": "idaholab/moose#21",
+   "function": "ExplicitTVDRK2",
+   "precheck": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitTVDRK2.C",
+     "framework/include/timeintegrators/ExplicitTVDRK2.h"
+    ],
+    "removed": true
+   },
+   "r5": {
+    "cause": "NO ADAPTER: compiled",
+    "out_of_domain": "compiled",
+    "reached": false
+   },
+   "r5_key": "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+   "r5_key_claims": [
+    "idaholab/moose#20",
+    "idaholab/moose#21"
+   ],
+   "r6_key": "idaholab/moose|ExplicitTVDRK2|ExplicitTVDRK2",
+   "r6_key_claims": [
+    "idaholab/moose#21"
+   ],
+   "replay": "removed by the compiled pre-check",
+   "scheme": "ExplicitTVDRK2"
+  }
+ ],
+ "report_crosscheck": {
+  "agree": true,
+  "replay": {
+   "in_domain": 23,
+   "in_domain_queue_time": 36,
+   "not_reached": 16,
+   "reached": 7,
+   "reclassified_at_adapter_stage": 13
+  },
+  "report": {
+   "in_domain": 23,
+   "in_domain_queue_time": 36,
+   "not_reached": 16,
+   "reached": 7,
+   "reclassified_at_adapter_stage": 13
+  }
+ },
+ "variant_step_site_only": {
+  "headline": {
+   "in_domain_claims": 23,
+   "keys": {
+    "r5": 15,
+    "r6": 21
+   },
+   "reached_r5": {
+    "claims": 7,
+    "of": 23,
+    "r5_keys": 6
+   },
+   "removed_by_precheck": {
+    "claims": 0,
+    "of": 23,
+    "r6_keys": 0
+   },
+   "still_not_reached": {
+    "by_cause": {
+     "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged": {
+      "claims": 6,
+      "ids": [
+       "idaholab/moose#11",
+       "idaholab/moose#12",
+       "idaholab/moose#13",
+       "trixi-framework/Trixi.jl#0",
+       "trixi-framework/Trixi.jl#1",
+       "trixi-framework/Trixi.jl#2"
+      ]
+     },
+     "NOT REACHED (resolution), reason other than member not named": {
+      "claims": 7,
+      "ids": [
+       "mberto79/XCALibre.jl#3",
+       "mberto79/XCALibre.jl#4",
+       "mberto79/XCALibre.jl#5",
+       "mberto79/XCALibre.jl#6",
+       "mberto79/XCALibre.jl#7",
+       "mberto79/XCALibre.jl#8",
+       "mberto79/XCALibre.jl#9"
+      ]
+     }
+    },
+    "claims": 13,
+    "of": 23,
+    "r6_keys": 11
+   },
+   "would_be_reached": {
+    "claims": 10,
+    "of": 23,
+    "of_which_reached_r5": 7,
+    "r6_keys": 10
+   }
+  },
+  "reclassified_check": {
+   "caught_claims": 13,
+   "caught_r5_keys": 10,
+   "caught_r6_keys": 13,
+   "claims": 13,
+   "missed": [],
+   "r5_keys": 10,
+   "r6_keys": 13
+  }
+ },
+ "what": "round 6 reach baseline: replay of the round 5 stage B queue under (function, scheme) keying and a compiled-language pre-check (benchmark/claims_r6/reach_baseline.py)"
+}
