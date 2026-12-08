@@ -1,0 +1,47 @@
+# MEMBER.txt: trixi-framework/Trixi.jl #1, round 7 G1 member channel (PREREG_R7.md, entry "Round 7, G1", item 2)
+# The member is defined by the coefficient bytes below (sha256), not by the constructor call. A verdict on this claim is worded
+# "for the member with sha256 a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b".
+claim: trixi-framework/Trixi.jl #1
+record commit (Trixi.jl, population_archives.json): bf8b8f74d37311527e0cd5a83a212543689bb077
+docs file: docs/src/time_integration.md at the record commit, sha256 443cc2baf4872e6fa0da9972703e5d29f717fce8480bc5b057c9a69b297edef2
+docs lines: docs/src/time_integration.md:92-93 (using Convex, ECOS, NLsolve / using Trixi), :99-118 (mesh, equations, solver, semi), :144 (tspan = (0.0, 1.0)), :192 (the constructor)
+constructor call: Trixi.PairedExplicitRK3(8, tspan, semi)
+lockfile: benchmark/stepmap/out/harvest_env/logs/trixi-framework__Trixi.jl.r7.Manifest.toml sha256 90e28c78d2195cff8dc69880fcfa47abef54e171f47af7febe4083e68f8964c4
+julia: 1.13.4
+OpenBLAS_jll: 0.3.30+1 (libblastrampoline_jll 5.15.0+0; LBTConfig([ILP64] libopenblas64_.so))
+environment: OPENBLAS_NUM_THREADS=1, JULIA_NUM_THREADS=1 (member.jl refuses any other setting)
+CPU model: Intel(R) Xeon(R) CPU @ 2.20GHz (4 CPU threads)
+script: benchmark/claims_r7/g1_member/member.jl sha256 7837f1ae285c820ef9a27bddf5b3eb9dca9acfa0f7b79738005450d433d3a396
+reproducibility: two fresh processes gave byte-identical coefficient bytes
+reproduces SPIKE_G1_R7.md part 1 (BLAS = 1 member): 21 of 21 values equal as doubles
+reproduces SPIKE_G1_R7.md part 2 (a), BLAS = 1 row, recomputed exactly from these doubles: fl(c_i - a_{i,i-1}) rounds at rows 3 (2^-56), 4 (2^-55), 6 (2^-55), 8 (2^-55); NLsolve equation 1 - 4 a87 - a76 = 0; b.r - 1/2 = 2^-55.6, b.r^2 - 1/3 = 2^-55.6, b.(A r) - 1/6 = -2^-59.6: equal to the table
+member: Trixi.PairedExplicitRK3(8, tspan, semi)
+docs line: docs/src/time_integration.md:192
+type: Trixi.PairedExplicitRK3
+num_stages: 8
+field order: a_matrix (2 x 6, column-major), c (8), dt_opt
+encoding: IEEE 754 binary64, little-endian, 8 bytes per value, concatenated in field order
+doubles: 21
+coefficients sha256: a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b
+values (name, binary64 bit pattern as hex, shortest round-trip decimal):
+  a_matrix[1,1] 0x3fd54b8fa6fa0d67 0.33273688608479407
+  a_matrix[2,1] 0x3fb13827ca7e30cd 0.06726311391520597
+  a_matrix[1,2] 0x3fdf8ba0ffbc7a42 0.4928972718643402
+  a_matrix[2,2] 0x3fbb6b159aa7b08e 0.10710272813565977
+  a_matrix[1,3] 0x3fe4a604e30301bd 0.645266002065959
+  a_matrix[2,3] 0x3fc3ce52da5a5f74 0.15473399793404108
+  a_matrix[1,4] 0x3fe91b1c280a7663 0.78455932445986
+  a_matrix[2,4] 0x3fcb938f5fd62673 0.21544067554014
+  a_matrix[1,5] 0x3fe800dfd982286d 0.7501067398273001
+  a_matrix[2,5] 0x3fcffc8099f75e4c 0.24989326017269986
+  a_matrix[1,6] 0x3fd3ff90133eebca 0.312473315043175
+  a_matrix[2,6] 0x3fc800dfd982286d 0.18752668495682503
+  c[1] 0x0000000000000000 0.0
+  c[2] 0x3fc999999999999a 0.2
+  c[3] 0x3fd999999999999a 0.4
+  c[4] 0x3fe3333333333333 0.6
+  c[5] 0x3fe999999999999a 0.8
+  c[6] 0x3ff0000000000000 1.0
+  c[7] 0x3ff0000000000000 1.0
+  c[8] 0x3fe0000000000000 0.5
+  dt_opt 0x3f81dfc8e0000000 0.008727616630494595

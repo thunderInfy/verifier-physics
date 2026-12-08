@@ -1,0 +1,44 @@
+# MEMBER.txt: trixi-framework/Trixi.jl #0, round 7 G1 member channel (PREREG_R7.md, entry "Round 7, G1", item 2)
+# The member is defined by the coefficient bytes below (sha256), not by the constructor call. A verdict on this claim is worded
+# "for the member with sha256 61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e".
+claim: trixi-framework/Trixi.jl #0
+record commit (Trixi.jl, population_archives.json): bf8b8f74d37311527e0cd5a83a212543689bb077
+docs file: docs/src/time_integration.md at the record commit, sha256 443cc2baf4872e6fa0da9972703e5d29f717fce8480bc5b057c9a69b297edef2
+docs lines: docs/src/time_integration.md:92-93 (using Convex, ECOS, NLsolve / using Trixi), :99-118 (mesh, equations, solver, semi), :144 (tspan = (0.0, 1.0)), :165 (the constructor)
+constructor call: Trixi.PairedExplicitRK2(6, tspan, semi)
+lockfile: benchmark/stepmap/out/harvest_env/logs/trixi-framework__Trixi.jl.r7.Manifest.toml sha256 90e28c78d2195cff8dc69880fcfa47abef54e171f47af7febe4083e68f8964c4
+julia: 1.13.4
+OpenBLAS_jll: 0.3.30+1 (libblastrampoline_jll 5.15.0+0; LBTConfig([ILP64] libopenblas64_.so))
+environment: OPENBLAS_NUM_THREADS=1, JULIA_NUM_THREADS=1 (member.jl refuses any other setting)
+CPU model: Intel(R) Xeon(R) CPU @ 2.20GHz (4 CPU threads)
+script: benchmark/claims_r7/g1_member/member.jl sha256 7837f1ae285c820ef9a27bddf5b3eb9dca9acfa0f7b79738005450d433d3a396
+reproducibility: two fresh processes gave byte-identical coefficient bytes
+reproduces SPIKE_G1_R7.md part 1 (BLAS = 1 member): 18 of 18 values equal as doubles
+reproduces SPIKE_G1_R7.md part 2 (a), recomputed exactly from these doubles: every fl(c_i - a_{i,i-1}) is exact (rows 3-6): equal
+member: Trixi.PairedExplicitRK2(6, tspan, semi)
+docs line: docs/src/time_integration.md:165
+type: Trixi.PairedExplicitRK2
+num_stages: 6
+field order: a_matrix (2 x 4, column-major), c (6), b1, bS, cS, dt_opt
+encoding: IEEE 754 binary64, little-endian, 8 bytes per value, concatenated in field order
+doubles: 18
+coefficients sha256: 61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e
+values (name, binary64 bit pattern as hex, shortest round-trip decimal):
+  a_matrix[1,1] 0x3fb58956b8be10db 0.08412687311471549
+  a_matrix[2,1] 0x3fbda9dc7a752259 0.11587312688528452
+  a_matrix[1,2] 0x3fbcdfca09a10eb6 0.11278975234113883
+  a_matrix[2,2] 0x3fc7f6816195df0b 0.18721024765886116
+  a_matrix[1,3] 0x3fbf352947c6a0ec 0.12190492632237565
+  a_matrix[2,3] 0x3fd1cc4f47a7f15f 0.27809507367762437
+  a_matrix[1,4] 0x3fb6cba29d837e04 0.08904472680614367
+  a_matrix[2,4] 0x3fda4d17589f207f 0.41095527319385633
+  c[1] 0x0000000000000000 0.0
+  c[2] 0x3fb999999999999a 0.1
+  c[3] 0x3fc999999999999a 0.2
+  c[4] 0x3fd3333333333333 0.3
+  c[5] 0x3fd999999999999a 0.4
+  c[6] 0x3fe0000000000000 0.5
+  b1 0x0000000000000000 0.0
+  bS 0x3ff0000000000000 1.0
+  cS 0x3fe0000000000000 0.5
+  dt_opt 0x3f7977eec0000000 0.0062178922817111015
