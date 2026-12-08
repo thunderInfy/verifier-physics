@@ -42,14 +42,51 @@
    "packages": 20
   }
  ],
- "gate": {
-  "at": "2026-12-08T16:09:51Z",
-  "differences": [],
-  "items": 195,
-  "ok": true,
-  "run_r6_py_sha256": "d3f3f5c310c0c114cba29e64a705e36518e763ebbac3631b0bc94c63858f3ef0",
-  "verdict_changes": 0
- },
+ "gate": null,
+ "gates": [
+  {
+   "at": "2026-12-08T16:09:51Z",
+   "differences": [],
+   "items": 195,
+   "label": "first build (venv-py on 3.12.15), the committed RUN",
+   "ok": true,
+   "run_r6_py_sha256": "d3f3f5c310c0c114cba29e64a705e36518e763ebbac3631b0bc94c63858f3ef0",
+   "sha256": {
+    "gate_r6.json": "336d5d881b0fc68dffc6c0b1893a071582435aa82c0e4791a3ada2490ddf6e0a",
+    "gate_score.json": "39ca63da0b3a7139068944ee55a50d8b54613ed9ef91e2d17ebb0e2cd21744f6",
+    "jl_fixtures.jsonl": "83de7ceb8aefaa930389e0364daf82eeae57966dd442a9c728fb0960fcf622fd",
+    "jl_mutants.jsonl": "356f47807a53bd09e3babd80db063aea6f7240ee0dbaf14606371b105bc413ec",
+    "py_fixtures.jsonl": "537ebf462af6a35f18e17fd0860486bdae5bdc1892393bdbf03a6d7bc616b4b5",
+    "py_moose.jsonl": "ee6ec781fe30ced0958121a33dad61b1c70cea1026fb3a043677d15cbff94ffa",
+    "py_pygimli.jsonl": "33da80757a4deded5ec212dfa2125827fc0c3173d3fc3a1424cd79d05900dccf"
+   },
+   "verdict_changes": 0
+  },
+  {
+   "at": "2026-12-08T16:39:39Z",
+   "differences": [],
+   "items": 195,
+   "label": "after the venv-py rebuild on 3.12.3, fresh scratch RUN",
+   "ok": true,
+   "run_r6_py_sha256": "d3f3f5c310c0c114cba29e64a705e36518e763ebbac3631b0bc94c63858f3ef0",
+   "sha256": {
+    "gate_r6.json": "07afecce385f3855f4ce92ddbbb0f8ce959d91e6fd0df036a8a63cbca9e5df51",
+    "gate_score.json": "39ca63da0b3a7139068944ee55a50d8b54613ed9ef91e2d17ebb0e2cd21744f6",
+    "jl_fixtures.jsonl": "83de7ceb8aefaa930389e0364daf82eeae57966dd442a9c728fb0960fcf622fd",
+    "jl_mutants.jsonl": "85a0949c6a0b075ac590faf65a4d00e82821bd65e6958303d685a7d01a00d1d4",
+    "py_fixtures.jsonl": "537ebf462af6a35f18e17fd0860486bdae5bdc1892393bdbf03a6d7bc616b4b5",
+    "py_moose.jsonl": "ee6ec781fe30ced0958121a33dad61b1c70cea1026fb3a043677d15cbff94ffa",
+    "py_pygimli.jsonl": "33da80757a4deded5ec212dfa2125827fc0c3173d3fc3a1424cd79d05900dccf"
+   },
+   "verdict_changes": 0
+  }
+ ],
+ "history": [
+  "First build (2026-12-08 ~15:55 UTC): venv-py was created with install.sh's own interpreter request (`uv venv --python 3.12`), which today picks uv's managed CPython 3.12.15. The lockfile comparison did not check interpreters then, and found 4 of 4 identical; the 13.5 gate (195 / 0) and the round 6 probe (run_r6/) ran on that build.",
+  "The full test suite afterwards ran tests/test_exec_r2_manifest.py's adapter reruns, which skip when /tmp/w0708 is absent: 2 failures, only in the 'python' field (3.12.15 against the committed 3.12.3 of benchmark/artifact_harvest/exec_r2/out/*.json). On 2026-12-04 the same request had given the system CPython 3.12.3. So the first build's venv-py differed from round 2's in the interpreter patch version.",
+  "venv-py was rebuilt on the system CPython 3.12.3 (rebuild_env_r6.sh now names it), the comparison now checks interpreters (venv-py against exec_r2/out, the h3 venvs against their round 3 install logs), and the gate was run again in a fresh scratch RUN: 195 / 0, and its pyGIMLi traces and gate score are byte-identical to the first run's (sha256 below). The probe was NOT rerun. jl_mutants.jsonl differs only in each record's 'file' field, which names the RUN directory (/tmp/r6_run_r5claims against the scratch RUN); every other field of all 60 records is equal.",
+  "What venv-py touches: harvest.VPY is read only by the gate step py_pygimli.jsonl (harvest.gate). The probe of the 10 READY keys (all CliMA/ClimaTimeSteppers.jl) runs Julia with the h3 project; no probe record read venv-py. The h3 Python venvs were on 3.12.15 in round 3 and are now."
+ ],
  "julia": {
   "bin_julia_sha256": "43613f711868069fa3603cdef76d4f9c235a9f5dfe7ffd3156793d9993c7e506",
   "binary": "/tmp/w0708/julia/bin/julia",
@@ -75,8 +112,8 @@
    "version": "3.12.15"
   },
   "venv-py": {
-   "base_executable_sha256": "eaaa308032c4aa063df5880c4c293cd458b4629d503fbc2c03ec163d71f7f790",
-   "version": "3.12.15"
+   "base_executable_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+   "version": "3.12.3"
   }
  },
  "what": "round 6 rebuild of the probe environment /tmp/w0708 (benchmark/claims_r6/rebuild_env_r6.sh) compared with the committed round 3 lockfiles"

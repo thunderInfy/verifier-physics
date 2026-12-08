@@ -49,7 +49,8 @@ echo "location: $ROOT -> $(readlink -f "$ROOT")"
 # ---- julia and the round 2 sources: the committed install.sh, unchanged
 bash "$R2S/install.sh" src julia || { echo "STOP: install.sh src/julia failed"; exit 1; }
 
-# ---- venv-py
+# ---- venv-py (REDO containing "venv-py" rebuilds it; logged)
+case " ${REDO:-} " in *" venv-py "*) echo "== venv-py marker removed by REDO $(date -u +%FT%TZ)"; rm -f "$ROOT/done.venv" ;; esac
 if [ ! -e "$ROOT/done.venv" ]; then
   . "$R2S/env.sh"
   req=$ROOT/venv-py.requirements.txt
@@ -64,7 +65,10 @@ pins.update(top)
 print("\n".join(f"{k}=={v}" for k, v in sorted(pins.items())))
 EOF
   echo "venv-py requirements:"; cat "$req"
-  uv venv --clear --python 3.12 "$ROOT/venv-py" \
+  # interpreter: install.sh asks `--python 3.12`, which on 2026-12-04 gave the system CPython 3.12.3 (the committed
+  # exec_r2/out/*.json record "python": "3.12.3"); today the same request picks uv's managed 3.12.15, so we name it
+  uv venv --clear --python-preference only-system --python 3.12.3 "$ROOT/venv-py" \
+    && [ "$("$ROOT/venv-py/bin/python" -c 'import platform; print(platform.python_version())')" = 3.12.3 ] \
     && VIRTUAL_ENV=$ROOT/venv-py uv pip install --no-deps -r "$req" \
     && VIRTUAL_ENV=$ROOT/venv-py uv pip check \
     && PYTHONPATH="$ROOT/src/gimli-org__pyGIMLi" "$ROOT/venv-py/bin/python" -c "import pygimli, scooby, matplotlib, scipy; print('venv-py import ok', pygimli.__file__)" \
@@ -147,6 +151,7 @@ ALL="CliMA__ClimaTimeSteppers.jl gimli-org__pyGIMLi idaholab__moose"
 [ $# -gt 0 ] && ALL="$*"
 # REDO="DIR ..." removes those repositories' done/failed markers first (logged), so they are installed again
 for d in ${REDO:-}; do
+  [ "$d" = venv-py ] && continue
   echo "== $d markers removed by REDO $(date -u +%FT%TZ)" | tee -a "$SUM"; rm -f "$H3/done.$d" "$H3/failed.$d"
 done
 for d in $ALL; do

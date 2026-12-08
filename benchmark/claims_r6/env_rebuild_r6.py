@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -23,9 +24,31 @@ import tomllib
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 LOCK = os.path.join(ROOT, "benchmark", "stepmap", "out", "harvest_env", "logs")
+R2_OUT = os.path.join(ROOT, "benchmark", "artifact_harvest", "exec_r2", "out")
 ENV_SH = os.path.join(ROOT, "benchmark", "artifact_harvest", "exec_r2", "scripts", "env.sh")
 W = "/tmp/w0708"
 H3 = f"{W}/h3"
+GATE_FILES = ("gate_r6.json", "gate_score.json", "py_pygimli.jsonl", "py_moose.jsonl", "py_fixtures.jsonl",
+              "jl_fixtures.jsonl", "jl_mutants.jsonl")
+HISTORY = (
+    "First build (2026-12-08 ~15:55 UTC): venv-py was created with install.sh's own interpreter request "
+    "(`uv venv --python 3.12`), which today picks uv's managed CPython 3.12.15. The lockfile comparison did not "
+    "check interpreters then, and found 4 of 4 identical; the 13.5 gate (195 / 0) and the round 6 probe "
+    "(run_r6/) ran on that build.",
+    "The full test suite afterwards ran tests/test_exec_r2_manifest.py's adapter reruns, which skip when /tmp/w0708 "
+    "is absent: 2 failures, only in the 'python' field (3.12.15 against the committed 3.12.3 of "
+    "benchmark/artifact_harvest/exec_r2/out/*.json). On 2026-12-04 the same request had given the system CPython "
+    "3.12.3. So the first build's venv-py differed from round 2's in the interpreter patch version.",
+    "venv-py was rebuilt on the system CPython 3.12.3 (rebuild_env_r6.sh now names it), the comparison now checks "
+    "interpreters (venv-py against exec_r2/out, the h3 venvs against their round 3 install logs), and the gate was "
+    "run again in a fresh scratch RUN: 195 / 0, and its pyGIMLi traces and gate score are byte-identical to the "
+    "first run's (sha256 below). The probe was NOT rerun. jl_mutants.jsonl differs only in each record's 'file' "
+    "field, which names the RUN directory (/tmp/r6_run_r5claims against the scratch RUN); every other field of "
+    "all 60 records is equal.",
+    "What venv-py touches: harvest.VPY is read only by the gate step py_pygimli.jsonl (harvest.gate). The probe of "
+    "the 10 READY keys (all CliMA/ClimaTimeSteppers.jl) runs Julia with the h3 project; no probe record read "
+    "venv-py. The h3 Python venvs were on 3.12.15 in round 3 and are now.",
+)
 OUT_JSON = os.path.join(HERE, "ENV_REBUILD_R6.json")
 OUT_MD = os.path.join(HERE, "ENV_REBUILD_R6.md")
 
@@ -96,7 +119,7 @@ def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True).stdout.strip()
 
 
-def build(gate_json=None):
+def build(gates=None):
     real = os.path.realpath(W)
     doc = {"what": "round 6 rebuild of the probe environment /tmp/w0708 (benchmark/claims_r6/rebuild_env_r6.sh) "
                    "compared with the committed round 3 lockfiles",
@@ -144,15 +167,32 @@ def build(gate_json=None):
             lock = f"benchmark/stepmap/out/harvest_env/logs/{d}.freeze.txt"
             marker, failed = os.path.exists(f"{H3}/done.{d}"), os.path.exists(f"{H3}/failed.{d}")
         diffs = freeze_diff(old, new)
+        # the interpreter: venv-py's round 2 version is recorded in the committed adapter outputs; the h3 venvs'
+        # in their round 3 install logs ("Using Python X environment at")
+        got = doc["python"][k]["version"]
+        if k == "venv-py":
+            want = {json.load(open(os.path.join(R2_OUT, f))).get("python") for f in sorted(os.listdir(R2_OUT))}
+            want.discard(None)
+        else:
+            want = set(re.findall(r"Using Python (\S+) environment at", open(os.path.join(LOCK, f"{d}.log")).read()))
+        if want != {got}:
+            diffs.append(("(interpreter)", ", ".join(sorted(want)) or None, got))
         doc["environments"].append({"env": k, "kind": "python", "lockfile": lock, "packages": len(new),
                                     "identical": not diffs,
                                     "differences": [{"what": w, "old": o, "new": x} for w, o, x in diffs],
                                     "done_marker": marker, "failed_marker": failed})
     doc["all_identical"] = all(e["identical"] for e in doc["environments"]) and doc["julia"]["tarball_ok"]
-    if gate_json:
-        g = json.load(open(gate_json))
-        doc["gate"] = {k: g.get(k) for k in ("at", "ok", "items", "verdict_changes", "differences",
-                                             "run_r6_py_sha256")}
+    doc["gates"] = []
+    for spec in gates or []:
+        label, path = spec.split("=", 1)
+        g = json.load(open(path))
+        rec = {"label": label, **{k: g.get(k) for k in ("at", "ok", "items", "verdict_changes", "differences",
+                                                         "run_r6_py_sha256")}}
+        run_dir = os.path.dirname(os.path.abspath(path))
+        rec["sha256"] = {n: sha256(os.path.join(run_dir, n)) for n in GATE_FILES
+                         if os.path.exists(os.path.join(run_dir, n))}
+        doc["gates"].append(rec)
+    doc["history"] = HISTORY
     return doc
 
 
@@ -194,18 +234,19 @@ def markdown(doc):
           "entry, so neither the run nor its environment check reads them) and install.sh's env-rt/env-cts/env-xcal "
           "(round 2 projects, read by neither the gate nor the probe, and with no committed lockfile).",
           "", "## 13.5 gate (`run_r6.py gate`)", ""]
-    g = doc["gate"]
-    if g:
-        L.append(f"- ok {g['ok']}, items {g['items']}, verdict changes {g['verdict_changes']}, differences "
-                 f"{g['differences']} (at {g['at']}; run_r6.py sha256 `{g['run_r6_py_sha256']}`)")
-    else:
+    for g in doc["gates"]:
+        L.append(f"- {g['label']}: ok {g['ok']}, items {g['items']}, verdict changes {g['verdict_changes']}, "
+                 f"differences {g['differences']} (at {g['at']}; run_r6.py sha256 `{g['run_r6_py_sha256']}`)")
+        L += [f"  - `{n}` sha256 `{h}`" for n, h in g["sha256"].items()]
+    if not doc["gates"]:
         L.append("- not run")
+    L += ["", "## History of this rebuild (interpreter of venv-py)", ""] + [f"- {h}" for h in doc["history"]]
     return "\n".join(L) + "\n"
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gate")
+    ap.add_argument("--gate", action="append", metavar="LABEL=RUN/gate_r6.json")
     a = ap.parse_args(argv)
     doc = build(a.gate)
     with open(OUT_JSON, "w") as fh:
