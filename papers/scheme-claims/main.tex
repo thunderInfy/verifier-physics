@@ -2919,7 +2919,10 @@ the witness, of every verdict except \textsf{MALFORMED} and \textsf{INCONSISTENT
 kind; set 4 exposed it only for the two SSP kinds. Reconstruction witnesses are a separate, open gap. The same
 scorer later checked the frozen pins of sets 3 and 4 against the layer-B rows of main rather than those of their
 pins, so the v4 pin's own check failed once rows were added; it now reads the layer-B copies recorded at each pin
-(no recorded verdict or result changed).\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
+(no recorded verdict or result changed). Last, the comparison of a rebuilt probe environment with its lockfiles
+checked packages and not interpreters, so one probe ran with a Python interpreter one patch version off the recorded
+one; it now checks every interpreter and fails when none is recorded, and a rerun on the corrected environment agreed
+on every claim.\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
 
 \paragraph{Fault 1: the family and the fixes.} What was checked for ``no reported verdict changes'': of the
 \rn{fault.specs} spec files behind the paper's verdicts, none divides by an identically zero expression

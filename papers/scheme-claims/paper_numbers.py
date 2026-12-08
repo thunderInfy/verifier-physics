@@ -3402,6 +3402,9 @@ FAULT_ROWS = (
     # a wrong verdict of the scheme checks (REFUTED on an '=' a JSON decimal states), latent (no recorded verdict
     # went through it): fault 7 of the trust section
     ("2026-12-02", "A checker fault, a binary float for a printed decimal", "told: scheme checks"),
+    # our benchmark code again: the round 6 environment comparison checked packages, not interpreters (no verdict of
+    # the checker involved; the probe rerun agreed on all 23 claims)
+    ("2026-12-08", "Our environment comparison, not the checker", "test harness"),
 )
 
 
