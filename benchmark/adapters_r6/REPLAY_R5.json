@@ -1,0 +1,2245 @@
+{
+ "baseline_comparison": {
+  "agree": true,
+  "baseline_d3s_counts": {
+   "not_reached": 13,
+   "reached": 10,
+   "removed": 0
+  },
+  "claims_compared": 36,
+  "disagreements": []
+ },
+ "claims": [
+  {
+   "cause": "reached in round 5",
+   "claim": "CliMA/ClimaTimeSteppers.jl#0",
+   "class": "would be reached (upper bound)",
+   "class_d3s": "would be reached (upper bound)",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": null,
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#0"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": true,
+   "r6_folder": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__LSRK54CarpenterKennedy__4878c187a5",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRK54CarpenterKennedy|LSRK54CarpenterKennedy",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#0"
+   ]
+  },
+  {
+   "cause": "reached in round 5",
+   "claim": "CliMA/ClimaTimeSteppers.jl#1",
+   "class": "would be reached (upper bound)",
+   "class_d3s": "would be reached (upper bound)",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": null,
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#1"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": true,
+   "r6_folder": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__LSRK144NiegemannDiehlBusch__a3a589e7d7",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRK144NiegemannDiehlBusch|LSRK144NiegemannDiehlBusch",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#1"
+   ]
+  },
+  {
+   "cause": "member not named in round 5; the (function, scheme) key names it",
+   "claim": "CliMA/ClimaTimeSteppers.jl#42",
+   "class": "would be reached (upper bound)",
+   "class_d3s": "would be reached (upper bound)",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#42",
+    "CliMA/ClimaTimeSteppers.jl#43",
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP22Heuns__7a6945324a",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP22Heuns",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#42"
+   ]
+  },
+  {
+   "cause": "member not named in round 5; the (function, scheme) key names it",
+   "claim": "CliMA/ClimaTimeSteppers.jl#43",
+   "class": "would be reached (upper bound)",
+   "class_d3s": "would be reached (upper bound)",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#42",
+    "CliMA/ClimaTimeSteppers.jl#43",
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP33ShuOsher",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#43"
+   ]
+  },
+  {
+   "cause": "member not named in round 5; the (function, scheme) key names it",
+   "claim": "CliMA/ClimaTimeSteppers.jl#44",
+   "class": "would be reached (upper bound)",
+   "class_d3s": "would be reached (upper bound)",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#42",
+    "CliMA/ClimaTimeSteppers.jl#43",
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__RK4__4dad47504d",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|RK4",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ]
+  },
+  {
+   "cause": "reached in round 5",
+   "claim": "CliMA/ClimaTimeSteppers.jl#45",
+   "class": "would be reached (upper bound)",
+   "class_d3s": "would be reached (upper bound)",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": null,
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#45",
+    "CliMA/ClimaTimeSteppers.jl#82"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": true,
+   "r6_folder": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|LSRKEulerMethod",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#45"
+   ]
+  },
+  {
+   "cause": "reached in round 5",
+   "claim": "CliMA/ClimaTimeSteppers.jl#79",
+   "class": "would be reached (upper bound)",
+   "class_d3s": "would be reached (upper bound)",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": null,
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#79"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": true,
+   "r6_folder": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__SSP22Heuns__a33d572160",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|SSP22Heuns|SSP22Heuns",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#79"
+   ]
+  },
+  {
+   "cause": "reached in round 5",
+   "claim": "CliMA/ClimaTimeSteppers.jl#80",
+   "class": "would be reached (upper bound)",
+   "class_d3s": "would be reached (upper bound)",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": null,
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#80"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": true,
+   "r6_folder": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__SSP33ShuOsher__37be69573d",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|SSP33ShuOsher|SSP33ShuOsher",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#80"
+   ]
+  },
+  {
+   "cause": "reached in round 5",
+   "claim": "CliMA/ClimaTimeSteppers.jl#81",
+   "class": "would be reached (upper bound)",
+   "class_d3s": "would be reached (upper bound)",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": null,
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#81"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": true,
+   "r6_folder": "CliMA__ClimaTimeSteppers.jl__RK4__RK4__15f46627b5",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|RK4|RK4",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#81"
+   ]
+  },
+  {
+   "cause": "reached in round 5",
+   "claim": "CliMA/ClimaTimeSteppers.jl#82",
+   "class": "would be reached (upper bound)",
+   "class_d3s": "would be reached (upper bound)",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": null,
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "r5_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#45",
+    "CliMA/ClimaTimeSteppers.jl#82"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": true,
+   "r6_folder": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|forward Euler",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#82"
+   ]
+  },
+  {
+   "cause": "compiled: anuga/abstract_2d_finite_volumes/quantity_openmp.c, anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+   "claim": "GeoscienceAustralia/anuga_core#3",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "removed by the compiled pre-check",
+   "d3": {
+    "compiled_files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp.c"
+    ],
+    "removed": true
+   },
+   "r5_cause": "NO ADAPTER: compiled",
+   "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+   "r5_key_claims": [
+    "GeoscienceAustralia/anuga_core#3",
+    "GeoscienceAustralia/anuga_core#11"
+   ],
+   "r5_out_of_domain": "compiled",
+   "r5_reached": false,
+   "r6_folder": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__Heun-s-predictor-corrector__bb5ec40d15",
+   "r6_key": "GeoscienceAustralia/anuga_core|evolve_one_rk2_step|Heun's predictor–corrector",
+   "r6_key_claims": [
+    "GeoscienceAustralia/anuga_core#3"
+   ]
+  },
+  {
+   "cause": "compiled: anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+   "claim": "GeoscienceAustralia/anuga_core#4",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "removed by the compiled pre-check",
+   "d3": {
+    "compiled_files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "removed": true
+   },
+   "r5_cause": "NO ADAPTER: compiled",
+   "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+   "r5_key_claims": [
+    "GeoscienceAustralia/anuga_core#4",
+    "GeoscienceAustralia/anuga_core#12"
+   ],
+   "r5_out_of_domain": "compiled",
+   "r5_reached": false,
+   "r6_folder": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__SSP-RK3__566fc3e520",
+   "r6_key": "GeoscienceAustralia/anuga_core|evolve_one_rk3_step|SSP-RK3",
+   "r6_key_claims": [
+    "GeoscienceAustralia/anuga_core#4"
+   ]
+  },
+  {
+   "cause": "compiled: anuga/shallow_water/gpu/core_kernels.c, anuga/shallow_water/sw_domain_openmp_ext.pyx, anuga/shallow_water/sw_domain_openmp.c",
+   "claim": "GeoscienceAustralia/anuga_core#7",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "removed by the compiled pre-check",
+   "d3": {
+    "compiled_files": [
+     "anuga/shallow_water/gpu/core_kernels.c",
+     "anuga/shallow_water/sw_domain_openmp_ext.pyx",
+     "anuga/shallow_water/sw_domain_openmp.c"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [
+     "anuga/shallow_water/gpu/core_kernels.c"
+    ],
+    "removed": true
+   },
+   "r5_cause": "NO ADAPTER: compiled",
+   "r5_key": "GeoscienceAustralia__anuga_core__DE1__cc802437b6",
+   "r5_key_claims": [
+    "GeoscienceAustralia/anuga_core#7"
+   ],
+   "r5_out_of_domain": "compiled",
+   "r5_reached": false,
+   "r6_folder": "GeoscienceAustralia__anuga_core__DE1__Heun-s-predictor-corrector__42b6c214f6",
+   "r6_key": "GeoscienceAustralia/anuga_core|DE1|Heun's predictor–corrector",
+   "r6_key_claims": [
+    "GeoscienceAustralia/anuga_core#7"
+   ]
+  },
+  {
+   "cause": "compiled: anuga/shallow_water/sw_domain_openmp_ext.pyx",
+   "claim": "GeoscienceAustralia/anuga_core#9",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "removed by the compiled pre-check",
+   "d3": {
+    "compiled_files": [
+     "anuga/shallow_water/sw_domain_openmp_ext.pyx"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [
+     "anuga/shallow_water/sw_domain_openmp_ext.pyx"
+    ],
+    "removed": true
+   },
+   "r5_cause": "NO ADAPTER: compiled",
+   "r5_key": "GeoscienceAustralia__anuga_core__DE2__58e96ecda0",
+   "r5_key_claims": [
+    "GeoscienceAustralia/anuga_core#9"
+   ],
+   "r5_out_of_domain": "compiled",
+   "r5_reached": false,
+   "r6_folder": "GeoscienceAustralia__anuga_core__DE2__SSP-RK3__5ace8811e2",
+   "r6_key": "GeoscienceAustralia/anuga_core|DE2|SSP-RK3",
+   "r6_key_claims": [
+    "GeoscienceAustralia/anuga_core#9"
+   ]
+  },
+  {
+   "cause": "compiled: anuga/abstract_2d_finite_volumes/quantity_openmp.c, anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+   "claim": "GeoscienceAustralia/anuga_core#11",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "removed by the compiled pre-check",
+   "d3": {
+    "compiled_files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp.c"
+    ],
+    "removed": true
+   },
+   "r5_cause": "NO ADAPTER: compiled",
+   "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+   "r5_key_claims": [
+    "GeoscienceAustralia/anuga_core#3",
+    "GeoscienceAustralia/anuga_core#11"
+   ],
+   "r5_out_of_domain": "compiled",
+   "r5_reached": false,
+   "r6_folder": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__RK__58bd9a0a4f",
+   "r6_key": "GeoscienceAustralia/anuga_core|evolve_one_rk2_step|RK",
+   "r6_key_claims": [
+    "GeoscienceAustralia/anuga_core#11"
+   ]
+  },
+  {
+   "cause": "compiled: anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+   "claim": "GeoscienceAustralia/anuga_core#12",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "removed by the compiled pre-check",
+   "d3": {
+    "compiled_files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [
+     "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+    ],
+    "removed": true
+   },
+   "r5_cause": "NO ADAPTER: compiled",
+   "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+   "r5_key_claims": [
+    "GeoscienceAustralia/anuga_core#4",
+    "GeoscienceAustralia/anuga_core#12"
+   ],
+   "r5_out_of_domain": "compiled",
+   "r5_reached": false,
+   "r6_folder": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__RK__fd109ef8b7",
+   "r6_key": "GeoscienceAustralia/anuga_core|evolve_one_rk3_step|RK",
+   "r6_key_claims": [
+    "GeoscienceAustralia/anuga_core#12"
+   ]
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitEuler.C, framework/src/executioners/TransientBase.C, framework/src/systems/SolverSystem.C",
+   "claim": "idaholab/moose#1",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "removed by the compiled pre-check",
+   "d3": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitEuler.C",
+     "framework/src/executioners/TransientBase.C",
+     "framework/src/systems/SolverSystem.C"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitEuler.C"
+    ],
+    "removed": true
+   },
+   "r5_cause": "NO ADAPTER: compiled",
+   "r5_key": "idaholab__moose__ExplicitEuler__03bbe10ff4",
+   "r5_key_claims": [
+    "idaholab/moose#1"
+   ],
+   "r5_out_of_domain": "compiled",
+   "r5_reached": false,
+   "r6_folder": "idaholab__moose__ExplicitEuler__explicit-Euler__fa403580d2",
+   "r6_key": "idaholab/moose|ExplicitEuler|explicit Euler",
+   "r6_key_claims": [
+    "idaholab/moose#1"
+   ]
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ActuallyExplicitEuler.C, framework/include/timeintegrators/ActuallyExplicitEuler.h, framework/src/timeintegrators/ExplicitTimeIntegrator.C",
+   "claim": "idaholab/moose#2",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "removed by the compiled pre-check",
+   "d3": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ActuallyExplicitEuler.C",
+     "framework/include/timeintegrators/ActuallyExplicitEuler.h",
+     "framework/src/timeintegrators/ExplicitTimeIntegrator.C"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ActuallyExplicitEuler.C"
+    ],
+    "removed": true
+   },
+   "r5_cause": "NO ADAPTER: compiled",
+   "r5_key": "idaholab__moose__ActuallyExplicitEuler__2a011ed080",
+   "r5_key_claims": [
+    "idaholab/moose#2"
+   ],
+   "r5_out_of_domain": "compiled",
+   "r5_reached": false,
+   "r6_folder": "idaholab__moose__ActuallyExplicitEuler__forward-explicit-Euler__f76599a978",
+   "r6_key": "idaholab/moose|ActuallyExplicitEuler|forward/explicit Euler",
+   "r6_key_claims": [
+    "idaholab/moose#2"
+   ]
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitRK2.C, framework/src/timeintegrators/ExplicitMidpoint.C, framework/include/timeintegrators/ExplicitMidpoint.h",
+   "claim": "idaholab/moose#5",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "removed by the compiled pre-check",
+   "d3": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitRK2.C",
+     "framework/src/timeintegrators/ExplicitMidpoint.C",
+     "framework/include/timeintegrators/ExplicitMidpoint.h"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitRK2.C"
+    ],
+    "removed": true
+   },
+   "r5_cause": "NO ADAPTER: compiled",
+   "r5_key": "idaholab__moose__ExplicitMidpoint__a9763168da",
+   "r5_key_claims": [
+    "idaholab/moose#5"
+   ],
+   "r5_out_of_domain": "compiled",
+   "r5_reached": false,
+   "r6_folder": "idaholab__moose__ExplicitMidpoint__explicit-midpoint__783abc7ebc",
+   "r6_key": "idaholab/moose|ExplicitMidpoint|explicit midpoint",
+   "r6_key_claims": [
+    "idaholab/moose#5"
+   ]
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitRK2.C, framework/src/timeintegrators/Heun.C, framework/include/timeintegrators/Heun.h, framework/src/systems/NonlinearSystem.C",
+   "claim": "idaholab/moose#6",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "removed by the compiled pre-check",
+   "d3": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitRK2.C",
+     "framework/src/timeintegrators/Heun.C",
+     "framework/include/timeintegrators/Heun.h",
+     "framework/src/systems/NonlinearSystem.C"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitRK2.C"
+    ],
+    "removed": true
+   },
+   "r5_cause": "NO ADAPTER: compiled",
+   "r5_key": "idaholab__moose__Heun__e20840b164",
+   "r5_key_claims": [
+    "idaholab/moose#6"
+   ],
+   "r5_out_of_domain": "compiled",
+   "r5_reached": false,
+   "r6_folder": "idaholab__moose__Heun__Heun-s-or-improved-Euler__436a148404",
+   "r6_key": "idaholab/moose|Heun|Heun's (or \"improved Euler\")",
+   "r6_key_claims": [
+    "idaholab/moose#6"
+   ]
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitRK2.C, framework/src/timeintegrators/Ralston.C, framework/include/timeintegrators/Ralston.h, framework/include/timeintegrators/ExplicitRK2.h",
+   "claim": "idaholab/moose#7",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "removed by the compiled pre-check",
+   "d3": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitRK2.C",
+     "framework/src/timeintegrators/Ralston.C",
+     "framework/include/timeintegrators/Ralston.h",
+     "framework/include/timeintegrators/ExplicitRK2.h"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitRK2.C"
+    ],
+    "removed": true
+   },
+   "r5_cause": "NO ADAPTER: compiled",
+   "r5_key": "idaholab__moose__Ralston__10e38ebe0f",
+   "r5_key_claims": [
+    "idaholab/moose#7"
+   ],
+   "r5_out_of_domain": "compiled",
+   "r5_reached": false,
+   "r6_folder": "idaholab__moose__Ralston__Ralston-s__d525afd392",
+   "r6_key": "idaholab/moose|Ralston|Ralston's",
+   "r6_key_claims": [
+    "idaholab/moose#7"
+   ]
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "claim": "idaholab/moose#11",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "still not reached",
+   "d3": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+   "r5_key_claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "idaholab__moose__ExplicitSSPRungeKutta__explicit-Strong-Stability-Preserving-SSP__1878238d6b",
+   "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+   "r6_key_claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ]
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "claim": "idaholab/moose#12",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "still not reached",
+   "d3": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+   "r5_key_claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "idaholab__moose__ExplicitSSPRungeKutta__explicit-Strong-Stability-Preserving-SSP__1878238d6b",
+   "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+   "r6_key_claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ]
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "claim": "idaholab/moose#13",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "still not reached",
+   "d3": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+   "r5_key_claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "idaholab__moose__ExplicitSSPRungeKutta__explicit-Strong-Stability-Preserving-SSP__1878238d6b",
+   "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+   "r6_key_claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ]
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitTVDRK2.C, framework/include/timeintegrators/ExplicitTVDRK2.h",
+   "claim": "idaholab/moose#20",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "removed by the compiled pre-check",
+   "d3": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitTVDRK2.C",
+     "framework/include/timeintegrators/ExplicitTVDRK2.h"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitTVDRK2.C"
+    ],
+    "removed": true
+   },
+   "r5_cause": "NO ADAPTER: compiled",
+   "r5_key": "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+   "r5_key_claims": [
+    "idaholab/moose#20",
+    "idaholab/moose#21"
+   ],
+   "r5_out_of_domain": "compiled",
+   "r5_reached": false,
+   "r6_folder": "idaholab__moose__ExplicitTVDRK2__null__f457265828",
+   "r6_key": "idaholab/moose|ExplicitTVDRK2|None",
+   "r6_key_claims": [
+    "idaholab/moose#20"
+   ]
+  },
+  {
+   "cause": "compiled: framework/src/timeintegrators/ExplicitTVDRK2.C, framework/include/timeintegrators/ExplicitTVDRK2.h",
+   "claim": "idaholab/moose#21",
+   "class": "removed by the compiled pre-check",
+   "class_d3s": "removed by the compiled pre-check",
+   "d3": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitTVDRK2.C",
+     "framework/include/timeintegrators/ExplicitTVDRK2.h"
+    ],
+    "removed": true
+   },
+   "d3s": {
+    "compiled_files": [
+     "framework/src/timeintegrators/ExplicitTVDRK2.C"
+    ],
+    "removed": true
+   },
+   "r5_cause": "NO ADAPTER: compiled",
+   "r5_key": "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+   "r5_key_claims": [
+    "idaholab/moose#20",
+    "idaholab/moose#21"
+   ],
+   "r5_out_of_domain": "compiled",
+   "r5_reached": false,
+   "r6_folder": "idaholab__moose__ExplicitTVDRK2__ExplicitTVDRK2__21b8066a88",
+   "r6_key": "idaholab/moose|ExplicitTVDRK2|ExplicitTVDRK2",
+   "r6_key_claims": [
+    "idaholab/moose#21"
+   ]
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "claim": "mberto79/XCALibre.jl#3",
+   "class": "still not reached",
+   "class_d3s": "still not reached",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "mberto79__XCALibre.jl__RK2__53e3562b01",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#3"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "mberto79__XCALibre.jl__RK2__SSP-RK2-Heun-s-method__9f3327adcf",
+   "r6_key": "mberto79/XCALibre.jl|RK2|SSP-RK2 / Heun's method",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#3"
+   ]
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "claim": "mberto79/XCALibre.jl#4",
+   "class": "still not reached",
+   "class_d3s": "still not reached",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "mberto79__XCALibre.jl__RK3__683fa16633",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#4",
+    "mberto79/XCALibre.jl#7"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "mberto79__XCALibre.jl__RK3__RK3__22e3f7ca08",
+   "r6_key": "mberto79/XCALibre.jl|RK3|RK3",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#4"
+   ]
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "claim": "mberto79/XCALibre.jl#5",
+   "class": "still not reached",
+   "class_d3s": "still not reached",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#5",
+    "mberto79/XCALibre.jl#8"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "mberto79__XCALibre.jl__RK4__RK4__3705ffa12a",
+   "r6_key": "mberto79/XCALibre.jl|RK4|RK4",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#5"
+   ]
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "claim": "mberto79/XCALibre.jl#6",
+   "class": "still not reached",
+   "class_d3s": "still not reached",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#6",
+    "mberto79/XCALibre.jl#9"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "mberto79__XCALibre.jl__RK5__RK5__476183d278",
+   "r6_key": "mberto79/XCALibre.jl|RK5|RK5",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#6"
+   ]
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "claim": "mberto79/XCALibre.jl#7",
+   "class": "still not reached",
+   "class_d3s": "still not reached",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "mberto79__XCALibre.jl__RK3__683fa16633",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#4",
+    "mberto79/XCALibre.jl#7"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "mberto79__XCALibre.jl__RK3__Multistage-Runge-Kutta-schemes-of-Jameso__798da02079",
+   "r6_key": "mberto79/XCALibre.jl|RK3|Multistage Runge-Kutta schemes of Jameson",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#7"
+   ]
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "claim": "mberto79/XCALibre.jl#8",
+   "class": "still not reached",
+   "class_d3s": "still not reached",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#5",
+    "mberto79/XCALibre.jl#8"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "mberto79__XCALibre.jl__RK4__Multistage-Runge-Kutta-schemes-of-Jameso__b3724b9bc6",
+   "r6_key": "mberto79/XCALibre.jl|RK4|Multistage Runge-Kutta schemes of Jameson",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#8"
+   ]
+  },
+  {
+   "cause": "NOT REACHED (resolution), reason other than member not named",
+   "claim": "mberto79/XCALibre.jl#9",
+   "class": "still not reached",
+   "class_d3s": "still not reached",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+   "r5_key_claims": [
+    "mberto79/XCALibre.jl#6",
+    "mberto79/XCALibre.jl#9"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "mberto79__XCALibre.jl__RK5__Multistage-Runge-Kutta-schemes-of-Jameso__97b35c247f",
+   "r6_key": "mberto79/XCALibre.jl|RK5|Multistage Runge-Kutta schemes of Jameson",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#9"
+   ]
+  },
+  {
+   "cause": "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged",
+   "claim": "trixi-framework/Trixi.jl#0",
+   "class": "still not reached",
+   "class_d3s": "still not reached",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f",
+   "r5_key_claims": [
+    "trixi-framework/Trixi.jl#0"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534",
+   "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK2|PairedExplicitRK2",
+   "r6_key_claims": [
+    "trixi-framework/Trixi.jl#0"
+   ]
+  },
+  {
+   "cause": "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged",
+   "claim": "trixi-framework/Trixi.jl#1",
+   "class": "still not reached",
+   "class_d3s": "still not reached",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+   "r5_key_claims": [
+    "trixi-framework/Trixi.jl#1"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e",
+   "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK3|PairedExplicitRK3",
+   "r6_key_claims": [
+    "trixi-framework/Trixi.jl#1"
+   ]
+  },
+  {
+   "cause": "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged",
+   "claim": "trixi-framework/Trixi.jl#2",
+   "class": "still not reached",
+   "class_d3s": "still not reached",
+   "d3": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "d3s": {
+    "compiled_files": [],
+    "removed": false
+   },
+   "r5_cause": "NOT REACHED (resolution)",
+   "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e",
+   "r5_key_claims": [
+    "trixi-framework/Trixi.jl#2"
+   ],
+   "r5_out_of_domain": null,
+   "r5_reached": false,
+   "r6_folder": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__PairedExplicitRK4__c2c079fa58",
+   "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK4|PairedExplicitRK4",
+   "r6_key_claims": [
+    "trixi-framework/Trixi.jl#2"
+   ]
+  }
+ ],
+ "inputs": {
+  "benchmark/adapters_r5/QUEUE.json": "22165813db14755deb0e52e7d15fb074f1fd8d24f711334b9cb449a6460c5283",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955/attempt1/resolution.json": "5dd7348b2774ce93857602c17b80f420bf523e4363deeca09a030cb3ebcf3d32",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/attempt1/resolution.json": "1b0dd82b4261ffc0873671bae64f85983580af421f91969a443a516e552da4a5",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0/attempt1/resolution.json": "248e7a74bd7a19d2f8d899146f6a52420db439c61734a8a208c26c11a7fd81e7",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030/attempt1/resolution.json": "dc84ec17587d0690df35f20b7c331d8eb3017a4c72a84f9a2e9c6c5aa918fc10",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70/attempt1/resolution.json": "827316f0406d5dd6e93745c0876ebc8159ac58f6cf5e921fc08ee294d933c668",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad/attempt1/resolution.json": "6f6fc82886aa84765077689833180d8c27bcca608a32acfacde24cef50b1962e",
+  "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883/attempt1/resolution.json": "1e66faa44bb4eedeca12d376fa598090ca03a75780e3b0a2c7c303d989e736a9",
+  "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE1__cc802437b6/attempt1/resolution.json": "dada9022ee80df0d3742d6cee3ae4819c17ccc11a3fb1c46be6c9843edf9b567",
+  "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__DE2__58e96ecda0/attempt1/resolution.json": "88cafd7e116eb72f56fde31a7e9aa089fbea7f553f6d65b989689cfbdfecab71",
+  "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841/attempt1/resolution.json": "bf69b6557024f1e0bb5400d26f1e2868f99ec0c410cbb14522fb858645266c0d",
+  "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102/attempt1/resolution.json": "b62d0e42ed83cb66e005f5c1f881680d1fa744fcaceef6829cefe36a30f72923",
+  "benchmark/adapters_r5/adapters/idaholab__moose__ActuallyExplicitEuler__2a011ed080/attempt1/resolution.json": "85da416bd05a0969c397c28f1fd36bf2866a3a7eefc65f8d636bfa14e44b31da",
+  "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitEuler__03bbe10ff4/attempt1/resolution.json": "b7e098dcfa94f8b79ba128be56bf5eb3fb8ed816008c1439c5fd66e9440a6cf0",
+  "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitMidpoint__a9763168da/attempt1/resolution.json": "b62cfc58661c8704452603c7d067bf69a8e9f191987cb28ea46b7c2a78a1ef26",
+  "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3/attempt1/resolution.json": "a7a0a3557a1a7557877c1b19902290d03e5e02bdcb205f07defc856cb6a98d84",
+  "benchmark/adapters_r5/adapters/idaholab__moose__ExplicitTVDRK2__c2fa28ebec/attempt1/resolution.json": "d47dc7b54a3b7eb47668228b03c820c2d537cfc98fb84d3971d9ce0226012868",
+  "benchmark/adapters_r5/adapters/idaholab__moose__Heun__e20840b164/attempt1/resolution.json": "143ce302c045725572e98d42cdf8cda6596d2563cf87af8ce54dddc3017e1887",
+  "benchmark/adapters_r5/adapters/idaholab__moose__Ralston__10e38ebe0f/attempt1/resolution.json": "2a41c29dce05f9f710bb209ce7939716ea74738207aead409fe2c4c00bd8cf07",
+  "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK2__53e3562b01/attempt1/resolution.json": "7a5fe76e5bcd39ad8300e45ec7b19f93807843c673b49177f680e6f6c578e04f",
+  "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK3__683fa16633/attempt1/resolution.json": "950e252157a3cec2165b2a24c19c628f5ed1087e540ab5c40372fca4f89b8cd6",
+  "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK4__2b0758db70/attempt1/resolution.json": "1399fbb83bfa6efddadeae8e26d2e513260c46ea1491db60e8fa967bcf1cf7e7",
+  "benchmark/adapters_r5/adapters/mberto79__XCALibre.jl__RK5__5e8d0c43b8/attempt1/resolution.json": "1bc6da32b98b302e75dfc48329f6ae3aa845105ce3a3452ee711e36cf5982cd1",
+  "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f/attempt1/resolution.json": "5169e66dfbed52e50ce99c894d1044b7f94e6b8adb539c526c2388a56e854823",
+  "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7/attempt1/resolution.json": "823a23aca44faddd1e03699f6615b7c97a19819c96ed8520dadfbf09894309da",
+  "benchmark/adapters_r5/adapters/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e/attempt1/resolution.json": "f54b98c1c5e3bb8bb9fc3031f029f1d7376b0997523e9b5431d51981e9a330b1",
+  "benchmark/adapters_r5/manifest_r5.json": "547acad912af25a20793a5e19c3cea2d04b87e86e5b99048ff6fa59832772b39",
+  "benchmark/claims_r5/runs/stage_b_20261208/state.json": "ad7b61bed105dff21d9454a1fa7f4a942fca06015bd3b9a595527794417a0915",
+  "benchmark/claims_r6/REACH_BASELINE.json": "d7a53c7e87aade8a7149f53f6490725609ceef3f8fc173addc3206686c95253f"
+ },
+ "new_keys": [
+  {
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ],
+   "folder": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__RK4__4dad47504d",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r5_reached": false,
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|RK4"
+  },
+  {
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#42"
+   ],
+   "folder": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP22Heuns__7a6945324a",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r5_reached": false,
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP22Heuns"
+  },
+  {
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#43"
+   ],
+   "folder": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r5_reached": false,
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP33ShuOsher"
+  },
+  {
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#45"
+   ],
+   "folder": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "r5_reached": true,
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|LSRKEulerMethod"
+  },
+  {
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#82"
+   ],
+   "folder": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "r5_reached": true,
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|forward Euler"
+  }
+ ],
+ "populations": {
+  "in_domain_after_r5_adapter_stage": {
+   "claims": 23,
+   "d3s_figures": {
+    "M1a": {
+     "k": 10,
+     "n": 23
+    },
+    "M1b": {
+     "k": 10,
+     "n": 23
+    },
+    "compiled_share": {
+     "k": 0,
+     "n": 23
+    },
+    "n": 23,
+    "reached_upper_bound": 10,
+    "removed_compiled": 0,
+    "still_not_reached": 13
+   },
+   "d3s_partition": {
+    "removed by the compiled pre-check": 0,
+    "still not reached": 13,
+    "would be reached (upper bound)": 10
+   },
+   "figures": {
+    "M1a": {
+     "k": 10,
+     "n": 23
+    },
+    "M1b": {
+     "k": 10,
+     "n": 20
+    },
+    "compiled_share": {
+     "k": 3,
+     "n": 23
+    },
+    "n": 23,
+    "reached_upper_bound": 10,
+    "removed_compiled": 3,
+    "still_not_reached": 10
+   },
+   "partition": {
+    "removed by the compiled pre-check": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "still not reached": [
+     "mberto79/XCALibre.jl#3",
+     "mberto79/XCALibre.jl#4",
+     "mberto79/XCALibre.jl#5",
+     "mberto79/XCALibre.jl#6",
+     "mberto79/XCALibre.jl#7",
+     "mberto79/XCALibre.jl#8",
+     "mberto79/XCALibre.jl#9",
+     "trixi-framework/Trixi.jl#0",
+     "trixi-framework/Trixi.jl#1",
+     "trixi-framework/Trixi.jl#2"
+    ],
+    "would be reached (upper bound)": [
+     "CliMA/ClimaTimeSteppers.jl#0",
+     "CliMA/ClimaTimeSteppers.jl#1",
+     "CliMA/ClimaTimeSteppers.jl#42",
+     "CliMA/ClimaTimeSteppers.jl#43",
+     "CliMA/ClimaTimeSteppers.jl#44",
+     "CliMA/ClimaTimeSteppers.jl#45",
+     "CliMA/ClimaTimeSteppers.jl#79",
+     "CliMA/ClimaTimeSteppers.jl#80",
+     "CliMA/ClimaTimeSteppers.jl#81",
+     "CliMA/ClimaTimeSteppers.jl#82"
+    ]
+   }
+  },
+  "reader_in_domain_at_queue_time": {
+   "claims": 36,
+   "d3s_figures": {
+    "M1a": {
+     "k": 10,
+     "n": 36
+    },
+    "M1b": {
+     "k": 10,
+     "n": 23
+    },
+    "compiled_share": {
+     "k": 13,
+     "n": 36
+    },
+    "n": 36,
+    "reached_upper_bound": 10,
+    "removed_compiled": 13,
+    "still_not_reached": 13
+   },
+   "d3s_partition": {
+    "removed by the compiled pre-check": 13,
+    "still not reached": 13,
+    "would be reached (upper bound)": 10
+   },
+   "figures": {
+    "M1a": {
+     "k": 10,
+     "n": 36
+    },
+    "M1b": {
+     "k": 10,
+     "n": 20
+    },
+    "compiled_share": {
+     "k": 16,
+     "n": 36
+    },
+    "n": 36,
+    "reached_upper_bound": 10,
+    "removed_compiled": 16,
+    "still_not_reached": 10
+   },
+   "partition": {
+    "removed by the compiled pre-check": [
+     "GeoscienceAustralia/anuga_core#3",
+     "GeoscienceAustralia/anuga_core#4",
+     "GeoscienceAustralia/anuga_core#7",
+     "GeoscienceAustralia/anuga_core#9",
+     "GeoscienceAustralia/anuga_core#11",
+     "GeoscienceAustralia/anuga_core#12",
+     "idaholab/moose#1",
+     "idaholab/moose#2",
+     "idaholab/moose#5",
+     "idaholab/moose#6",
+     "idaholab/moose#7",
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13",
+     "idaholab/moose#20",
+     "idaholab/moose#21"
+    ],
+    "still not reached": [
+     "mberto79/XCALibre.jl#3",
+     "mberto79/XCALibre.jl#4",
+     "mberto79/XCALibre.jl#5",
+     "mberto79/XCALibre.jl#6",
+     "mberto79/XCALibre.jl#7",
+     "mberto79/XCALibre.jl#8",
+     "mberto79/XCALibre.jl#9",
+     "trixi-framework/Trixi.jl#0",
+     "trixi-framework/Trixi.jl#1",
+     "trixi-framework/Trixi.jl#2"
+    ],
+    "would be reached (upper bound)": [
+     "CliMA/ClimaTimeSteppers.jl#0",
+     "CliMA/ClimaTimeSteppers.jl#1",
+     "CliMA/ClimaTimeSteppers.jl#42",
+     "CliMA/ClimaTimeSteppers.jl#43",
+     "CliMA/ClimaTimeSteppers.jl#44",
+     "CliMA/ClimaTimeSteppers.jl#45",
+     "CliMA/ClimaTimeSteppers.jl#79",
+     "CliMA/ClimaTimeSteppers.jl#80",
+     "CliMA/ClimaTimeSteppers.jl#81",
+     "CliMA/ClimaTimeSteppers.jl#82"
+    ]
+   }
+  }
+ },
+ "queue": {
+  "counts": {
+   "claims_queued": 20,
+   "claims_removed": 16,
+   "entries": 20,
+   "removed_keys": 14
+  },
+  "entries": [
+   {
+    "claim_keys": [
+     "CliMA/ClimaTimeSteppers.jl#44"
+    ],
+    "folder": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__RK4__4dad47504d",
+    "function": "ExplicitAlgorithm",
+    "key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|RK4",
+    "precheck": {
+     "cited_files": [
+      "src/solvers/explicit_tableaus.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+    "repo": "CliMA/ClimaTimeSteppers.jl",
+    "scheme": "RK4"
+   },
+   {
+    "claim_keys": [
+     "CliMA/ClimaTimeSteppers.jl#42"
+    ],
+    "folder": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP22Heuns__7a6945324a",
+    "function": "ExplicitAlgorithm",
+    "key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP22Heuns",
+    "precheck": {
+     "cited_files": [
+      "src/solvers/explicit_tableaus.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+    "repo": "CliMA/ClimaTimeSteppers.jl",
+    "scheme": "SSP22Heuns"
+   },
+   {
+    "claim_keys": [
+     "CliMA/ClimaTimeSteppers.jl#43"
+    ],
+    "folder": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+    "function": "ExplicitAlgorithm",
+    "key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP33ShuOsher",
+    "precheck": {
+     "cited_files": [
+      "src/solvers/explicit_tableaus.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+    "repo": "CliMA/ClimaTimeSteppers.jl",
+    "scheme": "SSP33ShuOsher"
+   },
+   {
+    "claim_keys": [
+     "CliMA/ClimaTimeSteppers.jl#1"
+    ],
+    "folder": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__LSRK144NiegemannDiehlBusch__a3a589e7d7",
+    "function": "LSRK144NiegemannDiehlBusch",
+    "key": "CliMA/ClimaTimeSteppers.jl|LSRK144NiegemannDiehlBusch|LSRK144NiegemannDiehlBusch",
+    "precheck": {
+     "cited_files": [
+      "src/solvers/lsrk.jl",
+      "src/integrators.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+    "repo": "CliMA/ClimaTimeSteppers.jl",
+    "scheme": "LSRK144NiegemannDiehlBusch"
+   },
+   {
+    "claim_keys": [
+     "CliMA/ClimaTimeSteppers.jl#0"
+    ],
+    "folder": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__LSRK54CarpenterKennedy__4878c187a5",
+    "function": "LSRK54CarpenterKennedy",
+    "key": "CliMA/ClimaTimeSteppers.jl|LSRK54CarpenterKennedy|LSRK54CarpenterKennedy",
+    "precheck": {
+     "cited_files": [
+      "src/solvers/lsrk.jl",
+      "src/integrators.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+    "repo": "CliMA/ClimaTimeSteppers.jl",
+    "scheme": "LSRK54CarpenterKennedy"
+   },
+   {
+    "claim_keys": [
+     "CliMA/ClimaTimeSteppers.jl#45"
+    ],
+    "folder": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1",
+    "function": "LSRKEulerMethod",
+    "key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|LSRKEulerMethod",
+    "precheck": {
+     "cited_files": [
+      "src/solvers/lsrk.jl",
+      "src/integrators.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+    "repo": "CliMA/ClimaTimeSteppers.jl",
+    "scheme": "LSRKEulerMethod"
+   },
+   {
+    "claim_keys": [
+     "CliMA/ClimaTimeSteppers.jl#82"
+    ],
+    "folder": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4",
+    "function": "LSRKEulerMethod",
+    "key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|forward Euler",
+    "precheck": {
+     "cited_files": [
+      "src/solvers/lsrk.jl",
+      "src/integrators.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+    "repo": "CliMA/ClimaTimeSteppers.jl",
+    "scheme": "forward Euler"
+   },
+   {
+    "claim_keys": [
+     "CliMA/ClimaTimeSteppers.jl#81"
+    ],
+    "folder": "CliMA__ClimaTimeSteppers.jl__RK4__RK4__15f46627b5",
+    "function": "RK4",
+    "key": "CliMA/ClimaTimeSteppers.jl|RK4|RK4",
+    "precheck": {
+     "cited_files": [
+      "src/solvers/imex_ark.jl",
+      "src/solvers/explicit_tableaus.jl",
+      "src/integrators.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70",
+    "repo": "CliMA/ClimaTimeSteppers.jl",
+    "scheme": "RK4"
+   },
+   {
+    "claim_keys": [
+     "CliMA/ClimaTimeSteppers.jl#79"
+    ],
+    "folder": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__SSP22Heuns__a33d572160",
+    "function": "SSP22Heuns",
+    "key": "CliMA/ClimaTimeSteppers.jl|SSP22Heuns|SSP22Heuns",
+    "precheck": {
+     "cited_files": [
+      "src/solvers/imex_ssprk.jl",
+      "src/solvers/explicit_tableaus.jl",
+      "src/integrators.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad",
+    "repo": "CliMA/ClimaTimeSteppers.jl",
+    "scheme": "SSP22Heuns"
+   },
+   {
+    "claim_keys": [
+     "CliMA/ClimaTimeSteppers.jl#80"
+    ],
+    "folder": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__SSP33ShuOsher__37be69573d",
+    "function": "SSP33ShuOsher",
+    "key": "CliMA/ClimaTimeSteppers.jl|SSP33ShuOsher|SSP33ShuOsher",
+    "precheck": {
+     "cited_files": [
+      "src/solvers/imex_ssprk.jl",
+      "src/solvers/explicit_tableaus.jl",
+      "src/integrators.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883",
+    "repo": "CliMA/ClimaTimeSteppers.jl",
+    "scheme": "SSP33ShuOsher"
+   },
+   {
+    "claim_keys": [
+     "mberto79/XCALibre.jl#3"
+    ],
+    "folder": "mberto79__XCALibre.jl__RK2__SSP-RK2-Heun-s-method__9f3327adcf",
+    "function": "RK2",
+    "key": "mberto79/XCALibre.jl|RK2|SSP-RK2 / Heun's method",
+    "precheck": {
+     "cited_files": [
+      "src/Solvers/Solvers_4_Godunov.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "mberto79__XCALibre.jl__RK2__53e3562b01",
+    "repo": "mberto79/XCALibre.jl",
+    "scheme": "SSP-RK2 / Heun's method"
+   },
+   {
+    "claim_keys": [
+     "mberto79/XCALibre.jl#7"
+    ],
+    "folder": "mberto79__XCALibre.jl__RK3__Multistage-Runge-Kutta-schemes-of-Jameso__798da02079",
+    "function": "RK3",
+    "key": "mberto79/XCALibre.jl|RK3|Multistage Runge-Kutta schemes of Jameson",
+    "precheck": {
+     "cited_files": [
+      "src/Solvers/Solvers_4_Godunov.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "mberto79__XCALibre.jl__RK3__683fa16633",
+    "repo": "mberto79/XCALibre.jl",
+    "scheme": "Multistage Runge-Kutta schemes of Jameson"
+   },
+   {
+    "claim_keys": [
+     "mberto79/XCALibre.jl#4"
+    ],
+    "folder": "mberto79__XCALibre.jl__RK3__RK3__22e3f7ca08",
+    "function": "RK3",
+    "key": "mberto79/XCALibre.jl|RK3|RK3",
+    "precheck": {
+     "cited_files": [
+      "src/Solvers/Solvers_4_Godunov.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "mberto79__XCALibre.jl__RK3__683fa16633",
+    "repo": "mberto79/XCALibre.jl",
+    "scheme": "RK3"
+   },
+   {
+    "claim_keys": [
+     "mberto79/XCALibre.jl#8"
+    ],
+    "folder": "mberto79__XCALibre.jl__RK4__Multistage-Runge-Kutta-schemes-of-Jameso__b3724b9bc6",
+    "function": "RK4",
+    "key": "mberto79/XCALibre.jl|RK4|Multistage Runge-Kutta schemes of Jameson",
+    "precheck": {
+     "cited_files": [
+      "src/Solvers/Solvers_4_Godunov.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+    "repo": "mberto79/XCALibre.jl",
+    "scheme": "Multistage Runge-Kutta schemes of Jameson"
+   },
+   {
+    "claim_keys": [
+     "mberto79/XCALibre.jl#5"
+    ],
+    "folder": "mberto79__XCALibre.jl__RK4__RK4__3705ffa12a",
+    "function": "RK4",
+    "key": "mberto79/XCALibre.jl|RK4|RK4",
+    "precheck": {
+     "cited_files": [
+      "src/Solvers/Solvers_4_Godunov.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+    "repo": "mberto79/XCALibre.jl",
+    "scheme": "RK4"
+   },
+   {
+    "claim_keys": [
+     "mberto79/XCALibre.jl#9"
+    ],
+    "folder": "mberto79__XCALibre.jl__RK5__Multistage-Runge-Kutta-schemes-of-Jameso__97b35c247f",
+    "function": "RK5",
+    "key": "mberto79/XCALibre.jl|RK5|Multistage Runge-Kutta schemes of Jameson",
+    "precheck": {
+     "cited_files": [
+      "src/Solvers/Solvers_4_Godunov.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+    "repo": "mberto79/XCALibre.jl",
+    "scheme": "Multistage Runge-Kutta schemes of Jameson"
+   },
+   {
+    "claim_keys": [
+     "mberto79/XCALibre.jl#6"
+    ],
+    "folder": "mberto79__XCALibre.jl__RK5__RK5__476183d278",
+    "function": "RK5",
+    "key": "mberto79/XCALibre.jl|RK5|RK5",
+    "precheck": {
+     "cited_files": [
+      "src/Solvers/Solvers_4_Godunov.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+    "repo": "mberto79/XCALibre.jl",
+    "scheme": "RK5"
+   },
+   {
+    "claim_keys": [
+     "trixi-framework/Trixi.jl#0"
+    ],
+    "folder": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534",
+    "function": "Trixi.PairedExplicitRK2",
+    "key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK2|PairedExplicitRK2",
+    "precheck": {
+     "cited_files": [
+      "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f",
+    "repo": "trixi-framework/Trixi.jl",
+    "scheme": "PairedExplicitRK2"
+   },
+   {
+    "claim_keys": [
+     "trixi-framework/Trixi.jl#1"
+    ],
+    "folder": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e",
+    "function": "Trixi.PairedExplicitRK3",
+    "key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK3|PairedExplicitRK3",
+    "precheck": {
+     "cited_files": [
+      "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+    "repo": "trixi-framework/Trixi.jl",
+    "scheme": "PairedExplicitRK3"
+   },
+   {
+    "claim_keys": [
+     "trixi-framework/Trixi.jl#2"
+    ],
+    "folder": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__PairedExplicitRK4__c2c079fa58",
+    "function": "Trixi.PairedExplicitRK4",
+    "key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK4|PairedExplicitRK4",
+    "precheck": {
+     "cited_files": [
+      "src/time_integration/paired_explicit_runge_kutta/methods_PERK4.jl"
+     ],
+     "compiled_files": [],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": false,
+     "resolution": true
+    },
+    "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e",
+    "repo": "trixi-framework/Trixi.jl",
+    "scheme": "PairedExplicitRK4"
+   }
+  ],
+  "key": "(repository, function, scheme) of the resolved claim (D1); no order",
+  "removed": [
+   {
+    "claim_keys": [
+     "GeoscienceAustralia/anuga_core#7"
+    ],
+    "folder": "GeoscienceAustralia__anuga_core__DE1__Heun-s-predictor-corrector__42b6c214f6",
+    "function": "DE1",
+    "key": "GeoscienceAustralia/anuga_core|DE1|Heun's predictor–corrector",
+    "precheck": {
+     "cited_files": [
+      "anuga/shallow_water/gpu/core_kernels.c",
+      "anuga/shallow_water/shallow_water_domain.py",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py",
+      "anuga/shallow_water/sw_domain_openmp_ext.pyx",
+      "anuga/shallow_water/sw_domain_openmp.c"
+     ],
+     "compiled_files": [
+      "anuga/shallow_water/gpu/core_kernels.c",
+      "anuga/shallow_water/sw_domain_openmp_ext.pyx",
+      "anuga/shallow_water/sw_domain_openmp.c"
+     ],
+     "d3s": {
+      "compiled_files": [
+       "anuga/shallow_water/gpu/core_kernels.c"
+      ],
+      "removed": true
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "GeoscienceAustralia__anuga_core__DE1__cc802437b6",
+    "reason": "compiled",
+    "repo": "GeoscienceAustralia/anuga_core",
+    "scheme": "Heun's predictor–corrector"
+   },
+   {
+    "claim_keys": [
+     "GeoscienceAustralia/anuga_core#9"
+    ],
+    "folder": "GeoscienceAustralia__anuga_core__DE2__SSP-RK3__5ace8811e2",
+    "function": "DE2",
+    "key": "GeoscienceAustralia/anuga_core|DE2|SSP-RK3",
+    "precheck": {
+     "cited_files": [
+      "anuga/shallow_water/sw_domain_openmp_ext.pyx",
+      "anuga/shallow_water/shallow_water_domain.py",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py"
+     ],
+     "compiled_files": [
+      "anuga/shallow_water/sw_domain_openmp_ext.pyx"
+     ],
+     "d3s": {
+      "compiled_files": [
+       "anuga/shallow_water/sw_domain_openmp_ext.pyx"
+      ],
+      "removed": true
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "GeoscienceAustralia__anuga_core__DE2__58e96ecda0",
+    "reason": "compiled",
+    "repo": "GeoscienceAustralia/anuga_core",
+    "scheme": "SSP-RK3"
+   },
+   {
+    "claim_keys": [
+     "GeoscienceAustralia/anuga_core#3"
+    ],
+    "folder": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__Heun-s-predictor-corrector__bb5ec40d15",
+    "function": "evolve_one_rk2_step",
+    "key": "GeoscienceAustralia/anuga_core|evolve_one_rk2_step|Heun's predictor–corrector",
+    "precheck": {
+     "cited_files": [
+      "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py",
+      "anuga/abstract_2d_finite_volumes/quantity.py",
+      "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+     ],
+     "compiled_files": [
+      "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+      "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+     ],
+     "d3s": {
+      "compiled_files": [
+       "anuga/abstract_2d_finite_volumes/quantity_openmp.c"
+      ],
+      "removed": true
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+    "reason": "compiled",
+    "repo": "GeoscienceAustralia/anuga_core",
+    "scheme": "Heun's predictor–corrector"
+   },
+   {
+    "claim_keys": [
+     "GeoscienceAustralia/anuga_core#11"
+    ],
+    "folder": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__RK__58bd9a0a4f",
+    "function": "evolve_one_rk2_step",
+    "key": "GeoscienceAustralia/anuga_core|evolve_one_rk2_step|RK",
+    "precheck": {
+     "cited_files": [
+      "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py",
+      "anuga/abstract_2d_finite_volumes/quantity.py",
+      "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+     ],
+     "compiled_files": [
+      "anuga/abstract_2d_finite_volumes/quantity_openmp.c",
+      "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+     ],
+     "d3s": {
+      "compiled_files": [
+       "anuga/abstract_2d_finite_volumes/quantity_openmp.c"
+      ],
+      "removed": true
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841",
+    "reason": "compiled",
+    "repo": "GeoscienceAustralia/anuga_core",
+    "scheme": "RK"
+   },
+   {
+    "claim_keys": [
+     "GeoscienceAustralia/anuga_core#12"
+    ],
+    "folder": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__RK__fd109ef8b7",
+    "function": "evolve_one_rk3_step",
+    "key": "GeoscienceAustralia/anuga_core|evolve_one_rk3_step|RK",
+    "precheck": {
+     "cited_files": [
+      "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py",
+      "anuga/abstract_2d_finite_volumes/quantity.py"
+     ],
+     "compiled_files": [
+      "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+     ],
+     "d3s": {
+      "compiled_files": [
+       "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+      ],
+      "removed": true
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+    "reason": "compiled",
+    "repo": "GeoscienceAustralia/anuga_core",
+    "scheme": "RK"
+   },
+   {
+    "claim_keys": [
+     "GeoscienceAustralia/anuga_core#4"
+    ],
+    "folder": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__SSP-RK3__566fc3e520",
+    "function": "evolve_one_rk3_step",
+    "key": "GeoscienceAustralia/anuga_core|evolve_one_rk3_step|SSP-RK3",
+    "precheck": {
+     "cited_files": [
+      "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py",
+      "anuga/abstract_2d_finite_volumes/quantity.py"
+     ],
+     "compiled_files": [
+      "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+     ],
+     "d3s": {
+      "compiled_files": [
+       "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx"
+      ],
+      "removed": true
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102",
+    "reason": "compiled",
+    "repo": "GeoscienceAustralia/anuga_core",
+    "scheme": "SSP-RK3"
+   },
+   {
+    "claim_keys": [
+     "idaholab/moose#2"
+    ],
+    "folder": "idaholab__moose__ActuallyExplicitEuler__forward-explicit-Euler__f76599a978",
+    "function": "ActuallyExplicitEuler",
+    "key": "idaholab/moose|ActuallyExplicitEuler|forward/explicit Euler",
+    "precheck": {
+     "cited_files": [
+      "framework/src/timeintegrators/ActuallyExplicitEuler.C",
+      "framework/include/timeintegrators/ActuallyExplicitEuler.h",
+      "framework/src/timeintegrators/ExplicitTimeIntegrator.C"
+     ],
+     "compiled_files": [
+      "framework/src/timeintegrators/ActuallyExplicitEuler.C",
+      "framework/include/timeintegrators/ActuallyExplicitEuler.h",
+      "framework/src/timeintegrators/ExplicitTimeIntegrator.C"
+     ],
+     "d3s": {
+      "compiled_files": [
+       "framework/src/timeintegrators/ActuallyExplicitEuler.C"
+      ],
+      "removed": true
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "idaholab__moose__ActuallyExplicitEuler__2a011ed080",
+    "reason": "compiled",
+    "repo": "idaholab/moose",
+    "scheme": "forward/explicit Euler"
+   },
+   {
+    "claim_keys": [
+     "idaholab/moose#1"
+    ],
+    "folder": "idaholab__moose__ExplicitEuler__explicit-Euler__fa403580d2",
+    "function": "ExplicitEuler",
+    "key": "idaholab/moose|ExplicitEuler|explicit Euler",
+    "precheck": {
+     "cited_files": [
+      "framework/src/timeintegrators/ExplicitEuler.C",
+      "framework/src/executioners/TransientBase.C",
+      "framework/src/systems/SolverSystem.C"
+     ],
+     "compiled_files": [
+      "framework/src/timeintegrators/ExplicitEuler.C",
+      "framework/src/executioners/TransientBase.C",
+      "framework/src/systems/SolverSystem.C"
+     ],
+     "d3s": {
+      "compiled_files": [
+       "framework/src/timeintegrators/ExplicitEuler.C"
+      ],
+      "removed": true
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "idaholab__moose__ExplicitEuler__03bbe10ff4",
+    "reason": "compiled",
+    "repo": "idaholab/moose",
+    "scheme": "explicit Euler"
+   },
+   {
+    "claim_keys": [
+     "idaholab/moose#5"
+    ],
+    "folder": "idaholab__moose__ExplicitMidpoint__explicit-midpoint__783abc7ebc",
+    "function": "ExplicitMidpoint",
+    "key": "idaholab/moose|ExplicitMidpoint|explicit midpoint",
+    "precheck": {
+     "cited_files": [
+      "framework/src/timeintegrators/ExplicitRK2.C",
+      "framework/src/timeintegrators/ExplicitMidpoint.C",
+      "framework/include/timeintegrators/ExplicitMidpoint.h"
+     ],
+     "compiled_files": [
+      "framework/src/timeintegrators/ExplicitRK2.C",
+      "framework/src/timeintegrators/ExplicitMidpoint.C",
+      "framework/include/timeintegrators/ExplicitMidpoint.h"
+     ],
+     "d3s": {
+      "compiled_files": [
+       "framework/src/timeintegrators/ExplicitRK2.C"
+      ],
+      "removed": true
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "idaholab__moose__ExplicitMidpoint__a9763168da",
+    "reason": "compiled",
+    "repo": "idaholab/moose",
+    "scheme": "explicit midpoint"
+   },
+   {
+    "claim_keys": [
+     "idaholab/moose#11",
+     "idaholab/moose#12",
+     "idaholab/moose#13"
+    ],
+    "folder": "idaholab__moose__ExplicitSSPRungeKutta__explicit-Strong-Stability-Preserving-SSP__1878238d6b",
+    "function": "ExplicitSSPRungeKutta",
+    "key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+    "precheck": {
+     "cited_files": [
+      "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+     ],
+     "compiled_files": [
+      "framework/src/timeintegrators/ExplicitSSPRungeKutta.C"
+     ],
+     "d3s": {
+      "compiled_files": [],
+      "removed": false
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+    "reason": "compiled",
+    "repo": "idaholab/moose",
+    "scheme": "explicit Strong Stability Preserving (SSP) Runge-Kutta"
+   },
+   {
+    "claim_keys": [
+     "idaholab/moose#21"
+    ],
+    "folder": "idaholab__moose__ExplicitTVDRK2__ExplicitTVDRK2__21b8066a88",
+    "function": "ExplicitTVDRK2",
+    "key": "idaholab/moose|ExplicitTVDRK2|ExplicitTVDRK2",
+    "precheck": {
+     "cited_files": [
+      "framework/src/timeintegrators/ExplicitTVDRK2.C",
+      "framework/include/timeintegrators/ExplicitTVDRK2.h"
+     ],
+     "compiled_files": [
+      "framework/src/timeintegrators/ExplicitTVDRK2.C",
+      "framework/include/timeintegrators/ExplicitTVDRK2.h"
+     ],
+     "d3s": {
+      "compiled_files": [
+       "framework/src/timeintegrators/ExplicitTVDRK2.C"
+      ],
+      "removed": true
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+    "reason": "compiled",
+    "repo": "idaholab/moose",
+    "scheme": "ExplicitTVDRK2"
+   },
+   {
+    "claim_keys": [
+     "idaholab/moose#20"
+    ],
+    "folder": "idaholab__moose__ExplicitTVDRK2__null__f457265828",
+    "function": "ExplicitTVDRK2",
+    "key": "idaholab/moose|ExplicitTVDRK2|None",
+    "precheck": {
+     "cited_files": [
+      "framework/src/timeintegrators/ExplicitTVDRK2.C",
+      "framework/include/timeintegrators/ExplicitTVDRK2.h"
+     ],
+     "compiled_files": [
+      "framework/src/timeintegrators/ExplicitTVDRK2.C",
+      "framework/include/timeintegrators/ExplicitTVDRK2.h"
+     ],
+     "d3s": {
+      "compiled_files": [
+       "framework/src/timeintegrators/ExplicitTVDRK2.C"
+      ],
+      "removed": true
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "idaholab__moose__ExplicitTVDRK2__c2fa28ebec",
+    "reason": "compiled",
+    "repo": "idaholab/moose",
+    "scheme": null
+   },
+   {
+    "claim_keys": [
+     "idaholab/moose#6"
+    ],
+    "folder": "idaholab__moose__Heun__Heun-s-or-improved-Euler__436a148404",
+    "function": "Heun",
+    "key": "idaholab/moose|Heun|Heun's (or \"improved Euler\")",
+    "precheck": {
+     "cited_files": [
+      "framework/src/timeintegrators/ExplicitRK2.C",
+      "framework/src/timeintegrators/Heun.C",
+      "framework/include/timeintegrators/Heun.h",
+      "framework/src/systems/NonlinearSystem.C"
+     ],
+     "compiled_files": [
+      "framework/src/timeintegrators/ExplicitRK2.C",
+      "framework/src/timeintegrators/Heun.C",
+      "framework/include/timeintegrators/Heun.h",
+      "framework/src/systems/NonlinearSystem.C"
+     ],
+     "d3s": {
+      "compiled_files": [
+       "framework/src/timeintegrators/ExplicitRK2.C"
+      ],
+      "removed": true
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "idaholab__moose__Heun__e20840b164",
+    "reason": "compiled",
+    "repo": "idaholab/moose",
+    "scheme": "Heun's (or \"improved Euler\")"
+   },
+   {
+    "claim_keys": [
+     "idaholab/moose#7"
+    ],
+    "folder": "idaholab__moose__Ralston__Ralston-s__d525afd392",
+    "function": "Ralston",
+    "key": "idaholab/moose|Ralston|Ralston's",
+    "precheck": {
+     "cited_files": [
+      "framework/src/timeintegrators/ExplicitRK2.C",
+      "framework/src/timeintegrators/Ralston.C",
+      "framework/include/timeintegrators/Ralston.h",
+      "framework/include/timeintegrators/ExplicitRK2.h"
+     ],
+     "compiled_files": [
+      "framework/src/timeintegrators/ExplicitRK2.C",
+      "framework/src/timeintegrators/Ralston.C",
+      "framework/include/timeintegrators/Ralston.h",
+      "framework/include/timeintegrators/ExplicitRK2.h"
+     ],
+     "d3s": {
+      "compiled_files": [
+       "framework/src/timeintegrators/ExplicitRK2.C"
+      ],
+      "removed": true
+     },
+     "removed": true,
+     "resolution": true
+    },
+    "r5_key": "idaholab__moose__Ralston__10e38ebe0f",
+    "reason": "compiled",
+    "repo": "idaholab/moose",
+    "scheme": "Ralston's"
+   }
+  ],
+  "schema": "adapters_r6/queue v1"
+ },
+ "split_keys": [
+  {
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r6_keys": [
+    "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|RK4",
+    "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP22Heuns",
+    "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP33ShuOsher"
+   ],
+   "sessions": 3
+  },
+  {
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "r6_keys": [
+    "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|LSRKEulerMethod",
+    "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|forward Euler"
+   ],
+   "sessions": 2
+  }
+ ],
+ "what": "round 6 queue builder and compiled pre-check (benchmark/adapters_r6/queue_r6.py) replayed over the round 5 records, the round 5 final-attempt resolutions standing in for round 6 ones"
+}
