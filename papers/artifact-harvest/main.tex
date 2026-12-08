@@ -66,9 +66,14 @@ confirmatory). The useful output is the record of what the
 loader refused and why. A refusal means only that the loader could not confirm the copy; whether the reading was
 actually wrong is unmeasured. The other half of the opening question was not measured either: no output of the planned
 mutation measurement exists, so we give no rate at which the pipeline says \vw{VERIFIED} wrongly. Round~3's soundness
-set is the first test of that half, and its results are not in this paper. By a rule fixed before the code was run,
-a total below the threshold moves round~3 from tables copied out of the text to the step the code executes. We describe
-that design; we have not run it.
+set is the first test of that half; we report only that its rerun matched the earlier runs, not its counts. By a rule
+fixed before the code was run, a total below the threshold moves round~3 from tables copied out of the text to the
+step the code executes. We describe that design and report one run of its probe on orders that solver documentation
+states (round~5, stage~B): \hn{rFiveReached} of \hn{rFiveInDomain} in-domain claims were reached, all in
+\hn{rFiveScoredRepo}, and of those \hn{rFiveAccepted} of \hn{rFiveScored} claims were \vw{ACCEPTED}, \hn{rFiveCandidate} of
+\hn{rFiveScored} claims \vw{CANDIDATE} and \hn{rFiveUnknown} of \hn{rFiveScored} claims \vw{UNKNOWN} because our own
+adapter failed. The other \hn{rFiveNotReached} of \hn{rFiveInDomain} claims never reached a probe, so in this round
+reach, not the verdict logic, limits what we can say.
 \end{abstract}
 
 \paragraph{How to read the grades.} Each claim carries one of three marks. \gP\ means a number from a run whose
@@ -860,7 +865,10 @@ has no constructor from a number, so no number was silently coerced into a form,
 required. The probe read $c = \hn{rFivePosC}$ while the rows of $A$ sum to \hn{rFivePosRowSums}, the stage-time
 reading of Section~\ref{sec:routeb}. Layer~2 measured order \hn{rFivePosDecayOrder} on the decay test and
 \hn{rFivePosForcedOrder} on the forced test, one of the record's non-autonomous problems (empirical, never a
-certificate).
+certificate). Why the two orders differ is our reading, from the suite's definitions
+(\fp{physverify/stepmap/layer2.py}): the decay test, $y' = -y$, is autonomous, so the wrong stage times $c$ never
+enter it and the step looks like order \hn{rFivePosDecayOrder}; the forced test, $y' = y + t$, makes $f$ depend on
+$t$, which exposes the wrong $c$, and the order drops to \hn{rFivePosForcedOrder}.
 
 \textbf{Negative}\gP. \hn{rFiveNegConfigs} configurations under \hn{rFiveNegLabels} control labels, all probed with
 round-4 adapters: \hn{rFiveNegAccepted} of \hn{rFiveNegConfigs} configurations \vw{ACCEPTED}, and
@@ -901,7 +909,12 @@ applied (the report's \code{stop} list is empty), so the report was written with
   buckets of Section~\ref{sec:errors}(d) are that family's judgment of itself.
 \item \textbf{``Never says VERIFIED wrongly'' was not measured.} Rounds 1 and 2 produced no output of the mutation
   measurement, so the second half of the opening question has no number here. Round~3's soundness set (13.5) is the
-  first test of it, and its results are not in this paper.
+  first test of it. This paper reports only its rerun as the round-5 gate (Section~\ref{sec:r5b}): \hn{rFiveGateItems}
+  items compared with \hn{rFiveGateReruns} round-4 reruns, \hn{rFiveGateDifferences} differences\gP. That shows the
+  set's results did not change between runs; it is not a rate, and the set's own counts are not given here.
+  In round~5 stage~B, the \hn{rFiveAccepted} \vw{ACCEPTED} claims are the only verdicts that bear on a docs claim. The
+  \hn{rFiveUnknown} \vw{UNKNOWN} claims come from our own round-5 adapter failing at construction, not from the code
+  under test, so they say nothing about that code.
 \item \textbf{Compiled languages were not executed.} \hn{bCompiled} of the \hn{rOneTypeT} are in C, C++ or Fortran
   files. At the time of the run the machine had no C++ or Fortran compiler. We did not test the method on compiled
   code. This bounds route (b) and the ceiling.
