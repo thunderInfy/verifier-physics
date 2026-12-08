@@ -177,8 +177,8 @@ def synthetic_root(tmp_path, smoke_in_freeze=False):
     return root, key
 
 
-def test_freeze_check_refuses_without_manifest():
-    assert RR.freeze_check() == [f"no manifest at {MF.MANIFEST_REL}"]
+def test_freeze_check_refuses_without_manifest(tmp_path):
+    assert RR.freeze_check(tmp_path) == [f"no manifest at {MF.MANIFEST_REL}"]
 
 
 def test_freeze_check_ok_and_refusal(tmp_path):
