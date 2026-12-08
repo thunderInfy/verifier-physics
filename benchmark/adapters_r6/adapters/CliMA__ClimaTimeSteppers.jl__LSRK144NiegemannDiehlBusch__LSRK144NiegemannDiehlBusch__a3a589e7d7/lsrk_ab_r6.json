@@ -1,0 +1,187 @@
+{
+ "alg": "LSRK144NiegemannDiehlBusch",
+ "coef_type": "Float64",
+ "expected": [
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "0.0",
+   "beta_type": "Float64"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-0.718801210867241",
+   "beta_type": "Float64"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-0.778533117342157",
+   "beta_type": "Float64"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-0.0053282796654044",
+   "beta_type": "Float64"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-0.8552979934029281",
+   "beta_type": "Float64"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-3.9564138245774565",
+   "beta_type": "Float64"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-1.5780575380587385",
+   "beta_type": "Float64"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-2.0837094552574054",
+   "beta_type": "Float64"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-0.748333418276161",
+   "beta_type": "Float64"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-0.703286110656336",
+   "beta_type": "Float64"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "0.0013917096117681",
+   "beta_type": "Float64"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-0.093207536963746",
+   "beta_type": "Float64"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-0.9514200470875948",
+   "beta_type": "Float64"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-7.115157169392255",
+   "beta_type": "Float64"
+  }
+ ],
+ "mismatches": [],
+ "observed": true,
+ "ok": true,
+ "pairs": [
+  [
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "0.0",
+    "beta_type": "Float64"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-0.718801210867241",
+    "beta_type": "Float64"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-0.778533117342157",
+    "beta_type": "Float64"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-0.0053282796654044",
+    "beta_type": "Float64"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-0.8552979934029281",
+    "beta_type": "Float64"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-3.9564138245774565",
+    "beta_type": "Float64"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-1.5780575380587385",
+    "beta_type": "Float64"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-2.0837094552574054",
+    "beta_type": "Float64"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-0.748333418276161",
+    "beta_type": "Float64"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-0.703286110656336",
+    "beta_type": "Float64"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "0.0013917096117681",
+    "beta_type": "Float64"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-0.093207536963746",
+    "beta_type": "Float64"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-0.9514200470875948",
+    "beta_type": "Float64"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-7.115157169392255",
+    "beta_type": "Float64"
+   }
+  ]
+ ],
+ "reason": null,
+ "sandbox_exit": "ok",
+ "stages": 14,
+ "step_calls": 1,
+ "traceback": null,
+ "wall_s": 6.45
+}

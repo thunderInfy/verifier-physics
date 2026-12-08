@@ -1,0 +1,79 @@
+{
+ "alg": "LSRK54CarpenterKennedy",
+ "coef_type": "Rational{BigInt}",
+ "expected": [
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "0//1",
+   "beta_type": "Rational{BigInt}"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-567301805773//1357537059087",
+   "beta_type": "Rational{BigInt}"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-2404267990393//2016746695238",
+   "beta_type": "Rational{BigInt}"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-3550918686646//2091501179385",
+   "beta_type": "Rational{BigInt}"
+  },
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "-1275806237668//842570457699",
+   "beta_type": "Rational{BigInt}"
+  }
+ ],
+ "mismatches": [],
+ "observed": true,
+ "ok": true,
+ "pairs": [
+  [
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "0//1",
+    "beta_type": "Rational{BigInt}"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-567301805773//1357537059087",
+    "beta_type": "Rational{BigInt}"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-2404267990393//2016746695238",
+    "beta_type": "Rational{BigInt}"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-3550918686646//2091501179385",
+    "beta_type": "Rational{BigInt}"
+   },
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "-1275806237668//842570457699",
+    "beta_type": "Rational{BigInt}"
+   }
+  ]
+ ],
+ "reason": null,
+ "sandbox_exit": "ok",
+ "stages": 5,
+ "step_calls": 1,
+ "traceback": null,
+ "wall_s": 7.1
+}

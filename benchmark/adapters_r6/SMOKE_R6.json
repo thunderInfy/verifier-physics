@@ -1,0 +1,786 @@
+{
+ "alpha_beta_method": "observed: a method overlay, added by the harness in the Julia process only, on the code's 6-argument call of IncrementingODEFunction (src/problems.jl line 85) records each (alpha, beta) step_u! passes (src/solvers/lsrk.jl line 64) and then calls o.f exactly as the code's method does; the adapter and the repository files are not edited (benchmark/adapters_r6/smoke_lsrk_ab.jl). Observation is possible because every call reaches the wrapper through that one method, so the 2N-recurrence fallback is not used",
+ "counts": {
+  "fail": 0,
+  "keys": 7,
+  "other": 0,
+  "pass": 7
+ },
+ "failed": [],
+ "inputs": {
+  "benchmark/adapters_r6/INPUTS_R6.json": "ab55693c44600ec4bd076aedcaa25baa53b4b16a1ce3f28a0b9fd849b763f9e1",
+  "benchmark/adapters_r6/queue_r6.py": "32a39b015d34d63259bc59b9fef2b5b5a7022f12b3c91226ccc530769ccaeab7",
+  "benchmark/adapters_r6/smoke_lsrk_ab.jl": "bc35df8c1b758726d25d14a578c45f812fda0976cb78e1245eb64effef556556",
+  "benchmark/adapters_r6/smoke_r6.py": "5924ff8f90b1427bb248983f3bb26aff695d138c09baa4df32c37a6f0ae2befa",
+  "benchmark/adapters_r6/smoke_typed_run.jl": "fb007343386cc591113e291094f37be41cfd00588cda16586fe95aae0c549703",
+  "benchmark/claims_r6/PREREG_R6_SAMPLE.md": "2dd17ce847f0cf93611b9e201faf7111ad0608ff87b76b2c0af7ee04dbb41299"
+ },
+ "rows": [
+  {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__RK4__4dad47504d/adapter.jl",
+   "adapter_sha256": "120ed5981f4dffb9a3ca67a4293e1d16299fc4a1f8ff726b94b97dac507845dc",
+   "checks": {
+    "texp_text": {
+     "canonical": "(du, u, p, τ) -> (du .= f(τ, u); nothing)",
+     "found": 1,
+     "match": true,
+     "normalised": "(du, u, p, τ) -> (du .= f(τ, u); nothing)",
+     "problem": null,
+     "raw": "(du, u, p, τ) -> (du .= f(τ, u); nothing)",
+     "statement": "du .= f(τ, u)"
+    }
+   },
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ],
+   "clean_manifest_output_sha256_ok": true,
+   "construction_log_gained": {
+    "float": false,
+    "typed": false
+   },
+   "fail_reasons": [],
+   "failed_call": null,
+   "first_error": null,
+   "float": "pass",
+   "function": "ExplicitAlgorithm",
+   "key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__RK4__4dad47504d",
+   "kind": "explicit",
+   "overall": "PASS",
+   "probe_stopped": false,
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|RK4",
+   "record": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__RK4__4dad47504d/adapter_r6.json",
+   "record_sha256": "cf040e946934674dc1e00e1011cfce38cb019beb97f1b4e5802feecd2d13f7aa",
+   "scheme": "RK4",
+   "smoke_log": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__RK4__4dad47504d/smoke_r6.json",
+   "traceback": null,
+   "typed": "pass",
+   "unpacked": {
+    "adapter.jl": "verified",
+    "resolution.json": "verified"
+   },
+   "wall_s": {
+    "float": 24.05,
+    "typed": 12.84
+   }
+  },
+  {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP22Heuns__7a6945324a/adapter.jl",
+   "adapter_sha256": "2fdd575e118cbc898388e3eb95e21ade9f70ab7969f2fa3ed19c96649b683118",
+   "checks": {
+    "texp_text": {
+     "canonical": "(du, u, p, τ) -> (du .= f(τ, u); nothing)",
+     "found": 1,
+     "match": true,
+     "normalised": "(du, u, p, τ) -> (du .= f(τ, u); nothing)",
+     "problem": null,
+     "raw": "(du, u, p, tt) -> (du .= f(tt, u); nothing)",
+     "statement": "du .= f(τ, u)"
+    }
+   },
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#42"
+   ],
+   "clean_manifest_output_sha256_ok": true,
+   "construction_log_gained": {
+    "float": false,
+    "typed": false
+   },
+   "fail_reasons": [],
+   "failed_call": null,
+   "first_error": null,
+   "float": "pass",
+   "function": "ExplicitAlgorithm",
+   "key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP22Heuns__7a6945324a",
+   "kind": "explicit",
+   "overall": "PASS",
+   "probe_stopped": false,
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP22Heuns",
+   "record": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP22Heuns__7a6945324a/adapter_r6.json",
+   "record_sha256": "cf1b2d0ce136ec752f846bb7f59ac062d7e431f49b3b83e15f2ac8e4407134cc",
+   "scheme": "SSP22Heuns",
+   "smoke_log": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP22Heuns__7a6945324a/smoke_r6.json",
+   "traceback": null,
+   "typed": "pass",
+   "unpacked": {
+    "adapter.jl": "verified",
+    "resolution.json": "verified"
+   },
+   "wall_s": {
+    "float": 8.26,
+    "typed": 9.56
+   }
+  },
+  {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/adapter.jl",
+   "adapter_sha256": "3c48b4fd6b31284d53b75732ecaf0101aea03a102b6435068cd55ea745fde1f9",
+   "checks": {
+    "texp_text": {
+     "canonical": "(du, u, p, τ) -> (du .= f(τ, u); nothing)",
+     "found": 1,
+     "match": true,
+     "normalised": "(du, u, p, τ) -> (du .= f(τ, u); nothing)",
+     "problem": null,
+     "raw": "(du, u, p, tt) -> (du .= f(tt, u); nothing)",
+     "statement": "du .= f(τ, u)"
+    }
+   },
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#43"
+   ],
+   "clean_manifest_output_sha256_ok": true,
+   "construction_log_gained": {
+    "float": false,
+    "typed": false
+   },
+   "fail_reasons": [],
+   "failed_call": null,
+   "first_error": null,
+   "float": "pass",
+   "function": "ExplicitAlgorithm",
+   "key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+   "kind": "explicit",
+   "overall": "PASS",
+   "probe_stopped": false,
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP33ShuOsher",
+   "record": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/adapter_r6.json",
+   "record_sha256": "2ac4ac62877b61d2e0f2943908282d9390fe08be0ab7ead09de178635999564d",
+   "scheme": "SSP33ShuOsher",
+   "smoke_log": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/smoke_r6.json",
+   "traceback": null,
+   "typed": "pass",
+   "unpacked": {
+    "adapter.jl": "verified",
+    "resolution.json": "verified"
+   },
+   "wall_s": {
+    "float": 8.41,
+    "typed": 10.32
+   }
+  },
+  {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__LSRK144NiegemannDiehlBusch__a3a589e7d7/adapter.jl",
+   "adapter_sha256": "8c5681a04923b0187e0ec889c78e018d08284191fa47bbfc1c19d74b5bc4719c",
+   "checks": {
+    "alpha_beta": {
+     "alg": "LSRK144NiegemannDiehlBusch",
+     "coef_type": "Float64",
+     "expected": [
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "0.0",
+       "beta_type": "Float64"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-0.718801210867241",
+       "beta_type": "Float64"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-0.778533117342157",
+       "beta_type": "Float64"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-0.0053282796654044",
+       "beta_type": "Float64"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-0.8552979934029281",
+       "beta_type": "Float64"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-3.9564138245774565",
+       "beta_type": "Float64"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-1.5780575380587385",
+       "beta_type": "Float64"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-2.0837094552574054",
+       "beta_type": "Float64"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-0.748333418276161",
+       "beta_type": "Float64"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-0.703286110656336",
+       "beta_type": "Float64"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "0.0013917096117681",
+       "beta_type": "Float64"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-0.093207536963746",
+       "beta_type": "Float64"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-0.9514200470875948",
+       "beta_type": "Float64"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-7.115157169392255",
+       "beta_type": "Float64"
+      }
+     ],
+     "log": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__LSRK144NiegemannDiehlBusch__a3a589e7d7/lsrk_ab_r6.json",
+     "method": "observed: a method overlay, added by the harness in the Julia process only, on the code's 6-argument call of IncrementingODEFunction (src/problems.jl line 85) records each (alpha, beta) step_u! passes (src/solvers/lsrk.jl line 64) and then calls o.f exactly as the code's method does; the adapter and the repository files are not edited (benchmark/adapters_r6/smoke_lsrk_ab.jl). Observation is possible because every call reaches the wrapper through that one method, so the 2N-recurrence fallback is not used",
+     "mismatches": [],
+     "observed": true,
+     "ok": true,
+     "pairs": [
+      [
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "0.0",
+        "beta_type": "Float64"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-0.718801210867241",
+        "beta_type": "Float64"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-0.778533117342157",
+        "beta_type": "Float64"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-0.0053282796654044",
+        "beta_type": "Float64"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-0.8552979934029281",
+        "beta_type": "Float64"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-3.9564138245774565",
+        "beta_type": "Float64"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-1.5780575380587385",
+        "beta_type": "Float64"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-2.0837094552574054",
+        "beta_type": "Float64"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-0.748333418276161",
+        "beta_type": "Float64"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-0.703286110656336",
+        "beta_type": "Float64"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "0.0013917096117681",
+        "beta_type": "Float64"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-0.093207536963746",
+        "beta_type": "Float64"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-0.9514200470875948",
+        "beta_type": "Float64"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-7.115157169392255",
+        "beta_type": "Float64"
+       }
+      ]
+     ],
+     "provenance": "observed",
+     "reason": null,
+     "sandbox_exit": "ok",
+     "stages": 14,
+     "step_calls": 1,
+     "traceback": null,
+     "wall_s": 6.45
+    },
+    "alpha_beta_static": {
+     "body": "(du .= α .* f(s, uu) .+ β .* du; nothing)",
+     "ok": true,
+     "params": [
+      "du",
+      "uu",
+      "p",
+      "s",
+      "α",
+      "β"
+     ],
+     "problems": []
+    },
+    "wrapper_text": {
+     "canonical": "CTS.IncrementingODEFunction{true}((du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing))",
+     "found": 1,
+     "match": true,
+     "normalised": "CTS.IncrementingODEFunction{true}((du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing))",
+     "params": [
+      "du",
+      "uu",
+      "p",
+      "s",
+      "α",
+      "β"
+     ],
+     "problem": null,
+     "raw": "CTS.IncrementingODEFunction{true}(\n            (du, uu, p, s, α, β) -> (du .= α .* f(s, uu) .+ β .* du; nothing),\n        )",
+     "strict_match": false,
+     "strict_normalised": "CTS.IncrementingODEFunction{true}( (du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing), )",
+     "trailing_comma_dropped": true
+    }
+   },
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#1"
+   ],
+   "clean_manifest_output_sha256_ok": true,
+   "construction_log_gained": {
+    "float": false,
+    "typed": false
+   },
+   "fail_reasons": [],
+   "failed_call": null,
+   "first_error": null,
+   "float": "pass",
+   "function": "LSRK144NiegemannDiehlBusch",
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__LSRK144NiegemannDiehlBusch__a3a589e7d7",
+   "kind": "lsrk",
+   "overall": "PASS",
+   "probe_stopped": false,
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRK144NiegemannDiehlBusch|LSRK144NiegemannDiehlBusch",
+   "record": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__LSRK144NiegemannDiehlBusch__a3a589e7d7/adapter_r6.json",
+   "record_sha256": "b8f0ad8dae0606833002b96a85085bbe43bc7892dad7c5b6e1ffc1e616bb7ecf",
+   "scheme": "LSRK144NiegemannDiehlBusch",
+   "smoke_log": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__LSRK144NiegemannDiehlBusch__a3a589e7d7/smoke_r6.json",
+   "traceback": null,
+   "typed": "pass",
+   "unpacked": {
+    "adapter.jl": "verified",
+    "resolution.json": "verified"
+   },
+   "wall_s": {
+    "float": 2.48,
+    "typed": 5.03
+   }
+  },
+  {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__LSRK54CarpenterKennedy__4878c187a5/adapter.jl",
+   "adapter_sha256": "d8e78d2363d9be7c6d3357cd23e60113617e107795ad3ce6c45f1c6269fcfd28",
+   "checks": {
+    "alpha_beta": {
+     "alg": "LSRK54CarpenterKennedy",
+     "coef_type": "Rational{BigInt}",
+     "expected": [
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "0//1",
+       "beta_type": "Rational{BigInt}"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-567301805773//1357537059087",
+       "beta_type": "Rational{BigInt}"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-2404267990393//2016746695238",
+       "beta_type": "Rational{BigInt}"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-3550918686646//2091501179385",
+       "beta_type": "Rational{BigInt}"
+      },
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "-1275806237668//842570457699",
+       "beta_type": "Rational{BigInt}"
+      }
+     ],
+     "log": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__LSRK54CarpenterKennedy__4878c187a5/lsrk_ab_r6.json",
+     "method": "observed: a method overlay, added by the harness in the Julia process only, on the code's 6-argument call of IncrementingODEFunction (src/problems.jl line 85) records each (alpha, beta) step_u! passes (src/solvers/lsrk.jl line 64) and then calls o.f exactly as the code's method does; the adapter and the repository files are not edited (benchmark/adapters_r6/smoke_lsrk_ab.jl). Observation is possible because every call reaches the wrapper through that one method, so the 2N-recurrence fallback is not used",
+     "mismatches": [],
+     "observed": true,
+     "ok": true,
+     "pairs": [
+      [
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "0//1",
+        "beta_type": "Rational{BigInt}"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-567301805773//1357537059087",
+        "beta_type": "Rational{BigInt}"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-2404267990393//2016746695238",
+        "beta_type": "Rational{BigInt}"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-3550918686646//2091501179385",
+        "beta_type": "Rational{BigInt}"
+       },
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "-1275806237668//842570457699",
+        "beta_type": "Rational{BigInt}"
+       }
+      ]
+     ],
+     "provenance": "observed",
+     "reason": null,
+     "sandbox_exit": "ok",
+     "stages": 5,
+     "step_calls": 1,
+     "traceback": null,
+     "wall_s": 7.1
+    },
+    "alpha_beta_static": {
+     "body": "(du .= α .* f(τ, u) .+ β .* du; nothing)",
+     "ok": true,
+     "params": [
+      "du",
+      "u",
+      "p",
+      "τ",
+      "α",
+      "β"
+     ],
+     "problems": []
+    },
+    "wrapper_text": {
+     "canonical": "CTS.IncrementingODEFunction{true}((du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing))",
+     "found": 1,
+     "match": true,
+     "normalised": "CTS.IncrementingODEFunction{true}((du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing))",
+     "params": [
+      "du",
+      "u",
+      "p",
+      "τ",
+      "α",
+      "β"
+     ],
+     "problem": null,
+     "raw": "CTS.IncrementingODEFunction{true}(\n            (du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing),\n        )",
+     "strict_match": false,
+     "strict_normalised": "CTS.IncrementingODEFunction{true}( (du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing), )",
+     "trailing_comma_dropped": true
+    }
+   },
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#0"
+   ],
+   "clean_manifest_output_sha256_ok": true,
+   "construction_log_gained": {
+    "float": false,
+    "typed": false
+   },
+   "fail_reasons": [],
+   "failed_call": null,
+   "first_error": null,
+   "float": "pass",
+   "function": "LSRK54CarpenterKennedy",
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__LSRK54CarpenterKennedy__4878c187a5",
+   "kind": "lsrk",
+   "overall": "PASS",
+   "probe_stopped": false,
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRK54CarpenterKennedy|LSRK54CarpenterKennedy",
+   "record": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__LSRK54CarpenterKennedy__4878c187a5/adapter_r6.json",
+   "record_sha256": "c635e2df2149c992549bbc4a425c8b0963cda859c9f88a5eb69208b27d95360f",
+   "scheme": "LSRK54CarpenterKennedy",
+   "smoke_log": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__LSRK54CarpenterKennedy__4878c187a5/smoke_r6.json",
+   "traceback": null,
+   "typed": "pass",
+   "unpacked": {
+    "adapter.jl": "verified",
+    "resolution.json": "verified"
+   },
+   "wall_s": {
+    "float": 4.38,
+    "typed": 5.79
+   }
+  },
+  {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1/adapter.jl",
+   "adapter_sha256": "98d34325e9c38b0014d982e50cc062c6e00fc99401bc80f25bd417f1c3d48ff1",
+   "checks": {
+    "alpha_beta": {
+     "alg": "LSRKEulerMethod",
+     "coef_type": "Rational{BigInt}",
+     "expected": [
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "0//1",
+       "beta_type": "Rational{BigInt}"
+      }
+     ],
+     "log": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1/lsrk_ab_r6.json",
+     "method": "observed: a method overlay, added by the harness in the Julia process only, on the code's 6-argument call of IncrementingODEFunction (src/problems.jl line 85) records each (alpha, beta) step_u! passes (src/solvers/lsrk.jl line 64) and then calls o.f exactly as the code's method does; the adapter and the repository files are not edited (benchmark/adapters_r6/smoke_lsrk_ab.jl). Observation is possible because every call reaches the wrapper through that one method, so the 2N-recurrence fallback is not used",
+     "mismatches": [],
+     "observed": true,
+     "ok": true,
+     "pairs": [
+      [
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "0//1",
+        "beta_type": "Rational{BigInt}"
+       }
+      ]
+     ],
+     "provenance": "observed",
+     "reason": null,
+     "sandbox_exit": "ok",
+     "stages": 1,
+     "step_calls": 1,
+     "traceback": null,
+     "wall_s": 6.94
+    },
+    "alpha_beta_static": {
+     "body": "(du .= α .* f(τ, u) .+ β .* du; nothing)",
+     "ok": true,
+     "params": [
+      "du",
+      "u",
+      "p",
+      "τ",
+      "α",
+      "β"
+     ],
+     "problems": []
+    },
+    "wrapper_text": {
+     "canonical": "CTS.IncrementingODEFunction{true}((du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing))",
+     "found": 1,
+     "match": true,
+     "normalised": "CTS.IncrementingODEFunction{true}((du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing))",
+     "params": [
+      "du",
+      "u",
+      "p",
+      "τ",
+      "α",
+      "β"
+     ],
+     "problem": null,
+     "raw": "CTS.IncrementingODEFunction{true}(\n            (du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing),\n        )",
+     "strict_match": false,
+     "strict_normalised": "CTS.IncrementingODEFunction{true}( (du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing), )",
+     "trailing_comma_dropped": true
+    }
+   },
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#45"
+   ],
+   "clean_manifest_output_sha256_ok": true,
+   "construction_log_gained": {
+    "float": false,
+    "typed": false
+   },
+   "fail_reasons": [],
+   "failed_call": null,
+   "first_error": null,
+   "float": "pass",
+   "function": "LSRKEulerMethod",
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1",
+   "kind": "lsrk",
+   "overall": "PASS",
+   "probe_stopped": false,
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|LSRKEulerMethod",
+   "record": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1/adapter_r6.json",
+   "record_sha256": "ee7bb75ff5026522fe72c17ffd5afa215440a72c06d804b3a609574236883350",
+   "scheme": "LSRKEulerMethod",
+   "smoke_log": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1/smoke_r6.json",
+   "traceback": null,
+   "typed": "pass",
+   "unpacked": {
+    "adapter.jl": "verified",
+    "resolution.json": "verified"
+   },
+   "wall_s": {
+    "float": 4.39,
+    "typed": 6.04
+   }
+  },
+  {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4/adapter.jl",
+   "adapter_sha256": "71d0807817df580ac2a0cc97ad91cfc7c077ea8d08afeff07add3c5765cc0833",
+   "checks": {
+    "alpha_beta": {
+     "alg": "LSRKEulerMethod",
+     "coef_type": "Rational{BigInt}",
+     "expected": [
+      {
+       "alpha": "1",
+       "alpha_type": "Int64",
+       "beta": "0//1",
+       "beta_type": "Rational{BigInt}"
+      }
+     ],
+     "log": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4/lsrk_ab_r6.json",
+     "method": "observed: a method overlay, added by the harness in the Julia process only, on the code's 6-argument call of IncrementingODEFunction (src/problems.jl line 85) records each (alpha, beta) step_u! passes (src/solvers/lsrk.jl line 64) and then calls o.f exactly as the code's method does; the adapter and the repository files are not edited (benchmark/adapters_r6/smoke_lsrk_ab.jl). Observation is possible because every call reaches the wrapper through that one method, so the 2N-recurrence fallback is not used",
+     "mismatches": [],
+     "observed": true,
+     "ok": true,
+     "pairs": [
+      [
+       {
+        "alpha": "1",
+        "alpha_type": "Int64",
+        "beta": "0//1",
+        "beta_type": "Rational{BigInt}"
+       }
+      ]
+     ],
+     "provenance": "observed",
+     "reason": null,
+     "sandbox_exit": "ok",
+     "stages": 1,
+     "step_calls": 1,
+     "traceback": null,
+     "wall_s": 7.45
+    },
+    "alpha_beta_static": {
+     "body": "(du .= α .* f(τ, u) .+ β .* du; nothing)",
+     "ok": true,
+     "params": [
+      "du",
+      "u",
+      "p",
+      "τ",
+      "α",
+      "β"
+     ],
+     "problems": []
+    },
+    "wrapper_text": {
+     "canonical": "CTS.IncrementingODEFunction{true}((du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing))",
+     "found": 1,
+     "match": true,
+     "normalised": "CTS.IncrementingODEFunction{true}((du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing))",
+     "params": [
+      "du",
+      "u",
+      "p",
+      "τ",
+      "α",
+      "β"
+     ],
+     "problem": null,
+     "raw": "CTS.IncrementingODEFunction{true}(\n            (du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing),\n        )",
+     "strict_match": false,
+     "strict_normalised": "CTS.IncrementingODEFunction{true}( (du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing), )",
+     "trailing_comma_dropped": true
+    }
+   },
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#82"
+   ],
+   "clean_manifest_output_sha256_ok": true,
+   "construction_log_gained": {
+    "float": false,
+    "typed": false
+   },
+   "fail_reasons": [],
+   "failed_call": null,
+   "first_error": null,
+   "float": "pass",
+   "function": "LSRKEulerMethod",
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4",
+   "kind": "lsrk",
+   "overall": "PASS",
+   "probe_stopped": false,
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|forward Euler",
+   "record": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4/adapter_r6.json",
+   "record_sha256": "54db05153fb18a021957137f2fbedad68b8407b111c6636b5480a1915921c5a7",
+   "scheme": "forward Euler",
+   "smoke_log": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4/smoke_r6.json",
+   "traceback": null,
+   "typed": "pass",
+   "unpacked": {
+    "adapter.jl": "verified",
+    "resolution.json": "verified"
+   },
+   "wall_s": {
+    "float": 4.49,
+    "typed": 6.04
+   }
+  }
+ ],
+ "schema": "adapters_r6/smoke r6 v1",
+ "texp_canonical": "(du, u, p, τ) -> (du .= f(τ, u); nothing)",
+ "what": "round 6 smoke of the fresh writers' adapters (queue_r6.py post): record check, unpack, smoke_r6.smoke (Float64 call + probe-typed call, timeout 1200 s per call), the LSRK checks of PREREG_R6_SAMPLE.md's 2026-12-08 addition 'LSRK wrapper convention' and the T_exp! check",
+ "wrapper_canonical": "CTS.IncrementingODEFunction{true}((du, u, p, τ, α, β) -> (du .= α .* f(τ, u) .+ β .* du; nothing))",
+ "wrapper_comparison": "the call's argument without surrounding whitespace and the argument list's trailing comma; whitespace runs collapsed to one space; nothing else (strict_match keeps them)"
+}

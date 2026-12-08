@@ -1,0 +1,137 @@
+{
+ "adapter_file": "adapter.jl",
+ "call_path": [
+  {
+   "line": 66,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "ExplicitAlgorithm(name::ERKAlgorithmName, constraint = default_constraint(name)) builds IMEXAlgorithm(constraint, name, IMEXTableau(name), nothing, (; cast_tableau_to_state_eltype = false))"
+  },
+  {
+   "line": 90,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "struct SSP22Heuns <: SSPRKAlgorithmName: the method the scheme string names"
+  },
+  {
+   "line": 82,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "default_constraint(::SSPRKAlgorithmName) = SSP() selects the SSP code path"
+  },
+  {
+   "line": 91,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "ExplicitTableau(::SSP22Heuns): tableau a = [0 0; 1 0], b = [1/2, 1/2]"
+  },
+  {
+   "line": 75,
+   "path": "src/solvers/explicit_tableaus.jl",
+   "what": "IMEXTableau(name::ERKAlgorithmName) = IMEXTableau(ExplicitTableau(name))"
+  },
+  {
+   "line": 189,
+   "path": "src/integrators.jl",
+   "what": "init(prob, alg; dt, ...) builds the TimeStepperIntegrator"
+  },
+  {
+   "line": 252,
+   "path": "src/integrators.jl",
+   "what": "init_cache(prob, alg; dt, kwargs...)"
+  },
+  {
+   "line": 33,
+   "path": "src/solvers/imex_ssprk.jl",
+   "what": "init_cache(prob, alg::IMEXAlgorithm{SSP}) builds IMEXSSPRKCache (Shu-Osher beta from the tableau)"
+  },
+  {
+   "line": 372,
+   "path": "src/integrators.jl",
+   "what": "step!(integrator)"
+  },
+  {
+   "line": 381,
+   "path": "src/integrators.jl",
+   "what": "__step!(integrator) (branch taken when advance_to_tstop = false)"
+  },
+  {
+   "line": 423,
+   "path": "src/integrators.jl",
+   "what": "__step! sets integrator.dt = tdir * _dt because dtchangeable = false"
+  },
+  {
+   "line": 427,
+   "path": "src/integrators.jl",
+   "what": "step_u!(integrator)"
+  },
+  {
+   "line": 450,
+   "path": "src/integrators.jl",
+   "what": "step_u!(integrator, integrator.cache)"
+  },
+  {
+   "line": 95,
+   "path": "src/solvers/imex_ssprk.jl",
+   "what": "step_u!(integrator, cache::IMEXSSPRKCache): stage loop and final Shu-Osher update of u"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "src/solvers/explicit_tableaus.jl:66",
+   "value": "ExplicitAlgorithm(SSP22Heuns()) -> IMEXAlgorithm{SSP} -> IMEXSSPRKCache step_u! (src/solvers/imex_ssprk.jl:95); the scheme string SSP22Heuns maps to the code's struct SSP22Heuns",
+   "what": "resolution",
+   "why_not_forced": "ExplicitAlgorithm is a family (SSP22Heuns, SSP33ShuOsher, RK4, or a raw ExplicitTableau); the scheme string selects SSP22Heuns. Alternatives seen: ExplicitAlgorithm(tableau::ExplicitTableau) (explicit_tableaus.jl:58, Unconstrained, IMEX ARK stepper imex_ark.jl:35), and ExplicitAlgorithm(SSP22Heuns(), Unconstrained()), which also routes to the IMEX ARK stepper. The named-method constructor with its default constraint is the most direct reading."
+  },
+  {
+   "cite": "src/solvers/explicit_tableaus.jl:82",
+   "value": "constraint = default_constraint(SSP22Heuns()) = SSP() (Shu-Osher SSP stepper)",
+   "what": "default method/order",
+   "why_not_forced": "Neither string names the constraint; the constructor's default is used."
+  },
+  {
+   "cite": "src/solvers/explicit_tableaus.jl:91",
+   "value": "Float64: the tableau as ExplicitTableau(::SSP22Heuns) builds it (a is Int, b = 1 / 2, which Julia evaluates to Float64; promoted to Float64 in beta). ExplicitAlgorithm sets cast_tableau_to_state_eltype = false, so the coefficients never take eltype(y)",
+   "what": "coefficient type",
+   "why_not_forced": "The tableau could be recast to Rational{BigInt} with downcast_tableau; the code's own build was kept because the code writes b as the Float64 expression 1 / 2."
+  },
+  {
+   "cite": "src/solvers/imex_ssprk.jl:41",
+   "value": "SHAPE = (2,); copy(y) is passed as u0",
+   "what": "state shape",
+   "why_not_forced": "The stepper works in place on any array (zero(u0), broadcasting). It does not accept a scalar state, but it accepts a vector of any length."
+  },
+  {
+   "cite": "src/functions.jl:105",
+   "value": "ClimaODEFunction(; T_exp! = (du, u, p, t) -> (du .= f(t, u); nothing)); T_imp!, T_lim!, lim!, dss!, cache! left at their defaults (nothing / no-ops)",
+   "what": "right-hand side wrapping",
+   "why_not_forced": "An explicit method needs only the explicit tendency; the other hooks keep their no-op defaults."
+  },
+  {
+   "cite": "src/problems.jl:19",
+   "value": "p = nothing",
+   "what": "parameters",
+   "why_not_forced": "p is only forwarded to the tendency, which ignores it."
+  },
+  {
+   "cite": "src/integrators.jl:220",
+   "value": "tspan = (t, t + 2h)",
+   "what": "end time",
+   "why_not_forced": "The end time only sets the direction (tf > t0) and the tstops; with dtchangeable = false the step uses dt = h regardless."
+  },
+  {
+   "cite": "src/integrators.jl:423",
+   "value": "dt = h, dtchangeable = false, save = false, advance_to_tstop = false (default)",
+   "what": "integrator options",
+   "why_not_forced": "dtchangeable = false keeps dt fixed at h in __step!; save = false skips the saving callback, which does not affect the step."
+  }
+ ],
+ "contract": "state",
+ "function": "ExplicitAlgorithm",
+ "language": "julia",
+ "no_adapter_reason": null,
+ "notes": "step!(integrator) runs one __step!, which calls step_u! once; the new state is integrator.u (the copy of y, updated in place). There is no implicit tendency, so no Newton solver is used (newtons_method = nothing).",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 95,
+  "path": "src/solvers/imex_ssprk.jl"
+ }
+}

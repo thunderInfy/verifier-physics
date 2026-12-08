@@ -19,6 +19,9 @@ drawn from any round 6 sample until that measured M3 is reported."
 | `smoke_r6.py` | round 5's Float64 smoke call (`adapters_r5/smoke.py`, imported) plus one probe-typed call; `frozen` runs it on the frozen round 5 adapters |
 | `smoke_typed_run.jl` / `.py` | the inner runners of the probe-typed call (StepProbe.probe_once / physverify.stepmap.probe.probe_once) |
 | `SMOKE_R5_FROZEN.json` / `.md` | `smoke_r6.py frozen` output |
+| `SMOKE_R6.json` / `.md` | `queue_r6.py post` output: the 7 fresh writers' adapters (record check, unpack, Float64 + typed smoke, LSRK wrapper-text / static / observed (alpha, beta) checks, T_exp! check), rewrite folders of failed keys |
+| `smoke_lsrk_ab.jl` | the (alpha, beta) observer of `post` (a harness-side method overlay on the code's IncrementingODEFunction call) |
+| `adapters/<key>/` | each writer's `adapter_r6.json` (+ `.clean.json`), unpacked `adapter.jl` and `resolution.json`, `smoke_r6.json`, and `lsrk_ab_r6.json` for LSRK keys |
 | `CONTRACT_R6.md` | the round 6 contract (round 5's, with a "Changes from round 5" section) |
 | `templates/` | round 6 adapter templates (`COEF_TYPE`, SCHEME.txt) |
 | `fixtures/coef_type/` | synthetic Julia fixture: the round 5 coefficient pattern (fails the typed smoke) and the round 6 one (passes) |
@@ -100,3 +103,5 @@ against INPUTS_R6.json and writes `spawn_writers_r6.sh`.
     uv run python benchmark/adapters_r6/queue_r6.py spawn-script      # writes spawn_writers_r6.sh here
     uv run python benchmark/adapters_r6/smoke_r6.py one --adapter A.jl --repo owner/name --out SMOKE.json
     uv run python benchmark/adapters_r6/smoke_r6.py frozen            # writes SMOKE_R5_FROZEN.json / .md here
+    uv run python benchmark/adapters_r6/queue_r6.py post              # writes SMOKE_R6.json / .md; rewrite folders under /tmp/r6_rewrite_inputs
+    uv run python benchmark/adapters_r6/queue_r6.py rewrite-script    # writes spawn_rewrites_r6.sh (only if a key failed)

@@ -1,0 +1,85 @@
+{
+ "adapter_file": "adapter.jl",
+ "call_path": [
+  {
+   "line": 216,
+   "path": "src/solvers/lsrk.jl",
+   "what": "struct LSRKEulerMethod <: LowStorageRungeKutta2N"
+  },
+  {
+   "line": 217,
+   "path": "src/solvers/lsrk.jl",
+   "what": "tableau(::LSRKEulerMethod, RT) builds LowStorageRungeKutta2NTableau((RT(0),),(RT(1),),(RT(0),))"
+  },
+  {
+   "line": 49,
+   "path": "src/solvers/lsrk.jl",
+   "what": "init_cache(prob, alg::LowStorageRungeKutta2N) builds LowStorageRungeKutta2NIncCache(tableau(alg, eltype(du)), du)"
+  },
+  {
+   "line": 236,
+   "path": "src/integrators.jl",
+   "what": "init builds TimeStepperIntegrator holding the cache (init_cache call at line 252)"
+  },
+  {
+   "line": 450,
+   "path": "src/integrators.jl",
+   "what": "step_u!(integrator) dispatches to step_u!(integrator, integrator.cache)"
+  },
+  {
+   "line": 56,
+   "path": "src/solvers/lsrk.jl",
+   "what": "step_u!(int, cache::LowStorageRungeKutta2NIncCache): stage loop (lines 61-66) updates int.u in place by one step of size int.dt"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "src/solvers/lsrk.jl:56",
+   "value": "Function and scheme string LSRKEulerMethod map to the code's type ClimaTimeSteppers.LSRKEulerMethod (src/solvers/lsrk.jl:216), stepped by step_u!(int, ::LowStorageRungeKutta2NIncCache) at src/solvers/lsrk.jl:56",
+   "what": "resolution",
+   "why_not_forced": "Alternatives seen: the integrator-level entries step!(integrator) (src/integrators.jl:372) and __step! (src/integrators.jl:417), which wrap the same step_u! with dt/tstop logic and the time update; the other members of the LowStorageRungeKutta2N family (LSRK54CarpenterKennedy, LSRK144NiegemannDiehlBusch) are not named and not used. step_u! was chosen as the one call that executes exactly one step with dt fixed."
+  },
+  {
+   "cite": "src/solvers/lsrk.jl:217",
+   "value": "Rational{BigInt}",
+   "what": "coefficient type",
+   "why_not_forced": "The Euler tableau is written as integers RT(0), RT(1), RT(0); init_cache would build it in eltype(du), which fails for non-real state elements, so tableau(alg, COEF_TYPE) is called directly."
+  },
+  {
+   "cite": "src/integrators.jl:236",
+   "value": "TimeStepperIntegrator built directly with the fields init uses (dtchangeable=false, no callbacks, p=nothing) and cache LowStorageRungeKutta2NIncCache(tableau(alg, Rational{BigInt}), zero(copy(y))); t and h promoted as init does",
+   "what": "integrator construction",
+   "why_not_forced": "init calls init_cache, which builds the tableau in the state's element type; building the same objects by hand keeps the coefficients in COEF_TYPE."
+  },
+  {
+   "cite": "src/integrators.jl:208",
+   "value": "tspan = (t, t + 1000*h); tstops holds only the end time",
+   "what": "end time",
+   "why_not_forced": "step_u! does not consult tspan or tstops; any end time beyond t + h works."
+  },
+  {
+   "cite": "src/problems.jl:62",
+   "value": "IncrementingODEFunction{true}((du,u,p,tau,alpha,beta) -> du .= alpha .* f(tau,u) .+ beta .* du)",
+   "what": "right-hand side wrapper",
+   "why_not_forced": "LowStorageRungeKutta2N requires the incrementing call form f(du,u,p,t,alpha,beta) defined in the IncrementingODEFunction docstring; the wrapper implements exactly that convention."
+  },
+  {
+   "cite": null,
+   "value": "(2,)",
+   "what": "state shape",
+   "why_not_forced": "Any array state works; a length-2 vector is a small non-scalar choice (step_u! broadcasts in place, so a scalar state is not supported)."
+  }
+ ],
+ "contract": "state",
+ "function": "LSRKEulerMethod",
+ "language": "julia",
+ "no_adapter_reason": null,
+ "notes": "One call of step_u! mutates the integrator's copy of the state in place; the adapter returns integ.u (the new state). The RHS wrapper contains the code's required incrementing convention du .= alpha*f + beta*du (src/problems.jl:62-75), called by the step with alpha=1 and beta=A[stage]. The integrator's time is not advanced by step_u! (that is done in __step!), which does not affect the returned state.",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 56,
+  "path": "src/solvers/lsrk.jl"
+ }
+}

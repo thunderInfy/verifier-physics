@@ -1169,7 +1169,7 @@ def render_smoke_md(doc: dict, json_sha: str) -> str:
         rw = r["rewrite"]
         L.append(f"- {r['key']}: `{rw['inputs']}`, MANIFEST sha256 `{rw['inputs_manifest_sha256']}`, TRACEBACK.txt "
                  f"sha256 `{rw['traceback_sha256']}`")
-    L += ["", "## Inputs (sha256)", ""] + [f"- `{p}` `{s}`" for p, s in doc["inputs"].items()]
+    L += ["", "## Inputs (sha256)", ""] + [f"- `{p}` `{s}`" for p, s in sorted(doc["inputs"].items())]
     return "\n".join(L) + "\n"
 
 

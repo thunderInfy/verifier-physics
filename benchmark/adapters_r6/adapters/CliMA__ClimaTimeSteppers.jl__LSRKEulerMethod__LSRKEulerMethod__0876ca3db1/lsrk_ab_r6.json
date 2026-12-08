@@ -1,0 +1,31 @@
+{
+ "alg": "LSRKEulerMethod",
+ "coef_type": "Rational{BigInt}",
+ "expected": [
+  {
+   "alpha": "1",
+   "alpha_type": "Int64",
+   "beta": "0//1",
+   "beta_type": "Rational{BigInt}"
+  }
+ ],
+ "mismatches": [],
+ "observed": true,
+ "ok": true,
+ "pairs": [
+  [
+   {
+    "alpha": "1",
+    "alpha_type": "Int64",
+    "beta": "0//1",
+    "beta_type": "Rational{BigInt}"
+   }
+  ]
+ ],
+ "reason": null,
+ "sandbox_exit": "ok",
+ "stages": 1,
+ "step_calls": 1,
+ "traceback": null,
+ "wall_s": 6.94
+}

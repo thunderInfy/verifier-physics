@@ -1,0 +1,92 @@
+{
+ "adapter_file": "adapter.jl",
+ "call_path": [
+  {
+   "line": 151,
+   "path": "src/solvers/lsrk.jl",
+   "what": "struct LSRK144NiegemannDiehlBusch <: LowStorageRungeKutta2N"
+  },
+  {
+   "line": 153,
+   "path": "src/solvers/lsrk.jl",
+   "what": "tableau(::LSRK144NiegemannDiehlBusch, RT) builds the 14-stage A/B/C LowStorageRungeKutta2NTableau"
+  },
+  {
+   "line": 49,
+   "path": "src/solvers/lsrk.jl",
+   "what": "init_cache(prob, alg::LowStorageRungeKutta2N) builds LowStorageRungeKutta2NIncCache(tableau(alg, eltype(du)), du)"
+  },
+  {
+   "line": 449,
+   "path": "src/integrators.jl",
+   "what": "step_u!(integrator) dispatches to step_u!(integrator, integrator.cache), called once per __step!"
+  },
+  {
+   "line": 56,
+   "path": "src/solvers/lsrk.jl",
+   "what": "step_u!(int, cache::LowStorageRungeKutta2NIncCache): stage loop (lines 61-66) advances u by one step of size dt"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "src/solvers/lsrk.jl:56",
+   "value": "FUNCTION and SCHEME both name the type LSRK144NiegemannDiehlBusch (src/solvers/lsrk.jl:151); its step is step_u!(int, ::LowStorageRungeKutta2NIncCache) at src/solvers/lsrk.jl:56 with tableau(::LSRK144NiegemannDiehlBusch, COEF_TYPE)",
+   "what": "resolution",
+   "why_not_forced": "Alternatives seen: the public path init(prob, alg; dt) + step!(integrator) (src/integrators.jl:189, 372) reaches the same step_u! through __step! (integrators.jl:417). But init_cache builds the tableau in eltype(u0) (lsrk.jl:51), which fails for non-real state elements, and __step! does float/eps arithmetic on t and can clip dt to tstops. The other family members, LSRK54CarpenterKennedy and LSRKEulerMethod, share step_u! but are not named. The multirate path update_inner! (lsrk.jl:73) is not a single-step entry."
+  },
+  {
+   "cite": "src/solvers/lsrk.jl:155",
+   "value": "Float64",
+   "what": "coefficient type",
+   "why_not_forced": "The LSRK144 tableau is written as decimal literals (RT(-0.7188012108672410), ...), so the contract calls for Float64. The code itself would use eltype(du) (lsrk.jl:51)."
+  },
+  {
+   "cite": "src/solvers/lsrk.jl:49",
+   "value": "LowStorageRungeKutta2NIncCache(tableau(alg, COEF_TYPE), zero(u0)), as init_cache does except for the coefficient type",
+   "what": "cache construction",
+   "why_not_forced": "Keeps the coefficients out of the state's element type; otherwise mirrors init_cache."
+  },
+  {
+   "cite": "src/solvers/lsrk.jl:59",
+   "value": "NamedTuple (u = copy(y), p = nothing, t = t, dt = h, sol = ODESolution(..., prob, alg)) passed to step_u!",
+   "what": "integrator object",
+   "why_not_forced": "step_u! reads only u, p, t, dt and int.sol.prob.f. A full TimeStepperIntegrator from init would build the tableau in eltype(u0) and go through __step!, which can change dt."
+  },
+  {
+   "cite": "src/solvers/lsrk.jl:65",
+   "value": "(1,)",
+   "what": "state shape",
+   "why_not_forced": "step_u! updates u in place with u .+= ..., so a mutable array is required; length 1 is the smallest."
+  },
+  {
+   "cite": "src/problems.jl:17",
+   "value": "nothing",
+   "what": "parameters p",
+   "why_not_forced": "p is only forwarded to f, and the wrapper ignores it."
+  },
+  {
+   "cite": "src/problems.jl:17",
+   "value": "tspan = (t, t + h); never read by step_u!",
+   "what": "end time",
+   "why_not_forced": "ODEProblem needs a tspan. step_u! never reads it, so dt cannot be clipped."
+  },
+  {
+   "cite": "src/problems.jl:64",
+   "value": "IncrementingODEFunction{true}((du, u, p, s, a, b) -> du .= a .* f(s, u) .+ b .* du)",
+   "what": "right-hand side wrapper",
+   "why_not_forced": "LowStorageRungeKutta2N calls f(du, u, p, t, 1, A[stage]) (lsrk.jl:64) and expects the documented incrementing behaviour du .= alpha f + beta du; the wrapper implements only that calling convention."
+  }
+ ],
+ "contract": "state",
+ "function": "LSRK144NiegemannDiehlBusch",
+ "language": "julia",
+ "no_adapter_reason": null,
+ "notes": "One call of step_u! runs all 14 stages and updates u (a copy of y) in place; the adapter returns that u. The alpha/beta combination in the incrementing wrapper is the calling convention the code requires (problems.jl:64-67), not added arithmetic.",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 56,
+  "path": "src/solvers/lsrk.jl"
+ }
+}

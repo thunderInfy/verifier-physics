@@ -519,6 +519,27 @@ def test_rewrite_script_format_on_a_synthetic_failure():
     assert Q6.rewrite_script({"rows": rows[1:]}, Path("/tmp/x"), check=False) is None
 
 
+def test_committed_smoke_r6_matches_its_records():
+    """SMOKE_R6.json / .md as `queue_r6.py post` wrote them: one row per INPUTS_R6.json key, each record and
+    unpacked adapter hash-consistent, the md pinned to the json and rendered from it."""
+    jp = A6 / "SMOKE_R6.json"
+    doc = json.loads(jp.read_text())
+    rec = json.loads((A6 / "INPUTS_R6.json").read_text())
+    assert [r["key"] for r in doc["rows"]] == [k["folder"] for k in rec["keys"]]
+    assert doc["inputs"]["benchmark/adapters_r6/INPUTS_R6.json"] == hashlib.sha256(
+        (A6 / "INPUTS_R6.json").read_bytes()).hexdigest()
+    for r, k in zip(doc["rows"], rec["keys"]):
+        out = ROOT / r["record"]
+        assert hashlib.sha256(out.read_bytes()).hexdigest() == r["record_sha256"]
+        assert Q6.verify_record(json.loads(out.read_text()), k["inputs_manifest_sha256"]) == []
+        assert hashlib.sha256((ROOT / r["adapter"]).read_bytes()).hexdigest() == r["adapter_sha256"]
+        assert r["overall"] in ("PASS", "FAIL") and (r["overall"] == "FAIL") == bool(r.get("rewrite"))
+        if r["kind"] == "lsrk":
+            assert r["checks"]["alpha_beta"].get("provenance") in ("observed", None)
+    assert (A6 / "SMOKE_R6.md").read_text() == Q6.render_smoke_md(doc, hashlib.sha256(jp.read_bytes()).hexdigest())
+    assert (A6 / "spawn_rewrites_r6.sh").exists() == bool(doc["failed"])
+
+
 def test_rewrite_script_checks_the_folder(tmp_path):
     rows = [{"key": "k", "overall": "FAIL", "rewrite": {"inputs_manifest_sha256": "a" * 64}}]
     with pytest.raises(SystemExit, match="not built"):
