@@ -1,0 +1,32 @@
+{
+  "schema": "claims_r7/writer_rhs v1",
+  "method": "RK3",
+  "answer": "no injectable right-hand side",
+  "injection_point": null,
+  "step": {
+    "path": "src/Solvers/Solvers_4_Godunov.jl",
+    "line": 1455,
+    "what": "step!(scheme::RKJST{N}, ...) - Jameson multistage step; RK3 = RKJST{3} with alphas (0.1481, 0.4, 1.0). Each stage refreshes primitives and calls compute_residuals!, then _rk_stage! sets W = W^n - alpha_k*(dt/V)*R.",
+    "function": "step!"
+  },
+  "stage_operator": {
+    "path": "src/Solvers/Solvers_4_Godunov.jl",
+    "line": 1338,
+    "line_end": 1370,
+    "what": "compute_residuals! zeroes the residual fields and fills them with the finite-volume compressible Euler/Navier-Stokes residual R(W): inviscid face fluxes (Rusanov/HLLC via compute_inviscid_flux), viscous fluxes and boundary fluxes, all computed from model fields on the mesh. It takes no function argument, callback or source term that a caller could supply.",
+    "function": "compute_residuals!"
+  },
+  "evidence": [
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 60, "quote": "const RK3 = RKJST{3}", "supports": "no injectable right-hand side: RK3 is the Jameson multistage type that the Godunov solver dispatches on"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 63, "quote": "_rk_alpha(::RKJST{3}) = (0.1481, 0.4, 1.0)", "supports": "stage coefficients of RK3"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1456, "quote": "    scheme::RKJST{N}, workspace, model, boundaries, flux_scheme, recon_scheme,", "supports": "the step's signature takes a mesh model, workspace and flux/reconstruction scheme selectors; there is no f/rhs argument"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1475, "quote": "            compute_residuals!(workspace, flux_scheme, recon_scheme, boundaries, model,", "supports": "each stage after the first is evaluated by the fixed compute_residuals! operator"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1338, "quote": "function compute_residuals!(", "supports": "stage operator: a hard-wired finite-volume flux residual with no injection hook"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 1604, "quote": "        compute_residuals!(workspace, flux_scheme, recon_scheme, boundaries, model,", "supports": "the first-stage residual R(W^n) is also computed by compute_residuals!, in the GODUNOV loop before step! is called"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 356, "quote": "@inline compute_inviscid_flux(::Rusanov, args...) = rusanov_flux(args...)", "supports": "the only variable part is flux_scheme, a type selector; a user flux type would need a new method on the package's compute_inviscid_flux, which condition 1 forbids. It would also only supply a face flux of (rho, U, p), not f(t, y)"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 357, "quote": "@inline compute_inviscid_flux(::HLLC,    args...) = hllc_flux(args...)", "supports": "the second built-in flux selector; no generic/callable fallback"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 880, "quote": "        factor = TF(alpha) * _dt_at(dt, i) / cells[i].volume", "supports": "the stage update scales R by -dt/V. Even if R could be supplied, a harness f would have to be negated and scaled by the cell volume to fit, which condition 2 forbids"},
+    {"path": "src/Solvers/Solvers_4_Godunov.jl", "line": 882, "quote": "        rho.values[i]  = max(rho_0[i] - factor * res_rho.values[i], TF(1e-10))", "supports": "the stage writes W^n - factor*R and clamps density, so the state is the conserved CFD variables, not a generic y"}
+  ],
+  "notes": "RK3 exists only in src/Solvers/Solvers_4_Godunov.jl, as RKJST{3}, the Jameson low-storage multistage scheme of the density-based Godunov solver. step!(::RKJST{N}, ...) at line 1455 saves W^n. For k>1 it calls refresh_stage! and compute_residuals!, and for every k it calls the _rk_stage! kernel (line 874), which computes W^(k) = W^n - alpha_k*(dt/V)*R(W^(k-1)). R comes from compute_residuals!, which assembles inviscid, viscous and boundary face fluxes of the compressible flow equations from model fields. It has no callback, function field, source term or keyword through which a caller's f(t, y) could enter. The only things a caller chooses are the flux_scheme (Rusanov/HLLC) and recon_scheme (Upwind/MUSCL) type selectors. Using a custom selector would mean adding methods to the package's compute_inviscid_flux/reconstruct, which condition 1 forbids. Also, the update uses -R/V, so a harness f would have to be negated and scaled, which condition 2 forbids. Alternative considered: step! is a public multiple-dispatch function with selector arguments, which looks like an extension point. I rejected it because every hook point dispatches on package-defined methods. The docstring at lines 52-57 also says these schemes are for steady problems and are not time accurate."
+}
