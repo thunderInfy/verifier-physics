@@ -1,0 +1,45 @@
+{
+ "adapter_file": null,
+ "call_path": [
+  {
+   "line": 15,
+   "path": "framework/src/timeintegrators/ExplicitTVDRK2.C",
+   "what": "registerMooseObject(MooseApp, ExplicitTVDRK2): the type name in the function string"
+  },
+  {
+   "line": 45,
+   "path": "framework/include/timeintegrators/ExplicitTVDRK2.h",
+   "what": "class ExplicitTVDRK2 : public TimeIntegrator"
+  },
+  {
+   "line": 59,
+   "path": "framework/include/timeintegrators/ExplicitTVDRK2.h",
+   "what": "virtual void solve() override: the time-integrator step entry"
+  },
+  {
+   "line": 72,
+   "path": "framework/src/timeintegrators/ExplicitTVDRK2.C",
+   "what": "ExplicitTVDRK2::solve(): executes one step (stage 2 solve at line 91, update stage solve at line 110); residual combination in postResidual at line 125"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "framework/src/timeintegrators/ExplicitTVDRK2.C:72",
+   "value": "framework/src/timeintegrators/ExplicitTVDRK2.C:72 ExplicitTVDRK2::solve()",
+   "what": "resolution",
+   "why_not_forced": "The string names the C++ class directly. Other references seen: framework/src/executioners/TransientBase.C and modules/thermal_hydraulics/src/base/Simulation.C only mention the type name; they do not execute the step."
+  }
+ ],
+ "contract": null,
+ "function": "ExplicitTVDRK2",
+ "language": "c++",
+ "no_adapter_reason": "compiled",
+ "notes": "Step site is C++ (MOOSE framework time integrator); no adapter file written.",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 72,
+  "path": "framework/src/timeintegrators/ExplicitTVDRK2.C"
+ }
+}
