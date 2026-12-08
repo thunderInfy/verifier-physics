@@ -1,0 +1,60 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "claims_r7/writer_rhs v1: can one step of the method be called with a caller's right-hand side?",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["schema", "method", "answer", "injection_point", "step", "stage_operator", "evidence", "notes"],
+ "definitions": {
+  "location": {
+   "type": "object",
+   "required": ["path", "line", "what"],
+   "properties": {
+    "path": {"type": "string", "description": "path relative to repo/, e.g. src/a/b.jl"},
+    "line": {"type": "integer", "minimum": 1},
+    "what": {"type": "string"}
+   }
+  }
+ },
+ "properties": {
+  "schema": {"const": "claims_r7/writer_rhs v1"},
+  "method": {"type": "string", "description": "the text of METHOD.txt, unchanged"},
+  "answer": {"enum": ["injection point", "no injectable right-hand side", "undetermined"]},
+  "injection_point": {
+   "description": "answer 'injection point': where a caller-supplied f enters the stage evaluations; otherwise null",
+   "oneOf": [{"type": "null"}, {"$ref": "#/definitions/location"}]
+  },
+  "step": {
+   "description": "answer 'no injectable right-hand side': the code that carries out one step; otherwise null or a location",
+   "oneOf": [
+    {"type": "null"},
+    {"allOf": [{"$ref": "#/definitions/location"},
+               {"properties": {"function": {"type": "string"}}}]}
+   ]
+  },
+  "stage_operator": {
+   "description": "answer 'no injectable right-hand side': what the step calls to evaluate each stage; otherwise null or a location",
+   "oneOf": [
+    {"type": "null"},
+    {"allOf": [{"$ref": "#/definitions/location"},
+               {"required": ["function", "line_end"],
+                "properties": {"function": {"type": "string", "minLength": 1},
+                               "line_end": {"oneOf": [{"type": "null"}, {"type": "integer", "minimum": 1}]}}}]}
+   ]
+  },
+  "evidence": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": ["path", "line", "quote"],
+    "properties": {
+     "path": {"type": "string"},
+     "line": {"type": "integer", "minimum": 1},
+     "quote": {"type": "string", "minLength": 1, "description": "the source line, exactly"},
+     "supports": {"type": "string", "description": "which answer this line supports, and why"}
+    }
+   }
+  },
+  "notes": {"type": "string"}
+ }
+}

@@ -73,6 +73,14 @@ def test_one_injection_point_keeps():
     assert d["call_paths"]["b"]["injection_point"]["line"] == 12
 
 
+def test_undetermined_keeps():
+    d = no_rhs()
+    d.update(answer=R.UNDETERMINED, step=None, stage_operator=None)
+    assert R.validate(d, "M3", KNOWN) == []
+    r = one(d, no_rhs())
+    assert r["decision"] == R.KEPT and r["reason_kept"] == "session a answered undetermined"
+
+
 def test_missing_output_keeps():
     d = one(no_rhs(), None)
     assert d["decision"] == R.KEPT and d["reason_kept"] == "session b output missing"
@@ -93,6 +101,8 @@ def test_malformed_outputs_keep():
     d = no_rhs(); d["schema"] = "v0"; cases.append(d)
     d = no_rhs(); d["stage_operator"]["line"] = "100"; cases.append(d)
     d = no_rhs(); d["injection_point"] = {"path": "src/Pkg.jl", "line": 1}; cases.append(d)
+    d = no_rhs(); del d["notes"]; cases.append(d)                                        # missing field
+    d = no_rhs(); d["confidence"] = "high"; cases.append(d)                               # field not in the schema
     cases += ["a string", [], {"__problem__": "not JSON (JSONDecodeError)"}]
     for c in cases:
         r = one(no_rhs(), c)

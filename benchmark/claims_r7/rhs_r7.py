@@ -10,7 +10,7 @@ THE RULE. A method's claims move to OUT OF DOMAIN (no injectable right-hand side
   2. both answers are exactly the fixed reason FIXED_REASON = "no injectable right-hand side";
   3. both stage operators are the SAME STAGE OPERATOR (`same_operator`).
 Anything else keeps every claim of the method NOT REACHED: a missing output, a malformed one, an injection point
-from either session, or two different stage operators. There is no partial move and no tie-break.
+or an 'undetermined' answer from either session, or two different stage operators. There is no partial move and no tie-break.
 
 SAME STAGE OPERATOR, mechanically. Each session gives the stage operator as {path, line, line_end, function}.
   * PATH: separators to '/', normalised (posixpath.normpath), then mapped to a path of the inputs: the longest
@@ -39,7 +39,9 @@ BASELINE = os.path.join(ROOT, "benchmark", "claims_r6", "REACH_BASELINE.json")
 OUTPUT_SCHEMA = "claims_r7/writer_rhs v1"
 FIXED_REASON = "no injectable right-hand side"
 INJECTION_FOUND = "injection point"
-ANSWERS = (INJECTION_FOUND, FIXED_REASON)
+UNDETERMINED = "undetermined"
+ANSWERS = (INJECTION_FOUND, FIXED_REASON, UNDETERMINED)
+REQUIRED = ("schema", "method", "answer", "injection_point", "step", "stage_operator", "evidence", "notes")
 MOVED = "OUT OF DOMAIN: no injectable right-hand side"
 KEPT = "NOT REACHED"
 SESSIONS = ("a", "b")
@@ -108,6 +110,14 @@ def validate(doc, method: str, known) -> list[str]:
     if not isinstance(doc, dict):
         return ["the output is not a JSON object"]
     p = []
+    missing = [k for k in REQUIRED if k not in doc]
+    extra = sorted(set(doc) - set(REQUIRED))
+    if missing:
+        p.append(f"missing fields {missing}")
+    if extra:
+        p.append(f"fields not in the schema {extra}")
+    if not isinstance(doc.get("notes", ""), str):
+        p.append("notes is not a string")
     if doc.get("schema") != OUTPUT_SCHEMA:
         p.append(f"schema is {doc.get('schema')!r}, not {OUTPUT_SCHEMA!r}")
     if doc.get("method") != method:
@@ -189,9 +199,11 @@ def decide_method(method: str, outputs: dict, known) -> dict:
     else:
         a, b = outputs["a"], outputs["b"]
         inj = [s for s in SESSIONS if outputs[s]["answer"] == INJECTION_FOUND]
-        if inj:
-            reason = "; ".join(f"session {s} returned an injection point at "
-                               f"{_where(outputs[s]['injection_point'], known)}" for s in inj)
+        und = [s for s in SESSIONS if outputs[s]["answer"] == UNDETERMINED]
+        if inj or und:
+            reason = "; ".join([f"session {s} returned an injection point at "
+                                f"{_where(outputs[s]['injection_point'], known)}" for s in inj]
+                               + [f"session {s} answered undetermined" for s in und])
         elif not same_operator(a["stage_operator"], b["stage_operator"], known):
             reason = (f"the sessions name different stage operators: a {_where(a['stage_operator'], known)}, "
                       f"b {_where(b['stage_operator'], known)}")
