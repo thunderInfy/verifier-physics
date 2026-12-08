@@ -1,0 +1,107 @@
+{
+ "adapters": [
+  {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315/attempt1/adapter.jl",
+   "adapter_sha256": "ba9aa4770d4433987bdfbc274d8345231d28aa29fa41e974e6a8012ef08f549c",
+   "failed_call": "typed",
+   "float_status": "pass",
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "fail",
+   "status": "READY",
+   "traceback_first_line": "AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)",
+   "traceback_sha256": "63e755fda10b529349f4c919ea0623bf23cb3147a7bf969eafdecd964e974fc6",
+   "typed_status": "fail"
+  },
+  {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0/attempt1/adapter.jl",
+   "adapter_sha256": "8766d876a07c816c9dd7be2ab42bf1ad71cf32a806037af610cbcb81763af127",
+   "failed_call": "typed",
+   "float_status": "pass",
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "fail",
+   "status": "READY",
+   "traceback_first_line": "AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)",
+   "traceback_sha256": "63e755fda10b529349f4c919ea0623bf23cb3147a7bf969eafdecd964e974fc6",
+   "typed_status": "fail"
+  },
+  {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030/attempt1/adapter.jl",
+   "adapter_sha256": "46ffcd12d19d663539a399e80c682ab8ef209a97009a71cdfea813c8e7e6e668",
+   "failed_call": "typed",
+   "float_status": "pass",
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "fail",
+   "status": "READY",
+   "traceback_first_line": "AdapterConstructionFailed: MethodError: no method matching LinearForm(::Int64)",
+   "traceback_sha256": "59c02ac59b176de303a2b80787f6df7711ff16cfc9a6fd1cede7066648e43f9f",
+   "typed_status": "fail"
+  },
+  {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70/attempt1/adapter.jl",
+   "adapter_sha256": "12cc0fbf712709b5c19d5895919f5dda02bd712d8ce04e0c90cd6873b4fd7bd0",
+   "failed_call": null,
+   "float_status": "pass",
+   "key": "CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "pass",
+   "status": "READY",
+   "traceback_first_line": null,
+   "traceback_sha256": null,
+   "typed_status": "pass"
+  },
+  {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad/attempt1/adapter.jl",
+   "adapter_sha256": "1b4584264360b63a3fa9a8c323d1cb5814813aa0fc67ddb77643dfd207c29b63",
+   "failed_call": null,
+   "float_status": "pass",
+   "key": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "pass",
+   "status": "READY",
+   "traceback_first_line": null,
+   "traceback_sha256": null,
+   "typed_status": "pass"
+  },
+  {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883/attempt1/adapter.jl",
+   "adapter_sha256": "3f26651b6868fc795869debf3d43cafd69490115d338e333e1b8aeb526403d2d",
+   "failed_call": null,
+   "float_status": "pass",
+   "key": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "pass",
+   "status": "READY",
+   "traceback_first_line": null,
+   "traceback_sha256": null,
+   "typed_status": "pass"
+  }
+ ],
+ "agree_with_records": true,
+ "flagged": {
+  "count": 3,
+  "keys": [
+   "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+   "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+   "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030"
+  ]
+ },
+ "flagged_not_in_records": [],
+ "in_records_not_flagged": [],
+ "inputs": {
+  "benchmark/adapters_r5/manifest_r5.json": "547acad912af25a20793a5e19c3cea2d04b87e86e5b99048ff6fa59832772b39",
+  "benchmark/claims_r5/runs/stage_b_20261208/state.json": "ad7b61bed105dff21d9454a1fa7f4a942fca06015bd3b9a595527794417a0915"
+ },
+ "records_linearform_failures": {
+  "count": 3,
+  "keys": [
+   "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+   "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+   "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030"
+  ]
+ },
+ "schema": "adapters_r6/smoke frozen r5 v1",
+ "what": "smoke_r6.py (Float64 call + probe-typed call) on every adapter of the frozen round 5 manifest"
+}
