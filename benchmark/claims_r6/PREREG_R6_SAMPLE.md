@@ -165,10 +165,14 @@ though, so a later rerun can return a different list; the hash pins the list thi
      covers every cause the harvest code called by `run_r5.probe_entry` can write (`benchmark/stepmap/harvest.py`
      lines 466-484 and 520-576, `benchmark/stepmap/harvest_r4.py` lines 199-219) and every status `outcome_of`
      knows. Yes: ACCEPTED; REJECTED (the probe ran and stopped on a raise in repository code, so the checker says
-     the claim is wrong); AFFINE-BUT-INCONSISTENT (the probe completed and the checker cannot decide; this is the
-     harvest's record of an inconclusive completed probe, because the harvest writes an UNKNOWN from a completed
-     probe with cause 'crash'); and 'crash' or 'timeout' when the key's trace records a right-hand-side call. NO:
-     'adapter construction failed'; 'crash' or 'timeout' with no trace or no recorded call (a timeout can be spent
+     the claim is wrong); AFFINE-BUT-INCONSISTENT (the probe completed and the checker cannot decide); and 'crash'
+     or 'timeout' when the key's trace records a right-hand-side call. The harvest has no UNKNOWN for a probe that
+     ran to the end on every pair: UNKNOWN comes from a timeout, a non-zero exit or missing output
+     (`benchmark/stepmap/harvest.py`, header at line 371), or from a pair on which the map raises a non-probe
+     exception or exhausts the probe's call budget (`physverify/stepmap/recognise.py` line 250, written at
+     `harvest.py` lines 547-548), and both carry cause 'timeout' or 'crash'. A probe that runs to the end and cannot
+     be decided is recorded as AFFINE-BUT-INCONSISTENT, so that is the inconclusive row. An UNKNOWN with no cause
+     raises. NO: 'adapter construction failed'; 'crash' or 'timeout' with no trace or no recorded call (a timeout can be spent
      before the repository's step is called, in Julia precompilation or adapter construction); 'other' (a
      rejection whose raise site is outside repository code, so the raise may be in the adapter before any
      repository call); 'probe coverage' (a Trixi.jl relabelling that also covers construction failures); and the
@@ -178,8 +182,10 @@ though, so a later rerun can return a different list; the hash pins the list thi
      The 'crash' and 'timeout' splits use the trace, not the record (a 'crash' or 'timeout' record given without
      its trace facts stops the count), and they undercount: a crash or timeout inside the repository's step before
      its first right-hand-side call, or a probe process that died or was stopped before writing its trace, counts
-     as no. Round 5's records contain only the accepted, construction, not reached and compiled rows. Round 5's
-     count under this table is unchanged, 3 of 23 (`benchmark/claims_r6/M3P_R5.json`, sha256
+     as no. A timed-out probe never leaves a recorded call (the trace is written only after collection completes:
+     `harvest.py` line 493, `julia/run_probe.jl` lines 13-27), so in practice every timeout counts as no; this
+     undercounts M3p. Round 5's records contain only the accepted, construction, not reached and compiled rows.
+     Round 5's count under this table is unchanged, 3 of 23 (`benchmark/claims_r6/M3P_R5.json`, sha256
      `85543fa8c048b7f65a45ff9ceb8b1152670a746e9993ca796f4bd3d4f7b21a36`). The rule is closed-world: a record that
      matches no row stops the count. A cause that appears in a later round and is not in the table is an error. It
      is resolved by a new dated entry here that adds its row, never by a default. The 'other' row is a catch-all
