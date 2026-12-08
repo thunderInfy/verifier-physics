@@ -4,6 +4,102 @@
   "templates/adapter_template.jl": "c16856bb643031a51f119502b1381918b80a217a741675a023dbbe22f4069608",
   "templates/adapter_template.py": "ff6f0bcc728dc018aaf6f1110e79ee637d4cf1d2d2a4046b300169667fb4b02f"
  },
+ "from": {
+  "REPLAY_R5.json": "ee02bc03bd336be8331a24bec2a12447d3e5c0ffa414b9ecac0ce4145ee86d07",
+  "SMOKE_R5_FROZEN.json": "5a36e21d0a23ea903fda6f28269eeb1ad02abe7eb04664dbb05e6f9da507bbe4"
+ },
+ "groups": {
+  "fresh_writer": [
+   {
+    "claims": [
+     "CliMA/ClimaTimeSteppers.jl#44"
+    ],
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|RK4",
+    "why": "no round 5 adapter for this key: its claims differ from its round 5 key's"
+   },
+   {
+    "claims": [
+     "CliMA/ClimaTimeSteppers.jl#42"
+    ],
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP22Heuns",
+    "why": "no round 5 adapter for this key: its claims differ from its round 5 key's"
+   },
+   {
+    "claims": [
+     "CliMA/ClimaTimeSteppers.jl#43"
+    ],
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP33ShuOsher",
+    "why": "no round 5 adapter for this key: its claims differ from its round 5 key's"
+   },
+   {
+    "claims": [
+     "CliMA/ClimaTimeSteppers.jl#1"
+    ],
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRK144NiegemannDiehlBusch|LSRK144NiegemannDiehlBusch",
+    "why": "its round 5 adapter fails the probe-typed smoke (fail)"
+   },
+   {
+    "claims": [
+     "CliMA/ClimaTimeSteppers.jl#0"
+    ],
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRK54CarpenterKennedy|LSRK54CarpenterKennedy",
+    "why": "its round 5 adapter fails the probe-typed smoke (fail)"
+   },
+   {
+    "claims": [
+     "CliMA/ClimaTimeSteppers.jl#45"
+    ],
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|LSRKEulerMethod",
+    "why": "no round 5 adapter for this key: its claims differ from its round 5 key's (the round 5 key's adapter: typed smoke fail)"
+   },
+   {
+    "claims": [
+     "CliMA/ClimaTimeSteppers.jl#82"
+    ],
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|forward Euler",
+    "why": "no round 5 adapter for this key: its claims differ from its round 5 key's (the round 5 key's adapter: typed smoke fail)"
+   }
+  ],
+  "keep_r5_adapter": [
+   {
+    "claims": [
+     "CliMA/ClimaTimeSteppers.jl#81"
+    ],
+    "r5_adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70/attempt1/adapter.jl",
+    "r5_adapter_sha256": "12cc0fbf712709b5c19d5895919f5dda02bd712d8ce04e0c90cd6873b4fd7bd0",
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70",
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|RK4|RK4",
+    "why": "its round 5 adapter (same claims) passes the probe-typed smoke"
+   },
+   {
+    "claims": [
+     "CliMA/ClimaTimeSteppers.jl#79"
+    ],
+    "r5_adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad/attempt1/adapter.jl",
+    "r5_adapter_sha256": "1b4584264360b63a3fa9a8c323d1cb5814813aa0fc67ddb77643dfd207c29b63",
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad",
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|SSP22Heuns|SSP22Heuns",
+    "why": "its round 5 adapter (same claims) passes the probe-typed smoke"
+   },
+   {
+    "claims": [
+     "CliMA/ClimaTimeSteppers.jl#80"
+    ],
+    "r5_adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883/attempt1/adapter.jl",
+    "r5_adapter_sha256": "3f26651b6868fc795869debf3d43cafd69490115d338e333e1b8aeb526403d2d",
+    "r5_key": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883",
+    "r6_key": "CliMA/ClimaTimeSteppers.jl|SSP33ShuOsher|SSP33ShuOsher",
+    "why": "its round 5 adapter (same claims) passes the probe-typed smoke"
+   }
+  ]
+ },
  "keys": [
   {
    "claims": [
@@ -46,6 +142,32 @@
   },
   {
    "claims": [
+    "CliMA/ClimaTimeSteppers.jl#1"
+   ],
+   "folder": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__LSRK144NiegemannDiehlBusch__a3a589e7d7",
+   "function": "LSRK144NiegemannDiehlBusch",
+   "inputs_manifest_sha256": "096f3a0a31dc4937d791b0e1c59452d0c5cca784f4a32ae3bc8ef5f2de0dc752",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRK144NiegemannDiehlBusch|LSRK144NiegemannDiehlBusch",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "LSRK144NiegemannDiehlBusch",
+   "src_files": 29
+  },
+  {
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#0"
+   ],
+   "folder": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__LSRK54CarpenterKennedy__4878c187a5",
+   "function": "LSRK54CarpenterKennedy",
+   "inputs_manifest_sha256": "9f1055c865174d553f32ef74177f429b5b1b039622d1f9119b2ced189ce48ee0",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRK54CarpenterKennedy|LSRK54CarpenterKennedy",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "LSRK54CarpenterKennedy",
+   "src_files": 29
+  },
+  {
+   "claims": [
     "CliMA/ClimaTimeSteppers.jl#45"
    ],
    "folder": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1",
@@ -71,7 +193,7 @@
    "src_files": 29
   }
  ],
- "schema": "adapters_r6/inputs record v1",
+ "schema": "adapters_r6/inputs record v2",
  "split_keys": [
   {
    "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
@@ -91,5 +213,5 @@
    "sessions": 2
   }
  ],
- "what": "adapter-writer input folders of the new round 6 keys (queue_r6.py inputs); no writer started"
+ "what": "adapter-writer input folders of the round 6 keys that get a fresh writer (queue_r6.py inputs); no writer started"
 }

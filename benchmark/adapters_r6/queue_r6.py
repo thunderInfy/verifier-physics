@@ -3,6 +3,7 @@
 
     uv run python benchmark/adapters_r6/queue_r6.py replay [--out DIR]
     uv run python benchmark/adapters_r6/queue_r6.py inputs --root /tmp/r6_adapter_inputs [--clones C] [--record F]
+    uv run python benchmark/adapters_r6/queue_r6.py spawn-script [--root /tmp/r6_adapter_inputs] [--out F]
 
 KEYING (D1). A round 6 key is (repository, function, scheme) of the resolved claim, exact strings, a null scheme a
 value of its own (resolve.ResolvedClaim.id is its text form). A numeric order is never part of the key (team
@@ -23,8 +24,10 @@ in (manifest_r5.json names it with its sha256; checked here).
 
 `replay` runs build over the round 5 records, classifies each claim by D4/D5 of REACH_BASELINE.md, compares with
 REACH_BASELINE.json claim by claim and writes REPLAY_R5.json and REPLAY_R5.md. `inputs` builds the adapter-writer
-input folders of the round 6 keys that would be reached and whose claims differ from their round 5 key's (the new
-keys), with CONTRACT_R6.md, the round 6 templates, FUNCTION.txt and SCHEME.txt. It starts no writer.
+input folders of the round 6 keys that would be reached and get a fresh writer (`writer_groups`: the new keys, whose
+claims differ from their round 5 key's, and the keys whose round 5 adapter fails the probe-typed smoke), with
+CONTRACT_R6.md, the round 6 templates, FUNCTION.txt and SCHEME.txt. `spawn-script` writes spawn_writers_r6.sh, one
+`office spawn --clean` line per recorded folder. Neither starts a writer.
 """
 from __future__ import annotations
 
@@ -34,6 +37,7 @@ import importlib.util
 import json
 import os
 import re
+import shlex
 import sys
 from pathlib import Path
 
@@ -303,6 +307,50 @@ def split_keys(rows: list) -> list[dict]:
     return [{"r5_key": k, "r6_keys": sorted(v), "sessions": len(v)} for k, v in sorted(by.items()) if len(v) > 1]
 
 
+# ------------------------------------------------------------------------------------------------ writer groups
+
+SMOKE_FROZEN = HERE / "SMOKE_R5_FROZEN.json"
+WRITER_BRIEF = "benchmark/adapters_r6/ADAPTER_WRITER_BRIEF_R6.md"
+REWRITE_BRIEF = "benchmark/adapters_r6/REWRITE_BRIEF_R6.md"
+OUTPUT = "adapter_r6.json"
+REWRITE_OUTPUT = "adapter_r6_rewrite.json"
+SPAWN_SCRIPT = HERE / "spawn_writers_r6.sh"
+KEEP, FRESH = "keep_r5_adapter", "fresh_writer"
+
+
+def writer_groups(rows: list, smoke: dict) -> dict:
+    """Item 4 of the 2026-12-08 probe-ran entry of PREREG_R6_SAMPLE.md, over the round 6 keys that would be reached:
+    a key whose claims equal its round 5 key's and whose frozen round 5 adapter passes the probe-typed smoke
+    (SMOKE_R5_FROZEN.json) keeps that adapter unchanged (KEEP); every other key gets a fresh round 6 writer (FRESH):
+    no round 5 adapter was written for it (its claims differ from its round 5 key's), or the round 5 adapter fails
+    the typed smoke."""
+    smoked = {a["key"]: a for a in smoke["adapters"]}
+    keys: dict = {}
+    for r in rows:
+        if r["class"] == REACHED:
+            keys.setdefault(r["r6_key"], {"r6_key": r["r6_key"], "folder": r["r6_folder"], "r5_key": r["r5_key"],
+                                          "claims": r["r6_key_claims"], "r5_reached": r["r5_reached"],
+                                          "same_claims": r["r6_key_claims"] == r["r5_key_claims"]})
+    out = {KEEP: [], FRESH: []}
+    for k in sorted(keys):
+        e = keys[k]
+        a = smoked.get(e["r5_key"])
+        if e["same_claims"] and a is not None and a["smoke"] == "pass":
+            out[KEEP].append(dict(e, r5_adapter=a["adapter"], r5_adapter_sha256=a["adapter_sha256"],
+                                  why="its round 5 adapter (same claims) passes the probe-typed smoke"))
+            continue
+        if not e["same_claims"]:
+            why = "no round 5 adapter for this key: its claims differ from its round 5 key's"
+            if a is not None:
+                why += f" (the round 5 key's adapter: typed smoke {a['smoke']})"
+        elif a is None:
+            why = "its round 5 key has no adapter in the frozen manifest"
+        else:
+            why = f"its round 5 adapter fails the probe-typed smoke ({a['smoke']})"
+        out[FRESH].append(dict(e, why=why))
+    return out
+
+
 def inputs_list(root: Path = ROOT) -> dict:
     m = json.loads((root / MF.MANIFEST_REL).read_text())
     files = [R.QUEUE, R.MANIFEST, STATE, BASELINE] + [root / e["attempts"][e["final_attempt"] - 1]["resolution"]
@@ -482,10 +530,68 @@ def build_inputs(keys: list[dict], root: Path, clones: str, log=print) -> list[d
     return rec
 
 
-def keys_for_inputs(doc: dict) -> list[dict]:
+def keys_for_inputs(doc: dict, smoke: dict) -> list[dict]:
+    """The FRESH group of writer_groups: one input folder each, built the same way whether the key is new or existed
+    in round 5 with an adapter that fails the typed smoke (fresh folder, no round 5 adapter, no traceback)."""
     by = {e["key"]: e for e in doc["queue"]["entries"]}
-    return [dict(k, repo=by[k["r6_key"]]["repo"], function=by[k["r6_key"]]["function"],
-                 scheme=by[k["r6_key"]]["scheme"]) for k in doc["new_keys"]]
+    return [{"r6_key": k["r6_key"], "folder": k["folder"], "r5_key": k["r5_key"], "claims": k["claims"],
+             "repo": by[k["r6_key"]]["repo"], "function": by[k["r6_key"]]["function"],
+             "scheme": by[k["r6_key"]]["scheme"]} for k in writer_groups(doc["claims"], smoke)[FRESH]]
+
+
+def inputs_record(doc: dict, smoke: dict, rec: list) -> dict:
+    g = writer_groups(doc["claims"], smoke)
+    return {
+        "schema": "adapters_r6/inputs record v2",
+        "what": "adapter-writer input folders of the round 6 keys that get a fresh writer (queue_r6.py inputs); "
+                "no writer started",
+        "contract": {"CONTRACT_R6.md": _sha(HERE / "CONTRACT_R6.md"),
+                     "templates/adapter_template.jl": _sha(HERE / "templates/adapter_template.jl"),
+                     "templates/adapter_template.py": _sha(HERE / "templates/adapter_template.py")},
+        "from": {"REPLAY_R5.json": _sha(HERE / "REPLAY_R5.json"), "SMOKE_R5_FROZEN.json": _sha(SMOKE_FROZEN)},
+        "groups": {KEEP: [{f: k[f] for f in ("r6_key", "r5_key", "claims", "r5_adapter", "r5_adapter_sha256", "why")}
+                          for k in g[KEEP]],
+                   FRESH: [{f: k[f] for f in ("r6_key", "r5_key", "claims", "why")} for k in g[FRESH]]},
+        "split_keys": doc["split_keys"], "keys": rec}
+
+
+# ------------------------------------------------------------------------------------------------ spawn lines
+
+def adapters_rel(folder: str, name: str) -> str:
+    return f"benchmark/adapters_r6/adapters/{folder}/{name}"
+
+
+def spawn_line(folder: str, root: Path, rewrite: bool = False) -> str:
+    """One `office spawn --clean` line, in the form of adapters_r5/spawn_writers.sh."""
+    title = f"R6 adapter {folder}" + (" (rewrite)" if rewrite else "")
+    return " ".join(["office", "spawn", "--clean", "--title", shlex.quote(title),
+                     "--task-file", REWRITE_BRIEF if rewrite else WRITER_BRIEF,
+                     "--file", shlex.quote(str(root / folder)), "--output", OUTPUT,
+                     "--save-as", shlex.quote(adapters_rel(folder, REWRITE_OUTPUT if rewrite else OUTPUT))])
+
+
+def spawn_script(record: dict, root: Path, check: bool = True) -> str:
+    """The script that starts one writer per key of the INPUTS_R6.json record (the FRESH group). With check, every
+    folder under root must be intact and its MANIFEST.json sha256 equal the record's."""
+    if not root.is_absolute():
+        raise SystemExit("--root must be an absolute path (the office copies an absolute --file from disk)")
+    lines = ["#!/bin/sh",
+             "# Round 6: one clean-room adapter writer per key of the fresh-writer group (benchmark/adapters_r6/",
+             "# queue_r6.py spawn-script; PREREG_R6_SAMPLE.md, 2026-12-08 probe-ran entry, item 4).",
+             "# Run from the physics repository checkout; --task-file is read from there, --file from disk.",
+             "set -e"]
+    MK = mk_r6() if check else None
+    for k in record["keys"]:
+        if check:
+            out = root / k["folder"]
+            if not (out / "MANIFEST.json").exists() or MK.check_folder(out):
+                raise SystemExit(f"{out}: inputs not built or not intact; run `queue_r6.py inputs` first")
+            sha = _sha(out / "MANIFEST.json")
+            if sha != k["inputs_manifest_sha256"]:
+                raise SystemExit(f"{k['folder']}: folder MANIFEST sha256 {sha} != recorded "
+                                 f"{k['inputs_manifest_sha256']}")
+        lines.append(spawn_line(k["folder"], root))
+    return "\n".join(lines) + "\n"
 
 
 # ------------------------------------------------------------------------------------------------ CLI
@@ -499,22 +605,25 @@ def main(argv=None) -> int:
     i.add_argument("--root", required=True)
     i.add_argument("--clones", default=QR.DEFAULT_CLONES)
     i.add_argument("--record", default=str(HERE / "INPUTS_R6.json"))
+    sp = sub.add_parser("spawn-script")
+    sp.add_argument("--root", default="/tmp/r6_adapter_inputs")
+    sp.add_argument("--record", default=str(HERE / "INPUTS_R6.json"))
+    sp.add_argument("--out", default=str(SPAWN_SCRIPT))
     a = ap.parse_args(argv)
     if a.cmd == "replay":
         doc = write_replay(Path(a.out))
         print(json.dumps({k: v["figures"] for k, v in doc["populations"].items()}, indent=1))
         print("baseline agree:", doc["baseline_comparison"]["agree"])
         return 0 if doc["baseline_comparison"]["agree"] else 1
+    if a.cmd == "spawn-script":
+        text = spawn_script(json.loads(Path(a.record).read_text()), Path(a.root))
+        Path(a.out).write_text(text, encoding="utf-8")
+        print(text, end="")
+        return 0
     doc = json.loads((HERE / "REPLAY_R5.json").read_text())
-    keys = keys_for_inputs(doc)
-    rec = build_inputs(keys, Path(a.root), a.clones, log=lambda m: print(m, file=sys.stderr))
-    Path(a.record).write_text(_dump({
-        "schema": "adapters_r6/inputs record v1",
-        "what": "adapter-writer input folders of the new round 6 keys (queue_r6.py inputs); no writer started",
-        "contract": {"CONTRACT_R6.md": _sha(HERE / "CONTRACT_R6.md"),
-                     "templates/adapter_template.jl": _sha(HERE / "templates/adapter_template.jl"),
-                     "templates/adapter_template.py": _sha(HERE / "templates/adapter_template.py")},
-        "split_keys": doc["split_keys"], "keys": rec}), encoding="utf-8")
+    smoke = json.loads(SMOKE_FROZEN.read_text())
+    rec = build_inputs(keys_for_inputs(doc, smoke), Path(a.root), a.clones, log=lambda m: print(m, file=sys.stderr))
+    Path(a.record).write_text(_dump(inputs_record(doc, smoke, rec)), encoding="utf-8")
     return 0
 
 

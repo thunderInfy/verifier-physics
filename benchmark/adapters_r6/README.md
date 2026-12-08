@@ -22,7 +22,9 @@ drawn from any round 6 sample until that measured M3 is reported."
 | `CONTRACT_R6.md` | the round 6 contract (round 5's, with a "Changes from round 5" section) |
 | `templates/` | round 6 adapter templates (`COEF_TYPE`, SCHEME.txt) |
 | `fixtures/coef_type/` | synthetic Julia fixture: the round 5 coefficient pattern (fails the typed smoke) and the round 6 one (passes) |
-| `INPUTS_R6.json` | record of the adapter-writer input folders built for the new keys (no writer started) |
+| `INPUTS_R6.json` | record of the adapter-writer input folders built for the fresh-writer group, and the two writer groups (no writer started) |
+| `ADAPTER_WRITER_BRIEF_R6.md` / `REWRITE_BRIEF_R6.md` | round 5's writer and rewrite briefs adapted to round 6 (SCHEME.txt, COEF_TYPE; changes listed at the end of each) |
+| `spawn_writers_r6.sh` | `queue_r6.py spawn-script` output: one `office spawn --clean` line per fresh-writer key (not run here) |
 
 ## Keying (D1)
 
@@ -72,17 +74,29 @@ passes the Float64 call, which is why round 5's smoke did not see it); `new_patt
 
 ## New keys and split keys (open question 5)
 
-`queue_r6.py inputs --root DIR` builds one input folder per round 6 key that would be reached and whose claims
-differ from its round 5 key's (listed in REPLAY_R5.md, recorded in INPUTS_R6.json): round 5's subtree reader
+`queue_r6.py inputs --root DIR` builds one input folder per round 6 key of the fresh-writer group (below): the new
+keys, whose claims differ from their round 5 key's (listed in REPLAY_R5.md), and the keys whose round 5 adapter
+fails the typed smoke; all recorded in INPUTS_R6.json. Each folder holds round 5's subtree reader output
 (`make_adapter_inputs.read_subtree`, tree sha256 checked), the round 6 templates, CONTRACT_R6.md (under the
 name CONTRACT.md, the name the templates and round 5's writer brief use), round 5's
 pack_output.py, FUNCTION.txt and SCHEME.txt, MANIFEST.json last. A round 5 key that splits into several round 6 keys
 gets one folder, and so one writer session, per round 6 key; each folder holds only its own scheme string and never
 the round 5 adapter. No writer is started here.
 
+## Writer groups (PREREG_R6_SAMPLE.md, 2026-12-08 probe-ran entry, item 4)
+
+`queue_r6.writer_groups` splits the round 6 keys that would be reached in two. A key whose claims equal its round
+5 key's and whose frozen round 5 adapter passes the probe-typed smoke (`SMOKE_R5_FROZEN.json`) keeps that adapter
+unchanged (3 keys: ClimaTimeSteppers RK4, SSP22Heuns, SSP33ShuOsher). Every other key gets a fresh round 6 writer
+under CONTRACT_R6.md with the one-rewrite rule (7 keys: the 5 new keys, and LSRK144NiegemannDiehlBusch and
+LSRK54CarpenterKennedy, whose round 5 adapters fail the typed smoke). `inputs` builds a folder for each key of the
+fresh group in the same way (fresh folder, no round 5 adapter, no traceback); `spawn-script` checks every folder
+against INPUTS_R6.json and writes `spawn_writers_r6.sh`.
+
 ## Commands
 
     uv run python benchmark/adapters_r6/queue_r6.py replay            # writes REPLAY_R5.json / .md here
     uv run python benchmark/adapters_r6/queue_r6.py inputs --root /tmp/r6_adapter_inputs
+    uv run python benchmark/adapters_r6/queue_r6.py spawn-script      # writes spawn_writers_r6.sh here
     uv run python benchmark/adapters_r6/smoke_r6.py one --adapter A.jl --repo owner/name --out SMOKE.json
     uv run python benchmark/adapters_r6/smoke_r6.py frozen            # writes SMOKE_R5_FROZEN.json / .md here

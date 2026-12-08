@@ -148,8 +148,95 @@ def test_new_and_split_keys(replay_doc):
         "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955": 3,
         "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030": 2}
     rec = json.loads((A6 / "INPUTS_R6.json").read_text())
-    assert [k["r6_key"] for k in rec["keys"]] == [k["r6_key"] for k in replay_doc["new_keys"]]
     assert rec["contract"]["CONTRACT_R6.md"] == hashlib.sha256((A6 / "CONTRACT_R6.md").read_bytes()).hexdigest()
+    # every new key gets a fresh writer and an input folder
+    assert {k["r6_key"] for k in replay_doc["new_keys"]} <= {k["r6_key"] for k in rec["keys"]}
+
+
+# ------------------------------------------------------------------------------------------------ writer groups
+
+KEEP3 = ["CliMA/ClimaTimeSteppers.jl|RK4|RK4", "CliMA/ClimaTimeSteppers.jl|SSP22Heuns|SSP22Heuns",
+         "CliMA/ClimaTimeSteppers.jl|SSP33ShuOsher|SSP33ShuOsher"]
+SMOKE_FAIL2 = ["CliMA/ClimaTimeSteppers.jl|LSRK144NiegemannDiehlBusch|LSRK144NiegemannDiehlBusch",
+               "CliMA/ClimaTimeSteppers.jl|LSRK54CarpenterKennedy|LSRK54CarpenterKennedy"]
+
+
+def test_writer_groups_on_the_records(replay_doc):
+    smoke = json.loads((A6 / "SMOKE_R5_FROZEN.json").read_text())
+    g = Q6.writer_groups(replay_doc["claims"], smoke)
+    assert [k["r6_key"] for k in g[Q6.KEEP]] == KEEP3
+    fresh = [k["r6_key"] for k in g[Q6.FRESH]]
+    assert fresh == sorted([k["r6_key"] for k in replay_doc["new_keys"]] + SMOKE_FAIL2)
+    reached = {r["r6_key"] for r in replay_doc["claims"] if r["class"] == Q6.REACHED}
+    assert set(fresh) | set(KEEP3) == reached and not set(fresh) & set(KEEP3)
+    passed = {a["adapter"] for a in smoke["adapters"] if a["smoke"] == "pass"}
+    assert {k["r5_adapter"] for k in g[Q6.KEEP]} == passed
+
+
+def test_writer_groups_rules():
+    def row(r6, r5, same=True):
+        return {"class": Q6.REACHED, "r6_key": r6, "r6_folder": r6, "r5_key": r5, "r6_key_claims": [r6],
+                "r5_key_claims": [r6] if same else [r6, "other"], "r5_reached": True}
+    smoke = {"adapters": [{"key": "p", "smoke": "pass", "adapter": "a/p.jl", "adapter_sha256": "0"},
+                          {"key": "f", "smoke": "fail", "adapter": "a/f.jl", "adapter_sha256": "1"}]}
+    rows = [row("A", "p"), row("B", "f"), row("C", "p", same=False), row("D", "none"),
+            dict(row("E", "p"), **{"class": Q6.NOT_REACHED})]
+    g = Q6.writer_groups(rows, smoke)
+    assert [k["r6_key"] for k in g[Q6.KEEP]] == ["A"]
+    assert [k["r6_key"] for k in g[Q6.FRESH]] == ["B", "C", "D"]
+
+
+def test_inputs_record_is_the_fresh_group(replay_doc):
+    rec = json.loads((A6 / "INPUTS_R6.json").read_text())
+    smoke = json.loads((A6 / "SMOKE_R5_FROZEN.json").read_text())
+    assert [k["r6_key"] for k in rec["keys"]] == [k["r6_key"] for k in Q6.keys_for_inputs(replay_doc, smoke)]
+    assert [k["r6_key"] for k in rec["groups"][Q6.FRESH]] == [k["r6_key"] for k in rec["keys"]]
+    assert [k["r6_key"] for k in rec["groups"][Q6.KEEP]] == KEEP3
+    assert rec["from"]["SMOKE_R5_FROZEN.json"] == hashlib.sha256((A6 / "SMOKE_R5_FROZEN.json").read_bytes()).hexdigest()
+    assert rec["from"]["REPLAY_R5.json"] == hashlib.sha256((A6 / "REPLAY_R5.json").read_bytes()).hexdigest()
+    # a record rebuilt from the committed files (folder hashes taken from the record) is the committed one
+    rebuilt = Q6.inputs_record(replay_doc, smoke, rec["keys"])
+    assert Q6._dump(rebuilt) == (A6 / "INPUTS_R6.json").read_text()
+
+
+# ------------------------------------------------------------------------------------------------ spawn script
+
+def test_spawn_script_matches_record():
+    rec = json.loads((A6 / "INPUTS_R6.json").read_text())
+    text = Q6.spawn_script(rec, Path("/tmp/r6_adapter_inputs"), check=False)
+    assert (A6 / "spawn_writers_r6.sh").read_text() == text
+    lines = [x for x in text.splitlines() if x.startswith("office spawn")]
+    assert len(lines) == len(rec["keys"])
+    for k, line in zip(rec["keys"], lines):
+        f = k["folder"]
+        assert line == ("office spawn --clean --title 'R6 adapter " + f + "' --task-file "
+                        "benchmark/adapters_r6/ADAPTER_WRITER_BRIEF_R6.md --file /tmp/r6_adapter_inputs/" + f +
+                        " --output adapter_r6.json --save-as benchmark/adapters_r6/adapters/" + f +
+                        "/adapter_r6.json")
+    assert (ROOT / "benchmark/adapters_r6/ADAPTER_WRITER_BRIEF_R6.md").exists()
+    assert (ROOT / "benchmark/adapters_r6/REWRITE_BRIEF_R6.md").exists()
+
+
+def test_spawn_script_checks_folders(tmp_path):
+    files = {"src/m.jl": b"module M end\n"}
+    Q6.write_inputs(tmp_path / "F", "o/r", "c0", "t0", files, "Fn", "S")
+    sha = hashlib.sha256((tmp_path / "F" / "MANIFEST.json").read_bytes()).hexdigest()
+    rec = {"keys": [{"folder": "F", "inputs_manifest_sha256": sha}]}
+    assert "--file " + str(tmp_path / "F") in Q6.spawn_script(rec, tmp_path)
+    with pytest.raises(SystemExit):
+        Q6.spawn_script({"keys": [{"folder": "F", "inputs_manifest_sha256": "0" * 64}]}, tmp_path)
+    with pytest.raises(SystemExit):
+        Q6.spawn_script({"keys": [{"folder": "G", "inputs_manifest_sha256": sha}]}, tmp_path)
+    with pytest.raises(SystemExit):
+        Q6.spawn_script(rec, Path("relative"))
+
+
+def test_briefs_name_scheme_contract_and_coef_type():
+    for name in ("ADAPTER_WRITER_BRIEF_R6.md", "REWRITE_BRIEF_R6.md"):
+        t = (A6 / name).read_text()
+        for s in ("SCHEME.txt", "FUNCTION.txt", "CONTRACT.md", "COEF_TYPE", "adapter_r6.json",
+                  "## Changes from round 5"):
+            assert s in t, (name, s)
 
 
 def test_input_folder_has_scheme_and_is_intact_and_deterministic(tmp_path):
