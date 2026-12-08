@@ -1,0 +1,50 @@
+{
+ "adapter": null,
+ "inputs_manifest_sha256": "cb7ba8088ecdce4ba19e6c2eabb94c741db70d65449a3dc028e1546c110160b1",
+ "resolution": {
+  "adapter_file": null,
+  "call_path": [
+   {
+    "line": 18,
+    "path": "framework/src/timeintegrators/ActuallyExplicitEuler.C",
+    "what": "registerMooseObject(\"MooseApp\", ActuallyExplicitEuler): the name maps to the C++ class ActuallyExplicitEuler"
+   },
+   {
+    "line": 30,
+    "path": "framework/include/timeintegrators/ActuallyExplicitEuler.h",
+    "what": "declares ActuallyExplicitEuler::solve() override, the per-time-step entry of the time integrator"
+   },
+   {
+    "line": 64,
+    "path": "framework/src/timeintegrators/ActuallyExplicitEuler.C",
+    "what": "ActuallyExplicitEuler::solve(): computes residual at old time (line 78), mass matrix (line 92), calls performExplicitSolve (line 98), sets solution = solution_old + solution_update (lines 101-102)"
+   },
+   {
+    "line": 197,
+    "path": "framework/src/timeintegrators/ExplicitTimeIntegrator.C",
+    "what": "ExplicitTimeIntegrator::performExplicitSolve: solves the mass-matrix system for _solution_update (consistent/lumped)"
+   }
+  ],
+  "choices": [
+   {
+    "cite": "framework/src/timeintegrators/ActuallyExplicitEuler.C:64",
+    "value": "framework/src/timeintegrators/ActuallyExplicitEuler.C:64 (ActuallyExplicitEuler::solve)",
+    "what": "resolution",
+    "why_not_forced": "The step is split across solve() (line 64), performExplicitSolve (ExplicitTimeIntegrator.C:197) and the state update at ActuallyExplicitEuler.C:101-102; solve() is the single per-step entry of the class the string names. Also seen: computeTimeDerivatives (ActuallyExplicitEuler.C:42), which only fills u_dot."
+   }
+  ],
+  "contract": null,
+  "function": "ActuallyExplicitEuler",
+  "language": "c++",
+  "no_adapter_reason": "compiled",
+  "notes": "MOOSE is a C++ framework; the step site is C++ and runs inside a finite-element problem (FEProblem, NonlinearSystem, PETSc), so no Python adapter is possible.",
+  "reason": null,
+  "schema": "adapters_r5/resolution v1",
+  "status": "RESOLVED",
+  "step_site": {
+   "line": 64,
+   "path": "framework/src/timeintegrators/ActuallyExplicitEuler.C"
+  }
+ },
+ "schema": "adapters_r5/output v1"
+}
