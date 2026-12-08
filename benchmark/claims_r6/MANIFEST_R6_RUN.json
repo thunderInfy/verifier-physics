@@ -1,0 +1,447 @@
+{
+ "claims": 23,
+ "counts": {
+  "NO ADAPTER: compiled": 1,
+  "NOT REACHED (resolution)": 10,
+  "READY": 10
+ },
+ "entries": {
+  "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__RK4__4dad47504d": {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__RK4__4dad47504d/adapter.jl",
+   "adapter_sha256": "120ed5981f4dffb9a3ca67a4293e1d16299fc4a1f8ff726b94b97dac507845dc",
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ],
+   "default_config": false,
+   "key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__RK4__4dad47504d",
+   "language": "julia",
+   "origin": "fresh r6",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|RK4",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#44"
+   ],
+   "reason": "member not named in round 5; the (function, scheme) key names it",
+   "replay_class": "would be reached (upper bound)",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "SMOKE_R6.json: PASS",
+   "status": "READY"
+  },
+  "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP22Heuns__7a6945324a": {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP22Heuns__7a6945324a/adapter.jl",
+   "adapter_sha256": "2fdd575e118cbc898388e3eb95e21ade9f70ab7969f2fa3ed19c96649b683118",
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#42"
+   ],
+   "default_config": true,
+   "key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP22Heuns__7a6945324a",
+   "language": "julia",
+   "origin": "fresh r6",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP22Heuns",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#42"
+   ],
+   "reason": "member not named in round 5; the (function, scheme) key names it",
+   "replay_class": "would be reached (upper bound)",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "SMOKE_R6.json: PASS",
+   "status": "READY"
+  },
+  "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b": {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b/adapter.jl",
+   "adapter_sha256": "3c48b4fd6b31284d53b75732ecaf0101aea03a102b6435068cd55ea745fde1f9",
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#43"
+   ],
+   "default_config": true,
+   "key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+   "language": "julia",
+   "origin": "fresh r6",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__ae2c32e955",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|ExplicitAlgorithm|SSP33ShuOsher",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#43"
+   ],
+   "reason": "member not named in round 5; the (function, scheme) key names it",
+   "replay_class": "would be reached (upper bound)",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "SMOKE_R6.json: PASS",
+   "status": "READY"
+  },
+  "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__LSRK144NiegemannDiehlBusch__a3a589e7d7": {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__LSRK144NiegemannDiehlBusch__a3a589e7d7/adapter.jl",
+   "adapter_sha256": "8c5681a04923b0187e0ec889c78e018d08284191fa47bbfc1c19d74b5bc4719c",
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#1"
+   ],
+   "default_config": false,
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__LSRK144NiegemannDiehlBusch__a3a589e7d7",
+   "language": "julia",
+   "origin": "fresh r6",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__a222d9f315",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRK144NiegemannDiehlBusch|LSRK144NiegemannDiehlBusch",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#1"
+   ],
+   "reason": "reached in round 5",
+   "replay_class": "would be reached (upper bound)",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "SMOKE_R6.json: PASS",
+   "status": "READY"
+  },
+  "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__LSRK54CarpenterKennedy__4878c187a5": {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__LSRK54CarpenterKennedy__4878c187a5/adapter.jl",
+   "adapter_sha256": "d8e78d2363d9be7c6d3357cd23e60113617e107795ad3ce6c45f1c6269fcfd28",
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#0"
+   ],
+   "default_config": false,
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__LSRK54CarpenterKennedy__4878c187a5",
+   "language": "julia",
+   "origin": "fresh r6",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__9016889bc0",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRK54CarpenterKennedy|LSRK54CarpenterKennedy",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#0"
+   ],
+   "reason": "reached in round 5",
+   "replay_class": "would be reached (upper bound)",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "SMOKE_R6.json: PASS",
+   "status": "READY"
+  },
+  "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1": {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1/adapter.jl",
+   "adapter_sha256": "98d34325e9c38b0014d982e50cc062c6e00fc99401bc80f25bd417f1c3d48ff1",
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#45"
+   ],
+   "default_config": false,
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1",
+   "language": "julia",
+   "origin": "fresh r6",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|LSRKEulerMethod",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#45"
+   ],
+   "reason": "reached in round 5",
+   "replay_class": "would be reached (upper bound)",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "SMOKE_R6.json: PASS",
+   "status": "READY"
+  },
+  "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4": {
+   "adapter": "benchmark/adapters_r6/adapters/CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4/adapter.jl",
+   "adapter_sha256": "71d0807817df580ac2a0cc97ad91cfc7c077ea8d08afeff07add3c5765cc0833",
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#82"
+   ],
+   "default_config": false,
+   "key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4",
+   "language": "julia",
+   "origin": "fresh r6",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__30738fd030",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|LSRKEulerMethod|forward Euler",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#82"
+   ],
+   "reason": "reached in round 5",
+   "replay_class": "would be reached (upper bound)",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "SMOKE_R6.json: PASS",
+   "status": "READY"
+  },
+  "CliMA__ClimaTimeSteppers.jl__RK4__RK4__15f46627b5": {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70/attempt1/adapter.jl",
+   "adapter_sha256": "12cc0fbf712709b5c19d5895919f5dda02bd712d8ce04e0c90cd6873b4fd7bd0",
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#81"
+   ],
+   "default_config": true,
+   "key": "CliMA__ClimaTimeSteppers.jl__RK4__RK4__15f46627b5",
+   "language": "julia",
+   "origin": "kept r5",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__RK4__2b0758db70",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|RK4|RK4",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#81"
+   ],
+   "reason": "reached in round 5",
+   "replay_class": "would be reached (upper bound)",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "SMOKE_R5_FROZEN.json: typed smoke pass",
+   "status": "READY"
+  },
+  "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__SSP22Heuns__a33d572160": {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad/attempt1/adapter.jl",
+   "adapter_sha256": "1b4584264360b63a3fa9a8c323d1cb5814813aa0fc67ddb77643dfd207c29b63",
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#79"
+   ],
+   "default_config": false,
+   "key": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__SSP22Heuns__a33d572160",
+   "language": "julia",
+   "origin": "kept r5",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__2a7ba676ad",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|SSP22Heuns|SSP22Heuns",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#79"
+   ],
+   "reason": "reached in round 5",
+   "replay_class": "would be reached (upper bound)",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "SMOKE_R5_FROZEN.json: typed smoke pass",
+   "status": "READY"
+  },
+  "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__SSP33ShuOsher__37be69573d": {
+   "adapter": "benchmark/adapters_r5/adapters/CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883/attempt1/adapter.jl",
+   "adapter_sha256": "3f26651b6868fc795869debf3d43cafd69490115d338e333e1b8aeb526403d2d",
+   "claims": [
+    "CliMA/ClimaTimeSteppers.jl#80"
+   ],
+   "default_config": true,
+   "key": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__SSP33ShuOsher__37be69573d",
+   "language": "julia",
+   "origin": "kept r5",
+   "r5_key": "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__183903b883",
+   "r6_key": "CliMA/ClimaTimeSteppers.jl|SSP33ShuOsher|SSP33ShuOsher",
+   "r6_key_claims": [
+    "CliMA/ClimaTimeSteppers.jl#80"
+   ],
+   "reason": "reached in round 5",
+   "replay_class": "would be reached (upper bound)",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "smoke": "SMOKE_R5_FROZEN.json: typed smoke pass",
+   "status": "READY"
+  },
+  "idaholab__moose__ExplicitSSPRungeKutta__explicit-Strong-Stability-Preserving-SSP__1878238d6b": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ],
+   "key": "idaholab__moose__ExplicitSSPRungeKutta__explicit-Strong-Stability-Preserving-SSP__1878238d6b",
+   "origin": "none",
+   "r5_key": "idaholab__moose__ExplicitSSPRungeKutta__d106ffcff3",
+   "r6_key": "idaholab/moose|ExplicitSSPRungeKutta|explicit Strong Stability Preserving (SSP) Runge-Kutta",
+   "r6_key_claims": [
+    "idaholab/moose#11",
+    "idaholab/moose#12",
+    "idaholab/moose#13"
+   ],
+   "reason": "compiled: framework/src/timeintegrators/ExplicitSSPRungeKutta.C",
+   "replay_class": "removed by the compiled pre-check",
+   "repo": "idaholab/moose",
+   "status": "NO ADAPTER: compiled"
+  },
+  "mberto79__XCALibre.jl__RK2__SSP-RK2-Heun-s-method__9f3327adcf": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "claims": [
+    "mberto79/XCALibre.jl#3"
+   ],
+   "key": "mberto79__XCALibre.jl__RK2__SSP-RK2-Heun-s-method__9f3327adcf",
+   "origin": "none",
+   "r5_key": "mberto79__XCALibre.jl__RK2__53e3562b01",
+   "r6_key": "mberto79/XCALibre.jl|RK2|SSP-RK2 / Heun's method",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#3"
+   ],
+   "reason": "NOT REACHED (resolution), reason other than member not named",
+   "replay_class": "still not reached",
+   "repo": "mberto79/XCALibre.jl",
+   "status": "NOT REACHED (resolution)"
+  },
+  "mberto79__XCALibre.jl__RK3__Multistage-Runge-Kutta-schemes-of-Jameso__798da02079": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "claims": [
+    "mberto79/XCALibre.jl#7"
+   ],
+   "key": "mberto79__XCALibre.jl__RK3__Multistage-Runge-Kutta-schemes-of-Jameso__798da02079",
+   "origin": "none",
+   "r5_key": "mberto79__XCALibre.jl__RK3__683fa16633",
+   "r6_key": "mberto79/XCALibre.jl|RK3|Multistage Runge-Kutta schemes of Jameson",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#7"
+   ],
+   "reason": "NOT REACHED (resolution), reason other than member not named",
+   "replay_class": "still not reached",
+   "repo": "mberto79/XCALibre.jl",
+   "status": "NOT REACHED (resolution)"
+  },
+  "mberto79__XCALibre.jl__RK3__RK3__22e3f7ca08": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "claims": [
+    "mberto79/XCALibre.jl#4"
+   ],
+   "key": "mberto79__XCALibre.jl__RK3__RK3__22e3f7ca08",
+   "origin": "none",
+   "r5_key": "mberto79__XCALibre.jl__RK3__683fa16633",
+   "r6_key": "mberto79/XCALibre.jl|RK3|RK3",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#4"
+   ],
+   "reason": "NOT REACHED (resolution), reason other than member not named",
+   "replay_class": "still not reached",
+   "repo": "mberto79/XCALibre.jl",
+   "status": "NOT REACHED (resolution)"
+  },
+  "mberto79__XCALibre.jl__RK4__Multistage-Runge-Kutta-schemes-of-Jameso__b3724b9bc6": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "claims": [
+    "mberto79/XCALibre.jl#8"
+   ],
+   "key": "mberto79__XCALibre.jl__RK4__Multistage-Runge-Kutta-schemes-of-Jameso__b3724b9bc6",
+   "origin": "none",
+   "r5_key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+   "r6_key": "mberto79/XCALibre.jl|RK4|Multistage Runge-Kutta schemes of Jameson",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#8"
+   ],
+   "reason": "NOT REACHED (resolution), reason other than member not named",
+   "replay_class": "still not reached",
+   "repo": "mberto79/XCALibre.jl",
+   "status": "NOT REACHED (resolution)"
+  },
+  "mberto79__XCALibre.jl__RK4__RK4__3705ffa12a": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "claims": [
+    "mberto79/XCALibre.jl#5"
+   ],
+   "key": "mberto79__XCALibre.jl__RK4__RK4__3705ffa12a",
+   "origin": "none",
+   "r5_key": "mberto79__XCALibre.jl__RK4__2b0758db70",
+   "r6_key": "mberto79/XCALibre.jl|RK4|RK4",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#5"
+   ],
+   "reason": "NOT REACHED (resolution), reason other than member not named",
+   "replay_class": "still not reached",
+   "repo": "mberto79/XCALibre.jl",
+   "status": "NOT REACHED (resolution)"
+  },
+  "mberto79__XCALibre.jl__RK5__Multistage-Runge-Kutta-schemes-of-Jameso__97b35c247f": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "claims": [
+    "mberto79/XCALibre.jl#9"
+   ],
+   "key": "mberto79__XCALibre.jl__RK5__Multistage-Runge-Kutta-schemes-of-Jameso__97b35c247f",
+   "origin": "none",
+   "r5_key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+   "r6_key": "mberto79/XCALibre.jl|RK5|Multistage Runge-Kutta schemes of Jameson",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#9"
+   ],
+   "reason": "NOT REACHED (resolution), reason other than member not named",
+   "replay_class": "still not reached",
+   "repo": "mberto79/XCALibre.jl",
+   "status": "NOT REACHED (resolution)"
+  },
+  "mberto79__XCALibre.jl__RK5__RK5__476183d278": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "claims": [
+    "mberto79/XCALibre.jl#6"
+   ],
+   "key": "mberto79__XCALibre.jl__RK5__RK5__476183d278",
+   "origin": "none",
+   "r5_key": "mberto79__XCALibre.jl__RK5__5e8d0c43b8",
+   "r6_key": "mberto79/XCALibre.jl|RK5|RK5",
+   "r6_key_claims": [
+    "mberto79/XCALibre.jl#6"
+   ],
+   "reason": "NOT REACHED (resolution), reason other than member not named",
+   "replay_class": "still not reached",
+   "repo": "mberto79/XCALibre.jl",
+   "status": "NOT REACHED (resolution)"
+  },
+  "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "claims": [
+    "trixi-framework/Trixi.jl#0"
+   ],
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534",
+   "origin": "none",
+   "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__7d96e1878f",
+   "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK2|PairedExplicitRK2",
+   "r6_key_claims": [
+    "trixi-framework/Trixi.jl#0"
+   ],
+   "reason": "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged",
+   "replay_class": "still not reached",
+   "repo": "trixi-framework/Trixi.jl",
+   "status": "NOT REACHED (resolution)"
+  },
+  "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "claims": [
+    "trixi-framework/Trixi.jl#1"
+   ],
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e",
+   "origin": "none",
+   "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__e7e5b732e7",
+   "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK3|PairedExplicitRK3",
+   "r6_key_claims": [
+    "trixi-framework/Trixi.jl#1"
+   ],
+   "reason": "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged",
+   "replay_class": "still not reached",
+   "repo": "trixi-framework/Trixi.jl",
+   "status": "NOT REACHED (resolution)"
+  },
+  "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__PairedExplicitRK4__c2c079fa58": {
+   "adapter": null,
+   "adapter_sha256": null,
+   "claims": [
+    "trixi-framework/Trixi.jl#2"
+   ],
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__PairedExplicitRK4__c2c079fa58",
+   "origin": "none",
+   "r5_key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK4__bd5e2ce57e",
+   "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK4|PairedExplicitRK4",
+   "r6_key_claims": [
+    "trixi-framework/Trixi.jl#2"
+   ],
+   "reason": "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged",
+   "replay_class": "still not reached",
+   "repo": "trixi-framework/Trixi.jl",
+   "status": "NOT REACHED (resolution)"
+  }
+ },
+ "inputs": {
+  "benchmark/adapters_r5/manifest_r5.json": "547acad912af25a20793a5e19c3cea2d04b87e86e5b99048ff6fa59832772b39",
+  "benchmark/adapters_r6/REPLAY_R5.json": "ee02bc03bd336be8331a24bec2a12447d3e5c0ffa414b9ecac0ce4145ee86d07",
+  "benchmark/adapters_r6/SMOKE_R5_FROZEN.json": "5a36e21d0a23ea903fda6f28269eeb1ad02abe7eb04664dbb05e6f9da507bbe4",
+  "benchmark/adapters_r6/SMOKE_R6.json": "7f2bdf4e3eb8d905dffb2778959bf986a509a01c1966f262e94fd14e4726cdbb",
+  "benchmark/claims_r6/REACH_BASELINE.json": "d7a53c7e87aade8a7149f53f6490725609ceef3f8fc173addc3206686c95253f"
+ },
+ "origin": {
+  "fresh r6": [
+   "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__RK4__4dad47504d",
+   "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP22Heuns__7a6945324a",
+   "CliMA__ClimaTimeSteppers.jl__ExplicitAlgorithm__SSP33ShuOsher__ef0cd8634b",
+   "CliMA__ClimaTimeSteppers.jl__LSRK144NiegemannDiehlBusch__LSRK144NiegemannDiehlBusch__a3a589e7d7",
+   "CliMA__ClimaTimeSteppers.jl__LSRK54CarpenterKennedy__LSRK54CarpenterKennedy__4878c187a5",
+   "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__LSRKEulerMethod__0876ca3db1",
+   "CliMA__ClimaTimeSteppers.jl__LSRKEulerMethod__forward-Euler__b90c8703d4"
+  ],
+  "kept r5": [
+   "CliMA__ClimaTimeSteppers.jl__RK4__RK4__15f46627b5",
+   "CliMA__ClimaTimeSteppers.jl__SSP22Heuns__SSP22Heuns__a33d572160",
+   "CliMA__ClimaTimeSteppers.jl__SSP33ShuOsher__SSP33ShuOsher__37be69573d"
+  ]
+ },
+ "schema": "claims_r6/run manifest v1",
+ "what": "round 6 stage B manifest of the 23 round 5 claims of REACH_BASELINE.json (benchmark/claims_r6/run_r6.py build_manifest); READY = the 10 would-be-reached round 6 keys with their adapter, every other key carried with its replay status and reason, not probed"
+}
