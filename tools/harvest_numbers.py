@@ -13,6 +13,7 @@ Outputs (all under papers/artifact-harvest/):
   repo_table.tex          per-repository rows (population, round 1, round 2 routes (a) and (b))
   dated_lines_table.tex   every dated line of benchmark/ARTIFACT_PREREG.md section 12
   guard_table.tex         every refusal cause the loaders emit, with its decide site (file:line, checked here)
+  r6_reach_table.tex      the 23 round 6 claims by cause-table row (benchmark/claims_r6/REPORT_R6_M3.json)
 """
 from __future__ import annotations
 
@@ -863,6 +864,193 @@ def round5b(n: Numbers):
           f"{rel(gp)} :: compare.harvest_gate_r4_* with rows_equal and summary_equal")
 
 
+# ---------------------------------------------------------------------------------------------------- round 6 (M3 / M3p)
+R6 = ROOT / "benchmark" / "claims_r6"
+R7 = ROOT / "benchmark" / "claims_r7"
+
+
+def sha256(p: Path) -> str:
+    import hashlib
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _repo(claim: str) -> str:
+    return claim.split("#", 1)[0]
+
+
+def round6(n: Numbers) -> str:
+    """Round 6 M3 / M3p on the 23 round 5 claims (REPORT_R6_M3.json, the rerun of record), the rerun comparison,
+    and the per-cause table of the 23 claims. Returns the table's text."""
+    rp = R6 / "REPORT_R6_M3.json"
+    rep = jload(rp)
+    src = rel(rp)
+    sha = sha256(rp)
+    pin = re.search(r"sha256 of `REPORT_R6_M3\.json` = `([0-9a-f]{64})`", (R6 / "REPORT_R6_M3.md").read_text())
+    if not pin or pin.group(1) != sha:
+        raise SystemExit("round 6: REPORT_R6_M3.json does not match the PIN in REPORT_R6_M3.md")
+    claims = rep["claims"]
+    N = rep["m3"]["n"]
+    if not (N == rep["m3p_a"]["n"] == rep["m3p_b"]["n"] == len(claims)):
+        raise SystemExit("round 6: M3 / M3p denominators differ from the claim list")
+    reached = [c for c in claims if c["reached"]]
+    if len(reached) != rep["m3"]["k"] or sum(c["probe_ran_reached"] for c in claims) != rep["m3p_a"]["k"] \
+            or sum(c["probe_ran_reached_b"] for c in claims) != rep["m3p_b"]["k"]:
+        raise SystemExit("round 6: per-claim rows do not add up to M3 / M3p")
+    n.put("rSixClaims", N, f"{src} :: m3.n (the 23 claims of REACH_BASELINE.json)")
+    n.put("rSixKeys", len({c["key"] for c in claims}), f"{src} :: distinct claims[*].key")
+    n.put("rSixMThree", rep["m3"]["k"], f"{src} :: m3.k (reached by run_r5.outcome_of)")
+    n.put("rSixMThreePa", rep["m3p_a"]["k"], f"{src} :: m3p_a.k (probe-ran reached, under the LSRK wrapper convention entry)")
+    n.put("rSixMThreePb", rep["m3p_b"]["k"], f"{src} :: m3p_b.k (the LSRK claims counted as not probe-ran)")
+    n.put("rSixReachedKeys", len({c["key"] for c in reached}), f"{src} :: distinct key of claims with reached")
+    n.put("rSixReachedRepos", len({_repo(c["claim"]) for c in reached}), f"{src} :: distinct repository of claims with reached")
+    n.put("rSixReachedRepo", _repo(reached[0]["claim"]), f"{src} :: the repository of the reached claims")
+    vc = collections.Counter(c["verdict"] for c in reached)
+    if set(vc) - {"ACCEPTED", "CANDIDATE", "UNKNOWN", "INCONCLUSIVE", "REJECTED"}:
+        raise SystemExit(f"round 6: unexpected verdicts {sorted(vc)}")
+    n.put("rSixAccepted", vc["ACCEPTED"], f"{src} :: claims[*] with reached and verdict ACCEPTED")
+    n.put("rSixCandidate", vc["CANDIDATE"], f"{src} :: claims[*] with reached and verdict CANDIDATE")
+    n.put("rSixUnknown", vc["UNKNOWN"], f"{src} :: claims[*] with reached and verdict UNKNOWN")
+    lsrk = rep["m3p_b"]["not_probe_ran"]
+    n.put("rSixLsrkClaims", len(lsrk), f"{src} :: len(m3p_b.not_probe_ran)")
+    n.put("rSixLsrkKeys", len({c["key"] for c in claims if c["claim"] in lsrk}), f"{src} :: distinct key of m3p_b.not_probe_ran")
+    n.put("rSixLsrkList", ", ".join("#" + c.split("#")[1] for c in lsrk), f"{src} :: m3p_b.not_probe_ran, claim numbers")
+    if not rep["relies_on_lsrk"]:
+        raise SystemExit("round 6: the paper text says the pass relies on the LSRK keys; the report says it does not")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("gate_r6", R6 / "gate_r6.py")
+    g6 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(g6)
+    n.put("rSixMThreeBar", g6.M3_BAR, "benchmark/claims_r6/gate_r6.py :: M3_BAR")
+    n.put("rSixMThreePBar", g6.M3P_BAR, "benchmark/claims_r6/gate_r6.py :: M3P_BAR")
+    for tag, key in (("A", "gate_a"), ("B", "gate_b")):
+        ok, _why = g6.gate(rep["m3"]["k"], rep[key.replace("gate", "m3p")]["k"])
+        if ok != rep[key]["passes"]:
+            raise SystemExit(f"round 6: gate_r6.gate disagrees with {key}")
+        n.put(f"rSixGate{tag}", "passes" if ok else "fails", f"{src} :: {key}.passes (= gate_r6.gate recomputed)")
+    m3p5 = jload(R6 / "M3P_R5.json")
+    n.put("rSixRFiveMThreeP", m3p5["m3p"]["k"], "benchmark/claims_r6/M3P_R5.json :: m3p.k (round 5 probe-ran reach)")
+    org = collections.Counter(c["origin"] for c in reached)
+    korg = collections.Counter(origin for _key, origin in {(c["key"], c["origin"]) for c in reached})
+    if set(org) != {"fresh r6", "kept r5"}:
+        raise SystemExit(f"round 6: unexpected adapter origins {sorted(org)}")
+    n.put("rSixFreshKeys", korg["fresh r6"], f"{src} :: distinct key of reached claims with origin 'fresh r6'")
+    n.put("rSixKeptKeys", korg["kept r5"], f"{src} :: distinct key of reached claims with origin 'kept r5'")
+    sg = rep["soundness_gate"]
+    if not sg["ok"] or sg["differences"]:
+        raise SystemExit("round 6: the 13.5 soundness gate is not ok")
+    n.put("rSixSoundItems", sg["items"], f"{src} :: soundness_gate.items")
+    n.put("rSixSoundVerdictChanges", sg["verdict_changes"], f"{src} :: soundness_gate.verdict_changes")
+    n.put("rSixOther", rep["other"]["count"], f"{src} :: other.count (records on the catch-all cause row)")
+    rc = collections.Counter(_repo(c["claim"]) for c in claims)
+    n.put("rSixRepos", len(rc), f"{src} :: distinct repository of claims[*]")
+    top, top_n = rc.most_common(1)[0]
+    if top != _repo(reached[0]["claim"]) or any(v == top_n for k, v in rc.items() if k != top):
+        raise SystemExit("round 6: the largest repository is not unique or is not the reached one")
+    n.put("rSixTopRepoClaims", top_n, f"{src} :: claims[*] of the repository with the most claims ({top})")
+    n.put("rSixReportSha", sha[:12], f"sha256 of {src}, first 12 hex digits (checked against the PIN in REPORT_R6_M3.md)")
+    # keys shared by several claims (e.g. moose #11-#13)
+    byk = collections.Counter(c["key"] for c in claims)
+    shared = [k for k, v in byk.items() if v > 1]
+    n.put("rSixSharedKeys", len(shared), f"{src} :: keys holding more than one claim")
+    n.put("rSixSharedKeyClaims", sum(byk[k] for k in shared), f"{src} :: claims on keys holding more than one claim")
+    # the rerun comparison
+    cp = R6 / "RERUN_COMPARE_R6.json"
+    cmp_ = jload(cp)
+    if cmp_["totals"]["rerun"] != {"gate_a": rep["gate_a"]["passes"], "gate_b": rep["gate_b"]["passes"],
+                                   "m3": rep["m3"]["k"], "m3p_a": rep["m3p_a"]["k"], "m3p_b": rep["m3p_b"]["k"]}:
+        raise SystemExit("round 6: RERUN_COMPARE_R6.json's rerun totals differ from REPORT_R6_M3.json")
+    n.put("rSixRerunAgree", sum(1 for c in cmp_["claims"] if c["agree"]), f"{rel(cp)} :: claims[*] with agree")
+    n.put("rSixRerunN", cmp_["n"], f"{rel(cp)} :: n")
+    n.put("rSixRerunFields", len(cmp_["fields"]), f"{rel(cp)} :: len(fields) (verdict, cause, reached, probe-ran reached)")
+    tr = cmp_["traces"]
+    n.put("rSixRerunTraces", len(tr), f"{rel(cp)} :: len(traces)")
+    n.put("rSixRerunTracesFileOnly", sum(1 for v in tr.values() if v == ["file"]),
+          f"{rel(cp)} :: traces whose only differing field is 'file'")
+    # the table: every claim by cause-table row, with REACH_BASELINE's cause for those not reached
+    bp = R6 / "REACH_BASELINE.json"
+    base = {c["claim"]: c for c in jload(bp)["claims"]}
+    if set(base) != {c["claim"] for c in claims}:
+        raise SystemExit("round 6: REPORT_R6_M3.json and REACH_BASELINE.json list different claims")
+    short = {"compiled": "compiled step site (removed by the pre-check)",
+             "NOT REACHED (resolution), reason other than member not named":
+                 "resolution: reason other than ``member not named''",
+             "NOT REACHED (resolution), member not named; (function, scheme) keying leaves the key's claims unchanged":
+                 "resolution: member not named; the new key leaves its claims unchanged"}
+    groups: dict = {}
+    for c in claims:
+        b = base[c["claim"]]["cause"]
+        why = "-" if c["reached"] else next((v for k, v in short.items() if b.startswith(k)), None)
+        if why is None:
+            raise SystemExit(f"round 6: no table text for the baseline cause {b!r}")
+        g = (c["cause_row"], c["status"], _repo(c["claim"]), c["origin"], why)
+        groups.setdefault(g, []).append(c)
+    rows = sorted(groups.items(), key=lambda kv: (not kv[1][0]["reached"], kv[0][0], kv[0][2], kv[0][3]))
+    out = [f"% generated by tools/harvest_numbers.py from {src} (sha256 {sha}) and {rel(bp)}; do not edit",
+           r"\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.5cm} "
+           r">{\raggedright\arraybackslash}p{2.5cm} l >{\raggedright\arraybackslash}p{1.3cm} r r "
+           r">{\raggedright\arraybackslash}X@{}}",
+           r"\toprule cause-table row & manifest status & repository & adapter & keys & claims & "
+           r"why not reached (reach baseline)\\ \midrule"]
+    for (row, status, repo, origin, why), cs in rows:
+        out.append(f"{tex(row)} & {tex(status)} & {tex(repo.split('/')[1])} & {tex(origin)} & "
+                   f"{len({c['key'] for c in cs})} & {len(cs)} & {why}\\\\")
+    out += [r"\midrule", f"all & & & & {len(byk)} & {N} & \\\\", r"\bottomrule", r"\end{tabularx}"]
+    nr = [c for c in claims if not c["reached"]]
+    for row in ("compiled", "not reached"):
+        cs = [c for c in nr if c["cause_row"] == row]
+        tag = "Compiled" if row == "compiled" else "Resolution"
+        n.put(f"rSixNr{tag}Claims", len(cs), f"{src} :: claims[*] not reached with cause_row '{row}'")
+        n.put(f"rSixNr{tag}Keys", len({c['key'] for c in cs}), f"{src} :: distinct key of those claims")
+    if len(nr) != sum(1 for c in nr if c["cause_row"] in ("compiled", "not reached")):
+        raise SystemExit("round 6: a claim not reached has a cause row the paper does not name")
+    n.put("rSixNotReached", len(nr), f"{src} :: claims[*] without reached")
+    return "\n".join(out) + "\n"
+
+
+def fill_r7(n: Numbers):
+    """The closed-list fill finding: re-resolve the round 5 claims with the round 5 rule and the round 7 rule
+    (benchmark/claims_r7/fill_r7.py) on the committed writer slots; count what changes."""
+    import sys as _sys
+    for p in (R5, R7):
+        if str(p) not in _sys.path:
+            _sys.path.insert(0, str(p))
+    import fill_r7 as F
+    import inputs_hash as IH
+    import resolve as RS
+    import run_r5
+    fills, changed, crit = 0, [], {}
+    for r in run_r5.load_repos():
+        old = RS.resolve_repo(r["repo"], r["writer_a"], r["writer_b"])
+        new = F.resolve_repo_r7(r["repo"], r["writer_a"], r["writer_b"], IH.bundle_dir(r["repo"]))
+        for i, (o, w) in enumerate(zip(old.claims, new.claims)):
+            fills += o.order_source == RS.ORDER_VIA_LIST
+            if (o.order, o.order_source) != (w.order, w.order_source):
+                changed.append((f"{r['repo']}#{i}", o.order, w.order))
+                crit[changed[-1][0]] = sorted({e[3].split(" ", 1)[0] for e in w.fill_evidence})
+    src = ("benchmark/claims_r5/resolve.py resolve_repo vs benchmark/claims_r7/fill_r7.py resolve_repo_r7 on "
+           "run_r5.load_repos() (the committed round 5 writer slots)")
+    n.put("fillRFiveFills", fills, f"{src} :: round 5 claims with order_source 'order via closed list'")
+    n.put("fillChanged", len(changed), f"{src} :: claims whose (order, order_source) differ")
+    if len(changed) != 1:
+        raise SystemExit(f"fill: the paper says one claim changes; the re-resolution gives {changed}")
+    key, old_o, new_o = changed[0]
+    repo, num = key.split("#")
+    n.put("fillChangedRepo", repo, f"{src} :: the changed claim's repository")
+    n.put("fillChangedNum", num, f"{src} :: the changed claim's number")
+    n.put("fillOldOrder", old_o, f"{src} :: its order under the round 5 rule")
+    n.put("fillNewOrder", "null" if new_o is None else new_o, f"{src} :: its order under the round 7 rule")
+    n.put("fillChangedCriteria", ", ".join(crit[key]), f"{src} :: criteria letters in its fill_evidence")
+    cs = [v for k, v in vars(F).items() if isinstance(v, str) and re.match(r"\([a-z]\) the evidence ", v)]
+    n.put("fillCriteria", len(cs), "benchmark/claims_r7/fill_r7.py :: module constants '(x) the evidence ...' (contradiction criteria)")
+    ap = R7 / "AUDIT_FILL_R7.json"
+    a = jload(ap)["totals"]
+    n.put("fillAuditNameOrders", a["name_based_orders"], f"{rel(ap)} :: totals.name_based_orders (rounds 4-6)")
+    n.put("fillAuditContradicted", a["evidence_contradicts"]["yes"], f"{rel(ap)} :: totals.evidence_contradicts.yes")
+    n.put("fillAuditReal", a["by_harm"]["REAL"], f"{rel(ap)} :: totals.by_harm.REAL (reported verdicts resting on a fill)")
+    if a["recomputed_r5_fills"] != fills:
+        raise SystemExit("fill: the audit's recomputed round 5 fills differ from this re-resolution")
+
+
 # ---------------------------------------------------------------------------------------------------- prereg
 # Timing of each dated line, as the line itself states it. Each entry is (class, quote); the quote must occur in
 # the line (checked), so the class is traceable to the record's own words. AFTER = the line says it was written
@@ -1148,12 +1336,14 @@ def build() -> dict[Path, str]:
     agreement2(n)
     rb = route_b(n)
     round5b(n)
+    r6t = round6(n)
+    fill_r7(n)
     dl = prereg(n)
     gt = guard_rows(n)
     return {OUT / "numbers.tex": n.text(), OUT / "repo_table.tex": repo_table(pop, r1, rb),
             OUT / "dated_lines_table.tex": dated_table(dl), OUT / "guard_table.tex": gt,
             OUT / "alluvial_figure.tex": alluvial_figure(r1, r2), OUT / "probe_figure.tex": probe_figure(),
-            OUT / "status_figure.tex": status_figure()}
+            OUT / "status_figure.tex": status_figure(), OUT / "r6_reach_table.tex": r6t}
 
 
 def main(argv: list[str]) -> int:

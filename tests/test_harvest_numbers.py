@@ -97,6 +97,44 @@ def test_round5_stage_b_numbers_add_up_and_match_the_report():
     assert "%" not in sec and "percent" not in sec.lower()
 
 
+def test_round6_numbers_match_the_report_and_add_up():
+    """The sec:r6 counts: read back from REPORT_R6_M3.json and RERUN_COMPARE_R6.json by a second, plain path."""
+    num = _numbers()
+    r6 = ROOT / "benchmark" / "claims_r6"
+    rep = json.loads((r6 / "REPORT_R6_M3.json").read_text())
+    for key, val in (("rSixClaims", rep["m3"]["n"]), ("rSixMThree", rep["m3"]["k"]), ("rSixMThreePa", rep["m3p_a"]["k"]),
+                     ("rSixMThreePb", rep["m3p_b"]["k"]), ("rSixLsrkClaims", len(rep["m3p_b"]["not_probe_ran"])),
+                     ("rSixOther", rep["other"]["count"]), ("rSixSoundItems", rep["soundness_gate"]["items"])):
+        assert int(num[key]) == val, key
+    assert num["rSixGateA"] == ("passes" if rep["gate_a"]["passes"] else "fails")
+    assert num["rSixGateB"] == ("passes" if rep["gate_b"]["passes"] else "fails")
+    i = {k: int(v) for k, v in num.items() if k.startswith("rSix") and v.isdigit()}
+    assert i["rSixMThree"] + i["rSixNotReached"] == i["rSixClaims"]
+    assert i["rSixNrCompiledClaims"] + i["rSixNrResolutionClaims"] == i["rSixNotReached"]
+    assert i["rSixAccepted"] + i["rSixCandidate"] + i["rSixUnknown"] == i["rSixMThree"]
+    assert i["rSixMThreePa"] - i["rSixLsrkClaims"] == i["rSixMThreePb"]
+    assert i["rSixFreshKeys"] + i["rSixKeptKeys"] == i["rSixReachedKeys"]
+    assert i["rSixReachedKeys"] + i["rSixNrCompiledKeys"] + i["rSixNrResolutionKeys"] == i["rSixKeys"]
+    # keys vs claims: one key per claim except the shared ones
+    assert i["rSixKeys"] == i["rSixClaims"] - i["rSixSharedKeyClaims"] + i["rSixSharedKeys"]
+    cmp_ = json.loads((r6 / "RERUN_COMPARE_R6.json").read_text())
+    assert cmp_["agree_all"] and i["rSixRerunAgree"] == cmp_["n"] == i["rSixClaims"]
+    # the table's total line equals the counts
+    tab = (PAPER / "r6_reach_table.tex").read_text()
+    assert f"all & & & & {i['rSixKeys']} & {i['rSixClaims']} &" in tab
+    # the fill finding: one claim moves, from 4 to null, and it is the audit's one contradicted fill
+    audit = json.loads((ROOT / "benchmark" / "claims_r7" / "AUDIT_FILL_R7.json").read_text())
+    row = next(r for r in audit["rows"] if r["evidence_contradicts"] == "yes")
+    assert row["key"] == f"{num['fillChangedRepo']}#{num['fillChangedNum']}"
+    assert int(num["fillOldOrder"]) == row["value"] and num["fillNewOrder"] == "null"
+    assert num["fillChanged"] == "1" and int(num["fillRFiveFills"]) == audit["totals"]["recomputed_r5_fills"]
+    # sec:r6 prints no percentage
+    body = (PAPER / "main.tex").read_text()
+    sec = body.split(r"\label{sec:r6}", 1)[1].split(r"\section{", 1)[0]
+    sec = "\n".join(l for l in sec.splitlines() if not l.lstrip().startswith("%"))
+    assert "%" not in sec and "percent" not in sec.lower()
+
+
 def test_dated_lines_cover_section_12():
     hn = _load()
     rows = hn.dated_lines()

@@ -332,6 +332,56 @@
 \hnset{rFiveGateDifferences}{0}% benchmark/claims_r5/runs/stage_b_20261208/gate_r5.json :: len(differences) (= benchmark/claims_r5/REPORT_R5_STAGE_B.json gate.differences)
 \hnset{rFiveGateVerdictChanges}{0}% benchmark/claims_r5/runs/stage_b_20261208/gate_r5.json :: compare.verdict_changes
 \hnset{rFiveGateReruns}{2}% benchmark/claims_r5/runs/stage_b_20261208/gate_r5.json :: compare.harvest_gate_r4_* with rows_equal and summary_equal
+\hnset{rSixClaims}{23}% benchmark/claims_r6/REPORT_R6_M3.json :: m3.n (the 23 claims of REACH_BASELINE.json)
+\hnset{rSixKeys}{21}% benchmark/claims_r6/REPORT_R6_M3.json :: distinct claims[*].key
+\hnset{rSixMThree}{10}% benchmark/claims_r6/REPORT_R6_M3.json :: m3.k (reached by run_r5.outcome_of)
+\hnset{rSixMThreePa}{10}% benchmark/claims_r6/REPORT_R6_M3.json :: m3p_a.k (probe-ran reached, under the LSRK wrapper convention entry)
+\hnset{rSixMThreePb}{6}% benchmark/claims_r6/REPORT_R6_M3.json :: m3p_b.k (the LSRK claims counted as not probe-ran)
+\hnset{rSixReachedKeys}{10}% benchmark/claims_r6/REPORT_R6_M3.json :: distinct key of claims with reached
+\hnset{rSixReachedRepos}{1}% benchmark/claims_r6/REPORT_R6_M3.json :: distinct repository of claims with reached
+\hnset{rSixReachedRepo}{CliMA/ClimaTimeSteppers.jl}% benchmark/claims_r6/REPORT_R6_M3.json :: the repository of the reached claims
+\hnset{rSixAccepted}{10}% benchmark/claims_r6/REPORT_R6_M3.json :: claims[*] with reached and verdict ACCEPTED
+\hnset{rSixCandidate}{0}% benchmark/claims_r6/REPORT_R6_M3.json :: claims[*] with reached and verdict CANDIDATE
+\hnset{rSixUnknown}{0}% benchmark/claims_r6/REPORT_R6_M3.json :: claims[*] with reached and verdict UNKNOWN
+\hnset{rSixLsrkClaims}{4}% benchmark/claims_r6/REPORT_R6_M3.json :: len(m3p_b.not_probe_ran)
+\hnset{rSixLsrkKeys}{4}% benchmark/claims_r6/REPORT_R6_M3.json :: distinct key of m3p_b.not_probe_ran
+\hnset{rSixLsrkList}{\#0, \#1, \#45, \#82}% benchmark/claims_r6/REPORT_R6_M3.json :: m3p_b.not_probe_ran, claim numbers
+\hnset{rSixMThreeBar}{10}% benchmark/claims_r6/gate_r6.py :: M3_BAR
+\hnset{rSixMThreePBar}{7}% benchmark/claims_r6/gate_r6.py :: M3P_BAR
+\hnset{rSixGateA}{passes}% benchmark/claims_r6/REPORT_R6_M3.json :: gate_a.passes (= gate_r6.gate recomputed)
+\hnset{rSixGateB}{fails}% benchmark/claims_r6/REPORT_R6_M3.json :: gate_b.passes (= gate_r6.gate recomputed)
+\hnset{rSixRFiveMThreeP}{3}% benchmark/claims_r6/M3P_R5.json :: m3p.k (round 5 probe-ran reach)
+\hnset{rSixFreshKeys}{7}% benchmark/claims_r6/REPORT_R6_M3.json :: distinct key of reached claims with origin 'fresh r6'
+\hnset{rSixKeptKeys}{3}% benchmark/claims_r6/REPORT_R6_M3.json :: distinct key of reached claims with origin 'kept r5'
+\hnset{rSixSoundItems}{195}% benchmark/claims_r6/REPORT_R6_M3.json :: soundness_gate.items
+\hnset{rSixSoundVerdictChanges}{0}% benchmark/claims_r6/REPORT_R6_M3.json :: soundness_gate.verdict_changes
+\hnset{rSixOther}{0}% benchmark/claims_r6/REPORT_R6_M3.json :: other.count (records on the catch-all cause row)
+\hnset{rSixRepos}{4}% benchmark/claims_r6/REPORT_R6_M3.json :: distinct repository of claims[*]
+\hnset{rSixTopRepoClaims}{10}% benchmark/claims_r6/REPORT_R6_M3.json :: claims[*] of the repository with the most claims (CliMA/ClimaTimeSteppers.jl)
+\hnset{rSixReportSha}{5f704742d36b}% sha256 of benchmark/claims_r6/REPORT_R6_M3.json, first 12 hex digits (checked against the PIN in REPORT_R6_M3.md)
+\hnset{rSixSharedKeys}{1}% benchmark/claims_r6/REPORT_R6_M3.json :: keys holding more than one claim
+\hnset{rSixSharedKeyClaims}{3}% benchmark/claims_r6/REPORT_R6_M3.json :: claims on keys holding more than one claim
+\hnset{rSixRerunAgree}{23}% benchmark/claims_r6/RERUN_COMPARE_R6.json :: claims[*] with agree
+\hnset{rSixRerunN}{23}% benchmark/claims_r6/RERUN_COMPARE_R6.json :: n
+\hnset{rSixRerunFields}{4}% benchmark/claims_r6/RERUN_COMPARE_R6.json :: len(fields) (verdict, cause, reached, probe-ran reached)
+\hnset{rSixRerunTraces}{10}% benchmark/claims_r6/RERUN_COMPARE_R6.json :: len(traces)
+\hnset{rSixRerunTracesFileOnly}{10}% benchmark/claims_r6/RERUN_COMPARE_R6.json :: traces whose only differing field is 'file'
+\hnset{rSixNrCompiledClaims}{3}% benchmark/claims_r6/REPORT_R6_M3.json :: claims[*] not reached with cause_row 'compiled'
+\hnset{rSixNrCompiledKeys}{1}% benchmark/claims_r6/REPORT_R6_M3.json :: distinct key of those claims
+\hnset{rSixNrResolutionClaims}{10}% benchmark/claims_r6/REPORT_R6_M3.json :: claims[*] not reached with cause_row 'not reached'
+\hnset{rSixNrResolutionKeys}{10}% benchmark/claims_r6/REPORT_R6_M3.json :: distinct key of those claims
+\hnset{rSixNotReached}{13}% benchmark/claims_r6/REPORT_R6_M3.json :: claims[*] without reached
+\hnset{fillRFiveFills}{4}% benchmark/claims_r5/resolve.py resolve_repo vs benchmark/claims_r7/fill_r7.py resolve_repo_r7 on run_r5.load_repos() (the committed round 5 writer slots) :: round 5 claims with order_source 'order via closed list'
+\hnset{fillChanged}{1}% benchmark/claims_r5/resolve.py resolve_repo vs benchmark/claims_r7/fill_r7.py resolve_repo_r7 on run_r5.load_repos() (the committed round 5 writer slots) :: claims whose (order, order_source) differ
+\hnset{fillChangedRepo}{mberto79/XCALibre.jl}% benchmark/claims_r5/resolve.py resolve_repo vs benchmark/claims_r7/fill_r7.py resolve_repo_r7 on run_r5.load_repos() (the committed round 5 writer slots) :: the changed claim's repository
+\hnset{fillChangedNum}{5}% benchmark/claims_r5/resolve.py resolve_repo vs benchmark/claims_r7/fill_r7.py resolve_repo_r7 on run_r5.load_repos() (the committed round 5 writer slots) :: the changed claim's number
+\hnset{fillOldOrder}{4}% benchmark/claims_r5/resolve.py resolve_repo vs benchmark/claims_r7/fill_r7.py resolve_repo_r7 on run_r5.load_repos() (the committed round 5 writer slots) :: its order under the round 5 rule
+\hnset{fillNewOrder}{null}% benchmark/claims_r5/resolve.py resolve_repo vs benchmark/claims_r7/fill_r7.py resolve_repo_r7 on run_r5.load_repos() (the committed round 5 writer slots) :: its order under the round 7 rule
+\hnset{fillChangedCriteria}{(b), (d)}% benchmark/claims_r5/resolve.py resolve_repo vs benchmark/claims_r7/fill_r7.py resolve_repo_r7 on run_r5.load_repos() (the committed round 5 writer slots) :: criteria letters in its fill_evidence
+\hnset{fillCriteria}{5}% benchmark/claims_r7/fill_r7.py :: module constants '(x) the evidence ...' (contradiction criteria)
+\hnset{fillAuditNameOrders}{7}% benchmark/claims_r7/AUDIT_FILL_R7.json :: totals.name_based_orders (rounds 4-6)
+\hnset{fillAuditContradicted}{1}% benchmark/claims_r7/AUDIT_FILL_R7.json :: totals.evidence_contradicts.yes
+\hnset{fillAuditReal}{0}% benchmark/claims_r7/AUDIT_FILL_R7.json :: totals.by_harm.REAL (reported verdicts resting on a fill)
 \hnset{preDated}{29}% benchmark/ARTIFACT_PREREG.md :: section 12, lines matching '^- YYYY-MM-DD '
 \hnset{preDatedAfter}{15}% benchmark/ARTIFACT_PREREG.md :: section 12, lines matching '^- YYYY-MM-DD ' classified AFTER (tools/harvest_numbers.py DATED)
 \hnset{preDatedBefore}{4}% benchmark/ARTIFACT_PREREG.md :: section 12, lines matching '^- YYYY-MM-DD ' classified BEFORE

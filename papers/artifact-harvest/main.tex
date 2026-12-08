@@ -73,7 +73,10 @@ states (round~5, stage~B): \hn{rFiveReached} of \hn{rFiveInDomain} in-domain cla
 \hn{rFiveScoredRepo}, and of those \hn{rFiveAccepted} of \hn{rFiveScored} claims were \vw{ACCEPTED}, \hn{rFiveCandidate} of
 \hn{rFiveScored} claims \vw{CANDIDATE} and \hn{rFiveUnknown} of \hn{rFiveScored} claims \vw{UNKNOWN} because our own
 adapter failed. The other \hn{rFiveNotReached} of \hn{rFiveInDomain} claims never reached a probe, so in this round
-reach, not the verdict logic, limits what we can say.
+reach, not the verdict logic, limits what we can say. Round~6, on the same claims with a new keying, reached
+\hn{rSixMThree} of \hn{rSixClaims} claims, all \vw{ACCEPTED}, with no defect found. Its gate passes only under a
+convention we adopted for one adapter form; without it, \hn{rSixMThreePb} of \hn{rSixClaims} claims were probed and
+the gate fails.
 \end{abstract}
 
 \paragraph{How to read the grades.} Each claim carries one of three marks. \gP\ means a number from a run whose
@@ -900,6 +903,104 @@ refuses to write the report when a STOP applies \ldots{} After the trace \ldots{
 applied (the report's \code{stop} list is empty), so the report was written without a trace file.}
 
 % =====================================================================================================
+\section{Round 6: the same claims, after changing how keys are made}\label{sec:r6}
+
+\textbf{Headline}\gP. Round~6 ran the step-map probe again on the \hn{rSixClaims} in-domain claims of round~5,
+after changing the adapter pipeline. \hn{rSixMThree} of \hn{rSixClaims} claims were reached (M3), on
+\hn{rSixReachedKeys} keys, all in \hn{rSixReachedRepo}. All \hn{rSixAccepted} of \hn{rSixMThree} reached claims are
+\vw{ACCEPTED} and \hn{rSixCandidate} are \vw{CANDIDATE}: the round found no defect. Here \vw{ACCEPTED} means the
+probe read the step the code executes and that step met the order the documentation states. It is the expected
+outcome with nothing caught. It says the published scheme and the code agree on these claims; it does not say the
+packages are correct. The counts are from \fp{benchmark/claims_r6/REPORT_R6_M3.json}, which is generated from the
+run of record, and its claim-by-claim table.
+
+\textbf{What changed from round~5} (\fp{benchmark/adapters_r6/README.md}, \fp{CONTRACT_R6.md}). A key is now
+(repository, function, scheme), not (repository, function string), so a family string such as
+\code{ExplicitAlgorithm} with a scheme names one member. No order enters a key, so claims that differ only in order
+stay together: \hn{rSixSharedKeys} key (moose's \code{ExplicitSSPRungeKutta}) holds \hn{rSixSharedKeyClaims} claims,
+and each other key holds one, \hn{rSixKeys} keys for \hn{rSixClaims} claims. Claims whose cited files are compiled
+are removed before queueing. A second smoke call runs each adapter with the probe's own state type, which catches the
+failure that made round~5's low-storage claims \vw{UNKNOWN} (Section~\ref{sec:r5b}) before the probe, and coefficients are built in their own type,
+not the state's. \hn{rSixKeptKeys} keys kept their round-5 adapter unchanged because it passed that call; the other
+\hn{rSixFreshKeys} reached keys got a fresh clean-room writer.
+
+\textbf{Reached, and reached by a probe that ran.} M3 counts a claim as reached as round~5's code
+(\code{run\_r5.outcome\_of}) does, and that code also counts an adapter that failed at construction. M3p counts a
+claim only if its outcome came from a probe that ran, read from a closed table of causes (preregistration entry of
+2026-12-08 in \fp{benchmark/claims_r6/PREREG_R6_SAMPLE.md}). Round~5 had M3 \hn{rFiveReached} of \hn{rFiveInDomain}
+claims and M3p \hn{rSixRFiveMThreeP} of \hn{rFiveInDomain} claims. The preregistered gate before any new claim is
+drawn is M3 at least \hn{rSixMThreeBar} and M3p at least \hn{rSixMThreePBar}, both of \hn{rSixClaims} claims.
+
+\textbf{The gate, read two ways}\gP. Both lines are in the report and carry equal weight.
+\begin{description}[style=nextline,leftmargin=2.2em,font=\normalfont\itshape]
+\item[(a) under the LSRK wrapper convention] M3p = \hn{rSixMThreePa} of \hn{rSixClaims} claims. The gate
+  \hn{rSixGateA}.
+\item[(b) without it] the \hn{rSixLsrkClaims} claims of ClimaTimeSteppers.jl on its low-storage keys
+  (\hn{rSixLsrkList}; \hn{rSixLsrkKeys} keys) counted as not probe-ran: M3p = \hn{rSixMThreePb} of \hn{rSixClaims}
+  claims. The gate \hn{rSixGateB}.
+\end{description}
+The gate is evaluated on (a), as preregistered, and it passes only because of those \hn{rSixLsrkClaims} claims. Their
+adapters wrap the right-hand side as $\alpha f + \beta\,\mathit{du}$, with $\alpha$ and $\beta$ supplied by the code at
+its call site. That is arithmetic in a wrapper, which the round-5 contract forbids. A dated entry permits this one
+form, checked character for character after normalising whitespace; it was added after the round-6 writers finished
+and before any round-6 smoke or probe run. It is a convention we chose, not a result of the run. The smoke check also
+records the $(\alpha, \beta)$ the code passes at each stage and compares them with the code's tableau; for the
+one-stage \code{LSRKEulerMethod} keys that comparison has a single pair and is close to empty (report notes). A reader
+who does not accept the convention should read (b), and under (b) the gate fails.
+
+\textbf{What was not reached, and why}\gP. \hn{rSixNotReached} of \hn{rSixClaims} claims were not reached
+(Table~\ref{tab:r6reach}). \hn{rSixNrCompiledClaims} claims on \hn{rSixNrCompiledKeys} key are moose's: the step site
+is a C++ file, and the compiled pre-check removed them before queueing. \hn{rSixNrResolutionClaims} claims on
+\hn{rSixNrResolutionKeys} keys are NOT REACHED (resolution), the XCALibre.jl and Trixi.jl claims of
+Table~\ref{tab:r5nr} with the same recorded causes. The new keys do not change those causes, round~6 carried their
+round-5 resolutions forward, and no round-6 writer read them. \hn{rSixOther} records fell on the catch-all cause row.
+
+\begin{table}[!tbp]
+\centering\small
+\input{r6_reach_table.tex}
+\caption{All \hn{rSixClaims} round-6 claims by the report's cause-table row\gP. Generated by
+\fp{tools/harvest_numbers.py} from \fp{benchmark/claims_r6/REPORT_R6_M3.json} (sha256 \code{\hn{rSixReportSha}\ldots},
+checked against the PIN in \fp{REPORT_R6_M3.md}); the last column is the cause in
+\fp{benchmark/claims_r6/REACH_BASELINE.json}. ``fresh r6'': a round-6 writer wrote the adapter; ``kept r5'': the
+round-5 adapter, unchanged.}
+\label{tab:r6reach}
+\end{table}
+
+\textbf{Soundness gate and rerun}\gP. Before any probe, the 13.5 set rerun inside the round-6 run gave
+\hn{rSixSoundItems} items and \hn{rSixSoundVerdictChanges} verdict changes. The probe was run twice: the first run's
+Python environment had been built on a different interpreter patch release from the recorded one, which a dated
+deviation entry records as found late (\fp{ENV_REBUILD_R6.md}), and the rerun on the corrected environment is the
+result of record. The two runs agree on all \hn{rSixRerunAgree} of \hn{rSixRerunN} claims in all
+\hn{rSixRerunFields} compared fields, and \hn{rSixRerunTracesFileOnly} of \hn{rSixRerunTraces} probe traces are equal
+apart from the adapter's path (\fp{RERUN_COMPARE_R6.md}).
+
+\subsection*{Found after the round~5 run (2026-12-08): a closed-list fill asserted a false order}
+
+When the docs name a scheme but state no order, round~5's resolver takes the order from a closed list of classical
+names. That fill never reads what the evidence says about the scheme. For \hn{fillChangedRepo} claim
+\#\hn{fillChangedNum} the scheme string is \code{RK4}, so the fill gave order \hn{fillOldOrder}. The docstring the
+writers cited calls these Jameson multistage schemes, meant for steady problems, and says they ``are not time
+accurate''. The order was our claim, and it was false. The claim was never reached, in round~5 or round~6, so no
+verdict rests on it; had it been reached, the probe would have reported a \vw{CANDIDATE} that was our error, not the
+code's. From round~7 on (\fp{benchmark/claims_r7/fill_r7.py}) the fill applies only when nothing in the claim's
+cited evidence contradicts it, under \hn{fillCriteria} criteria: (a) a different stated order, (b) a ``not time
+accurate'' phrase, (c) another list name of another order, (d) a family that reuses classical names, (e) an order
+that is not a number. Unreadable or missing evidence gives no fill. These criteria are a rule we chose. What is
+executed is the re-resolution: the committed round-5 writer outputs, resolved with each rule by the script that
+writes this paper, give this claim order \hn{fillNewOrder} under the new rule (criteria \hn{fillChangedCriteria}),
+and \hn{fillChanged} of \hn{fillRFiveFills} round-5 fills changes. An audit of every order set from a name in
+rounds 4 to 6 (\fp{benchmark/claims_r7/AUDIT_FILL_R7.md}) found \hn{fillAuditNameOrders}, \hn{fillAuditContradicted}
+of them contradicted by its evidence, and \hn{fillAuditReal} reported verdicts resting on one.
+
+\textbf{Next: round~7, preregistered, not run.} A dated entry of 2026-12-08 (\fp{benchmark/claims_r7/PREREG_R7.md}),
+written after rounds 5 and 6 and labelled as a rule made after seeing outcomes, adds two classifications applied
+before queueing. UNDER-SPECIFIED: the docs give only an open range and no example reachable by a committed
+link-chain check names the member, decided from that record alone. OUT OF DOMAIN, no injectable right-hand side:
+the step cannot take our $f$ without redefining package internals, and two writer sessions must each return that
+reason naming the same stage operator. Round~7 has no results yet. Its reports must give both denominators: the
+preregistered \hn{rSixClaims} claims and the count after the entry, with the moved claims listed by key.
+
+% =====================================================================================================
 \section{Limits}\label{sec:limits}
 
 \begin{itemize}
@@ -934,6 +1035,13 @@ applied (the report's \code{stop} list is empty), so the report was written with
 \item \textbf{Round~5 stage~B scored one repository.} Its verdicts cover \hn{rFiveScored} claims, all in
   \hn{rFiveScoredRepo}; \hn{rFiveNotReached} of \hn{rFiveInDomain} in-domain claims were not reached
   (Section~\ref{sec:r5b}).
+\item \textbf{The claim population of rounds 5 and 6 is small.} It is \hn{rSixClaims} claims from \hn{rSixRepos}
+  repositories; \hn{rSixTopRepoClaims} of \hn{rSixClaims} claims, and every reached one, are in
+  \hn{rSixReachedRepo} (Section~\ref{sec:r6}).
+\item \textbf{Round~6's gate passes on a convention.} Without the LSRK wrapper convention, M3p is \hn{rSixMThreePb}
+  of \hn{rSixClaims} claims and the gate fails (Section~\ref{sec:r6}).
+\item \textbf{Round~7's writers are blind, not independent.} Its two writer sessions per key do not see each other's
+  output, but they share one model family and one brief, so their errors can be correlated.
 \item \textbf{Grep recall was not measured.}
 \item \textbf{Guards are not blind to round~1.} They were designed after several repositories' extraction outputs
   were seen (s12). Round~2's blind loader is blind to round-2 records only.
