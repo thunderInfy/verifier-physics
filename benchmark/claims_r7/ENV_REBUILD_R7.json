@@ -1,0 +1,189 @@
+{
+ "all_identical": true,
+ "comparison": {
+  "entries": 276,
+  "extra": [],
+  "header": [],
+  "identical": true,
+  "missing": [],
+  "other_differs": [],
+  "rebuilt_entries": 276,
+  "same": 276,
+  "tree_differs": [],
+  "version_differs": []
+ },
+ "gate_comparison": [
+  {
+   "against": "probe rerun, fresh scratch RUN (archived as run_r6/)",
+   "differences": [],
+   "score_unchanged": true
+  }
+ ],
+ "gates": [
+  {
+   "at": "2026-12-08T23:28:57Z",
+   "differences": [],
+   "items": 195,
+   "label": "after the round 7 Trixi project (fresh scratch RUN)",
+   "ok": true,
+   "run_r6_py_sha256": "d3f3f5c310c0c114cba29e64a705e36518e763ebbac3631b0bc94c63858f3ef0",
+   "sha256": {
+    "gate_r6.json": "5d94002e9737dfbeb457bb17c15d39216b7136def799bc944c0d6c21b9176df7",
+    "gate_score.json": "39ca63da0b3a7139068944ee55a50d8b54613ed9ef91e2d17ebb0e2cd21744f6",
+    "jl_fixtures.jsonl": "9996757b43db5f0700bd736ad2b31b82cc94fee08d3a53d64c4f4edfc2827ce4",
+    "jl_mutants.jsonl": "a268da26c2ad58bd0d2d20e998d8c55b933586344283995e74a757ac85026461",
+    "py_fixtures.jsonl": "867e0c0d590b56103955e9d73b92be29594af54ec409a20f44d79ba91b01f205",
+    "py_moose.jsonl": "ee6ec781fe30ced0958121a33dad61b1c70cea1026fb3a043677d15cbff94ffa",
+    "py_pygimli.jsonl": "33da80757a4deded5ec212dfa2125827fc0c3173d3fc3a1424cd79d05900dccf"
+   },
+   "verdict_changes": 0
+  }
+ ],
+ "lockfile": "benchmark/stepmap/out/harvest_env/logs/trixi-framework__Trixi.jl.r7.Manifest.toml",
+ "lockfile_sha256": "90e28c78d2195cff8dc69880fcfa47abef54e171f47af7febe4083e68f8964c4",
+ "lockfile_vs_inputs": {
+  "entries": 276,
+  "round3_entries_kept_equal": 255
+ },
+ "merge": {
+  "added": [
+   "AMD",
+   "AbstractTrees",
+   "BenchmarkTools",
+   "Bzip2_jll",
+   "CodecBzip2",
+   "Convex",
+   "Distances",
+   "ECOS",
+   "ECOS_jll",
+   "FiniteDiff",
+   "JSON",
+   "LDLFactorizations",
+   "LineSearches",
+   "MathOptInterface",
+   "MutableArithmetics",
+   "NLSolversBase",
+   "NLsolve",
+   "Parsers",
+   "Profile",
+   "StructUtils",
+   "Test"
+  ],
+  "conflicts": [],
+  "form_only": [
+   {
+    "fields": [
+     "weakdeps"
+    ],
+    "name": "InverseFunctions"
+   }
+  ],
+  "header_differences": [],
+  "perk_env_entries": 276,
+  "round3_entries": 255,
+  "round3_only": [],
+  "shared": 255
+ },
+ "mtimes": {
+  "missing": [],
+  "modified": [
+   "/tmp/w0708/depot/packages/Adapt",
+   "/tmp/w0708/depot/packages/Crayons",
+   "/tmp/w0708/depot/packages/DataAPI",
+   "/tmp/w0708/depot/packages/DataValueInterfaces",
+   "/tmp/w0708/depot/packages/ExprTools",
+   "/tmp/w0708/depot/packages/FastClosures",
+   "/tmp/w0708/depot/packages/IteratorInterfaceExtensions",
+   "/tmp/w0708/depot/packages/JLLWrappers",
+   "/tmp/w0708/depot/packages/LaTeXStrings",
+   "/tmp/w0708/depot/packages/LoggingExtras",
+   "/tmp/w0708/depot/packages/OrderedCollections",
+   "/tmp/w0708/depot/packages/PrecompileTools",
+   "/tmp/w0708/depot/packages/Preferences",
+   "/tmp/w0708/depot/packages/PrettyTables",
+   "/tmp/w0708/depot/packages/Reexport",
+   "/tmp/w0708/depot/packages/StaticArrays",
+   "/tmp/w0708/depot/packages/StaticArraysCore",
+   "/tmp/w0708/depot/packages/StringManipulation",
+   "/tmp/w0708/depot/packages/TableTraits",
+   "/tmp/w0708/depot/packages/Tables",
+   "/tmp/w0708/depot/packages/TimerOutputs",
+   "/tmp/w0708/h3"
+  ],
+  "modified_dirs_same_listing": [
+   "/tmp/w0708/depot/packages/Adapt",
+   "/tmp/w0708/depot/packages/Crayons",
+   "/tmp/w0708/depot/packages/DataAPI",
+   "/tmp/w0708/depot/packages/DataValueInterfaces",
+   "/tmp/w0708/depot/packages/ExprTools",
+   "/tmp/w0708/depot/packages/FastClosures",
+   "/tmp/w0708/depot/packages/IteratorInterfaceExtensions",
+   "/tmp/w0708/depot/packages/JLLWrappers",
+   "/tmp/w0708/depot/packages/LaTeXStrings",
+   "/tmp/w0708/depot/packages/LoggingExtras",
+   "/tmp/w0708/depot/packages/OrderedCollections",
+   "/tmp/w0708/depot/packages/PrecompileTools",
+   "/tmp/w0708/depot/packages/Preferences",
+   "/tmp/w0708/depot/packages/PrettyTables",
+   "/tmp/w0708/depot/packages/Reexport",
+   "/tmp/w0708/depot/packages/StaticArrays",
+   "/tmp/w0708/depot/packages/StaticArraysCore",
+   "/tmp/w0708/depot/packages/StringManipulation",
+   "/tmp/w0708/depot/packages/TableTraits",
+   "/tmp/w0708/depot/packages/Tables",
+   "/tmp/w0708/depot/packages/TimerOutputs"
+  ],
+  "new_outside_r7": [],
+  "pre_existing": 90466
+ },
+ "notes": [
+  "Gate traces against run_r6/ (ENV_REBUILD_R6's last record) [checked by hand, 2026-12-08]: py_pygimli.jsonl, py_moose.jsonl and gate_score.json are byte-identical. jl_mutants.jsonl differs only in each record's 'file' field, the RUN directory: with that prefix replaced, both files hash to the same sha256. py_fixtures.jsonl and jl_fixtures.jsonl differ only in path strings (the RUN directory and the worktree the gate ran from); every record is equal after normalising those paths. gate_r6.json carries the time and the RUN path."
+ ],
+ "perk_env": "benchmark/claims_r7/spike_g1/perk_env.Manifest.toml",
+ "perk_env_sha256": "6d739753acce1c8c5482e79aa6cf246a120f170902630fb9b445c9c2153f3dd0",
+ "project": "/tmp/w0708/h3/r7/trixi-framework__Trixi.jl/jl",
+ "r6_last_gate": {
+  "at": "2026-12-08T17:21:22Z",
+  "label": "probe rerun, fresh scratch RUN (archived as run_r6/)",
+  "sha256": {
+   "gate_r6.json": "005b8cc784b341e57bd5c93420970ce0f4fdffc4a3f3b087e3aebab910ab05dd",
+   "gate_score.json": "39ca63da0b3a7139068944ee55a50d8b54613ed9ef91e2d17ebb0e2cd21744f6",
+   "jl_fixtures.jsonl": "d2583ddb60f0e5309f1eeda3696ea7e33e76b2fe8fd40750e1bf5dbd0505b8a5",
+   "jl_mutants.jsonl": "2826a8d202b427003adb5ee1635bd8e09482a1cbc999c0d1aa576314817e04d4",
+   "py_fixtures.jsonl": "1c3757284b267410e363e9b4c3ebd90c87c985653cff4050f2ccc17a9ce358ab",
+   "py_moose.jsonl": "ee6ec781fe30ced0958121a33dad61b1c70cea1026fb3a043677d15cbff94ffa",
+   "py_pygimli.jsonl": "33da80757a4deded5ec212dfa2125827fc0c3173d3fc3a1424cd79d05900dccf"
+  }
+ },
+ "round3_lockfile": "benchmark/stepmap/out/harvest_env/logs/trixi-framework__Trixi.jl.Manifest.toml",
+ "round3_lockfile_sha256": "edc683b6858927a13be658064b41a57fe74861b2a975cfe2d8af6df45fc101f9",
+ "versions": {
+  "Convex": "0.16.7",
+  "ECOS": "1.2.0",
+  "ECOS_jll": "200.0.801+0",
+  "NLsolve": "5.0.2",
+  "OpenBLAS_jll": "0.3.30+1",
+  "Trixi": "0.18.7-DEV",
+  "at": "2026-12-08T23:28:24Z",
+  "blas_config": "LBTConfig([ILP64] libopenblas64_.so)",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "cpu_threads": 4,
+  "depot_path": [
+   "/tmp/w0708/h3/r7/trixi-framework__Trixi.jl/depot",
+   "/tmp/w0708/depot"
+  ],
+  "extensions_loaded": [
+   "TrixiBaseMPIExt",
+   "TrixiConvexECOSExt",
+   "TrixiNLsolveExt"
+  ],
+  "julia": "1.13.4",
+  "libblastrampoline_jll": "5.15.0+0",
+  "manifest_sha256": "90e28c78d2195cff8dc69880fcfa47abef54e171f47af7febe4083e68f8964c4",
+  "project_hash": "59ca605197ae77169f4f2560c5f9d690ca80c633",
+  "project_hash_ok": true,
+  "using_ok": true,
+  "using_seconds": 8.4
+ },
+ "what": "round 7 G1: the Trixi.jl h3 project rebuilt from the committed round 3 lockfile plus the spike_g1/perk_env.Manifest.toml entries of Convex, ECOS, NLsolve and their dependencies (benchmark/claims_r7/rebuild_env_r7.sh), compared with the committed round 7 lockfile"
+}
