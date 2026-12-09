@@ -10,9 +10,20 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "benchmark" / "imex_s2"))
 
-import make_inputs as mi  # noqa: E402
+
+def _load(name: str, path: Path):
+    """benchmark/claims_r7/writer_rhs/ has a make_inputs.py too: load ours under its own module name."""
+    import importlib.util
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, path)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[name] = mod
+        spec.loader.exec_module(mod)
+    return sys.modules[name]
+
+
+mi = _load("imex_s2_make_inputs", ROOT / "benchmark" / "imex_s2" / "make_inputs.py")
 
 
 def R(expr, sym=None, fd=None, origin="literal"):

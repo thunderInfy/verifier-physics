@@ -312,7 +312,13 @@ def test_s_key_through_the_exact_field_path():
     """Case S end to end on stage 1's ARS222 (gamma = 1 - sqrt(2)/2, delta = 1 - 1/(2 gamma); stage 1 run 2: IMEX
     order 2 VERIFIED, order 3 REFUTED), written as harvest sympy forms and turned into Q(sqrt 2) coordinates by
     make_inputs; never read by (a) or (b)."""
-    import make_inputs as mi
+    import importlib.util
+    name = "imex_s2_make_inputs"           # not "make_inputs": benchmark/claims_r7/writer_rhs/ has one too
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, ROOT / "benchmark" / "imex_s2" / "make_inputs.py")
+        sys.modules[name] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sys.modules[name])
+    mi = sys.modules[name]
     g, d = "(1 - sqrt(2)/2)", "(1 - 1/(2*(1 - sqrt(2)/2)))"
 
     def S(sym):
