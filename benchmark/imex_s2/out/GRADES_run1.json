@@ -1,0 +1,2090 @@
+{
+ "predictions": "benchmark/prereg/20261209T141930Z-prereg-imex-s2-predictions.md",
+ "run": 1,
+ "inputs_sha256": "57964f690a16f4bc46073eae547babbbfc0f3805552b1eb77bc05361d018101a",
+ "main_sha": "372997cfd284144e24a5a0246f507f88d05dbdb5",
+ "notes": [],
+ "totals": {
+  "graded_keys": 59,
+  "claims": 59,
+  "keys_hit": "54 of 59",
+  "keys_hit_of_in_scope": "54 of 63",
+  "keys_hit_of_frozen": "54 of 89",
+  "keys_hit_by_repo": {
+   "CliMA/ClimaTimeSteppers.jl": "54 of 58",
+   "mberto79/XCALibre.jl": "0 of 1"
+  },
+  "predictions_hit": "110 of 115",
+  "predictions_by_kind": {
+   "case letter": "54 of 59",
+   "exact (R)": "20 of 20",
+   "exact (S rule of (b))": "32 of 32",
+   "reading (a) (D)": "4 of 4"
+  },
+  "b_conditional_hit": "0 of 0",
+  "b_conditional_by_repo": {},
+  "keys_a_refused_rational_function": [],
+  "keys_b_limit_field": [],
+  "keys_b_decided": [
+   "CliMA/ClimaTimeSteppers.jl#41",
+   "CliMA/ClimaTimeSteppers.jl#77"
+  ],
+  "keys_verdict_on_b_alone": [
+   "CliMA/ClimaTimeSteppers.jl#41",
+   "CliMA/ClimaTimeSteppers.jl#77"
+  ],
+  "short_literals_per_key": {},
+  "zero_literals_per_key": {},
+  "r_float_division_entries_written": 146,
+  "r_float_division_source_slashes": 141,
+  "no_prediction_places_per_key": {},
+  "no_prediction_places_total": 0,
+  "keys_with_findings": [
+   "CliMA/ClimaTimeSteppers.jl#18",
+   "CliMA/ClimaTimeSteppers.jl#73"
+  ],
+  "routes": {
+   "a:None": 6,
+   "a:exact": 20,
+   "exact": 32,
+   "none": 1
+  }
+ },
+ "keys": [
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#10",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS111",
+   "claim": "IMEX order 1",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.001 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#11",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS121",
+   "claim": "IMEX order 1",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.001 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#12",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS122",
+   "claim": "IMEX order 2",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.002 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#13",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS222",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#14",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS232",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#15",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS233",
+   "claim": "IMEX order 3",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#16",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS343",
+   "claim": "IMEX order 3",
+   "class": "D",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "D",
+     "graded": true,
+     "result": "MISS",
+     "why": "predicted case S, the source is case D (addendum (c)(4))"
+    },
+    {
+     "what": "reading (a) (D)",
+     "form": "unknown_no_square",
+     "cell": "UNKNOWN (no square system): n = 18 (A_I 6, A_E 6, b_E 3, b_I 3, ARS structure with zero first column of A_I) < m = 20 (every coloured tree of order <= 3 involves a decimal b entry); no rational witness expected",
+     "graded": true,
+     "result": "HIT",
+     "why": null,
+     "note": null
+    }
+   ],
+   "b": {
+    "what": "reading (b) (D), conditional",
+    "form": "none",
+    "cell": "no prediction",
+    "graded": false,
+    "result": null,
+    "why": null,
+    "conditional": true,
+    "verdict": "UNKNOWN",
+    "trust": "identify.py has no independent re-check module; its uniqueness claim rests on exact Sturm counts after a float screen proved (docstring) never to drop a candidate with a root in the box, and on tests against brute-force enumeration at small heights (impl notes (6))"
+   },
+   "result": "MISS",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "a: UNKNOWN, route None, n = 2, m = 18, recheck ok (no condition excluded over the box; no exact witness among 16 candidate points (all candidate points tried); fewer decimal entries (2) than conditions that involve them (18): no square system to certify (n = 2, n_in_conditions = 2, m = 18)) [0.022 s]",
+    "b: UNKNOWN (1 of 2 literal(s) not identified: a42 = 0.5529291480359398 (no admissible candidate)) [1.152 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#17",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS443",
+   "claim": "IMEX order 3",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.02 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#18",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARK2GKC",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [
+    "FINDING (report only, not a grade): the docstring of ARK2GKC(; paper_version = false) opens \"An IMEX ARK algorithm from [GKC2013] ... and 2nd order accuracy\", while the shipped default paper_version = false uses a32 = 1 / 2, not the paper's a32 = 1 / 2 + sqrt(2) / 3 (src/solvers/imex_tableaus.jl at the record commit, lines 870-881); the docstring's last sentences say the default uses other, \"more stable but less accurate\" coefficients. The table read here (addendum (c)(2)) is the default, not the cited paper's."
+   ],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#21",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "DBM453",
+   "claim": "IMEX order 3",
+   "class": "D",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "D",
+     "read": "D",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "reading (a) (D)",
+     "form": "none",
+     "cell": "no prediction: n >= m holds (about 34 entries), but whether an exact order-3 pair lies in the printed box depends on the printed digits' residuals against the box width, which the literature does not fix",
+     "graded": false,
+     "result": null,
+     "why": null,
+     "note": null
+    }
+   ],
+   "b": {
+    "what": "reading (b) (D), conditional",
+    "form": "none",
+    "cell": "no prediction (no closed form expected)",
+    "graded": false,
+    "result": null,
+    "why": null,
+    "conditional": true,
+    "verdict": "UNKNOWN",
+    "trust": "identify.py has no independent re-check module; its uniqueness claim rests on exact Sturm counts after a float screen proved (docstring) never to drop a candidate with a root in the box, and on tests against brute-force enumeration at small heights (impl notes (6))"
+   },
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "a: UNKNOWN, route None, n = 25, m = 20, recheck ok (no condition excluded over the box; coloured conditions dependent: Jacobian rank 13 < m = 20 at the printed values (numerical rank), no square regular system; no exact witness among 512 candidate points (bound MAX_WITNESS_POINTS = 512 reached); Newton did not converge in 12 steps (n = 25, n_in_conditions = 25, m = 20)) [2.918 s]",
+    "b: UNKNOWN (25 of 25 literal(s) not identified: A_E_2_1 = 0.10306208811591838 (no admissible candidate), A_E_3_1 = 0.94124866143519894 (no admissible candidate), A_E_3_2 = 1.6626399742527356 (no admissible candidate), A_E_4_1 = 1.3670975201437765 (no admissible candidate), A_E_4_2 = 1.3815852911016873 (no admissible candidate), A_E_4_3 = 1.2673234025619065 (no admissible candidate), A_E_5_1 = 0.81287582068772448 (no admissible candidate), A_E_5_2 = 0.81223739060505738 (no admissible candidate), A_E_5_3 = 0.90644429603699305 (no admissible candidate), A_E_5_4 = 0.094194134045674111 (no admissible candidate), b_E_1 = 0.87795339639076675 (no admissible candidate), b_E_2 = 0.72692641526151547 (no admissible candidate), b_E_3 = 0.7520413715737272 (no admissible candidate), b_E_4 = 0.22898029400415088 (no admissible candidate), γ = 0.32591194130117247 (no admissible candidate), A_I_2_1 = 0.2228498531852541 (no admissible candidate), A_I_3_1 = 0.46801347074080545 (no admissible candidate), A_I_3_2 = 0.86349284225716961 (no admissible candidate), A_I_4_1 = 0.46509906651927421 (no admissible candidate), A_I_4_2 = 0.81063103116959553 (no admissible candidate), A_I_4_3 = 0.61036726756832357 (no admissible candidate), A_I_5_1 = 0.87795339639076675 (no admissible candidate), A_I_5_2 = 0.72692641526151547 (no admissible candidate), A_I_5_3 = 0.7520413715737272 (no admissible candidate), A_I_5_4 = 0.22898029400415088 (no admissible candidate)) [15.824 s]",
+    "rank diagnostic (float, no verdict depends on it): rank 13 of m = 20; independent ['E', 'I', 'E[E]', 'E[I]', 'I[E]', 'E[E,E]', 'E[E,I]', 'E[E[E]]', 'E[E[I]]', 'E[I[E]]', 'E[I[I]]', 'I[E,E]', 'I[E[E]]']; dependent [{'condition': 'I[I]', 'on': {'E[E]': -1.0000000000000042, 'E[I]': 0.9999999999999978, 'I[E]': 1.0000000000000013}}, {'condition': 'E[I,I]', 'on': {'E[E,E]': -0.9999999999999988, 'E[E,I]': 1.9999999999999998}}, {'condition': 'I[E,I]', 'on': {'E[E,E]': -1.0000000000000002, 'E[E,I]': 0.9999999999999991, 'I[E,E]': 1.0000000000000024}}, {'condition': 'I[E[I]]', 'on': {'E[E[E]]': -0.9999999999999969, 'E[E[I]]': 1.000000000000001, 'I[E[E]]': 0.9999999999999978}}, {'condition': 'I[I,I]', 'on': {'E[E,E]': -1.9999999999999984, 'E[E,I]': 1.999999999999996, 'I[E,E]': 1.0000000000000038}}, {'condition': 'I[I[E]]', 'on': {'E[E]': -0.3238417108147868, 'I[E]': 0.3238417108147875, 'E[E,E]': -0.02008721659177668, 'E[E[E]]': -0.4670611086141358, 'E[I[E]]': 0.999999999999999, 'I[E,E]': 0.02008721659177624, 'I[E[E]]': 0.46706110861413597}}, {'condition': 'I[I[I]]', 'on': {'E[E]': -0.32384171081478524, 'I[E]': 0.32384171081478597, 'E[E,E]': -0.020087216591777313, 'E[E[E]]': -0.46706110861413425, 'E[I[I]]': 1.0000000000000007, 'I[E,E]': 0.020087216591777722, 'I[E[E]]': 0.4670611086141345}}]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#22",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "HOMMEM1",
+   "claim": "IMEX order 2",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.007 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#23",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG232a",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#24",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG232b",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#25",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG242a",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#26",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG242b",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#27",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG243a",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#28",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG252a",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#29",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG252b",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#30",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG253a",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#31",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG253b",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#32",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG254a",
+   "claim": "IMEX order 2",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.008 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#33",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG254b",
+   "claim": "IMEX order 2",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.009 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#34",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG254c",
+   "claim": "IMEX order 2",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.023 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#35",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG342a",
+   "claim": "IMEX order 3",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#36",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG343a",
+   "claim": "IMEX order 3",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.017 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#37",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "SSP222",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#38",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "SSP322",
+   "claim": "IMEX order 2",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.004 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#39",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "SSP332",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "S",
+     "graded": true,
+     "result": "MISS",
+     "why": "predicted case R, the source is case S (addendum (c)(4))"
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "MISS",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#41",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "SSP433",
+   "claim": "IMEX order 3",
+   "class": "D",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "D",
+     "read": "D",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "reading (a) (D)",
+     "form": "unknown_no_square",
+     "cell": "UNKNOWN (no square system): with rational entries exact, n = 9 (A_I) < m = 12 (order <= 3 coloured trees with an I-coloured non-root node); with every entry decimal, n = 18 < m = 20; no rational witness expected",
+     "graded": true,
+     "result": "HIT",
+     "why": null,
+     "note": null
+    }
+   ],
+   "b": {
+    "what": "reading (b) (D), conditional",
+    "form": "none",
+    "cell": "no prediction (no closed form for alpha, beta, eta in the source)",
+    "graded": false,
+    "result": null,
+    "why": null,
+    "conditional": true,
+    "verdict": "VERIFIED",
+    "trust": "identify.py has no independent re-check module; its uniqueness claim rests on exact Sturm counts after a float screen proved (docstring) never to drop a candidate with a root in the box, and on tests against brute-force enumeration at small heights (impl notes (6))"
+   },
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "a: UNKNOWN, route None, n = 3, m = 4, recheck ok (no condition excluded over the box; no exact witness among 64 candidate points (all candidate points tried); fewer decimal entries (3) than conditions that involve them (4): no square system to certify (n = 3, n_in_conditions = 3, m = 4)) [0.014 s]",
+    "b: VERIFIED [0.962 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#47",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS111",
+   "claim": "IMEX order 1",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.001 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#48",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS121",
+   "claim": "IMEX order 1",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.001 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#49",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS122",
+   "claim": "IMEX order 2",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.003 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#50",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS233",
+   "claim": "IMEX order 3",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#51",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS232",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#52",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS222",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#53",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS343",
+   "claim": "IMEX order 3",
+   "class": "D",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "D",
+     "graded": true,
+     "result": "MISS",
+     "why": "predicted case S, the source is case D (addendum (c)(4))"
+    },
+    {
+     "what": "reading (a) (D)",
+     "form": "unknown_no_square",
+     "cell": "UNKNOWN (no square system): n = 18 (A_I 6, A_E 6, b_E 3, b_I 3, ARS structure with zero first column of A_I) < m = 20 (every coloured tree of order <= 3 involves a decimal b entry); no rational witness expected",
+     "graded": true,
+     "result": "HIT",
+     "why": null,
+     "note": null
+    }
+   ],
+   "b": {
+    "what": "reading (b) (D), conditional",
+    "form": "none",
+    "cell": "no prediction",
+    "graded": false,
+    "result": null,
+    "why": null,
+    "conditional": true,
+    "verdict": "UNKNOWN",
+    "trust": "identify.py has no independent re-check module; its uniqueness claim rests on exact Sturm counts after a float screen proved (docstring) never to drop a candidate with a root in the box, and on tests against brute-force enumeration at small heights (impl notes (6))"
+   },
+   "result": "MISS",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "a: UNKNOWN, route None, n = 2, m = 18, recheck ok (no condition excluded over the box; no exact witness among 16 candidate points (all candidate points tried); fewer decimal entries (2) than conditions that involve them (18): no square system to certify (n = 2, n_in_conditions = 2, m = 18)) [0.023 s]",
+    "b: UNKNOWN (1 of 2 literal(s) not identified: a42 = 0.5529291480359398 (no admissible candidate)) [1.131 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#54",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARS443",
+   "claim": "IMEX order 3",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.018 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#55",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG232a",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#56",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG232b",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#57",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG242a",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#58",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG242b",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#59",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG243a",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#60",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG252a",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#61",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG252b",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#62",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG253a",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#63",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG253b",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#64",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG254a",
+   "claim": "IMEX order 2",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.007 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#65",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG254b",
+   "claim": "IMEX order 2",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.007 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#66",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG254c",
+   "claim": "IMEX order 2",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.007 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#67",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG342a",
+   "claim": "IMEX order 3",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#68",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "IMKG343a",
+   "claim": "IMEX order 3",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.017 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#69",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "DBM453",
+   "claim": "IMEX order 3",
+   "class": "D",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "D",
+     "read": "D",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "reading (a) (D)",
+     "form": "none",
+     "cell": "no prediction: n >= m holds (about 34 entries), but whether an exact order-3 pair lies in the printed box depends on the printed digits' residuals against the box width, which the literature does not fix",
+     "graded": false,
+     "result": null,
+     "why": null,
+     "note": null
+    }
+   ],
+   "b": {
+    "what": "reading (b) (D), conditional",
+    "form": "none",
+    "cell": "no prediction (no closed form expected)",
+    "graded": false,
+    "result": null,
+    "why": null,
+    "conditional": true,
+    "verdict": "UNKNOWN",
+    "trust": "identify.py has no independent re-check module; its uniqueness claim rests on exact Sturm counts after a float screen proved (docstring) never to drop a candidate with a root in the box, and on tests against brute-force enumeration at small heights (impl notes (6))"
+   },
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "a: UNKNOWN, route None, n = 25, m = 20, recheck ok (no condition excluded over the box; coloured conditions dependent: Jacobian rank 13 < m = 20 at the printed values (numerical rank), no square regular system; no exact witness among 512 candidate points (bound MAX_WITNESS_POINTS = 512 reached); Newton did not converge in 12 steps (n = 25, n_in_conditions = 25, m = 20)) [2.904 s]",
+    "b: UNKNOWN (25 of 25 literal(s) not identified: A_E_2_1 = 0.10306208811591838 (no admissible candidate), A_E_3_1 = 0.94124866143519894 (no admissible candidate), A_E_3_2 = 1.6626399742527356 (no admissible candidate), A_E_4_1 = 1.3670975201437765 (no admissible candidate), A_E_4_2 = 1.3815852911016873 (no admissible candidate), A_E_4_3 = 1.2673234025619065 (no admissible candidate), A_E_5_1 = 0.81287582068772448 (no admissible candidate), A_E_5_2 = 0.81223739060505738 (no admissible candidate), A_E_5_3 = 0.90644429603699305 (no admissible candidate), A_E_5_4 = 0.094194134045674111 (no admissible candidate), b_E_1 = 0.87795339639076675 (no admissible candidate), b_E_2 = 0.72692641526151547 (no admissible candidate), b_E_3 = 0.7520413715737272 (no admissible candidate), b_E_4 = 0.22898029400415088 (no admissible candidate), γ = 0.32591194130117247 (no admissible candidate), A_I_2_1 = 0.2228498531852541 (no admissible candidate), A_I_3_1 = 0.46801347074080545 (no admissible candidate), A_I_3_2 = 0.86349284225716961 (no admissible candidate), A_I_4_1 = 0.46509906651927421 (no admissible candidate), A_I_4_2 = 0.81063103116959553 (no admissible candidate), A_I_4_3 = 0.61036726756832357 (no admissible candidate), A_I_5_1 = 0.87795339639076675 (no admissible candidate), A_I_5_2 = 0.72692641526151547 (no admissible candidate), A_I_5_3 = 0.7520413715737272 (no admissible candidate), A_I_5_4 = 0.22898029400415088 (no admissible candidate)) [15.09 s]",
+    "rank diagnostic (float, no verdict depends on it): rank 13 of m = 20; independent ['E', 'I', 'E[E]', 'E[I]', 'I[E]', 'E[E,E]', 'E[E,I]', 'E[E[E]]', 'E[E[I]]', 'E[I[E]]', 'E[I[I]]', 'I[E,E]', 'I[E[E]]']; dependent [{'condition': 'I[I]', 'on': {'E[E]': -1.0000000000000042, 'E[I]': 0.9999999999999978, 'I[E]': 1.0000000000000013}}, {'condition': 'E[I,I]', 'on': {'E[E,E]': -0.9999999999999988, 'E[E,I]': 1.9999999999999998}}, {'condition': 'I[E,I]', 'on': {'E[E,E]': -1.0000000000000002, 'E[E,I]': 0.9999999999999991, 'I[E,E]': 1.0000000000000024}}, {'condition': 'I[E[I]]', 'on': {'E[E[E]]': -0.9999999999999969, 'E[E[I]]': 1.000000000000001, 'I[E[E]]': 0.9999999999999978}}, {'condition': 'I[I,I]', 'on': {'E[E,E]': -1.9999999999999984, 'E[E,I]': 1.999999999999996, 'I[E,E]': 1.0000000000000038}}, {'condition': 'I[I[E]]', 'on': {'E[E]': -0.3238417108147868, 'I[E]': 0.3238417108147875, 'E[E,E]': -0.02008721659177668, 'E[E[E]]': -0.4670611086141358, 'E[I[E]]': 0.999999999999999, 'I[E,E]': 0.02008721659177624, 'I[E[E]]': 0.46706110861413597}}, {'condition': 'I[I[I]]', 'on': {'E[E]': -0.32384171081478524, 'I[E]': 0.32384171081478597, 'E[E,E]': -0.020087216591777313, 'E[E[E]]': -0.46706110861413425, 'E[I[I]]': 1.0000000000000007, 'I[E,E]': 0.020087216591777722, 'I[E[E]]': 0.4670611086141345}}]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#70",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "HOMMEM1",
+   "claim": "IMEX order 2",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.007 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#73",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "ARK2GKC",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [
+    "FINDING (report only, not a grade): the docstring of ARK2GKC(; paper_version = false) opens \"An IMEX ARK algorithm from [GKC2013] ... and 2nd order accuracy\", while the shipped default paper_version = false uses a32 = 1 / 2, not the paper's a32 = 1 / 2 + sqrt(2) / 3 (src/solvers/imex_tableaus.jl at the record commit, lines 870-881); the docstring's last sentences say the default uses other, \"more stable but less accurate\" coefficients. The table read here (addendum (c)(2)) is the default, not the cited paper's."
+   ],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#74",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "SSP222",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "S",
+     "read": "S",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#75",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "SSP322",
+   "claim": "IMEX order 2",
+   "class": "R",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "R",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "exact (R)",
+     "form": "VERIFIED",
+     "cell": "VERIFIED (exact)",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED",
+    "a: VERIFIED, route exact, n = 0, m = 0, recheck ok [0.004 s]"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#76",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "SSP332",
+   "claim": "IMEX order 2",
+   "class": "S",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "S",
+     "graded": true,
+     "result": "MISS",
+     "why": "predicted case R, the source is case S (addendum (c)(4))"
+    },
+    {
+     "what": "exact (S rule of (b))",
+     "form": "S_VERIFIED",
+     "cell": "symbolic case S read exactly: VERIFIED (predictions (b))",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    }
+   ],
+   "b": null,
+   "result": "MISS",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "exact: VERIFIED"
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#77",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "scheme": "SSP433",
+   "claim": "IMEX order 3",
+   "class": "D",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "D",
+     "read": "D",
+     "graded": true,
+     "result": "HIT",
+     "why": null
+    },
+    {
+     "what": "reading (a) (D)",
+     "form": "unknown_no_square",
+     "cell": "UNKNOWN (no square system): with rational entries exact, n = 9 (A_I) < m = 12 (order <= 3 coloured trees with an I-coloured non-root node); with every entry decimal, n = 18 < m = 20; no rational witness expected",
+     "graded": true,
+     "result": "HIT",
+     "why": null,
+     "note": null
+    }
+   ],
+   "b": {
+    "what": "reading (b) (D), conditional",
+    "form": "none",
+    "cell": "no prediction (no closed form for alpha, beta, eta in the source)",
+    "graded": false,
+    "result": null,
+    "why": null,
+    "conditional": true,
+    "verdict": "VERIFIED",
+    "trust": "identify.py has no independent re-check module; its uniqueness claim rests on exact Sturm counts after a float screen proved (docstring) never to drop a candidate with a root in the box, and on tests against brute-force enumeration at small heights (impl notes (6))"
+   },
+   "result": "HIT",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": [
+    "a: UNKNOWN, route None, n = 3, m = 4, recheck ok (no condition excluded over the box; no exact witness among 64 candidate points (all candidate points tried); fewer decimal entries (3) than conditions that involve them (4): no square system to certify (n = 3, n_in_conditions = 3, m = 4)) [0.013 s]",
+    "b: VERIFIED [0.241 s]"
+   ]
+  },
+  {
+   "key": "mberto79/XCALibre.jl#0",
+   "repo": "mberto79/XCALibre.jl",
+   "scheme": "Euler",
+   "claim": "order 1",
+   "class": "X",
+   "predictions": [
+    {
+     "what": "case letter",
+     "predicted": "R",
+     "read": "X",
+     "graded": true,
+     "result": "MISS",
+     "why": "predicted case R, the source is case X (addendum (c)(4))"
+    }
+   ],
+   "b": null,
+   "result": "MISS",
+   "b_result": null,
+   "no_prediction_places": 0,
+   "findings": [],
+   "extras": []
+  }
+ ]
+}
