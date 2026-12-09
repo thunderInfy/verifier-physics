@@ -187,10 +187,11 @@ def from_built(built: Path, k: dict, arch: dict) -> tuple[str, dict, bytes]:
     return arch["tree_sha256"], {p[len("src/"):]: b for p, b in got.items() if p.startswith("src/")}, got[DOCS_REL]
 
 
-def write_key(out: Path, k: dict, clones: str | None, src_cache: dict, built: Path | None = None) -> dict:
+def write_key(out: Path, k: dict, clones: str | None, src_cache: dict, built: Path | None = None,
+              traceback: str | None = None) -> dict:
     """One folder, written as queue_r6.write_inputs writes a round 6 folder, plus MEMBER.txt and the docs file; the
     MANIFEST.json is rewritten last with them listed. Sources: the clone (clones), or an earlier build (built,
-    `from_built`)."""
+    `from_built`). traceback: a rewrite folder (TRACEBACK.txt added, as round 6's rewrite folders)."""
     MK = mk()
     arch = MK.archives()[k["repo"]]
     if built is not None:
@@ -210,7 +211,8 @@ def write_key(out: Path, k: dict, clones: str | None, src_cache: dict, built: Pa
     rec_commit = member_field(member_text, "record commit (Trixi.jl, population_archives.json)")
     if rec_commit != arch["commit"]:
         raise SystemExit(f"MEMBER.txt record commit {rec_commit} != population_archives.json {arch['commit']}")
-    man = MK.write_folder(out, k["repo"], arch["commit"], h, files, k["function"], MK.template_languages(files))
+    man = MK.write_folder(out, k["repo"], arch["commit"], h, files, k["function"], MK.template_languages(files),
+                          traceback=traceback)
     extra = {"SCHEME.txt": (NULL_SCHEME if k["scheme"] is None else k["scheme"]).encode("utf-8"),
              "MEMBER.txt": member_extract(member_text), DOCS_REL: docs}
     for rel, data in extra.items():
