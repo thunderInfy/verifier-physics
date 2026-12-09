@@ -1,7 +1,8 @@
 # anuga COMPUTED-TRANSCRIBED groundwork (round 7)
 
 Status, 2026-12-09: **groundwork, then phase A (transcriptions, mutation control, coverage, probed inputs; see
-"Phase A" below); no scoring.** The groundwork sections below describe the state before phase A. PREREG_R7.md (entry
+"Phase A" below), then phase B (see "Phase B" at the end): no claim graded; the exact-type run stops at `_update`'s
+`x == 0` and needs a ruling.** The groundwork sections below describe the state before phase A. PREREG_R7.md (entry
 "2026-12-08 Round 7: two evidence grades for compiled code", item 3) puts the anuga generic RK2/RK3 claims
 (anuga_core #3, #11, #4, #12) after G1 in our review order. So this directory holds only the parts whose result
 cannot depend on any claim's outcome: the provenance check, the helper list and coverage tooling, and the
@@ -20,6 +21,8 @@ mutation-control harness. Basis for the route: `../SCOPE_COMPILED_R7.md` section
 | phase A: transcriptions | `transcriptions_r7.py` | 1(i), 1(v) |
 | phase A: bitwise, mutants, coverage, probed inputs | `phase_a_r7.py` -> `PHASE_A_R7.{md,json}` | 1(i), 1(ii), 1(v) |
 | phase A tests | `tests/test_anuga_ct_r7_phase_a.py` | all |
+| phase B: equivalence, shadow trace, replay, exact types, grades | `phase_b_r7.py` -> `REPORT_ANUGA_CT_R7.{md,json}` | 1(i), 1(iv), 1(v); rulings entry |
+| phase B tests | `tests/test_anuga_ct_r7_phase_b.py` | all |
 
 Each generator has `--check` (the MD is the render of the committed JSON; with the scratch inputs given, a fresh
 build equals the JSON). CI has no scratch area, so there only the render/trace-consistency checks run.
@@ -148,7 +151,9 @@ not rebuilt.
 
 ## r7 limits
 
-- anuga_core#3 and anuga_core#4: domain **defaulted (ambiguous)**. Their scheme names come only from the DE1/DE2
+- anuga_core#3 and anuga_core#4: **ruled Generic_Domain** by the 2026-12-09 rulings entry (PREREG_R7.md:182; settled
+  by PREREG_R7.md:66), graded statement narrowed to the generic RK2/RK3 table, the DE1/DE2 path NOT REACHED on every
+  row. Before the ruling (phase A) their domain was **defaulted (ambiguous)**, as follows. Their scheme names come only from the DE1/DE2
   sections of flow_algorithms.rst (shallow water), while their function and tableau come from the Generic_Domain
   docstring. The round 5 resolution says Generic_Domain but calls that choice not forced. The stricter reading (the
   shallow-water Domain) cannot be carried out as the brief describes. On that Domain the rk2/rk3 step calls none of
@@ -182,3 +187,42 @@ helper coverage 0.3 s, each probed step's trace + record + gcov ~3 s).
 
 Wall times on this VM: wheel download ~10 s; wheel check ~2 s; venv + install 2 s; each trace ~3 s; helpers build
 (compile + gcov) < 1 s; mutation demo < 1 s.
+
+## Phase B (2026-12-09): rulings entry, equivalence, shadow trace, replay, exact types (`REPORT_ANUGA_CT_R7.md`)
+
+Order: the rulings entry was appended to PREREG_R7.md and committed alone ("R7 anuga: rulings entry ..."), then
+DOMAINS_R7 was updated (#3/#4 Generic_Domain), then `phase_b_r7.py` was committed and the runs were made from that
+commit (clean tree; the report names it by subject and checks with `git merge-base --is-ancestor` that the phase A
+commit and the rulings-entry commit are its ancestors). The probed inputs are phase A's, unchanged.
+
+- **Equivalence (rulings entry 2 (a)).** `_update` and its survivor (`err = -1 -> -2`, quantity_openmp.c:639) run
+  through the same entry wrapper (`entry_update`, a mirror of pyx:76-86) on all 5 helper sets: identical array bits
+  and identical exceptions (none on U1, U2, U5; `AssertionError` with the pyx:86 message on U3, U4, where 638 is
+  taken); the shipped entry gives the same on every set. EQUIVALENT-AT-INTERFACE, relative to
+  `quantity_openmp_ext.update` only. **2 (b):** killed on the state arithmetic: sign (transcription lines 6, 7),
+  index (lines 6, 7, 11), coefficient (line 7). `_update` is not void.
+- **Shadow trace** at the probed inputs (doubles, every compiled callable of the 11 anuga `*_ext` modules wrapped,
+  every anuga Python line followed): the state is written only by `backup_centroid_values`, `update`,
+  `saxpy_centroid_values` and (rk3) generic_domain.py:2415; `explicit_update` only by our right-hand side; the other
+  writes are vertex/edge values (quantity.py:2412-2413). No STOP. The stepped state hashes equal phase A's.
+- **Replay (1 (iv))** of the whole trace with the transcriptions: bit for bit after every event and every stage (rk2:
+  backup, stage 1, stage 2, combine; rk3: backup, stage 1, stage 2, combine 1/4-3/4, stage 3, combine 2,1 and `/ 3`)
+  and at the end of evolve.
+- **Exact types.** (a) ExactNum state at the probed inputs through the shipped orchestration with the entries
+  replaced by the transcriptions; generic_domain.py:2415 ran as shipped numpy on the exact object arrays. It runs
+  through; the 631/638 decisions equal the doubles run's. (b) The reused probe (`recognise.collect` + `analyse`,
+  unchanged) stops at the first `_update` call: `x == 0` (631) on a LinearForm is a data-dependent branch for it
+  (REJECTED), and the else arm `0 / x` would be a division by a form. **No coefficient table, no grade** for #3,
+  #4, #11, #12. The report lists two candidate rulings; neither was run.
+- Reused-probe quirk: its raise site is null in this venv (its skip list includes the venv's `lib/python3.12/`,
+  which holds site-packages); the report locates the stop from the traceback.
+
+Reproduce (scratch for phase B only: `/tmp/w0708/r7_anuga/phase_b/`):
+
+```
+uv run -q --no-project --python venv/bin/python python -I phase_b_r7.py run --scratch phase_b   # from the clean run commit
+uv run python phase_b_r7.py --check          # render, consistency, ancestry (add --no-git without history)
+uv run -q --no-project --python venv/bin/python python -I phase_b_r7.py run --dev --scratch DIR  # fresh run, scratch only
+```
+
+Wall time: the whole `run` ~9.5 s (equivalence 0.1 s; each shadow ~1.7 s; replay < 0.01 s; each exact run ~1.5 s).

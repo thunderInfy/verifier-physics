@@ -1,0 +1,1583 @@
+{
+ "ancestry_at_generation": {
+  "phase_a": true,
+  "run_from": "found",
+  "step0": true
+ },
+ "builder_sha256": "6ca4f6b35fd36308b709d8b0fd65070695c6f7fce150289703903a9cb47adcb8",
+ "cited_kills_2b": {
+  "coefficient": [
+   {
+    "change": "line 7: 1 -> 2",
+    "row": 10,
+    "site": 0,
+    "why": "centroid_values[0]: 0x1.999999999999ap-4 vs 0x1.999999999999ap-5"
+   }
+  ],
+  "index": [
+   {
+    "change": "line 6: centroid_values[k] -> centroid_values[k - 1] (store)",
+    "row": 5,
+    "site": 3,
+    "why": "centroid_values[0]: 0x1.999999999999ap-4 vs -0x1.47ae147ae147cp-6"
+   },
+   {
+    "change": "line 6: explicit_update[k] -> explicit_update[k - 1] (load)",
+    "row": 6,
+    "site": 4,
+    "why": "centroid_values[0]: 0x1.999999999999ap-4 vs -0x1.4dc9380000000p+29"
+   },
+   {
+    "change": "line 7: semi_implicit_update[k] -> semi_implicit_update[k - 1] (load)",
+    "row": 7,
+    "site": 5,
+    "why": "centroid_values[0]: 0x1.17d05f417d060p-1 vs 0x1.2576a2576a258p-1"
+   },
+   {
+    "change": "line 11: centroid_values[k] -> centroid_values[k - 1] (store)",
+    "row": 8,
+    "site": 6,
+    "why": "centroid_values[0]: 0x1.17d05f417d060p-1 vs 0x1.3483483483484p-1"
+   }
+  ],
+  "sign": [
+   {
+    "change": "line 6: centroid_values[k] += timestep * explicit_update[k] -> centroid_values[k] -= timestep * explicit_update[k]",
+    "row": 0,
+    "site": 0,
+    "why": "centroid_values[0]: 0x1.999999999999ap-4 vs -0x1.999999999999ap-4"
+   },
+   {
+    "change": "line 7: 1 - timestep * semi_implicit_update[k] -> 1 + timestep * semi_implicit_update[k]",
+    "row": 1,
+    "site": 1,
+    "why": "centroid_values[0]: 0x1.17d05f417d060p-1 vs 0x1.45306eb3e4530p-1"
+   }
+  ]
+ },
+ "commits": {
+  "phase_a_subject": "R7 anuga CT phase A: transcriptions, bitwise check vs the shipped entries, mutation control, coverage, probed inputs",
+  "run_from_subject": "R7 anuga CT phase B: phase_b_r7.py (equivalence by execution, shadow trace, replay, exact-type runs, grades), the commit the phase B runs are made from",
+  "step0_subject": "R7 anuga: rulings entry (domain of #3/#4 = Generic_Domain, EQUIVALENT-AT-INTERFACE by execution, erratum), before any phase B run"
+ },
+ "environment": {
+  "anuga": "4.2.0",
+  "numpy": "2.5.5",
+  "omp_num_threads": null,
+  "python": "3.12.3"
+ },
+ "equivalence": {
+  "entry_wrapper": "phase_b_r7.entry_update (mirrors quantity_openmp_ext.pyx:76-86)",
+  "identical_on_all_sets": true,
+  "mutant": {
+   "c_line": "quantity_openmp.c:639 (err = -1 -> err = -2)",
+   "change": "line 9: 1 -> 2",
+   "helper": "_update",
+   "kind": "coefficient"
+  },
+  "rows": [
+   {
+    "line_638_true_arm": false,
+    "mutant": {
+     "exception": null,
+     "sha256": {
+      "centroid_values": "d9267fd795f850ef2ebab12df7d53d7bf3af85cfabe06c4720403cebee2d9ac6",
+      "explicit_update": "c868ca4305891b8f80a5f0e8d1e533044b6cd3ecc7a5c363e6d73ce82cf2d334",
+      "semi_implicit_update": "2c34ce1df23b838c5abf2a7f6437cca3d3067ed509ff25f11df6b11b582b51eb"
+     }
+    },
+    "mutant_equals_original": true,
+    "original": {
+     "exception": null,
+     "sha256": {
+      "centroid_values": "d9267fd795f850ef2ebab12df7d53d7bf3af85cfabe06c4720403cebee2d9ac6",
+      "explicit_update": "c868ca4305891b8f80a5f0e8d1e533044b6cd3ecc7a5c363e6d73ce82cf2d334",
+      "semi_implicit_update": "2c34ce1df23b838c5abf2a7f6437cca3d3067ed509ff25f11df6b11b582b51eb"
+     }
+    },
+    "set": "U1 generic path (semi_implicit_update = 0)",
+    "shipped": {
+     "exception": null,
+     "sha256": {
+      "centroid_values": "d9267fd795f850ef2ebab12df7d53d7bf3af85cfabe06c4720403cebee2d9ac6",
+      "explicit_update": "c868ca4305891b8f80a5f0e8d1e533044b6cd3ecc7a5c363e6d73ce82cf2d334",
+      "semi_implicit_update": "2c34ce1df23b838c5abf2a7f6437cca3d3067ed509ff25f11df6b11b582b51eb"
+     }
+    },
+    "shipped_equals_original": true
+   },
+   {
+    "line_638_true_arm": false,
+    "mutant": {
+     "exception": null,
+     "sha256": {
+      "centroid_values": "1daac3799685f8559d7d64ac1a8848d4320524a7192e7e3bb34c3980f8ca245f",
+      "explicit_update": "49beca54a1695ec6cadf9721d7455981d915c97d7f5d36e4a839f860bb05146c",
+      "semi_implicit_update": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+     }
+    },
+    "mutant_equals_original": true,
+    "original": {
+     "exception": null,
+     "sha256": {
+      "centroid_values": "1daac3799685f8559d7d64ac1a8848d4320524a7192e7e3bb34c3980f8ca245f",
+      "explicit_update": "49beca54a1695ec6cadf9721d7455981d915c97d7f5d36e4a839f860bb05146c",
+      "semi_implicit_update": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+     }
+    },
+    "set": "U2 semi-implicit, all denominators > 0",
+    "shipped": {
+     "exception": null,
+     "sha256": {
+      "centroid_values": "1daac3799685f8559d7d64ac1a8848d4320524a7192e7e3bb34c3980f8ca245f",
+      "explicit_update": "49beca54a1695ec6cadf9721d7455981d915c97d7f5d36e4a839f860bb05146c",
+      "semi_implicit_update": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+     }
+    },
+    "shipped_equals_original": true
+   },
+   {
+    "line_638_true_arm": true,
+    "mutant": {
+     "exception": {
+      "message": "update: division by zero in semi implicit update - call Stephen :)",
+      "type": "AssertionError"
+     },
+     "sha256": {
+      "centroid_values": "a631ff2020514a618c51603248b1afbecb65078adeed625ee892f5fec875eede",
+      "explicit_update": "538d5a758011f8c8236d0fd972b83aae833c9cace13fc185de36736ac64c3e3c",
+      "semi_implicit_update": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+     }
+    },
+    "mutant_equals_original": true,
+    "original": {
+     "exception": {
+      "message": "update: division by zero in semi implicit update - call Stephen :)",
+      "type": "AssertionError"
+     },
+     "sha256": {
+      "centroid_values": "a631ff2020514a618c51603248b1afbecb65078adeed625ee892f5fec875eede",
+      "explicit_update": "538d5a758011f8c8236d0fd972b83aae833c9cace13fc185de36736ac64c3e3c",
+      "semi_implicit_update": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+     }
+    },
+    "set": "U3 helper only: 638 both arms (denominator 0, < 0, > 0)",
+    "shipped": {
+     "exception": {
+      "message": "update: division by zero in semi implicit update - call Stephen :)",
+      "type": "AssertionError"
+     },
+     "sha256": {
+      "centroid_values": "a631ff2020514a618c51603248b1afbecb65078adeed625ee892f5fec875eede",
+      "explicit_update": "538d5a758011f8c8236d0fd972b83aae833c9cace13fc185de36736ac64c3e3c",
+      "semi_implicit_update": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+     }
+    },
+    "shipped_equals_original": true
+   },
+   {
+    "line_638_true_arm": true,
+    "mutant": {
+     "exception": {
+      "message": "update: division by zero in semi implicit update - call Stephen :)",
+      "type": "AssertionError"
+     },
+     "sha256": {
+      "centroid_values": "acaa00ddf0fe864cc03f6db709b3908e79d7df44a33b24d5c5ac2b3b9a23c06f",
+      "explicit_update": "e57fc868181e61c688bc0836943b78e1a5ca04703e4f146e855319fdf19522c1",
+      "semi_implicit_update": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+     }
+    },
+    "mutant_equals_original": true,
+    "original": {
+     "exception": {
+      "message": "update: division by zero in semi implicit update - call Stephen :)",
+      "type": "AssertionError"
+     },
+     "sha256": {
+      "centroid_values": "acaa00ddf0fe864cc03f6db709b3908e79d7df44a33b24d5c5ac2b3b9a23c06f",
+      "explicit_update": "e57fc868181e61c688bc0836943b78e1a5ca04703e4f146e855319fdf19522c1",
+      "semi_implicit_update": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+     }
+    },
+    "set": "U4 helper only: x == 0 (+0.0, -0.0) with nonzero semi_implicit_update; 638 true arm last",
+    "shipped": {
+     "exception": {
+      "message": "update: division by zero in semi implicit update - call Stephen :)",
+      "type": "AssertionError"
+     },
+     "sha256": {
+      "centroid_values": "acaa00ddf0fe864cc03f6db709b3908e79d7df44a33b24d5c5ac2b3b9a23c06f",
+      "explicit_update": "e57fc868181e61c688bc0836943b78e1a5ca04703e4f146e855319fdf19522c1",
+      "semi_implicit_update": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+     }
+    },
+    "shipped_equals_original": true
+   },
+   {
+    "line_638_true_arm": false,
+    "mutant": {
+     "exception": null,
+     "sha256": {
+      "centroid_values": "c4502e59d4a4d16048be8c973c021a3d016b5f75c7d8860cb3c81778b88016af",
+      "explicit_update": "467833debef06c9ba6576f63c2bb4a5a52a12ed5d150c793ae368ce541a3f058",
+      "semi_implicit_update": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+     }
+    },
+    "mutant_equals_original": true,
+    "original": {
+     "exception": null,
+     "sha256": {
+      "centroid_values": "c4502e59d4a4d16048be8c973c021a3d016b5f75c7d8860cb3c81778b88016af",
+      "explicit_update": "467833debef06c9ba6576f63c2bb4a5a52a12ed5d150c793ae368ce541a3f058",
+      "semi_implicit_update": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+     }
+    },
+    "set": "U5 one element",
+    "shipped": {
+     "exception": null,
+     "sha256": {
+      "centroid_values": "c4502e59d4a4d16048be8c973c021a3d016b5f75c7d8860cb3c81778b88016af",
+      "explicit_update": "467833debef06c9ba6576f63c2bb4a5a52a12ed5d150c793ae368ce541a3f058",
+      "semi_implicit_update": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+     }
+    },
+    "shipped_equals_original": true
+   }
+  ],
+  "sets_with_638_true_arm": [
+   "U3 helper only: 638 both arms (denominator 0, < 0, > 0)",
+   "U4 helper only: x == 0 (+0.0, -0.0) with nonzero semi_implicit_update; 638 true arm last"
+  ],
+  "wrapper_equals_shipped_entry_on_all_sets": true
+ },
+ "grades": [
+  {
+   "claim": "GeoscienceAustralia/anuga_core#3",
+   "grade": "NO GRADE (COMPUTED-TRANSCRIBED not reached: the exact-type run on the reused probe stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631); no coefficient table)",
+   "graded_statement": "the generic RK2/RK3 coefficient table the Generic_Domain docstring describes",
+   "key": "3",
+   "method": "rk2",
+   "not_reached_de": "DE1/DE2 shallow-water path NOT REACHED (compiled, x*c/c at core_kernels.c:2453)",
+   "order": 2,
+   "reasons": [
+    "The reused round 5 probe (physverify.stepmap, unchanged) represents the state by LinearForms; `_update`'s `x == 0` test (quantity_openmp.c:631), kept in the transcription because dropping it is not faithful, is a comparison of a state value, which the probe stops on as a data-dependent branch. Its else arm `s / x` would also be a division by a form (nonlinear for the probe). No rule in PREREG_R7.md says how to decide that branch on exact types; we did not add one after the fact.",
+    "Fraction run at the probed inputs (rk2): ran through; 631/638 decisions equal the doubles run's: True; element types after the step: ExactNum.",
+    "EQUIVALENT-AT-INTERFACE by execution and a killed sign, index and coefficient fault on the state arithmetic: `_update`'s part is not void (rulings entry item 2)."
+   ],
+   "scheme": "Heun's predictor–corrector",
+   "table": null,
+   "trusted_step": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593 by transcriptions_r7.py:66 `_backup_centroid_values`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649 by transcriptions_r7.py:47 `_update`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610 by transcriptions_r7.py:61 `_saxpy_centroid_values`"
+  },
+  {
+   "claim": "GeoscienceAustralia/anuga_core#11",
+   "grade": "NO GRADE (COMPUTED-TRANSCRIBED not reached: the exact-type run on the reused probe stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631); no coefficient table)",
+   "graded_statement": null,
+   "key": "11",
+   "method": "rk2",
+   "not_reached_de": null,
+   "order": 2,
+   "reasons": [
+    "The reused round 5 probe (physverify.stepmap, unchanged) represents the state by LinearForms; `_update`'s `x == 0` test (quantity_openmp.c:631), kept in the transcription because dropping it is not faithful, is a comparison of a state value, which the probe stops on as a data-dependent branch. Its else arm `s / x` would also be a division by a form (nonlinear for the probe). No rule in PREREG_R7.md says how to decide that branch on exact types; we did not add one after the fact.",
+    "Fraction run at the probed inputs (rk2): ran through; 631/638 decisions equal the doubles run's: True; element types after the step: ExactNum.",
+    "EQUIVALENT-AT-INTERFACE by execution and a killed sign, index and coefficient fault on the state arithmetic: `_update`'s part is not void (rulings entry item 2)."
+   ],
+   "scheme": "RK",
+   "table": null,
+   "trusted_step": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593 by transcriptions_r7.py:66 `_backup_centroid_values`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649 by transcriptions_r7.py:47 `_update`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610 by transcriptions_r7.py:61 `_saxpy_centroid_values`"
+  },
+  {
+   "claim": "GeoscienceAustralia/anuga_core#4",
+   "grade": "NO GRADE (COMPUTED-TRANSCRIBED not reached: the exact-type run on the reused probe stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631); no coefficient table)",
+   "graded_statement": "the generic RK2/RK3 coefficient table the Generic_Domain docstring describes",
+   "key": "4",
+   "method": "rk3",
+   "not_reached_de": "DE1/DE2 shallow-water path NOT REACHED (compiled, x*c/c at core_kernels.c:2453)",
+   "order": 3,
+   "reasons": [
+    "The reused round 5 probe (physverify.stepmap, unchanged) represents the state by LinearForms; `_update`'s `x == 0` test (quantity_openmp.c:631), kept in the transcription because dropping it is not faithful, is a comparison of a state value, which the probe stops on as a data-dependent branch. Its else arm `s / x` would also be a division by a form (nonlinear for the probe). No rule in PREREG_R7.md says how to decide that branch on exact types; we did not add one after the fact.",
+    "Fraction run at the probed inputs (rk3): ran through; 631/638 decisions equal the doubles run's: True; element types after the step: ExactNum.",
+    "EQUIVALENT-AT-INTERFACE by execution and a killed sign, index and coefficient fault on the state arithmetic: `_update`'s part is not void (rulings entry item 2)."
+   ],
+   "scheme": "SSP-RK3",
+   "table": null,
+   "trusted_step": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593 by transcriptions_r7.py:66 `_backup_centroid_values`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649 by transcriptions_r7.py:47 `_update`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610 by transcriptions_r7.py:61 `_saxpy_centroid_values`; anuga/abstract_2d_finite_volumes/generic_domain.py:2415 by transcriptions_r7.py:71 `_py_divide_centroid_values`"
+  },
+  {
+   "claim": "GeoscienceAustralia/anuga_core#12",
+   "grade": "NO GRADE (COMPUTED-TRANSCRIBED not reached: the exact-type run on the reused probe stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631); no coefficient table)",
+   "graded_statement": null,
+   "key": "12",
+   "method": "rk3",
+   "not_reached_de": null,
+   "order": 3,
+   "reasons": [
+    "The reused round 5 probe (physverify.stepmap, unchanged) represents the state by LinearForms; `_update`'s `x == 0` test (quantity_openmp.c:631), kept in the transcription because dropping it is not faithful, is a comparison of a state value, which the probe stops on as a data-dependent branch. Its else arm `s / x` would also be a division by a form (nonlinear for the probe). No rule in PREREG_R7.md says how to decide that branch on exact types; we did not add one after the fact.",
+    "Fraction run at the probed inputs (rk3): ran through; 631/638 decisions equal the doubles run's: True; element types after the step: ExactNum.",
+    "EQUIVALENT-AT-INTERFACE by execution and a killed sign, index and coefficient fault on the state arithmetic: `_update`'s part is not void (rulings entry item 2)."
+   ],
+   "scheme": "RK",
+   "table": null,
+   "trusted_step": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593 by transcriptions_r7.py:66 `_backup_centroid_values`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649 by transcriptions_r7.py:47 `_update`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610 by transcriptions_r7.py:61 `_saxpy_centroid_values`; anuga/abstract_2d_finite_volumes/generic_domain.py:2415 by transcriptions_r7.py:71 `_py_divide_centroid_values`"
+  }
+ ],
+ "helper_638_sets": [
+  "U3 helper only: 638 both arms (denominator 0, < 0, > 0)",
+  "U4 helper only: x == 0 (+0.0, -0.0) with nonzero semi_implicit_update; 638 true arm last"
+ ],
+ "methods": {
+  "rk2": {
+   "doubles_branches": [
+    {
+     "entry_raised_638": false,
+     "quantity": "u",
+     "semi_implicit_update_all_zero": true,
+     "zero_entries_631": [
+      0
+     ]
+    },
+    {
+     "entry_raised_638": false,
+     "quantity": "v",
+     "semi_implicit_update_all_zero": true,
+     "zero_entries_631": [
+      3
+     ]
+    },
+    {
+     "entry_raised_638": false,
+     "quantity": "u",
+     "semi_implicit_update_all_zero": true,
+     "zero_entries_631": [
+      0
+     ]
+    },
+    {
+     "entry_raised_638": false,
+     "quantity": "v",
+     "semi_implicit_update_all_zero": true,
+     "zero_entries_631": [
+      3
+     ]
+    }
+   ],
+   "exact": {
+    "forms": {
+     "analyse": {
+      "class": "data-dependent branch",
+      "detail": "",
+      "op": "compare ==",
+      "origin": null,
+      "pair": 0,
+      "site": null,
+      "stop_site": null,
+      "used_float": true,
+      "verdict": "REJECTED"
+     },
+     "kind": "forms",
+     "method": "rk2",
+     "pairs": [
+      {
+       "error": null,
+       "f_calls": 1,
+       "h": "1/8",
+       "raise": {
+        "class": "data-dependent branch",
+        "detail": "",
+        "op": "compare ==",
+        "origin": null,
+        "site": null,
+        "ydiff": null
+       },
+       "status": "raise",
+       "t": "1/2"
+      }
+     ],
+     "raise_call_path": [
+      "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py:2698 (update_conserved_quantities)",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py:2210 (evolve_one_rk2_step)",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py:2052 (_evolve_base)",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py:1912 (evolve)"
+     ],
+     "raise_in_transcription": {
+      "line": 5,
+      "mirrors": "quantity_openmp.c:631",
+      "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+      "transcription": "_update"
+     },
+     "trace_sha256": "a75fc50dbb575e3e28f1066d1247b0edeff50ef665ed744b12cf10b5a8cf8308",
+     "update_calls": []
+    },
+    "fraction": {
+     "branches_equal_doubles": true,
+     "element_types": [
+      "ExactNum"
+     ],
+     "error": null,
+     "kind": "fraction",
+     "method": "rk2",
+     "update_calls": [
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        0
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        3
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        0
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        3
+       ]
+      }
+     ],
+     "y1_exact_equals_doubles": {
+      "u": [
+       true,
+       true,
+       true,
+       true
+      ],
+      "v": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     "y1_exact_sha256": "061543c7498f07ec94116d2aca113ada6c1c6fb6bb7f717168b3ca639bba12fa"
+    }
+   },
+   "replay": {
+    "events_replayed": 22,
+    "final_equal": true,
+    "final_first_difference": null,
+    "first_difference": null,
+    "first_stage_that_differs": null,
+    "per_event_equal": true,
+    "replica_final_sha256": "f649654acf2ff1d6dc768d8ac716c876b3cf2de68917c5fdd147deb459e83043",
+    "stages": [
+     {
+      "bit_for_bit_after_stage": true,
+      "bit_for_bit_all_events_so_far": true,
+      "events": [
+       5,
+       6
+      ],
+      "stage": 0,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2188 (evolve_one_rk2_step)",
+      "writers": [
+       "transcription _backup_centroid_values"
+      ]
+     },
+     {
+      "bit_for_bit_after_stage": true,
+      "bit_for_bit_all_events_so_far": true,
+      "events": [
+       8,
+       9
+      ],
+      "stage": 1,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2210 (evolve_one_rk2_step)",
+      "writers": [
+       "transcription _update"
+      ]
+     },
+     {
+      "bit_for_bit_after_stage": true,
+      "bit_for_bit_all_events_so_far": true,
+      "events": [
+       15,
+       16
+      ],
+      "stage": 2,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2242 (evolve_one_rk2_step)",
+      "writers": [
+       "transcription _update"
+      ]
+     },
+     {
+      "bit_for_bit_after_stage": true,
+      "bit_for_bit_all_events_so_far": true,
+      "events": [
+       17,
+       18
+      ],
+      "stage": 3,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2250 (evolve_one_rk2_step)",
+      "writers": [
+       "transcription _saxpy_centroid_values"
+      ]
+     }
+    ]
+   },
+   "shadow": {
+    "events": 24,
+    "file_sha256": "bee5bae913e334e38123cd9cb1abb258ee3071a35d2298cb5d3b482be53dd89f",
+    "wrapped_ext_modules": [
+     "anuga.abstract_2d_finite_volumes.mesh_factory_ext",
+     "anuga.abstract_2d_finite_volumes.neighbour_mesh_ext",
+     "anuga.abstract_2d_finite_volumes.neighbour_table_ext",
+     "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+     "anuga.fit_interpolate.fitsmooth_ext",
+     "anuga.geometry.polygon_ext",
+     "anuga.operators.kinematic_viscosity_operator_ext",
+     "anuga.shallow_water.sw_domain_openmp_ext",
+     "anuga.utilities.cg_ext",
+     "anuga.utilities.sparse_ext",
+     "anuga.utilities.util_ext"
+    ],
+    "writers": [
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 0,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 1,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     },
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 2,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 3,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     },
+     {
+      "arrays": [
+       "centroid_backup_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593",
+      "event": 5,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2547 (backup_centroid_values)",
+      "quantity": "u",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2188 (evolve_one_rk2_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.backup_centroid_values"
+     },
+     {
+      "arrays": [
+       "centroid_backup_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593",
+      "event": 6,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2547 (backup_centroid_values)",
+      "quantity": "v",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2188 (evolve_one_rk2_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.backup_centroid_values"
+     },
+     {
+      "arrays": [
+       "explicit_update"
+      ],
+      "c_location": null,
+      "event": 7,
+      "kind": "rhs",
+      "python_location": "anuga/abstract_2d_finite_volumes/generic_domain.py:2201 (evolve_one_rk2_step)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2201 (evolve_one_rk2_step)",
+      "writer": "ProbeDomain.compute_fluxes (our right-hand side; writes explicit_update only)"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649",
+      "event": 8,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+      "quantity": "u",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2210 (evolve_one_rk2_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.update"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649",
+      "event": 9,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+      "quantity": "v",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2210 (evolve_one_rk2_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.update"
+     },
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 10,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2223 (evolve_one_rk2_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 11,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2223 (evolve_one_rk2_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     },
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 12,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2223 (evolve_one_rk2_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 13,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2223 (evolve_one_rk2_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     },
+     {
+      "arrays": [
+       "explicit_update"
+      ],
+      "c_location": null,
+      "event": 14,
+      "kind": "rhs",
+      "python_location": "anuga/abstract_2d_finite_volumes/generic_domain.py:2236 (evolve_one_rk2_step)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2236 (evolve_one_rk2_step)",
+      "writer": "ProbeDomain.compute_fluxes (our right-hand side; writes explicit_update only)"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649",
+      "event": 15,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+      "quantity": "u",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2242 (evolve_one_rk2_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.update"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649",
+      "event": 16,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+      "quantity": "v",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2242 (evolve_one_rk2_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.update"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610",
+      "event": 17,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2552 (saxpy_centroid_values)",
+      "quantity": "u",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2250 (evolve_one_rk2_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.saxpy_centroid_values"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610",
+      "event": 18,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2552 (saxpy_centroid_values)",
+      "quantity": "v",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2250 (evolve_one_rk2_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.saxpy_centroid_values"
+     },
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 19,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 20,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     },
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 21,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 22,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     }
+    ],
+    "y1_sha256": "ededa0170a3b7a23c7b507ec56c3e7b66093820b88938b7fc5e61875f1ecca29",
+    "y1_sha256_phase_a": "ededa0170a3b7a23c7b507ec56c3e7b66093820b88938b7fc5e61875f1ecca29"
+   }
+  },
+  "rk3": {
+   "doubles_branches": [
+    {
+     "entry_raised_638": false,
+     "quantity": "u",
+     "semi_implicit_update_all_zero": true,
+     "zero_entries_631": [
+      0
+     ]
+    },
+    {
+     "entry_raised_638": false,
+     "quantity": "v",
+     "semi_implicit_update_all_zero": true,
+     "zero_entries_631": [
+      3
+     ]
+    },
+    {
+     "entry_raised_638": false,
+     "quantity": "u",
+     "semi_implicit_update_all_zero": true,
+     "zero_entries_631": [
+      0
+     ]
+    },
+    {
+     "entry_raised_638": false,
+     "quantity": "v",
+     "semi_implicit_update_all_zero": true,
+     "zero_entries_631": [
+      3
+     ]
+    },
+    {
+     "entry_raised_638": false,
+     "quantity": "u",
+     "semi_implicit_update_all_zero": true,
+     "zero_entries_631": []
+    },
+    {
+     "entry_raised_638": false,
+     "quantity": "v",
+     "semi_implicit_update_all_zero": true,
+     "zero_entries_631": []
+    }
+   ],
+   "exact": {
+    "forms": {
+     "analyse": {
+      "class": "data-dependent branch",
+      "detail": "",
+      "op": "compare ==",
+      "origin": null,
+      "pair": 0,
+      "site": null,
+      "stop_site": null,
+      "used_float": true,
+      "verdict": "REJECTED"
+     },
+     "kind": "forms",
+     "method": "rk3",
+     "pairs": [
+      {
+       "error": null,
+       "f_calls": 1,
+       "h": "1/8",
+       "raise": {
+        "class": "data-dependent branch",
+        "detail": "",
+        "op": "compare ==",
+        "origin": null,
+        "site": null,
+        "ydiff": null
+       },
+       "status": "raise",
+       "t": "1/2"
+      }
+     ],
+     "raise_call_path": [
+      "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py:2698 (update_conserved_quantities)",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py:2292 (evolve_one_rk3_step)",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py:2055 (_evolve_base)",
+      "anuga/abstract_2d_finite_volumes/generic_domain.py:1912 (evolve)"
+     ],
+     "raise_in_transcription": {
+      "line": 5,
+      "mirrors": "quantity_openmp.c:631",
+      "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+      "transcription": "_update"
+     },
+     "trace_sha256": "a75fc50dbb575e3e28f1066d1247b0edeff50ef665ed744b12cf10b5a8cf8308",
+     "update_calls": []
+    },
+    "fraction": {
+     "branches_equal_doubles": true,
+     "element_types": [
+      "ExactNum"
+     ],
+     "error": null,
+     "kind": "fraction",
+     "method": "rk3",
+     "update_calls": [
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        0
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        3
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        0
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        3
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      }
+     ],
+     "y1_exact_equals_doubles": {
+      "u": [
+       false,
+       true,
+       true,
+       false
+      ],
+      "v": [
+       false,
+       false,
+       true,
+       false
+      ]
+     },
+     "y1_exact_sha256": "f5e370dfcc7ff283c2bce36a18315ef1a4485639fb3dab1ef6809dd783f40e92"
+    }
+   },
+   "replay": {
+    "events_replayed": 33,
+    "final_equal": true,
+    "final_first_difference": null,
+    "first_difference": null,
+    "first_stage_that_differs": null,
+    "per_event_equal": true,
+    "replica_final_sha256": "cf88cd617bcf3ad7ba606c2f9590cff4e56a922d047a0c80c7d25bca4129a527",
+    "stages": [
+     {
+      "bit_for_bit_after_stage": true,
+      "bit_for_bit_all_events_so_far": true,
+      "events": [
+       5,
+       6
+      ],
+      "stage": 0,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2268 (evolve_one_rk3_step)",
+      "writers": [
+       "transcription _backup_centroid_values"
+      ]
+     },
+     {
+      "bit_for_bit_after_stage": true,
+      "bit_for_bit_all_events_so_far": true,
+      "events": [
+       8,
+       9
+      ],
+      "stage": 1,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2292 (evolve_one_rk3_step)",
+      "writers": [
+       "transcription _update"
+      ]
+     },
+     {
+      "bit_for_bit_after_stage": true,
+      "bit_for_bit_all_events_so_far": true,
+      "events": [
+       15,
+       16
+      ],
+      "stage": 2,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2323 (evolve_one_rk3_step)",
+      "writers": [
+       "transcription _update"
+      ]
+     },
+     {
+      "bit_for_bit_after_stage": true,
+      "bit_for_bit_all_events_so_far": true,
+      "events": [
+       17,
+       18
+      ],
+      "stage": 3,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2331 (evolve_one_rk3_step)",
+      "writers": [
+       "transcription _saxpy_centroid_values"
+      ]
+     },
+     {
+      "bit_for_bit_after_stage": true,
+      "bit_for_bit_all_events_so_far": true,
+      "events": [
+       24,
+       25
+      ],
+      "stage": 4,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2359 (evolve_one_rk3_step)",
+      "writers": [
+       "transcription _update"
+      ]
+     },
+     {
+      "bit_for_bit_after_stage": true,
+      "bit_for_bit_all_events_so_far": true,
+      "events": [
+       26,
+       27,
+       28,
+       29
+      ],
+      "stage": 5,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2372 (evolve_one_rk3_step)",
+      "writers": [
+       "transcription _py_divide_centroid_values",
+       "transcription _saxpy_centroid_values"
+      ]
+     }
+    ]
+   },
+   "shadow": {
+    "events": 35,
+    "file_sha256": "463a65a474e70abec06dce51d0848686078c37c6e6eaf1da7038d00c6646c286",
+    "wrapped_ext_modules": [
+     "anuga.abstract_2d_finite_volumes.mesh_factory_ext",
+     "anuga.abstract_2d_finite_volumes.neighbour_mesh_ext",
+     "anuga.abstract_2d_finite_volumes.neighbour_table_ext",
+     "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+     "anuga.fit_interpolate.fitsmooth_ext",
+     "anuga.geometry.polygon_ext",
+     "anuga.operators.kinematic_viscosity_operator_ext",
+     "anuga.shallow_water.sw_domain_openmp_ext",
+     "anuga.utilities.cg_ext",
+     "anuga.utilities.sparse_ext",
+     "anuga.utilities.util_ext"
+    ],
+    "writers": [
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 0,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 1,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     },
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 2,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 3,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     },
+     {
+      "arrays": [
+       "centroid_backup_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593",
+      "event": 5,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2547 (backup_centroid_values)",
+      "quantity": "u",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2268 (evolve_one_rk3_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.backup_centroid_values"
+     },
+     {
+      "arrays": [
+       "centroid_backup_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593",
+      "event": 6,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2547 (backup_centroid_values)",
+      "quantity": "v",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2268 (evolve_one_rk3_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.backup_centroid_values"
+     },
+     {
+      "arrays": [
+       "explicit_update"
+      ],
+      "c_location": null,
+      "event": 7,
+      "kind": "rhs",
+      "python_location": "anuga/abstract_2d_finite_volumes/generic_domain.py:2283 (evolve_one_rk3_step)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2283 (evolve_one_rk3_step)",
+      "writer": "ProbeDomain.compute_fluxes (our right-hand side; writes explicit_update only)"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649",
+      "event": 8,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+      "quantity": "u",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2292 (evolve_one_rk3_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.update"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649",
+      "event": 9,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+      "quantity": "v",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2292 (evolve_one_rk3_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.update"
+     },
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 10,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2304 (evolve_one_rk3_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 11,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2304 (evolve_one_rk3_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     },
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 12,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2304 (evolve_one_rk3_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 13,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2304 (evolve_one_rk3_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     },
+     {
+      "arrays": [
+       "explicit_update"
+      ],
+      "c_location": null,
+      "event": 14,
+      "kind": "rhs",
+      "python_location": "anuga/abstract_2d_finite_volumes/generic_domain.py:2317 (evolve_one_rk3_step)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2317 (evolve_one_rk3_step)",
+      "writer": "ProbeDomain.compute_fluxes (our right-hand side; writes explicit_update only)"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649",
+      "event": 15,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+      "quantity": "u",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2323 (evolve_one_rk3_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.update"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649",
+      "event": 16,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+      "quantity": "v",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2323 (evolve_one_rk3_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.update"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610",
+      "event": 17,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2552 (saxpy_centroid_values)",
+      "quantity": "u",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2331 (evolve_one_rk3_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.saxpy_centroid_values"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610",
+      "event": 18,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2552 (saxpy_centroid_values)",
+      "quantity": "v",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2331 (evolve_one_rk3_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.saxpy_centroid_values"
+     },
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 19,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2343 (evolve_one_rk3_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 20,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2343 (evolve_one_rk3_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     },
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 21,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2343 (evolve_one_rk3_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 22,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2343 (evolve_one_rk3_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     },
+     {
+      "arrays": [
+       "explicit_update"
+      ],
+      "c_location": null,
+      "event": 23,
+      "kind": "rhs",
+      "python_location": "anuga/abstract_2d_finite_volumes/generic_domain.py:2353 (evolve_one_rk3_step)",
+      "quantity": null,
+      "state": false,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2353 (evolve_one_rk3_step)",
+      "writer": "ProbeDomain.compute_fluxes (our right-hand side; writes explicit_update only)"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649",
+      "event": 24,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+      "quantity": "u",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2359 (evolve_one_rk3_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.update"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649",
+      "event": 25,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+      "quantity": "v",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2359 (evolve_one_rk3_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.update"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610",
+      "event": 26,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2552 (saxpy_centroid_values)",
+      "quantity": "u",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2372 (evolve_one_rk3_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.saxpy_centroid_values"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": null,
+      "event": 27,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/generic_domain.py:2415 (saxpy_conserved_quantities)",
+      "quantity": null,
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2372 (evolve_one_rk3_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/generic_domain.py:2415"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610",
+      "event": 28,
+      "kind": "compiled",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2552 (saxpy_centroid_values)",
+      "quantity": "v",
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2372 (evolve_one_rk3_step)",
+      "writer": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext.saxpy_centroid_values"
+     },
+     {
+      "arrays": [
+       "centroid_values"
+      ],
+      "c_location": null,
+      "event": 29,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/generic_domain.py:2415 (saxpy_conserved_quantities)",
+      "quantity": null,
+      "state": true,
+      "step_line": "anuga/abstract_2d_finite_volumes/generic_domain.py:2372 (evolve_one_rk3_step)",
+      "writer": "anuga/abstract_2d_finite_volumes/generic_domain.py:2415"
+     },
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 30,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 31,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     },
+     {
+      "arrays": [
+       "edge_values"
+      ],
+      "c_location": null,
+      "event": 32,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2412"
+     },
+     {
+      "arrays": [
+       "vertex_values"
+      ],
+      "c_location": null,
+      "event": 33,
+      "kind": "python",
+      "python_location": "anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order)",
+      "quantity": null,
+      "state": false,
+      "step_line": null,
+      "writer": "anuga/abstract_2d_finite_volumes/quantity.py:2413"
+     }
+    ],
+    "y1_sha256": "7939ec6a2b74c6d0f214c86801e75a0d30f605af18abad43966f436ed6ca0343",
+    "y1_sha256_phase_a": "7939ec6a2b74c6d0f214c86801e75a0d30f605af18abad43966f436ed6ca0343"
+   }
+  }
+ },
+ "probe": {
+  "inputs": {
+   "boundary": "Dirichlet 0 on every tag (read by nothing in this right-hand side)",
+   "conserved_quantities": [
+    "u",
+    "v"
+   ],
+   "domain": "Generic_Domain subclass (ProbeDomain below): compute_fluxes writes explicit_update; apply_protection_against_isolated_degenerate_timesteps does nothing (only subclasses define it)",
+   "dt": 0.125,
+   "evolve": "set_fixed_flux_timestep(dt); evolve(yieldstep=dt, finaltime=dt): one step",
+   "lam": -0.5,
+   "mesh": "mesh_factory.rectangular(2, 1): 4 triangles",
+   "methods": [
+    "rk2",
+    "rk3"
+   ],
+   "mu": 0.25,
+   "rhs": "explicit_update = lam * centroid_values + mu * t, per quantity, t = domain.get_time()",
+   "set_default_order": 1,
+   "y0": {
+    "u": [
+     0.0,
+     0.5,
+     -0.25,
+     1.0
+    ],
+    "v": [
+     1.0,
+     -0.75,
+     0.125,
+     0.0
+    ]
+   }
+  },
+  "phase_a_probe_unchanged": true
+ },
+ "record_commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+ "schema": "anuga-ct-report-r7/1",
+ "transcriptions_sha256": "522bd63427f1feb05e4dee709fc26c58a56607d61b599cfad4dd0c8311164b33",
+ "wall_seconds": {
+  "equivalence": 0.1,
+  "exact_rk2_forms": 1.54,
+  "exact_rk2_fraction": 1.53,
+  "exact_rk3_forms": 1.53,
+  "exact_rk3_fraction": 1.5,
+  "replay_rk2": 0.0,
+  "replay_rk3": 0.0,
+  "shadow_rk2": 1.56,
+  "shadow_rk3": 1.66,
+  "total": 9.42
+ }
+}
