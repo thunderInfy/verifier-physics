@@ -17,10 +17,13 @@ A claim (dict):
   input      a key of INPUTS; p (int or None); kind ("A" | "L" | None); witness (False where the row forces
              route (ii); True otherwise)
   expect     "VERIFIED" | "REFUTED" | "UNKNOWN" | "REFUSED" (a refusal: an UNKNOWN verdict or a raised
-             Unsupported / Refused, whose reason must contain every string of `reason_has`)
+             Unsupported, whose reason must contain every string of `reason_has`; clarification item 3)
   conditions REFUTED: the set of conditions naming which is right (order: trees; stability: POLE / AXIS / R_INF)
   route      "i" (exact witness) | "ii" (Krawczyk) | None (not graded)
-  detail     the certificate details the row states (graded as expectation misses; see grade_ladder.py)
+  detail     the certificate details and values the row states (graded: a difference or a missing field is a
+             miss), except three report-only keys: "report" and "report_fixed_contains" (printed as extras) and
+             "box_wide" (a row's reason why no box-wide refutation applies: a miss only if the verdict carries
+             the box-wide certificate and contradicts it); see grade_ladder.py and the clarification entry
   quote      verbatim from the row
 """
 
@@ -107,7 +110,10 @@ def _replace(base: str, i: int, j: int, text) -> dict:
 
 # Gill at 15 places (ours: the entry names it, C3, but prints no table; it points to the test
 # test_gill_rounded_to_15_digits_is_not_refuted_for_order_4, whose table GILL is copied here and checked equal to
-# tests/test_rk_box.py's by tests/test_ikraw_runner.py)
+# tests/test_rk_box.py's by tests/test_ikraw_runner.py). Source (clarification item 5): GILL in tests/test_rk_box.py
+# at commit GILL15_SOURCE["commit"] (main when the clarification was written), pinned by the test named there.
+GILL15_SOURCE = {"file": "tests/test_rk_box.py", "commit": "c5713fb6a86d89b16e68e8124f11624d1093d6d1",
+                 "table": "GILL", "test": "test_gill_rounded_to_15_digits_is_not_refuted_for_order_4"}
 GILL15 = {"butcher": {
     "A": [["0", "0", "0", "0"],
           ["0.500000000000000", "0", "0", "0"],
@@ -160,6 +166,9 @@ C1_WITNESS = {"A[1][1]": "7/24", "A[2][1]": "5/7", "A[2][2]": "2/7", "b[1]": "12
 C1_L_WITNESS = {"A[1][1]": "7/24", "A[2][1]": "12/17", "A[2][2]": "5/17", "b[1]": "12/17", "b[2]": "5/17"}
 P3_WITNESS = {"A[1][1]": "54608393/186444716", "A[2][1]": "93222358/131836323", "A[2][2]": "38613965/131836323",
               "b[1]": "93222358/131836323", "b[2]": "38613965/131836323"}
+# exact stability values the rows state at the route (i) witness (coefficients from t^0 / z^0)
+R2_STAB = {"routh": [F(1, 6), F(2, 3), F(1)], "E": [F(0), F(0), F(1, 36)]}     # Routh column 1/6, 2/3, 1; E = t^2/36
+P3_E2 = F(4446390382511295358038307980025, 604185533973300936360036878455824)
 HEUN3_WITNESS = {"A[2][1]": "1/3", "A[3][1]": "0", "A[3][2]": "2/3", "b[1]": "1/4", "b[2]": "0", "b[3]": "3/4"}
 
 
@@ -173,7 +182,7 @@ ORDER4 = ["[[[t]]]", "[[t,t]]", "[[t],t]", "[t,t,t]"]
 
 NEGATIVES = [
     claim("N1.order4", "order", "R2@16", 4, R, "N1 R2@16 claimed order 4: REFUTED, first excluded [[[t]]]",
-          conditions=ORDER4,
+          conditions=ORDER4, half_widths={"*": F(5, 10 ** 17)},       # "the box half-width is 5e-17 per entry"
           # values: residual + 1/gamma (gamma 24, 12, 8, 4), residuals -1/72, -1/36, +1/72, +1/36 of the row
           values={"[[[t]]]": rat(F(1, 24) - F(1, 72)), "[[t,t]]": rat(F(1, 12) - F(1, 36)),
                   "[[t],t]": rat(F(1, 8) + F(1, 72)), "[t,t,t]": rat(F(1, 4) + F(1, 36))}),
@@ -188,17 +197,21 @@ NEGATIVES = [
     claim("N4.L3", "stable", "CR3@16", 3, R, "N4 CR3@16 claimed L-stable with order 3: REFUTED at R_INF over the "
           "whole box (Q10)", kind="L", conditions=["R_INF"],
           status={"pole": "PASS", "axis": "UNKNOWN"}, undecided_before=["axis"], failed_first="r_inf",
-          signs={"r_inf.p_s": "<0", "r_inf.q_s": ">0"}),
+          signs={"r_inf.p_s": "<0", "r_inf.q_s": ">0"},
+          # the values at CR3 (in the box), printed to 10 places: their half-ulp intervals must meet the enclosures
+          enclosure_values={"r_inf.p_s": ("decimal", "-0.4553418013"), "r_inf.q_s": ("decimal", "0.6220084679")}),
     claim("N5.L", "stable", "G2@16", None, R, "N5 G2@16 claimed L-stable, no order given: REFUTED at R_INF over the "
           "whole box (Q10; the Q9 exception: no order needed)", kind="L", conditions=["R_INF"],
           status={"pole": "PASS", "axis": "UNKNOWN"}, undecided_before=["axis"], failed_first="r_inf",
-          signs={"r_inf.p_s": ">0", "r_inf.q_s": ">0"}),
+          signs={"r_inf.p_s": ">0", "r_inf.q_s": ">0"},
+          enclosure_values={"r_inf.p_s": rat(F(1, 12)), "r_inf.q_s": rat(F(1, 12))}),      # 1/12 and 1/12 at G2
     claim("N6.order3", "order", "CRm@16", 3, V, "Claim order 3: VERIFIED by route (ii): no witness in 512 points "
           "(bound reached), n = 5, m = 4 (4 free, 1 fixed)", route="ii",
           witness_search=NO_WITNESS, n=5, m=4, free=4, fixed=1),
     claim("N6.A3", "stable", "CRm@16", 3, R, "Claim A-stable with order 3: REFUTED at AXIS over the whole box (Q4)",
-          kind="A", conditions=["AXIS"], status={"pole": "PASS"}, undecided_before=[], failed_first="axis",
-          signs={"axis.lead": "<0"}),
+          kind="A", conditions=["AXIS"], status={"pole": "PASS"}, signs={"axis.lead": "<0"},
+          # -0.0128917115 at CRm, exactly 1/12 - sqrt 3/18 ((d), CRm)
+          enclosure_values={"axis.lead": (F(1, 12), F(-1, 18), 3)}),
     claim("N7a.order3", "order", "N7a", 3, REF, 'claimed order 3: refused (UNKNOWN / Unsupported), reason contains '
           '"binary float"', reason_has=["binary float"]),
     claim("N7b.order1", "order", "N7b", 1, REF, 'claimed order 1: refused (Q8), reason contains "implicit Shu-Osher"',
@@ -208,7 +221,9 @@ NEGATIVES = [
           "reason names the limit 4", reason_has=["stage"], reason_regex=[r"(?<![\d.])4(?![\d.])"]),
     # "reason names the missing order": graded as the reason containing "order" (ours)
     claim("N7d.A", "stable", "R2@16", None, REF, "N7d R2@16 claimed A-stable, no order given: refused (Q9), reason "
-          "names the missing order", kind="A", reason_has=["order"]),
+          "names the missing order", kind="A", reason_has=["order"],
+          # why no box-wide refutation applies: checked if the verdict carries the box-wide certificate
+          box_wide={"pole.status": "PASS", "axis.lead": ">0"}),
 ]
 
 MUTANTS_CONTROLS = [
@@ -220,27 +235,37 @@ MUTANTS_CONTROLS = [
     claim("M2.order3", "order", "M2", 3, V, 'Certificate: method "Krawczyk", conditions [t, [t], [[t]], [t,t]], '
           "n = 6, m = 4: 4 free entries, 2 fixed", route="ii", witness_search=NO_WITNESS,
           condition_list=["t", "[t]", "[[t]]", "[t,t]"], n=6, m=4, free=4, fixed=2,
-          info_fixed_contains="A[2][1]"),
+          half_widths={"A[1][1]": F(5, 10 ** 17), "A[1][2]": F(5, 10 ** 17), "A[2][1]": F(5, 10 ** 21),
+                       "A[2][2]": F(5, 10 ** 17), "b[1]": F(5, 10 ** 17), "b[2]": F(5, 10 ** 17)},
+          report_fixed_contains="A[2][1]"),          # the fixed set is recorded, not graded (clarification 9)
     claim("M2b.order3", "order", "R2@16", 3, V, "the input text is identical, so the verdict, certificate and text "
           "must equal P2's order-3 ones (seconds aside)", same_as="P2.order3"),
     claim("C1.order2", "order", "SD2@2", 2, V, "Order 2: VERIFIED by route (i), witness {A[1][1]: 7/24, A[2][1]: 5/7, "
           "A[2][2]: 2/7, b[1]: 12/17, b[2]: 5/17}, points_tried 109", route="i", witness_point=C1_WITNESS,
           points_tried=109),
     claim("C1.A2", "stable", "SD2@2", 2, V, "A-stable with order 2: VERIFIED by route (i) at that witness", kind="A",
-          route="i", witness_point=C1_WITNESS),
+          route="i", witness_point=C1_WITNESS,
+          # P = 1 + 71z/168 + z^2/168, Q = 1 - 97z/168 + z^2/12, Routh column 1/12, 97/168, 1; E = 65/9408 t^2
+          exact_stability={"P": [F(1), F(71, 168), F(1, 168)], "Q": [F(1), F(-97, 168), F(1, 12)],
+                           "routh": [F(1, 12), F(97, 168), F(1)], "E": [F(0), F(0), F(65, 9408)]}),
     claim("C1.L2", "stable", "SD2@2", 2, V, "L-stable with order 2: VERIFIED by route (i) at a DIFFERENT witness, "
           'found with "R(inf) = 0" in the system: {A[1][1]: 7/24, A[2][1]: 12/17, A[2][2]: 5/17, b[1]: 12/17, '
-          "b[2]: 5/17}, points_tried 324", kind="L", route="i", witness_point=C1_L_WITNESS, points_tried=324),
+          "b[2]: 5/17}, points_tried 324", kind="L", route="i", witness_point=C1_L_WITNESS, points_tried=324,
+          exact_stability={"E": [F(0), F(0), F(1225, 166464)]},                     # E = 1225/166464 t^2
+          box_wide={"r_inf.p_s": "has0"}),        # "the z^2 coefficient of P contains 0 over the box"
     claim("C2.order2", "order", "SD2@16", 2, V, 'Order 2: VERIFIED by route (ii), method "Krawczyk", conditions '
           "[t, [t]], n = 5, m = 2 (2 free, 3 fixed)", witness=False, route="ii",
           condition_list=["t", "[t]"], n=5, m=2, free=2, fixed=3),
     claim("C2.A2", "stable", "SD2@16", 2, V, "A-stable with order 2: VERIFIED by (ii): Routh column of Q(-z) > 0 "
           "over the box", kind="A", witness=False, route="ii", status={"pole": "PASS", "axis": "PASS"},
-          axis_method="coefficient_signs"),
+          axis_method="coefficient_signs",
+          report={"conditions.axis.g": "the kept E' enclosure over X x {fixed}; the row's 0.0073593129 is the value "
+                                       "at SD2, which X x {fixed} need not contain"}),
     claim("C2.L2", "stable", "SD2@16", 2, V, 'L-stable with order 2: VERIFIED by (ii) with "R(inf) = 0" '
           "(det(A - 1 b^T) = 0, which holds at SD2) as a third row: n = 5, m = 3 (3 free, 2 fixed)", kind="L",
           witness=False, route="ii", n=5, m=3, free=3, fixed=2, condition_includes=["R(inf) = 0"],
-          status={"pole": "PASS", "axis": "PASS", "r_inf": "PASS"}),
+          status={"r_inf": "PASS"},                # "the z^2 coefficient of Q ... excluding 0 (det A != 0)"
+          report={"conditions.r_inf.q_s": "q_s over X x {fixed}; the row's 0.0857864376 is the value at SD2"}),
     claim("C3.rk4_order4", "order", "RK4_B15", 4, V, "RK4_B15 order 4: VERIFIED by exact witness {b[1]: 1/6, "
           "b[2]: 1/3, b[3]: 1/3, b[4]: 1/6}, points_tried 1, text exactly as asserted in tests/test_rk_box.py",
           route="i", witness_point={"b[1]": "1/6", "b[2]": "1/3", "b[3]": "1/3", "b[4]": "1/6"}, points_tried=1,
@@ -256,11 +281,12 @@ MUTANTS_CONTROLS = [
           witness_search=NO_WITNESS, free=8, condition_count=8, text_krawczyk=True),
     claim("C4.order3", "order", "HEUN3@3", 3, V, "Order 3: VERIFIED by route (i), witness {A[2][1]: 1/3, A[3][1]: 0, "
           "A[3][2]: 2/3, b[1]: 1/4, b[2]: 0, b[3]: 3/4}, points_tried 1", route="i", witness_point=HEUN3_WITNESS,
-          points_tried=1, n=6,
+          points_tried=1, n=6, half_widths={"A[3][1]": F(1, 2000), "b[2]": F(1, 2000)},
           text="VERIFIED: a method in the box has order 3 (witness: A[2][1] = 1/3, A[3][1] = 0, A[3][2] = 2/3, "
                "b[1] = 1/4, b[2] = 0, b[3] = 3/4)"),
     claim("C4.order4", "order", "HEUN3@3", 4, R, "Order 4: REFUTED, condition [[[t]]] (first excluded), "
           "interval_form natural", conditions=["[[[t]]]"], interval_form="natural", n=6,
+          half_widths={"A[3][1]": F(1, 2000), "b[2]": F(1, 2000)},
           text="REFUTED: no method in the box has order 4 (condition [[[t]]] excluded over the box; box per entry: "
                "+-5e-4 on A[2][1], A[3][1], A[3][2], b[1], b[2], b[3]; every other entry exact)"),
     claim("C5.order2", "order", "IM@16", 2, V, "Order 2: VERIFIED by route (ii), n = 2, m = 2 (2 free, 0 fixed; "
@@ -274,14 +300,15 @@ POSITIVES = [
     claim("P1.order3", "order", "R2@10", 3, V, "P1 R2@10. Order 3: VERIFIED by route (i): the all-simplest point is "
           "the exact R2", route="i", witness_point=R2_WITNESS, points_tried=1),
     claim("P1.A3", "stable", "R2@10", 3, V, "A-stable with order 3: VERIFIED by (i) (Routh column 1/6, 2/3, 1; "
-          "E = 1/36 t^2)", kind="A", route="i"),
+          "E = 1/36 t^2)", kind="A", route="i", exact_stability=R2_STAB),
     claim("P1.L3", "stable", "R2@10", 3, V, 'L-stable with order 3: VERIFIED by (i) (the same witness with "R(inf) '
-          '= 0" in the system, points_tried 1', kind="L", route="i", witness_point=R2_WITNESS, points_tried=1),
+          '= 0" in the system, points_tried 1', kind="L", route="i", witness_point=R2_WITNESS, points_tried=1,
+          exact_stability={"deg_P": 1, "deg_Q": 2}),                                # "deg P = 1 < deg Q = 2"
     claim("P2.order3", "order", "R2@16", 3, V, "P2 R2@16: as P1: order 3 VERIFIED by (i), witness {A[1][1]: 5/12, "
           "A[1][2]: -1/12, A[2][1]: 3/4, A[2][2]: 1/4, b[1]: 3/4, b[2]: 1/4}, points_tried 1", route="i",
           witness_point=R2_WITNESS, points_tried=1),
     claim("P2.A3", "stable", "R2@16", 3, V, "A-stable with order 3 VERIFIED by (i) (Routh column 1/6, 2/3, 1; E = "
-          "1/36 t^2)", kind="A", route="i"),
+          "1/36 t^2)", kind="A", route="i", exact_stability=R2_STAB),
     # "L-stable with order 3 VERIFIED by (i), points_tried 1": the witness is not restated; P1's "the same
     # witness" is read as applying here too ("P2 R2@16: as P1") (ours)
     claim("P2.L3", "stable", "R2@16", 3, V, "L-stable with order 3 VERIFIED by (i), points_tried 1", kind="L",
@@ -289,7 +316,7 @@ POSITIVES = [
     claim("P3.order2", "order", "SD2@16", 2, V, "P3 SD2@16. Order 2: VERIFIED by route (i), NOT (ii)", route="i",
           witness_point=P3_WITNESS, points_tried=6),
     claim("P3.A2", "stable", "SD2@16", 2, V, "A-stable with order 2: VERIFIED by (i) at the witness", kind="A",
-          route="i", witness_point=P3_WITNESS),
+          route="i", witness_point=P3_WITNESS, exact_stability={"E": [F(0), F(0), P3_E2]}),
     claim("P3.L2", "stable", "SD2@16", 2, V, "L-stable with order 2: VERIFIED by (i): the same witness, points_tried "
           "6", kind="L", route="i", witness_point=P3_WITNESS, points_tried=6),
     claim("P4.order4", "order", "G2@16", 4, U, 'reason contains "fewer decimal entries (6) than conditions that '
@@ -298,14 +325,17 @@ POSITIVES = [
     claim("P4.order3", "order", "G2@16", 3, V, "Order 3: VERIFIED by route (ii) (no witness in 512 points (bound "
           "reached); n = 6, m = 4: 4 free, 2 fixed)", route="ii", witness_search=NO_WITNESS, n=6, m=4, free=4,
           fixed=2),
+    # the reason is not checked (clarification 4); why no box-wide refutation applies is checked if present
     claim("P4.A4", "stable", "G2@16", 4, U, "A-stable with order 4: UNKNOWN (Q9: no order-4 certificate, so no x*",
-          kind="A"),
+          kind="A", box_wide={"pole.status": "PASS", "axis.lead": "has0"}),
     claim("P5.order3", "order", "CR3@16", 3, V, "P5 CR3@16. Order 3: VERIFIED by route (ii) (no witness in 512 points "
           "(bound reached); n = 5, m = 4: 4 free, 1 fixed)", route="ii", witness_search=NO_WITNESS, n=5, m=4,
           free=4, fixed=1),
     claim("P5.A3", "stable", "CR3@16", 3, V, "A-stable with order 3: VERIFIED by (ii): Routh column of Q(-z) > 0 "
           "over the box", kind="A", route="ii", status={"pole": "PASS", "axis": "PASS"},
-          axis_method="coefficient_signs"),
+          axis_method="coefficient_signs",
+          report={"conditions.axis.g": "the kept E' enclosure over X x {fixed}; the row's 0.1795583782 is the value "
+                                       "at CR3"}),
 ]
 
 GROUPS = [("negatives N1-N7d", NEGATIVES), ("mutants M1, M2, M2b and controls C1-C5", MUTANTS_CONTROLS),

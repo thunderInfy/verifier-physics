@@ -15,7 +15,10 @@ claim, so a missing piece can never produce a partial run.
 
 THE CALLS. order: rk_box.order(method, p) or, where the row forces route (ii) (C2, C5), rk_box.order(method, p,
 witness=False). stable: rk_box.stable(method, p, kind), p may be None (N5, N7d), kind "A" | "L"; with
-witness=False for the C2 and C5 stability claims. Each call gets a fresh copy of its input.
+witness=False for the C2 and C5 stability claims. Each call gets a fresh copy of its input. The `witness` keyword
+of rk_box.stable (default True) is an interface change made before any run, recorded in item (1) of the
+clarification entry benchmark/prereg/20261209T145402Z-prereg-ikraw-ladder-clarify.md; the check below passes on
+the real rk_box (tests/test_ikraw_runner.py).
 
 THE RECORD (out/run_<n>.json): the entry, its sha256, the sha256 of physverify/rk_box.py and irk_box.py, start and
 finish times per group, and per claim: id, row, call, args (input name, p, kind, witness), the verdict dict as

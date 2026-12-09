@@ -131,8 +131,8 @@ is A- (L-) stable", Butcher input only. In this order:
      the box is A-stable"). Without p nothing else is tried: UNKNOWN, refused, the reason naming the missing order
      (Q9).
   2. order(method, p) (with extra="r_inf_zero" for L, so R(inf) = 0 is in the SAME system as the order conditions).
-     REFUTED: no method in the box has order p, so the claim is REFUTED too (over the printed box). UNKNOWN or a
-     refusal (e.g. det A = 0 for every table of the form, for L): UNKNOWN.
+     REFUTED: no method in the box has order p, so the claim is REFUTED too (over the printed box; the text says
+     "route order:"). UNKNOWN or a refusal (e.g. det A = 0 for every table of the form, for L): UNKNOWN.
   3. route (i), an exact witness: irk.a_stable / irk.l_stable decide exactly at the witness table. VERIFIED means
      that table (in the box) has order p and the property; a failure there is about one method: UNKNOWN (Q3).
      An all-exact input (the box is a point) is decided the same way, and there a failure IS a REFUTED.
@@ -1169,9 +1169,9 @@ def stable(method: dict, p: int | None, kind: str, *, free_sets: list | None = N
     if od["verdict"] == REFUTED:
         cert.update(route="order", box="printed")
         if exact:
-            return done(REFUTED, f"REFUTED: this tableau does not have {claim_text} (condition {oc['condition']} "
-                                 f"fails), so it is not of order {p} and {word}")
-        return done(REFUTED, f"REFUTED: no method in the box has order {p} and is {word} (condition "
+            return done(REFUTED, f"REFUTED: this tableau does not have {claim_text} (route order: condition "
+                                 f"{oc['condition']} fails), so it is not of order {p} and {word}")
+        return done(REFUTED, f"REFUTED: no method in the box has order {p} and is {word} (route order: condition "
                              f"{oc['condition']} of {claim_text} excluded over the box; box per entry: {widths()})")
     if od["verdict"] != VERIFIED:
         return done(UNKNOWN, reason=f"{claim_text} not certified: {od['reason']}")

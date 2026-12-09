@@ -103,8 +103,35 @@ def test_an_order_refutation_is_over_the_printed_box():
     assert {n: [F(a), F(b)] for n, (a, b) in c["printed_box"].items()} == {
         n: _half(x) for n, x in zip(["A[1][1]", "A[1][2]", "A[2][1]", "A[2][2]", "b[1]", "b[2]"],
                                     [y for row in R2_8["butcher"]["A"] for y in row] + R2_8["butcher"]["b"])}
-    assert r["text"].startswith("REFUTED: no method in the box has order 4 and is A-stable (condition [[[t]]] of "
-                                "order 4 excluded over the box; box per entry: +-5e-9 on ")
+    assert r["text"].startswith("REFUTED: no method in the box has order 4 and is A-stable (route order: condition "
+                                "[[[t]]] of order 4 excluded over the box; box per entry: +-5e-9 on ")
+    # it reads differently from a stability failure: the route is named, and no stability verdict is attached
+    assert "route order:" in r["text"] and "stability" not in c
+    # an all-exact table refuted by its order: the same route, named the same way
+    r = _ok(R.stable(_bt([["5/12", "-1/12"], ["3/4", "1/4"]], ["3/4", "1/4"]), 4, "A"))
+    assert r["verdict"] == R.REFUTED and r["route"] == "order" and r["text"].startswith(
+        "REFUTED: this tableau does not have order 4 (route order: condition [[[t]]] fails), so it is not of order 4")
+
+
+def test_an_order_refutation_is_rechecked_itself_not_by_its_label():
+    # route "order": recheck_stable re-runs the order re-check on the refuted certificate, so a REFUTED whose order
+    # refutation does not hold fails, whatever its labels say
+    ref = _ok(R.stable(R2_8, 4, "A"))
+    # a condition that holds in the box ([t,t], order 2: R2 is in the box)
+    _fails(ref, lambda c: c["order"].update(condition="[t,t]", required="1/3"), "order certificate")
+    # an enclosure that does not enclose the expression over the box
+    _fails(ref, lambda c: c["order"].update(enclosure=["1/100", "1/99"]), "order certificate")
+    # an order certificate for another order, or a VERIFIED order certificate under route "order"
+    _fails(ref, lambda c: c["order"].update(p=3), "not about this input and order")
+    ver = _ok(R.stable(R2_8, 3, "A"))
+    _fails(ver, lambda c: c.update(route="order", box="printed", stability=None), "route order gives no VERIFIED")
+    f = copy.deepcopy(ver)
+    f["verdict"] = R.REFUTED
+    f["certificate"].update(route="order", box="printed", stability=None)
+    ok, why = RC.recheck_stable(f)
+    assert not ok and "an order REFUTED needs a refuted certificate" in why, why
+    # an order REFUTED made for the A claim does not stand for the L claim (its system lacks R(inf) = 0)
+    _fails(ref, lambda c: c.update(claim_kind="L"), "R(inf) = 0 is in it exactly for L")
 
 
 # ---------------------------------------------------------------- VERIFIED: route (ii) over X x {fixed}
@@ -255,3 +282,32 @@ def test_forged_box_labels_and_boxes_fail_the_recheck():
     _fails(wit, lambda c: c["stability"]["certificate"]["A"][0].__setitem__(0, ["2/5"]), "not about the witness")
     # the claim kind swapped: the stability verdict is about the other property
     _fails(wit, lambda c: c.update(claim_kind="A"), "not the claim's verdict")
+
+
+def test_route_i_witness_must_lie_in_the_printed_box_and_is_decided_by_the_recheck():
+    # ruling (a): a route (i) PASS is an existence claim decided at one exact table; the re-check confirms that
+    # table lies in the printed box and decides the property there itself
+    wit = _ok(R.stable(R2_8, 3, "A"))
+    assert wit["certificate"]["box"] == "witness" and wit["route"] == "exact_witness"
+
+    # the witness moved outside the printed box, consistently everywhere it is written (order witness, its
+    # table, the stability table): b[2] = 1/4 + 1/10^6 is outside [0.249999995, 0.250000005]
+    def outside(c):
+        c["order"]["witness"]["b[2]"] = "250001/1000000"
+        c["order"]["table_at_witness"]["b"][1] = "250001/1000000"
+        c["stability"]["certificate"]["b"][1] = ["250001/1000000"]
+    _fails(wit, outside, "outside its box")
+
+    # a stability verdict forged at the witness: POLE fails the pole test at its witness (UNKNOWN, Q3); claim it
+    # VERIFIED by flipping the verdict and every status, and the re-check, which decides it again, refuses
+    r = R.stable(POLE, 1, "A")
+    assert r["verdict"] == R.UNKNOWN and r["certificate"]["box"] == "witness"
+    f = copy.deepcopy(r)
+    f["verdict"] = R.VERIFIED
+    st = f["certificate"]["stability"]
+    st.update(verdict=R.VERIFIED, code=None, reason=None)
+    for cond in st["certificate"]["conditions"].values():
+        cond["status"] = "PASS"
+    st["certificate"]["failed_first"] = None
+    ok, why = RC.recheck_stable(f)
+    assert not ok and "Routh array against its status" in why, why       # irk_recheck re-derives the pole test
