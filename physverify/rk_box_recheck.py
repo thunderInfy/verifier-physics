@@ -449,6 +449,149 @@ def _recheck_witness(cert, point, box):
     return True, ""
 
 
+# ---------------------------------------------------------------- stability verdicts (rk_box.stable)
+
+_ROUTES = {"box_wide": ("printed", ("REFUTED",)), "order": ("printed", ("REFUTED",)),
+           "exact_table": ("printed", ("VERIFIED", "REFUTED")), "exact_witness": ("witness", ("VERIFIED",)),
+           "krawczyk": ("krawczyk_X", ("VERIFIED",))}
+
+
+def recheck_stable(verdict: dict) -> tuple[bool, str]:
+    """(True, "") if a VERIFIED / REFUTED of rk_box.stable holds: the order certificate passes `recheck`, the
+    stability verdict passes its own re-check (irk_box_recheck for interval verdicts, irk_recheck for exact ones),
+    and the box label matches the enclosures the stability verdict was given: "printed" = the printed half-ulp box
+    of every entry (structural zeros exact), recomputed here from the input text; "krawczyk_X" = X x {fixed} of the
+    order certificate, X inside the printed box; "witness" = the exact table at the order certificate's witness.
+    A REFUTED rests on the printed box only. Never raises."""
+    try:
+        return _recheck_stable(verdict)
+    except Exception as e:  # a malformed certificate is a failed re-check, never a verdict
+        return False, f"malformed stability certificate ({type(e).__name__}: {e})"
+
+
+def _printed_table(inp):
+    """A and b of a Butcher input as [lo, hi] per entry over the printed box, read from the text here."""
+    A, b = inp["A"], inp["b"]
+    s = len(b)
+    if len(A) != s or any(len(r) != s for r in A):
+        raise ValueError("A is not s x s")
+
+    def iv(x, structural):
+        v, h = _read(x)
+        return (Fraction(0), Fraction(0)) if structural and v == 0 else (v - h, v + h)
+    return [[iv(A[i][j], j >= i) for j in range(s)] for i in range(s)], [iv(x, False) for x in b]
+
+
+def _given(stab, exact_values: bool):
+    """A and b the stability verdict was given, as intervals (an exact irk verdict: points over Q)."""
+    c = stab["certificate"]
+
+    def one(x):
+        if exact_values:
+            if len(x) != 1:
+                raise ValueError("an exact stability verdict over a field other than Q")
+            return (Fraction(x[0]), Fraction(x[0]))
+        return (Fraction(x[0]), Fraction(x[1]))
+    return [[one(x) for x in row] for row in c["A"]], [one(x) for x in c["b"]]
+
+
+def _recheck_stable(v):
+    verd, c = v["verdict"], v["certificate"]
+    kind = c["claim_kind"]
+    claim = {"A": "a_stable", "L": "l_stable"}.get(kind)
+    if claim is None:
+        return False, f"claim kind {kind!r}"
+    route, label = c["route"], c["box"]
+    if route not in _ROUTES:
+        return False, f"route {route!r}"
+    want_label, verdicts = _ROUTES[route]
+    if label != want_label:
+        return False, f"box label {label!r}: route {route} rests on the {want_label} box"
+    if verd not in verdicts:
+        return False, f"route {route} gives no {verd}"
+    if c["form"] != "butcher":
+        return False, "stability claims take a Butcher table"
+    A_pr, b_pr = _printed_table(c["input"])
+    names = [f"A[{i + 1}][{j + 1}]" for i in range(len(b_pr)) for j in range(len(b_pr))] + \
+            [f"b[{i + 1}]" for i in range(len(b_pr))]
+    flat_pr = dict(zip(names, [x for row in A_pr for x in row] + b_pr))
+    boxed = {n: [str(lo), str(hi)] for n, (lo, hi) in flat_pr.items() if lo != hi}
+    if {n: x for n, x in c["printed_box"].items() if not n.startswith("c[")} != boxed:
+        return False, "printed_box is not the printed box of the input"
+    from . import irk_box_recheck, irk_recheck
+    stab = c.get("stability")
+    if route != "order" and (stab.get("claim") != claim or stab.get("verdict") != verd):
+        return False, "the stability verdict is not the claim's verdict"
+
+    if route == "box_wide":
+        if stab["certificate"]["kind"] != "box_wide" or stab["certificate"]["claim_kind"] != kind:
+            return False, "a box-wide REFUTED needs irk_box's box-wide certificate of the same kind"
+        if _given(stab, False) != (A_pr, b_pr):
+            return False, "the box-wide enclosures are not over the printed box"
+        return irk_box_recheck.recheck(stab)
+
+    oc = c["order"]
+    if oc["form"] != "butcher" or oc["input"] != c["input"] or oc["p"] != c["p"]:
+        return False, "the order certificate is not about this input and order"
+    if oc.get("extra") != ("r_inf_zero" if kind == "L" else None):
+        return False, "the order certificate's system is not the claim's (R(inf) = 0 is in it exactly for L)"
+    ok, why = recheck(oc)
+    if not ok:
+        return False, f"order certificate: {why}"
+    if route == "order":
+        if stab is not None:
+            return False, "an order REFUTED rests on the order certificate alone"
+        return (True, "") if oc["kind"] == "refuted" else (False, "an order REFUTED needs a refuted certificate")
+    if oc["kind"] != "verified":
+        return False, "the order certificate is not a VERIFIED"
+    if route in ("exact_table", "exact_witness"):
+        if route == "exact_table":
+            if boxed:
+                return False, "route exact_table on an input with box entries"
+            table = (A_pr, b_pr)
+        else:
+            if oc.get("method") != "exact witness":
+                return False, "route exact_witness without an exact witness"
+            w = {n: Fraction(x) for n, x in oc["witness"].items() if not n.startswith("c[")}
+            if set(w) != set(boxed):
+                return False, "the witness does not name the box entries of A and b"
+            pt = {n: (w[n], w[n]) if n in w else flat_pr[n] for n in names}
+            s = len(b_pr)
+            table = ([[pt[f"A[{i + 1}][{j + 1}]"] for j in range(s)] for i in range(s)],
+                     [pt[f"b[{i + 1}]"] for i in range(s)])
+        if _given(stab, True) != table:
+            return False, f"the exact stability verdict is not about the {label} table"
+        return irk_recheck.recheck(stab)
+
+    # route krawczyk: X x {fixed} of the order certificate, inside the printed box
+    if oc.get("method") not in ("Krawczyk", None):
+        return False, "route krawczyk without a Krawczyk certificate"
+    over = {}
+    for n in boxed:
+        if n in oc["subbox"]:
+            lo, hi = Fraction(oc["subbox"][n][0]), Fraction(oc["subbox"][n][1])
+        else:
+            lo = hi = Fraction(oc["fixed"][n])
+        if not (Fraction(boxed[n][0]) <= lo <= hi <= Fraction(boxed[n][1])):
+            return False, f"X x {{fixed}} is not inside the printed box in {n}"
+        over[n] = (lo, hi)
+    if {n: [Fraction(a), Fraction(b)] for n, (a, b) in c["X"].items()} != \
+            {n: [Fraction(a), Fraction(b)] for n, (a, b) in oc["subbox"].items()}:
+        return False, "X is not the order certificate's sub-box"
+    s = len(b_pr)
+    pt = {n: over.get(n, flat_pr[n]) for n in names}
+    table = ([[pt[f"A[{i + 1}][{j + 1}]"] for j in range(s)] for i in range(s)], [pt[f"b[{i + 1}]"] for i in range(s)])
+    if _given(stab, False) != table:
+        return False, "the stability enclosures are not over X x {fixed} of the order certificate"
+    sc = stab["certificate"]
+    pre = sc["precondition"]
+    if sc["kind"] != "at_order_root" or pre["route"] != "krawczyk" or sc["p"] != c["p"] or sc["claim_kind"] != kind:
+        return False, "route krawczyk needs irk_box's at-root certificate for this order and kind"
+    if sorted(pre["conditions"]) != sorted(list(oc["conditions"]) + list(oc.get("exact", []))):
+        return False, "the stability precondition does not name the order certificate's system"
+    return irk_box_recheck.recheck(stab)
+
+
 def _implicit_keys(cert, val, key, extra):
     """The keys an implicit (or R(inf)) certificate adds, recomputed under val (the witness, or X x {fixed}):
     every entry of A and b (a structural zero is 0) equals the certificate's, and with R(inf) = 0, det A (own

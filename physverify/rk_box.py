@@ -123,8 +123,35 @@ and MAX_WITNESS_POINTS points for the exact witness, and MAX_SECONDS of wall tim
 which the verdict is UNKNOWN('limit: ...'). Missing a witness only costs an answer: the Krawczyk step follows. A time limit makes the verdict depend on the machine in principle; the
 4- and 5-stage tableaux of the tests take well under it (timings in tests/test_rk_box.py).
 
-Not decided here: the SSP coefficient over a box (a later step); A- and L-stability of implicit tables (a later
-step, which reads the certificate keys above).
+STABILITY (2026-12-09; the design note of the implicit box checker, section 1, and Q3, Q4, Q9, Q10 of the dated
+PREREG entry of that day): `stable(method, p, kind)`, kind "A" or "L", decides "a method in the box has order p and
+is A- (L-) stable", Butcher input only. In this order:
+  1. box-wide refutations (irk_box.refute_over_box: AXIS, Q4; R_INF, Q10) over the WHOLE PRINTED box (the
+     half-ulp entry boxes, structural zeros exact), no order needed: REFUTED there is the verdict ("no method in
+     the box is A-stable"). Without p nothing else is tried: UNKNOWN, refused, the reason naming the missing order
+     (Q9).
+  2. order(method, p) (with extra="r_inf_zero" for L, so R(inf) = 0 is in the SAME system as the order conditions).
+     REFUTED: no method in the box has order p, so the claim is REFUTED too (over the printed box). UNKNOWN or a
+     refusal (e.g. det A = 0 for every table of the form, for L): UNKNOWN.
+  3. route (i), an exact witness: irk.a_stable / irk.l_stable decide exactly at the witness table. VERIFIED means
+     that table (in the box) has order p and the property; a failure there is about one method: UNKNOWN (Q3).
+     An all-exact input (the box is a point) is decided the same way, and there a failure IS a REFUTED.
+  4. route (ii), Krawczyk: irk_box.stable_at_order_root over X x {fixed} (the free entries' sub-box X, which holds
+     x*, and the fixed box entries at their values), order_route "krawczyk", order_conditions = the certified
+     system's rows plus the conditions that hold exactly ("R(inf) = 0" among them for L). VERIFIED or UNKNOWN only
+     (Q3). X must lie inside the printed box (checked; else UNKNOWN).
+TWO-BOX RULE: a REFUTED encloses over the printed box, never over X; a PASS at x* encloses over X x {fixed}, never
+over the printed box. The certificate names the box it used: "box": "printed" (box-wide or order refutation, an
+all-exact table), "krawczyk_X" (route ii), "witness" (route i: the witness table, a point of the printed box).
+Certificate keys: "form", "input", "p", "claim_kind", "route" ("box_wide" | "order" | "exact_table" |
+"exact_witness" | "krawczyk"), "box", "printed_box" ({entry: [lo, hi]} of every box entry), "box_wide" (the
+irk_box.refute_over_box verdict, always), "order" (the order certificate, when order ran), "stability" (the
+irk_box or irk verdict the route rests on), and on route (ii) "X" ({free entry: [lo, hi]}) and "table" (A, b as
+[lo, hi] over X x {fixed}). Every VERIFIED / REFUTED is printed only after rk_box_recheck.recheck_stable passes (the
+order re-check, irk_box_recheck or irk_recheck on the stability verdict, and the box label against the enclosures
+the stability verdict was given); otherwise UNKNOWN('certificate failed re-check: ...').
+
+Not decided here: the SSP coefficient over a box (a later step).
 """
 
 from __future__ import annotations
@@ -988,6 +1015,18 @@ def _widths(box: dict) -> str:
     return "; ".join(parts) + "; every other entry exact"
 
 
+def _shown(c: dict) -> str:
+    """The witness part of a VERIFIED text, from the order certificate c."""
+    if c.get("method") == "exact witness":
+        w = c["witness"]
+        return (", ".join(f"{k} = {v}" for k, v in w.items()) if len(w) <= WITNESS_PRINT
+                else f"{len(w)} entries, the certificate's 'witness'")
+    if c.get("free"):
+        return (f"a unique exact root in the certificate's Krawczyk sub-box of {', '.join(c['free'])}"
+                + (", the other box entries at the certificate's 'fixed' values" if c.get("fixed") else ""))
+    return "the certificate's 'fixed' values (no condition involves a box entry)"
+
+
 def text(verdict: str, p: int, *, exact: bool, condition: str | None = None, reason: str | None = None,
          certificate: dict | None = None, extra: str | None = None) -> str:
     """The printed sentence of a verdict, generated from it and its certificate (labels agreed 2026-12-02: a box
@@ -998,17 +1037,7 @@ def text(verdict: str, p: int, *, exact: bool, condition: str | None = None, rea
     if verdict == VERIFIED:
         if exact:
             return f"VERIFIED: this tableau has order {p}"
-        c = certificate or {}
-        if c.get("method") == "exact witness":
-            w = c["witness"]
-            shown = (", ".join(f"{k} = {v}" for k, v in w.items()) if len(w) <= WITNESS_PRINT
-                     else f"{len(w)} entries, the certificate's 'witness'")
-        elif c.get("free"):
-            shown = (f"a unique exact root in the certificate's Krawczyk sub-box of {', '.join(c['free'])}"
-                     + (", the other box entries at the certificate's 'fixed' values" if c.get("fixed") else ""))
-        else:
-            shown = "the certificate's 'fixed' values (no condition involves a box entry)"
-        return f"VERIFIED: a method in the box has order {p} (witness: {shown})"
+        return f"VERIFIED: a method in the box has order {p} (witness: {_shown(certificate or {})})"
     if verdict == REFUTED:
         if exact:
             return f"REFUTED: this tableau does not have order {p} (condition {condition} fails)"
@@ -1058,3 +1087,135 @@ def order(method: dict, p: int, *, free_sets: list | None = None, seconds: float
     if cert is None:
         return done(UNKNOWN, reason=f"no condition excluded over the box; {why}")
     return done(VERIFIED, {**base, "kind": "verified", **cert})
+
+
+# ---------------------------------------------------------------- A- and L-stability (module docstring, STABILITY)
+
+KIND_CLAIM = {"A": "a_stable", "L": "l_stable"}
+
+
+def _point_table(prob: Problem, x):
+    """A and b of a Butcher problem with the box variables at the exact values x (structural zeros 0)."""
+    return [[_peval(a, x) for a in row] for row in prob.A], [_peval(v, x) for v in prob.b]
+
+
+def _box_table(prob: Problem, X):
+    """A and b of a Butcher problem as intervals with the box variables in the intervals X."""
+    return [[_pevali(a, X) for a in row] for row in prob.A], [_pevali(v, X) for v in prob.b]
+
+
+def stable(method: dict, p: int | None, kind: str, *, free_sets: list | None = None, seconds: float | None = None,
+           witness: bool = True) -> dict:
+    """The verdict on "a method in the printed box of `method` has order p and is A-stable" (kind "A") or
+    "... L-stable" (kind "L"); module docstring, STABILITY. p None: only the box-wide refutations (Q9).
+    Returns {"claim", "kind", "p", "verdict", "text", "reason", "route", "certificate", "exact", "witness_search",
+    "seconds"}. free_sets, seconds and witness are passed to `order`. A malformed input (a binary float, a bad
+    shape, a Shu-Osher form, a bad kind or p) raises Unsupported, as `order` does."""
+    from . import irk, irk_box, rk_box_recheck
+    t0 = time.monotonic()
+    if kind not in KIND_CLAIM:
+        raise Unsupported(f"kind {kind!r}: 'A' (A-stable) or 'L' (L-stable)")
+    if not isinstance(method, dict) or list(method) != ["butcher"]:
+        raise Unsupported("stability claims take a Butcher table {'butcher': {'A', 'b'[, 'c']}} (a Shu-Osher "
+                          "input is the form of an explicit method)")
+    if p is not None and (not isinstance(p, int) or isinstance(p, bool) or not 1 <= p <= MAX_ORDER):
+        raise Unsupported(f"order {p!r}: this module decides orders 1..{MAX_ORDER} (or None: box-wide only)")
+    prob = Problem(method, 1 if p is None else p)       # reads every entry: a float or a bad shape is refused here
+    claim, word = KIND_CLAIM[kind], f"{kind}-stable"
+    exact = not prob.names
+    printed = prob.box()
+    A_pr, b_pr = _box_table(prob, printed)
+    claim_text = f"order {p}" + (f" and {R_INF}" if kind == "L" else "")
+    cert = {"form": "butcher", "input": method["butcher"], "p": p, "claim_kind": kind, "route": None, "box": None,
+            "printed_box": {n: _ivstr(iv) for n, iv in zip(prob.names, printed)}}
+    out = {"claim": claim, "kind": kind, "p": p, "exact": exact, "witness_search": None}
+
+    def done(verdict, txt=None, reason=None):
+        if verdict in (VERIFIED, REFUTED):
+            ok, why = rk_box_recheck.recheck_stable({"verdict": verdict, "certificate": cert})
+            if not ok:
+                verdict, reason = UNKNOWN, f"certificate failed re-check: {why}"
+        if verdict == UNKNOWN:
+            txt = f"UNKNOWN: {reason}"
+        out.update(verdict=verdict, text=txt, reason=reason, route=cert["route"], certificate=cert,
+                   seconds=time.monotonic() - t0)
+        return out
+
+    def widths():
+        return _widths(cert["printed_box"])
+
+    # 1. box-wide refutations over the whole printed box (Q4, Q10); no order needed
+    bw = irk_box.refute_over_box(A_pr, b_pr, kind)
+    cert["box_wide"] = bw
+    if bw["verdict"] == REFUTED:
+        cert.update(route="box_wide", box="printed", stability=bw)
+        if exact:
+            return done(REFUTED, f"REFUTED: this tableau is not {word} ({bw['reason']})")
+        return done(REFUTED, f"REFUTED: no method in the box is {word} ({bw['reason']}; enclosures over the whole "
+                             f"printed box, box per entry: {widths()})")
+    if p is None:
+        return done(UNKNOWN, reason=f"refused: an {word} claim needs an order p (Q9: x* is defined by the order "
+                                    f"system); without it only the box-wide refutations apply, and none does "
+                                    f"({bw['reason']})")
+
+    # 2. the order, with R(inf) = 0 in the same system for L
+    extra = "r_inf_zero" if kind == "L" else None
+    try:
+        od = order(method, p, free_sets=free_sets, seconds=seconds, witness=witness, extra=extra)
+    except Unsupported as e:
+        return done(UNKNOWN, reason=f"{claim_text} refused: {e}")
+    out["witness_search"] = od["witness_search"]
+    oc = cert["order"] = od["certificate"]
+    if od["verdict"] == REFUTED:
+        cert.update(route="order", box="printed")
+        if exact:
+            return done(REFUTED, f"REFUTED: this tableau does not have {claim_text} (condition {oc['condition']} "
+                                 f"fails), so it is not of order {p} and {word}")
+        return done(REFUTED, f"REFUTED: no method in the box has order {p} and is {word} (condition "
+                             f"{oc['condition']} of {claim_text} excluded over the box; box per entry: {widths()})")
+    if od["verdict"] != VERIFIED:
+        return done(UNKNOWN, reason=f"{claim_text} not certified: {od['reason']}")
+    fn = irk.l_stable if kind == "L" else irk.a_stable
+
+    def exact_stability(x):
+        A0, b0 = _point_table(prob, x)
+        return fn([[str(v) for v in row] for row in A0], [str(v) for v in b0])
+
+    # 3. an all-exact input: the box is a point, so a failure there is a REFUTED
+    if exact:
+        st = exact_stability([])
+        cert.update(route="exact_table", box="printed", stability=st)
+        if st["verdict"] == VERIFIED:
+            return done(VERIFIED, f"VERIFIED: this tableau has order {p} and is {word}")
+        if st["verdict"] == REFUTED:
+            return done(REFUTED, f"REFUTED: this tableau has order {p} but is not {word} ({st['reason']})")
+        return done(UNKNOWN, reason=f"order {p} holds; {claim}: {st['reason']}")
+
+    # 3. route (i): exact stability at the exact witness
+    if oc.get("method") == "exact witness":
+        st = exact_stability([Fraction(oc["witness"][n]) for n in prob.names])
+        cert.update(route="exact_witness", box="witness", stability=st)
+        if st["verdict"] == VERIFIED:
+            return done(VERIFIED, f"VERIFIED: a method in the box has order {p} and is {word} (witness: "
+                                  f"{_shown(oc)})")
+        return done(UNKNOWN, reason=f"{claim_text} holds at an exact witness, but {claim} there is "
+                                    f"{st['verdict']} ({st['reason']}): a failure at one method of the box is "
+                                    "UNKNOWN, never REFUTED (Q3)")
+
+    # 4. route (ii): interval tests at x* over X x {fixed}
+    X = []
+    for i, n in enumerate(prob.names):
+        iv = (tuple(Fraction(v) for v in oc["subbox"][n]) if n in oc["subbox"]
+              else (Fraction(oc["fixed"][n]),) * 2)
+        if not printed[i][0] <= iv[0] <= iv[1] <= printed[i][1]:
+            return done(UNKNOWN, reason=f"X x {{fixed}} is not inside the printed box in {n}")
+        X.append(iv)
+    A_X, b_X = _box_table(prob, X)
+    st = irk_box.stable_at_order_root(A_X, b_X, p, kind, order_route="krawczyk",
+                                      order_conditions=list(oc["conditions"]) + list(oc.get("exact", [])))
+    cert.update(route="krawczyk", box="krawczyk_X", stability=st, X=dict(oc["subbox"]),
+                table={"A": [[_ivstr(v) for v in row] for row in A_X], "b": [_ivstr(v) for v in b_X]})
+    if st["verdict"] == VERIFIED:
+        return done(VERIFIED, f"VERIFIED: a method in the box has order {p} and is {word} (witness: {_shown(oc)})")
+    return done(UNKNOWN, reason=f"{claim_text} certified by Krawczyk, but {claim} at x* over X x {{fixed}} is "
+                                f"undecided ({st['reason']}): UNKNOWN, never REFUTED (Q3)")
