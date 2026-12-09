@@ -1,0 +1,2308 @@
+[
+ {
+  "id": "T001",
+  "repo": "mberto79/XCALibre.jl",
+  "function": "RK2",
+  "scheme": "SSP-RK2 / Heun's method",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+    "lines": [
+     41,
+     47
+    ],
+    "quote": "SSP-RK2 / Heun's method (2nd order) explicit time stepping. W^(1) = W^n - (dt/V)*R(W^n) W^(2) = W^(1) - (dt/V)*R(W^(1))"
+   },
+   {
+    "file": "docs/src/user_guide/3_numerical_setup.md",
+    "lines": [
+     106,
+     106
+    ],
+    "quote": "| | `RK2()` | Explicit 2-stage SSP Runge-Kutta, 2nd order |"
+   },
+   {
+    "file": "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md",
+    "lines": [
+     44,
+     47
+    ],
+    "quote": "SSP-RK2 / Heun's method (2nd order) explicit time stepping. W^(1) = W^n - (dt/V)*R(W^n) W^(2) = W^(1) - (dt/V)*R(W^(1)) W^{n+1} = 0.5*(W^n + W^(2))"
+   }
+  ]
+ },
+ {
+  "id": "T004",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "DBM453",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     291,
+     291
+    ],
+    "quote": "| | `DBM453` | 3 | 5 | 4 | ✓ | [VSRUW2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     778,
+     780
+    ],
+    "quote": "An IMEX ARK algorithm from [VSRUW2019](@cite), Appendix A, with 4 implicit stages, 5 explicit stages, and 3rd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T069",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "SSP322",
+  "scheme": "SSP322",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     268,
+     271
+    ],
+    "quote": "SSP322 An IMEX SSPRK algorithm from [PR2005](@cite), with 3 implicit stages, 2 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T007",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ARS232",
+  "scheme": "ARS232",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     116,
+     119
+    ],
+    "quote": "ARS232 An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 2 implicit stages, 3 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T060",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ARS343",
+  "scheme": "ARS343",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     132,
+     135
+    ],
+    "quote": "ARS343 An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 3 implicit stages, 4 explicit stages, and 3rd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T046",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "SSP333",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     310,
+     310
+    ],
+    "quote": "| | `SSP333` | 3 | 3 | 3 | | [CGGS2017](@cite) |"
+   }
+  ]
+ },
+ {
+  "id": "T073",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "SSPKnoth",
+  "scheme": "SSPKnoth",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/rosenbrock.jl.md",
+    "lines": [
+     86,
+     88
+    ],
+    "quote": "SSPKnoth A 3-stage, 2nd-order Rosenbrock method developed by Oswald Knoth."
+   },
+   {
+    "file": "docs/src/algo_comparisons.md",
+    "lines": [
+     41,
+     41
+    ],
+    "quote": "* **Overview**: Linearly implicit methods that replace the non-linear Newton iteration of IMEX ARK with a single linear solve per stage"
+   }
+  ]
+ },
+ {
+  "id": "T052",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG252b",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     299,
+     299
+    ],
+    "quote": "| | `IMKG252b` | 2 | 5 | 2 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     677,
+     679
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 5 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T026",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG342a",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     305,
+     305
+    ],
+    "quote": "| | `IMKG342a` | 3 | 4 | 2 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     725,
+     727
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 4, with 2 implicit stages, 4 explicit stages, and 3rd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T062",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG253a",
+  "scheme": "IMKG253a",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     204,
+     207
+    ],
+    "quote": "IMKG253a An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 3 implicit stages, 5 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T010",
+  "repo": "vavrines/Kinetic.jl",
+  "function": "step!",
+  "scheme": null,
+  "stated_order": null,
+  "evidence": [
+   {
+    "file": "docs/src/api_step.md",
+    "lines": [
+     1,
+     6
+    ],
+    "quote": "Implicit-explicit step function"
+   },
+   {
+    "file": "docs/src/solver_update.md",
+    "lines": [
+     21,
+     21
+    ],
+    "quote": "The current solver adopts implicit-explicit (IMEX) uniformly."
+   },
+   {
+    "file": "docs/src/eg_cavity.md",
+    "lines": [
+     202,
+     202
+    ],
+    "quote": "KitBase.step!("
+   }
+  ]
+ },
+ {
+  "id": "T059",
+  "repo": "sintefmath/Jutul.jl",
+  "function": "simulate",
+  "scheme": null,
+  "stated_order": null,
+  "evidence": [
+   {
+    "file": "docs/src/index.md",
+    "lines": [
+     9,
+     9
+    ],
+    "quote": "is an experimental Julia framework for multiphysics processes based on implicit finite-volume methods with automatic differentiation."
+   },
+   {
+    "file": "_docstrings/src/simulator/simulator.jl.md",
+    "lines": [
+     27,
+     28
+    ],
+    "quote": "`timesteps`: Vector of desired report steps. The simulator will perform time integration until `sum(timesteps)`."
+   },
+   {
+    "file": "README.md",
+    "lines": [
+     10,
+     10
+    ],
+    "quote": "Experimental Julia framework for fully differentiable multiphysics simulators based on implicit finite-volume methods with automatic differentiation."
+   },
+   {
+    "file": "docs/src/usage.md",
+    "lines": [
+     255,
+     256
+    ],
+    "quote": "`timesteps`: Vector of desired report steps. The simulator will perform time integration until `sum(timesteps)`."
+   }
+  ]
+ },
+ {
+  "id": "T014",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG254c",
+  "scheme": "IMKG254c",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     236,
+     239
+    ],
+    "quote": "IMKG254c An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 4 implicit stages, 5 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T020",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARK548L2SA2",
+  "stated_order": 5,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     290,
+     290
+    ],
+    "quote": "| | `ARK548L2SA2` | 5 | 8 | 7 | ✓ | [KC2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     804,
+     806
+    ],
+    "quote": "An IMEX ARK algorithm from [KC2019](@cite), Table 8, with 7 implicit stages, 8 explicit stages, and 5th order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T066",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "SSP333",
+  "scheme": "SSP333",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     284,
+     288
+    ],
+    "quote": "SSP333(; β = 1/2 + √3/6) Family of IMEX SSPRK algorithms parametrized by the value β from [CGGS2017](@cite), Section 3.2, with 3 implicit stages, 3 explicit stages, and 3rd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T031",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS122",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     282,
+     282
+    ],
+    "quote": "| | `ARS122` | 2 | 2 | 1 | | [ARS1997](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     579,
+     581
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 1 implicit stage, 2 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T019",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS443",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     287,
+     287
+    ],
+    "quote": "| | `ARS443` | 3 | 5 | 4 | ✓ | [ARS1997](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     619,
+     621
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 4 implicit stages, 4 explicit stages, and 3rd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T042",
+  "repo": "gimli-org/pyGIMLi",
+  "function": "solveFiniteElements",
+  "scheme": "implicit Euler",
+  "stated_order": null,
+  "evidence": [
+   {
+    "file": "_docstrings/pygimli/solver/solver.py.md",
+    "lines": [
+     845,
+     845
+    ],
+    "quote": "def solveFiniteElements(mesh, a=1.0, b=None, f=0.0, bc=None, times=None, c=1.0,"
+   },
+   {
+    "file": "_docstrings/pygimli/solver/solver.py.md",
+    "lines": [
+     920,
+     920
+    ],
+    "quote": "* :math:`\\theta = 1`, implicit Euler"
+   },
+   {
+    "file": "_docstrings/pygimli/solver/solver.py.md",
+    "lines": [
+     845,
+     845
+    ],
+    "quote": "def solveFiniteElements(mesh, a=1.0, b=None, f=0.0, bc=None, times=None, c=1.0, userData={}, verbose=False, **kwargs):"
+   },
+   {
+    "file": "_docstrings/pygimli/solver/solver.py.md",
+    "lines": [
+     920,
+     920
+    ],
+    "quote": "implicit Euler"
+   }
+  ]
+ },
+ {
+  "id": "T065",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG243a",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     297,
+     297
+    ],
+    "quote": "| | `IMKG243a` | 2 | 4 | 3 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     661,
+     663
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 3 implicit stages, 4 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T077",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG253b",
+  "scheme": "IMKG253b",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     212,
+     215
+    ],
+    "quote": "IMKG253b An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 3 implicit stages, 5 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T017",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "SSP433",
+  "scheme": "SSP433",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     294,
+     297
+    ],
+    "quote": "SSP433 An IMEX SSPRK algorithm from [PR2005](@cite), with 4 implicit stages, 3 explicit stages, and 3rd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T044",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG254a",
+  "scheme": "IMKG254a",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     220,
+     223
+    ],
+    "quote": "IMKG254a An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 4 implicit stages, 5 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T035",
+  "repo": "WIAS-PDELib/VoronoiFVM.jl",
+  "function": "solve",
+  "scheme": "implicit Euler",
+  "stated_order": null,
+  "evidence": [
+   {
+    "file": "docs/src/solver.md",
+    "lines": [
+     29,
+     31
+    ],
+    "quote": "solve(system; kwargs...) Built-in solution method for [`VoronoiFVM.System`](@ref)."
+   },
+   {
+    "file": "docs/src/solver.md",
+    "lines": [
+     54,
+     56
+    ],
+    "quote": "__Implicit Euler transient solver__: Invoked if `times` kwarg is given. Use implicit Euler method + damped Newton's method to solve time dependent problem."
+   },
+   {
+    "file": "docs/src/solver.md",
+    "lines": [
+     69,
+     72
+    ],
+    "quote": "Solve one time step of the implicit Euler method. - `time` (default: `0`): Set time value. - `tstep`: time step Returns a [`DenseSolutionArray`](@ref) or [`SparseSolutionArray`](@ref)"
+   },
+   {
+    "file": "docs/src/method.md",
+    "lines": [
+     109,
+     112
+    ],
+    "quote": "Semidiscretization in time (for implicit Euler) leads to"
+   },
+   {
+    "file": "docs/src/method.md",
+    "lines": [
+     121,
+     121
+    ],
+    "quote": "The implicit Euler method is the default solver for time dependent problems."
+   },
+   {
+    "file": "docs/src/solver.md",
+    "lines": [
+     3,
+     5
+    ],
+    "quote": "The package comes with a [built-in solve method](@ref \"Built-in solver\") which solves stationary problems, homotopy embedding problems and transient problems via the implicit Euler method."
+   },
+   {
+    "file": "docs/src/method.md",
+    "lines": [
+     109,
+     111
+    ],
+    "quote": "Semidiscretization in time (for implicit Euler) leads to"
+   }
+  ]
+ },
+ {
+  "id": "T038",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG242b",
+  "scheme": "IMKG242b",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     172,
+     175
+    ],
+    "quote": "IMKG242b An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 4 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T032",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS111",
+  "stated_order": 1,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     280,
+     280
+    ],
+    "quote": "| **IMEX ARK** | `ARS111` | 1 | 2 | 1 | | [ARS1997](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     561,
+     563
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 1 implicit stage, 1 explicit stage and 1st order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T013",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "RosenbrockAlgorithm",
+  "scheme": "SSPKnoth",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1096,
+     1099
+    ],
+    "quote": "A 3-stage, 2nd-order Rosenbrock method developed by Oswald Knoth."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1047,
+     1050
+    ],
+    "quote": "Linearly implicit methods that replace Newton iterations with a single linear solve per stage."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     1101,
+     1104
+    ],
+    "quote": "alg = CTS.RosenbrockAlgorithm(CTS.tableau(SSPKnoth()))"
+   }
+  ]
+ },
+ {
+  "id": "T054",
+  "repo": "mberto79/XCALibre.jl",
+  "function": "CrankNicolson",
+  "scheme": "CrankNicolson",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/user_guide/3_numerical_setup.md",
+    "lines": [
+     21,
+     21
+    ],
+    "quote": "| CrankNicolson | Second order trapezoidal scheme (implicit); `CrankNicolson(ψ)` with an off-centring coefficient `ψ` |"
+   },
+   {
+    "file": "docs/src/user_guide/3_numerical_setup.md",
+    "lines": [
+     23,
+     26
+    ],
+    "quote": "`CrankNicolson` evaluates every term of an equation at the new time level ``t^{n+1}`` and takes the time derivative as"
+   },
+   {
+    "file": "docs/src/user_guide/3_numerical_setup.md",
+    "lines": [
+     23,
+     23
+    ],
+    "quote": "`CrankNicolson` evaluates every term of an equation at the new time level ``t^{n+1}`` and takes the time derivative as"
+   },
+   {
+    "file": "_docstrings/src/Discretise/Discretise_0_types.jl.md",
+    "lines": [
+     79,
+     81
+    ],
+    "quote": "`ψ = 1` is the second-order trapezoidal rule"
+   }
+  ]
+ },
+ {
+  "id": "T006",
+  "repo": "vavrines/Kinetic.jl",
+  "function": "update!",
+  "scheme": "implicit-explicit (IMEX)",
+  "stated_order": null,
+  "evidence": [
+   {
+    "file": "docs/src/solver_update.md",
+    "lines": [
+     3,
+     5
+    ],
+    "quote": "signature: function update!(KS, ctr, face, dt)"
+   },
+   {
+    "file": "docs/src/solver_update.md",
+    "lines": [
+     21,
+     21
+    ],
+    "quote": "The current solver adopts implicit-explicit (IMEX) uniformly."
+   }
+  ]
+ },
+ {
+  "id": "T074",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ARS111",
+  "scheme": "ARS111",
+  "stated_order": 1,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     82,
+     85
+    ],
+    "quote": "ARS111 An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 1 implicit stage, 1 explicit stage and 1st order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T053",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARK437L2SA1",
+  "stated_order": 4,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     289,
+     289
+    ],
+    "quote": "| | `ARK437L2SA1` | 4 | 7 | 6 | ✓ | [KC2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     795,
+     797
+    ],
+    "quote": "An IMEX ARK algorithm from [KC2019](@cite), Table 8, with 6 implicit stages, 7 explicit stages, and 4th order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T037",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "DBM453",
+  "scheme": "DBM453",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     302,
+     305
+    ],
+    "quote": "DBM453 An IMEX ARK algorithm from [VSRUW2019](@cite), Appendix A, with 4 implicit stages, 5 explicit stages, and 3rd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T023",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "SSP433",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     311,
+     311
+    ],
+    "quote": "| | `SSP433` | 3 | 4 | 3 | | [GKC2013](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     768,
+     770
+    ],
+    "quote": "An IMEX SSPRK algorithm from [PR2005](@cite), with 4 implicit stages, 3 explicit stages, and 3rd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T039",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG232a",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     293,
+     293
+    ],
+    "quote": "| | `IMKG232a` | 2 | 3 | 2 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     629,
+     631
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 3 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T027",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG232b",
+  "scheme": "IMKG232b",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     156,
+     159
+    ],
+    "quote": "IMKG232b An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 3 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T029",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG343a",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     306,
+     306
+    ],
+    "quote": "| | `IMKG343a` | 3 | 4 | 3 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     733,
+     735
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 4, with 3 implicit stages, 4 explicit stages, and 3rd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T043",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG254a",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     302,
+     302
+    ],
+    "quote": "| | `IMKG254a` | 2 | 5 | 4 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     701,
+     703
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 4 implicit stages, 5 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T050",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG252a",
+  "scheme": "IMKG252a",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     188,
+     191
+    ],
+    "quote": "IMKG252a An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 5 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T072",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "SSP332",
+  "scheme": "SSP332",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     276,
+     279
+    ],
+    "quote": "SSP332 An IMEX SSPRK algorithm from [PR2005](@cite), with 3 implicit stages, 3 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T064",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ARS233",
+  "scheme": "ARS233",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     108,
+     111
+    ],
+    "quote": "ARS233 An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 2 implicit stages, 3 explicit stages, and 3rd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T041",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG253a",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     300,
+     300
+    ],
+    "quote": "| | `IMKG253a` | 2 | 5 | 3 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     685,
+     687
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 3 implicit stages, 5 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T063",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARK2GKC",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     288,
+     288
+    ],
+    "quote": "| | `ARK2GKC` | 2 | 3 | 2 | | [GKC2013](@cite) |"
+   }
+  ]
+ },
+ {
+  "id": "T009",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG252a",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     298,
+     298
+    ],
+    "quote": "| | `IMKG252a` | 2 | 5 | 2 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     669,
+     671
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 5 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T045",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ARS122",
+  "scheme": "ARS122",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     100,
+     103
+    ],
+    "quote": "ARS122 An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 1 implicit stage, 2 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T055",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ARK548L2SA2",
+  "scheme": "ARK548L2SA2",
+  "stated_order": 5,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     337,
+     340
+    ],
+    "quote": "ARK548L2SA2 An IMEX ARK algorithm from [KC2019](@cite), Table 8, with 7 implicit stages, 8 explicit stages, and 5th order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T049",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS232",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     284,
+     284
+    ],
+    "quote": "| | `ARS232` | 2 | 3 | 2 | | [ARS1997](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     595,
+     597
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 2 implicit stages, 3 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T061",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS343",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     286,
+     286
+    ],
+    "quote": "| | `ARS343` | 3 | 4 | 3 | ✓ | [ARS1997](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     611,
+     613
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 3 implicit stages, 4 explicit stages, and 3rd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T015",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG232b",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     294,
+     294
+    ],
+    "quote": "| | `IMKG232b` | 2 | 3 | 2 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     637,
+     639
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 3 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T016",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG252b",
+  "scheme": "IMKG252b",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     196,
+     199
+    ],
+    "quote": "IMKG252b An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 5 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T076",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG342a",
+  "scheme": "IMKG342a",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     244,
+     247
+    ],
+    "quote": "IMKG342a An IMEX ARK algorithm from [SVTG2019](@cite), Table 4, with 2 implicit stages, 4 explicit stages, and 3rd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T036",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "SSP322",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     308,
+     308
+    ],
+    "quote": "| | `SSP322` | 2 | 3 | 2 | | [PR2005](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     751,
+     753
+    ],
+    "quote": "An IMEX SSPRK algorithm from [PR2005](@cite), with 3 implicit stages, 2 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T075",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS233",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     285,
+     285
+    ],
+    "quote": "| | `ARS233` | 3 | 3 | 2 | | [ARS1997](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     587,
+     589
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 2 implicit stages, 3 explicit stages, and 3rd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T034",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ARK437L2SA1",
+  "scheme": "ARK437L2SA1",
+  "stated_order": 4,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     328,
+     331
+    ],
+    "quote": "ARK437L2SA1 An IMEX ARK algorithm from [KC2019](@cite), Table 8, with 6 implicit stages, 7 explicit stages, and 4th order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T070",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ARS222",
+  "scheme": "ARS222",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     124,
+     127
+    ],
+    "quote": "ARS222 An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 2 implicit stages, 2 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T025",
+  "repo": null,
+  "function": null,
+  "scheme": null,
+  "stated_order": null,
+  "evidence": [
+   {
+    "file": null,
+    "lines": null,
+    "quote": "3-stage L-stable SDIRK: A = [[g3, 0, 0], [(1 - g3)/2, g3, 0], [b1, b2, g3]], b = (b1, b2, g3), b1 = -(6 g3^2 - 16 g3 + 1)/4 = 1.2084966..., b2 = (6 g3^2 - 20 g3 + 5)/4 = -0.6443631..."
+   }
+  ]
+ },
+ {
+  "id": "T068",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG243a",
+  "scheme": "IMKG243a",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     180,
+     183
+    ],
+    "quote": "IMKG243a An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 3 implicit stages, 4 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T030",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG254b",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     303,
+     303
+    ],
+    "quote": "| | `IMKG254b` | 2 | 5 | 4 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     709,
+     711
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 4 implicit stages, 5 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T024",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ARS443",
+  "scheme": "ARS443",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     140,
+     143
+    ],
+    "quote": "ARS443 An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 4 implicit stages, 4 explicit stages, and 3rd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T002",
+  "repo": "idaholab/moose",
+  "function": "BDF2",
+  "scheme": "BDF-2",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "framework/doc/content/source/timeintegrators/BDF2.md",
+    "lines": [
+     1,
+     6
+    ],
+    "quote": "BDF2 !syntax description /Executioner/TimeIntegrator/BDF2 The backwards differencing formula of second order, BDF-2, is a linear, two-step, second-order method."
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/BDF2.md",
+    "lines": [
+     16,
+     20
+    ],
+    "quote": "BDF-2 can be written: !equation U(t+2\\Delta t) = \\dfrac{4}{3}U(t+\\Delta t) - \\dfrac{1}{3}U(t)"
+   },
+   {
+    "file": "tutorials/darcy_thermo_mech/doc/content/workshop/systems/timeintegrators.md",
+    "lines": [
+     12,
+     12
+    ],
+    "quote": "`bdf2`: Second order backward difference formula"
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/BDF2.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# BDF2"
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/BDF2.md",
+    "lines": [
+     5,
+     5
+    ],
+    "quote": "The backwards differencing formula of second order, BDF-2, is a linear, two-step, second-order method."
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/BDF2.md",
+    "lines": [
+     14,
+     14
+    ],
+    "quote": "\\dfrac{\\partial U}{\\partial t} = A(t, U(t))"
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/BDF2.md",
+    "lines": [
+     20,
+     20
+    ],
+    "quote": "U(t+2\\Delta t) = \\dfrac{4}{3}U(t+\\Delta t) - \\dfrac{1}{3}U(t)"
+   }
+  ]
+ },
+ {
+  "id": "T067",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "SSP222",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     307,
+     307
+    ],
+    "quote": "| **IMEX SSPRK** | `SSP222` | 2 | 2 | 2 | | [PR2005](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     743,
+     745
+    ],
+    "quote": "An IMEX SSPRK algorithm from [PR2005](@cite), with 2 implicit stages, 2 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T003",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "SSP332",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     309,
+     309
+    ],
+    "quote": "| | `SSP332` | 2 | 3 | 3 | | [GKC2013](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     759,
+     761
+    ],
+    "quote": "An IMEX SSPRK algorithm from [PR2005](@cite), with 3 implicit stages, 3 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T058",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG242b",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     296,
+     296
+    ],
+    "quote": "| | `IMKG242b` | 2 | 4 | 2 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     653,
+     655
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 4 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T018",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG254c",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     304,
+     304
+    ],
+    "quote": "| | `IMKG254c` | 2 | 5 | 4 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     717,
+     719
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 4 implicit stages, 5 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T071",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG254b",
+  "scheme": "IMKG254b",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     228,
+     231
+    ],
+    "quote": "IMKG254b An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 4 implicit stages, 5 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T057",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ARS121",
+  "scheme": "ARS121",
+  "stated_order": 1,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     91,
+     94
+    ],
+    "quote": "ARS121 An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 1 implicit stage, 2 explicit stages, and 1st order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T048",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG242a",
+  "scheme": "IMKG242a",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     164,
+     167
+    ],
+    "quote": "IMKG242a An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 4 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T051",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "SSP222",
+  "scheme": "SSP222",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     260,
+     263
+    ],
+    "quote": "SSP222 An IMEX SSPRK algorithm from [PR2005](@cite), with 2 implicit stages, 2 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T056",
+  "repo": "gimli-org/pyGIMLi",
+  "function": "crankNicolson",
+  "scheme": "Backward difference scheme",
+  "stated_order": null,
+  "evidence": [
+   {
+    "file": "_docstrings/pygimli/solver/solver.py.md",
+    "lines": [
+     982,
+     982
+    ],
+    "quote": "def crankNicolson(times, S, I, f=None, u0=None, theta=1.0, dirichlet=None, solver=None, progress=None):"
+   },
+   {
+    "file": "_docstrings/pygimli/solver/solver.py.md",
+    "lines": [
+     1005,
+     1005
+    ],
+    "quote": "* 0: Backward difference scheme (implicit)"
+   },
+   {
+    "file": "_docstrings/pygimli/solver/solver.py.md",
+    "lines": [
+     1005,
+     1005
+    ],
+    "quote": "0: Backward difference scheme (implicit)"
+   }
+  ]
+ },
+ {
+  "id": "T021",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG242a",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     295,
+     295
+    ],
+    "quote": "| | `IMKG242a` | 2 | 4 | 2 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     645,
+     647
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 4 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T005",
+  "repo": "mberto79/XCALibre.jl",
+  "function": "Euler",
+  "scheme": "Euler",
+  "stated_order": 1,
+  "evidence": [
+   {
+    "file": "docs/src/user_guide/3_numerical_setup.md",
+    "lines": [
+     20,
+     20
+    ],
+    "quote": "| Euler | First order implicit Euler scheme (implicit)|"
+   }
+  ]
+ },
+ {
+  "id": "T028",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "HOMMEM1",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     292,
+     292
+    ],
+    "quote": "| | `HOMMEM1` | 2 | 6 | 5 | ✓ | [GTBBS2020](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     786,
+     788
+    ],
+    "quote": "An IMEX ARK algorithm from [GTBBS2020](@cite), section 4.1, with 5 implicit stages, 6 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T033",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS222",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     283,
+     283
+    ],
+    "quote": "| | `ARS222` | 2 | 3 | 2 | | [ARS1997](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     603,
+     605
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 2 implicit stages, 2 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T040",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "ARK2GKC",
+  "scheme": "ARK2GKC",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     318,
+     321
+    ],
+    "quote": "ARK2GKC(; paper_version = false) An IMEX ARK algorithm from [GKC2013](@cite) with 2 implicit stages, 3 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T022",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG343a",
+  "scheme": "IMKG343a",
+  "stated_order": 3,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     252,
+     255
+    ],
+    "quote": "IMKG343a An IMEX ARK algorithm from [SVTG2019](@cite), Table 4, with 3 implicit stages, 4 explicit stages, and 3rd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T047",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "IMKG253b",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     301,
+     301
+    ],
+    "quote": "| | `IMKG253b` | 2 | 5 | 3 | | [SVTG2019](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     693,
+     695
+    ],
+    "quote": "An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 3 implicit stages, 5 explicit stages, and 2nd order accuracy."
+   }
+  ]
+ },
+ {
+  "id": "T011",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "HOMMEM1",
+  "scheme": "HOMMEM1",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     310,
+     313
+    ],
+    "quote": "HOMMEM1 An IMEX ARK algorithm from [GTBBS2020](@cite), section 4.1, with 5 implicit stages, 6 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T012",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMKG232a",
+  "scheme": "IMKG232a",
+  "stated_order": 2,
+  "evidence": [
+   {
+    "file": "_docstrings/src/solvers/imex_tableaus.jl.md",
+    "lines": [
+     148,
+     151
+    ],
+    "quote": "IMKG232a An IMEX ARK algorithm from [SVTG2019](@cite), Table 3, with 2 implicit stages, 3 explicit stages, and 2nd order accuracy"
+   }
+  ]
+ },
+ {
+  "id": "T008",
+  "repo": "CliMA/ClimaTimeSteppers.jl",
+  "function": "IMEXAlgorithm",
+  "scheme": "ARS121",
+  "stated_order": 1,
+  "evidence": [
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     509,
+     512
+    ],
+    "quote": "An implicit-explicit Runge-Kutta algorithm."
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     516,
+     519
+    ],
+    "quote": "`name`: an algorithm name such as `ARS343()`, `SSP333()`, etc."
+   },
+   {
+    "file": "docs/src/algorithm_formulations/ode_solvers.md",
+    "lines": [
+     281,
+     281
+    ],
+    "quote": "| | `ARS121` | 1 | 2 | 1 | | [ARS1997](@cite) |"
+   },
+   {
+    "file": "docs/src/api/ode_solvers.md",
+    "lines": [
+     570,
+     572
+    ],
+    "quote": "An IMEX ARK algorithm from [ARS1997](@cite), section 2, with 1 implicit stage, 2 explicit stages, and 1st order accuracy."
+   }
+  ]
+ }
+]

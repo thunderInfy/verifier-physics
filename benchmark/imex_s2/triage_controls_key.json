@@ -1,0 +1,42 @@
+{
+ "what": "IMEX stage 2 triage controls: source and expected class (benchmark/imex_s2/make_triage_inputs.py); NOT a sandbox input",
+ "controls": [
+  {
+   "name": "control-order",
+   "source": {
+    "key": "mberto79/XCALibre.jl#3",
+    "path": "benchmark/adapters_r5/QUEUE.json"
+   },
+   "expected_classes": [
+    "order"
+   ],
+   "why": "IN DOMAIN stage B claim (QUEUE.json entry RK2, stage_b true, both writers, order docs-stated 2), not among the 89 frozen keys: explicit 2-stage SSP Runge-Kutta, 2nd order",
+   "id": "T001"
+  },
+  {
+   "name": "control-multistep",
+   "source": {
+    "key": "idaholab/moose#4",
+    "path": "benchmark/adapters_r5/QUEUE.json"
+   },
+   "expected_classes": [
+    "OUT: multistep"
+   ],
+   "why": "stage B OUT OF DOMAIN claim whose reported code is multistep (QUEUE.json no_adapter): BDF2, 'a linear, two-step, second-order method'; its docs bundle is not in the sandbox, so the writers see the quotes only",
+   "id": "T002"
+  },
+  {
+   "name": "control-lstable",
+   "source": {
+    "path": "benchmark/prereg/20261209T084957Z-prereg-imex-s1-ladder.md",
+    "line": 17,
+    "cited": "Alexander, SIAM J. Numer. Anal. 14 (1977) 1006-1021"
+   },
+   "expected_classes": [
+    "L-stable"
+   ],
+   "why": "stage 1 ladder positive SD3, the 3-stage L-stable SDIRK (L-stable VERIFIED in stage 1 runs 1 and 2); no repository, so repo and the evidence file and lines are null",
+   "id": "T025"
+  }
+ ]
+}

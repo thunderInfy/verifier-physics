@@ -1,0 +1,241 @@
+{
+ "what": "opaque triage id -> frozen key or control (benchmark/imex_s2/make_triage_inputs.py); NOT a sandbox input",
+ "id_seed": 0,
+ "writer_seeds": {
+  "w1": 1,
+  "w2": 2
+ },
+ "map": {
+  "T001": {
+   "control": "control-order"
+  },
+  "T002": {
+   "control": "control-multistep"
+  },
+  "T003": {
+   "key": "CliMA/ClimaTimeSteppers.jl#39"
+  },
+  "T004": {
+   "key": "CliMA/ClimaTimeSteppers.jl#21"
+  },
+  "T005": {
+   "key": "mberto79/XCALibre.jl#0"
+  },
+  "T006": {
+   "key": "vavrines/Kinetic.jl#1"
+  },
+  "T007": {
+   "key": "CliMA/ClimaTimeSteppers.jl#51"
+  },
+  "T008": {
+   "key": "CliMA/ClimaTimeSteppers.jl#11"
+  },
+  "T009": {
+   "key": "CliMA/ClimaTimeSteppers.jl#28"
+  },
+  "T010": {
+   "key": "vavrines/Kinetic.jl#0"
+  },
+  "T011": {
+   "key": "CliMA/ClimaTimeSteppers.jl#70"
+  },
+  "T012": {
+   "key": "CliMA/ClimaTimeSteppers.jl#55"
+  },
+  "T013": {
+   "key": "CliMA/ClimaTimeSteppers.jl#46"
+  },
+  "T014": {
+   "key": "CliMA/ClimaTimeSteppers.jl#66"
+  },
+  "T015": {
+   "key": "CliMA/ClimaTimeSteppers.jl#24"
+  },
+  "T016": {
+   "key": "CliMA/ClimaTimeSteppers.jl#61"
+  },
+  "T017": {
+   "key": "CliMA/ClimaTimeSteppers.jl#77"
+  },
+  "T018": {
+   "key": "CliMA/ClimaTimeSteppers.jl#34"
+  },
+  "T019": {
+   "key": "CliMA/ClimaTimeSteppers.jl#17"
+  },
+  "T020": {
+   "key": "CliMA/ClimaTimeSteppers.jl#20"
+  },
+  "T021": {
+   "key": "CliMA/ClimaTimeSteppers.jl#25"
+  },
+  "T022": {
+   "key": "CliMA/ClimaTimeSteppers.jl#68"
+  },
+  "T023": {
+   "key": "CliMA/ClimaTimeSteppers.jl#41"
+  },
+  "T024": {
+   "key": "CliMA/ClimaTimeSteppers.jl#54"
+  },
+  "T025": {
+   "control": "control-lstable"
+  },
+  "T026": {
+   "key": "CliMA/ClimaTimeSteppers.jl#35"
+  },
+  "T027": {
+   "key": "CliMA/ClimaTimeSteppers.jl#56"
+  },
+  "T028": {
+   "key": "CliMA/ClimaTimeSteppers.jl#22"
+  },
+  "T029": {
+   "key": "CliMA/ClimaTimeSteppers.jl#36"
+  },
+  "T030": {
+   "key": "CliMA/ClimaTimeSteppers.jl#33"
+  },
+  "T031": {
+   "key": "CliMA/ClimaTimeSteppers.jl#12"
+  },
+  "T032": {
+   "key": "CliMA/ClimaTimeSteppers.jl#10"
+  },
+  "T033": {
+   "key": "CliMA/ClimaTimeSteppers.jl#13"
+  },
+  "T034": {
+   "key": "CliMA/ClimaTimeSteppers.jl#71"
+  },
+  "T035": {
+   "key": "WIAS-PDELib/VoronoiFVM.jl#0"
+  },
+  "T036": {
+   "key": "CliMA/ClimaTimeSteppers.jl#38"
+  },
+  "T037": {
+   "key": "CliMA/ClimaTimeSteppers.jl#69"
+  },
+  "T038": {
+   "key": "CliMA/ClimaTimeSteppers.jl#58"
+  },
+  "T039": {
+   "key": "CliMA/ClimaTimeSteppers.jl#23"
+  },
+  "T040": {
+   "key": "CliMA/ClimaTimeSteppers.jl#73"
+  },
+  "T041": {
+   "key": "CliMA/ClimaTimeSteppers.jl#30"
+  },
+  "T042": {
+   "key": "gimli-org/pyGIMLi#3"
+  },
+  "T043": {
+   "key": "CliMA/ClimaTimeSteppers.jl#32"
+  },
+  "T044": {
+   "key": "CliMA/ClimaTimeSteppers.jl#64"
+  },
+  "T045": {
+   "key": "CliMA/ClimaTimeSteppers.jl#49"
+  },
+  "T046": {
+   "key": "CliMA/ClimaTimeSteppers.jl#40"
+  },
+  "T047": {
+   "key": "CliMA/ClimaTimeSteppers.jl#31"
+  },
+  "T048": {
+   "key": "CliMA/ClimaTimeSteppers.jl#57"
+  },
+  "T049": {
+   "key": "CliMA/ClimaTimeSteppers.jl#14"
+  },
+  "T050": {
+   "key": "CliMA/ClimaTimeSteppers.jl#60"
+  },
+  "T051": {
+   "key": "CliMA/ClimaTimeSteppers.jl#74"
+  },
+  "T052": {
+   "key": "CliMA/ClimaTimeSteppers.jl#29"
+  },
+  "T053": {
+   "key": "CliMA/ClimaTimeSteppers.jl#19"
+  },
+  "T054": {
+   "key": "mberto79/XCALibre.jl#1"
+  },
+  "T055": {
+   "key": "CliMA/ClimaTimeSteppers.jl#72"
+  },
+  "T056": {
+   "key": "gimli-org/pyGIMLi#5"
+  },
+  "T057": {
+   "key": "CliMA/ClimaTimeSteppers.jl#48"
+  },
+  "T058": {
+   "key": "CliMA/ClimaTimeSteppers.jl#26"
+  },
+  "T059": {
+   "key": "sintefmath/Jutul.jl#0"
+  },
+  "T060": {
+   "key": "CliMA/ClimaTimeSteppers.jl#53"
+  },
+  "T061": {
+   "key": "CliMA/ClimaTimeSteppers.jl#16"
+  },
+  "T062": {
+   "key": "CliMA/ClimaTimeSteppers.jl#62"
+  },
+  "T063": {
+   "key": "CliMA/ClimaTimeSteppers.jl#18"
+  },
+  "T064": {
+   "key": "CliMA/ClimaTimeSteppers.jl#50"
+  },
+  "T065": {
+   "key": "CliMA/ClimaTimeSteppers.jl#27"
+  },
+  "T066": {
+   "key": "CliMA/ClimaTimeSteppers.jl#78"
+  },
+  "T067": {
+   "key": "CliMA/ClimaTimeSteppers.jl#37"
+  },
+  "T068": {
+   "key": "CliMA/ClimaTimeSteppers.jl#59"
+  },
+  "T069": {
+   "key": "CliMA/ClimaTimeSteppers.jl#75"
+  },
+  "T070": {
+   "key": "CliMA/ClimaTimeSteppers.jl#52"
+  },
+  "T071": {
+   "key": "CliMA/ClimaTimeSteppers.jl#65"
+  },
+  "T072": {
+   "key": "CliMA/ClimaTimeSteppers.jl#76"
+  },
+  "T073": {
+   "key": "CliMA/ClimaTimeSteppers.jl#83"
+  },
+  "T074": {
+   "key": "CliMA/ClimaTimeSteppers.jl#47"
+  },
+  "T075": {
+   "key": "CliMA/ClimaTimeSteppers.jl#15"
+  },
+  "T076": {
+   "key": "CliMA/ClimaTimeSteppers.jl#67"
+  },
+  "T077": {
+   "key": "CliMA/ClimaTimeSteppers.jl#63"
+  }
+ }
+}

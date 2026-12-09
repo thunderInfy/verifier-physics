@@ -1,0 +1,58 @@
+{
+ "rule": "file: sha256 of its bytes; folder: sha256 of the listing of '<sha256>  <relative path>\\n' per regular file, sorted by path",
+ "files": {
+  "benchmark/imex_s2/triage/TRIAGE_BRIEF.md": "d1ce908019b53b5456d96dfe6b4a385fd4271399e5208713a7218947b78cd547",
+  "benchmark/imex_s2/triage/TRIAGE_ITEMS_w1.json": "fbd9f696b019b5a28a4870f1f9a5103b3adf3214f9649700a5f5fad63ee24c90",
+  "benchmark/imex_s2/triage/TRIAGE_ITEMS_w2.json": "1d9fdc54e15a3fef63ac1900d7580d5b9014e28f2c67593b4ea70bdb35885065"
+ },
+ "folders": {
+  "benchmark/claims_r5/docs/CliMA__ClimaTimeSteppers.jl": {
+   "sha256": "c0f7e3939de524793685522a003542b7b26e30ffd80ec63550b7de4780beb03a",
+   "files": 59,
+   "bytes": 428821
+  },
+  "benchmark/claims_r5/docs/gimli-org__pyGIMLi": {
+   "sha256": "01eb332968a1a9f5bba72eaaf982a7b2bb97cd2731f07fa3a41f89d3da0e3ed4",
+   "files": 67,
+   "bytes": 450407
+  },
+  "benchmark/claims_r5/docs/mberto79__XCALibre.jl": {
+   "sha256": "1f65bf6e3fdc2c6a6379bd166a5571d99dac00fd5c1016ae9fa424a1acc48016",
+   "files": 100,
+   "bytes": 433601
+  },
+  "benchmark/claims_r5/docs/sintefmath__Jutul.jl": {
+   "sha256": "cc0d8af257df6de23051b1d023dd0929535bbc97705fe2d78c9b384b8cb37f5e",
+   "files": 115,
+   "bytes": 374226
+  },
+  "benchmark/claims_r5/docs/vavrines__Kinetic.jl": {
+   "sha256": "b37f232127049806aa4e9ce8f1c4e9880551e361ec9665a78a8da1c3627dadcf",
+   "files": 47,
+   "bytes": 99234
+  },
+  "benchmark/claims_r5/docs/WIAS-PDELib__VoronoiFVM.jl": {
+   "sha256": "fadbbbe4a03a97ed93e16b9cda62ba30af5381525004034afcb16f75fa64aa45",
+   "files": 43,
+   "bytes": 322629
+  }
+ },
+ "bytes": {
+  "w1": {
+   "brief": 4979,
+   "items": 52194,
+   "docs": 2108918,
+   "total": 2166091
+  },
+  "w2": {
+   "brief": 4979,
+   "items": 52194,
+   "docs": 2108918,
+   "total": 2166091
+  },
+  "ClimaTimeSteppers": {
+   "items": 66,
+   "docs": 428821
+  }
+ }
+}
