@@ -84,21 +84,8 @@ def preflight() -> list[str]:
 # ---------------------------------------------------------------- the two parsers' variable lists
 
 def variables_b(lit: dict) -> list[list[str]]:
-    """[name, printed string] in reader (b)'s order: identify's parser over A_E row-major, b_E, A_I, b_I."""
-    parser = identify._Parser(lit["literals"])
-    trees = {}
-    s = len(lit["b_E"])
-    for side in "EI":
-        A, b = lit[f"A_{side}"], lit[f"b_{side}"]
-        for i in range(s):
-            for j in range(s):
-                w = f"A_{side}[{i + 1}][{j + 1}]"
-                trees[w] = parser.parse(A[i][j], w, j >= i)
-        for i in range(s):
-            w = f"b_{side}[{i + 1}]"
-            trees[w] = parser.parse(b[i], w, False)
-    used = sorted({n for t in trees.values() for n in identify._names(t)}, key=lambda n: identify._order(n, trees))
-    return [[n, parser.inline.get(n, parser.literals.get(n))] for n in used]
+    """[name, printed string] in reader (b)'s order, as decide_imex_b reads them (identify.variable_list)."""
+    return identify.variable_list(lit["literals"], lit["A_E"], lit["b_E"], lit["A_I"], lit["b_I"])
 
 
 def variables_a(lit: dict, p: int) -> tuple[list[list[str]], str]:

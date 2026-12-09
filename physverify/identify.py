@@ -46,12 +46,18 @@ PRUNING, AND WHY IT IS SOUND (candidates(), method="pruned"; method="brute" is t
     against brute force on small (d, H) over many boxes, including wide ones where many candidates hit.
 
 THE PAIR: decide_imex_b(literals, A_E, b_E, A_I, b_I, p) (item (5)).
-  Input: the literal-variable form of draft addendum (c) item (3): `literals` maps a name to its decimal literal
-  text (one variable per name), and every entry is an expression string over those names, integers, exact
-  divisions (/ and //, both exact rational division here) and inline decimal literals; each inline decimal literal
-  occurrence is its own variable (named "<entry>#<k>", e.g. "A_E[2][1]#1"), identical strings are NOT tied. Ints
-  and Fractions are exact entries. A whole entry that is a decimal zero on or above the diagonal of A_E or A_I is an
-  exact structural zero (imex_box's rule); anywhere else a decimal zero is a variable with D = 0, so UNKNOWN.
+  Input: the literal-variable form of draft addendum (c) item (3), read by the entry-language parser shared with
+  reading (a), physverify/literal_expr.py (its docstring has the grammar and the decision per former difference):
+  `literals` maps a name to its decimal literal text (one variable per name), and every entry is an expression
+  string over those names, integers, exact divisions (/ and //, both exact rational division) and inline decimal
+  literals; each inline decimal literal occurrence is its own variable (named "<entry>#<k>", e.g. "A_E[2][1]#1",
+  here also for a lone one: a compatibility switch, literal_expr D1), identical strings are NOT tied; a minus
+  written directly before a decimal literal belongs to it. Ints and Fractions are exact entries. On or above the
+  diagonal of A_E or A_I an entry that is a single unnamed decimal literal printed 0, or an exact expression with
+  value 0, is an exact structural zero (literal_expr D4; a NAMED literal printed 0 stays a variable here, the second
+  compatibility switch); A_E must be such a zero on and above its diagonal, else the input is refused. Anywhere else
+  a decimal zero is a variable with D = 0, so UNKNOWN. Variables are ordered as reading (a) orders them: the listed
+  literals used (listed order), then the unnamed ones in table order.
   Every variable is identified; one UNKNOWN makes the table UNKNOWN for (b), with the unidentified listed.
   Field: the identified numbers must share one field Q(g) of degree <= 4 (stage 1's irk.make_field, power basis),
   g = the first identified number of largest degree (variables in table order). Every other non-rational number
@@ -63,18 +69,15 @@ THE PAIR: decide_imex_b(literals, A_E, b_E, A_I, b_I, p) (item (5)).
   we do not form composita (conservative: stage 1's machinery takes one generator). Then the entries are
   evaluated in Q(g) and irk_imex.imex_order decides the pair (autonomous form, check_c=False, as reading (a)).
   The verdict is labelled conditional; the certificate lists every assumed literal and ASSUMPTION.
-  TO UNIFY LATER: the entry-expression parser here is self-contained (_Parser); physverify/imex_box.py's
-  literal-variable form should share one parser and one variable-naming rule with it.
 """
 
 from __future__ import annotations
 
-import ast
 import time
 from fractions import Fraction
 from math import gcd
 
-from . import irk, irk_imex, rk_box
+from . import irk, irk_imex, literal_expr, rk_box
 from .schemes.checks import REFUTED, UNKNOWN, VERIFIED
 
 MAX_DEGREE = irk.MAX_FIELD_DEGREE        # 4, the stage 1 field cap
@@ -321,58 +324,66 @@ def uniqueness(found: list[dict], lo: Fraction, hi: Fraction) -> dict:
 
 # ---------------------------------------------------------------- the pair (item (5))
 
+# The entry language is physverify/literal_expr.py, shared with reading (a). Two COMPATIBILITY switches keep
+# reading (b)'s former behaviour where existing stage 2 tests pin it (literal_expr docstring, D1 and D4): a lone
+# unnamed literal is named "entry#1", and a NAMED literal printed 0 on or above the diagonal stays a variable.
+_ALWAYS_INDEX = True
+_NAMED_ZERO = False
+_OPS = {"add": "+", "sub": "-", "mul": "*", "div": "/"}
+
+
+def _from_tree(t):
+    """A literal_expr tree (every literal a ("var", name)) -> this module's tree: ("c", Fraction) | ("v", name) |
+    ("neg", a) | ("pow", a, k) | (op, a, b), op in + - * /."""
+    k = t[0]
+    if k == "num":
+        return ("c", t[1])
+    if k == "var":
+        return ("v", t[1])
+    if k == "neg":
+        return ("neg", _from_tree(t[1]))
+    if k == "pow":
+        return ("pow", _from_tree(t[1]), int(t[2][1]))
+    return (_OPS[k], _from_tree(t[1]), _from_tree(t[2]))
+
+
+def _tables(literals, AE, bE, AI, bI) -> literal_expr.Tables:
+    try:
+        return literal_expr.Tables(literals, AE, bE, AI, bI, always_index=_ALWAYS_INDEX, named_zero=_NAMED_ZERO)
+    except literal_expr.Refused as e:
+        raise NotLiteral(str(e)) from None
+
+
+def variable_list(literals, AE, bE, AI, bI) -> list[list[str]]:
+    """[name, printed literal] of reading (b)'s variables in decide_imex_b's order. Raises NotLiteral."""
+    return [[n, d["literal"]] for n, d in _tables(literals, AE, bE, AI, bI).variables.items()]
+
+
 class _Parser:
-    """Entry expressions -> trees over literal variables. Self-contained (see TO UNIFY LATER)."""
+    """One entry at a time, in the shared entry language (literal_expr), to this module's tree (_from_tree); the
+    entry's unnamed literals are recorded in .inline {name: printed text}. Raises NotLiteral."""
 
     def __init__(self, literals: dict):
-        self.literals = dict(literals)
+        try:
+            self.literals, self.refusal = literal_expr.check_literals(literals), None
+        except literal_expr.Refused as e:
+            self.literals, self.refusal = dict(literals) if isinstance(literals, dict) else {}, str(e)
         self.inline: dict[str, str] = {}
 
     def parse(self, entry, where: str, structural: bool):
-        if isinstance(entry, bool) or isinstance(entry, float):
-            raise NotLiteral(f"{where}: {entry!r} is a binary float; give the entry as text")
-        if isinstance(entry, (int, Fraction)):
-            return ("c", Fraction(entry))
-        if not isinstance(entry, str):
-            raise NotLiteral(f"{where}: {entry!r} is not an expression")
-        text = entry.strip()
-        if structural and rk_box.DECIMAL.match(text) and Fraction(text) == 0:
-            return ("c", Fraction(0))
-        count = [0]
-
-        def walk(n):
-            if isinstance(n, ast.Expression):
-                return walk(n.body)
-            if isinstance(n, ast.Constant) and isinstance(n.value, int) and not isinstance(n.value, bool):
-                return ("c", Fraction(n.value))
-            if isinstance(n, ast.Constant) and isinstance(n.value, float):
-                count[0] += 1
-                name = f"{where}#{count[0]}"
-                self.inline[name] = ast.get_source_segment(text, n)
-                return ("v", name)
-            if isinstance(n, ast.Name):
-                if n.id not in self.literals:
-                    raise NotLiteral(f"{where}: unknown name {n.id!r}")
-                return ("v", n.id)
-            if isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.USub, ast.UAdd)):
-                return ("neg", walk(n.operand)) if isinstance(n.op, ast.USub) else walk(n.operand)
-            if isinstance(n, ast.BinOp):
-                if isinstance(n.op, ast.Pow):
-                    e = n.right
-                    if not (isinstance(e, ast.Constant) and isinstance(e.value, int) and e.value >= 0):
-                        raise NotLiteral(f"{where}: only non-negative integer powers")
-                    return ("pow", walk(n.left), e.value)
-                ops = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/", ast.FloorDiv: "/"}
-                if type(n.op) in ops:
-                    return (ops[type(n.op)], walk(n.left), walk(n.right))
-            raise NotLiteral(f"{where}: unsupported expression {text!r}")
-
-        text = text.replace("^", "**")      # source segments index the parsed text
+        if self.refusal:
+            raise NotLiteral(self.refusal)
         try:
-            tree = ast.parse(text, mode="eval")
-        except SyntaxError:
-            raise NotLiteral(f"{where}: cannot parse {text!r}") from None
-        return walk(tree)
+            t = literal_expr.read_entry(entry, self.literals, where)
+        except literal_expr.Refused as e:
+            raise NotLiteral(str(e)) from None
+        if structural and literal_expr.structural_zero(t, self.literals, named_zero=_NAMED_ZERO):
+            return ("c", Fraction(0))
+        leaves = literal_expr.leaves(t)
+        names = literal_expr.unnamed_names(where, len(leaves), always_index=_ALWAYS_INDEX)
+        for n, leaf in zip(names, leaves):
+            self.inline[n] = leaf[1]
+        return _from_tree(literal_expr.rename(t, {id(leaf): n for n, leaf in zip(names, leaves)}))
 
 
 def _ev(F, node, vals):
@@ -453,22 +464,18 @@ def decide_imex_b(literals: dict, AE, bE, AI, bI, p: int) -> dict:
         return {**base, "verdict": verdict, "reason": reason, "text": text, **extra,
                 "seconds": round(time.perf_counter() - t0, 3)}
 
-    parser = _Parser(literals)
-    trees = {}
     try:
         s = len(bE)
         for side, A, b in (("E", AE, bE), ("I", AI, bI)):
             if len(A) != s or len(b) != s or any(len(r) != s for r in A):
                 raise NotLiteral(f"A_{side}, b_{side}: not {s} x {s} and {s}")
-            for i in range(s):          # imex_box's variable order: A_E row-major, b_E, A_I, b_I
-                for j in range(s):
-                    trees[f"A_{side}[{i + 1}][{j + 1}]"] = parser.parse(A[i][j], f"A_{side}[{i + 1}][{j + 1}]", j >= i)
-            for i in range(s):
-                trees[f"b_{side}[{i + 1}]"] = parser.parse(b[i], f"b_{side}[{i + 1}]", False)
+        tab = _tables(literals, AE, bE, AI, bI)
     except NotLiteral as e:
         return done(UNKNOWN, f"input: {e}")
-    used = sorted({n for t in trees.values() for n in _names(t)}, key=lambda n: _order(n, trees))
-    texts = {n: parser.inline.get(n, parser.literals.get(n)) for n in used}
+    # cells in table order A_E row-major, b_E, A_I, b_I; variables in literal_expr's order (D3)
+    trees = {w: ("c", Fraction(0)) if st else _from_tree(tab.trees[w]) for _n, _i, _j, w, _x, _t, st in tab.cells}
+    used = list(tab.variables)
+    texts = {n: d["literal"] for n, d in tab.variables.items()}
     ident = {n: identify_literal(texts[n]) for n in used}
     assumed = [{"variable": n, **{k: r[k] for k in ("literal", "polynomial", "coeffs", "root_index",
                                                      "isolating_interval", "D", "H_max") if k in r},
@@ -542,11 +549,3 @@ def _names(t):
     elif t[0] != "c":
         yield from _names(t[1])
         yield from _names(t[2])
-
-
-def _order(n, trees):
-    keys = list(trees)
-    for k, key in enumerate(keys):
-        if n in set(_names(trees[key])):
-            return (k, n)
-    return (len(keys), n)

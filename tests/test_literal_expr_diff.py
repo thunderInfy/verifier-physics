@@ -52,6 +52,14 @@ agree.
       decimal d.ddd (text, not a float); (b)'s parser checks neither (a non-decimal text reaches identify_literal:
       UNKNOWN). (b) NFKC-normalises names in entries (Python identifiers), so "ℌ" matches a literal "H"; (a)
       refuses. A text " 0.25 ": (a) strips it, (b) keeps the spaces as the printed text.
+
+AFTER THE UNIFICATION (physverify/literal_expr.py: one parser, one naming rule, one structure rule; the decision per
+Dk is in its docstring). Both readers now read through literal_expr.Tables; the differences left, pinned below:
+  "naming"            D1: reading (b) still names a lone unnamed literal "entry#1" (compatibility switch
+                      identify._ALWAYS_INDEX, kept because existing stage 2 tests pin that name).
+  "variables"         D4: reading (b) still keeps a NAMED literal printed 0 on or above the diagonal as a variable
+                      (identify._NAMED_ZERO = False, pinned by the runner's STOP test #7).
+  "refuse(a)/accept(b)" D8: a divisor holding a literal; by design (reading (a) expands polynomials only).
 """
 from __future__ import annotations
 
@@ -108,6 +116,13 @@ LITERAL_CASES = {
     "lit_negative": ({"x": "-0.25"}, "x"),
     "lit_float": ({"x": 0.25}, "x"),
     "lit_unused": ({"x": "0.25", "z": "0.5"}, "x"),
+    "lit_named_zero": ({"x": "0.25", "z": "0.000"}, "z"),
+    "lit_named_zero_minus": ({"x": "0.25", "z": "0.000"}, "-z"),
+}
+LITERAL_CASES_DIAG = {                  # placed on the diagonal of A_I (POSITIONS["diag"])
+    "diag_named_zero": ({"x": "0.25", "z": "0.000"}, "z"),
+    "diag_named_zero_minus": ({"x": "0.25", "z": "0.000"}, "-z"),
+    "diag_named_zero_sum": ({"x": "0.25", "z": "0.000"}, "z + z"),
 }
 
 
@@ -136,6 +151,8 @@ def inputs() -> dict:
             out[f"{pos}:{x!r}"] = (LITERALS, _table({cell: x}))
     for label, (lits, x) in LITERAL_CASES.items():
         out[label] = (lits, _table({POSITIONS["low"]: x}))
+    for label, (lits, x) in LITERAL_CASES_DIAG.items():
+        out[label] = (lits, _table({POSITIONS["diag"]: x}))
     return out
 
 
@@ -207,19 +224,17 @@ def _ev(node, vals):
 
 
 def read_b(literals: dict, t: dict) -> dict:
-    """Reading (b)'s parser as decide_imex_b drives it: refusal, variables (decide_imex_b's order), cell values."""
-    parser = identify._Parser(literals)
-    s = len(t["b_E"])
-    trees = {}
+    """Reading (b)'s reader as decide_imex_b drives it: refusal, variables (decide_imex_b's order), cell values.
+    (Before the unification this drove identify._Parser cell by cell, ordered by identify._order; both were
+    decide_imex_b's reading then. Now decide_imex_b reads through identify._tables.)"""
     try:
-        for w, tab, i, j in _cells(s):
-            x = t[tab][i] if j is None else t[tab][i][j]
-            trees[w] = parser.parse(x, w, tab.startswith("A") and j >= i)
+        tab = identify._tables(literals, t["A_E"], t["b_E"], t["A_I"], t["b_I"])
     except identify.NotLiteral as e:
         return {"refused": str(e)}
-    used = sorted({n for tr in trees.values() for n in identify._names(tr)},
-                  key=lambda n: identify._order(n, trees))
-    texts = {n: parser.inline.get(n, parser.literals.get(n)) for n in used}
+    trees = {w: ("c", Fraction(0)) if st else identify._from_tree(tab.trees[w])
+             for _n, _i, _j, w, _x, _t, st in tab.cells}
+    used = list(tab.variables)
+    texts = {n: d["literal"] for n, d in tab.variables.items()}
     variables = [[n, texts[n]] for n in used]
     values = []
     try:
@@ -266,16 +281,34 @@ def differences() -> dict:
     return out
 
 
-# ---------------------------------------------------------------- the pinned differences (before unification)
+# ---------------------------------------------------------------- the pinned differences (after unification)
 
 KNOWN_DIFFERENCES: dict = {
-    'naming+texts': [
+    'naming': [
         "low:'-0.5'",
         "diag:'-0.5'",
         "bE:'-0.5'",
+        "low:'-0.5^2'",
+        "diag:'-0.5^2'",
+        "bE:'-0.5^2'",
+        "low:'-0.5**2'",
+        "diag:'-0.5**2'",
+        "bE:'-0.5**2'",
+        "low:'-(0.5)'",
+        "diag:'-(0.5)'",
+        "bE:'-(0.5)'",
         "low:'2*-0.5'",
         "diag:'2*-0.5'",
         "bE:'2*-0.5'",
+        "low:'0.5**2'",
+        "diag:'0.5**2'",
+        "bE:'0.5**2'",
+        "low:'0.5^2'",
+        "diag:'0.5^2'",
+        "bE:'0.5^2'",
+        "low:'+0.5'",
+        "diag:'+0.5'",
+        "bE:'+0.5'",
         "low:'+-0.5'",
         "diag:'+-0.5'",
         "bE:'+-0.5'",
@@ -288,120 +321,6 @@ KNOWN_DIFFERENCES: dict = {
         "low:'1 - -0.5 - 1'",
         "diag:'1 - -0.5 - 1'",
         "bE:'1 - -0.5 - 1'",
-        "low:'-0.000'",
-        "bE:'-0.000'",
-    ],
-    'refuse(a)/accept(b)': [
-        "upE:'-0.5'",
-        "upE:'-0.5^2'",
-        "upE:'-0.5**2'",
-        "upE:'-(0.5)'",
-        "upE:'2*-0.5'",
-        "upE:'0.5**2'",
-        "upE:'0.5^2'",
-        "upE:'+0.5'",
-        "upE:'+-0.5'",
-        "upE:'--0.5'",
-        "upE:'- 0.5'",
-        "upE:'-x'",
-        "upE:'-x^2'",
-        "upE:'1 - -0.5 - 1'",
-        "upE:'0.25 + 0.25'",
-        "upE:'x*0.5*0.5'",
-        "upE:'2*(0.5+x)'",
-        "upE:'((x))'",
-        "upE:'x^0'",
-        "upE:'x^2'",
-        "upE:'x^16'",
-        "low:'x^17'",
-        "diag:'x^17'",
-        "upE:'x^17'",
-        "bE:'x^17'",
-        "low:'x//2'",
-        "diag:'x//2'",
-        "upE:'x//2'",
-        "bE:'x//2'",
-        "upE:'x / 2'",
-        "upE:'11/18'",
-        "upE:'-5/6'",
-        "low:'0.5/0.5'",
-        "diag:'0.5/0.5'",
-        "upE:'0.5/0.5'",
-        "bE:'0.5/0.5'",
-        "low:'x/x'",
-        "diag:'x/x'",
-        "upE:'x/x'",
-        "bE:'x/x'",
-        "low:'1/x'",
-        "diag:'1/x'",
-        "upE:'1/x'",
-        "bE:'1/x'",
-        "upE:'(1-γ)/2'",
-        "upE:'1/2*γ'",
-        "upE:'1'",
-        "upE:'-1'",
-        "low:'1_000'",
-        "diag:'1_000'",
-        "upE:'1_000'",
-        "bE:'1_000'",
-        "low:'0x10'",
-        "diag:'0x10'",
-        "upE:'0x10'",
-        "bE:'0x10'",
-        "low:'1e-3'",
-        "diag:'1e-3'",
-        "upE:'1e-3'",
-        "bE:'1e-3'",
-        "low:'1.5e2'",
-        "diag:'1.5e2'",
-        "upE:'1.5e2'",
-        "bE:'1.5e2'",
-        "low:'.5'",
-        "diag:'.5'",
-        "upE:'.5'",
-        "bE:'.5'",
-        "low:'5.'",
-        "diag:'5.'",
-        "upE:'5.'",
-        "bE:'5.'",
-        "low:'1.'",
-        "diag:'1.'",
-        "upE:'1.'",
-        "bE:'1.'",
-        "upE:'00.5'",
-        "upE:'0.50'",
-        "upE:' 0.5 '",
-        "upE:'\\t0.5\\n'",
-        "upE:'γ'",
-        "upE:'γ^2'",
-        'upE:3',
-        'upE:Fraction(1, 3)',
-        'lit_exact_text',
-        'lit_int_text',
-        'lit_bad_name',
-        'lit_keyword',
-        'lit_nfkc_alias',
-        'lit_float',
-    ],
-    'naming': [
-        "low:'-0.5^2'",
-        "diag:'-0.5^2'",
-        "bE:'-0.5^2'",
-        "low:'-0.5**2'",
-        "diag:'-0.5**2'",
-        "bE:'-0.5**2'",
-        "low:'-(0.5)'",
-        "diag:'-(0.5)'",
-        "bE:'-(0.5)'",
-        "low:'0.5**2'",
-        "diag:'0.5**2'",
-        "bE:'0.5**2'",
-        "low:'0.5^2'",
-        "diag:'0.5^2'",
-        "bE:'0.5^2'",
-        "low:'+0.5'",
-        "diag:'+0.5'",
-        "bE:'+0.5'",
         "low:'2*(0.5+x)'",
         "diag:'2*(0.5+x)'",
         "bE:'2*(0.5+x)'",
@@ -413,7 +332,10 @@ KNOWN_DIFFERENCES: dict = {
         "bE:'0.50'",
         "low:'0.000'",
         "bE:'0.000'",
+        "low:'-0.000'",
+        "bE:'-0.000'",
         "low:'0*0.5'",
+        "diag:'0*0.5'",
         "bE:'0*0.5'",
         "low:' 0.5 '",
         "diag:' 0.5 '",
@@ -422,57 +344,73 @@ KNOWN_DIFFERENCES: dict = {
         "diag:'\\t0.5\\n'",
         "bE:'\\t0.5\\n'",
     ],
-    'order': [
-        "low:'x*0.5*0.5'",
-        "diag:'x*0.5*0.5'",
-        "bE:'x*0.5*0.5'",
-    ],
-    'accept(a)/refuse(b)': [
-        "low:'x^(1+1)'",
-        "diag:'x^(1+1)'",
-        "bE:'x^(1+1)'",
-        "low:'x^2^2'",
-        "diag:'x^2^2'",
-        "bE:'x^2^2'",
-        "low:'x**2**2'",
-        "diag:'x**2**2'",
-        "bE:'x**2**2'",
-        "low:'x^(4/2)'",
-        "diag:'x^(4/2)'",
-        "bE:'x^(4/2)'",
-        "low:'007'",
-        "diag:'007'",
-        "bE:'007'",
-        "low:'0.5\\n+0.5'",
-        "diag:'0.5\\n+0.5'",
-        "bE:'0.5\\n+0.5'",
-        "low:'٣'",
-        "diag:'٣'",
-        "bE:'٣'",
-        "low:'٠.٥'",
-        "diag:'٠.٥'",
-        "bE:'٠.٥'",
-    ],
-    'variables+values': [
-        "diag:'0.5-0.5'",
-        "upE:'0.5-0.5'",
+    'refuse(a)/accept(b)': [
+        "low:'0.5/0.5'",
+        "diag:'0.5/0.5'",
+        "bE:'0.5/0.5'",
+        "low:'x/x'",
+        "diag:'x/x'",
+        "bE:'x/x'",
+        "low:'1/x'",
+        "diag:'1/x'",
+        "bE:'1/x'",
     ],
     'variables': [
-        "diag:'x-x'",
-        "upE:'x-x'",
-        "diag:'0*x'",
-        "upE:'0*x'",
-        "diag:'0*0.5'",
-        "upE:'0*0.5'",
-    ],
-    'texts': [
-        'lit_spaces',
+        'diag_named_zero',
+        'diag_named_zero_minus',
     ],
 }
 
 
 def test_differences_pinned():
     assert differences() == KNOWN_DIFFERENCES
+
+
+def test_identify_entry_parser_matches_its_table_reader():
+    """identify._Parser, entry by entry (as benchmark/imex_s2/rank_diag.py uses it), gives decide_imex_b's trees and
+    printed texts on every input reading (b) accepts."""
+    for label, (lits, t) in inputs().items():
+        try:
+            tab = identify._tables(lits, t["A_E"], t["b_E"], t["A_I"], t["b_I"])
+        except identify.NotLiteral:
+            continue
+        parser = identify._Parser(lits)
+        for nm, i, j, w, x, _t, st in tab.cells:
+            tree = parser.parse(x, w, j is not None and j >= i)
+            assert tree == (("c", Fraction(0)) if st else identify._from_tree(tab.trees[w])), (label, w)
+        texts = {**parser.literals, **parser.inline}
+        assert all(texts[n] == d["literal"] for n, d in tab.variables.items()), label
+
+
+def test_decisions():
+    """The rule per former difference (physverify/literal_expr.py, D2-D12), on the shared parser."""
+    from physverify import literal_expr as LE
+    P = lambda x, names=("x",): LE.read_entry(x, set(names), "e")       # noqa: E731
+    assert P("-0.5") == ("lit", "-0.5") and P("2*-0.5") == ("mul", ("num", 2), ("lit", "-0.5"))
+    assert P("--0.5") == ("neg", ("lit", "-0.5")) and P("-0.5^2")[0] == "neg"
+    assert P("1 - 0.5") == ("sub", ("num", 1), ("lit", "0.5"))
+    assert P("x//2") == P("x/2") and P("x^(2)") == P("x^2")
+    for bad in ("x^-1", "x^(1+1)", "x^(4/2)", "x^2^2", "x^0.5", "2^x", "x^17", "1/0", "x/(1-1)", "1e-3", ".5",
+                "5.", "1_000", "0x10", "007", "٣", "٠.٥", "sqrt(x)", "2x", "y", "ℌ", "", 0.5, True):
+        try:
+            P(bad)
+        except LE.Refused:
+            continue
+        raise AssertionError(f"{bad!r} read")
+    assert P("0.5\n+0.5") == ("add", ("lit", "0.5"), ("lit", "0.5")) and P("00.5") == ("lit", "00.5")
+    z = {"z": "0.000", "x": "0.25"}
+    for x, st in (("0", True), ("1 - 1", True), ("0.000", True), ("-0.0", True), ("z", True), ("-z", True),
+                  ("0.5 - 0.5", False), ("x - x", False), ("0*x", False), ("z + z", False)):
+        assert LE.structural_zero(P(x, z), z) is st, x
+    assert LE.structural_zero(P("z", z), z, named_zero=False) is False
+    assert LE.unnamed_names("w", 1) == ["w"] and LE.unnamed_names("w", 2) == ["w#1", "w#2"]
+    assert LE.check_literals({"x": " 0.25 "}) == {"x": "0.25"}
+    for bad in ({"x": "1/2"}, {"x": "2"}, {"1y": "0.5"}, {"if": "0.5"}, {"ℌ": "0.5"}, {"x": 0.25}, {"x": "٠.٥"}):
+        try:
+            LE.check_literals(bad)
+        except LE.Refused:
+            continue
+        raise AssertionError(f"{bad!r} accepted")
 
 
 def test_inputs_json_tables_agree():
