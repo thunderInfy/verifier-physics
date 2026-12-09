@@ -118,3 +118,28 @@ Each is refused with a reason code (decision 6).
   Krawczyk stays the box-existence reading of stage 2.
 - Lean: A-stability as a Lean statement is feasible (a polynomial inequality); worth it only after the Python layer
   is sound.
+
+## Stage 2: E low-coefficient lemma (tests)
+
+2026-12-09. Status: tested on the stage-1 positives and one generic 2-stage case; not a proof for general s.
+
+- STATEMENT. Let (A, b) be an exact table of order p, P = det(I - zA + z 1 b^T), Q = det(I - zA) and
+  E(y) = |Q(iy)|^2 - |P(iy)|^2. Then the coefficients of y^j in E are 0 for every j <= p. Our derivation:
+  P = Q e^z + O(z^(p+1)) and |e^(iy)| = 1, so E = O(y^(p+1)).
+- USE IN STAGE 2. Krawczyk certifies a unique exact table x* in a box that satisfies the order conditions up to p.
+  At x* the coefficients of y^0..y^p are dropped and the remainder E'(y) is enclosed over the whole box. The claim
+  is about x*, the unique order-p table in the box. It is never about the printed decimal table, which in general
+  does not have order p, so its own low coefficients are not 0.
+- TESTS (tests/test_irk_e_vanishing.py; P, Q, E and the order residuals all come from physverify/irk.py):
+  (a) every exact single-table order claim among the ladder's positives (tables parsed by
+  benchmark/imex_s1/run_ladder.py from the entry; both tables of each IMEX pair, each with its own order): the
+  coefficients of y^0..y^p are 0 for the unreduced and the reduced P, Q, and the first nonzero coefficient is
+  recorded (y^(p+1) or y^(p+2), or E = 0 identically for IM, TR, G2, G3). No table failed.
+  (b) backward Euler claimed order 2 (order REFUTED at [t]): E = y^2, so the y^2 coefficient is 1. Dropping the
+  low coefficients on a table that does not have the order would be wrong.
+  (c) the generic 2-stage fully implicit table, six symbols: the y^0, y^1 and y^3 coefficients are identically 0,
+  and the y^2 coefficient 2 b.c - (b1 + b2)^2 equals -(b1 + b2 + 1) tau1 + 2 tau2 exactly (tau1 = b1 + b2 - 1,
+  tau2 = b.c - 1/2), multipliers of degree 1, found by a linear solve over Q. So for p = 2 and p = 3 the lemma
+  holds on the whole 2-stage order-p variety.
+- NOT COVERED. s >= 3 symbolically; the y^4 coefficient of the 2-stage order-4 case; any proof for general s. The
+  derivation above is the argument we rely on, and these tests check it on the cases listed and nowhere else.
