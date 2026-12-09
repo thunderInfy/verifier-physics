@@ -73,6 +73,10 @@ IN_SCOPE = 63
 LETTER = (("exact rational", "R"), ("decimal", "D"), ("irrational", "S"))
 COLS = ("key", "scheme", "claim", "source", "literature", "confidence", "type", "exact", "a", "b", "reason")
 PASS_ROUTES = ("exact_witness", "krawczyk")
+IMPL_NOTES = "benchmark/prereg/20261209T182328Z-imex-s2-impl-notes.md"
+TRUST_B = ("identify.py has no independent re-check module; its uniqueness claim rests on exact Sturm counts after a "
+           "float screen proved (docstring) never to drop a candidate with a root in the box, and on tests against "
+           "brute-force enumeration at small heights (impl notes (6))")
 
 
 class GradeError(ValueError):
@@ -216,7 +220,7 @@ def grade_a(form: str, cell: str, a: dict | None, inp: dict) -> dict:
 
 def grade_b(form: str, k: int | None, cell: str, b: dict | None) -> dict:
     out = {"form": form, "cell": cell, "graded": form != "none", "result": None, "why": None,
-           "conditional": True}
+           "conditional": True, "verdict": (b or {}).get("verdict"), "trust": TRUST_B}
     if form == "none":
         return out
     if b is None or b.get("route") == "refused":
@@ -438,14 +442,16 @@ def render_md(g: dict) -> str:
           f"- R entries whose `/` runs in Julia Float64 (addendum (c)(1)): {t['r_float_division_entries_written']}",
           f"- routes: {t['routes']}", "",
           "## Per key", "",
+          f"[T] beside every (b) verdict: CONDITIONAL on its identification assumption; {TRUST_B}.", "",
           "| key | scheme | case | graded predictions | result | (b), conditional | why |",
           "|---|---|---|---|---|---|---|"]
     for k in g["keys"]:
         preds = "; ".join(f"{p['what']}: {p['result']}" for p in k["predictions"] if p["graded"])
         why = "; ".join(f"{p['what']}: {p['why']}" for p in k["predictions"] if p.get("why"))
         b = k["b"]
-        bcol = "-" if not b else (f"{b['result']}" if b["graded"] else "no prediction") + (
-            f" ({b['why']})" if b and b.get("why") else "")
+        bcol = "-" if not b else (f"{b['verdict']} (conditional) [T]; prediction: "
+                                  + (b["result"] if b["graded"] else "none")
+                                  + (f" ({b['why']})" if b.get("why") else ""))
         L.append("| " + " | ".join(_cell(x) for x in [k["key"], k["scheme"], k["class"], preds, k["result"], bcol,
                                                        why or ""]) + " |")
     notes = [(k["key"], p["note"]) for k in g["keys"] for p in k["predictions"] if p.get("note")]

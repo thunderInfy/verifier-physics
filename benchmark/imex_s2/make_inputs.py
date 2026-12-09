@@ -37,6 +37,10 @@ PER KEY (the 59 graded keys, in HARVEST.json order), by the harvested class:
          the product, bound tighter than * and / and looser than ^ (Julia's rule: 1 / 2γ = 1/(2γ), 2γ^2 = 2(γ^2)),
          written `(2*γ)`. A square root in a D entry is refused (no such entry exists in the harvest).
        * R entries of a D table are written as their exact rational.
+       * A whole entry that is a decimal zero on or above the diagonal of A_E or A_I is a structural zero (impl
+         notes (4)): its printed text is passed as it is (both readers read it as an exact 0), not as a variable.
+         (A b copied by the default b = A[end, :] then carries that text into b, where the readers' own rule makes it
+         an inline variable; no harvested table has this case.)
   X  (UNRESOLVED with no table: mberto79/XCALibre.jl #0) no input; the runner records route "refused" (addendum (c)(4):
      an unpredicted refusal).
   ARK2GKC (#18, #73; UNRESOLVED in the harvest with two candidates) is built from the candidate
@@ -370,6 +374,11 @@ def literal_tables(tables: dict, bindings: list[dict]) -> dict:
                 continue
             if e["class"] in ("R",) and "sympy" in e:
                 texts[pos] = str(_rational(e["sympy"]))
+            elif e["class"] == "D" and j is not None and j >= i and DECIMAL.fullmatch(e["expr"].strip()) \
+                    and Fraction(e["expr"].strip()) == 0:
+                # impl notes (4): a decimal zero on or above the diagonal of A_E or A_I is a structural zero; its
+                # printed text goes to the readers unchanged (both read it as an exact 0), never as a variable
+                texts[pos] = e["expr"].strip()
             elif e["class"] == "D":
                 texts[pos] = B.entry(e["expr"], pos)
             else:

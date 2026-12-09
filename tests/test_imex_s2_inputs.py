@@ -112,6 +112,16 @@ def test_negative_literal_keeps_the_sign_as_an_operator():
     assert lit["A_E"][1][0] == "-A_E_2_1" and lit["literals"]["A_E_2_1"] == "0.94"
 
 
+def test_decimal_zero_on_the_diagonal_stays_printed():
+    """impl notes (4): structural zeros are read exactly by both readers; they are not literal variables."""
+    t = tables(AE=[[D("0.0"), R("0")], [D("0.5"), D("0.000")]], bE=[D("0.5"), D("0.5")],
+               AI=[[D("0.0"), R("0")], [R("0"), D("0.25")]], bI=[R("0"), R("1")])
+    lit = mi.literal_tables(t, [])
+    assert lit["A_E"] == [["0.0", "0"], ["A_E_2_1", "0.000"]]
+    assert lit["A_I"] == [["0.0", "0"], ["0", "A_I_2_2"]]
+    assert list(lit["literals"]) == ["A_E_2_1", "b_E_1", "b_E_2", "A_I_2_2"]
+
+
 def test_sqrt_in_a_decimal_table_is_refused():
     t = tables(AE=[[R("0"), R("0")], [D("0.5*√2"), R("0")]], bE=[D("0.5"), D("0.5")],
                AI=[[R("0"), R("0")], [R("0"), R("1")]], bI=[R("0"), R("1")])
