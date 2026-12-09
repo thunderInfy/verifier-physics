@@ -1,0 +1,126 @@
+{
+ "adapter": {
+  "file": "adapter.jl",
+  "sha256": "e8aa9000a73456a738215d514508ad8f0ca1889f388f5fe66ce081e342d20bce",
+  "source": "# Round 6/7 adapter (Julia). Read CONTRACT.md first.\n#\n# Function string (FUNCTION.txt, verbatim): Trixi.PairedExplicitRK2\n# Scheme string (SCHEME.txt, verbatim): PairedExplicitRK2\n# Step site (path:line of the code that executes one step): src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244\n# Call path:\n#   src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:139 struct PairedExplicitRK2 (the function string)\n#   src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:166 constructor PairedExplicitRK2(num_stages, tspan, semi) (docs line 165)\n#   src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:177 constructor from eigenvalues\n#   src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:34 compute_PairedExplicitRK2_butcher_tableau\n#   src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:217 init(ode::ODEProblem, alg::PairedExplicitRK2; dt)\n#   src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244 step!(integrator::PairedExplicitRK2Integrator)\n# Non-forced choices (each also in resolution.json \"choices\"): SHAPE (1,), end time t + 10h, p = nothing,\n#   coefficient type Float64, constructor defaults bS = 1.0, cS = 0.5, verbose = false.\n\n# Docs lines docs/src/time_integration.md:92-93\nusing Convex, ECOS, NLsolve\nusing Trixi\n\nconst CONTRACT = \"state\"\nconst SHAPE = (1,)\n\n# The code stores its coefficients in Float64 fields (methods_PERK2.jl:142-146) computed by a numerical\n# optimisation; the state's element type never enters them.\nconst COEF_TYPE = Float64\n\n# Call from a `catch e` around building the repository's objects (not around the step call).\nfunction _construction_failed(e)\n    nameof(typeof(e)) === :BudgetHit && rethrow(e)\n    msg = first(split(sprint(showerror, e), '\\n'))\n    open(io -> println(io, msg), \"adapter_construction_errors.txt\", \"a\")\n    error(\"AdapterConstructionFailed: \" * msg)\nend\n\n# Member channel: docs lines docs/src/time_integration.md:99-118 (mesh, equations, solver, semi), :144 (tspan),\n# :165 (the constructor), evaluated verbatim to build MEMBER.\nconst MEMBER = try\n    # Define the mesh\n    cells_per_dimension = 100\n    coordinates_min = 0.0\n    coordinates_max = 1.0\n    mesh = StructuredMesh(cells_per_dimension,\n                          coordinates_min, coordinates_max,\n                          periodicity = true)\n\n    # Define the equation and initial condition\n    advection_velocity = 1.0\n    equations = LinearScalarAdvectionEquation1D(advection_velocity)\n\n    initial_condition = initial_condition_convergence_test\n\n    # Define the solver\n    solver = DGSEM(polydeg = 3, surface_flux = flux_lax_friedrichs)\n\n    # Define the semidiscretization\n    semi = SemidiscretizationHyperbolic(mesh, equations, initial_condition,\n                                        solver; boundary_conditions = boundary_condition_periodic)\n\n    # Define the time span\n    tspan = (0.0, 1.0)\n\n    Trixi.PairedExplicitRK2(6, tspan, semi)\ncatch e\n    _construction_failed(e)\nend\n\nfunction step(t, y, h, f)\n    integrator = try\n        # End time far beyond t + h so that neither modify_dt_for_tstops! nor limit_dt! changes dt.\n        tspan_step = promote(t, t + 10 * h)\n        # Calling-convention wrapper only: in-place output, unused parameter p.\n        rhs! = (du, u, p, tt) -> (du .= f(tt, u); nothing)\n        ode = Trixi.ODEProblem(rhs!, y, tspan_step, nothing)\n        # init copies ode.u0 and builds its work arrays with zero(u0) (methods_PERK2.jl:219-223)\n        Trixi.init(ode, MEMBER; dt = h)\n    catch e\n        _construction_failed(e)\n    end\n    Trixi.step!(integrator)\n    return integrator.u\nend\n"
+ },
+ "inputs_manifest_sha256": "f65d0079f8e4e8257cb96739a60587a781d12d479be00b098f421d59cff10364",
+ "resolution": {
+  "adapter_file": "adapter.jl",
+  "call_path": [
+   {
+    "line": 139,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+    "what": "struct PairedExplicitRK2 <: AbstractPairedExplicitRKSingle, the type the function string names"
+   },
+   {
+    "line": 166,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+    "what": "constructor PairedExplicitRK2(num_stages, tspan, semi) called by docs line 165 (MEMBER.txt): eigenvalues of jacobian_ad_forward(semi)"
+   },
+   {
+    "line": 177,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+    "what": "constructor from eigenvalues builds a_matrix, c, b1 = 1 - bS, bS, cS, dt_opt"
+   },
+   {
+    "line": 34,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+    "what": "compute_PairedExplicitRK2_butcher_tableau: coefficients from the optimised stability polynomial"
+   },
+   {
+    "line": 217,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+    "what": "init(ode::ODEProblem, alg::PairedExplicitRK2; dt): builds PairedExplicitRK2Integrator with u = copy(u0) and work arrays zero(u0)"
+   },
+   {
+    "line": 244,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+    "what": "step!(integrator::PairedExplicitRK2Integrator): one step of size integrator.dt"
+   },
+   {
+    "line": 90,
+    "path": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl",
+    "what": "PERK_k1!: first stage, calls integrator.f(k1, u, p, t)"
+   },
+   {
+    "line": 96,
+    "path": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl",
+    "what": "PERK_k2!: second stage"
+   },
+   {
+    "line": 108,
+    "path": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl",
+    "what": "PERK_ki!: stages 3..num_stages"
+   },
+   {
+    "line": 269,
+    "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl",
+    "what": "update u += dt * (b1 * k1 + bS * du)"
+   }
+  ],
+  "choices": [
+   {
+    "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:244",
+    "value": "Function string Trixi.PairedExplicitRK2 and scheme string PairedExplicitRK2 map to the Trixi type PairedExplicitRK2 (methods_PERK2.jl:139). The member is built by the docs constructor call Trixi.PairedExplicitRK2(6, tspan, semi) (MEMBER.txt, docs/src/time_integration.md:165) and stepped by step!(::PairedExplicitRK2Integrator) at methods_PERK2.jl:244.",
+    "what": "resolution",
+    "why_not_forced": "Alternatives seen: Trixi.solve (time_integration.jl:103), which loops step! to the end time; the other constructors PairedExplicitRK2(num_stages, base_path_monomial_coeffs) (methods_PERK2.jl:152) and PairedExplicitRK2(num_stages, tspan, eig_vals) (methods_PERK2.jl:177), not used because MEMBER.txt names the semi constructor; PairedExplicitRK3/RK4 (methods_PERK3.jl, methods_PERK4.jl) are other family members that neither string names."
+   },
+   {
+    "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:168",
+    "value": "constructor keywords left at defaults: bS = 1.0, cS = 0.5, verbose = false",
+    "what": "default method/order",
+    "why_not_forced": "The docs constructor call names num_stages = 6, tspan and semi only; bS and cS take the code's defaults."
+   },
+   {
+    "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:142",
+    "value": "Float64",
+    "what": "coefficient type",
+    "why_not_forced": "The struct stores a_matrix, c, b1, bS and cS as Float64 and computes them numerically, so the coefficients are Float64 whatever the state's element type."
+   },
+   {
+    "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:193",
+    "value": "SHAPE = (1,)",
+    "what": "state shape",
+    "why_not_forced": "The integrator requires uType <: AbstractVector; the smallest vector state has length 1."
+   },
+   {
+    "cite": "src/time_integration/time_integration.jl:46",
+    "value": "tspan = promote(t, t + 10*h)",
+    "what": "end time",
+    "why_not_forced": "limit_dt! (time_integration.jl:46) and modify_dt_for_tstops! (paired_explicit_runge_kutta.jl:155, tstops at last(tspan) and 2*last(tspan)) would shorten dt if the end time were within h. t + 10h is far enough away that dt stays h."
+   },
+   {
+    "cite": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:91",
+    "value": "p = nothing in ODEProblem(rhs!, y, tspan, nothing); rhs! = (du, u, p, t) -> (du .= f(t, u); nothing)",
+    "what": "ODE parameters",
+    "why_not_forced": "p is only forwarded to the right-hand side, which ignores it; semi is used only to build MEMBER."
+   },
+   {
+    "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:218",
+    "value": "none (callback = nothing)",
+    "what": "callbacks",
+    "why_not_forced": "This is init's default. Callbacks such as StepsizeCallback would change dt."
+   },
+   {
+    "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl:166",
+    "value": "docs lines docs/src/time_integration.md:92-93, 99-118, 144 and 165 evaluated verbatim at top level to build const MEMBER",
+    "what": "member set-up",
+    "why_not_forced": "This follows the Member channel section of CONTRACT.md: the tutorial's mesh, equations, solver and semi determine the optimised coefficients."
+   }
+  ],
+  "contract": "state",
+  "function": "Trixi.PairedExplicitRK2",
+  "language": "julia",
+  "no_adapter_reason": null,
+  "notes": "step returns integrator.u after one Trixi.step!, which is the new state. The step uses MEMBER, built once at load time from the docs constructor call (CONTRACT.md Member channel). Every step builds a fresh ODEProblem and integrator. The @threaded loops (auxiliary.jl:247) depend on the package's threading preference, which is left unchanged. Building MEMBER requires Convex, ECOS (ext/TrixiConvexECOSExt.jl) and NLsolve in the environment, as the docs state.",
+  "reason": null,
+  "schema": "adapters_r5/resolution v1",
+  "status": "RESOLVED",
+  "step_site": {
+   "line": 244,
+   "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK2.jl"
+  }
+ },
+ "schema": "adapters_r5/output v1"
+}
