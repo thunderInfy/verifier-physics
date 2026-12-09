@@ -6,7 +6,6 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
-import math
 from pathlib import Path
 
 import pytest
@@ -14,30 +13,16 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "benchmark" / "imex_s3" / "exploratory"
 
-# Every exact quantity in the output is an int, bool, str (rationals are written as strings) or a container of them.
-# The only JSON floats are float64 diagnostics (the lstsq coefficients under float_diagnostic.dependent and the
-# float residuals), whose last digits depend on the machine / BLAS build, so only those get a tolerance.
-REL_TOL, ABS_TOL = 1e-10, 1e-12
+
+def _load():
+    spec = importlib.util.spec_from_file_location("dbm453_identities", DIR / "dbm453_identities.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
-def same_up_to_float_noise(a, b, path="$"):
-    """Raise AssertionError at the first difference between two JSON-like values: exact for everything except
-    float vs float, which is compared with math.isclose(rel_tol=1e-10, abs_tol=1e-12). Dict key sets, list lengths
-    and types (bool is not int, int is not float) must match exactly."""
-    if isinstance(a, float) and isinstance(b, float):
-        assert math.isclose(a, b, rel_tol=REL_TOL, abs_tol=ABS_TOL), f"{path}: {a!r} != {b!r}"
-        return
-    assert type(a) is type(b), f"{path}: type {type(a).__name__} != {type(b).__name__}"
-    if isinstance(a, dict):
-        assert set(a) == set(b), f"{path}: keys differ: {sorted(set(a) ^ set(b))}"
-        for k in a:
-            same_up_to_float_noise(a[k], b[k], f"{path}.{k}")
-    elif isinstance(a, list):
-        assert len(a) == len(b), f"{path}: length {len(a)} != {len(b)}"
-        for i, (x, y) in enumerate(zip(a, b)):
-            same_up_to_float_noise(x, y, f"{path}[{i}]")
-    else:
-        assert a == b, f"{path}: {a!r} != {b!r}"
+# The comparator lives in the script, so the test and `--check` use the same rule.
+same_up_to_float_noise = _load().same_up_to_float_noise
 
 
 def test_comparator_float_noise_passes():
@@ -66,11 +51,6 @@ def test_comparator_rejects_real_differences(a, b):
         same_up_to_float_noise(a, b)
 
 
-def _load():
-    spec = importlib.util.spec_from_file_location("dbm453_identities", DIR / "dbm453_identities.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
 
 
 def test_committed_json_matches_a_rerun():

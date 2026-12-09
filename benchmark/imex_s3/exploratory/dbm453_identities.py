@@ -23,13 +23,15 @@ rationals, and the linear rank of the residual polynomials (non-constant parts).
 No Groebner bases or polynomial-coefficient syzygies (out of scope).
 
 Usage: uv run python benchmark/imex_s3/exploratory/dbm453_identities.py [--check]
-  --check: recompute and compare with the committed DBM453_IDENTITIES.json (ignores run metadata).
+  --check: recompute and compare with the committed DBM453_IDENTITIES.json (ignores run metadata): exact, except
+           float vs float within math.isclose(rel_tol=1e-10, abs_tol=1e-12) (same_up_to_float_noise).
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import math
 import random
 import subprocess
 import sys
@@ -541,6 +543,38 @@ def comparable(d):
     return {k: v for k, v in json.loads(json.dumps(d, ensure_ascii=False)).items() if k not in STRIP}
 
 
+# Every exact quantity in the output is an int, bool, str (rationals are written as strings) or a container of them.
+# The only JSON floats are float64 diagnostics (the lstsq coefficients under float_diagnostic.dependent and the
+# float residuals), whose last digits depend on the machine / BLAS build, so only those get a tolerance.
+REL_TOL, ABS_TOL = 1e-10, 1e-12
+
+
+def same_up_to_float_noise(a, b, path="$"):
+    """Raise AssertionError at the first difference between two JSON-like values: exact for everything except
+    float vs float, which is compared with math.isclose(rel_tol=1e-10, abs_tol=1e-12). Dict key sets, list lengths
+    and types (bool is not int, int is not float) must match exactly. Explicit raises, so it also works under -O."""
+    def fail(msg):
+        raise AssertionError(f"{path}: {msg}")
+    if isinstance(a, float) and isinstance(b, float):
+        if not math.isclose(a, b, rel_tol=REL_TOL, abs_tol=ABS_TOL):
+            fail(f"{a!r} != {b!r}")
+        return
+    if type(a) is not type(b):
+        fail(f"type {type(a).__name__} != {type(b).__name__}")
+    if isinstance(a, dict):
+        if set(a) != set(b):
+            fail(f"keys differ: {sorted(set(a) ^ set(b))}")
+        for k in a:
+            same_up_to_float_noise(a[k], b[k], f"{path}.{k}")
+    elif isinstance(a, list):
+        if len(a) != len(b):
+            fail(f"length {len(a)} != {len(b)}")
+        for i, (x, y) in enumerate(zip(a, b)):
+            same_up_to_float_noise(x, y, f"{path}[{i}]")
+    elif a != b:
+        fail(f"{a!r} != {b!r}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -549,9 +583,13 @@ def main():
     d = run()
     d["source_ties"] = source_ties()
     if a.check:
-        same = comparable(json.loads(OUT_JSON.read_text())) == comparable(d)
-        print("consistent" if same else "DIFFERENT")
-        sys.exit(0 if same else 1)
+        try:
+            same_up_to_float_noise(comparable(json.loads(OUT_JSON.read_text())), comparable(d))
+        except AssertionError as e:
+            print(f"DIFFERENT: {e}")
+            sys.exit(1)
+        print("consistent")
+        sys.exit(0)
     d["main_sha"] = _git("rev-parse", "main")
     d["head_sha"] = _git("rev-parse", "HEAD")
     d["tree_clean"] = tree_clean
