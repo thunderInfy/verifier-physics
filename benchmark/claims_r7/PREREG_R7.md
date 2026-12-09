@@ -114,3 +114,27 @@ residuals at three BLAS settings. Everything below is a rule chosen knowing thos
    contract's five inputs. Nothing else in the contract moves. Trixi.jl #2 stays UNDER-SPECIFIED (earlier entry).
 8. Reporting: both denominators, as in the earlier entries; #0 and #1 by key, with the member sha.
 Basis: benchmark/claims_r7/SPIKE_G1_R7.md (parts 1 and 2).
+
+## 2026-12-09 Round 7, anuga COMPUTED-TRANSCRIBED: the `_update` error branch and the wheel limit, fixed before any input is chosen
+
+Written after the outcome-independent groundwork (benchmark/claims_r7/anuga_ct: WHEEL_CHECK_R7, HELPERS_R7,
+MUTATION_DEMO_R7) and before any helper is transcribed or any probe input for anuga #3, #4, #11, #12 is chosen. It
+applies the compiled-grades entry's item 1 (i) and (ii); it changes neither.
+
+1. The branch. In `_update` (anuga/abstract_2d_finite_volumes/quantity_openmp.c, record commit) the error arm at
+   lines 638-639 runs only if `denominator = 1.0 - timestep * semi_implicit_update[k]` (line 637) is <= 0.0. On the
+   generic RK2/RK3 path with no semi-implicit forcing, `semi_implicit_update` is zero on entry: it is created as zeros
+   (anuga/abstract_2d_finite_volumes/quantity.py:152), line 645 resets it to 0.0 after every update, and line 631 maps 0.0 to 0.0; no other writer runs on
+   that path (grep of the record-commit source: its other writers are the semi-implicit friction terms, anuga/shallow_water/friction.py:139-140 and anuga/shallow_water/gpu/core_kernels.c:3061-3263, reached only through forcing_terms, which Generic_Domain starts empty at generic_domain.py:297, and the shallow-water update kernel at core_kernels.c:2466-2549, which only resets it to 0.0 and is not on the generic path; and the four HELPERS_R7 traces, which show no write to it). So the denominator is exactly 1.0 and the arm is not entered. Status of this:
+   argued from the code, observed in the four HELPERS_R7 traces (the arm was never entered), NOT proven.
+2. Step-level coverage. For the probed step inputs, lines 638-639 are reported as "unreachable on the claim's path
+   (argued from code, observed in trace, not proven)" and are not counted as a coverage gap under item 1 (ii). Every
+   other branch of every helper on the path must be exercised by the probed inputs, as item 1 (ii) says.
+3. Helper-level coverage. The item 1 (i) bitwise check of the transcribed `_update` against the shipped code (through
+   the Cython entry point) also calls it directly with a nonzero `semi_implicit_update`, chosen so that both arms of
+   line 638 run. This covers the helper only. It is not on the claim's path and adds no evidence for any claim's
+   verdict; it is reported in a separate line from the step-level coverage.
+4. Limit, carried into every COMPUTED-TRANSCRIBED line for anuga: the 21 compiled extensions in the 4.2.0 wheel are
+   mapped to the record-commit C sources their meson.build names (WHEEL_CHECK_R7), but none was rebuilt, so that the
+   shipped binaries were built from those bytes is unshown. The bitwise check against the shipped binary (item 1 (i))
+   is what ties the transcription to the code that runs; the source mapping alone does not.
