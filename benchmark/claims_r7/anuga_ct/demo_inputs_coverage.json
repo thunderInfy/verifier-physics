@@ -1,0 +1,13 @@
+{
+ "what": "Tooling demonstration for helpers_r7.py cover: one small doubles input set for the three state helpers. NOT the probed inputs; chosen only so the report shows both covered and uncovered branches (no element makes the semi-implicit denominator <= 0).",
+ "calls": [
+  {"helper": "_backup_centroid_values",
+   "args": {"N": 3, "centroid_values": [0.5, 0.0, -1.25], "centroid_backup_values": [0, 0, 0]}},
+  {"helper": "_update",
+   "args": {"N": 3, "timestep": "0x1.0p-3", "centroid_values": [0.5, 0.0, -1.25],
+            "explicit_update": [1.0, 2.0, -0.5], "semi_implicit_update": [0.0, 0.0, 0.0]}},
+  {"helper": "_saxpy_centroid_values",
+   "args": {"N": 3, "a": 0.5, "b": 0.5, "centroid_values": [0.625, 0.25, -1.3125],
+            "centroid_backup_values": [0.5, 0.0, -1.25]}}
+ ]
+}

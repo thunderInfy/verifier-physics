@@ -1,0 +1,504 @@
+{
+ "builder_sha256": "a35c0ad0795aae3eb2fe77e9507ef9c02a9b447f5a028a51174a3bac9cf5bc62",
+ "coverage_build": {
+  "commands": [
+   "gcc -O0 -g --coverage -fPIC -I<src>/anuga/utilities -c <src>/anuga/abstract_2d_finite_volumes/quantity_openmp.c -o quantity_openmp.o",
+   "gcc -shared --coverage quantity_openmp.o -o libquantity_cov.so"
+  ],
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+ },
+ "demo_coverage": {
+  "helpers_called": [
+   "_backup_centroid_values",
+   "_saxpy_centroid_values",
+   "_update"
+  ],
+  "inputs": "demo_inputs_coverage.json",
+  "inputs_sha256": "17eae7436a9bfd553fd7d864f5aee1fc94e061fd917b1e1e4c52c26b748fde1e",
+  "outputs_sha256": "f87a657b2a5aab2ffd7e0e284a05516d5a34b2bfbe356d53922adc7136751b28",
+  "per_helper": {
+   "_backup_centroid_values": {
+    "branch_arcs": 2,
+    "branch_arcs_not_taken_at": [],
+    "branch_arcs_taken": 2,
+    "branch_lines": [
+     588
+    ],
+    "end_line": 593,
+    "executions": 1,
+    "lines_executed": 4,
+    "lines_instrumented": 4,
+    "lines_not_executed": [],
+    "start_line": 581
+   },
+   "_compute_gradients": {
+    "branch_arcs": 16,
+    "branch_arcs_not_taken_at": [
+     33,
+     39,
+     46,
+     58,
+     62,
+     66
+    ],
+    "branch_arcs_taken": 0,
+    "branch_lines": [
+     33,
+     39,
+     46,
+     58,
+     62,
+     66
+    ],
+    "end_line": 83,
+    "executions": 0,
+    "lines_executed": 0,
+    "lines_instrumented": 29,
+    "lines_not_executed": [
+     21,
+     30,
+     33,
+     37,
+     39,
+     42,
+     43,
+     44,
+     46,
+     48,
+     49,
+     50,
+     52,
+     53,
+     54,
+     56,
+     58,
+     61,
+     62,
+     63,
+     64,
+     66,
+     68,
+     70,
+     71,
+     73,
+     74,
+     76,
+     82
+    ],
+    "start_line": 21
+   },
+   "_extrapolate_from_gradient": {
+    "branch_arcs": 2,
+    "branch_arcs_not_taken_at": [
+     129
+    ],
+    "branch_arcs_taken": 0,
+    "branch_lines": [
+     129
+    ],
+    "end_line": 154,
+    "executions": 0,
+    "lines_executed": 0,
+    "lines_instrumented": 20,
+    "lines_not_executed": [
+     117,
+     129,
+     130,
+     131,
+     132,
+     134,
+     135,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     144,
+     145,
+     146,
+     148,
+     149,
+     150,
+     153
+    ],
+    "start_line": 117
+   },
+   "_saxpy_centroid_values": {
+    "branch_arcs": 2,
+    "branch_arcs_not_taken_at": [],
+    "branch_arcs_taken": 2,
+    "branch_lines": [
+     605
+    ],
+    "end_line": 610,
+    "executions": 1,
+    "lines_executed": 4,
+    "lines_instrumented": 4,
+    "lines_not_executed": [],
+    "start_line": 596
+   },
+   "_update": {
+    "branch_arcs": 6,
+    "branch_arcs_not_taken_at": [
+     638
+    ],
+    "branch_arcs_taken": 5,
+    "branch_lines": [
+     626,
+     631,
+     638
+    ],
+    "end_line": 649,
+    "executions": 1,
+    "lines_executed": 11,
+    "lines_instrumented": 12,
+    "lines_not_executed": [
+     639
+    ],
+    "start_line": 613
+   }
+  }
+ },
+ "helpers": [
+  {
+   "branch_arcs": 2,
+   "branch_lines": [
+    588
+   ],
+   "c_helper": "_backup_centroid_values",
+   "c_source": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593",
+   "called_from": [
+    "anuga/abstract_2d_finite_volumes/quantity.py:2547 (backup_centroid_values)"
+   ],
+   "float_args_seen": [
+    []
+   ],
+   "lines_instrumented": 4,
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "python_function": "backup_centroid_values",
+   "pyx": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx:89",
+   "pyx_call": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx:103",
+   "traces": [
+    "trace_rk2_order1.json",
+    "trace_rk2_order2.json",
+    "trace_rk3_order1.json",
+    "trace_rk3_order2.json"
+   ],
+   "writes": [
+    "centroid_backup_values"
+   ],
+   "writes_state": false
+  },
+  {
+   "branch_arcs": 16,
+   "branch_lines": [
+    33,
+    39,
+    46,
+    58,
+    62,
+    66
+   ],
+   "c_helper": "_compute_gradients",
+   "c_source": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:21-83",
+   "called_from": [
+    "anuga/abstract_2d_finite_volumes/quantity.py:2508 (extrapolate_second_order)"
+   ],
+   "float_args_seen": [
+    []
+   ],
+   "lines_instrumented": 29,
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "python_function": "compute_gradients",
+   "pyx": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx:475",
+   "pyx_call": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx:507",
+   "traces": [
+    "trace_rk2_order2.json",
+    "trace_rk3_order2.json"
+   ],
+   "writes": [],
+   "writes_state": false
+  },
+  {
+   "branch_arcs": 2,
+   "branch_lines": [
+    129
+   ],
+   "c_helper": "_extrapolate_from_gradient",
+   "c_source": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:117-154",
+   "called_from": [
+    "anuga/abstract_2d_finite_volumes/quantity.py:2509 (extrapolate_second_order)"
+   ],
+   "float_args_seen": [
+    []
+   ],
+   "lines_instrumented": 20,
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "python_function": "extrapolate_from_gradient",
+   "pyx": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx:230",
+   "pyx_call": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx:262",
+   "traces": [
+    "trace_rk2_order2.json",
+    "trace_rk3_order2.json"
+   ],
+   "writes": [
+    "edge_values",
+    "vertex_values"
+   ],
+   "writes_state": false
+  },
+  {
+   "branch_arcs": 2,
+   "branch_lines": [
+    605
+   ],
+   "c_helper": "_saxpy_centroid_values",
+   "c_source": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610",
+   "called_from": [
+    "anuga/abstract_2d_finite_volumes/quantity.py:2552 (saxpy_centroid_values)"
+   ],
+   "float_args_seen": [
+    [
+     0.25,
+     0.75
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     2.0,
+     1.0
+    ]
+   ],
+   "lines_instrumented": 4,
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "python_function": "saxpy_centroid_values",
+   "pyx": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx:105",
+   "pyx_call": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx:119",
+   "traces": [
+    "trace_rk2_order1.json",
+    "trace_rk2_order2.json",
+    "trace_rk3_order1.json",
+    "trace_rk3_order2.json"
+   ],
+   "writes": [
+    "centroid_values"
+   ],
+   "writes_state": true
+  },
+  {
+   "branch_arcs": 6,
+   "branch_lines": [
+    626,
+    631,
+    638
+   ],
+   "c_helper": "_update",
+   "c_source": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649",
+   "called_from": [
+    "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)"
+   ],
+   "float_args_seen": [
+    [
+     0.125
+    ]
+   ],
+   "lines_instrumented": 12,
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "python_function": "update",
+   "pyx": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx:38",
+   "pyx_call": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx:84",
+   "traces": [
+    "trace_rk2_order1.json",
+    "trace_rk2_order2.json",
+    "trace_rk3_order1.json",
+    "trace_rk3_order2.json"
+   ],
+   "writes": [
+    "centroid_values"
+   ],
+   "writes_state": true
+  }
+ ],
+ "paths": {
+  "trace_rk2_order1.json": {
+   "method": "rk2",
+   "order": 1,
+   "sequence": [
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes u.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes u.vertex_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes v.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes v.vertex_values",
+    "yield t=0.0",
+    "C backup_centroid_values(u)",
+    "C backup_centroid_values(v)",
+    "PY <trace_step.py>:55 (compute_fluxes) writes u.explicit_update",
+    "PY <trace_step.py>:55 (compute_fluxes) writes v.explicit_update",
+    "C update(u, 0.125)",
+    "C update(v, 0.125)",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes u.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes u.vertex_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes v.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes v.vertex_values",
+    "PY <trace_step.py>:55 (compute_fluxes) writes u.explicit_update",
+    "PY <trace_step.py>:55 (compute_fluxes) writes v.explicit_update",
+    "C update(u, 0.125)",
+    "C update(v, 0.125)",
+    "C saxpy_centroid_values(u, 0.5, 0.5)",
+    "C saxpy_centroid_values(v, 0.5, 0.5)",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes u.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes u.vertex_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes v.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes v.vertex_values",
+    "yield t=0.125"
+   ]
+  },
+  "trace_rk2_order2.json": {
+   "method": "rk2",
+   "order": 2,
+   "sequence": [
+    "C compute_gradients(u)",
+    "C extrapolate_from_gradient(u)",
+    "C compute_gradients(v)",
+    "C extrapolate_from_gradient(v)",
+    "yield t=0.0",
+    "C backup_centroid_values(u)",
+    "C backup_centroid_values(v)",
+    "C compute_gradients(u)",
+    "C extrapolate_from_gradient(u)",
+    "C compute_gradients(v)",
+    "C extrapolate_from_gradient(v)",
+    "PY <trace_step.py>:55 (compute_fluxes) writes u.explicit_update",
+    "PY <trace_step.py>:55 (compute_fluxes) writes v.explicit_update",
+    "C update(u, 0.125)",
+    "C update(v, 0.125)",
+    "C compute_gradients(u)",
+    "C extrapolate_from_gradient(u)",
+    "C compute_gradients(v)",
+    "C extrapolate_from_gradient(v)",
+    "PY <trace_step.py>:55 (compute_fluxes) writes u.explicit_update",
+    "PY <trace_step.py>:55 (compute_fluxes) writes v.explicit_update",
+    "C update(u, 0.125)",
+    "C update(v, 0.125)",
+    "C saxpy_centroid_values(u, 0.5, 0.5)",
+    "C saxpy_centroid_values(v, 0.5, 0.5)",
+    "C compute_gradients(u)",
+    "C extrapolate_from_gradient(u)",
+    "C compute_gradients(v)",
+    "C extrapolate_from_gradient(v)",
+    "yield t=0.125"
+   ]
+  },
+  "trace_rk3_order1.json": {
+   "method": "rk3",
+   "order": 1,
+   "sequence": [
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes u.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes u.vertex_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes v.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes v.vertex_values",
+    "yield t=0.0",
+    "C backup_centroid_values(u)",
+    "C backup_centroid_values(v)",
+    "PY <trace_step.py>:55 (compute_fluxes) writes u.explicit_update",
+    "PY <trace_step.py>:55 (compute_fluxes) writes v.explicit_update",
+    "C update(u, 0.125)",
+    "C update(v, 0.125)",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes u.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes u.vertex_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes v.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes v.vertex_values",
+    "PY <trace_step.py>:55 (compute_fluxes) writes u.explicit_update",
+    "PY <trace_step.py>:55 (compute_fluxes) writes v.explicit_update",
+    "C update(u, 0.125)",
+    "C update(v, 0.125)",
+    "C saxpy_centroid_values(u, 0.25, 0.75)",
+    "C saxpy_centroid_values(v, 0.25, 0.75)",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes u.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes u.vertex_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes v.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes v.vertex_values",
+    "PY <trace_step.py>:55 (compute_fluxes) writes u.explicit_update",
+    "PY <trace_step.py>:55 (compute_fluxes) writes v.explicit_update",
+    "C update(u, 0.125)",
+    "C update(v, 0.125)",
+    "C saxpy_centroid_values(u, 2.0, 1.0)",
+    "PY anuga/abstract_2d_finite_volumes/generic_domain.py:2415 (saxpy_conserved_quantities) writes u.centroid_values",
+    "C saxpy_centroid_values(v, 2.0, 1.0)",
+    "PY anuga/abstract_2d_finite_volumes/generic_domain.py:2415 (saxpy_conserved_quantities) writes v.centroid_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes u.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes u.vertex_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2412 (extrapolate_first_order) writes v.edge_values",
+    "PY anuga/abstract_2d_finite_volumes/quantity.py:2413 (extrapolate_first_order) writes v.vertex_values",
+    "yield t=0.125"
+   ]
+  },
+  "trace_rk3_order2.json": {
+   "method": "rk3",
+   "order": 2,
+   "sequence": [
+    "C compute_gradients(u)",
+    "C extrapolate_from_gradient(u)",
+    "C compute_gradients(v)",
+    "C extrapolate_from_gradient(v)",
+    "yield t=0.0",
+    "C backup_centroid_values(u)",
+    "C backup_centroid_values(v)",
+    "C compute_gradients(u)",
+    "C extrapolate_from_gradient(u)",
+    "C compute_gradients(v)",
+    "C extrapolate_from_gradient(v)",
+    "PY <trace_step.py>:55 (compute_fluxes) writes u.explicit_update",
+    "PY <trace_step.py>:55 (compute_fluxes) writes v.explicit_update",
+    "C update(u, 0.125)",
+    "C update(v, 0.125)",
+    "C compute_gradients(u)",
+    "C extrapolate_from_gradient(u)",
+    "C compute_gradients(v)",
+    "C extrapolate_from_gradient(v)",
+    "PY <trace_step.py>:55 (compute_fluxes) writes u.explicit_update",
+    "PY <trace_step.py>:55 (compute_fluxes) writes v.explicit_update",
+    "C update(u, 0.125)",
+    "C update(v, 0.125)",
+    "C saxpy_centroid_values(u, 0.25, 0.75)",
+    "C saxpy_centroid_values(v, 0.25, 0.75)",
+    "C compute_gradients(u)",
+    "C extrapolate_from_gradient(u)",
+    "C compute_gradients(v)",
+    "C extrapolate_from_gradient(v)",
+    "PY <trace_step.py>:55 (compute_fluxes) writes u.explicit_update",
+    "PY <trace_step.py>:55 (compute_fluxes) writes v.explicit_update",
+    "C update(u, 0.125)",
+    "C update(v, 0.125)",
+    "C saxpy_centroid_values(u, 2.0, 1.0)",
+    "PY anuga/abstract_2d_finite_volumes/generic_domain.py:2415 (saxpy_conserved_quantities) writes u.centroid_values",
+    "C saxpy_centroid_values(v, 2.0, 1.0)",
+    "PY anuga/abstract_2d_finite_volumes/generic_domain.py:2415 (saxpy_conserved_quantities) writes v.centroid_values",
+    "C compute_gradients(u)",
+    "C extrapolate_from_gradient(u)",
+    "C compute_gradients(v)",
+    "C extrapolate_from_gradient(v)",
+    "yield t=0.125"
+   ]
+  }
+ },
+ "python_state_ops": {
+  "anuga/abstract_2d_finite_volumes/generic_domain.py:2415 (saxpy_conserved_quantities)": {
+   "traces": [
+    "trace_rk3_order1.json",
+    "trace_rk3_order2.json"
+   ],
+   "writes": [
+    "centroid_values"
+   ]
+  }
+ },
+ "record_commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+ "schema": "anuga-ct-helpers-r7/1",
+ "sources": {
+  "anuga/abstract_2d_finite_volumes/quantity_openmp.c": "8cab7dc1ea23b97d3241c2806736df92915e7e91a9d8e56d3addb2908f0b7044",
+  "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx": "16c51510ab2034b9919507d29b821df7d73c0f6cdbc921253c0d69b52ff3404b"
+ }
+}

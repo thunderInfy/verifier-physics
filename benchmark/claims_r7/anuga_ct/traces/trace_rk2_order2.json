@@ -1,0 +1,353 @@
+{
+ "anuga": "4.2.0",
+ "anuga_multiprocessor_mode": 1,
+ "conserved_quantities": [
+  "u",
+  "v"
+ ],
+ "demo": {
+  "dt": 0.125,
+  "lambda": -0.5,
+  "y0": {
+   "u": [
+    0.5,
+    0.25
+   ],
+   "v": [
+    1.0,
+    -0.75
+   ]
+  },
+  "y1_sha256": "ecf564f42942f72ff287cc2c54f54809b10f3b3bb24d93c8c222d0a18ca564f8"
+ },
+ "events": [
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2508 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "compute_gradients",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "u",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2509 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "extrapolate_from_gradient",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "u",
+   "writes": [
+    "u.edge_values",
+    "u.vertex_values"
+   ]
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2508 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "compute_gradients",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "v",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2509 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "extrapolate_from_gradient",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "v",
+   "writes": [
+    "v.edge_values",
+    "v.vertex_values"
+   ]
+  },
+  {
+   "kind": "yield",
+   "time": 0.0
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2547 (backup_centroid_values)",
+   "float_args": [],
+   "function": "backup_centroid_values",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "u",
+   "writes": [
+    "u.centroid_backup_values"
+   ]
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2547 (backup_centroid_values)",
+   "float_args": [],
+   "function": "backup_centroid_values",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "v",
+   "writes": [
+    "v.centroid_backup_values"
+   ]
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2508 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "compute_gradients",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "u",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2509 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "extrapolate_from_gradient",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "u",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2508 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "compute_gradients",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "v",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2509 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "extrapolate_from_gradient",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "v",
+   "writes": []
+  },
+  {
+   "kind": "python",
+   "site": "<trace_step.py>:55 (compute_fluxes)",
+   "writes": [
+    "u.explicit_update"
+   ]
+  },
+  {
+   "kind": "python",
+   "site": "<trace_step.py>:55 (compute_fluxes)",
+   "writes": [
+    "v.explicit_update"
+   ]
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+   "float_args": [
+    0.125
+   ],
+   "function": "update",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "u",
+   "writes": [
+    "u.centroid_values"
+   ]
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+   "float_args": [
+    0.125
+   ],
+   "function": "update",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "v",
+   "writes": [
+    "v.centroid_values"
+   ]
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2508 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "compute_gradients",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "u",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2509 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "extrapolate_from_gradient",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "u",
+   "writes": [
+    "u.edge_values",
+    "u.vertex_values"
+   ]
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2508 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "compute_gradients",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "v",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2509 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "extrapolate_from_gradient",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "v",
+   "writes": [
+    "v.edge_values",
+    "v.vertex_values"
+   ]
+  },
+  {
+   "kind": "python",
+   "site": "<trace_step.py>:55 (compute_fluxes)",
+   "writes": [
+    "u.explicit_update"
+   ]
+  },
+  {
+   "kind": "python",
+   "site": "<trace_step.py>:55 (compute_fluxes)",
+   "writes": [
+    "v.explicit_update"
+   ]
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+   "float_args": [
+    0.125
+   ],
+   "function": "update",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "u",
+   "writes": [
+    "u.centroid_values"
+   ]
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2469 (update)",
+   "float_args": [
+    0.125
+   ],
+   "function": "update",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "v",
+   "writes": [
+    "v.centroid_values"
+   ]
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2552 (saxpy_centroid_values)",
+   "float_args": [
+    0.5,
+    0.5
+   ],
+   "function": "saxpy_centroid_values",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "u",
+   "writes": [
+    "u.centroid_values"
+   ]
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2552 (saxpy_centroid_values)",
+   "float_args": [
+    0.5,
+    0.5
+   ],
+   "function": "saxpy_centroid_values",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "v",
+   "writes": [
+    "v.centroid_values"
+   ]
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2508 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "compute_gradients",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "u",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2509 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "extrapolate_from_gradient",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "u",
+   "writes": [
+    "u.edge_values",
+    "u.vertex_values"
+   ]
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2508 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "compute_gradients",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "v",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/abstract_2d_finite_volumes/quantity.py:2509 (extrapolate_second_order)",
+   "float_args": [],
+   "function": "extrapolate_from_gradient",
+   "kind": "compiled",
+   "module": "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+   "quantity": "v",
+   "writes": [
+    "v.edge_values",
+    "v.vertex_values"
+   ]
+  },
+  {
+   "kind": "yield",
+   "time": 0.125
+  }
+ ],
+ "method": "rk2",
+ "number_of_triangles": 2,
+ "numpy": "2.5.5",
+ "order": 2,
+ "python": "3.12.3",
+ "shipped_symbols": {
+  "exported": {
+   "_backup_centroid_values": false,
+   "_compute_gradients": false,
+   "_extrapolate_from_gradient": false,
+   "_saxpy_centroid_values": false,
+   "_update": false
+  },
+  "so": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.cpython-312-x86_64-linux-gnu.so"
+ },
+ "wrapped_ext_modules": [
+  "anuga.abstract_2d_finite_volumes.mesh_factory_ext",
+  "anuga.abstract_2d_finite_volumes.neighbour_mesh_ext",
+  "anuga.abstract_2d_finite_volumes.neighbour_table_ext",
+  "anuga.abstract_2d_finite_volumes.quantity_openmp_ext",
+  "anuga.fit_interpolate.fitsmooth_ext",
+  "anuga.geometry.polygon_ext",
+  "anuga.operators.kinematic_viscosity_operator_ext",
+  "anuga.shallow_water.sw_domain_openmp_ext",
+  "anuga.utilities.cg_ext",
+  "anuga.utilities.sparse_ext",
+  "anuga.utilities.util_ext"
+ ]
+}
