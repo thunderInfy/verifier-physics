@@ -53,6 +53,17 @@ def test_domains_cover_all_four_claims():
         assert c["claim_evidence"] and all(k in doc["quotes"] for k in c["claim_evidence"])
 
 
+def test_domains_3_4_ruled_generic_with_narrowed_statement():
+    doc = load(DOM.OUT_JSON)
+    by = {c["claim"]: c for c in doc["claims"]}
+    for i in (3, 4):
+        c = by[f"GeoscienceAustralia/anuga_core#{i}"]
+        assert c["domain"] == "Generic_Domain" and c["settled_by"] == "prereg_66" and c["ruling"] == "ruling_182"
+        assert c["graded_statement"] == DOM.GRADED_NARROWED and "NOT REACHED" in c["not_reached"]
+        assert c["phase_a_status"] == "defaulted (ambiguous)"
+    assert doc["quotes"]["prereg_66"]["file"].endswith("PREREG_R7.md") and doc["quotes"]["prereg_66"]["line"] == 66
+
+
 def test_domains_generator_check():
     assert DOM.main(["--check"]) == 0
 

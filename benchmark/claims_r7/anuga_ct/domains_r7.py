@@ -64,6 +64,8 @@ Q = {
                                "after G1. moose (6 keys, 7"),
     "prereg_69": q(PREREG, 69, "their state update computes x*c/c at each stage (core_kernels.c:2453 at the record "
                                "commit), a nonlinear operation"),
+    "ruling_182": q(PREREG, 182, "1. Domain of #3 and #4. They are graded as Generic_Domain claims. Settling line: "
+                                 "this file's 2026-12-08 compiled-grades"),
     "rst_7": q(RST, 7, "ANUGA's flow algorithm controls how the shallow water equations are advanced in"),
     "rst_144": q(RST, 144, "DE1 — Runge–Kutta 2, CFL 1.0"),
     "rst_151": q(RST, 151, "* **Time stepping:** 2nd-order Runge–Kutta (Heun's predictor–corrector) —"),
@@ -85,10 +87,22 @@ SW_CONSEQUENCE = (
     "entry. (3) PREREG_R7.md line 66 calls all four claims 'generic'. The brief says PREREG wins and to STOP on a "
     "difference: the domain of this claim needs a ruling before any phase A piece is graded for it.")
 
+# Phase B step 0 (PREREG_R7.md entry "2026-12-09 Round 7, anuga COMPUTED-TRANSCRIBED: domain of #3/#4 ...", item 1).
+GRADED_NARROWED = "the generic RK2/RK3 coefficient table the Generic_Domain docstring describes"
+NOT_REACHED_DE = "DE1/DE2 shallow-water path NOT REACHED (compiled, x*c/c at core_kernels.c:2453)"
+RULING_NOTE = ("Ruled after phase A, before any phase B run (PREREG_R7.md:182, item 1 of the 2026-12-09 rulings entry): "
+               "graded as a Generic_Domain claim, settled by PREREG_R7.md:66. The graded statement is narrowed to '"
+               + GRADED_NARROWED + "', not DE1/DE2; every report row carries on its grade line: " + NOT_REACHED_DE
+               + ". The phase A analysis below (why the claim was defaulted) is kept as the record of why a ruling "
+               "was needed.")
+RULED = {"status": "settled", "domain": "Generic_Domain", "settled_by": "prereg_66", "ruling": "ruling_182",
+         "phase_a_status": "defaulted (ambiguous)", "graded_statement": GRADED_NARROWED, "not_reached": NOT_REACHED_DE,
+         "stop": False}
+
 CLAIMS = [
     {"claim": "GeoscienceAustralia/anuga_core#3", "function": "evolve_one_rk2_step",
      "scheme": "Heun's predictor–corrector", "order": 2, "writer": "A",
-     "status": "defaulted (ambiguous)", "domain": "shallow-water Domain (stricter reading; see STOP)",
+     **RULED,
      "settling_candidates": ["res_rk2", "scope_48", "prereg_66"],
      "claim_evidence": ["docstr_rk2", "rst_144", "rst_151"],
      "against_generic": ["rst_7", "rst_144", "rst_151", "res_rk2_nf"],
@@ -97,8 +111,7 @@ CLAIMS = [
             "flow_algorithms.rst, which is about the shallow-water equations (rst:7) and is selected with "
             "domain.set_flow_algorithm, a shallow-water Domain method (shallow_water_domain.py:4788). The record's "
             "resolution names Generic_Domain but says itself that the choice was not forced (why_not_forced), and "
-            "SCOPE / PREREG inherit that resolution. No line settles which domain the claim is about.",
-     "stop": True},
+            "SCOPE / PREREG inherit that resolution. No line settles which domain the claim is about."},
     {"claim": "GeoscienceAustralia/anuga_core#11", "function": "evolve_one_rk2_step", "scheme": "RK", "order": 2,
      "writer": "B", "status": "settled", "domain": "Generic_Domain",
      "settled_by": "docstr_rk2", "also": ["res_rk2", "scope_48", "prereg_66"],
@@ -107,14 +120,13 @@ CLAIMS = [
             "the header at 650, which names the class); the record resolves to the same method.",
      "stop": False},
     {"claim": "GeoscienceAustralia/anuga_core#4", "function": "evolve_one_rk3_step", "scheme": "SSP-RK3", "order": 3,
-     "writer": "A", "status": "defaulted (ambiguous)", "domain": "shallow-water Domain (stricter reading; see STOP)",
+     "writer": "A", **RULED,
      "settling_candidates": ["res_rk3", "scope_11", "prereg_66"],
      "claim_evidence": ["docstr_rk3", "rst_181", "rst_188"],
      "against_generic": ["rst_7", "rst_181", "rst_188", "res_rk3_nf"],
      "why": "As #3: function and tableau from the Generic_Domain docstring (generic_domain.py.md:659-664), scheme name "
             "only from the DE2 section of flow_algorithms.rst (shallow water, rst:7). The record's resolution names "
-            "Generic_Domain but says the choice was not forced.",
-     "stop": True},
+            "Generic_Domain but says the choice was not forced."},
     {"claim": "GeoscienceAustralia/anuga_core#12", "function": "evolve_one_rk3_step", "scheme": "RK", "order": 3,
      "writer": "B", "status": "settled", "domain": "Generic_Domain",
      "settled_by": "docstr_rk3", "also": ["res_rk3", "scope_11", "prereg_66"],
@@ -156,8 +168,9 @@ def build() -> dict:
     if errs:
         raise SystemExit("\n".join(errs))
     return {"schema": SCHEMA, "quotes": Q, "claims": CLAIMS, "shallow_water_traces": load_sw(),
-            "stricter_reading_consequence": SW_CONSEQUENCE, "record_note": RECORD_NOTE,
-            "summary": {c["claim"]: c["status"] + ": " + c["domain"] for c in CLAIMS}}
+            "stricter_reading_consequence": SW_CONSEQUENCE, "record_note": RECORD_NOTE, "ruling_note": RULING_NOTE,
+            "summary": {c["claim"]: c["status"] + (" (ruling)" if c.get("ruling") else "") + ": " + c["domain"]
+                        for c in CLAIMS}}
 
 
 def dumps(doc: dict) -> str:
@@ -175,13 +188,26 @@ def render_md(doc: dict) -> str:
          "Phase A step 1 (`Generic_Domain`, no forcing, vs the shallow-water `Domain`).", "",
          "| claim | function | scheme (order) | status | domain |", "|---|---|---|---|---|"]
     for c in doc["claims"]:
-        L.append(f"| {c['claim']} | `{c['function']}` | {c['scheme']} ({c['order']}) | {c['status']} | {c['domain']} |")
+        st = c["status"] + (" (ruling, PREREG_R7.md:182)" if c.get("ruling") else "")
+        dom = c["domain"] + (f"; graded: {c['graded_statement']}; {c['not_reached']}" if c.get("ruling") else "")
+        L.append(f"| {c['claim']} | `{c['function']}` | {c['scheme']} ({c['order']}) | {st} | {dom} |")
     for c in doc["claims"]:
-        L += ["", f"## {c['claim']}: {c['status']}", "", c["why"], ""]
-        if c["status"] == "settled":
-            L += ["Settled by (the claim's own evidence):", "", "- " + _quote_md(doc, c["settled_by"]), "",
+        L += ["", f"## {c['claim']}: {c['status']}" + (" (ruling)" if c.get("ruling") else ""), ""]
+        if c.get("ruling"):
+            L += ["**Ruling.** " + doc["ruling_note"], "",
+                  "Settled by:", "", "- " + _quote_md(doc, c["settled_by"]),
+                  "- ruling: " + _quote_md(doc, c["ruling"]), "",
+                  f"Phase A status (superseded by the ruling): {c['phase_a_status']}. " + c["why"], "",
+                  "Lines that name Generic_Domain:", ""] + ["- " + _quote_md(doc, k) for k in c["settling_candidates"]]
+            L += ["", "Against the generic reading (why a ruling was needed):", ""] + [
+                "- " + _quote_md(doc, k) for k in c["against_generic"]]
+            L += ["", "Phase A's STOP text, kept as written and resolved by the ruling: "
+                  + doc["stricter_reading_consequence"], "", "- " + _quote_md(doc, "prereg_69")]
+        elif c["status"] == "settled":
+            L += [c["why"], "", "Settled by (the claim's own evidence):", "", "- " + _quote_md(doc, c["settled_by"]), "",
                   "Agreeing:", ""] + ["- " + _quote_md(doc, k) for k in c["also"]]
         else:
+            L += [c["why"], ""]
             L += ["Lines that name Generic_Domain (all from the round 5 resolution, which calls itself not forced):",
                   ""] + ["- " + _quote_md(doc, k) for k in c["settling_candidates"]]
             L += ["", "Against the generic reading:", ""] + ["- " + _quote_md(doc, k) for k in c["against_generic"]]

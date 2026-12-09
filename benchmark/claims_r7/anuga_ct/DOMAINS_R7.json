@@ -13,17 +13,22 @@
     "rst_144",
     "rst_151"
    ],
-   "domain": "shallow-water Domain (stricter reading; see STOP)",
+   "domain": "Generic_Domain",
    "function": "evolve_one_rk2_step",
+   "graded_statement": "the generic RK2/RK3 coefficient table the Generic_Domain docstring describes",
+   "not_reached": "DE1/DE2 shallow-water path NOT REACHED (compiled, x*c/c at core_kernels.c:2453)",
    "order": 2,
+   "phase_a_status": "defaulted (ambiguous)",
+   "ruling": "ruling_182",
    "scheme": "Heun's predictor–corrector",
+   "settled_by": "prereg_66",
    "settling_candidates": [
     "res_rk2",
     "scope_48",
     "prereg_66"
    ],
-   "status": "defaulted (ambiguous)",
-   "stop": true,
+   "status": "settled",
+   "stop": false,
    "why": "The claim's own evidence is split: its function and tableau come from the Generic_Domain docstring (generic_domain.py.md:650-654), but its scheme name comes only from the DE1 section of flow_algorithms.rst, which is about the shallow-water equations (rst:7) and is selected with domain.set_flow_algorithm, a shallow-water Domain method (shallow_water_domain.py:4788). The record's resolution names Generic_Domain but says itself that the choice was not forced (why_not_forced), and SCOPE / PREREG inherit that resolution. No line settles which domain the claim is about.",
    "writer": "A"
   },
@@ -61,17 +66,22 @@
     "rst_181",
     "rst_188"
    ],
-   "domain": "shallow-water Domain (stricter reading; see STOP)",
+   "domain": "Generic_Domain",
    "function": "evolve_one_rk3_step",
+   "graded_statement": "the generic RK2/RK3 coefficient table the Generic_Domain docstring describes",
+   "not_reached": "DE1/DE2 shallow-water path NOT REACHED (compiled, x*c/c at core_kernels.c:2453)",
    "order": 3,
+   "phase_a_status": "defaulted (ambiguous)",
+   "ruling": "ruling_182",
    "scheme": "SSP-RK3",
+   "settled_by": "prereg_66",
    "settling_candidates": [
     "res_rk3",
     "scope_11",
     "prereg_66"
    ],
-   "status": "defaulted (ambiguous)",
-   "stop": true,
+   "status": "settled",
+   "stop": false,
    "why": "As #3: function and tableau from the Generic_Domain docstring (generic_domain.py.md:659-664), scheme name only from the DE2 section of flow_algorithms.rst (shallow water, rst:7). The record's resolution names Generic_Domain but says the choice was not forced.",
    "writer": "A"
   },
@@ -163,6 +173,11 @@
    "line": 7,
    "text": "ANUGA's flow algorithm controls how the shallow water equations are advanced in"
   },
+  "ruling_182": {
+   "file": "benchmark/claims_r7/PREREG_R7.md",
+   "line": 182,
+   "text": "1. Domain of #3 and #4. They are graded as Generic_Domain claims. Settling line: this file's 2026-12-08 compiled-grades"
+  },
   "scope_11": {
    "file": "benchmark/claims_r7/SCOPE_COMPILED_R7.md",
    "line": 44,
@@ -175,6 +190,7 @@
   }
  },
  "record_note": "The round 5 record's why_not_forced for rk2 says the shallow-water override uses the 'same Quantity.update / saxpy C kernels on CPU'; the traces in traces_sw/ show it does not (it uses the sw_domain_openmp_ext kernels). We note this; the record is not edited.",
+ "ruling_note": "Ruled after phase A, before any phase B run (PREREG_R7.md:182, item 1 of the 2026-12-09 rulings entry): graded as a Generic_Domain claim, settled by PREREG_R7.md:66. The graded statement is narrowed to 'the generic RK2/RK3 coefficient table the Generic_Domain docstring describes', not DE1/DE2; every report row carries on its grade line: DE1/DE2 shallow-water path NOT REACHED (compiled, x*c/c at core_kernels.c:2453). The phase A analysis below (why the claim was defaulted) is kept as the record of why a ruling was needed.",
  "schema": "anuga-ct-domains-r7/1",
  "shallow_water_traces": {
   "rk2": {
@@ -234,7 +250,7 @@
  "summary": {
   "GeoscienceAustralia/anuga_core#11": "settled: Generic_Domain",
   "GeoscienceAustralia/anuga_core#12": "settled: Generic_Domain",
-  "GeoscienceAustralia/anuga_core#3": "defaulted (ambiguous): shallow-water Domain (stricter reading; see STOP)",
-  "GeoscienceAustralia/anuga_core#4": "defaulted (ambiguous): shallow-water Domain (stricter reading; see STOP)"
+  "GeoscienceAustralia/anuga_core#3": "settled (ruling): Generic_Domain",
+  "GeoscienceAustralia/anuga_core#4": "settled (ruling): Generic_Domain"
  }
 }
