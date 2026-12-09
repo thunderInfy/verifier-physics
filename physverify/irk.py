@@ -26,14 +26,22 @@ STABILITY FUNCTION. R(z) = P(z)/Q(z), P = det(I - zA + z 1 b^T), Q = det(I - zA)
 Bareiss's fraction-free elimination on the polynomial matrices over K[z] (every division exact; row swaps for a
 zero pivot). The re-check recomputes both by evaluation at s + 1 rational points and interpolation.
 A-STABILITY is decided on the reduced pair (P, Q divided by their monic gcd over K, so a cancelled factor cannot
-refute): A-stable iff (1) every root of Q lies in Re z > 0: the Routh array of Q(-z) (leading coefficient made
-positive) has every first-column entry > 0; a zero entry (a root on the axis or worse) is a failure; and
-(2) E(y) = |Q(iy)|^2 - |P(iy)|^2 >= 0 for real y. E is even, E(y) = F(y^2); F >= 0 on [0, inf) is decided by the
-square-free part G = F / gcd(F, F'), its Sturm sequence, the number N of roots of G in (0, inf), and N + 1 rational
-samples t_0 < ... < t_N with #roots of G in (0, t_k] = k and G(t_k) != 0, one in each gap between the roots: F has
-one sign in each gap, so F >= 0 iff F(t_k) > 0 for every k (F = 0 identically passes). (1) and (2) together are
-A-stability by the maximum principle (R is analytic on Re z <= 0 and bounded at infinity whenever (2) holds).
-L-stable iff A-stable and deg P < deg Q (reduced); R(inf) = lead(P)/lead(Q) is recorded when the degrees agree.
+refute): A-stable iff (1) "pole": every root of Q lies in Re z > 0: the Routh array of Q(-z) (leading coefficient
+made positive) has every first-column entry > 0; a zero entry (a root on the axis or worse) is a failure; and
+(2) "axis": E(y) = |Q(iy)|^2 - |P(iy)|^2 >= 0 for real y. E is even, E(y) = F(y^2); F >= 0 on [0, inf) is decided
+by the square-free part G = F / gcd(F, F'), its Sturm sequence, the number N of roots of G in (0, inf), and N + 1
+rational samples t_0 < ... < t_N with #roots of G in (0, t_k] = k and G(t_k) != 0, one in each gap between the
+roots: F has one sign in each gap, so F >= 0 iff F(t_k) > 0 for every k (F = 0 identically passes). (1) and (2)
+together are A-stability by the maximum principle (R is analytic on Re z <= 0 and bounded at infinity whenever (2)
+holds). L-stable iff A-stable and (3) "r_inf": deg P < deg Q (reduced); R(inf) = lead(P)/lead(Q) is recorded when
+the degrees agree. a_stable and l_stable evaluate all three every time (no short-circuit) and put each one's status
+(PASS, FAIL, or UNKNOWN with its reason) and certificate in certificate["conditions"]. NAMING RULE (the ladder's
+rule (b)): REFUTED names the FIRST failing graded condition in the order pole > axis > r_inf
+(certificate["failed_first"], verdict code POLE / AXIS / R_INF); a decided failure is named even if a later one is
+UNKNOWN, and an UNKNOWN earlier than the named one is listed in "undecided_before"; with no failure, an UNKNOWN makes
+the verdict UNKNOWN (never a pass). A nonconstant gcd(P, Q) is reported in certificate["cancelled"]: at its roots
+I - zA is singular, so the stage equations have no unique solution there although R is finite; reported, never
+graded.
 Stiffly accurate: the last row of A equals b exactly.
 
 IMEX (additive pairs on bicoloured trees) is in physverify/irk_imex.py, on the field, tables and verdicts here.
@@ -573,7 +581,12 @@ def _stability(F, A, b) -> dict:
         rinf = F.show(F.mul(Pr[-1], F.inv(Qr[-1])))
     else:
         rinf = "infinite"
+    cancelled = None if len(g) <= 1 else {
+        "gcd": [F.show(x) for x in g], "degree": len(g) - 1,
+        "roots_note": "at a root z of the gcd, I - zA is singular: the stage equations have no unique solution at "
+                      "h*lambda = z although R = P_reduced/Q_reduced is finite there; reported, never graded"}
     return {"P": [F.show(x) for x in P], "Q": [F.show(x) for x in Q], "gcd": [F.show(x) for x in g],
+            "cancelled": cancelled,
             "P_reduced": [F.show(x) for x in Pr], "Q_reduced": [F.show(x) for x in Qr],
             "deg_P": len(Pr) - 1, "deg_Q": len(Qr) - 1, "R_inf": rinf,
             "determinant": "Bareiss fraction-free elimination over K[z]"}, Pr, Qr
@@ -681,45 +694,92 @@ def nonneg_halfline(F, f) -> tuple[bool, dict]:
                 "samples": [[str(t), sg] for t, sg in samples]}
 
 
-def _a_stable(F, A, b):
-    base, Pr, Qr = _stability(F, A, b)
-    ok1, rows = routh(F, Qr)
+CONDITIONS = ("pole", "axis", "r_inf")       # the naming rule's order
+COND_CODE = {"pole": "POLE", "axis": "AXIS", "r_inf": "R_INF"}
+PASS, FAIL = "PASS", "FAIL"
+
+
+def _cond(fn) -> dict:
+    """One condition's record; a Refused (e.g. a sign not settled within MAX_REFINE) makes it UNKNOWN."""
+    try:
+        return fn()
+    except Refused as e:
+        return {"status": UNKNOWN, "code": e.code, "reason": e.why}
+
+
+def _pole(F, Qr) -> dict:
+    ok, rows = routh(F, Qr)
+    return {"status": PASS if ok else FAIL, "test": "Routh array of Q_reduced(-z): every root of Q_reduced has "
+            "Re z > 0 iff all n + 1 first-column entries are > 0 (a zero entry, e.g. a root on the axis, fails)",
+            "routh": [[F.show(x) for x in r] for r in rows], "first_column_signs": [F.sign(r[0]) for r in rows]}
+
+
+def _axis(F, Pr, Qr) -> dict:
     E, f = imag_axis_F(F, Pr, Qr)
-    ok2, ecert = nonneg_halfline(F, f)
-    cert = {**base, "routh": [[F.show(x) for x in r] for r in rows], "routh_ok": ok1,
-            "E": [F.show(x) for x in E], "F": [F.show(x) for x in f], "E_cert": ecert, "E_ok": ok2}
-    why = []
-    if not ok1:
-        why.append("Routh-Hurwitz: Q(z) has a root with Re z <= 0 (first column "
-                   f"signs {[F.sign(r[0]) for r in rows]})")
-    if not ok2:
-        t = next(t for t, sg in ecert["samples"] if sg < 0)
-        why.append(f"E(y) < 0 at y^2 = {t}: |R(iy)| > 1")
-    return ok1 and ok2, cert, "; ".join(why) or None
+    ok, ecert = nonneg_halfline(F, f)
+    return {"status": PASS if ok else FAIL, "test": "E(y) = |Q(iy)|^2 - |P(iy)|^2 = F(y^2) >= 0 for real y; "
+            "witness_t = y^2 with F(t) < 0", "E": [F.show(x) for x in E], "F": [F.show(x) for x in f],
+            "sturm": ecert, "witness_t": None if ok else next(t for t, sg in ecert["samples"] if sg < 0)}
+
+
+def _r_inf(base) -> dict:
+    return {"status": PASS if base["deg_P"] < base["deg_Q"] else FAIL, "deg_P": base["deg_P"],
+            "deg_Q": base["deg_Q"], "R_inf": base["R_inf"]}
+
+
+def name_first(status: dict, graded: list) -> tuple:
+    """The naming rule: (verdict, first failing graded condition in CONDITIONS order, UNKNOWNs before it)."""
+    failed = [c for c in graded if status[c] == FAIL]
+    if failed:
+        return REFUTED, failed[0], [c for c in graded[:graded.index(failed[0])] if status[c] == UNKNOWN]
+    return (UNKNOWN if UNKNOWN in [status[c] for c in graded] else VERIFIED), None, []
+
+
+def _why(name, c) -> str:
+    if c["status"] == UNKNOWN:
+        return f"{name}: undecided ({c['code']}: {c['reason']})"
+    if name == "pole":
+        return f"pole: Routh-Hurwitz: Q(z) has a root with Re z <= 0 (first column signs {c['first_column_signs']})"
+    if name == "axis":
+        return f"axis: E(y) < 0 at y^2 = {c['witness_t']}: |R(iy)| > 1"
+    return f"r_inf: R(inf) = {c['R_inf']} != 0 (deg P = {c['deg_P']} >= deg Q = {c['deg_Q']})"
+
+
+def _stable(kind, A, b, field):
+    graded = list(CONDITIONS if kind == "l_stable" else CONDITIONS[:2])
+
+    def run():
+        F = _field_of(field)
+        AA, bb = _table(F, A, b)
+        base, Pr, Qr = _stability(F, AA, bb)
+        conds = {"pole": _cond(lambda: _pole(F, Qr)), "axis": _cond(lambda: _axis(F, Pr, Qr)),
+                 "r_inf": _cond(lambda: _r_inf(base))}
+        verdict, first, before = name_first({c: conds[c]["status"] for c in CONDITIONS}, graded)
+        cert = {"kind": kind, "field": F.describe(), "A": _show_matrix(F, AA), "b": [F.show(x) for x in bb], **base,
+                "conditions_on": "P_reduced / Q_reduced (P and Q divided by their monic gcd: a cancelled factor is "
+                                 "not a pole of R)", "conditions": conds, "graded": graded,
+                "rule": "name the first failing graded condition in the order pole > axis > r_inf",
+                "failed_first": first, "undecided_before": before}
+        if verdict == REFUTED:
+            also = [c for c in graded if c != first and conds[c]["status"] == FAIL]
+            why = _why(first, conds[first]) + (f"; also failing: {', '.join(also)}" if also else "")
+            why += "".join(f"; {_why(c, conds[c])}" for c in before)
+            return _verdict(kind, REFUTED, cert, reason=why, code=COND_CODE[first])
+        if verdict == UNKNOWN:
+            c = next(c for c in graded if conds[c]["status"] == UNKNOWN)
+            return _verdict(kind, UNKNOWN, cert, reason=_why(c, conds[c]), code=conds[c]["code"])
+        return _verdict(kind, VERIFIED, cert)
+    return _guard(kind, run)
 
 
 def a_stable(A, b, *, field=None) -> dict:
-    def run():
-        F = _field_of(field)
-        AA, bb = _table(F, A, b)
-        ok, cert, why = _a_stable(F, AA, bb)
-        cert = {"kind": "a_stable", "field": F.describe(), "A": _show_matrix(F, AA), "b": [F.show(x) for x in bb],
-                **cert}
-        return _verdict("a_stable", VERIFIED if ok else REFUTED, cert, reason=why)
-    return _guard("a_stable", run)
+    """Graded: pole, axis (r_inf is evaluated and reported, not graded)."""
+    return _stable("a_stable", A, b, field)
 
 
 def l_stable(A, b, *, field=None) -> dict:
-    def run():
-        F = _field_of(field)
-        AA, bb = _table(F, A, b)
-        ok, cert, why = _a_stable(F, AA, bb)
-        cert = {"kind": "l_stable", "field": F.describe(), "A": _show_matrix(F, AA), "b": [F.show(x) for x in bb],
-                **cert}
-        if ok and cert["deg_P"] >= cert["deg_Q"]:
-            ok, why = False, f"A-stable but R(inf) = {cert['R_inf']} != 0 (deg P = {cert['deg_P']} >= deg Q)"
-        return _verdict("l_stable", VERIFIED if ok else REFUTED, cert, reason=why)
-    return _guard("l_stable", run)
+    """Graded: pole, axis, r_inf."""
+    return _stable("l_stable", A, b, field)
 
 
 def stiffly_accurate(A, b, *, field=None) -> dict:

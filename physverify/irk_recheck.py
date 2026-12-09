@@ -2,10 +2,14 @@
 
 What is recomputed on a different path from irk.py: the trees (rk_box_recheck's grafting generator, nested
 tuples), the coloured trees (grafting E and I leaves, canonical labels), every residual (recursive evaluation on
-the parsed tree), the count of coloured trees (the Euler-transform recurrence of OEIS A000151, not a table),
+the parsed tree), the count of coloured trees (the Euler-transform recurrence of OEIS A038055, not a table),
 P and Q (values of the determinants at z = 0..s by Gaussian elimination over K, then Newton interpolation; irk.py
 uses Bareiss over K[z]), condition (1) of A-stability (the Hurwitz determinants of Q(-z), not the Routh array; the
 certificate's Routh rows are also recomputed from its first two rows), E (as Q(z)Q(-z) - P(z)P(-z) at z = iy).
+For a_stable / l_stable each of the three conditions (pole, axis, r_inf) is re-derived and must match its status in
+the certificate (UNKNOWN only if the re-check cannot decide it either), the axis witness must have F(t) < 0, the
+cancelled-factor entry must match gcd(P, Q), and the named condition, verdict and code are re-derived from the rule
+(the first failing graded condition in the order pole > axis > r_inf), not read from the certificate.
 Shared with irk.py: the field arithmetic and its sign (irk.Field, make_field re-run from the certificate's m and
 interval), polynomial division, gcd and the Sturm sequence. A wrong pass here gives a wrong verdict.
 """
@@ -16,7 +20,9 @@ from fractions import Fraction
 
 from . import irk
 from .rk_box_recheck import _all_trees, _gamma, _parse_tree, _size
-from .schemes.checks import REFUTED, VERIFIED
+from .schemes.checks import REFUTED, UNKNOWN, VERIFIED
+
+PASS, FAIL = "PASS", "FAIL"
 
 
 class _Bad(Exception):
@@ -43,8 +49,11 @@ def _recheck(v):
     _need(verd in (VERIFIED, REFUTED), f"verdict {verd!r} carries no certificate to check")
     _need(isinstance(cert, dict), "no certificate")
     F = irk.make_field(cert["field"]["m"], cert["field"]["interval"])
-    {"field": _field, "order": _order, "stability_function": _stab_fn, "a_stable": _astable,
-     "l_stable": _astable, "stiffly_accurate": _stiff, "imex_order": _imex, "imex_collapse": _collapse}[kind](
+    def stab(F, c, vd, k):
+        return _astable(F, c, vd, k, v.get("code"))
+
+    {"field": _field, "order": _order, "stability_function": _stab_fn, "a_stable": stab,
+     "l_stable": stab, "stiffly_accurate": _stiff, "imex_order": _imex, "imex_collapse": _collapse}[kind](
         F, cert, verd, kind)
 
 
@@ -170,6 +179,9 @@ def _stab_common(F, cert):
     Pr, Qr = irk.p_scale(F, c, Pr), irk.p_scale(F, c, Qr)
     _need(Pr == _poly(F, cert["P_reduced"]) and Qr == _poly(F, cert["Q_reduced"]), "reduced P or Q")
     _need(cert["deg_P"] == len(Pr) - 1 and cert["deg_Q"] == len(Qr) - 1, "degrees")
+    can = cert["cancelled"]
+    _need((can is None) == (len(g) <= 1), "cancelled factor present iff gcd(P, Q) is not constant")
+    _need(can is None or (_poly(F, can["gcd"]) == g and can["degree"] == len(g) - 1), "cancelled gcd")
     return P, Q, Pr, Qr
 
 
@@ -205,49 +217,97 @@ def _routh_rows_consistent(F, rows):
             _need(F.eq(want, r2[j]), f"Routh row {k}")
 
 
-def _astable(F, cert, verd, kind):
-    P, Q, Pr, Qr = _stab_common(F, cert)
-    rows = [[_el(F, x) for x in r] for r in cert["routh"]]
+def _own(fn):
+    """A condition's status re-derived here; a Refused makes it UNKNOWN (so it must be UNKNOWN in irk.py too)."""
+    try:
+        return fn()
+    except irk.Refused:
+        return UNKNOWN
+
+
+def _pole(F, c, Qr):
     n = len(Qr) - 1
-    a = [Qr[k] if k % 2 == 0 else F.neg(Qr[k]) for k in range(n + 1)][::-1]
-    if F.sign(a[0]) < 0:
-        a = [F.neg(x) for x in a]
-    _need([F.eq(x, y) for x, y in zip(rows[0], a[0::2])] == [True] * len(a[0::2]), "Routh row 0")
-    if n >= 1:
-        _need(all(F.eq(x, y) for x, y in zip(rows[1], a[1::2])), "Routh row 1")
-    _routh_rows_consistent(F, rows)
-    ok1 = _hurwitz_ok(F, Qr)
-    routh_ok = len(rows) == n + 1 and all(F.sign(r[0]) > 0 for r in rows)
-    _need(ok1 == routh_ok == cert["routh_ok"], "Routh array and Hurwitz determinants disagree")
+    if c["status"] != UNKNOWN:
+        rows = [[_el(F, x) for x in r] for r in c["routh"]]
+        a = [Qr[k] if k % 2 == 0 else F.neg(Qr[k]) for k in range(n + 1)][::-1]
+        if F.sign(a[0]) < 0:
+            a = [F.neg(x) for x in a]
+        _need([F.eq(x, y) for x, y in zip(rows[0], a[0::2])] == [True] * len(a[0::2]), "Routh row 0")
+        if n >= 1:
+            _need(all(F.eq(x, y) for x, y in zip(rows[1], a[1::2])), "Routh row 1")
+        _routh_rows_consistent(F, rows)
+        _need(c["first_column_signs"] == [F.sign(r[0]) for r in rows], "Routh first-column signs")
+        routh_ok = len(rows) == n + 1 and all(F.sign(r[0]) > 0 for r in rows)
+        _need(routh_ok == (c["status"] == PASS), "Routh array against its status")
+    return PASS if _hurwitz_ok(F, Qr) else FAIL
+
+
+def _axis(F, c, Pr, Qr):
     # E(iy) = [Q(z)Q(-z) - P(z)P(-z)] at z = iy; F_j = (-1)^j coeff_{2j}
     def refl(p):
-        return [c if k % 2 == 0 else F.neg(c) for k, c in enumerate(p)]
+        return [x if k % 2 == 0 else F.neg(x) for k, x in enumerate(p)]
     W = irk.p_sub(F, irk.p_mul(F, Qr, refl(Qr)), irk.p_mul(F, Pr, refl(Pr)))
     f = irk.p_trim(F, [W[k] if (k // 2) % 2 == 0 else F.neg(W[k]) for k in range(0, len(W), 2)])
-    _need(f == _poly(F, cert["F"]), "F (E(y) = F(y^2)) differs")
-    ec = cert["E_cert"]
+    if c["status"] == UNKNOWN:
+        return PASS if irk.nonneg_halfline(F, f)[0] else FAIL
+    _need(f == _poly(F, c["F"]), "F (E(y) = F(y^2)) differs")
+    E = _poly(F, c["E"])
+    _need(all(F.is_zero(x) for x in E[1::2]) and irk.p_trim(F, E[0::2]) == f, "E is not F(y^2)")
+    ec = c["sturm"]
     if not f:
-        ok2 = True
-        _need(ec == {"zero": True}, "E is zero")
+        _need(ec == {"zero": True} and c["witness_t"] is None, "E is zero")
+        return PASS
+    G = irk.p_exact_div(F, f, irk.p_gcd(F, f, irk.p_deriv(F, f)))
+    _need(G == _poly(F, ec["G"]), "square-free part")
+    seq = irk.sturm(F, G)
+    N = irk.p_count(F, seq, Fraction(0), None)
+    _need(N == ec["roots_in_(0,inf)"] and len(ec["samples"]) == N + 1, "root count / samples")
+    ok = True
+    for k, (t, sg) in enumerate(ec["samples"]):
+        t = Fraction(t)
+        _need(t > 0 and irk.p_count(F, seq, Fraction(0), t) == k, f"sample {k} not in gap {k}")
+        _need(irk.p_sign_at(F, G, t) != 0, f"sample {k} is a root")
+        s = irk.p_sign_at(F, f, t)
+        _need(s == sg, f"sign of F at sample {k}")
+        ok = ok and s > 0
+    w = c["witness_t"]
+    _need((w is None) == ok, "witness present iff E < 0 somewhere")
+    _need(w is None or irk.p_sign_at(F, f, Fraction(w)) < 0, "F(witness_t) is not < 0")
+    return PASS if ok else FAIL
+
+
+def _r_inf(F, c, Pr, Qr):
+    if len(Pr) < len(Qr):
+        want = ["0"]
+    elif len(Pr) > len(Qr):
+        want = "infinite"
     else:
-        G = irk.p_exact_div(F, f, irk.p_gcd(F, f, irk.p_deriv(F, f)))
-        _need(G == _poly(F, ec["G"]), "square-free part")
-        seq = irk.sturm(F, G)
-        N = irk.p_count(F, seq, Fraction(0), None)
-        _need(N == ec["roots_in_(0,inf)"] and len(ec["samples"]) == N + 1, "root count / samples")
-        ok2 = True
-        for k, (t, sg) in enumerate(ec["samples"]):
-            t = Fraction(t)
-            _need(t > 0 and irk.p_count(F, seq, Fraction(0), t) == k, f"sample {k} not in gap {k}")
-            _need(irk.p_sign_at(F, G, t) != 0, f"sample {k} is a root")
-            s = irk.p_sign_at(F, f, t)
-            _need(s == sg, f"sign of F at sample {k}")
-            ok2 = ok2 and s > 0
-    _need(ok2 == cert["E_ok"], "E verdict")
-    ok = ok1 and ok2
-    if kind == "l_stable":
-        ok = ok and len(Pr) < len(Qr)
-    _need(ok == (verd == VERIFIED), f"{kind} verdict does not follow from the certificate")
+        want = F.mul(Pr[-1], F.inv(Qr[-1]))
+    if c["status"] != UNKNOWN:
+        _need(c["deg_P"] == len(Pr) - 1 and c["deg_Q"] == len(Qr) - 1, "r_inf degrees")
+        _need(F.eq(_el(F, c["R_inf"]), want) if isinstance(want, tuple) else c["R_inf"] == want, "R(inf)")
+    return PASS if len(Pr) < len(Qr) else FAIL
+
+
+def _astable(F, cert, verd, kind, code):
+    P, Q, Pr, Qr = _stab_common(F, cert)
+    conds = cert["conditions"]
+    _need(set(conds) == {"pole", "axis", "r_inf"}, "conditions block is not pole, axis, r_inf")
+    own = {"pole": _own(lambda: _pole(F, conds["pole"], Qr)),
+           "axis": _own(lambda: _axis(F, conds["axis"], Pr, Qr)),
+           "r_inf": _own(lambda: _r_inf(F, conds["r_inf"], Pr, Qr))}
+    for c, st in own.items():
+        _need(conds[c]["status"] == st, f"condition {c}: certificate says {conds[c]['status']}, re-check {st}")
+    # the naming rule, re-derived: the first failing graded condition in the order pole > axis > r_inf
+    graded = ["pole", "axis", "r_inf"] if kind == "l_stable" else ["pole", "axis"]
+    _need(cert["graded"] == graded, "graded conditions")
+    first = next((c for c in graded if own[c] == FAIL), None)
+    want = REFUTED if first else (UNKNOWN if UNKNOWN in [own[c] for c in graded] else VERIFIED)
+    _need(verd == want, f"{kind} verdict does not follow from the certificate")
+    _need(cert["failed_first"] == first, f"named condition {cert['failed_first']!r}, the rule gives {first!r}")
+    before = [c for c in graded[:graded.index(first)] if own[c] == UNKNOWN] if first else []
+    _need(cert["undecided_before"] == before, "undecided_before")
+    _need(code == ({"pole": "POLE", "axis": "AXIS", "r_inf": "R_INF"}[first] if first else None), "verdict code")
 
 
 def _stiff(F, cert, verd, kind):
@@ -301,8 +361,10 @@ def _cgamma(t):
     return g
 
 
-def a000151(n_max):
-    """Rooted trees with 2-coloured nodes: a(n+1) = 2 b(n), b the Euler transform of a."""
+def a038055(n_max):
+    """OEIS A038055, rooted trees with nodes of 2 colours: a(n+1) = 2 b(n), b the Euler transform of a (the forests
+    of n nodes). b(n) is OEIS A000151(n + 1) (trees with 2-coloured non-root nodes), so this computes A000151 and
+    doubles it for the root's colour: A038055 = 2 x A000151."""
     a, b = {1: 2}, {0: 1}
     for n in range(1, n_max):
         c = {j: sum(d * a[d] for d in range(1, j + 1) if j % d == 0) for j in range(1, n + 1)}
@@ -335,12 +397,12 @@ def _imex(F, cert, verd, kind):
     _need(all(F.is_zero(AE[i][j]) for i in range(len(AE)) for j in range(i, len(AE))), "A_E not explicit")
     tabs = {"E": (AE, _vec(F, cert["b_E"])), "I": (AI, _vec(F, cert["b_I"]))}
     own = _cresiduals(F, tabs, p)
-    lit = a000151(p)
+    lit = a038055(p)
     trees = _coloured(p)
     counts = {}
     for t in trees.values():
         counts[_csize(t)] = counts.get(_csize(t), 0) + 1
-    _need(all(counts.get(n) == lit[n] for n in range(1, p + 1)), f"coloured tree counts {counts} != A000151")
+    _need(all(counts.get(n) == lit[n] for n in range(1, p + 1)), f"coloured tree counts {counts} != A038055")
     listed = {lab: (g, _el(F, r)) for lab, g, r in cert["residuals"]}
     _need(set(listed) == set(own), "the certificate's coloured trees are not all of them")
     for lab, r in own.items():

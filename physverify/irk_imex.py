@@ -4,7 +4,7 @@ An additive pair (A_E, b_E) explicit, (A_I, b_I): one condition per rooted tree 
 the root's colour picks b, each child the A of the child's colour (Phi_i(t) = prod over children ch of
 sum_j A^{col(ch)}_ij Phi_j(ch)); the residual is sum_i b^{col(root)}_i Phi_i(t) - 1/gamma(t), gamma that of the
 uncoloured shape (the autonomous form). A leaf is "E" or "I", a node "E[c1,...]" with its children's labels sorted.
-The number of coloured trees of order n is OEIS A000151 (rooted trees with 2-coloured nodes: 2, 4, 14, 52, 214),
+The number of coloured trees of order n is OEIS A038055 (rooted trees with nodes of 2 colours: 2, 4, 14, 52, 214),
 checked at every call; irk_recheck.py recomputes it from the Euler-transform recurrence. With A_E = A_I and
 b_E = b_I every coloured residual equals the residual of its shape (imex_collapse). A_E must be strictly lower
 triangular (refused otherwise). Field, table parsing, verdicts and re-check are those of irk.py.
@@ -19,8 +19,9 @@ from .irk import MAX_ORDER, Refused, _field_of, _guard, _matrix, _residuals, _ro
     _vector, _verdict
 from .schemes.checks import REFUTED, VERIFIED
 
-# OEIS A000151: rooted trees with n nodes, each node one of 2 colours
-A000151 = {1: 2, 2: 4, 3: 14, 4: 52, 5: 214}
+# OEIS A038055: rooted trees with n nodes, each node one of 2 colours. It is 2 x OEIS A000151 (1, 2, 7, 26, 107:
+# 2-coloured NON-root nodes), the factor 2 being the root's colour.
+A038055 = {1: 2, 2: 4, 3: 14, 4: 52, 5: 214}
 
 def coloured_trees(p: int) -> list[tuple[str, int, int]]:
     """(label, order, gamma) of every rooted tree with E/I-coloured nodes of order <= p."""
@@ -93,8 +94,8 @@ def _counts_ok(p):
     counts = {}
     for _, n, _ in coloured_trees(p):
         counts[n] = counts.get(n, 0) + 1
-    if any(counts.get(n) != A000151[n] for n in range(1, p + 1)):
-        raise Refused("INTERNAL", f"coloured tree counts {counts} differ from OEIS A000151")
+    if any(counts.get(n) != A038055[n] for n in range(1, p + 1)):
+        raise Refused("INTERNAL", f"coloured tree counts {counts} differ from OEIS A038055")
     return counts
 
 
