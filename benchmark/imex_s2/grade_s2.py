@@ -55,8 +55,12 @@ REPORT (stage 2 entry (f)): both denominators (89 frozen keys; 63 in-scope keys 
 as k of n, keys and claims (here one claim per key), per repository beside every pool. Counts asked for by the
 brief: keys whose (a) refused an entry as a rational function; keys whose (b) is UNKNOWN('limit: field'); short /
 zero literals per key (INPUTS); addendum (b)(6): keys with a decided (b) and keys whose reported verdict rests on (b)
-alone; R entries whose `/` runs in Julia Float64. Grader extras (route, n, m, reasons, rank diagnostics) per key for a
-hand check.
+alone; Julia Float64 `/` in R entries, as two numbers (the `/` written in the source, each once, and the table entries
+that evaluate one; make_inputs.py docstring); per key and in total, the rows that grading clarifications (8)
+(benchmark/prereg/20261209T200504Z-imex-s2-grading-clarify.md) makes no prediction (a literal with fewer than 4
+places). Grader extras (route, n, m, reasons, rank diagnostics) per key for a hand check. FINDINGS (report only, never
+read by a grade) are printed beside their keys: ARK2GKC's docstring cites [GKC2013] while the shipped default table
+differs from the paper's.
 """
 from __future__ import annotations
 
@@ -81,6 +85,15 @@ IMPL_NOTES = "benchmark/prereg/20261209T182328Z-imex-s2-impl-notes.md"
 TRUST_B = ("identify.py has no independent re-check module; its uniqueness claim rests on exact Sturm counts after a "
            "float screen proved (docstring) never to drop a candidate with a root in the box, and on tests against "
            "brute-force enumeration at small heights (impl notes (6))")
+# FINDINGS: reported beside the scheme's keys; never read by any grade.
+FINDINGS = {
+    "ARK2GKC": (
+        "FINDING (report only, not a grade): the docstring of ARK2GKC(; paper_version = false) opens \"An IMEX ARK "
+        "algorithm from [GKC2013] ... and 2nd order accuracy\", while the shipped default paper_version = false uses "
+        "a32 = 1 / 2, not the paper's a32 = 1 / 2 + sqrt(2) / 3 (src/solvers/imex_tableaus.jl at the record commit, "
+        "lines 870-881); the docstring's last sentences say the default uses other, \"more stable but less "
+        "accurate\" coefficients. The table read here (addendum (c)(2)) is the default, not the cited paper's.",),
+}
 
 
 class GradeError(ValueError):
@@ -186,8 +199,11 @@ def grade_a(form: str, cell: str, a: dict | None, inp: dict) -> dict:
     n, m = (a or {}).get("n"), (a or {}).get("m")
     if form == "a1_if_4_places":
         lits = ((inp or {}).get("literal") or {}).get("variables") or []
-        if not all(_decimals_places(x["text"]) >= 4 for x in lits):
-            out.update(graded=False, note="condition not met (a literal has fewer than 4 places): no prediction")
+        short = [x.get("name", x["text"]) for x in lits if _decimals_places(x["text"]) < 4]
+        if short:
+            out.update(graded=False, condition_not_met=True,
+                       note=f"condition not met (literals with fewer than 4 places: {', '.join(short)}): no "
+                            "prediction (grading clarifications (8))")
             return out
         form = "a1"
     if a is None or route == "refused":
@@ -286,10 +302,13 @@ def grade_key(row: dict, rec: dict | None, inp: dict | None) -> dict:
             preds.append(x)
     unconditional = [x for x in preds if x["graded"]]
     key_hit = all(x["result"] == "HIT" for x in unconditional)
+    no_pred_8 = sum(1 for x in preds + [b_g] if x and x.get("condition_not_met"))
     return {"key": row["key"], "repo": row["key"].split("#")[0], "scheme": row["scheme"], "claim": row["claim"],
             "class": got, "predictions": preds, "b": b_g,
             "result": "HIT" if key_hit else "MISS",
-            "b_result": (b_g or {}).get("result") if (b_g or {}).get("graded") else None}
+            "b_result": (b_g or {}).get("result") if (b_g or {}).get("graded") else None,
+            "no_prediction_places": no_pred_8,
+            "findings": list(FINDINGS.get(row["scheme"], ()))}
 
 
 # ---------------------------------------------------------------- a run
@@ -382,8 +401,10 @@ def totals_of(grades, recs, inp) -> dict:
              if (v.get("counts") or {}).get("short_literals")}
     zero = {k: (v.get("counts") or {}).get("zero_literals") for k, v in inp.items()
             if (v.get("counts") or {}).get("zero_literals")}
-    fd = sum((v.get("counts") or {}).get("r_float_division_written", 0) for v in
-             {v["source"]: v for v in inp.values()}.values())
+    per_source = {v["source"]: v for v in inp.values()}.values()
+    fd = sum((v.get("counts") or {}).get("r_float_division_written", 0) for v in per_source)
+    fd_slashes = sum((v.get("counts") or {}).get("r_float_division_source_slashes", 0) for v in per_source)
+    no_pred = {g["key"]: g["no_prediction_places"] for g in grades if g["no_prediction_places"]}
     return {
         "graded_keys": n, "claims": n,
         "keys_hit": _kofn(len(hit), n),
@@ -400,6 +421,10 @@ def totals_of(grades, recs, inp) -> dict:
         "keys_verdict_on_b_alone": b_alone,
         "short_literals_per_key": short, "zero_literals_per_key": zero,
         "r_float_division_entries_written": fd,
+        "r_float_division_source_slashes": fd_slashes,
+        "no_prediction_places_per_key": no_pred,
+        "no_prediction_places_total": sum(no_pred.values()),
+        "keys_with_findings": sorted(g["key"] for g in grades if g["findings"]),
         "routes": _routes(recs),
     }
 
@@ -446,7 +471,12 @@ def render_md(g: dict) -> str:
           f"verdict rests on (b) alone: {len(t['keys_verdict_on_b_alone'])} {t['keys_verdict_on_b_alone']}",
           f"- short (<= 4 significant digits) literals per key: {t['short_literals_per_key'] or 'none'}; zero "
           f"literals per key: {t['zero_literals_per_key'] or 'none'}",
-          f"- R entries whose `/` runs in Julia Float64 (addendum (c)(1)): {t['r_float_division_entries_written']}",
+          f"- rows that are no prediction under grading clarifications (8) (a literal with fewer than 4 places): "
+          f"{t['no_prediction_places_total']} in total; per key: {t['no_prediction_places_per_key'] or 'none'}",
+          f"- Julia Float64 `/` in R entries (addendum (c)(1) reads each as exact division): "
+          f"{t['r_float_division_source_slashes']} `/` written in the source (each once); "
+          f"{t['r_float_division_entries_written']} table entries that evaluate one (each source once, defaults "
+          f"not counted again; a written `/` used by two entries counts twice)",
           f"- routes: {t['routes']}", "",
           "## Per key", "",
           f"[T] beside every (b) verdict: CONDITIONAL on its identification assumption; {TRUST_B}.", "",
@@ -454,7 +484,7 @@ def render_md(g: dict) -> str:
           "|---|---|---|---|---|---|---|"]
     for k in g["keys"]:
         preds = "; ".join(f"{p['what']}: {p['result']}" for p in k["predictions"] if p["graded"])
-        why = "; ".join(f"{p['what']}: {p['why']}" for p in k["predictions"] if p.get("why"))
+        why = "; ".join([f"{p['what']}: {p['why']}" for p in k["predictions"] if p.get("why")] + k["findings"])
         b = k["b"]
         bcol = "-" if not b else (f"{b['verdict']} (conditional) [T]; prediction: "
                                   + (b["result"] if b["graded"] else "none")
@@ -464,6 +494,9 @@ def render_md(g: dict) -> str:
     notes = [(k["key"], p["note"]) for k in g["keys"] for p in k["predictions"] if p.get("note")]
     if notes:
         L += ["", "## Notes beside grades", ""] + [f"- {k}: {_cell(n)}" for k, n in notes]
+    found = [(k["key"], f) for k in g["keys"] for f in k["findings"]]
+    if found:
+        L += ["", "## Findings beside keys (reported, never a grade)", ""] + [f"- {k}: {_cell(f)}" for k, f in found]
     L += ["", "## Extras (for a hand check; not graded)", ""]
     for k in g["keys"]:
         for x in k["extras"]:

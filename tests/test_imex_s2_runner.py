@@ -269,6 +269,64 @@ def test_grades_of_the_synthetic_run(synthetic_run):
     assert "CONDITIONAL" in md and gs.TRUST_B in md and "1 of 89" in md and "rank diagnostic" in md
 
 
+def test_no_prediction_places_counted_per_key_and_in_total(synthetic_run):
+    """Grading clarifications (8): an '(a1) ... if >= 4 places' row whose key has a literal with fewer than 4 places
+    is no prediction; the report counts those rows per key and in total."""
+    import copy
+    run, doc, _tmp = synthetic_run
+    cell = "PASS (a1), witness = the literature table, if every printed literal has >= 4 places"
+    rows = predictions()
+    rows[f"{REPO}#2"]["a"] = cell                      # g = 0.29289322: 8 places, graded
+    rows[f"{REPO}#4"]["a"] = cell                      # u22 printed with 3 places below: no prediction
+    doc = copy.deepcopy(doc)
+    k4 = next(k for k in doc["keys"] if k["key"] == f"{REPO}#4")
+    k4["literal"]["variables"] = [{**v, "text": "0.300"} if v["name"] == "u22" else v
+                                  for v in k4["literal"]["variables"]]
+    g = gs.grade_rows(run, rows, doc)
+    res = {k["key"].split("#")[1]: k for k in g["keys"]}
+    assert [res[n]["no_prediction_places"] for n in "12345"] == [0, 0, 0, 1, 0]
+    a4 = next(p for p in res["4"]["predictions"] if p["what"].startswith("reading (a)"))
+    assert a4["graded"] is False and "u22" in a4["note"]
+    a2 = next(p for p in res["2"]["predictions"] if p["what"].startswith("reading (a)"))
+    assert a2["graded"] is True
+    t = g["totals"]
+    assert t["no_prediction_places_per_key"] == {f"{REPO}#4": 1} and t["no_prediction_places_total"] == 1
+    assert "1 in total; per key: {'synthetic/imex.jl#4': 1}" in gs.render_md(g)
+    # the unmodified predictions have none
+    assert gs.grade_rows(run, predictions(), synthetic_run[1])["totals"]["no_prediction_places_total"] == 0
+
+
+def test_division_counts_both_reported(synthetic_run):
+    import copy
+    run, doc, _tmp = synthetic_run
+    doc = copy.deepcopy(doc)
+    doc["keys"][0]["counts"] = {"r_float_division_written": 5, "r_float_division_source_slashes": 4}
+    t = gs.grade_rows(run, predictions(), doc)["totals"]
+    assert (t["r_float_division_entries_written"], t["r_float_division_source_slashes"]) == (5, 4)
+    md = gs.render_md(gs.grade_rows(run, predictions(), doc))
+    assert "4 `/` written in the source (each once); 5 table entries that evaluate one" in md
+
+
+def test_ark2gkc_finding_is_reported_and_never_grades(synthetic_run):
+    run, doc, _tmp = synthetic_run
+    plain = gs.grade_rows(run, predictions(), doc)
+    rows = predictions()
+    for r in rows.values():
+        r["scheme"] = "ARK2GKC" if r["key"].endswith("#1") or r["key"].endswith("#5") else r["scheme"]
+    g = gs.grade_rows(run, rows, doc)
+    strip = lambda x: [{k: v for k, v in key.items() if k not in ("findings", "scheme")} for key in x["keys"]]  # noqa
+    assert strip(g) == strip(plain)                                  # every grade unchanged
+    assert {k: v for k, v in g["totals"].items() if k != "keys_with_findings"} == \
+        {k: v for k, v in plain["totals"].items() if k != "keys_with_findings"}
+    assert g["totals"]["keys_with_findings"] == [f"{REPO}#1", f"{REPO}#5"]
+    by = {k["key"].split("#")[1]: k for k in g["keys"]}
+    assert by["1"]["result"] == "HIT" and by["5"]["result"] == "MISS"
+    assert "[GKC2013]" in by["1"]["findings"][0] and by["2"]["findings"] == []
+    md = gs.render_md(g)
+    assert "## Findings beside keys (reported, never a grade)" in md
+    assert md.count("FINDING (report only, not a grade)") == 4       # in two table rows and two list lines
+
+
 def test_mismatch_stops_the_run_with_a_partial_file(tmp_path):
     pop = population()
     keys = pop[:2] + [stop_keys()[0]] + pop[2:]

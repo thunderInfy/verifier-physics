@@ -4,7 +4,15 @@ Written by `benchmark/imex_s2/make_inputs.py --write` from out/HARVEST.json (sha
 
 Graded keys: 59; by class: D 6, R 20, S 32, X 1. LIMIT 4 and OUT 11 keys listed, not read.
 
-R entries whose `/` runs in Julia Float64 (addendum (c)(1)): 146 written in the source (each source once, defaults not counted again); summed over keys (defaults and the two keys per scheme counted): 330.
+Julia Float64 `/` in R entries (addendum (c)(1) reads each as exact division): 141 `/` operators written in the source (each written `/` once, however many table entries use it); 146 table entries that evaluate one (each source once, b = A[end, :] defaults not counted again; the IMKG342a / IMKG343a beta tuple fills A_E and A_I, and ARK2GKC's binding a32 fills two A_E entries); summed over keys (defaults and the two keys per scheme counted): 330 entries.
+
+Source files, read at the record commit (`git show <commit>:<path>`):
+
+| repository | record commit | path | git blob | sha256 |
+|---|---|---|---|---|
+| CliMA/ClimaTimeSteppers.jl | 70702b2133e965d9c78f4d082e8b16a039b4efe1 | src/solvers/imex_tableaus.jl | 55059ec3dc271b1ece0e59662d0429e2d5636e68 | ee9833343fb8129bc9d93c318e78379cbd51dadf6d07c22b13c537965806c9ad |
+| mberto79/XCALibre.jl | e22f1a32f6fcf8812041c7fd0b5d740a855e6c45 | src/Discretise/Discretise_0_types.jl | 96c4b01b130dc0eb82b4c48882a74a5c3a31fb02 | 15a6a68ce463817e7b4674736fa7cae4be34752438e02bc48f9b75a1ac98456e |
+| mberto79/XCALibre.jl | e22f1a32f6fcf8812041c7fd0b5d740a855e6c45 | src/Discretise/Discretise_1_schemes.jl | 557211f1268f21d7cc6fedcda0f3163c19ac396b | 9685f260d7f9d006f4282538b9a34adca12ef7080e916c9a7d13fedf90fd9b57 |
 
 ## Per key
 

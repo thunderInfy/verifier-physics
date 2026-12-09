@@ -162,6 +162,81 @@ def test_r_division_is_exact_and_counted():
     assert mi.float_division(t, written_only=False) == 2
 
 
+def test_division_counted_by_written_slash_and_by_entry():
+    """A tuple element of a builder used by A_E and A_I (IMKGTableau beta) and a binding used by two entries
+    (ARK2GKC's a32) are one written `/` each, two table entries each; `//` is not Float64 division."""
+    beta = {**R("1 / 3", "(1/3)"), "origin": "IMKGTableau beta[2]", "line": 7}
+    a32 = {**R("a32", "(1/2)"), "julia_float_division": True, "resolved": "(1 / 2)"}
+    one_minus = {**R("(1-a32)", "(1-(1/2))"), "julia_float_division": True, "resolved": "(1-(1 / 2))"}
+    t = tables(AE=[[R("0"), R("0"), R("0")], [beta, R("0"), R("0")], [one_minus, a32, R("0")]],
+               bE=[R("1 / 4", "(1/4)"), R("1 // 4", "(1/4)", fd=False), R("1 / 2", "(1/2)")],
+               AI=[[R("0"), R("0"), R("0")], [dict(beta), R("1"), R("0")], [R("0"), R("0"), R("1")]],
+               bI=default_row([R("0"), R("0"), R("1")]))
+    sites = mi.float_division_sites(t, {"a32": "1 / 2"})
+    assert sites == ["IMKGTableau beta[2]@7#1", "b_E[1]#1", "b_E[3]#1", "binding a32#1"]
+    assert mi.float_division(t, written_only=True) == 6     # beta twice, a32 twice, b_E[1], b_E[3]
+    with pytest.raises(mi.InputError):                       # flagged, but no `/` anywhere: refused
+        mi.float_division_sites(tables(AE=[[{**R("x"), "julia_float_division": True}]], bE=[], AI=[[R("0")]],
+                                       bI=[]), {})
+
+
+def test_committed_division_counts():
+    """INPUTS.md used to call the 146 table entries "written in the source"; the written `/` are 141 (IMKG342a and
+    IMKG343a: the beta tuple's 1 / 3 and 1 / 4 each fill A_E and A_I; ARK2GKC: a32 = 1 / 2 fills two A_E entries)."""
+    doc = json.loads((ROOT / "benchmark/imex_s2/out/INPUTS.json").read_text(encoding="utf-8"))
+    c = doc["counts"]
+    assert (c["r_float_division_entries_written"], c["r_float_division_source_slashes"]) == (146, 141)
+    by = {k["scheme"]: k["counts"] for k in doc["keys"] if k["counts"]}
+    gap = {s: by[s]["r_float_division_written"] - by[s]["r_float_division_source_slashes"] for s in by}
+    assert {s: d for s, d in gap.items() if d} == {"IMKG342a": 2, "IMKG343a": 2, "ARK2GKC": 1}
+    md = (ROOT / "benchmark/imex_s2/out/INPUTS.md").read_text(encoding="utf-8")
+    assert "141 `/` operators written in the source" in md and "146 table entries" in md
+
+
+def test_committed_source_provenance():
+    doc = json.loads((ROOT / "benchmark/imex_s2/out/INPUTS.json").read_text(encoding="utf-8"))
+    harvest = json.loads((ROOT / "benchmark/imex_s2/out/HARVEST.json").read_text(encoding="utf-8"))
+    want = sorted((r, m["record_commit"], p, f["git_blob"], f["sha256"])
+                  for r, m in harvest["repos"].items() for p, f in m["files"].items())
+    got = sorted((f["repo"], f["record_commit"], f["path"], f["git_blob"], f["sha256"]) for f in doc["source_files"])
+    assert got == want and len(got) == 3
+    files = {(f["repo"], f["path"]) for f in doc["source_files"]}
+    for k in doc["keys"]:
+        assert k["source_files"] and all((k["repo"], p) in files for p in k["source_files"]), k["key"]
+
+
+def test_provenance_refuses_bytes_that_differ(tmp_path):
+    """A clone whose file at the record commit differs from HARVEST.json stops the build."""
+    import subprocess
+    clone = tmp_path / "o__r.jl"
+    clone.mkdir()
+    (clone / "f.jl").write_text("x = 1 / 2\n", encoding="utf-8")
+    git = ["git", "-C", str(clone), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+    subprocess.run(["git", "init", "-q", str(clone)], check=True)
+    subprocess.run(git + ["add", "f.jl"], check=True)
+    subprocess.run(git + ["commit", "-q", "-m", "c"], check=True)
+    head = subprocess.run(git + ["rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    data = b"x = 1 / 2\n"
+    import hashlib
+    rec = {"git_blob": mi._git_blob(data), "sha256": hashlib.sha256(data).hexdigest()}
+    h = {"repos": {"o/r.jl": {"record_commit": head, "files": {"f.jl": rec}}}}
+    assert mi.provenance(h, str(tmp_path))[0] == {"repo": "o/r.jl", "record_commit": head, "path": "f.jl", **rec}
+    # the working tree is never read: a later edit there changes nothing
+    (clone / "f.jl").write_text("x = 0.5\n", encoding="utf-8")
+    assert mi.provenance(h, str(tmp_path))[0]["sha256"] == rec["sha256"]
+    bad = {"repos": {"o/r.jl": {"record_commit": head, "files": {"f.jl": {**rec, "sha256": "0" * 64}}}}}
+    with pytest.raises(mi.InputError):
+        mi.provenance(bad, str(tmp_path))
+
+
+@pytest.mark.skipif(not Path(mi.DEFAULT_CLONES).is_dir(),
+                    reason="no clones of the stage 2 repositories (CI); run make_inputs.py --check where they exist")
+def test_committed_inputs_rebuilt_from_the_clones_at_the_record_commit():
+    js, md = mi.make(clones=mi.DEFAULT_CLONES)
+    assert (ROOT / "benchmark/imex_s2/out/INPUTS.json").read_text(encoding="utf-8") == js
+    assert (ROOT / "benchmark/imex_s2/out/INPUTS.md").read_text(encoding="utf-8") == md
+
+
 def test_surd_coordinates_exact():
     # ARS222's delta = 1 - 1/(2 gamma), gamma = 1 - sqrt(2)/2: 2 gamma = 2 - sqrt 2, so delta = -sqrt(2)/2
     a, b = mi._surd("((1 - (1/(2*((1 - (sqrt(2)/2)))))))", 2)

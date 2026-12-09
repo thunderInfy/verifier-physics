@@ -51,17 +51,32 @@ LIMIT and OUT keys are listed with their reason and no input (not read).
 PER-KEY COUNTS (for the report): literal variables named / unnamed, inlined bindings, decimal literals with fewer
 than 5 significant digits (D <= 4: no candidate is admissible for (b), addendum (b)(3)) and those that read as zero,
 and entries that DIVIDE by an expression containing a variable (rational-function entries).
+
+JULIA FLOAT64 `/` IN R ENTRIES, two numbers (addendum (c)(1) reads every `/` as exact division; these only count
+where Julia's run-time value differs in kind):
+  table entries     R entries flagged julia_float_division, written in the source (b = A[end, :] defaults not
+                    counted again), each source once. A written expression used in two entries counts twice here.
+  source `/`        the written `/` operators those entries evaluate, each counted once: the IMKGTableau beta tuple
+                    feeds column 1 of both A_E and A_I (one written `/`, two entries), and a binding (ARK2GKC's
+                    `a32 = 1 / 2`) is one written `/` however many entries use it.
+
+SOURCE PROVENANCE. Every source file the harvest read (HARVEST.json "repos": repository, record commit, path) is read
+again here AS OF THE RECORD COMMIT (`git -C <clone> show <commit>:<path>`, never the clone's working tree or HEAD), and
+INPUTS.json records per file the repository, record commit, path, git blob id and sha256 of the bytes read; each key
+names its source file(s). The bytes must hash to what HARVEST.json recorded, or the build stops. Without the clones
+(CI) the recorded hashes are taken from HARVEST.json unverified, which gives the same file; `--write` requires them.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
 import re
+import subprocess
 import sys
 from fractions import Fraction
 from pathlib import Path
-
 
 
 HERE = Path(__file__).resolve().parent
@@ -73,6 +88,7 @@ SCHEMA = "imex_s2/inputs v1"
 PREDICTIONS = "benchmark/prereg/20261209T141930Z-prereg-imex-s2-predictions.md"
 ADDENDUM_C = "benchmark/prereg/20261209T170555Z-imex-s2-addendum-c.md"
 ARK2GKC_DEFAULT = "paper_version = false"
+DEFAULT_CLONES = os.environ.get("IMEX_S2_CLONES", "/home/quetictech/office-persist/imex_s2_clones")
 TABLES = ("A_E", "b_E", "A_I", "b_I")
 SIDE_TABLE = {"A_E": "A_E", "b_E": "A_E", "A_I": "A_I", "b_I": "A_I"}
 # Q(sqrt k): monic minimal polynomial low -> high and an isolating interval (rational ends, irk's (lo, hi])
@@ -487,6 +503,83 @@ def float_division(tables: dict, written_only: bool) -> int:
                and not (written_only and e.get("origin") == "default"))
 
 
+SLASH = re.compile(r"(?<!/)/(?!/)")          # Julia `/` (not the Rational constructor `//`)
+NAME = re.compile(r"[^\W\d]\w*")
+
+
+def float_division_sites(tables: dict, bindings: dict[str, str]) -> list[str]:
+    """The written `/` operators that the source's Float64-division R entries evaluate (defaults excluded), each once.
+
+    A site is named by where it is written: an IMKGTableau argument element (`IMKGTableau beta[2]@596#1`: one element
+    of the tuple, used by A_E and A_I alike), a binding (`binding a32#1`, however many entries use it), or otherwise
+    the entry's own table position (`A_E[3][1]#1`). Every flagged entry must contain at least one site, and where the
+    harvest gives the entry's resolved text, its `/` count must equal the sites found (own text plus bindings)."""
+    sites: set[str] = set()
+
+    def of_bindings(text: str, seen: tuple = ()) -> set[str]:
+        out = set()
+        for nm in NAME.findall(text):
+            if nm in bindings and nm not in seen:
+                out |= {f"binding {nm}#{k + 1}" for k in range(len(SLASH.findall(bindings[nm])))}
+                out |= of_bindings(bindings[nm], seen + (nm,))
+        return out
+
+    for t in TABLES:
+        ents = tables[t]["entries"]
+        for (pos, _i, _j), e in zip(_positions(t, ents), _flat(ents)):
+            if e["class"] != "R" or not e.get("julia_float_division") or e.get("origin") == "default":
+                continue
+            origin = e.get("origin") or ""
+            where = f"{origin}@{e['line']}" if origin.startswith("IMKGTableau") else pos
+            mine = {f"{where}#{k + 1}" for k in range(len(SLASH.findall(e["expr"])))} | of_bindings(e["expr"])
+            if not mine:
+                raise InputError(f"{pos}: flagged julia_float_division, no `/` found in {e['expr']!r} or its bindings")
+            if "resolved" in e and len(mine) != len(SLASH.findall(e["resolved"])):
+                raise InputError(f"{pos}: {len(mine)} `/` sites, resolved text {e['resolved']!r} has another count")
+            sites |= mine
+    return sorted(sites)
+
+
+# ---------------------------------------------------------------- source provenance
+
+def _git_blob(data: bytes) -> str:
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def read_at_commit(clones: str, repo: str, commit: str, path: str) -> bytes:
+    """The bytes of `path` as of `commit` in the clone of `repo` (never the working tree or HEAD)."""
+    clone = os.path.join(clones, repo.replace("/", "__"))
+    r = subprocess.run(["git", "-C", clone, "show", f"{commit}:{path}"], capture_output=True)
+    if r.returncode != 0:
+        raise InputError(f"{repo}: cannot read {path} at {commit}: {r.stderr.decode(errors='replace').strip()}")
+    return r.stdout
+
+
+def provenance(harvest: dict, clones: str | None) -> list[dict]:
+    """Per source file of the harvest: repository, record commit, path, git blob and sha256 of the bytes read at the
+    record commit. With `clones` the bytes are read and must match HARVEST.json; without, HARVEST.json's record."""
+    out = []
+    for repo, meta in sorted(harvest["repos"].items()):
+        for path, rec in sorted(meta["files"].items()):
+            row = {"repo": repo, "record_commit": meta["record_commit"], "path": path,
+                   "git_blob": rec["git_blob"], "sha256": rec["sha256"]}
+            if clones is not None:
+                data = read_at_commit(clones, repo, meta["record_commit"], path)
+                got = {"git_blob": _git_blob(data), "sha256": hashlib.sha256(data).hexdigest()}
+                if got != {"git_blob": rec["git_blob"], "sha256": rec["sha256"]}:
+                    raise InputError(f"{repo}:{path} at {meta['record_commit']}: bytes {got} differ from "
+                                     f"HARVEST.json {rec}")
+            out.append(row)
+    return out
+
+
+def source_files(src: dict) -> list[str]:
+    """The files a harvested source was read from: its table's path, or the paths its evidence quotes."""
+    if src.get("path"):
+        return [src["path"]]
+    return sorted({e["path"] for e in src.get("evidence", [])})
+
+
 def surd_of(tables: dict) -> int | None:
     ks = {int(k) for t in TABLES for e in _flat(tables[t]["entries"]) if e["class"] == "S"
           for k in re.findall(r"sqrt\((\d+)\)", e["sympy"])}
@@ -498,7 +591,7 @@ def surd_of(tables: dict) -> int | None:
 def key_input(k: dict, src: dict) -> dict:
     base = {"key": k["key"], "repo": k["repo"], "scheme": k["scheme"], "function": k["function"],
             "claim_class": k["claim_class"], "p": k["stated_order"], "source": k["source"],
-            "harvest_status": k["status"]}
+            "source_files": source_files(src), "harvest_status": k["status"]}
     notes = []
     if k["status"] == "UNRESOLVED" and not src.get("candidates"):
         return {**base, "class": "X", "runs": [], "exact": None, "literal": None, "counts": None,
@@ -525,47 +618,55 @@ def key_input(k: dict, src: dict) -> dict:
     if extra:
         notes.append(f"harvested {', '.join(extra)} not used (autonomous form, as reading (a) and imex_order's "
                      "check_c=False)")
-    fd_key, fd_src = float_division(tables, False), float_division(tables, True)
+    fd = {"r_float_division": float_division(tables, False), "r_float_division_written": float_division(tables, True),
+          "r_float_division_source_slashes": len(float_division_sites(
+              tables, {b["name"]: b["expr"] for b in bindings if "ternary" not in b}))}
     if cls == "R":
         ex = exact_tables(tables, None)
         lit = literal_tables(tables, bindings)
         return {**base, "class": "R", "runs": ["exact", "a"], "exact": {"field": None, **ex}, "literal": lit,
-                "counts": {**literal_counts(lit), "r_float_division": fd_key, "r_float_division_written": fd_src},
-                "notes": notes}
+                "counts": {**literal_counts(lit), **fd}, "notes": notes}
     if cls == "S":
         kk = surd_of(tables)
         ex = exact_tables(tables, kk)
         return {**base, "class": "S", "runs": ["exact"], "exact": {"field": FIELDS[kk], "surd": kk, **ex},
-                "literal": None,
-                "counts": {"r_float_division": fd_key, "r_float_division_written": fd_src},
+                "literal": None, "counts": fd,
                 "notes": notes + [f"exact field Q(sqrt {kk}); never read by (a) or (b)"]}
     if cls == "D":
         lit = literal_tables(tables, bindings)
         return {**base, "class": "D", "runs": ["a", "b"], "exact": None, "literal": lit,
-                "counts": {**literal_counts(lit), "r_float_division": fd_key, "r_float_division_written": fd_src},
-                "notes": notes}
+                "counts": {**literal_counts(lit), **fd}, "notes": notes}
     raise InputError(f"{k['key']}: class {cls}")
 
 
-def build(harvest: dict, harvest_sha: str) -> dict:
+def build(harvest: dict, harvest_sha: str, clones: str | None = None) -> dict:
     keys = [key_input(k, harvest["sources"][k["source"]]) for k in harvest["keys"]]
+    files = provenance(harvest, clones)
+    known = {(f["repo"], f["path"]) for f in files}
+    for k in keys:
+        missing = [p for p in k["source_files"] if (k["repo"], p) not in known]
+        if missing:
+            raise InputError(f"{k['key']}: source files {missing} not in HARVEST.json repos")
     by_class: dict[str, int] = {}
     for k in keys:
         by_class[k["class"]] = by_class.get(k["class"], 0) + 1
-    seen, fd_written = set(), 0
+    seen, fd_written, fd_slashes = set(), 0, 0
     for k in keys:
         if k["source"] not in seen and k["counts"]:
             seen.add(k["source"])
             fd_written += k["counts"]["r_float_division_written"]
+            fd_slashes += k["counts"]["r_float_division_source_slashes"]
     counts = {"graded_keys": len(keys), "keys_by_class": dict(sorted(by_class.items())),
               "limit_keys": len(harvest["excluded"]["limit"]), "out_keys": len(harvest["excluded"]["out"]),
               "r_float_division_entries_written": fd_written,
+              "r_float_division_source_slashes": fd_slashes,
               "r_float_division_entries_per_key_sum": sum((k["counts"] or {}).get("r_float_division", 0)
                                                            for k in keys)}
     return {"schema": SCHEMA,
             "what": "Reader inputs of the 59 graded IMEX stage 2 keys, built by benchmark/imex_s2/make_inputs.py from "
                     "out/HARVEST.json under addendum (c); no reader was run to make this file.",
             "inputs": {"benchmark/imex_s2/out/HARVEST.json": harvest_sha},
+            "source_files": files,
             "governing": [ADDENDUM_C, PREDICTIONS],
             "counts": counts, "keys": keys,
             "limit": [{**x, "status": "LIMIT (IMEX order > 3): listed, not read"} for x in harvest["excluded"]["limit"]],
@@ -584,9 +685,17 @@ def render_md(doc: dict) -> str:
          f"Graded keys: {c['graded_keys']}; by class: "
          + ", ".join(f"{k} {v}" for k, v in c["keys_by_class"].items())
          + f". LIMIT {c['limit_keys']} and OUT {c['out_keys']} keys listed, not read.", "",
-         f"R entries whose `/` runs in Julia Float64 (addendum (c)(1)): {c['r_float_division_entries_written']} "
-         f"written in the source (each source once, defaults not counted again); summed over keys "
-         f"(defaults and the two keys per scheme counted): {c['r_float_division_entries_per_key_sum']}.", "",
+         f"Julia Float64 `/` in R entries (addendum (c)(1) reads each as exact division): "
+         f"{c['r_float_division_source_slashes']} `/` operators written in the source (each written `/` once, "
+         f"however many table entries use it); {c['r_float_division_entries_written']} table entries that evaluate "
+         f"one (each source once, b = A[end, :] defaults not counted again; the IMKG342a / IMKG343a beta tuple "
+         f"fills A_E and A_I, and ARK2GKC's binding a32 fills two A_E entries); summed over keys (defaults and the "
+         f"two keys per scheme counted): {c['r_float_division_entries_per_key_sum']} entries.", "",
+         "Source files, read at the record commit (`git show <commit>:<path>`):", "",
+         "| repository | record commit | path | git blob | sha256 |", "|---|---|---|---|---|"]
+    L += [f"| {f['repo']} | {f['record_commit']} | {f['path']} | {f['git_blob']} | {f['sha256']} |"
+          for f in doc["source_files"]]
+    L += ["",
          "## Per key", "",
          "| key | scheme | p | class | runs | literals (named / unnamed) | inlined bindings | short (D <= 4) | "
          "zero | rational-function entries | R float `/` | notes |",
@@ -623,8 +732,10 @@ def render_md(doc: dict) -> str:
     return "\n".join(L) + "\n"
 
 
-def make(harvest_path: Path = HARVEST) -> tuple[str, str]:
-    doc = build(json.loads(harvest_path.read_text(encoding="utf-8")), _sha(harvest_path))
+def make(harvest_path: Path = HARVEST, clones: str | None = None) -> tuple[str, str]:
+    """Both files' text. With `clones`, every source file is read at its record commit and checked against
+    HARVEST.json; without, HARVEST.json's recorded hashes are used (the same output when they match)."""
+    doc = build(json.loads(harvest_path.read_text(encoding="utf-8")), _sha(harvest_path), clones)
     return json.dumps(doc, indent=1, ensure_ascii=False) + "\n", render_md(doc)
 
 
@@ -633,8 +744,14 @@ def main(argv=None):
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--write", action="store_true")
     g.add_argument("--check", action="store_true")
+    ap.add_argument("--clones", default=DEFAULT_CLONES)
     a = ap.parse_args(argv)
-    js, md = make()
+    have = os.path.isdir(a.clones)
+    if a.write and not have:
+        raise SystemExit(f"clone directory {a.clones} not found: --write reads every source file at its record commit")
+    if not have:
+        print(f"no clones at {a.clones}: source hashes taken from HARVEST.json, not re-read")
+    js, md = make(clones=a.clones if have else None)
     if a.write:
         OUT_JSON.write_text(js, encoding="utf-8")
         OUT_MD.write_text(md, encoding="utf-8")

@@ -4,6 +4,29 @@
  "inputs": {
   "benchmark/imex_s2/out/HARVEST.json": "7194fbf68f14ff6bbb0c9c9e33b1fe097eb7a6fe35993c8c7f658b10ff336a0c"
  },
+ "source_files": [
+  {
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "path": "src/solvers/imex_tableaus.jl",
+   "git_blob": "55059ec3dc271b1ece0e59662d0429e2d5636e68",
+   "sha256": "ee9833343fb8129bc9d93c318e78379cbd51dadf6d07c22b13c537965806c9ad"
+  },
+  {
+   "repo": "mberto79/XCALibre.jl",
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "path": "src/Discretise/Discretise_0_types.jl",
+   "git_blob": "96c4b01b130dc0eb82b4c48882a74a5c3a31fb02",
+   "sha256": "15a6a68ce463817e7b4674736fa7cae4be34752438e02bc48f9b75a1ac98456e"
+  },
+  {
+   "repo": "mberto79/XCALibre.jl",
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "path": "src/Discretise/Discretise_1_schemes.jl",
+   "git_blob": "557211f1268f21d7cc6fedcda0f3163c19ac396b",
+   "sha256": "9685f260d7f9d006f4282538b9a34adca12ef7080e916c9a7d13fedf90fd9b57"
+  }
+ ],
  "governing": [
   "benchmark/prereg/20261209T170555Z-imex-s2-addendum-c.md",
   "benchmark/prereg/20261209T141930Z-prereg-imex-s2-predictions.md"
@@ -19,6 +42,7 @@
   "limit_keys": 4,
   "out_keys": 11,
   "r_float_division_entries_written": 146,
+  "r_float_division_source_slashes": 141,
   "r_float_division_entries_per_key_sum": 330
  },
  "keys": [
@@ -30,6 +54,9 @@
    "claim_class": "IMEX order",
    "p": 1,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS111",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -109,7 +136,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 0,
-    "r_float_division_written": 0
+    "r_float_division_written": 0,
+    "r_float_division_source_slashes": 0
    },
    "notes": []
   },
@@ -121,6 +149,9 @@
    "claim_class": "IMEX order",
    "p": 1,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS121",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -200,7 +231,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 0,
-    "r_float_division_written": 0
+    "r_float_division_written": 0,
+    "r_float_division_source_slashes": 0
    },
    "notes": []
   },
@@ -212,6 +244,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS122",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -291,7 +326,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 2,
-    "r_float_division_written": 2
+    "r_float_division_written": 2,
+    "r_float_division_source_slashes": 2
    },
    "notes": []
   },
@@ -303,6 +339,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS222",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -399,7 +438,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 0,
-    "r_float_division_written": 0
+    "r_float_division_written": 0,
+    "r_float_division_source_slashes": 0
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -413,6 +453,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS232",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -509,7 +552,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 0,
-    "r_float_division_written": 0
+    "r_float_division_written": 0,
+    "r_float_division_source_slashes": 0
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -523,6 +567,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS233",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -607,7 +654,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 3); never read by (a) or (b)"
@@ -621,6 +669,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS343",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "D",
    "runs": [
@@ -747,7 +798,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 0,
-    "r_float_division_written": 0
+    "r_float_division_written": 0,
+    "r_float_division_source_slashes": 0
    },
    "notes": []
   },
@@ -759,6 +811,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS443",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -958,7 +1013,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 28,
-    "r_float_division_written": 20
+    "r_float_division_written": 20,
+    "r_float_division_source_slashes": 20
    },
    "notes": []
   },
@@ -970,6 +1026,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::ARK2GKC",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "UNRESOLVED",
    "class": "S",
    "runs": [
@@ -1072,7 +1131,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 2,
-    "r_float_division_written": 2
+    "r_float_division_written": 2,
+    "r_float_division_source_slashes": 1
    },
    "notes": [
     "addendum (c)(2): read at the shipped default `paper_version = false` (binding a32 = 1 / 2); the `paper_version = true` table is not read. Claim text (docstring of ARK2GKC(; paper_version = false)) states order 2 for the algorithm and does not cite the paper's table alone: no (c)(2) finding",
@@ -1087,6 +1147,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::DBM453",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "D",
    "runs": [
@@ -1373,7 +1436,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 0,
-    "r_float_division_written": 0
+    "r_float_division_written": 0,
+    "r_float_division_source_slashes": 0
    },
    "notes": []
   },
@@ -1385,6 +1449,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::HOMMEM1",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -1640,7 +1707,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 14,
-    "r_float_division_written": 11
+    "r_float_division_written": 11,
+    "r_float_division_source_slashes": 11
    },
    "notes": []
   },
@@ -1652,6 +1720,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG232a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -1747,7 +1818,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 2,
-    "r_float_division_written": 2
+    "r_float_division_written": 2,
+    "r_float_division_source_slashes": 2
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -1761,6 +1833,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG232b",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -1856,7 +1931,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 2,
-    "r_float_division_written": 2
+    "r_float_division_written": 2,
+    "r_float_division_source_slashes": 2
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -1870,6 +1946,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG242a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -1989,7 +2068,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 3,
-    "r_float_division_written": 3
+    "r_float_division_written": 3,
+    "r_float_division_source_slashes": 3
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -2003,6 +2083,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG242b",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -2122,7 +2205,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 3,
-    "r_float_division_written": 3
+    "r_float_division_written": 3,
+    "r_float_division_source_slashes": 3
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -2136,6 +2220,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG243a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -2258,7 +2345,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 3); never read by (a) or (b)"
@@ -2272,6 +2360,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG252a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -2419,7 +2510,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -2433,6 +2525,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG252b",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -2580,7 +2675,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -2594,6 +2690,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG253a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -2747,7 +2846,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 3); never read by (a) or (b)"
@@ -2761,6 +2861,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG253b",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -2914,7 +3017,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 3); never read by (a) or (b)"
@@ -2928,6 +3032,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG254a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -3183,7 +3290,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 8,
-    "r_float_division_written": 8
+    "r_float_division_written": 8,
+    "r_float_division_source_slashes": 8
    },
    "notes": []
   },
@@ -3195,6 +3303,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG254b",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -3450,7 +3561,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 8,
-    "r_float_division_written": 8
+    "r_float_division_written": 8,
+    "r_float_division_source_slashes": 8
    },
    "notes": []
   },
@@ -3462,6 +3574,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG254c",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -3717,7 +3832,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 11,
-    "r_float_division_written": 11
+    "r_float_division_written": 11,
+    "r_float_division_source_slashes": 11
    },
    "notes": []
   },
@@ -3729,6 +3845,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG342a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -3851,7 +3970,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 13,
-    "r_float_division_written": 9
+    "r_float_division_written": 9,
+    "r_float_division_source_slashes": 7
    },
    "notes": [
     "exact field Q(sqrt 3); never read by (a) or (b)"
@@ -3865,6 +3985,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG343a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -4064,7 +4187,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 16,
-    "r_float_division_written": 12
+    "r_float_division_written": 12,
+    "r_float_division_source_slashes": 10
    },
    "notes": []
   },
@@ -4076,6 +4200,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::SSP222",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -4135,7 +4262,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -4149,6 +4277,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::SSP322",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -4260,7 +4391,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 9,
-    "r_float_division_written": 9
+    "r_float_division_written": 9,
+    "r_float_division_source_slashes": 9
    },
    "notes": []
   },
@@ -4272,6 +4404,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::SSP332",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -4353,7 +4488,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 8,
-    "r_float_division_written": 8
+    "r_float_division_written": 8,
+    "r_float_division_source_slashes": 8
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -4367,6 +4503,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::SSP433",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "D",
    "runs": [
@@ -4475,7 +4614,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 8,
-    "r_float_division_written": 8
+    "r_float_division_written": 8,
+    "r_float_division_source_slashes": 8
    },
    "notes": []
   },
@@ -4487,6 +4627,9 @@
    "claim_class": "IMEX order",
    "p": 1,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS111",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -4566,7 +4709,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 0,
-    "r_float_division_written": 0
+    "r_float_division_written": 0,
+    "r_float_division_source_slashes": 0
    },
    "notes": []
   },
@@ -4578,6 +4722,9 @@
    "claim_class": "IMEX order",
    "p": 1,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS121",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -4657,7 +4804,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 0,
-    "r_float_division_written": 0
+    "r_float_division_written": 0,
+    "r_float_division_source_slashes": 0
    },
    "notes": []
   },
@@ -4669,6 +4817,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS122",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -4748,7 +4899,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 2,
-    "r_float_division_written": 2
+    "r_float_division_written": 2,
+    "r_float_division_source_slashes": 2
    },
    "notes": []
   },
@@ -4760,6 +4912,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS233",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -4844,7 +4999,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 3); never read by (a) or (b)"
@@ -4858,6 +5014,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS232",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -4954,7 +5113,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 0,
-    "r_float_division_written": 0
+    "r_float_division_written": 0,
+    "r_float_division_source_slashes": 0
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -4968,6 +5128,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS222",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -5064,7 +5227,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 0,
-    "r_float_division_written": 0
+    "r_float_division_written": 0,
+    "r_float_division_source_slashes": 0
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -5078,6 +5242,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS343",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "D",
    "runs": [
@@ -5204,7 +5371,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 0,
-    "r_float_division_written": 0
+    "r_float_division_written": 0,
+    "r_float_division_source_slashes": 0
    },
    "notes": []
   },
@@ -5216,6 +5384,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::ARS443",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -5415,7 +5586,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 28,
-    "r_float_division_written": 20
+    "r_float_division_written": 20,
+    "r_float_division_source_slashes": 20
    },
    "notes": []
   },
@@ -5427,6 +5599,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG232a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -5522,7 +5697,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 2,
-    "r_float_division_written": 2
+    "r_float_division_written": 2,
+    "r_float_division_source_slashes": 2
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -5536,6 +5712,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG232b",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -5631,7 +5810,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 2,
-    "r_float_division_written": 2
+    "r_float_division_written": 2,
+    "r_float_division_source_slashes": 2
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -5645,6 +5825,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG242a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -5764,7 +5947,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 3,
-    "r_float_division_written": 3
+    "r_float_division_written": 3,
+    "r_float_division_source_slashes": 3
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -5778,6 +5962,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG242b",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -5897,7 +6084,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 3,
-    "r_float_division_written": 3
+    "r_float_division_written": 3,
+    "r_float_division_source_slashes": 3
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -5911,6 +6099,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG243a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -6033,7 +6224,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 3); never read by (a) or (b)"
@@ -6047,6 +6239,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG252a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -6194,7 +6389,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -6208,6 +6404,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG252b",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -6355,7 +6554,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -6369,6 +6569,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG253a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -6522,7 +6725,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 3); never read by (a) or (b)"
@@ -6536,6 +6740,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG253b",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -6689,7 +6896,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 3); never read by (a) or (b)"
@@ -6703,6 +6911,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG254a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -6958,7 +7169,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 8,
-    "r_float_division_written": 8
+    "r_float_division_written": 8,
+    "r_float_division_source_slashes": 8
    },
    "notes": []
   },
@@ -6970,6 +7182,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG254b",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -7225,7 +7440,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 8,
-    "r_float_division_written": 8
+    "r_float_division_written": 8,
+    "r_float_division_source_slashes": 8
    },
    "notes": []
   },
@@ -7237,6 +7453,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG254c",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -7492,7 +7711,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 11,
-    "r_float_division_written": 11
+    "r_float_division_written": 11,
+    "r_float_division_source_slashes": 11
    },
    "notes": []
   },
@@ -7504,6 +7724,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG342a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -7626,7 +7849,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 13,
-    "r_float_division_written": 9
+    "r_float_division_written": 9,
+    "r_float_division_source_slashes": 7
    },
    "notes": [
     "exact field Q(sqrt 3); never read by (a) or (b)"
@@ -7640,6 +7864,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::IMKG343a",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -7839,7 +8066,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 16,
-    "r_float_division_written": 12
+    "r_float_division_written": 12,
+    "r_float_division_source_slashes": 10
    },
    "notes": []
   },
@@ -7851,6 +8079,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::DBM453",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "D",
    "runs": [
@@ -8137,7 +8368,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 0,
-    "r_float_division_written": 0
+    "r_float_division_written": 0,
+    "r_float_division_source_slashes": 0
    },
    "notes": []
   },
@@ -8149,6 +8381,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::HOMMEM1",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -8404,7 +8639,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 14,
-    "r_float_division_written": 11
+    "r_float_division_written": 11,
+    "r_float_division_source_slashes": 11
    },
    "notes": []
   },
@@ -8416,6 +8652,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::ARK2GKC",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "UNRESOLVED",
    "class": "S",
    "runs": [
@@ -8518,7 +8757,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 2,
-    "r_float_division_written": 2
+    "r_float_division_written": 2,
+    "r_float_division_source_slashes": 1
    },
    "notes": [
     "addendum (c)(2): read at the shipped default `paper_version = false` (binding a32 = 1 / 2); the `paper_version = true` table is not read. Claim text (docstring of ARK2GKC(; paper_version = false)) states order 2 for the algorithm and does not cite the paper's table alone: no (c)(2) finding",
@@ -8533,6 +8773,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::SSP222",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -8592,7 +8835,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 4,
-    "r_float_division_written": 4
+    "r_float_division_written": 4,
+    "r_float_division_source_slashes": 4
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -8606,6 +8850,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::SSP322",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "R",
    "runs": [
@@ -8717,7 +8964,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 9,
-    "r_float_division_written": 9
+    "r_float_division_written": 9,
+    "r_float_division_source_slashes": 9
    },
    "notes": []
   },
@@ -8729,6 +8977,9 @@
    "claim_class": "IMEX order",
    "p": 2,
    "source": "CliMA/ClimaTimeSteppers.jl::SSP332",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "S",
    "runs": [
@@ -8810,7 +9061,8 @@
    "literal": null,
    "counts": {
     "r_float_division": 8,
-    "r_float_division_written": 8
+    "r_float_division_written": 8,
+    "r_float_division_source_slashes": 8
    },
    "notes": [
     "exact field Q(sqrt 2); never read by (a) or (b)"
@@ -8824,6 +9076,9 @@
    "claim_class": "IMEX order",
    "p": 3,
    "source": "CliMA/ClimaTimeSteppers.jl::SSP433",
+   "source_files": [
+    "src/solvers/imex_tableaus.jl"
+   ],
    "harvest_status": "HARVESTED",
    "class": "D",
    "runs": [
@@ -8932,7 +9187,8 @@
     "zero_literals": [],
     "rational_function_entries": [],
     "r_float_division": 8,
-    "r_float_division_written": 8
+    "r_float_division_written": 8,
+    "r_float_division_source_slashes": 8
    },
    "notes": []
   },
@@ -8944,6 +9200,10 @@
    "claim_class": "order",
    "p": 1,
    "source": "mberto79/XCALibre.jl::Euler",
+   "source_files": [
+    "src/Discretise/Discretise_0_types.jl",
+    "src/Discretise/Discretise_1_schemes.jl"
+   ],
    "harvest_status": "UNRESOLVED",
    "class": "X",
    "runs": [],
