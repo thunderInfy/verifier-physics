@@ -379,9 +379,11 @@ def test_coloured_tree_counts():
 @pytest.mark.parametrize("name", ["rk4", "heun", "dp5", "toy_full", "toy_sqrt2"])
 def test_imex_collapse(name):
     A, b, f = (EXPLICIT[name] + (None,)) if name in EXPLICIT else TOYS[name[4:]]
-    for p in range(1, 5):
+    for p in range(1, irk_imex.IMEX_MAX_ORDER + 1):
         v = keep(irk_imex.imex_collapse(A, b, p, field=f))
         assert v["verdict"] == "VERIFIED", v
+    v = irk_imex.imex_collapse(A, b, 4, field=f)        # past the stage-1 scope: a limit, not a verdict
+    assert v["verdict"] == "UNKNOWN" and v["code"] == "LIMIT", v
     if name in EXPLICIT:
         # the coloured residuals with A_E = A_I collapse onto rk_box's own conditions (exact table: constants)
         prob = R.Problem({"butcher": {"A": A, "b": b}}, 4)
@@ -413,6 +415,71 @@ def test_imex_refusals():
     assert v["verdict"] == "UNKNOWN" and v["code"] == "IMEX_NOT_EXPLICIT"
     v = irk_imex.imex_order(HEUN[0], HEUN[1], [["1"]], ["1"], 1)
     assert v["verdict"] == "UNKNOWN" and v["code"] == "BAD_SHAPE"
+
+
+# the embedded fourth-order weights of the dp5 fixture: order 4, not 5 (not a ladder table)
+DP5_B4 = ["5179/57600", "0", "7571/16695", "393/640", "-92097/339200", "187/2100", "1/40"]
+
+
+def test_imex_order_capped_at_stage1_scope():
+    """IMEX order is decided for 1..3 only (stage-1 scope); orders 4 and 5 are UNKNOWN / LIMIT, also on a pair that
+    has them (A_E = A_I = dp5 has every coloured condition up to order 5), and order 3 still decides."""
+    assert irk_imex.IMEX_MAX_ORDER == 3
+    A, b = EXPLICIT["dp5"]
+    for p in (4, 5):
+        for pair in ((A, b, A, b), (HEUN[0], HEUN[1], TOY_I[0], TOY_I[1])):
+            v = irk_imex.imex_order(*pair, p, check_c=True)
+            assert v["verdict"] == "UNKNOWN" and v["code"] == "LIMIT", v
+            assert "stage-1 scope limit 3" in v["reason"] and "1..3" in v["reason"], v["reason"]
+        assert irk.decide("imex_order", AE=A, bE=b, AI=A, bI=b, p=p)["code"] == "LIMIT"
+    assert keep(irk_imex.imex_order(A, b, A, b, 3))["verdict"] == "VERIFIED"
+    v = keep(irk_imex.imex_order(HEUN[0], HEUN[1], TOY_I[0], TOY_I[1], 3))
+    assert v["verdict"] == "REFUTED" and v["certificate"]["counts"] == {"1": 2, "2": 4, "3": 14}
+    # the coloured-tree count table still runs to order 5
+    assert irk_imex.A038055[5] == 214 and len(irk_imex.coloured_trees(5)) == sum(irk_imex.A038055.values())
+
+
+def test_imex_cap_does_not_reach_single_table_order():
+    """irk.order keeps deciding orders 4 and 5 (MAX_ORDER = 5): VERIFIED on a table that has the order, REFUTED on
+    one that does not."""
+    A, b = EXPLICIT["dp5"]
+    A3, b3 = EXPLICIT["ssprk33"]
+    assert irk.MAX_ORDER == 5
+    assert keep(irk.order(A, b, 4))["verdict"] == "VERIFIED"
+    assert keep(irk.order(A, DP5_B4, 4))["verdict"] == "VERIFIED"
+    assert keep(irk.order(A, b, 5))["verdict"] == "VERIFIED"
+    v = keep(irk.order(A, DP5_B4, 5))
+    assert v["verdict"] == "REFUTED" and v["certificate"]["failing"] == "[[[[t]]]]"
+    v = keep(irk.order(A3, b3, 4))
+    assert v["verdict"] == "REFUTED" and v["certificate"]["failing"] == "[[[t]]]"
+    assert irk.decide("order", A=A, b=b, p=4)["verdict"] == "VERIFIED"
+
+
+def _pell_near_sqrt2(bits):
+    """A rational p/q (a convergent of sqrt 2) with q of more than `bits` bits: |sqrt 2 - p/q| < 1/q^2."""
+    p, q = 1, 1
+    while q.bit_length() <= bits:
+        p, q = p + 2 * q, p + q
+    return Fr(p, q)
+
+
+def test_undecided_before_through_the_public_api():
+    """A one-stage toy A = [[a]], b = [1] with a = sqrt 2 - r, r a rational within 2^-4100 of sqrt 2: the sign of a,
+    needed by the Routh array of the pole test, is not settled within MAX_REFINE = 4000 bisections, so the pole
+    condition is UNKNOWN (FIELD_LIMIT); the axis test fails (E = (2a - 1) y^2, 2a - 1 < 0) and is named; the
+    undecided pole is listed in certificate["undecided_before"], through a_stable and l_stable themselves."""
+    assert irk.MAX_REFINE == 4000
+    r = _pell_near_sqrt2(2060)
+    a = [str(-r), "1"]
+    for fn in (irk.a_stable, irk.l_stable):
+        v = keep(fn([[a]], ["1"], field=S2))
+        c = v["certificate"]
+        assert v["verdict"] == "REFUTED" and v["code"] == "AXIS", v
+        assert c["conditions"]["pole"]["status"] == "UNKNOWN" and c["conditions"]["pole"]["code"] == "FIELD_LIMIT"
+        assert c["conditions"]["axis"]["status"] == "FAIL" and c["failed_first"] == "axis"
+        assert c["undecided_before"] == ["pole"]
+        assert "pole: undecided (FIELD_LIMIT" in v["reason"]
+    assert irk.decide("l_stable", A=[[a]], b=["1"], field=S2)["certificate"]["undecided_before"] == ["pole"]
 
 
 # ---------------------------------------------------------------- refusals

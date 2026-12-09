@@ -15,13 +15,18 @@ from __future__ import annotations
 from fractions import Fraction
 
 from . import rk_box
-from .irk import MAX_ORDER, Refused, _field_of, _guard, _matrix, _residuals, _rowdot, _show_matrix, _table, \
+from .irk import Refused, _field_of, _guard, _matrix, _residuals, _rowdot, _show_matrix, _table, \
     _vector, _verdict
 from .schemes.checks import REFUTED, VERIFIED
 
 # OEIS A038055: rooted trees with n nodes, each node one of 2 colours. It is 2 x OEIS A000151 (1, 2, 7, 26, 107:
 # 2-coloured NON-root nodes), the factor 2 being the root's colour.
 A038055 = {1: 2, 2: 4, 3: 14, 4: 52, 5: 214}
+
+# Stage-1 scope (benchmark/DESIGN_IMEX.md, claim kind 4): IMEX order is decided for p <= 3 only. Orders 4-5 need
+# their own pre-registered known-answer ladder before this is raised. The count table above stays to order 5.
+IMEX_MAX_ORDER = 3
+
 
 def coloured_trees(p: int) -> list[tuple[str, int, int]]:
     """(label, order, gamma) of every rooted tree with E/I-coloured nodes of order <= p."""
@@ -104,8 +109,9 @@ def imex_order(AE, bE, AI, bI, p: int, *, field=None, check_c=False) -> dict:
     the certificate also says whether the row sums c_E and c_I agree (recorded, not part of the order verdict)."""
     def run():
         F = _field_of(field)
-        if not isinstance(p, int) or isinstance(p, bool) or not 1 <= p <= MAX_ORDER:
-            raise Refused("LIMIT", f"order {p!r}: decided for 1..{MAX_ORDER}")
+        if not isinstance(p, int) or isinstance(p, bool) or not 1 <= p <= IMEX_MAX_ORDER:
+            raise Refused("LIMIT", f"order {p!r}: IMEX order is decided for 1..{IMEX_MAX_ORDER} (stage-1 scope "
+                          f"limit {IMEX_MAX_ORDER})")
         tabs = _imex_tables(F, AE, bE, AI, bI)
         counts = _counts_ok(p)
         res = _coloured_residuals(F, tabs, p)
@@ -133,8 +139,9 @@ def imex_collapse(A, b, p: int, *, field=None) -> dict:
     shape, and the shapes are exactly rk_box.trees(p). VERIFIED when both hold."""
     def run():
         F = _field_of(field)
-        if not isinstance(p, int) or isinstance(p, bool) or not 1 <= p <= MAX_ORDER:
-            raise Refused("LIMIT", f"order {p!r}: decided for 1..{MAX_ORDER}")
+        if not isinstance(p, int) or isinstance(p, bool) or not 1 <= p <= IMEX_MAX_ORDER:
+            raise Refused("LIMIT", f"order {p!r}: IMEX order is decided for 1..{IMEX_MAX_ORDER} (stage-1 scope "
+                          f"limit {IMEX_MAX_ORDER})")
         AA, bb = _table(F, A, b)
         plain = {lab: r for lab, _, _, r in _residuals(F, AA, bb, p)}
         col = _coloured_residuals(F, {"E": (AA, bb), "I": (AA, bb)}, p)

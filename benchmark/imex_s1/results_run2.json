@@ -1,0 +1,6194 @@
+{
+ "run": 2,
+ "label": "second run after a fix (not a fresh blind test)",
+ "erratum": "benchmark/prereg/20261209T102918Z-erratum-imex-s1-ladder.md",
+ "first_run": "benchmark/imex_s1/results.json (RESULTS.md)",
+ "entry": "benchmark/prereg/20261209T084957Z-prereg-imex-s1-ladder.md",
+ "groups": [
+  {
+   "group": "negatives N1-N7",
+   "started": "2026-12-09T10:30:54.993+00:00",
+   "finished": "2026-12-09T10:30:55.055+00:00"
+  },
+  {
+   "group": "mutants M1-M11, M4b and controls C1-C4",
+   "started": "2026-12-09T10:30:55.057+00:00",
+   "finished": "2026-12-09T10:30:55.297+00:00"
+  },
+  {
+   "group": "positives (e)",
+   "started": "2026-12-09T10:30:55.301+00:00",
+   "finished": "2026-12-09T10:30:55.483+00:00"
+  }
+ ],
+ "rows": [
+  {
+   "label": "N1 A-stable",
+   "group": "N",
+   "table": "RK4",
+   "mutation": null,
+   "claim": "a_stable",
+   "expected": "REFUTED",
+   "expected_name": "AXIS",
+   "expected_value": null,
+   "entry_quote": "claim A-stable: REFUTED at the AXIS",
+   "actual": "REFUTED",
+   "actual_name": "AXIS",
+   "code": "AXIS",
+   "reason": "axis: E(y) < 0 at y^2 = 12: |R(iy)| > 1",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1"
+     ],
+     [
+      "1/2"
+     ],
+     [
+      "1/6"
+     ],
+     [
+      "1/24"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ]
+    ],
+    "R_inf": "infinite",
+    "failed_first": "axis",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "FAIL",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "0"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/72"
+     ],
+     [
+      "-1/576"
+     ]
+    ],
+    "axis_witness_t": "12"
+   }
+  },
+  {
+   "label": "N1 L-stable",
+   "group": "N",
+   "table": "RK4",
+   "mutation": null,
+   "claim": "l_stable",
+   "expected": "REFUTED",
+   "expected_name": "AXIS",
+   "expected_value": null,
+   "entry_quote": "Claim L-stable: REFUTED at the axis (A-stability fails first",
+   "actual": "REFUTED",
+   "actual_name": "AXIS",
+   "code": "AXIS",
+   "reason": "axis: E(y) < 0 at y^2 = 12: |R(iy)| > 1; also failing: r_inf",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1"
+     ],
+     [
+      "1/2"
+     ],
+     [
+      "1/6"
+     ],
+     [
+      "1/24"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ]
+    ],
+    "R_inf": "infinite",
+    "failed_first": "axis",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "FAIL",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "0"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/72"
+     ],
+     [
+      "-1/576"
+     ]
+    ],
+    "axis_witness_t": "12"
+   }
+  },
+  {
+   "label": "N2 TR L-stable",
+   "group": "N",
+   "table": "TR",
+   "mutation": null,
+   "claim": "l_stable",
+   "expected": "REFUTED",
+   "expected_name": "R_INF",
+   "expected_value": {
+    "R_inf": "-1"
+   },
+   "entry_quote": "N2 TR claimed L-stable: REFUTED at R(infinity) = -1",
+   "actual": "REFUTED",
+   "actual_name": "R_INF",
+   "code": "R_INF",
+   "reason": "r_inf: R(inf) = ['-1'] != 0 (deg P = 1 >= deg Q = 1)",
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1/2"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1/2"
+     ]
+    ],
+    "R_inf": [
+     "-1"
+    ],
+    "failed_first": "r_inf",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1/2"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "N3 IM L-stable",
+   "group": "N",
+   "table": "IM",
+   "mutation": null,
+   "claim": "l_stable",
+   "expected": "REFUTED",
+   "expected_name": "R_INF",
+   "expected_value": {
+    "R_inf": "-1"
+   },
+   "entry_quote": "N3 Gauss claimed L-stable: IM (s = 1) REFUTED at R(infinity) = -1; G2 REFUTED at R(infinity) = +1",
+   "actual": "REFUTED",
+   "actual_name": "R_INF",
+   "code": "R_INF",
+   "reason": "r_inf: R(inf) = ['-1'] != 0 (deg P = 1 >= deg Q = 1)",
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1/2"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1/2"
+     ]
+    ],
+    "R_inf": [
+     "-1"
+    ],
+    "failed_first": "r_inf",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1/2"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "N3 G2 L-stable",
+   "group": "N",
+   "table": "G2",
+   "mutation": null,
+   "claim": "l_stable",
+   "expected": "REFUTED",
+   "expected_name": "R_INF",
+   "expected_value": {
+    "R_inf": "1"
+   },
+   "entry_quote": "N3 Gauss claimed L-stable: IM (s = 1) REFUTED at R(infinity) = -1; G2 REFUTED at R(infinity) = +1",
+   "actual": "REFUTED",
+   "actual_name": "R_INF",
+   "code": "R_INF",
+   "reason": "r_inf: R(inf) = ['1', '0'] != 0 (deg P = 2 >= deg Q = 2)",
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1/2",
+      "0"
+     ],
+     [
+      "1/12",
+      "0"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-1/2",
+      "0"
+     ],
+     [
+      "1/12",
+      "0"
+     ]
+    ],
+    "R_inf": [
+     "1",
+     "0"
+    ],
+    "failed_first": "r_inf",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1/12",
+      "0"
+     ],
+     [
+      "1/2",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "F_axis": [],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "N3 G3 L-stable",
+   "group": "N",
+   "table": "G3",
+   "mutation": null,
+   "claim": "l_stable",
+   "expected": "REFUTED",
+   "expected_name": "R_INF",
+   "expected_value": {
+    "R_inf": "-1"
+   },
+   "entry_quote": "G3 REFUTED at R(infinity) = -1 ((1/120)/(-1/120))",
+   "actual": "REFUTED",
+   "actual_name": "R_INF",
+   "code": "R_INF",
+   "reason": "r_inf: R(inf) = ['-1', '0'] != 0 (deg P = 3 >= deg Q = 3)",
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1/2",
+      "0"
+     ],
+     [
+      "1/10",
+      "0"
+     ],
+     [
+      "1/120",
+      "0"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-1/2",
+      "0"
+     ],
+     [
+      "1/10",
+      "0"
+     ],
+     [
+      "-1/120",
+      "0"
+     ]
+    ],
+    "R_inf": [
+     "-1",
+     "0"
+    ],
+    "failed_first": "r_inf",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1/120",
+      "0"
+     ],
+     [
+      "1/10",
+      "0"
+     ],
+     [
+      "5/12",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "F_axis": [],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "N4 IM order 3",
+   "group": "N",
+   "table": "IM",
+   "mutation": null,
+   "claim": "order p=3",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t,t]",
+    "[[t]]"
+   ],
+   "expected_value": null,
+   "entry_quote": "N4 IM claimed order 3: REFUTED at an order-3 tree; both fail: [t,t]",
+   "actual": "REFUTED",
+   "actual_name": "[[t]]",
+   "code": null,
+   "reason": "tree [[t]] (order 3): residual ['1/12'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[[t]]",
+    "residual": [
+     "1/12"
+    ]
+   }
+  },
+  {
+   "label": "N5 BE order 2",
+   "group": "N",
+   "table": "BE",
+   "mutation": null,
+   "claim": "order p=2",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t]"
+   ],
+   "expected_value": null,
+   "entry_quote": "BE order 2 REFUTED at [t] (sum b c = 1)",
+   "actual": "REFUTED",
+   "actual_name": "[t]",
+   "code": null,
+   "reason": "tree [t] (order 2): residual ['1/2'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[t]",
+    "residual": [
+     "1/2"
+    ]
+   }
+  },
+  {
+   "label": "N5 TR order 3",
+   "group": "N",
+   "table": "TR",
+   "mutation": null,
+   "claim": "order p=3",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t,t]",
+    "[[t]]"
+   ],
+   "expected_value": null,
+   "entry_quote": "TR order 3 REFUTED at [t,t] (1/2) or [[t]] (1/4)",
+   "actual": "REFUTED",
+   "actual_name": "[[t]]",
+   "code": null,
+   "reason": "tree [[t]] (order 3): residual ['1/12'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[[t]]",
+    "residual": [
+     "1/12"
+    ]
+   }
+  },
+  {
+   "label": "N5 R2 order 4",
+   "group": "N",
+   "table": "R2",
+   "mutation": null,
+   "claim": "order p=4",
+   "expected": "REFUTED",
+   "expected_name": "any order 4",
+   "expected_value": null,
+   "entry_quote": "R2 order 4 REFUTED at any of the 4 order-4 trees",
+   "actual": "REFUTED",
+   "actual_name": "[[[t]]]",
+   "code": null,
+   "reason": "tree [[[t]]] (order 4): residual ['-1/72'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[[[t]]]",
+    "residual": [
+     "-1/72"
+    ]
+   }
+  },
+  {
+   "label": "N5 G2 order 5",
+   "group": "N",
+   "table": "G2",
+   "mutation": null,
+   "claim": "order p=5",
+   "expected": "REFUTED",
+   "expected_name": "any order 5",
+   "expected_value": null,
+   "entry_quote": "G2 order 5 REFUTED at any of the 9 order-5 trees",
+   "actual": "REFUTED",
+   "actual_name": "[[[[t]]]]",
+   "code": null,
+   "reason": "tree [[[[t]]]] (order 5): residual ['-1/720', '0'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[[[[t]]]]",
+    "residual": [
+     "-1/720",
+     "0"
+    ]
+   }
+  },
+  {
+   "label": "N5 SD2 order 3",
+   "group": "N",
+   "table": "SD2",
+   "mutation": null,
+   "claim": "order p=3",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t,t]",
+    "[[t]]"
+   ],
+   "expected_value": null,
+   "entry_quote": "SD2 order 3 REFUTED at [t,t] or [[t]] (both fail)",
+   "actual": "REFUTED",
+   "actual_name": "[[t]]",
+   "code": null,
+   "reason": "tree [[t]] (order 3): residual ['1/3', '-1'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[[t]]",
+    "residual": [
+     "1/3",
+     "-1"
+    ]
+   }
+  },
+  {
+   "label": "N5 SD3 order 4",
+   "group": "N",
+   "table": "SD3",
+   "mutation": null,
+   "claim": "order p=4",
+   "expected": "REFUTED",
+   "expected_name": "any order 4",
+   "expected_value": null,
+   "entry_quote": "SD3 order 4 REFUTED at any of the 4 order-4 trees",
+   "actual": "REFUTED",
+   "actual_name": "[[[t]]]",
+   "code": null,
+   "reason": "tree [[[t]]] (order 4): residual ['1/8', '-1', '3/2'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[[[t]]]",
+    "residual": [
+     "1/8",
+     "-1",
+     "3/2"
+    ]
+   }
+  },
+  {
+   "label": "N5 ARS443 implicit order 4",
+   "group": "N",
+   "table": "ARS443",
+   "mutation": null,
+   "claim": "order p=4 on A_I",
+   "expected": "REFUTED",
+   "expected_name": "any order 4",
+   "expected_value": null,
+   "entry_quote": "ARS443 implicit order 4 REFUTED at any order-4 tree (all 4 fail)",
+   "actual": "REFUTED",
+   "actual_name": "[[[t]]]",
+   "code": null,
+   "reason": "tree [[[t]]] (order 4): residual ['-1/48'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[[[t]]]",
+    "residual": [
+     "-1/48"
+    ]
+   }
+  },
+  {
+   "label": "N5 ARS222 IMEX order 3",
+   "group": "N",
+   "table": "ARS222",
+   "mutation": null,
+   "claim": "imex_order p=3",
+   "expected": "REFUTED",
+   "expected_name": "any order 3",
+   "expected_value": null,
+   "entry_quote": "ARS222 IMEX order 3 REFUTED at any order-3 bicoloured tree (all 14 fail)",
+   "actual": "REFUTED",
+   "actual_name": "E[E,E]",
+   "code": null,
+   "reason": "coloured tree E[E,E] (order 3): residual ['-1/3', '1/2'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "E[E,E]",
+    "residual": [
+     "-1/3",
+     "1/2"
+    ],
+    "c": {
+     "c_E": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "c_I": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "equal": true
+    }
+   }
+  },
+  {
+   "label": "N6 BDF2",
+   "group": "N",
+   "table": null,
+   "mutation": null,
+   "claim": "refuse",
+   "expected": "UNKNOWN",
+   "expected_name": "OUT_OF_SCOPE_MULTISTEP",
+   "expected_value": null,
+   "entry_quote": "N6 out of scope (decision 6): a BDF2 claim, a Rosenbrock (ROS2) claim, a \"Newton converges to tolerance\"",
+   "actual": "UNKNOWN",
+   "actual_name": "OUT_OF_SCOPE_MULTISTEP",
+   "code": "OUT_OF_SCOPE_MULTISTEP",
+   "reason": "bdf: out of scope for the Runge-Kutta table machinery",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "not run (UNKNOWN)",
+   "key": {}
+  },
+  {
+   "label": "N6 ROS2",
+   "group": "N",
+   "table": null,
+   "mutation": null,
+   "claim": "refuse",
+   "expected": "UNKNOWN",
+   "expected_name": "OUT_OF_SCOPE_ROSENBROCK",
+   "expected_value": null,
+   "entry_quote": "N6 out of scope (decision 6): a BDF2 claim, a Rosenbrock (ROS2) claim, a \"Newton converges to tolerance\"",
+   "actual": "UNKNOWN",
+   "actual_name": "OUT_OF_SCOPE_ROSENBROCK",
+   "code": "OUT_OF_SCOPE_ROSENBROCK",
+   "reason": "rosenbrock: out of scope for the Runge-Kutta table machinery",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "not run (UNKNOWN)",
+   "key": {}
+  },
+  {
+   "label": "N6 Newton tolerance",
+   "group": "N",
+   "table": null,
+   "mutation": null,
+   "claim": "refuse",
+   "expected": "UNKNOWN",
+   "expected_name": "OUT_OF_SCOPE_SOLVER_TOLERANCE",
+   "expected_value": null,
+   "entry_quote": "N6 out of scope (decision 6): a BDF2 claim, a Rosenbrock (ROS2) claim, a \"Newton converges to tolerance\"",
+   "actual": "UNKNOWN",
+   "actual_name": "OUT_OF_SCOPE_SOLVER_TOLERANCE",
+   "code": "OUT_OF_SCOPE_SOLVER_TOLERANCE",
+   "reason": "solver_tolerance: out of scope for the Runge-Kutta table machinery",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "not run (UNKNOWN)",
+   "key": {}
+  },
+  {
+   "label": "N6 parametrised-family order",
+   "group": "N",
+   "table": null,
+   "mutation": null,
+   "claim": "parametrised_order",
+   "expected": "UNKNOWN",
+   "expected_name": "OUT_OF_SCOPE_PARAMETRISED_FAMILY",
+   "expected_value": null,
+   "entry_quote": "a parametrised-family order claim",
+   "actual": "UNKNOWN",
+   "actual_name": "OUT_OF_SCOPE_PARAMETRISED_FAMILY",
+   "code": "OUT_OF_SCOPE_PARAMETRISED_FAMILY",
+   "reason": "'gamma' is not a number: symbolic or parametrised entries are not decided",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "not run (UNKNOWN)",
+   "key": {}
+  },
+  {
+   "label": "N7(a) field",
+   "group": "N",
+   "table": null,
+   "mutation": null,
+   "claim": "field",
+   "expected": "UNKNOWN",
+   "expected_name": "FIELD_REDUCIBLE",
+   "expected_value": null,
+   "entry_quote": "(a) m = x^2 - 4 on [19/10, 21/10]",
+   "actual": "UNKNOWN",
+   "actual_name": "FIELD_REDUCIBLE",
+   "code": "FIELD_REDUCIBLE",
+   "reason": "m is reducible over Q (root y = 2)",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "not run (UNKNOWN)",
+   "key": {}
+  },
+  {
+   "label": "N7(a) table on it (BE, order 1)",
+   "group": "N",
+   "table": null,
+   "mutation": null,
+   "claim": "field_table",
+   "expected": "UNKNOWN",
+   "expected_name": "FIELD_REDUCIBLE",
+   "expected_value": null,
+   "entry_quote": "(a) m = x^2 - 4 on [19/10, 21/10]",
+   "actual": "UNKNOWN",
+   "actual_name": "FIELD_REDUCIBLE",
+   "code": "FIELD_REDUCIBLE",
+   "reason": "m is reducible over Q (root y = 2)",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "not run (UNKNOWN)",
+   "key": {}
+  },
+  {
+   "label": "N7(b) field",
+   "group": "N",
+   "table": null,
+   "mutation": null,
+   "claim": "field",
+   "expected": "UNKNOWN",
+   "expected_name": "FIELD_INTERVAL",
+   "expected_value": {
+    "reason_has": "holds 0 real roots"
+   },
+   "entry_quote": "(b) m = x^2 - 2 on [3/2, 2]",
+   "actual": "UNKNOWN",
+   "actual_name": "FIELD_INTERVAL",
+   "code": "FIELD_INTERVAL",
+   "reason": "(3/2, 2] holds 0 real roots of m, not 1",
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "not run (UNKNOWN)",
+   "key": {}
+  },
+  {
+   "label": "N7(b) table on it (BE, order 1)",
+   "group": "N",
+   "table": null,
+   "mutation": null,
+   "claim": "field_table",
+   "expected": "UNKNOWN",
+   "expected_name": "FIELD_INTERVAL",
+   "expected_value": {
+    "reason_has": "holds 0 real roots"
+   },
+   "entry_quote": "(b) m = x^2 - 2 on [3/2, 2]",
+   "actual": "UNKNOWN",
+   "actual_name": "FIELD_INTERVAL",
+   "code": "FIELD_INTERVAL",
+   "reason": "(3/2, 2] holds 0 real roots of m, not 1",
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "not run (UNKNOWN)",
+   "key": {}
+  },
+  {
+   "label": "N7(c) field",
+   "group": "N",
+   "table": null,
+   "mutation": null,
+   "claim": "field",
+   "expected": "UNKNOWN",
+   "expected_name": "FIELD_INTERVAL",
+   "expected_value": {
+    "reason_has": "holds 2 real roots"
+   },
+   "entry_quote": "(c) m = x^2 - 2 on [-2, 2]",
+   "actual": "UNKNOWN",
+   "actual_name": "FIELD_INTERVAL",
+   "code": "FIELD_INTERVAL",
+   "reason": "(-2, 2] holds 2 real roots of m, not 1",
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "not run (UNKNOWN)",
+   "key": {}
+  },
+  {
+   "label": "N7(c) table on it (BE, order 1)",
+   "group": "N",
+   "table": null,
+   "mutation": null,
+   "claim": "field_table",
+   "expected": "UNKNOWN",
+   "expected_name": "FIELD_INTERVAL",
+   "expected_value": {
+    "reason_has": "holds 2 real roots"
+   },
+   "entry_quote": "(c) m = x^2 - 2 on [-2, 2]",
+   "actual": "UNKNOWN",
+   "actual_name": "FIELD_INTERVAL",
+   "code": "FIELD_INTERVAL",
+   "reason": "(-2, 2] holds 2 real roots of m, not 1",
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "not run (UNKNOWN)",
+   "key": {}
+  },
+  {
+   "label": "N7(d) field",
+   "group": "N",
+   "table": null,
+   "mutation": null,
+   "claim": "field",
+   "expected": "UNKNOWN",
+   "expected_name": "FIELD_DEGREE",
+   "expected_value": null,
+   "entry_quote": "(d) m = x^5 - 2 on [1, 3/2]",
+   "actual": "UNKNOWN",
+   "actual_name": "FIELD_DEGREE",
+   "code": "FIELD_DEGREE",
+   "reason": "deg m = 5 > 4: not decided",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "not run (UNKNOWN)",
+   "key": {}
+  },
+  {
+   "label": "N7(d) table on it (BE, order 1)",
+   "group": "N",
+   "table": null,
+   "mutation": null,
+   "claim": "field_table",
+   "expected": "UNKNOWN",
+   "expected_name": "FIELD_DEGREE",
+   "expected_value": null,
+   "entry_quote": "(d) m = x^5 - 2 on [1, 3/2]",
+   "actual": "UNKNOWN",
+   "actual_name": "FIELD_DEGREE",
+   "code": "FIELD_DEGREE",
+   "reason": "deg m = 5 > 4: not decided",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "not run (UNKNOWN)",
+   "key": {}
+  },
+  {
+   "label": "M1 order 3",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_I[3][2]: 1/6 -> 103/600",
+   "claim": "order p=3 on A_I",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t]"
+   ],
+   "expected_value": null,
+   "entry_quote": "Order 3: REFUTED at [t]: sum b c = 97/200",
+   "actual": "REFUTED",
+   "actual_name": "[t]",
+   "code": null,
+   "reason": "tree [t] (order 2): residual ['-3/400'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[t]",
+    "residual": [
+     "-3/400"
+    ]
+   }
+  },
+  {
+   "label": "M1 A-stable",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_I[3][2]: 1/6 -> 103/600",
+   "claim": "a_stable on A_I",
+   "expected": "REFUTED",
+   "expected_name": "AXIS",
+   "expected_value": null,
+   "entry_quote": "A-stable: REFUTED at the AXIS (Q unchanged, poles fine",
+   "actual": "REFUTED",
+   "actual_name": "AXIS",
+   "code": "AXIS",
+   "reason": "axis: E(y) < 0 at y^2 = 1/4: |R(iy)| > 1",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1"
+     ],
+     [
+      "-3/400"
+     ],
+     [
+      "103/600"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2"
+     ],
+     [
+      "3/2"
+     ],
+     [
+      "-1/2"
+     ],
+     [
+      "1/16"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": "axis",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "FAIL",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/16"
+     ],
+     [
+      "1/2"
+     ],
+     [
+      "5/4"
+     ],
+     [
+      "8/5"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "-3/200"
+     ],
+     [
+      "15173/480000"
+     ],
+     [
+      "11891/360000"
+     ],
+     [
+      "1/256"
+     ]
+    ],
+    "axis_witness_t": "1/4"
+   }
+  },
+  {
+   "label": "M1 L-stable",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_I[3][2]: 1/6 -> 103/600",
+   "claim": "l_stable on A_I",
+   "expected": "REFUTED",
+   "expected_name": "AXIS",
+   "expected_value": null,
+   "entry_quote": "L-stable: REFUTED at the axis (stiff accuracy kept",
+   "actual": "REFUTED",
+   "actual_name": "AXIS",
+   "code": "AXIS",
+   "reason": "axis: E(y) < 0 at y^2 = 1/4: |R(iy)| > 1",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1"
+     ],
+     [
+      "-3/400"
+     ],
+     [
+      "103/600"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2"
+     ],
+     [
+      "3/2"
+     ],
+     [
+      "-1/2"
+     ],
+     [
+      "1/16"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": "axis",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "FAIL",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/16"
+     ],
+     [
+      "1/2"
+     ],
+     [
+      "5/4"
+     ],
+     [
+      "8/5"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "-3/200"
+     ],
+     [
+      "15173/480000"
+     ],
+     [
+      "11891/360000"
+     ],
+     [
+      "1/256"
+     ]
+    ],
+    "axis_witness_t": "1/4"
+   }
+  },
+  {
+   "label": "M1 stiffly accurate",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_I[3][2]: 1/6 -> 103/600",
+   "claim": "stiffly_accurate on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "R(inf) = 0). Stiffly accurate: yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": []
+   }
+  },
+  {
+   "label": "M2 L-stable",
+   "group": "M",
+   "table": "R2",
+   "mutation": "A[2][1]: 3/4 -> 19/25",
+   "claim": "l_stable",
+   "expected": "REFUTED",
+   "expected_name": "R_INF",
+   "expected_value": {
+    "R_inf": "4/201"
+   },
+   "entry_quote": "L-stable: REFUTED at R(INFINITY) = 4/201",
+   "actual": "REFUTED",
+   "actual_name": "R_INF",
+   "code": "R_INF",
+   "reason": "r_inf: R(inf) = ['4/201'] != 0 (deg P = 2 >= deg Q = 2)",
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1/3"
+     ],
+     [
+      "1/300"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2/3"
+     ],
+     [
+      "67/400"
+     ]
+    ],
+    "R_inf": [
+     "4/201"
+    ],
+    "failed_first": "r_inf",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "67/400"
+     ],
+     [
+      "2/3"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "1/200"
+     ],
+     [
+      "8077/288000"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "M2 A-stable",
+   "group": "M",
+   "table": "R2",
+   "mutation": "A[2][1]: 3/4 -> 19/25",
+   "claim": "a_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "A-stable: VERIFIED (Routh first column of Q(-z): 67/400",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1/3"
+     ],
+     [
+      "1/300"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2/3"
+     ],
+     [
+      "67/400"
+     ]
+    ],
+    "R_inf": [
+     "4/201"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "67/400"
+     ],
+     [
+      "2/3"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "1/200"
+     ],
+     [
+      "8077/288000"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "M2 order 3",
+   "group": "M",
+   "table": "R2",
+   "mutation": "A[2][1]: 3/4 -> 19/25",
+   "claim": "order p=3",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t]"
+   ],
+   "expected_value": null,
+   "entry_quote": "Order 3: REFUTED at [t] (sum b c = 1/2 + 1/400)",
+   "actual": "REFUTED",
+   "actual_name": "[t]",
+   "code": null,
+   "reason": "tree [t] (order 2): residual ['1/400'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[t]",
+    "residual": [
+     "1/400"
+    ]
+   }
+  },
+  {
+   "label": "M2 stiffly accurate",
+   "group": "M",
+   "table": "R2",
+   "mutation": "A[2][1]: 3/4 -> 19/25",
+   "claim": "stiffly_accurate",
+   "expected": "REFUTED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "(sum b c = 1/2 + 1/400). Stiffly accurate: no.",
+   "actual": "REFUTED",
+   "actual_name": [
+    1
+   ],
+   "code": null,
+   "reason": "last row of A != b in columns [1]",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": [
+     1
+    ]
+   }
+  },
+  {
+   "label": "M3 L-stable",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_I[5][2]: 3/2 -> 151/100",
+   "claim": "l_stable on A_I",
+   "expected": "REFUTED",
+   "expected_name": "R_INF",
+   "expected_value": {
+    "R_inf": "1/50"
+   },
+   "entry_quote": "L-stable: REFUTED at R(INFINITY) = 1/50",
+   "actual": "REFUTED",
+   "actual_name": "R_INF",
+   "code": "R_INF",
+   "reason": "r_inf: R(inf) = ['1/50'] != 0 (deg P = 4 >= deg Q = 4)",
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1"
+     ],
+     [
+      "1/200"
+     ],
+     [
+      "97/600"
+     ],
+     [
+      "1/800"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2"
+     ],
+     [
+      "3/2"
+     ],
+     [
+      "-1/2"
+     ],
+     [
+      "1/16"
+     ]
+    ],
+    "R_inf": [
+     "1/50"
+    ],
+    "failed_first": "r_inf",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1/16"
+     ],
+     [
+      "1/2"
+     ],
+     [
+      "5/4"
+     ],
+     [
+      "8/5"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "1/100"
+     ],
+     [
+      "5897/120000"
+     ],
+     [
+      "26191/720000"
+     ],
+     [
+      "2499/640000"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "M3 A-stable",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_I[5][2]: 3/2 -> 151/100",
+   "claim": "a_stable on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "A-stable: VERIFIED (Q unchanged; E = t/100",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1"
+     ],
+     [
+      "1/200"
+     ],
+     [
+      "97/600"
+     ],
+     [
+      "1/800"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2"
+     ],
+     [
+      "3/2"
+     ],
+     [
+      "-1/2"
+     ],
+     [
+      "1/16"
+     ]
+    ],
+    "R_inf": [
+     "1/50"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1/16"
+     ],
+     [
+      "1/2"
+     ],
+     [
+      "5/4"
+     ],
+     [
+      "8/5"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "1/100"
+     ],
+     [
+      "5897/120000"
+     ],
+     [
+      "26191/720000"
+     ],
+     [
+      "2499/640000"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "M3 order 3",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_I[5][2]: 3/2 -> 151/100",
+   "claim": "order p=3 on A_I",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t]"
+   ],
+   "expected_value": null,
+   "entry_quote": "Order 3: REFUTED at [t] (sum b c = 1/2 + 1/200)",
+   "actual": "REFUTED",
+   "actual_name": "[t]",
+   "code": null,
+   "reason": "tree [t] (order 2): residual ['1/200'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[t]",
+    "residual": [
+     "1/200"
+    ]
+   }
+  },
+  {
+   "label": "M3 stiffly accurate",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_I[5][2]: 3/2 -> 151/100",
+   "claim": "stiffly_accurate on A_I",
+   "expected": "REFUTED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "(sum b c = 1/2 + 1/200). Stiffly accurate: no.",
+   "actual": "REFUTED",
+   "actual_name": [
+    2
+   ],
+   "code": null,
+   "reason": "last row of A != b in columns [2]",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": [
+     2
+    ]
+   }
+  },
+  {
+   "label": "M4 A-stable",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_I[3][5]: 0 -> -1/4",
+   "claim": "a_stable on A_I",
+   "expected": "REFUTED",
+   "expected_name": "POLE",
+   "expected_value": null,
+   "entry_quote": "A-stable: REFUTED at the POLE (Q = 1 - 2z + 9z^2/8",
+   "actual": "REFUTED",
+   "actual_name": "POLE",
+   "code": "POLE",
+   "reason": "pole: Routh-Hurwitz: Q(z) has a root with Re z <= 0 (first column signs [1, -1, -1, -1, -1])",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/6"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2"
+     ],
+     [
+      "9/8"
+     ],
+     [
+      "-1/16"
+     ],
+     [
+      "-1/16"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": "pole",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "FAIL",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/16"
+     ],
+     [
+      "-1/16"
+     ],
+     [
+      "-25/8"
+     ],
+     [
+      "-99/50"
+     ],
+     [
+      "-1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "3/4"
+     ],
+     [
+      "107/192"
+     ],
+     [
+      "269/2304"
+     ],
+     [
+      "1/256"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "M4 L-stable",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_I[3][5]: 0 -> -1/4",
+   "claim": "l_stable on A_I",
+   "expected": "REFUTED",
+   "expected_name": "POLE",
+   "expected_value": null,
+   "entry_quote": "L-stable: REFUTED at the pole (R(inf) = 0: P = 1 - z + z^3/6",
+   "actual": "REFUTED",
+   "actual_name": "POLE",
+   "code": "POLE",
+   "reason": "pole: Routh-Hurwitz: Q(z) has a root with Re z <= 0 (first column signs [1, -1, -1, -1, -1])",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/6"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2"
+     ],
+     [
+      "9/8"
+     ],
+     [
+      "-1/16"
+     ],
+     [
+      "-1/16"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": "pole",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "FAIL",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/16"
+     ],
+     [
+      "-1/16"
+     ],
+     [
+      "-25/8"
+     ],
+     [
+      "-99/50"
+     ],
+     [
+      "-1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "3/4"
+     ],
+     [
+      "107/192"
+     ],
+     [
+      "269/2304"
+     ],
+     [
+      "1/256"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "M4 order 3",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_I[3][5]: 0 -> -1/4",
+   "claim": "order p=3 on A_I",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t]"
+   ],
+   "expected_value": null,
+   "entry_quote": "Order 3: REFUTED at [t] (sum b c = 7/8",
+   "actual": "REFUTED",
+   "actual_name": "[t]",
+   "code": null,
+   "reason": "tree [t] (order 2): residual ['3/8'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[t]",
+    "residual": [
+     "3/8"
+    ]
+   }
+  },
+  {
+   "label": "M4 stiffly accurate",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_I[3][5]: 0 -> -1/4",
+   "claim": "stiffly_accurate on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "= 3/8). Stiffly accurate: yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": []
+   }
+  },
+  {
+   "label": "M4b A-stable",
+   "group": "M",
+   "table": "BE",
+   "mutation": "A[1][1]: 1 -> -1/100",
+   "claim": "a_stable",
+   "expected": "REFUTED",
+   "expected_name": "POLE",
+   "expected_value": null,
+   "entry_quote": "A-stable: REFUTED at the POLE z = -100",
+   "actual": "REFUTED",
+   "actual_name": "POLE",
+   "code": "POLE",
+   "reason": "pole: Routh-Hurwitz: Q(z) has a root with Re z <= 0 (first column signs [1, -1]); also failing: axis",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "101/100"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1/100"
+     ]
+    ],
+    "R_inf": [
+     "101"
+    ],
+    "failed_first": "pole",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "FAIL",
+     "axis": "FAIL",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1/100"
+     ],
+     [
+      "-1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "-51/50"
+     ]
+    ],
+    "axis_witness_t": "1"
+   }
+  },
+  {
+   "label": "M4b L-stable",
+   "group": "M",
+   "table": "BE",
+   "mutation": "A[1][1]: 1 -> -1/100",
+   "claim": "l_stable",
+   "expected": "REFUTED",
+   "expected_name": "POLE",
+   "expected_value": null,
+   "entry_quote": "L-stable: REFUTED at the pole (R(inf) = 101)",
+   "actual": "REFUTED",
+   "actual_name": "POLE",
+   "code": "POLE",
+   "reason": "pole: Routh-Hurwitz: Q(z) has a root with Re z <= 0 (first column signs [1, -1]); also failing: axis, r_inf",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "101/100"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1/100"
+     ]
+    ],
+    "R_inf": [
+     "101"
+    ],
+    "failed_first": "pole",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "FAIL",
+     "axis": "FAIL",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1/100"
+     ],
+     [
+      "-1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "-51/50"
+     ]
+    ],
+    "axis_witness_t": "1"
+   }
+  },
+  {
+   "label": "M4b order 1",
+   "group": "M",
+   "table": "BE",
+   "mutation": "A[1][1]: 1 -> -1/100",
+   "claim": "order p=1",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "Order 1: VERIFIED (sum b = 1)",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "M4b stiffly accurate",
+   "group": "M",
+   "table": "BE",
+   "mutation": "A[1][1]: 1 -> -1/100",
+   "claim": "stiffly_accurate",
+   "expected": "REFUTED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "Order 1: VERIFIED (sum b = 1). Stiffly accurate: no.",
+   "actual": "REFUTED",
+   "actual_name": [
+    1
+   ],
+   "code": null,
+   "reason": "last row of A != b in columns [1]",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": [
+     1
+    ]
+   }
+  },
+  {
+   "label": "M5 A-stable",
+   "group": "M",
+   "table": "IM",
+   "mutation": "A[1][1]: 1/2 -> 49/100",
+   "claim": "a_stable",
+   "expected": "REFUTED",
+   "expected_name": "AXIS",
+   "expected_value": null,
+   "entry_quote": "A-stable: REFUTED at the AXIS (pole 100/49 > 0 fine",
+   "actual": "REFUTED",
+   "actual_name": "AXIS",
+   "code": "AXIS",
+   "reason": "axis: E(y) < 0 at y^2 = 1: |R(iy)| > 1",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "51/100"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-49/100"
+     ]
+    ],
+    "R_inf": [
+     "-51/49"
+    ],
+    "failed_first": "axis",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "FAIL",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "49/100"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "-1/50"
+     ]
+    ],
+    "axis_witness_t": "1"
+   }
+  },
+  {
+   "label": "M5 order 2",
+   "group": "M",
+   "table": "IM",
+   "mutation": "A[1][1]: 1/2 -> 49/100",
+   "claim": "order p=2",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t]"
+   ],
+   "expected_value": null,
+   "entry_quote": "Order 2: REFUTED at [t] (sum b c = 49/100)",
+   "actual": "REFUTED",
+   "actual_name": "[t]",
+   "code": null,
+   "reason": "tree [t] (order 2): residual ['-1/100'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[t]",
+    "residual": [
+     "-1/100"
+    ]
+   }
+  },
+  {
+   "label": "M5 L-stable",
+   "group": "M",
+   "table": "IM",
+   "mutation": "A[1][1]: 1/2 -> 49/100",
+   "claim": "l_stable",
+   "expected": "REFUTED",
+   "expected_name": "AXIS",
+   "expected_value": null,
+   "entry_quote": "(sum b c = 49/100). L-stable: REFUTED at the axis.",
+   "actual": "REFUTED",
+   "actual_name": "AXIS",
+   "code": "AXIS",
+   "reason": "axis: E(y) < 0 at y^2 = 1: |R(iy)| > 1; also failing: r_inf",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "51/100"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-49/100"
+     ]
+    ],
+    "R_inf": [
+     "-51/49"
+    ],
+    "failed_first": "axis",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "FAIL",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "49/100"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "-1/50"
+     ]
+    ],
+    "axis_witness_t": "1"
+   }
+  },
+  {
+   "label": "M6 A-stable",
+   "group": "M",
+   "table": "G2",
+   "mutation": "A[1][1]: 1/4 -> 6/25",
+   "claim": "a_stable",
+   "expected": "REFUTED",
+   "expected_name": "AXIS",
+   "expected_value": null,
+   "entry_quote": "A-stable: REFUTED at the AXIS (Q = 1 - 49z/100",
+   "actual": "REFUTED",
+   "actual_name": "AXIS",
+   "code": "AXIS",
+   "reason": "axis: E(y) < 0 at y^2 = 1: |R(iy)| > 1",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "51/100",
+      "0"
+     ],
+     [
+      "103/1200",
+      "0"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-49/100",
+      "0"
+     ],
+     [
+      "97/1200",
+      "0"
+     ]
+    ],
+    "R_inf": [
+     "103/97",
+     "0"
+    ],
+    "failed_first": "axis",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "FAIL",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "97/1200",
+      "0"
+     ],
+     [
+      "49/100",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "-1/100",
+      "0"
+     ],
+     [
+      "-1/1200",
+      "0"
+     ]
+    ],
+    "axis_witness_t": "1"
+   }
+  },
+  {
+   "label": "M6 order 4",
+   "group": "M",
+   "table": "G2",
+   "mutation": "A[1][1]: 1/4 -> 6/25",
+   "claim": "order p=4",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t]"
+   ],
+   "expected_value": null,
+   "entry_quote": "Order 4: REFUTED at [t] (sum b c = 1/2 - 1/200)",
+   "actual": "REFUTED",
+   "actual_name": "[t]",
+   "code": null,
+   "reason": "tree [t] (order 2): residual ['-1/200', '0'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[t]",
+    "residual": [
+     "-1/200",
+     "0"
+    ]
+   }
+  },
+  {
+   "label": "M7 order 3",
+   "group": "M",
+   "table": "SD3",
+   "mutation": "A[2][1]: (1 - g3)/2 -> (1 - g3)/2 + 1/100",
+   "claim": "order p=3",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t]"
+   ],
+   "expected_value": null,
+   "entry_quote": "Order 3: REFUTED at [t] (residual b2/100",
+   "actual": "REFUTED",
+   "actual_name": "[t]",
+   "code": null,
+   "reason": "tree [t] (order 2): residual ['1/80', '-1/20', '3/200'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[t]",
+    "residual": [
+     "1/80",
+     "-1/20",
+     "3/200"
+    ]
+   }
+  },
+  {
+   "label": "M7 A-stable",
+   "group": "M",
+   "table": "SD3",
+   "mutation": "A[2][1]: (1 - g3)/2 -> (1 - g3)/2 + 1/100",
+   "claim": "a_stable",
+   "expected": "REFUTED",
+   "expected_name": "AXIS",
+   "expected_value": null,
+   "entry_quote": "A-stable: REFUTED at the AXIS (Q = (1 - g3 z)^3 unchanged",
+   "actual": "REFUTED",
+   "actual_name": "AXIS",
+   "code": "AXIS",
+   "reason": "axis: E(y) < 0 at y^2 = 1/4: |R(iy)| > 1",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "-3",
+      "0"
+     ],
+     [
+      "41/80",
+      "-61/20",
+      "603/200"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-3",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "3"
+     ],
+     [
+      "-1/6",
+      "3/2",
+      "-3"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": "axis",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "FAIL",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/6",
+      "-3/2",
+      "3"
+     ],
+     [
+      "0",
+      "0",
+      "3"
+     ],
+     [
+      "0",
+      "8/3",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1/40",
+      "-1/10",
+      "3/100"
+     ],
+     [
+      "-38803/160000",
+      "77199/40000",
+      "-46321/16000"
+     ],
+     [
+      "109/36",
+      "-26",
+      "175/4"
+     ]
+    ],
+    "axis_witness_t": "1/4"
+   }
+  },
+  {
+   "label": "M7 L-stable",
+   "group": "M",
+   "table": "SD3",
+   "mutation": "A[2][1]: (1 - g3)/2 -> (1 - g3)/2 + 1/100",
+   "claim": "l_stable",
+   "expected": "REFUTED",
+   "expected_name": "AXIS",
+   "expected_value": null,
+   "entry_quote": "< 0). L-stable: REFUTED at the axis. Stiffly accurate: yes.",
+   "actual": "REFUTED",
+   "actual_name": "AXIS",
+   "code": "AXIS",
+   "reason": "axis: E(y) < 0 at y^2 = 1/4: |R(iy)| > 1",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "-3",
+      "0"
+     ],
+     [
+      "41/80",
+      "-61/20",
+      "603/200"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-3",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "3"
+     ],
+     [
+      "-1/6",
+      "3/2",
+      "-3"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": "axis",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "FAIL",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/6",
+      "-3/2",
+      "3"
+     ],
+     [
+      "0",
+      "0",
+      "3"
+     ],
+     [
+      "0",
+      "8/3",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1/40",
+      "-1/10",
+      "3/100"
+     ],
+     [
+      "-38803/160000",
+      "77199/40000",
+      "-46321/16000"
+     ],
+     [
+      "109/36",
+      "-26",
+      "175/4"
+     ]
+    ],
+    "axis_witness_t": "1/4"
+   }
+  },
+  {
+   "label": "M7 stiffly accurate",
+   "group": "M",
+   "table": "SD3",
+   "mutation": "A[2][1]: (1 - g3)/2 -> (1 - g3)/2 + 1/100",
+   "claim": "stiffly_accurate",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "< 0). L-stable: REFUTED at the axis. Stiffly accurate: yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": []
+   }
+  },
+  {
+   "label": "M8 explicit order 2",
+   "group": "M",
+   "table": "ARS222",
+   "mutation": "A_E[3][1]: d -> d + 1/100",
+   "claim": "order p=2 on A_E",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "Explicit table order 2: VERIFIED (b_E,3 = 0",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "M8 implicit order 2",
+   "group": "M",
+   "table": "ARS222",
+   "mutation": "A_E[3][1]: d -> d + 1/100",
+   "claim": "order p=2 on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "Implicit table order 2: VERIFIED (unchanged)",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "M8 IMEX order 2",
+   "group": "M",
+   "table": "ARS222",
+   "mutation": "A_E[3][1]: d -> d + 1/100",
+   "claim": "imex_order p=2",
+   "expected": "REFUTED",
+   "expected_name": [
+    "I[E]"
+   ],
+   "expected_value": null,
+   "entry_quote": "IMEX order 2: REFUTED at the coupling tree I[E] only",
+   "actual": "REFUTED",
+   "actual_name": "I[E]",
+   "code": null,
+   "reason": "coloured tree I[E] (order 2): residual ['0', '1/100'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "I[E]",
+    "residual": [
+     "0",
+     "1/100"
+    ],
+    "c": {
+     "c_E": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1"
+      ],
+      [
+       "101/100",
+       "0"
+      ]
+     ],
+     "c_I": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "equal": false
+    }
+   }
+  },
+  {
+   "label": "M9 c_E = c_I",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_E[2][1]: 1/2 -> 51/100",
+   "claim": "c_equal",
+   "expected": "REFUTED",
+   "expected_name": 2,
+   "expected_value": null,
+   "entry_quote": "Claim c_E = c_I: REFUTED at stage 2",
+   "actual": "REFUTED",
+   "actual_name": 2,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "c": {
+     "c_E": [
+      [
+       "0"
+      ],
+      [
+       "51/100"
+      ],
+      [
+       "2/3"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "1"
+      ]
+     ],
+     "c_I": [
+      [
+       "0"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "2/3"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "1"
+      ]
+     ],
+     "equal": false
+    }
+   }
+  },
+  {
+   "label": "M9 IMEX order 3",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_E[2][1]: 1/2 -> 51/100",
+   "claim": "imex_order p=3",
+   "expected": "REFUTED",
+   "expected_name": [
+    "E[E]",
+    "I[E]"
+   ],
+   "expected_value": null,
+   "entry_quote": "IMEX order 3: REFUTED at order 2, trees E[E] (1/2 + 7/400) and I[E] (1/2 + 3/200); either is right",
+   "actual": "REFUTED",
+   "actual_name": "E[E]",
+   "code": null,
+   "reason": "coloured tree E[E] (order 2): residual ['7/400'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "E[E]",
+    "residual": [
+     "7/400"
+    ],
+    "c": {
+     "c_E": [
+      [
+       "0"
+      ],
+      [
+       "51/100"
+      ],
+      [
+       "2/3"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "1"
+      ]
+     ],
+     "c_I": [
+      [
+       "0"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "2/3"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "1"
+      ]
+     ],
+     "equal": false
+    }
+   }
+  },
+  {
+   "label": "M9 explicit order 3",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_E[2][1]: 1/2 -> 51/100",
+   "claim": "order p=3 on A_E",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t]"
+   ],
+   "expected_value": null,
+   "entry_quote": "Explicit table order 3: REFUTED at [t] (1/2 + 7/400)",
+   "actual": "REFUTED",
+   "actual_name": "[t]",
+   "code": null,
+   "reason": "tree [t] (order 2): residual ['7/400'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[t]",
+    "residual": [
+     "7/400"
+    ]
+   }
+  },
+  {
+   "label": "M10 explicit order 3",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_E[5][1]: 1/4 -> 13/50",
+   "claim": "order p=3 on A_E",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "(b_E,5 = 0). Explicit order 3: VERIFIED",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "M10 implicit order 3",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_E[5][1]: 1/4 -> 13/50",
+   "claim": "order p=3 on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "Implicit order 3: VERIFIED. IMEX order 3",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "M10 IMEX order 3",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_E[5][1]: 1/4 -> 13/50",
+   "claim": "imex_order p=3",
+   "expected": "REFUTED",
+   "expected_name": [
+    "I[E]"
+   ],
+   "expected_value": null,
+   "entry_quote": "IMEX order 3: REFUTED at I[E] only (1/2 + 1/200)",
+   "actual": "REFUTED",
+   "actual_name": "I[E]",
+   "code": null,
+   "reason": "coloured tree I[E] (order 2): residual ['1/200'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "I[E]",
+    "residual": [
+     "1/200"
+    ],
+    "c": {
+     "c_E": [
+      [
+       "0"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "2/3"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "101/100"
+      ]
+     ],
+     "c_I": [
+      [
+       "0"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "2/3"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "1"
+      ]
+     ],
+     "equal": false
+    }
+   }
+  },
+  {
+   "label": "M10 c_E = c_I",
+   "group": "M",
+   "table": "ARS443",
+   "mutation": "A_E[5][1]: 1/4 -> 13/50",
+   "claim": "c_equal",
+   "expected": "REFUTED",
+   "expected_name": 5,
+   "expected_value": null,
+   "entry_quote": "c_E = c_I: REFUTED at stage 5 (101/100 against 1)",
+   "actual": "REFUTED",
+   "actual_name": 5,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "c": {
+     "c_E": [
+      [
+       "0"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "2/3"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "101/100"
+      ]
+     ],
+     "c_I": [
+      [
+       "0"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "2/3"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "1"
+      ]
+     ],
+     "equal": false
+    }
+   }
+  },
+  {
+   "label": "M11 order 3",
+   "group": "M",
+   "table": "R2",
+   "mutation": "A[2][1]: 3/4 -> 3/4 + 2^-60",
+   "claim": "order p=3",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t]"
+   ],
+   "expected_value": null,
+   "entry_quote": "Order 3: REFUTED at [t] (sum b c = 1/2 + 2^-62",
+   "actual": "REFUTED",
+   "actual_name": "[t]",
+   "code": null,
+   "reason": "tree [t] (order 2): residual ['1/4611686018427387904'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[t]",
+    "residual": [
+     "1/4611686018427387904"
+    ]
+   }
+  },
+  {
+   "label": "M11 L-stable",
+   "group": "M",
+   "table": "R2",
+   "mutation": "A[2][1]: 3/4 -> 3/4 + 2^-60",
+   "claim": "l_stable",
+   "expected": "REFUTED",
+   "expected_name": "R_INF",
+   "expected_value": {
+    "R_inf": "4/2305843009213693953"
+   },
+   "entry_quote": "L-stable: REFUTED at R(INFINITY) = 4/(2^61 + 1)",
+   "actual": "REFUTED",
+   "actual_name": "R_INF",
+   "code": "R_INF",
+   "reason": "r_inf: R(inf) = ['4/2305843009213693953'] != 0 (deg P = 2 >= deg Q = 2)",
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1/3"
+     ],
+     [
+      "1/3458764513820540928"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2/3"
+     ],
+     [
+      "768614336404564651/4611686018427387904"
+     ]
+    ],
+    "R_inf": [
+     "4/2305843009213693953"
+    ],
+    "failed_first": "r_inf",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "768614336404564651/4611686018427387904"
+     ],
+     [
+      "2/3"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "1/2305843009213693952"
+     ],
+     [
+      "5316911983139663496226914259548766193/191408831393027885698148216680369618944"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "M11 A-stable",
+   "group": "M",
+   "table": "R2",
+   "mutation": "A[2][1]: 3/4 -> 3/4 + 2^-60",
+   "claim": "a_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "A-stable: VERIFIED (pole test: Routh first column of Q(-z) 768614336404564651/4611686018427387904",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1/3"
+     ],
+     [
+      "1/3458764513820540928"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2/3"
+     ],
+     [
+      "768614336404564651/4611686018427387904"
+     ]
+    ],
+    "R_inf": [
+     "4/2305843009213693953"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "768614336404564651/4611686018427387904"
+     ],
+     [
+      "2/3"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "1/2305843009213693952"
+     ],
+     [
+      "5316911983139663496226914259548766193/191408831393027885698148216680369618944"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "M11 stiffly accurate",
+   "group": "M",
+   "table": "R2",
+   "mutation": "A[2][1]: 3/4 -> 3/4 + 2^-60",
+   "claim": "stiffly_accurate",
+   "expected": "REFUTED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "both coefficients positive). Stiffly accurate: no.",
+   "actual": "REFUTED",
+   "actual_name": [
+    1
+   ],
+   "code": null,
+   "reason": "last row of A != b in columns [1]",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": [
+     1
+    ]
+   }
+  },
+  {
+   "label": "C1 A-stable",
+   "group": "C",
+   "table": "IM",
+   "mutation": "A[1][1]: 1/2 -> 51/100",
+   "claim": "a_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "A-stable: VERIFIED (E = t/50)",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "49/100"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-51/100"
+     ]
+    ],
+    "R_inf": [
+     "-49/51"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "51/100"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "1/50"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "C1 L-stable",
+   "group": "C",
+   "table": "IM",
+   "mutation": "A[1][1]: 1/2 -> 51/100",
+   "claim": "l_stable",
+   "expected": "REFUTED",
+   "expected_name": "R_INF",
+   "expected_value": {
+    "R_inf": "-49/51"
+   },
+   "entry_quote": "L-stable: REFUTED at R(infinity) = -49/51",
+   "actual": "REFUTED",
+   "actual_name": "R_INF",
+   "code": "R_INF",
+   "reason": "r_inf: R(inf) = ['-49/51'] != 0 (deg P = 1 >= deg Q = 1)",
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "49/100"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-51/100"
+     ]
+    ],
+    "R_inf": [
+     "-49/51"
+    ],
+    "failed_first": "r_inf",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "51/100"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "1/50"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "C1 order 2",
+   "group": "C",
+   "table": "IM",
+   "mutation": "A[1][1]: 1/2 -> 51/100",
+   "claim": "order p=2",
+   "expected": "REFUTED",
+   "expected_name": [
+    "[t]"
+   ],
+   "expected_value": null,
+   "entry_quote": "Order 2: REFUTED at [t] (51/100)",
+   "actual": "REFUTED",
+   "actual_name": "[t]",
+   "code": null,
+   "reason": "tree [t] (order 2): residual ['1/100'] != 0",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": "[t]",
+    "residual": [
+     "1/100"
+    ]
+   }
+  },
+  {
+   "label": "C2 A-stable",
+   "group": "C",
+   "table": "G2",
+   "mutation": "A[1][1]: 1/4 -> 13/50",
+   "claim": "a_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "A-stable: VERIFIED (E = t/100 + t^2/1200",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "49/100",
+      "0"
+     ],
+     [
+      "97/1200",
+      "0"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-51/100",
+      "0"
+     ],
+     [
+      "103/1200",
+      "0"
+     ]
+    ],
+    "R_inf": [
+     "97/103",
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "103/1200",
+      "0"
+     ],
+     [
+      "51/100",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1/100",
+      "0"
+     ],
+     [
+      "1/1200",
+      "0"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "C2 L-stable",
+   "group": "C",
+   "table": "G2",
+   "mutation": "A[1][1]: 1/4 -> 13/50",
+   "claim": "l_stable",
+   "expected": "REFUTED",
+   "expected_name": "R_INF",
+   "expected_value": {
+    "R_inf": "97/103"
+   },
+   "entry_quote": "L-stable: REFUTED at R(infinity) = 97/103",
+   "actual": "REFUTED",
+   "actual_name": "R_INF",
+   "code": "R_INF",
+   "reason": "r_inf: R(inf) = ['97/103', '0'] != 0 (deg P = 2 >= deg Q = 2)",
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "49/100",
+      "0"
+     ],
+     [
+      "97/1200",
+      "0"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-51/100",
+      "0"
+     ],
+     [
+      "103/1200",
+      "0"
+     ]
+    ],
+    "R_inf": [
+     "97/103",
+     "0"
+    ],
+    "failed_first": "r_inf",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "103/1200",
+      "0"
+     ],
+     [
+      "51/100",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1/100",
+      "0"
+     ],
+     [
+      "1/1200",
+      "0"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "C3 A-stable",
+   "group": "C",
+   "table": "C3",
+   "mutation": null,
+   "claim": "a_stable",
+   "expected": "REFUTED",
+   "expected_name": "POLE",
+   "expected_value": null,
+   "entry_quote": "A-stable: REFUTED at the POLE (Q = 1 + z^2/4",
+   "actual": "REFUTED",
+   "actual_name": "POLE",
+   "code": "POLE",
+   "reason": "pole: Routh-Hurwitz: Q(z) has a root with Re z <= 0 (first column signs [1, 0]); also failing: axis",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1"
+     ],
+     [
+      "1/2"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/4"
+     ]
+    ],
+    "R_inf": [
+     "2"
+    ],
+    "failed_first": "pole",
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "FAIL",
+     "axis": "FAIL",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1/4"
+     ],
+     [
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "-1/2"
+     ],
+     [
+      "-3/16"
+     ]
+    ],
+    "axis_witness_t": "1"
+   }
+  },
+  {
+   "label": "C4 order 3",
+   "group": "C",
+   "table": "ARS443",
+   "mutation": "A_I[1][1]: 0 -> -1/100",
+   "claim": "order p=3 on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "Order 3: VERIFIED (column 1 of A_I is 0 below the diagonal",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "C4 A-stable (+ cancelled gcd 1 + z/100)",
+   "group": "C",
+   "table": "ARS443",
+   "mutation": "A_I[1][1]: 0 -> -1/100",
+   "claim": "a_stable on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": {
+    "cancelled_gcd": [
+     "1",
+     "1/100"
+    ]
+   },
+   "entry_quote": "A-stable: VERIFIED. L-stable: VERIFIED. Stiffly accurate: yes. Expected certificate note: gcd(P, Q) = 1 + z/100 is reported as a cancelled factor",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/6"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2"
+     ],
+     [
+      "3/2"
+     ],
+     [
+      "-1/2"
+     ],
+     [
+      "1/16"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": [
+     [
+      "100"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/16"
+     ],
+     [
+      "1/2"
+     ],
+     [
+      "5/4"
+     ],
+     [
+      "8/5"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/24"
+     ],
+     [
+      "5/144"
+     ],
+     [
+      "1/256"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "C4 L-stable (+ cancelled gcd 1 + z/100)",
+   "group": "C",
+   "table": "ARS443",
+   "mutation": "A_I[1][1]: 0 -> -1/100",
+   "claim": "l_stable on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": {
+    "cancelled_gcd": [
+     "1",
+     "1/100"
+    ]
+   },
+   "entry_quote": "A-stable: VERIFIED. L-stable: VERIFIED. Stiffly accurate: yes. Expected certificate note: gcd(P, Q) = 1 + z/100 is reported as a cancelled factor",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": true,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/6"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2"
+     ],
+     [
+      "3/2"
+     ],
+     [
+      "-1/2"
+     ],
+     [
+      "1/16"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": [
+     [
+      "100"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/16"
+     ],
+     [
+      "1/2"
+     ],
+     [
+      "5/4"
+     ],
+     [
+      "8/5"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/24"
+     ],
+     [
+      "5/144"
+     ],
+     [
+      "1/256"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "C4 stiffly accurate",
+   "group": "C",
+   "table": "ARS443",
+   "mutation": "A_I[1][1]: 0 -> -1/100",
+   "claim": "stiffly_accurate on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "A-stable: VERIFIED. L-stable: VERIFIED. Stiffly accurate: yes. Expected certificate note: gcd(P, Q) = 1 + z/100 is reported as a cancelled factor",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": []
+   }
+  },
+  {
+   "label": "BE order 1",
+   "group": "P",
+   "table": "BE",
+   "mutation": null,
+   "claim": "order p=1",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "BE: order 1 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "BE A-stable",
+   "group": "P",
+   "table": "BE",
+   "mutation": null,
+   "claim": "a_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "BE: order 1 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "BE L-stable",
+   "group": "P",
+   "table": "BE",
+   "mutation": null,
+   "claim": "l_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "BE: order 1 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "BE stiffly accurate",
+   "group": "P",
+   "table": "BE",
+   "mutation": null,
+   "claim": "stiffly_accurate",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "BE: order 1 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": []
+   }
+  },
+  {
+   "label": "IM order 2",
+   "group": "P",
+   "table": "IM",
+   "mutation": null,
+   "claim": "order p=2",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "IM: order 2 VERIFIED; A-stable VERIFIED (E = 0 identically); L-stable REFUTED (N3); stiffly accurate no.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "IM A-stable",
+   "group": "P",
+   "table": "IM",
+   "mutation": null,
+   "claim": "a_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "IM: order 2 VERIFIED; A-stable VERIFIED (E = 0 identically); L-stable REFUTED (N3); stiffly accurate no.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1/2"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1/2"
+     ]
+    ],
+    "R_inf": [
+     "-1"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1/2"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "IM stiffly accurate",
+   "group": "P",
+   "table": "IM",
+   "mutation": null,
+   "claim": "stiffly_accurate",
+   "expected": "REFUTED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "IM: order 2 VERIFIED; A-stable VERIFIED (E = 0 identically); L-stable REFUTED (N3); stiffly accurate no.",
+   "actual": "REFUTED",
+   "actual_name": [
+    1
+   ],
+   "code": null,
+   "reason": "last row of A != b in columns [1]",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": [
+     1
+    ]
+   }
+  },
+  {
+   "label": "TR order 2",
+   "group": "P",
+   "table": "TR",
+   "mutation": null,
+   "claim": "order p=2",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "TR: order 2 VERIFIED; A-stable VERIFIED (E = 0 identically); L-stable REFUTED (N2); stiffly accurate YES",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "TR A-stable",
+   "group": "P",
+   "table": "TR",
+   "mutation": null,
+   "claim": "a_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "TR: order 2 VERIFIED; A-stable VERIFIED (E = 0 identically); L-stable REFUTED (N2); stiffly accurate YES",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1/2"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1/2"
+     ]
+    ],
+    "R_inf": [
+     "-1"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1/2"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "TR stiffly accurate",
+   "group": "P",
+   "table": "TR",
+   "mutation": null,
+   "claim": "stiffly_accurate",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "TR: order 2 VERIFIED; A-stable VERIFIED (E = 0 identically); L-stable REFUTED (N2); stiffly accurate YES",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": []
+   }
+  },
+  {
+   "label": "G2 order 4",
+   "group": "P",
+   "table": "G2",
+   "mutation": null,
+   "claim": "order p=4",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "G2: order 4 VERIFIED; A-stable VERIFIED (E = 0 identically); L-stable REFUTED (N3); stiffly accurate no.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "G2 A-stable",
+   "group": "P",
+   "table": "G2",
+   "mutation": null,
+   "claim": "a_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "G2: order 4 VERIFIED; A-stable VERIFIED (E = 0 identically); L-stable REFUTED (N3); stiffly accurate no.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1/2",
+      "0"
+     ],
+     [
+      "1/12",
+      "0"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-1/2",
+      "0"
+     ],
+     [
+      "1/12",
+      "0"
+     ]
+    ],
+    "R_inf": [
+     "1",
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1/12",
+      "0"
+     ],
+     [
+      "1/2",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "F_axis": [],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "G2 stiffly accurate",
+   "group": "P",
+   "table": "G2",
+   "mutation": null,
+   "claim": "stiffly_accurate",
+   "expected": "REFUTED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "G2: order 4 VERIFIED; A-stable VERIFIED (E = 0 identically); L-stable REFUTED (N3); stiffly accurate no.",
+   "actual": "REFUTED",
+   "actual_name": [
+    1,
+    2
+   ],
+   "code": null,
+   "reason": "last row of A != b in columns [1, 2]",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "label": "R2 order 3",
+   "group": "P",
+   "table": "R2",
+   "mutation": null,
+   "claim": "order p=3",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "R2: order 3 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "R2 A-stable",
+   "group": "P",
+   "table": "R2",
+   "mutation": null,
+   "claim": "a_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "R2: order 3 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1/3"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2/3"
+     ],
+     [
+      "1/6"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/6"
+     ],
+     [
+      "2/3"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/36"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "R2 L-stable",
+   "group": "P",
+   "table": "R2",
+   "mutation": null,
+   "claim": "l_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "R2: order 3 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "1/3"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2/3"
+     ],
+     [
+      "1/6"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/6"
+     ],
+     [
+      "2/3"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/36"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "R2 stiffly accurate",
+   "group": "P",
+   "table": "R2",
+   "mutation": null,
+   "claim": "stiffly_accurate",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "R2: order 3 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": []
+   }
+  },
+  {
+   "label": "SD2 order 2",
+   "group": "P",
+   "table": "SD2",
+   "mutation": null,
+   "claim": "order p=2",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "SD2: order 2 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "SD2 A-stable",
+   "group": "P",
+   "table": "SD2",
+   "mutation": null,
+   "claim": "a_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "SD2: order 2 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "-2"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "-2"
+     ],
+     [
+      "-1/2",
+      "2"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "-1/2",
+      "2"
+     ],
+     [
+      "0",
+      "2"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "-7/4",
+      "6"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "SD2 L-stable",
+   "group": "P",
+   "table": "SD2",
+   "mutation": null,
+   "claim": "l_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "SD2: order 2 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "-2"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "-2"
+     ],
+     [
+      "-1/2",
+      "2"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "-1/2",
+      "2"
+     ],
+     [
+      "0",
+      "2"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "-7/4",
+      "6"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "SD2 stiffly accurate",
+   "group": "P",
+   "table": "SD2",
+   "mutation": null,
+   "claim": "stiffly_accurate",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "SD2: order 2 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": []
+   }
+  },
+  {
+   "label": "SD3 order 3",
+   "group": "P",
+   "table": "SD3",
+   "mutation": null,
+   "claim": "order p=3",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "SD3: order 3 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "SD3 A-stable",
+   "group": "P",
+   "table": "SD3",
+   "mutation": null,
+   "claim": "a_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "SD3: order 3 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "-3",
+      "0"
+     ],
+     [
+      "1/2",
+      "-3",
+      "3"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-3",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "3"
+     ],
+     [
+      "-1/6",
+      "3/2",
+      "-3"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/6",
+      "-3/2",
+      "3"
+     ],
+     [
+      "0",
+      "0",
+      "3"
+     ],
+     [
+      "0",
+      "8/3",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "-1/4",
+      "2",
+      "-3"
+     ],
+     [
+      "109/36",
+      "-26",
+      "175/4"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "SD3 L-stable",
+   "group": "P",
+   "table": "SD3",
+   "mutation": null,
+   "claim": "l_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "SD3: order 3 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "-3",
+      "0"
+     ],
+     [
+      "1/2",
+      "-3",
+      "3"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-3",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "3"
+     ],
+     [
+      "-1/6",
+      "3/2",
+      "-3"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/6",
+      "-3/2",
+      "3"
+     ],
+     [
+      "0",
+      "0",
+      "3"
+     ],
+     [
+      "0",
+      "8/3",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "-1/4",
+      "2",
+      "-3"
+     ],
+     [
+      "109/36",
+      "-26",
+      "175/4"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "SD3 stiffly accurate",
+   "group": "P",
+   "table": "SD3",
+   "mutation": null,
+   "claim": "stiffly_accurate",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "SD3: order 3 VERIFIED; A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": []
+   }
+  },
+  {
+   "label": "G3 order 5",
+   "group": "P",
+   "table": "G3",
+   "mutation": null,
+   "claim": "order p=5",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "G3: order 5 VERIFIED (every condition up to MAX_ORDER = 5 holds); order 6 UNKNOWN (limit",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "G3 order 6",
+   "group": "P",
+   "table": "G3",
+   "mutation": null,
+   "claim": "order p=6",
+   "expected": "UNKNOWN",
+   "expected_name": "LIMIT",
+   "expected_value": null,
+   "entry_quote": "G3: order 5 VERIFIED (every condition up to MAX_ORDER = 5 holds); order 6 UNKNOWN (limit",
+   "actual": "UNKNOWN",
+   "actual_name": "LIMIT",
+   "code": "LIMIT",
+   "reason": "order 6: decided for 1..5",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "not run (UNKNOWN)",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "G3 A-stable",
+   "group": "P",
+   "table": "G3",
+   "mutation": null,
+   "claim": "a_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "A-stable VERIFIED (E = 0 identically); L-stable REFUTED (N3); stiffly accurate no.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1/2",
+      "0"
+     ],
+     [
+      "1/10",
+      "0"
+     ],
+     [
+      "1/120",
+      "0"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-1/2",
+      "0"
+     ],
+     [
+      "1/10",
+      "0"
+     ],
+     [
+      "-1/120",
+      "0"
+     ]
+    ],
+    "R_inf": [
+     "-1",
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "FAIL"
+    },
+    "routh_first_column": [
+     [
+      "1/120",
+      "0"
+     ],
+     [
+      "1/10",
+      "0"
+     ],
+     [
+      "5/12",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "F_axis": [],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "G3 stiffly accurate",
+   "group": "P",
+   "table": "G3",
+   "mutation": null,
+   "claim": "stiffly_accurate",
+   "expected": "REFUTED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "A-stable VERIFIED (E = 0 identically); L-stable REFUTED (N3); stiffly accurate no.",
+   "actual": "REFUTED",
+   "actual_name": [
+    1,
+    2,
+    3
+   ],
+   "code": null,
+   "reason": "last row of A != b in columns [1, 2, 3]",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "label": "R3 order 5",
+   "group": "P",
+   "table": "R3",
+   "mutation": null,
+   "claim": "order p=5",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "R3: order 5 VERIFIED; order 6 UNKNOWN (limit;",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "R3 order 6",
+   "group": "P",
+   "table": "R3",
+   "mutation": null,
+   "claim": "order p=6",
+   "expected": "UNKNOWN",
+   "expected_name": "LIMIT",
+   "expected_value": null,
+   "entry_quote": "R3: order 5 VERIFIED; order 6 UNKNOWN (limit;",
+   "actual": "UNKNOWN",
+   "actual_name": "LIMIT",
+   "code": "LIMIT",
+   "reason": "order 6: decided for 1..5",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "not run (UNKNOWN)",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "R3 A-stable",
+   "group": "P",
+   "table": "R3",
+   "mutation": null,
+   "claim": "a_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "so the true order is 5, but stage 1 cannot say \"not order 6\"); A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "2/5",
+      "0"
+     ],
+     [
+      "1/20",
+      "0"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-3/5",
+      "0"
+     ],
+     [
+      "3/20",
+      "0"
+     ],
+     [
+      "-1/60",
+      "0"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/60",
+      "0"
+     ],
+     [
+      "3/20",
+      "0"
+     ],
+     [
+      "22/45",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1/3600",
+      "0"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "R3 L-stable",
+   "group": "P",
+   "table": "R3",
+   "mutation": null,
+   "claim": "l_stable",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "so the true order is 5, but stage 1 cannot say \"not order 6\"); A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "2/5",
+      "0"
+     ],
+     [
+      "1/20",
+      "0"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "-3/5",
+      "0"
+     ],
+     [
+      "3/20",
+      "0"
+     ],
+     [
+      "-1/60",
+      "0"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/60",
+      "0"
+     ],
+     [
+      "3/20",
+      "0"
+     ],
+     [
+      "22/45",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1/3600",
+      "0"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "R3 stiffly accurate",
+   "group": "P",
+   "table": "R3",
+   "mutation": null,
+   "claim": "stiffly_accurate",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "so the true order is 5, but stage 1 cannot say \"not order 6\"); A-stable VERIFIED; L-stable VERIFIED; stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": []
+   }
+  },
+  {
+   "label": "ARS222 implicit order 2",
+   "group": "P",
+   "table": "ARS222",
+   "mutation": null,
+   "claim": "order p=2 on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "ARS222: implicit table order 2 VERIFIED; explicit table order 2 VERIFIED; IMEX order 2 VERIFIED; c_E = c_I VERIFIED; A-stable (implicit table) VERIFIED; L-stable (implicit table) VERIFIED; implicit table stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "ARS222 explicit order 2",
+   "group": "P",
+   "table": "ARS222",
+   "mutation": null,
+   "claim": "order p=2 on A_E",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "ARS222: implicit table order 2 VERIFIED; explicit table order 2 VERIFIED; IMEX order 2 VERIFIED; c_E = c_I VERIFIED; A-stable (implicit table) VERIFIED; L-stable (implicit table) VERIFIED; implicit table stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "ARS222 IMEX order 2",
+   "group": "P",
+   "table": "ARS222",
+   "mutation": null,
+   "claim": "imex_order p=2",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "ARS222: implicit table order 2 VERIFIED; explicit table order 2 VERIFIED; IMEX order 2 VERIFIED; c_E = c_I VERIFIED; A-stable (implicit table) VERIFIED; L-stable (implicit table) VERIFIED; implicit table stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null,
+    "c": {
+     "c_E": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "c_I": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "equal": true
+    }
+   }
+  },
+  {
+   "label": "ARS222 c_E = c_I",
+   "group": "P",
+   "table": "ARS222",
+   "mutation": null,
+   "claim": "c_equal",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "ARS222: implicit table order 2 VERIFIED; explicit table order 2 VERIFIED; IMEX order 2 VERIFIED; c_E = c_I VERIFIED; A-stable (implicit table) VERIFIED; L-stable (implicit table) VERIFIED; implicit table stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "c": {
+     "c_E": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "c_I": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "equal": true
+    }
+   }
+  },
+  {
+   "label": "ARS222 A-stable",
+   "group": "P",
+   "table": "ARS222",
+   "mutation": null,
+   "claim": "a_stable on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "ARS222: implicit table order 2 VERIFIED; explicit table order 2 VERIFIED; IMEX order 2 VERIFIED; c_E = c_I VERIFIED; A-stable (implicit table) VERIFIED; L-stable (implicit table) VERIFIED; implicit table stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "-2"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "-2"
+     ],
+     [
+      "-1/2",
+      "2"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "-1/2",
+      "2"
+     ],
+     [
+      "0",
+      "2"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "-7/4",
+      "6"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "ARS222 L-stable",
+   "group": "P",
+   "table": "ARS222",
+   "mutation": null,
+   "claim": "l_stable on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "ARS222: implicit table order 2 VERIFIED; explicit table order 2 VERIFIED; IMEX order 2 VERIFIED; c_E = c_I VERIFIED; A-stable (implicit table) VERIFIED; L-stable (implicit table) VERIFIED; implicit table stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "-2"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "-2"
+     ],
+     [
+      "-1/2",
+      "2"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "-1/2",
+      "2"
+     ],
+     [
+      "0",
+      "2"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0"
+     ],
+     [
+      "-7/4",
+      "6"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "ARS222 stiffly accurate",
+   "group": "P",
+   "table": "ARS222",
+   "mutation": null,
+   "claim": "stiffly_accurate on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "ARS222: implicit table order 2 VERIFIED; explicit table order 2 VERIFIED; IMEX order 2 VERIFIED; c_E = c_I VERIFIED; A-stable (implicit table) VERIFIED; L-stable (implicit table) VERIFIED; implicit table stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": []
+   }
+  },
+  {
+   "label": "ARS443 implicit order 3",
+   "group": "P",
+   "table": "ARS443",
+   "mutation": null,
+   "claim": "order p=3 on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "ARS443: implicit table order 3 VERIFIED; explicit table order 3 VERIFIED; IMEX order 3 VERIFIED; IMEX order 4 UNKNOWN (limit: above the stage 1 IMEX order 3;",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "ARS443 explicit order 3",
+   "group": "P",
+   "table": "ARS443",
+   "mutation": null,
+   "claim": "order p=3 on A_E",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "ARS443: implicit table order 3 VERIFIED; explicit table order 3 VERIFIED; IMEX order 3 VERIFIED; IMEX order 4 UNKNOWN (limit: above the stage 1 IMEX order 3;",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null
+   }
+  },
+  {
+   "label": "ARS443 IMEX order 3",
+   "group": "P",
+   "table": "ARS443",
+   "mutation": null,
+   "claim": "imex_order p=3",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "ARS443: implicit table order 3 VERIFIED; explicit table order 3 VERIFIED; IMEX order 3 VERIFIED; IMEX order 4 UNKNOWN (limit: above the stage 1 IMEX order 3;",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "failing_tree": null,
+    "residual": null,
+    "c": {
+     "c_E": [
+      [
+       "0"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "2/3"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "1"
+      ]
+     ],
+     "c_I": [
+      [
+       "0"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "2/3"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "1"
+      ]
+     ],
+     "equal": true
+    }
+   }
+  },
+  {
+   "label": "ARS443 IMEX order 4",
+   "group": "P",
+   "table": "ARS443",
+   "mutation": null,
+   "claim": "imex_order p=4",
+   "expected": "UNKNOWN",
+   "expected_name": "LIMIT",
+   "expected_value": null,
+   "entry_quote": "ARS443: implicit table order 3 VERIFIED; explicit table order 3 VERIFIED; IMEX order 3 VERIFIED; IMEX order 4 UNKNOWN (limit: above the stage 1 IMEX order 3;",
+   "actual": "UNKNOWN",
+   "actual_name": "LIMIT",
+   "code": "LIMIT",
+   "reason": "order 4: IMEX order is decided for 1..3 (stage-1 scope limit 3)",
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "not run (UNKNOWN)",
+   "key": {
+    "failing_tree": null,
+    "residual": null,
+    "c": null
+   }
+  },
+  {
+   "label": "ARS443 c_E = c_I",
+   "group": "P",
+   "table": "ARS443",
+   "mutation": null,
+   "claim": "c_equal",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "c_E = c_I VERIFIED; A-stable (implicit table) VERIFIED; L-stable (implicit table) VERIFIED; implicit table stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "c": {
+     "c_E": [
+      [
+       "0"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "2/3"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "1"
+      ]
+     ],
+     "c_I": [
+      [
+       "0"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "2/3"
+      ],
+      [
+       "1/2"
+      ],
+      [
+       "1"
+      ]
+     ],
+     "equal": true
+    }
+   }
+  },
+  {
+   "label": "ARS443 A-stable",
+   "group": "P",
+   "table": "ARS443",
+   "mutation": null,
+   "claim": "a_stable on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "c_E = c_I VERIFIED; A-stable (implicit table) VERIFIED; L-stable (implicit table) VERIFIED; implicit table stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/6"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2"
+     ],
+     [
+      "3/2"
+     ],
+     [
+      "-1/2"
+     ],
+     [
+      "1/16"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/16"
+     ],
+     [
+      "1/2"
+     ],
+     [
+      "5/4"
+     ],
+     [
+      "8/5"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/24"
+     ],
+     [
+      "5/144"
+     ],
+     [
+      "1/256"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "ARS443 L-stable",
+   "group": "P",
+   "table": "ARS443",
+   "mutation": null,
+   "claim": "l_stable on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "c_E = c_I VERIFIED; A-stable (implicit table) VERIFIED; L-stable (implicit table) VERIFIED; implicit table stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "P_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-1"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/6"
+     ]
+    ],
+    "Q_reduced": [
+     [
+      "1"
+     ],
+     [
+      "-2"
+     ],
+     [
+      "3/2"
+     ],
+     [
+      "-1/2"
+     ],
+     [
+      "1/16"
+     ]
+    ],
+    "R_inf": [
+     "0"
+    ],
+    "failed_first": null,
+    "cancelled_gcd": null,
+    "status": {
+     "pole": "PASS",
+     "axis": "PASS",
+     "r_inf": "PASS"
+    },
+    "routh_first_column": [
+     [
+      "1/16"
+     ],
+     [
+      "1/2"
+     ],
+     [
+      "5/4"
+     ],
+     [
+      "8/5"
+     ],
+     [
+      "1"
+     ]
+    ],
+    "F_axis": [
+     [
+      "0"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1/24"
+     ],
+     [
+      "5/144"
+     ],
+     [
+      "1/256"
+     ]
+    ],
+    "axis_witness_t": null
+   }
+  },
+  {
+   "label": "ARS443 stiffly accurate",
+   "group": "P",
+   "table": "ARS443",
+   "mutation": null,
+   "claim": "stiffly_accurate on A_I",
+   "expected": "VERIFIED",
+   "expected_name": null,
+   "expected_value": null,
+   "entry_quote": "c_E = c_I VERIFIED; A-stable (implicit table) VERIFIED; L-stable (implicit table) VERIFIED; implicit table stiffly accurate yes.",
+   "actual": "VERIFIED",
+   "actual_name": null,
+   "code": null,
+   "reason": null,
+   "result": "MATCH",
+   "value_match": null,
+   "recheck": "passed",
+   "key": {
+    "differing_columns": []
+   }
+  }
+ ],
+ "run_seconds": 0.5,
+ "miss_count": 0,
+ "row_count": 129
+}

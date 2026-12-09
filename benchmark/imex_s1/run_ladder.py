@@ -1,8 +1,17 @@
 """Run the IMEX stage-1 known-answer ladder (benchmark/prereg/20261209T084957Z-prereg-imex-s1-ladder.md) through
 physverify/irk.py and physverify/irk_imex.py, and write benchmark/imex_s1/results.json.
 
-    uv run python benchmark/imex_s1/run_ladder.py            # writes results.json
-    uv run python benchmark/imex_s1/run_ladder.py --stdout   # prints the JSON, writes nothing
+    uv run python benchmark/imex_s1/run_ladder.py            # run 1: writes results.json
+    uv run python benchmark/imex_s1/run_ladder.py --run 2    # run 2: writes results_run2.json and RESULTS_run2.md
+    uv run python benchmark/imex_s1/run_ladder.py --stdout   # prints the JSON, writes nothing (with --run too)
+
+RUNS. Run 1 (the default) was the first, blind run: results.json, with RESULTS.md written by hand; both are kept as
+they were. Run 2 is a SECOND run after a fix, not a fresh blind test: after run 1's one miss (ARS443 IMEX order 4)
+irk_imex.imex_order was capped at the stage-1 IMEX order 3 (the erratum entry RUN2_ERRATUM). It runs the whole
+ladder again from scratch in the same order, with the entry, the oracle and this transcription unchanged, and writes
+its own labelled files. The run label changes only the output files and the labelling fields, never a claim or a
+grade. Since the cap, the default (run 1) no longer reproduces run 1's ARS443 IMEX order 4 row (it now gives the
+expected UNKNOWN / LIMIT); tests/test_imex_s1_results.py pins run 1 to its stored files instead.
 
 TRANSCRIPTION. Every table, constant, perturbation and expectation below is a string copied verbatim from the entry
 (the `quote` of each item); the tables are built by parsing those strings, so the transcription IS the quote, and
@@ -42,6 +51,10 @@ from physverify import irk, irk_imex  # noqa: E402
 
 OUT = ROOT / "benchmark" / "imex_s1" / "results.json"
 ENTRY = "benchmark/prereg/20261209T084957Z-prereg-imex-s1-ladder.md"
+RUN2_ERRATUM = "benchmark/prereg/20261209T102918Z-erratum-imex-s1-ladder.md"
+RUNS = {1: {"json": OUT, "md": None},
+        2: {"json": OUT.parent / "results_run2.json", "md": OUT.parent / "RESULTS_run2.md",
+            "label": "second run after a fix (not a fresh blind test)", "erratum": RUN2_ERRATUM}}
 
 # ---------------------------------------------------------------- exact arithmetic for the transcription
 
@@ -679,9 +692,13 @@ def all_claims():
     return [c for _, fn in GROUPS for c in fn()]
 
 
-def run(write=True):
+def run(write=True, label=1):
+    spec = RUNS[label]
     tables = {n: build(n) for n in TABLES}
     out = {"entry": ENTRY, "groups": [], "rows": []}
+    if label != 1:
+        out = {"run": label, "label": spec["label"], "erratum": spec["erratum"],
+               "first_run": "benchmark/imex_s1/results.json (RESULTS.md)", **out}
     t0 = time.monotonic()
     for gname, fn in GROUPS:
         start = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
@@ -702,17 +719,69 @@ def run(write=True):
         end = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
         out["groups"].append({"group": gname, "started": start, "finished": end})
         if write:          # each group's results are on disk before the next group runs (entry (i))
-            OUT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+            spec["json"].write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     out["run_seconds"] = round(time.monotonic() - t0, 1)
     out["miss_count"] = sum(r["result"] == "MISS" for r in out["rows"])
     out["row_count"] = len(out["rows"])
     if write:
-        OUT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+        spec["json"].write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+        if spec["md"] is not None:
+            spec["md"].write_text(render_md(out), encoding="utf-8")
     return out
 
 
+def _shown(verdict, name):
+    if name is None or name == []:
+        return verdict
+    return f"{verdict} ({' or '.join(map(str, name)) if isinstance(name, list) else name})"
+
+
+def table_rows(out) -> list[str]:
+    """The per-row table of a run, one markdown line per claim (the format of RESULTS.md's table)."""
+    return [f"| {i} | {r['label']} | {r['claim']}{'; ' + r['mutation'] if r['mutation'] else ''} | "
+            f"{_shown(r['expected'], r['expected_name'])} | {_shown(r['actual'], r['actual_name'])} | {r['result']} |"
+            for i, r in enumerate(out["rows"], 1)]
+
+
+def changed_rows(out, first) -> list[tuple[dict, dict]]:
+    """(row of run 1, row of this run) for every claim whose verdict, named condition or result differs."""
+    was = {r["label"]: r for r in first["rows"]}
+    key = ("actual", "actual_name", "result")
+    return [(was[r["label"]], r) for r in out["rows"] if [r[k] for k in key] != [was[r["label"]][k] for k in key]]
+
+
+def render_md(out) -> str:
+    """RESULTS_run<N>.md of a labelled run after the first: the label line, the miss count, the rows that changed
+    from run 1, the run order and every row, all from the run's own JSON (and run 1's results.json)."""
+    first = json.loads(OUT.read_text(encoding="utf-8"))
+    misses = [r["label"] for r in out["rows"] if r["result"] == "MISS"]
+    changed = changed_rows(out, first)
+    n = out["run"]
+    lines = [f"# IMEX stage 1: known-answer ladder, run {n}", "",
+             f"Second run, after the checker was capped at IMEX order 3 (erratum entry {out['erratum']}). The first "
+             f"run's {first['miss_count']} miss stands in RESULTS.md.", "",
+             f"This is a {out['label']}. The whole ladder ({out['entry']}) was run again from scratch by "
+             f"`uv run python benchmark/imex_s1/run_ladder.py --run {n}`, in the entry's order (negatives, then "
+             f"mutants and controls, then positives), each group written to results_run{n}.json before the next "
+             "started. The entry, benchmark/imex_s1/expected_oracle.py and the transcription in run_ladder.py are "
+             "those of run 1; the one change to physverify/ is irk_imex.IMEX_MAX_ORDER = 3. This file is generated "
+             f"from results_run{n}.json by run_ladder.py; tests/test_imex_s1_results.py reruns the ladder and checks "
+             "that every row reproduces (it does not assert zero misses).", "",
+             f"**Result: {out['miss_count']} miss{'' if out['miss_count'] == 1 else 'es'} in {out['row_count']} "
+             "claims.**" + (f" Misses: {'; '.join(misses)}." if misses else ""), "",
+             f"Rows whose verdict, named condition or result differ from run 1: {len(changed)}."]
+    lines += [f"- {r['label']}: run 1 {_shown(w['actual'], w['actual_name'])} ({w['result']}), run {n} "
+              f"{_shown(r['actual'], r['actual_name'])} ({r['result']}); reason: {r['reason']}" for w, r in changed]
+    lines += ["", "## Run order (entry (i))", "", "| group | started (UTC) | finished (UTC) |", "|---|---|---|"]
+    lines += [f"| {g['group']} | {g['started']} | {g['finished']} |" for g in out["groups"]]
+    lines += ["", f"Run time: {out['run_seconds']} s for the whole ladder.", "", "## Every row", "",
+              "| # | label | claim | expected | actual | result |", "|---|---|---|---|---|---|"]
+    return "\n".join(lines + table_rows(out)) + "\n"
+
+
 if __name__ == "__main__":
-    res = run(write="--stdout" not in sys.argv)
+    label = int(sys.argv[sys.argv.index("--run") + 1]) if "--run" in sys.argv else 1
+    res = run(write="--stdout" not in sys.argv, label=label)
     if "--stdout" in sys.argv:
         print(json.dumps(res, indent=1))
     else:
