@@ -67,6 +67,7 @@ equivalent rewrite PASS bit for bit on 3 input sets; all 5 mutants (1 sign, 3 in
 - The harness was not pointed at anuga code.
 - Item (iv) (replaying the whole trace with the transcription and matching the shipped state after every stage) is
   not attempted; it needs the transcription.
+- Compiled extensions mapped to sources, not rebuilt: see PREREG_R7.md entry '2026-12-09 Round 7, anuga COMPUTED-TRANSCRIBED ...', item 4.
 
 ## Things the transcription worker must know
 
