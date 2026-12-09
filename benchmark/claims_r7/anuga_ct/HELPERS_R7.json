@@ -1,5 +1,5 @@
 {
- "builder_sha256": "a35c0ad0795aae3eb2fe77e9507ef9c02a9b447f5a028a51174a3bac9cf5bc62",
+ "builder_sha256": "fda51a76670da77e15e85e419ad20e3591d2547725e20145d4154e578f72d004",
  "coverage_build": {
   "commands": [
    "gcc -O0 -g --coverage -fPIC -I<src>/anuga/utilities -c <src>/anuga/abstract_2d_finite_volumes/quantity_openmp.c -o quantity_openmp.o",
