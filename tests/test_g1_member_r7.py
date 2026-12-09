@@ -127,3 +127,106 @@ def test_part1_parser_sees_every_field():
     t = M.spike_part1_tables()
     assert len(t["perk2_6"]) == 18 and len(t["perk3_8"]) == 21
     assert t["perk2_6"]["dt_opt"] == "0.0062178922817111015" and t["perk3_8"]["a_matrix[2,6]"] == "0.18752668495682503"
+
+
+# ---------------------------------------------------------------- the weights lines (frozen bytes plus pinned code)
+
+R7_SRC = Path(M.R7) / "src"
+needs_r7 = pytest.mark.skipif(not (R7_SRC / M.PERK_DIR).is_dir(), reason="round 7 Trixi tree absent (CI)")
+WANT_WEIGHTS = {"0": ("stored fields", ("b1", "bS"), "methods_PERK2.jl", (270, 272)),
+                "1": ("code constants", (), "methods_PERK3.jl", (276, 278))}
+
+
+def _strip_weights(text):
+    return "\n".join(ln for ln in text.split("\n")
+                     if not any(ln.startswith(k + (": " if k != "weights reading" else " ")) for k in M.WEIGHTS_KEYS))
+
+
+@pytest.mark.parametrize("claim", ["0", "1"])
+def test_weights_lines(claim):
+    path, _, _ = MEMBERS[claim]
+    text = path.read_text()
+    w = M.parse_weights(text)
+    kind, fields, fname, lines = WANT_WEIGHTS[claim]
+    assert (w["kind"], w["fields"], w["lines"]) == (kind, fields, lines)
+    assert w["file"] == f"{M.PERK_DIR}/{fname}"
+    assert "member definition: frozen coefficient bytes (coefficients sha256) plus pinned code" in text
+    # text only: the weights lines sit before the hashed block, which still parses and hashes to itself
+    assert text.index("\nweights: ") < text.index("\nmember: ")
+    assert M.record_bytes(M.parse_member(text))
+
+
+def test_perk3_weights_are_constants_not_fields():
+    text = MEMBERS["1"][0].read_text()
+    assert "PairedExplicitRK3 stores no b fields" in text
+    w = M.parse_weights(text)
+    assert "4.0" in w["text"] and "6.0" in w["text"] and "alg.b" not in w["text"]
+    assert not any(n.startswith("b") for n, _, _ in M.parse_member(text)["values"])
+
+
+@pytest.mark.parametrize("claim", ["0", "1"])
+def test_missing_weights_line_fails_closed(claim, tmp_path):
+    path, _, _ = MEMBERS[claim]
+    t = tmp_path / "MEMBER.txt"
+    t.write_text(_strip_weights(path.read_text()))
+    r = M.check_member(t, fresh(path))
+    assert r["status"] == "NOT REACHED" and r["reason"].startswith("member record invalid: member record has no")
+
+
+@pytest.mark.parametrize("old, new", [
+    ("weights: code constants:", "weights: constants:"),
+    ("integrator.kS1[i] +", "alg.b1 * integrator.kS1[i] +"),
+    ("(step!, the final update), file sha256 7ad", "(step!), file sha256 7ad"),
+    ("member definition: frozen", "member definition: thawed"),
+])
+def test_malformed_weights_lines_fail_closed(old, new, tmp_path):
+    path, _, _ = MEMBERS["1"]
+    text = path.read_text()
+    assert old in text
+    t = tmp_path / "MEMBER.txt"
+    t.write_text(text.replace(old, new, 1))
+    with pytest.raises(ValueError):
+        M.parse_weights(t.read_text())
+    assert M.check_member(t, fresh(path))["status"] == "NOT REACHED"
+
+
+def test_stored_field_weights_must_be_hashed():
+    path, _, _ = MEMBERS["0"]
+    text = path.read_text().replace("weights: stored fields b1, bS", "weights: stored fields b1, bX", 1)
+    with pytest.raises(ValueError, match="not in the hashed field order"):
+        M.parse_weights(text)
+
+
+def test_annotate_inserts_once(tmp_path):
+    """A fake source tree: annotate writes the lines from it, before the block, and a second call changes nothing."""
+    src = tmp_path / "src"
+    for tag, w in M.WEIGHTS.items():
+        p = src / w["file"]
+        p.parent.mkdir(parents=True, exist_ok=True)
+        lo, hi = w["lines"]
+        p.write_text("\n" * (lo - 1) + "\n".join(f"line {i} of {tag}" for i in range(lo, hi + 1)) + "\n")
+    path, _, _ = MEMBERS["1"]
+    t = tmp_path / "MEMBER.txt"
+    bare = _strip_weights(path.read_text())
+    t.write_text(bare)
+    assert M.annotate(t, "perk3_8", src) is True
+    once = t.read_text()
+    assert M.annotate(t, "perk3_8", src) is False and t.read_text() == once
+    assert _strip_weights(once) == bare
+    w = M.parse_weights(once)
+    assert w["text"] == "line 276 of perk3_8 line 277 of perk3_8 line 278 of perk3_8"
+    assert M.check_weights_code(w, src) == []
+    (src / M.WEIGHTS["perk3_8"]["file"]).write_text("changed\n")
+    assert M.check_weights_code(w, src)
+
+
+@needs_r7
+@pytest.mark.parametrize("claim, tag", M.CLAIMS)
+def test_weights_code_matches_record_commit_tree(claim, tag, tmp_path):
+    path, _, _ = MEMBERS[claim]
+    text = path.read_text()
+    assert M.check_weights_code(M.parse_weights(text), R7_SRC) == []
+    t = tmp_path / "MEMBER.txt"
+    t.write_text(_strip_weights(text))
+    M.annotate(t, tag, R7_SRC)
+    assert t.read_text() == text

@@ -15,6 +15,11 @@ script: benchmark/claims_r7/g1_member/member.jl sha256 7837f1ae285c820ef9a27bddf
 reproducibility: two fresh processes gave byte-identical coefficient bytes
 reproduces SPIKE_G1_R7.md part 1 (BLAS = 1 member): 21 of 21 values equal as doubles
 reproduces SPIKE_G1_R7.md part 2 (a), BLAS = 1 row, recomputed exactly from these doubles: fl(c_i - a_{i,i-1}) rounds at rows 3 (2^-56), 4 (2^-55), 6 (2^-55), 8 (2^-55); NLsolve equation 1 - 4 a87 - a76 = 0; b.r - 1/2 = 2^-55.6, b.r^2 - 1/3 = 2^-55.6, b.(A r) - 1/6 = -2^-59.6: equal to the table
+weights: code constants: PairedExplicitRK3 stores no b fields; its weights b are constants in its step function (not hashed above)
+weights code: src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:276-278 at the record commit (step!, the final update), file sha256 7ad1097718f161c6b96614f568a9283ba6069fff2acfa5a68d1b00e38285bac1
+weights code text: integrator.u[i] += integrator.dt * (integrator.k1[i] + integrator.kS1[i] + 4.0 * integrator.du[i]) / 6.0
+weights reading (ours, documentation only; the probe reads b from the pinned code at run time): b = (1/6, 0, 0, 0, 0, 0, 1/6, 2/3)
+member definition: frozen coefficient bytes (coefficients sha256) plus pinned code (weights code)
 member: Trixi.PairedExplicitRK3(8, tspan, semi)
 docs line: docs/src/time_integration.md:192
 type: Trixi.PairedExplicitRK3

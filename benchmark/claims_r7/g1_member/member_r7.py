@@ -5,6 +5,10 @@
       byte-identical coefficient bytes, and unless the bytes reproduce SPIKE_G1_R7.md's BLAS = 1 member (part 1's
       coefficient tables, value for value; part 2's per-row rounding table for PERK3(8), exactly). Then writes
       benchmark/claims_r7/g1_member/claim_0/MEMBER.txt and claim_1/MEMBER.txt.
+  uv run python benchmark/claims_r7/g1_member/member_r7.py annotate [TRIXI_SRC]
+      Text only: adds the weights lines (stored b fields or code constants, the step function's update lines with
+      the file's sha256) to both MEMBER.txt files, read from the Trixi source at the record commit (default: the
+      round 7 tree), and checks them against that tree. The hashed block does not change.
   uv run python benchmark/claims_r7/g1_member/member_r7.py check MEMBER.txt FRESH.bin
       The fail-closed check (item 4): OK, or NOT REACHED "member mismatch" with both hashes.
 
@@ -93,6 +97,132 @@ def record_bytes(rec):
     return out
 
 
+# ---------------------------------------------------------------- the weights: hashed fields or pinned code
+#
+# The member is "frozen coefficient bytes plus pinned code". PairedExplicitRK3 stores no b fields: its weights are
+# constants in its step function. PairedExplicitRK2 stores b1 and bS (hashed); its other stages get weight 0 because
+# the update has no term for them (no constant). MEMBER.txt says which, and names the update lines (file:line at the
+# record commit, with the file's sha256 and the lines' text). These lines are text only: they are not hashed, and
+# the probe never reads b from them (it reads whatever the pinned step function does at run time).
+
+PERK_DIR = "src/time_integration/paired_explicit_runge_kutta"
+WEIGHTS_KINDS = ("code constants", "stored fields")
+WEIGHTS = {
+    "perk2_6": {"file": f"{PERK_DIR}/methods_PERK2.jl", "lines": (270, 272), "kind": "stored fields",
+                "fields": ("b1", "bS"),
+                "note": "stored fields b1, bS (hashed above); stages 2 to S-1 have weight 0 by omission from the "
+                        "update (no code constant)",
+                "reading": "b = (b1, 0, 0, 0, 0, bS) = (0.0, 0, 0, 0, 0, 1.0)"},
+    "perk3_8": {"file": f"{PERK_DIR}/methods_PERK3.jl", "lines": (276, 278), "kind": "code constants",
+                "fields": (),
+                "note": "code constants: PairedExplicitRK3 stores no b fields; its weights b are constants in its "
+                        "step function (not hashed above)",
+                "reading": "b = (1/6, 0, 0, 0, 0, 0, 1/6, 2/3)"},
+}
+WEIGHTS_CODE_RE = re.compile(r"^(src/\S+\.jl):(\d+)-(\d+) at the record commit \(step!, the final update\), "
+                             r"file sha256 ([0-9a-f]{64})$")
+WEIGHTS_KEYS = ("weights", "weights code", "weights code text", "weights reading", "member definition")
+MEMBER_DEFINITION = "frozen coefficient bytes (coefficients sha256) plus pinned code (weights code)"
+
+
+def _squash(s):
+    return " ".join(s.split())
+
+
+def code_text(src_root, rel, lo, hi):
+    """The text of lines lo..hi of src_root/rel, whitespace runs collapsed to one space."""
+    with open(os.path.join(src_root, rel), encoding="utf-8") as fh:
+        lines = fh.read().splitlines()
+    return _squash(" ".join(lines[lo - 1:hi]))
+
+
+def weights_lines(tag, src_root):
+    """The MEMBER.txt weights lines of a member, read from the Trixi source tree at the record commit."""
+    w = WEIGHTS[tag]
+    lo, hi = w["lines"]
+    return [f"weights: {w['note']}",
+            f"weights code: {w['file']}:{lo}-{hi} at the record commit (step!, the final update), file sha256 "
+            f"{sha256_file(os.path.join(src_root, w['file']))}",
+            f"weights code text: {code_text(src_root, w['file'], lo, hi)}",
+            f"weights reading (ours, documentation only; the probe reads b from the pinned code at run time): "
+            f"{w['reading']}",
+            f"member definition: {MEMBER_DEFINITION}"]
+
+
+def parse_weights(text):
+    """The weights lines of a MEMBER.txt -> {"kind", "fields", "file", "lines", "file_sha256", "text"}. Raises
+    ValueError when a line is missing or malformed, when stored-field weights name a field that is not hashed, or when
+    code-constant weights cite a file whose text names a stored b field."""
+    rec = {}
+    for line in text.splitlines():
+        for key in WEIGHTS_KEYS:
+            head = key + ": " if key != "weights reading" else key + " "
+            if line.startswith(head) and key not in rec:
+                rec[key] = line[len(head):].strip()
+    for key in WEIGHTS_KEYS:
+        if key not in rec:
+            raise ValueError(f"member record has no '{key}' line")
+    kind = next((k for k in WEIGHTS_KINDS if rec["weights"].startswith(k)), None)
+    if kind is None:
+        raise ValueError(f"weights line must start with one of {WEIGHTS_KINDS}: {rec['weights']!r}")
+    m = WEIGHTS_CODE_RE.match(rec["weights code"])
+    if not m:
+        raise ValueError(f"malformed weights code line: {rec['weights code']!r}")
+    lo, hi = int(m.group(2)), int(m.group(3))
+    if not 0 < lo <= hi:
+        raise ValueError(f"weights code line range {lo}-{hi}")
+    if rec["member definition"] != MEMBER_DEFINITION:
+        raise ValueError(f"member definition line is {rec['member definition']!r}")
+    fields = ()
+    if kind == "stored fields":
+        fields = tuple(re.findall(r"\b(b\w*)\b", rec["weights"].split("(", 1)[0][len(kind):]))
+        if not fields:
+            raise ValueError("stored-field weights name no field")
+        order = next((ln for ln in text.splitlines() if ln.startswith("field order: ")), "")
+        missing = [f for f in fields if not re.search(rf"\b{f}\b", order)]
+        if missing:
+            raise ValueError(f"weights fields {missing} are not in the hashed field order")
+        absent = [f for f in fields if f"alg.{f}" not in rec["weights code text"]]
+        if absent:
+            raise ValueError(f"weights code text does not use alg.{absent}")
+    elif re.search(r"\balg\.b\w*", rec["weights code text"]):
+        raise ValueError("weights are said to be code constants, but the cited code reads a stored b field")
+    return {"kind": kind, "fields": fields, "file": m.group(1), "lines": (lo, hi), "file_sha256": m.group(4),
+            "text": rec["weights code text"]}
+
+
+def check_weights_code(w, src_root):
+    """The pinned-code half of the member against a source tree: the file's sha256 and the cited lines' text.
+    -> list of problems (empty = OK)."""
+    p = os.path.join(src_root, w["file"])
+    if not os.path.exists(p):
+        return [f"{w['file']}: not in {src_root}"]
+    bad = []
+    if sha256_file(p) != w["file_sha256"]:
+        bad.append(f"{w['file']}: sha256 {sha256_file(p)}, record says {w['file_sha256']}")
+    got = code_text(src_root, w["file"], *w["lines"])
+    if got != w["text"]:
+        bad.append(f"{w['file']}:{w['lines'][0]}-{w['lines'][1]} reads {got!r}, record says {w['text']!r}")
+    return bad
+
+
+def annotate(member_txt, tag, src_root):
+    """Insert the weights lines into an existing MEMBER.txt, before its coefficient block (text only: the hashed
+    block is not touched). Idempotent; refuses if weights lines are present but differ."""
+    text = open(member_txt).read()
+    new = weights_lines(tag, src_root)
+    if "\nweights: " in text:
+        have = [ln for ln in text.splitlines() if any(ln.startswith(k + (": " if k != "weights reading" else " "))
+                                                      for k in WEIGHTS_KEYS)]
+        if have != new:
+            raise SystemExit(f"STOP: {member_txt} has different weights lines")
+        return False
+    head, block = text.split("\nmember: ", 1)
+    with open(member_txt, "w") as fh:
+        fh.write(head + "\n" + "\n".join(new) + "\nmember: " + block)
+    return True
+
+
 def check_member(member_txt, fresh_bytes, fresh_type=None, fresh_num_stages=None):
     """Fail-closed member check (PREREG_R7.md, entry "Round 7, G1", item 4).
 
@@ -102,8 +232,10 @@ def check_member(member_txt, fresh_bytes, fresh_type=None, fresh_num_stages=None
     "member_sha256": ..., "fresh_sha256": ...}. The frozen bytes are never returned or used in place of the fresh ones."""
     fresh_sha = sha256_bytes(bytes(fresh_bytes))
     try:
-        rec = parse_member(open(member_txt).read())
+        text = open(member_txt).read()
+        rec = parse_member(text)
         record_bytes(rec)
+        parse_weights(text)
     except (OSError, ValueError) as e:
         return {"status": NOT_REACHED, "reason": f"member record invalid: {e}", "member_sha256": None,
                 "fresh_sha256": fresh_sha}
@@ -266,6 +398,7 @@ def write_members(run_a, run_b, r7=R7, out_dir=HERE):
             f"reproduces SPIKE_G1_R7.md part 1 (BLAS = 1 member): {n_eq} of {len(rec['values'])} values equal as "
             "doubles",
             f"reproduces SPIKE_G1_R7.md {part2}",
+            *weights_lines(tag, os.path.join(r7, "src")),
             block_a.rstrip("\n")]) + "\n"
         d = os.path.join(out_dir, f"claim_{claim}")
         os.makedirs(d, exist_ok=True)
@@ -283,6 +416,15 @@ def main(argv=None):
     a = sys.argv[1:] if argv is None else argv
     if a[:1] == ["write"] and len(a) == 3:
         write_members(a[1], a[2])
+        return 0
+    if a[:1] == ["annotate"] and len(a) in (1, 2):
+        src = a[1] if len(a) == 2 else os.path.join(R7, "src")
+        for claim, tag in CLAIMS:
+            p = os.path.join(HERE, f"claim_{claim}", "MEMBER.txt")
+            print(p, "annotated" if annotate(p, tag, src) else "unchanged")
+            bad = check_weights_code(parse_weights(open(p).read()), src)
+            if bad:
+                raise SystemExit(f"STOP: {bad}")
         return 0
     if a[:1] == ["check"] and len(a) == 3:
         res = check_member(a[1], open(a[2], "rb").read())
