@@ -1,0 +1,61 @@
+{
+ "adapter": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534/adapter.jl",
+ "adapter_sha256": "e8aa9000a73456a738215d514508ad8f0ca1889f388f5fe66ce081e342d20bce",
+ "at": "2026-12-09T03:15:10Z",
+ "env": {
+  "kind": "repository",
+  "ok": true,
+  "reason": null
+ },
+ "float": {
+  "dt": "0.125",
+  "result": {
+   "called": true,
+   "constructs": true,
+   "contract_declared": "state",
+   "finite": true,
+   "returned": "Array",
+   "shape_ok": true,
+   "stage": "check",
+   "status": "pass",
+   "traceback": null
+  },
+  "rhs": "zero",
+  "sandbox_exit": "ok",
+  "state": "Float64: 1.0 for a scalar SHAPE, else ones(SHAPE)",
+  "t0": "0.0",
+  "wall_s": 52.88
+ },
+ "float_construction_logged": false,
+ "language": "julia",
+ "repo": "trixi-framework/Trixi.jl",
+ "result": {
+  "failed_call": null,
+  "status": "pass",
+  "traceback": null
+ },
+ "runner_sha256": {
+  "benchmark/adapters_r5/smoke.py": "3c73a48d32dd091aae45a65907cd63a39ae54b97eecaa8507d8ca92648110483",
+  "benchmark/adapters_r5/smoke_run.jl": "b5372b1922cfa73e4dc5ea40936fb91d1de5b111ced29374145b89fdcb2a8bfd",
+  "benchmark/adapters_r5/smoke_run.py": "01f69bf6b00a216768ca7d0f8eec2738a479b0da889457d4463d6a168d7768ee",
+  "benchmark/adapters_r6/smoke_r6.py": "5924ff8f90b1427bb248983f3bb26aff695d138c09baa4df32c37a6f0ae2befa",
+  "benchmark/adapters_r6/smoke_typed_run.jl": "fb007343386cc591113e291094f37be41cfd00588cda16586fe95aae0c549703",
+  "benchmark/adapters_r6/smoke_typed_run.py": "33f8b245a6b8a175e09628ef85c477065c196ee6933ca9f3b73391bd4adfe7e6",
+  "benchmark/claims_r7/g1_member/sb_g1.sh": "3e3d3b6736e1423f962028ca7b7d589da9237846e53f53a6d34f6143fb5e7f0f",
+  "benchmark/stepmap/julia/StepProbe.jl": "bcc79aaac63dcc3e66e55970076c193f236b19428ffa4cc52c8b7c23b7c5453a"
+ },
+ "schema": "adapters_r6/smoke v1",
+ "typed": {
+  "called": true,
+  "construction_logged": false,
+  "probe_stopped": false,
+  "rhs": "the probe's tagging f",
+  "sandbox_exit": "ok",
+  "stage": "check",
+  "state": "the probe's: LinearForm (Vector of them for SHAPE (n,)); t, h exact (Float64 if AS_FLOAT)",
+  "status": "pass",
+  "t_h": "the probe's first (t, h) pair",
+  "traceback": null,
+  "wall_s": 49.41
+ }
+}

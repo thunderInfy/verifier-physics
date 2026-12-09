@@ -1,0 +1,93 @@
+{
+ "inputs": {
+  "benchmark/adapters_r6/queue_r6.py": "32e67e88d941f28da329da2a27d02621c5f6073c17dbdc4523864d2900e5da79",
+  "benchmark/adapters_r6/smoke_r6.py": "5924ff8f90b1427bb248983f3bb26aff695d138c09baa4df32c37a6f0ae2befa",
+  "benchmark/claims_r7/g1_member/sb_g1.sh": "3e3d3b6736e1423f962028ca7b7d589da9237846e53f53a6d34f6143fb5e7f0f",
+  "benchmark/claims_r7/g1_writers/inputs.json": "ace6b4bd871da77b17b25d31e22d5e1e64bcff59434408cfd52de80be9ec2a69",
+  "benchmark/claims_r7/g1_writers/smoke_g1_r7.py": "1846fdf4935e692d3855f0d7d2a023c49b95ce0a294337af900188b65e3536e7"
+ },
+ "rows": [
+  {
+   "adapter": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534/adapter.jl",
+   "adapter_sha256": "e8aa9000a73456a738215d514508ad8f0ca1889f388f5fe66ce081e342d20bce",
+   "checks": {},
+   "claim": "trixi-framework/Trixi.jl#0",
+   "claims": [
+    "trixi-framework/Trixi.jl#0"
+   ],
+   "clean_manifest_output_sha256_ok": true,
+   "construction_log_gained": {
+    "float": false,
+    "typed": false
+   },
+   "fail_reasons": [],
+   "failed_call": null,
+   "final": "PASS",
+   "final_adapter": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534/adapter.jl",
+   "first_error": null,
+   "float": "pass",
+   "function": "Trixi.PairedExplicitRK2",
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534",
+   "kind": "other",
+   "overall": "PASS",
+   "probe_stopped": false,
+   "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK2|PairedExplicitRK2",
+   "record": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534/adapter_r6.json",
+   "record_sha256": "3ac27eb4bf4130489162ea96385ac6d5a3b84d721358f540cd7fa5a2d3fa0bc2",
+   "scheme": "PairedExplicitRK2",
+   "smoke_log": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534/smoke_r6.json",
+   "traceback": null,
+   "typed": "pass",
+   "unpacked": {
+    "adapter.jl": "verified",
+    "resolution.json": "verified"
+   },
+   "wall_s": {
+    "float": 52.88,
+    "typed": 49.41
+   }
+  },
+  {
+   "adapter": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e/adapter.jl",
+   "adapter_sha256": "201f2b60524a7fd86261f86a74ddbb73713f2c49012c093f609a00c3d10c387f",
+   "checks": {},
+   "claim": "trixi-framework/Trixi.jl#1",
+   "claims": [
+    "trixi-framework/Trixi.jl#1"
+   ],
+   "clean_manifest_output_sha256_ok": true,
+   "construction_log_gained": {
+    "float": false,
+    "typed": false
+   },
+   "fail_reasons": [],
+   "failed_call": null,
+   "final": "PASS",
+   "final_adapter": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e/adapter.jl",
+   "first_error": null,
+   "float": "pass",
+   "function": "Trixi.PairedExplicitRK3",
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e",
+   "kind": "other",
+   "overall": "PASS",
+   "probe_stopped": false,
+   "r6_key": "trixi-framework/Trixi.jl|Trixi.PairedExplicitRK3|PairedExplicitRK3",
+   "record": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e/adapter_r6.json",
+   "record_sha256": "e120aa99912849da75302c511ee93be7f0d998c695f11b130a4947bade0bd146",
+   "scheme": "PairedExplicitRK3",
+   "smoke_log": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e/smoke_r6.json",
+   "traceback": null,
+   "typed": "pass",
+   "unpacked": {
+    "adapter.jl": "verified",
+    "resolution.json": "verified"
+   },
+   "wall_s": {
+    "float": 60.02,
+    "typed": 65.0
+   }
+  }
+ ],
+ "schema": "claims_r7/g1 smoke v1",
+ "what": "round 6 smoke (queue_r6.smoke_key) of the G1 writers' adapters under sb_g1.sh with the round 7 project and depot (smoke_g1_r7.g1_smoke); no member hash is computed or compared"
+}
