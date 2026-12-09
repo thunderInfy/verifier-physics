@@ -138,3 +138,38 @@ applies the compiled-grades entry's item 1 (i) and (ii); it changes neither.
    mapped to the record-commit C sources their meson.build names (WHEEL_CHECK_R7), but none was rebuilt, so that the
    shipped binaries were built from those bytes is unshown. The bitwise check against the shipped binary (item 1 (i))
    is what ties the transcription to the code that runs; the source mapping alone does not.
+
+## 2026-12-09 Round 7, G1: adapter writers for Trixi.jl #0 and #1, fixed before any writer runs
+
+Written after the G1 member records were frozen (g1_member/claim_0, claim_1) and before any adapter writer session for
+these keys exists. The members' residuals are known to us from SPIKE_G1_R7.md; that is why the adapters come from
+blind writer sessions and not from us. This entry adds rules on top of the G1 entry's items 4 and 7; it changes neither.
+
+1. Writers. N = 1 writer session per key, as in round 6 (PREREG_R6_SAMPLE.md, probe-ran entry, item 4: "gets a fresh
+   round 6 writer session under `CONTRACT_R6.md`, with the one-rewrite rule"; adapters_r6/README.md, one spawn line
+   per key). The one-rewrite rule applies as in round 6 and only to it: a smoke failure (the adapter does not load or
+   does not step) gets one fresh rewrite session with the traceback; a second failure is UNKNOWN (adapter). The smoke
+   does not compute or compare the member hash. NO other retry after any outcome a writer or probe produces (member
+   mismatch, a writer reason string, a verdict): re-running writers until the hash matches would select the member
+   reading on outcome. The only other rerun allowed is for a session that produced no output file because of an
+   infrastructure failure, decided before any probe runs, and logged with the reason.
+2. Blindness. Writers get the docs lines and the constructor call named in MEMBER.txt, the docs file at the record
+   commit, and CONTRACT_G1_R7.md. They do not get the coefficient hashes, the spike, any prereg text, expected orders or
+   residuals, and they are never told about BLAS threads. The harness, not the writer, sets OPENBLAS_NUM_THREADS=1 and
+   JULIA_NUM_THREADS=1 (G1 entry item 4: "The probe for #0 and #1 pins OPENBLAS_NUM_THREADS=1"). The docs file names
+   the claimed orders ("second-order", "third-order"); that is the claim's own source and is not withheld.
+3. Mismatch. The probe hashes the member the adapter itself constructed (the object the contract addendum has the
+   adapter expose), not a member rebuilt from the docs. If it does not hash to MEMBER.txt, the result is NOT REACHED
+   (member mismatch), reported with both sha256 values and a diff of the writer's `semi` construction (mesh, solver,
+   equations, initial condition, tspan, constructor arguments) against the docs lines. It is reported as a finding about
+   how specific the docs are, not as a writer error and not as a package defect. If the adapter exposes no member, the
+   result is NOT REACHED (member not exposed). The probe also checks that `step` integrates MEMBER: during the probe's
+   steps it records the coefficient bytes of the paired explicit RK object the Trixi.jl step code actually runs with,
+   hashed by the same function; if any step ran with coefficients that do not hash to MEMBER.txt, or no such object
+   was observed, the result is NOT REACHED (member not used). The separate rebuild of the member from the docs call in
+   the probe's environment stays as an environment check; its failure is NOT REACHED (member not constructed). The
+   rule that the adapter exposes MEMBER is how the member channel of the G1 entry item 7 is applied, not a new input;
+   it was added before any writer ran.
+4. With N = 1 there is no writer disagreement; each key's verdict line is the one adapter's, graded under the round 6
+   single-adapter rule, worded "for the member with sha256 ...".
+5. Reporting: unchanged from the G1 entry items 4, 5 and 8 (verdict wording, secondary BLAS line, both denominators).
