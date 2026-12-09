@@ -1,11 +1,11 @@
 {
  "brief": {
   "path": "benchmark/claims_r7/g1_writers/ADAPTER_WRITER_BRIEF_G1_R7.md",
-  "sha256": "3169c27ea1a411ccc20a581c6d3a3f833719023b3c63343cecc4dd2e84a6b901"
+  "sha256": "39f6721e1257627a1cbd2ebc3980d5be718b1d19a724744f1b8377d821b32606"
  },
  "contract": {
   "path": "benchmark/claims_r7/CONTRACT_G1_R7.md",
-  "sha256": "31d7949d18795b0b036f2bc9d02f699baf7de1ae4b479ef6663d634cfeffee6d"
+  "sha256": "35ea6b99040e8b53e42eb5c24b1b321bc3592344dd291c9828e0392ee66ab3b1"
  },
  "forbidden_markers": 69,
  "keys": [
@@ -13,9 +13,9 @@
    "claim": "trixi-framework/Trixi.jl#0",
    "files": [
     {
-     "bytes": 9598,
+     "bytes": 10150,
      "path": "CONTRACT.md",
-     "sha256": "31d7949d18795b0b036f2bc9d02f699baf7de1ae4b479ef6663d634cfeffee6d"
+     "sha256": "35ea6b99040e8b53e42eb5c24b1b321bc3592344dd291c9828e0392ee66ab3b1"
     },
     {
      "bytes": 23,
@@ -23,9 +23,9 @@
      "sha256": "7d96e1878f20a9155b64a889e7551d8b916aa70ed452815ba8a4c1cebedb45e8"
     },
     {
-     "bytes": 57476,
+     "bytes": 57477,
      "path": "MANIFEST.json",
-     "sha256": "917142f71746bd6281dd1e556069e1a2290cf13d156fb30db41241ff68e340dc"
+     "sha256": "f65d0079f8e4e8257cb96739a60587a781d12d479be00b098f421d59cff10364"
     },
     {
      "bytes": 241,
@@ -38,9 +38,9 @@
      "sha256": "af05f2756236fa5a206740a765acef9f8028ff39f18cb406d90572d480071a88"
     },
     {
-     "bytes": 3150,
+     "bytes": 3493,
      "path": "adapter_template.jl",
-     "sha256": "c16856bb643031a51f119502b1381918b80a217a741675a023dbbe22f4069608"
+     "sha256": "2e4f8b1065193d92dde8c9221e0b18b6ce8273a9261ecbbd7b24263a2f876e4a"
     },
     {
      "bytes": 3290,
@@ -1730,9 +1730,9 @@
    ],
    "folder": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534",
    "function": "Trixi.PairedExplicitRK2",
-   "inputs_manifest_sha256": "917142f71746bd6281dd1e556069e1a2290cf13d156fb30db41241ff68e340dc",
+   "inputs_manifest_sha256": "f65d0079f8e4e8257cb96739a60587a781d12d479be00b098f421d59cff10364",
    "member_txt": "benchmark/claims_r7/g1_member/claim_0/MEMBER.txt",
-   "member_txt_sha256": "3c40730bacb054b1a1b3e08aa4f09622021071319cf41febbedef9b9aa4addd6",
+   "member_txt_sha256": "ad14079c528c9124fa5a0b2bb65dd749f3e06fcdbf1d336d1e5e6dc0d7dbdd9c",
    "repo": "trixi-framework/Trixi.jl",
    "save_as": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534/adapter_r6.json",
    "scheme": "PairedExplicitRK2"
@@ -1741,9 +1741,9 @@
    "claim": "trixi-framework/Trixi.jl#1",
    "files": [
     {
-     "bytes": 9598,
+     "bytes": 10150,
      "path": "CONTRACT.md",
-     "sha256": "31d7949d18795b0b036f2bc9d02f699baf7de1ae4b479ef6663d634cfeffee6d"
+     "sha256": "35ea6b99040e8b53e42eb5c24b1b321bc3592344dd291c9828e0392ee66ab3b1"
     },
     {
      "bytes": 23,
@@ -1751,9 +1751,9 @@
      "sha256": "e7e5b732e7d699095eaf028452906656d24c56fe6711140ee87c69b9d7f05827"
     },
     {
-     "bytes": 57476,
+     "bytes": 57477,
      "path": "MANIFEST.json",
-     "sha256": "b29badc7248b66c2bb1d608856964008c2d3581311505d75fae2889d14a46be3"
+     "sha256": "313d8ae89e778bea0ec19ac17be1e923cb97802226fc240d58ae21a6f677f344"
     },
     {
      "bytes": 241,
@@ -1766,9 +1766,9 @@
      "sha256": "17f74084d02cba950f0f995b0164995fbc7649be56ec58bfcdbfa53f477bf7e3"
     },
     {
-     "bytes": 3150,
+     "bytes": 3493,
      "path": "adapter_template.jl",
-     "sha256": "c16856bb643031a51f119502b1381918b80a217a741675a023dbbe22f4069608"
+     "sha256": "2e4f8b1065193d92dde8c9221e0b18b6ce8273a9261ecbbd7b24263a2f876e4a"
     },
     {
      "bytes": 3290,
@@ -3458,9 +3458,9 @@
    ],
    "folder": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e",
    "function": "Trixi.PairedExplicitRK3",
-   "inputs_manifest_sha256": "b29badc7248b66c2bb1d608856964008c2d3581311505d75fae2889d14a46be3",
+   "inputs_manifest_sha256": "313d8ae89e778bea0ec19ac17be1e923cb97802226fc240d58ae21a6f677f344",
    "member_txt": "benchmark/claims_r7/g1_member/claim_1/MEMBER.txt",
-   "member_txt_sha256": "6152a2572f491a52544c91ffeff850ab2ab1a1011c4f01fa0a789b8bd6a70ac4",
+   "member_txt_sha256": "8c905db6f61f543401ae11debae9bfaca47063f7fa94cfe787fee150af1fb1dc",
    "repo": "trixi-framework/Trixi.jl",
    "save_as": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e/adapter_r6.json",
    "scheme": "PairedExplicitRK3"

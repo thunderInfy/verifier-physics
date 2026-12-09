@@ -72,6 +72,31 @@ def test_addendum_rules():
         assert s in added, s
 
 
+def test_addendum_member_rule():
+    added = CONTRACT[len(CONTRACT_R6):]
+    rules = [b for b in added.split("\n- ")[1:]]
+    member = [r for r in rules if "`MEMBER`" in r]
+    assert len(member) == 1 and len(rules) == 4
+    r = " ".join(member[0].split())
+    for s in ("binds the member it constructed to the module-level name `MEMBER`",
+              "`const MEMBER = <the constructor call>` at the top level", "integrates with that same object",
+              "constructs no other member", "how the probe applies item 3 of the round 7 writer entry"):
+        assert s in r, s
+    assert not set(r.lower().replace(":", " ").split()) & {"sha256", "hash", "hashes", "blas", "residual", "order"}
+
+
+def test_g1_julia_template_is_round6_plus_member_comment():
+    r6 = rb("benchmark/adapters_r6/templates/adapter_template.jl").decode().splitlines()
+    g1 = rb("benchmark/claims_r7/g1_writers/templates/adapter_template.jl").decode().splitlines()
+    i = next(n for n, (a, b) in enumerate(zip(r6, g1)) if a != b)
+    k = len(g1) - len(r6)
+    assert g1[:i] == r6[:i] and g1[i + k:] == r6[i:]
+    added = g1[i:i + k]
+    assert all(ln.startswith("#") or ln == "" for ln in added)
+    assert "# const MEMBER = <the constructor call>" in added
+    assert MI.TEMPLATE_JL.read_bytes() == rb("benchmark/claims_r7/g1_writers/templates/adapter_template.jl")
+
+
 # ------------------------------------------------------------------ brief
 
 def test_brief_is_round6_brief_plus_one_bullet():
@@ -83,6 +108,7 @@ def test_brief_is_round6_brief_plus_one_bullet():
     added = "\n".join(g1[i:i + k])
     assert added.startswith("- `MEMBER.txt` and `docs/src/time_integration.md` (round 7 addendum)")
     assert "CONTRACT_G1_R7.md" in added and "Member channel" in added
+    assert "`const MEMBER = ...`" in added and "integrate\n  with that same object" in added
     assert not set(added.lower().split()) & {"order", "expected", "residual", "verified", "exact"}
 
 
@@ -111,7 +137,7 @@ def nonrepo_files(k):
     return {"CONTRACT.md": rb("benchmark/claims_r7/CONTRACT_G1_R7.md"),
             "FUNCTION.txt": kk["function"].encode(), "SCHEME.txt": kk["scheme"].encode(),
             "MEMBER.txt": MI.member_extract(rb(kk["member_txt"]).decode()),
-            "adapter_template.jl": rb("benchmark/adapters_r6/templates/adapter_template.jl"),
+            "adapter_template.jl": rb("benchmark/claims_r7/g1_writers/templates/adapter_template.jl"),
             "adapter_template.py": rb("benchmark/adapters_r6/templates/adapter_template.py"),
             "pack_output.py": rb("benchmark/adapters_r5/pack_output.py")}
 
@@ -163,6 +189,32 @@ def test_built_folders_match_record_and_are_blind():
         files = MI.folder_files(MI.DEFAULT_OUT / k["folder"])
         assert [{"path": p, "sha256": sha(b), "bytes": len(b)} for p, b in files.items()] == k["files"]
         assert MI.blindness_hits(files, markers) == []
+
+
+def test_from_built_checks_every_file_against_record(tmp_path):
+    k = MI.keys()[0]
+    arch = MI.mk().archives()[k["repo"]]
+    rec = next(r for r in INPUTS["keys"] if r["folder"] == k["folder"])
+    d = tmp_path / k["folder"]
+    (d / "src").mkdir(parents=True)
+    (d / "MANIFEST.json").write_text(json.dumps({"record_commit": arch["commit"], "tree_sha256": arch["tree_sha256"]}))
+    with pytest.raises(SystemExit, match="differ from inputs.json"):
+        MI.from_built(tmp_path, k, arch)                     # no src files: refused
+    (d / "MANIFEST.json").write_text(json.dumps({"record_commit": "0" * 40, "tree_sha256": arch["tree_sha256"]}))
+    with pytest.raises(SystemExit, match="commit/tree differ"):
+        MI.from_built(tmp_path, k, arch)
+    assert any(f["path"].startswith("src/") for f in rec["files"])
+
+
+@pytest.mark.skipif(not os.path.isdir(MI.DEFAULT_OUT), reason="inputs not built here (needs a Trixi.jl clone)")
+def test_from_built_on_built_folders_gives_recorded_src():
+    for k in MI.keys():
+        arch = MI.mk().archives()[k["repo"]]
+        h, files, docs = MI.from_built(MI.DEFAULT_OUT, k, arch)
+        rec = next(r for r in INPUTS["keys"] if r["folder"] == k["folder"])
+        want = {f["path"][4:]: f["sha256"] for f in rec["files"] if f["path"].startswith("src/")}
+        assert h == arch["tree_sha256"] and {p: sha(b) for p, b in files.items()} == want
+        assert f"sha256 {sha(docs)}" in rb(k["member_txt"]).decode()
 
 
 # ------------------------------------------------------------------ spawn script

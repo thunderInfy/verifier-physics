@@ -131,3 +131,8 @@ For a key whose input folder holds MEMBER.txt:
 - The adapter must construct the member from the docs constructor call that MEMBER.txt names.
 - The adapter must not hard-code coefficients, must not read hashes from MEMBER.txt, and must not call
   `check_member` itself: the probe does that.
+- The adapter binds the member it constructed to the module-level name `MEMBER`: in `adapter.jl`,
+  `const MEMBER = <the constructor call>` at the top level of the file, so it is assigned before the first call of
+  `step`; every call of `step` integrates with that same object and constructs no other member. (The member object is
+  immutable, so keeping it between calls carries no state.) This rule is how the probe applies item 3 of the round 7
+  writer entry: the probe reads `MEMBER` from the loaded adapter and checks that the steps run with it.

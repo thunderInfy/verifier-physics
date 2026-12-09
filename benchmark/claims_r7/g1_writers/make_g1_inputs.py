@@ -6,6 +6,9 @@ trixi-framework/Trixi.jl #0 and #1, the record of what each gets (inputs.json), 
     uv run python benchmark/claims_r7/g1_writers/make_g1_inputs.py build --clones CLONES [--out /tmp/r7_g1_inputs]
         builds every folder in a temporary directory next to OUT, checks each file's sha256 against inputs.json and
         the blindness markers, then renames it to OUT (atomic; refuses an existing OUT)
+    ... record|build --from-built OLD [--out NEW]
+        the same, with src/ and the docs file taken from OLD (an earlier `build` output) instead of a clone: refused
+        unless they are byte for byte the files inputs.json records (from_built). OUT must differ from OLD.
     uv run python benchmark/claims_r7/g1_writers/make_g1_inputs.py spawn-script
         writes benchmark/claims_r7/g1_writers/spawn_g1_writers.sh
 
@@ -19,9 +22,11 @@ per key); DIAG_RESOLUTION_R7.md G1, "Cost": "two writer sessions, two smokes".
 
 One folder per key, named as the round 6 key folder (MANIFEST_R6_RUN.json). It holds exactly what a round 6 writer
 got for a key (benchmark/adapters_r6/queue_r6.py write_inputs: src/, the round 6 template(s), CONTRACT.md,
-pack_output.py, FUNCTION.txt, SCHEME.txt, MANIFEST.json), with two changes:
+pack_output.py, FUNCTION.txt, SCHEME.txt, MANIFEST.json), with these changes:
   CONTRACT.md                    benchmark/claims_r7/CONTRACT_G1_R7.md (the round 6 contract plus the member channel
                                  section) instead of CONTRACT_R6.md
+  adapter_template.jl            g1_writers/templates/adapter_template.jl: the round 6 template plus one comment block
+                                 ("Member channel": bind the member to `const MEMBER = ...`)
   MEMBER.txt                     only the "docs lines:" and "constructor call:" lines of the key's
                                  g1_member/claim_<n>/MEMBER.txt, verbatim (no hashes, no values, no claim id, no
                                  reproduction lines, no environment)
@@ -50,6 +55,8 @@ A5 = ROOT / "benchmark/adapters_r5"
 A6 = ROOT / "benchmark/adapters_r6"
 CONTRACT = R7 / "CONTRACT_G1_R7.md"
 BRIEF = HERE / "ADAPTER_WRITER_BRIEF_G1_R7.md"
+# the round 6 Julia template plus one comment block, "Member channel" (CONTRACT_G1_R7.md: `const MEMBER = ...`)
+TEMPLATE_JL = HERE / "templates" / "adapter_template.jl"
 INPUTS = HERE / "inputs.json"
 SPAWN = HERE / "spawn_g1_writers.sh"
 MANIFEST_R6_RUN = ROOT / "benchmark/claims_r6/MANIFEST_R6_RUN.json"
@@ -89,7 +96,7 @@ def mk():
     """make_adapter_inputs.py as its own module instance with the round 6 templates and the G1 contract (the round 5
     and round 6 instances are not touched)."""
     MK = _load("make_adapter_inputs_for_r7_g1", A5 / "make_adapter_inputs.py")
-    MK.TEMPLATES = {"python": A6 / "templates/adapter_template.py", "julia": A6 / "templates/adapter_template.jl"}
+    MK.TEMPLATES = {"python": A6 / "templates/adapter_template.py", "julia": TEMPLATE_JL}
     MK.CONTRACT_MD = CONTRACT
     MK.SCHEMA = SCHEMA
     return MK
@@ -160,19 +167,43 @@ def docs_at_commit(clones: str, commit: str) -> bytes:
     return subprocess.run(["git", "-C", git, "show", f"{commit}:{DOCS_REL}"], capture_output=True, check=True).stdout
 
 
-def write_key(out: Path, k: dict, clones: str, src_cache: dict) -> dict:
+def from_built(built: Path, k: dict, arch: dict) -> tuple[str, dict, bytes]:
+    """src/ and the docs file of a key from an earlier build of this script (a folder of `build`), for a machine with
+    no clone. Refused unless that folder's MANIFEST.json names the record commit and tree sha256 of
+    population_archives.json, and its src/ files and docs file are exactly the ones inputs.json records for the key
+    (same paths, same sha256): the earlier build read them from a clone (read_subtree, tree sha256 checked), and
+    these bytes are those. -> (tree sha256, {path under src/: bytes}, docs bytes)."""
+    d = Path(built) / k["folder"]
+    man = json.loads((d / "MANIFEST.json").read_text())
+    if (man.get("record_commit"), man.get("tree_sha256")) != (arch["commit"], arch["tree_sha256"]):
+        raise SystemExit(f"{d}: MANIFEST.json commit/tree differ from population_archives.json: refused")
+    rec = next((r for r in json.loads(INPUTS.read_text())["keys"] if r["folder"] == k["folder"]), None)
+    if rec is None:
+        raise SystemExit(f"{k['folder']}: not in inputs.json: refused")
+    want = {f["path"]: f["sha256"] for f in rec["files"] if f["path"].startswith("src/") or f["path"] == DOCS_REL}
+    got = {p: b for p, b in folder_files(d).items() if p.startswith("src/") or p == DOCS_REL}
+    if {p: sha(b) for p, b in got.items()} != want:
+        raise SystemExit(f"{d}: src/ or {DOCS_REL} differ from inputs.json: refused")
+    return arch["tree_sha256"], {p[len("src/"):]: b for p, b in got.items() if p.startswith("src/")}, got[DOCS_REL]
+
+
+def write_key(out: Path, k: dict, clones: str | None, src_cache: dict, built: Path | None = None) -> dict:
     """One folder, written as queue_r6.write_inputs writes a round 6 folder, plus MEMBER.txt and the docs file; the
-    MANIFEST.json is rewritten last with them listed."""
+    MANIFEST.json is rewritten last with them listed. Sources: the clone (clones), or an earlier build (built,
+    `from_built`)."""
     MK = mk()
     arch = MK.archives()[k["repo"]]
-    if k["repo"] not in src_cache:
-        h, files, _ = MK.read_subtree(os.path.join(clones, MK.repo_dir(k["repo"])), arch["commit"])
-        if h != arch["tree_sha256"]:
-            raise SystemExit(f"{k['repo']}: tree sha256 {h} != population_archives.json: refused")
-        src_cache[k["repo"]] = (h, files)
-    h, files = src_cache[k["repo"]]
+    if built is not None:
+        h, files, docs = from_built(built, k, arch)
+    else:
+        if k["repo"] not in src_cache:
+            h, files, _ = MK.read_subtree(os.path.join(clones, MK.repo_dir(k["repo"])), arch["commit"])
+            if h != arch["tree_sha256"]:
+                raise SystemExit(f"{k['repo']}: tree sha256 {h} != population_archives.json: refused")
+            src_cache[k["repo"]] = (h, files)
+        h, files = src_cache[k["repo"]]
+        docs = docs_at_commit(clones, arch["commit"])
     member_text = (ROOT / k["member_txt"]).read_text()
-    docs = docs_at_commit(clones, arch["commit"])
     want_docs = re.search(r"sha256 ([0-9a-f]{64})", member_field(member_text, "docs file")).group(1)
     if sha(docs) != want_docs:
         raise SystemExit(f"{DOCS_REL} at {arch['commit']}: sha256 {sha(docs)} != MEMBER.txt {want_docs}")
@@ -201,12 +232,12 @@ def folder_files(d: Path) -> dict:
     return dict(sorted(out.items(), key=lambda kv: kv[0].encode("utf-8", "surrogateescape")))
 
 
-def build_tree(clones: str, root: Path) -> dict:
+def build_tree(clones: str | None, root: Path, built: Path | None = None) -> dict:
     """Every key's folder under root (root must not exist). -> {folder: {path: bytes}}; refuses on a blindness hit."""
     cache: dict = {}
     out = {}
     for k in keys():
-        write_key(root / k["folder"], k, clones, cache)
+        write_key(root / k["folder"], k, clones, cache, built)
         files = folder_files(root / k["folder"])
         hits = blindness_hits(files)
         if hits:
@@ -242,14 +273,14 @@ def dumps(doc) -> str:
     return json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
 
 
-def record(clones: str) -> dict:
+def record(clones: str | None, built: Path | None = None) -> dict:
     with tempfile.TemporaryDirectory(prefix="r7_g1_record_") as t:
-        doc = record_of(build_tree(clones, Path(t) / "inputs"))
+        doc = record_of(build_tree(clones, Path(t) / "inputs", built))
     INPUTS.write_text(dumps(doc))
     return doc
 
 
-def build(clones: str, out: Path = DEFAULT_OUT) -> Path:
+def build(clones: str | None, out: Path = DEFAULT_OUT, built: Path | None = None) -> Path:
     """Atomic: build in a temporary directory beside out, check against inputs.json, then rename to out."""
     out = Path(out).absolute()
     if out.exists():
@@ -258,7 +289,7 @@ def build(clones: str, out: Path = DEFAULT_OUT) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix=f".{out.name}.tmp-", dir=out.parent))
     try:
-        tree = build_tree(clones, tmp / "inputs")
+        tree = build_tree(clones, tmp / "inputs", built)
         got = record_of(tree)
         if got["keys"] != rec["keys"] or got["contract"] != rec["contract"] or got["brief"] != rec["brief"]:
             raise SystemExit("the built folders differ from inputs.json: refused (run `record` if a change is meant)")
@@ -296,17 +327,20 @@ def spawn_script(rec: dict | None = None, root: Path = DEFAULT_OUT) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    r = sub.add_parser("record")
-    r.add_argument("--clones", required=True)
-    b = sub.add_parser("build")
-    b.add_argument("--clones", required=True)
-    b.add_argument("--out", default=str(DEFAULT_OUT))
+    for name in ("record", "build"):
+        x = sub.add_parser(name)
+        src = x.add_mutually_exclusive_group(required=True)
+        src.add_argument("--clones")
+        src.add_argument("--from-built", help="an earlier build's folder root (see from_built)")
+        if name == "build":
+            x.add_argument("--out", default=str(DEFAULT_OUT))
     sub.add_parser("spawn-script")
     a = ap.parse_args(argv)
+    built = Path(a.from_built) if getattr(a, "from_built", None) else None
     if a.cmd == "record":
-        record(a.clones)
+        record(a.clones, built)
     elif a.cmd == "build":
-        print(build(a.clones, Path(a.out)))
+        print(build(a.clones, Path(a.out), built))
     else:
         SPAWN.write_text(spawn_script())
         os.chmod(SPAWN, 0o755)

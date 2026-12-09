@@ -23,7 +23,9 @@ contains `FUNCTION.txt` (Glob `**/FUNCTION.txt` finds it). It has:
 - `MANIFEST.json`: hashes of the inputs (you need not read it).
 - `MEMBER.txt` and `docs/src/time_integration.md` (round 7 addendum): the docs lines and the constructor call that
   name the member, and the docs file at the same commit. `CONTRACT.md` here is `CONTRACT_G1_R7.md`, the round 6
-  contract plus one section, "Member channel", which says what the adapter may do with them. Read it.
+  contract plus one section, "Member channel", which says what the adapter may do with them. Read it. In short:
+  bind the member you construct to `const MEMBER = ...` at the top level of `adapter.jl`, and have `step` integrate
+  with that same object (the template's "Member channel" comment).
 
 There is nothing else: no tests, no earlier adapters, no claims, no network. Do not look outside `/work`.
 
