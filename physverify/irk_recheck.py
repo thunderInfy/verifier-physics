@@ -24,6 +24,12 @@ from .schemes.checks import REFUTED, UNKNOWN, VERIFIED
 
 PASS, FAIL = "PASS", "FAIL"
 
+# Stage-1 IMEX scope (benchmark/DESIGN_IMEX.md, claim kind 4; erratum entry
+# benchmark/prereg/20261209T102918Z-erratum-imex-s1-ladder.md): imex_order and imex_collapse certificates are
+# accepted for p <= 3 only. Our own copy, not imported from irk_imex (this re-check shares code with irk.py only);
+# tests/test_irk.py checks it equals irk_imex.IMEX_MAX_ORDER.
+IMEX_MAX_ORDER = 3
+
 
 class _Bad(Exception):
     pass
@@ -96,7 +102,8 @@ def _dot(F, u, w):
 
 
 def _order(F, cert, verd, kind):
-    A, b, p = _mat(F, cert["A"]), _vec(F, cert["b"]), cert["p"]
+    p = cert["p"]
+    A, b = _mat(F, cert["A"]), _vec(F, cert["b"])
     trees = _all_trees(p)
     listed = {lab: (g, _el(F, r)) for lab, g, r in cert["residuals"]}
     _need(set(listed) == set(trees), "the certificate's trees are not all rooted trees of order <= p")
@@ -391,8 +398,15 @@ def _cresiduals(F, tabs, p):
             for lab, t in _coloured(p).items()}
 
 
-def _imex(F, cert, verd, kind):
+def _imex_p(cert):
     p = cert["p"]
+    _need(isinstance(p, int) and not isinstance(p, bool) and 1 <= p <= IMEX_MAX_ORDER,
+          f"IMEX order {p!r} outside the stage-1 scope 1..{IMEX_MAX_ORDER}")
+    return p
+
+
+def _imex(F, cert, verd, kind):
+    p = _imex_p(cert)
     AE, AI = _mat(F, cert["A_E"]), _mat(F, cert["A_I"])
     _need(all(F.is_zero(AE[i][j]) for i in range(len(AE)) for j in range(i, len(AE))), "A_E not explicit")
     tabs = {"E": (AE, _vec(F, cert["b_E"])), "I": (AI, _vec(F, cert["b_I"]))}
@@ -415,7 +429,8 @@ def _imex(F, cert, verd, kind):
 
 
 def _collapse(F, cert, verd, kind):
-    A, b, p = _mat(F, cert["A"]), _vec(F, cert["b"]), cert["p"]
+    p = _imex_p(cert)
+    A, b = _mat(F, cert["A"]), _vec(F, cert["b"])
     col = _cresiduals(F, {"E": (A, b), "I": (A, b)}, p)
     plain_trees = _all_trees(p)
     memo = {}

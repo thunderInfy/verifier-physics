@@ -1,9 +1,9 @@
 """Run the IMEX stage-1 known-answer ladder (benchmark/prereg/20261209T084957Z-prereg-imex-s1-ladder.md) through
-physverify/irk.py and physverify/irk_imex.py, and write benchmark/imex_s1/results.json.
+physverify/irk.py and physverify/irk_imex.py.
 
-    uv run python benchmark/imex_s1/run_ladder.py            # run 1: writes results.json
     uv run python benchmark/imex_s1/run_ladder.py --run 2    # run 2: writes results_run2.json and RESULTS_run2.md
     uv run python benchmark/imex_s1/run_ladder.py --stdout   # prints the JSON, writes nothing (with --run too)
+    uv run python benchmark/imex_s1/run_ladder.py            # run 1: refused (a stored record, never rewritten)
 
 RUNS. Run 1 (the default) was the first, blind run: results.json, with RESULTS.md written by hand; both are kept as
 they were. Run 2 is a SECOND run after a fix, not a fresh blind test: after run 1's one miss (ARS443 IMEX order 4)
@@ -11,7 +11,8 @@ irk_imex.imex_order was capped at the stage-1 IMEX order 3 (the erratum entry RU
 ladder again from scratch in the same order, with the entry, the oracle and this transcription unchanged, and writes
 its own labelled files. The run label changes only the output files and the labelling fields, never a claim or a
 grade. Since the cap, the default (run 1) no longer reproduces run 1's ARS443 IMEX order 4 row (it now gives the
-expected UNKNOWN / LIMIT); tests/test_imex_s1_results.py pins run 1 to its stored files instead.
+expected UNKNOWN / LIMIT); tests/test_imex_s1_results.py pins run 1 to its stored files instead, and run(write=True,
+label=1) exits without writing, so the stored first-run record cannot be overwritten (run(write=False) still runs it).
 
 TRANSCRIPTION. Every table, constant, perturbation and expectation below is a string copied verbatim from the entry
 (the `quote` of each item); the tables are built by parsing those strings, so the transcription IS the quote, and
@@ -694,6 +695,9 @@ def all_claims():
 
 def run(write=True, label=1):
     spec = RUNS[label]
+    if write and label == 1:
+        raise SystemExit("run 1 is a stored record (results.json, RESULTS.md) and is never rewritten; "
+                         "use --run 2 or --stdout")
     tables = {n: build(n) for n in TABLES}
     out = {"entry": ENTRY, "groups": [], "rows": []}
     if label != 1:

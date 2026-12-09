@@ -439,6 +439,27 @@ def test_imex_order_capped_at_stage1_scope():
     assert irk_imex.A038055[5] == 214 and len(irk_imex.coloured_trees(5)) == sum(irk_imex.A038055.values())
 
 
+def test_recheck_enforces_imex_cap(monkeypatch):
+    """The re-check refuses an imex_order / imex_collapse certificate with p above the stage-1 scope by itself, so
+    the cap does not rest on irk_imex's API alone. Its constant is its own copy and agrees with irk_imex's."""
+    assert irk_recheck.IMEX_MAX_ORDER == irk_imex.IMEX_MAX_ORDER == 3
+    A, b = EXPLICIT["dp5"]
+    with monkeypatch.context() as m:        # forge well-formed p = 4 certificates: lift both caps for the build
+        m.setattr(irk_imex, "IMEX_MAX_ORDER", 5)
+        m.setattr(irk_recheck, "IMEX_MAX_ORDER", 5)
+        forged = [irk_imex.imex_order(A, b, A, b, 4), irk_imex.imex_collapse(A, b, 4)]
+        for v in forged:
+            assert v["verdict"] == "VERIFIED" and v["certificate"]["p"] == 4, v
+            assert irk_recheck.recheck(v) == (True, "ok")     # correct apart from the scope
+    for v in forged:
+        ok, why = irk_recheck.recheck(v)
+        assert not ok and "outside the stage-1 scope 1..3" in why, why
+    v = keep(irk_imex.imex_order(A, b, A, b, 3))
+    assert irk_recheck.recheck(v) == (True, "ok")
+    for p in (0, True, "3", 3.0):
+        assert not irk_recheck.recheck(tamper(v, ["p"], p))[0]
+
+
 def test_imex_cap_does_not_reach_single_table_order():
     """irk.order keeps deciding orders 4 and 5 (MAX_ORDER = 5): VERIFIED on a table that has the order, REFUTED on
     one that does not."""

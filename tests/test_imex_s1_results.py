@@ -71,6 +71,17 @@ def test_first_run_files_are_the_stored_ones():
     assert [ln for ln in md.splitlines() if re.match(r"\| \d+ \|", ln)] == rl.table_rows(rec)
 
 
+def test_first_run_is_never_rewritten():
+    """run 1 is a stored record: run(write=True, label=1) (the default invocation) exits before writing anything."""
+    rl = _load()
+    with pytest.raises(SystemExit, match="run 1 is a stored record.*--run 2 or --stdout"):
+        rl.run()
+    with pytest.raises(SystemExit, match="run 1 is a stored record"):
+        rl.run(write=True, label=1)
+    for name, h in RUN1_SHA256.items():
+        assert hashlib.sha256((DIR / name).read_bytes()).hexdigest() == h, name
+
+
 def test_results_reproduce():
     """Run 1 rerun with today's checker: every row as recorded except the one the cap changed."""
     rl = _load()
