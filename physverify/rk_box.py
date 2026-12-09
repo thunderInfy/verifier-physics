@@ -9,8 +9,39 @@ meaningful up to that precision. We read it so (the team's decision of 2026-12-0
     (an integer such as "0", a fraction such as "1/6", a Fraction) is a point.
 
 The printed decimal is read exactly from its text (Fraction("0.4443...") is that decimal, never a binary float);
-a Python float as an entry is refused. Entries on or above the diagonal of A must be (printed as) zero and are
-taken as exact zeros: the kernel decides explicit methods only.
+a Python float as an entry is refused.
+
+IMPLICIT TABLES (2026-12-09, the decisions Q1-Q10 of the dated PREREG entry of that day for the implicit-table
+ladder, and its design note; order only here, stability is a later step). A printed zero ON OR ABOVE the
+diagonal of A ("0", "0.000", an exact 0) is an exact structural zero; any other entry there makes the table
+implicit and is read like every other entry (a box, or a point if written exactly). Below the diagonal and in b
+nothing changes: a printed "0.000" there is a box entry. An explicit table (every entry on or above the diagonal a
+printed zero) is read exactly as before this extension, and its certificates carry no new key. For an implicit
+table: c = A1 sums over all j (so does the given-c condition); the trees and condition polynomials are otherwise as
+for explicit tables; box variables are numbered row-major over ALL of A, then b (then c), which fixes the witness
+tie order and so points_tried; at most MAX_STAGES_IMPLICIT = 4 stages (a larger implicit table is refused, the
+reason naming that limit); fewer box entries than conditions with no exact witness is UNKNOWN with the reason
+"overdetermined: ..." (Q1). An implicit Shu-Osher input (a row listing a coefficient on its own stage) is refused.
+`order(..., extra="r_inf_zero")` adds det(A - 1 b^T) = 0, label "R(inf) = 0", as one more equation of the SAME
+system (the witness check, the Krawczyk rows, the box-wide refutation). Since det(A - 1 b^T) = det A R(inf), it
+means R(inf) = 0 only where det A != 0: at a witness det A is evaluated exactly, on route (ii) its enclosure over
+X x {fixed} must exclude 0; otherwise UNKNOWN, never a pass. Box-wide refutation (Q10 as registered): the
+verdict is REFUTED on that row only if the enclosures over the WHOLE printed box of BOTH z^s coefficients, of P
+(+-det(A - 1 b^T)) and of Q (+-det A), exclude 0 (each by the natural, then the mean-value form); then R(inf) =
+P_s / Q_s != 0 for every method in the box. Certificate keys: "stability_condition": "r_inf", "enclosure" (of
+det(A - 1 b^T)) with "interval_form", and "det_A" ([lo, hi] over the box) with "det_A_interval_form". If det A's
+enclosure holds 0 the row refutes nothing and the search goes on (the row stays in the system). An explicit table,
+or a form whose det A is the zero polynomial, is refused with this option (deg Q < s).
+Keys added to the certificate of an implicit table (or with extra), all numbers exact str(Fraction):
+  "implicit" (bool), "extra" (None or "r_inf_zero"), "assumptions": [{"entry": "A[i][j]", "printed": <text>,
+      "value": "0"}] for every printed zero on or above the diagonal (each taken as an exact structural zero);
+  route (i), method "exact witness": "witness" (every box entry, as before), "table_at_witness": {"A": s x s,
+      "b": s} the whole exact table there; with extra, "det_A": det A at the witness (nonzero);
+  route (ii), method "Krawczyk": "free" (the free set), "subbox" (X: per free entry [lo, hi]), "fixed" (every
+      other box entry and its value), as before, and "table_over_X": {"A": s x s of [lo, hi], "b": s of [lo, hi]},
+      every entry over X x {fixed} (exact entries and fixed box entries as [v, v]), so a later step can build the
+      interval A, b; with extra, "det_A": [lo, hi], its enclosure there (excludes 0). The same two keys appear when
+      no condition involves a box entry (X empty).
 
 THE CONDITIONS. For order p <= 5 the conditions are one per rooted tree t with |t| <= p (1, 2, 4, 8, 17 of them
 up to p = 1..5, counted in tests/test_rk_box.py): sum_i b_i Phi_i(t) = 1/gamma(t), with Phi_i(leaf) = 1 and
@@ -86,12 +117,14 @@ and, for an all-exact input, "VERIFIED: this tableau has order p" / "REFUTED: th
 (condition <tree> fails)". "The box" is the printed box defined above.
 
 LIMITS (policy limits of this module, not claims about any input; same spirit as physverify/limits.py): order at
-most MAX_ORDER, at most MAX_STAGES stages, MAX_FREE_SETS free sets, MAX_WITNESS_CANDIDATES candidates per entry
+most MAX_ORDER, at most MAX_STAGES stages (MAX_STAGES_IMPLICIT for an implicit table), MAX_FREE_SETS free sets,
+MAX_WITNESS_CANDIDATES candidates per entry
 and MAX_WITNESS_POINTS points for the exact witness, and MAX_SECONDS of wall time per verdict, past
 which the verdict is UNKNOWN('limit: ...'). Missing a witness only costs an answer: the Krawczyk step follows. A time limit makes the verdict depend on the machine in principle; the
 4- and 5-stage tableaux of the tests take well under it (timings in tests/test_rk_box.py).
 
-Not decided here: the SSP coefficient over a box (a later step); implicit methods.
+Not decided here: the SSP coefficient over a box (a later step); A- and L-stability of implicit tables (a later
+step, which reads the certificate keys above).
 """
 
 from __future__ import annotations
@@ -105,6 +138,9 @@ from .schemes.checks import REFUTED, UNKNOWN, VERIFIED
 ONE = Fraction(1)
 MAX_ORDER = 5            # order conditions are generated up to this order
 MAX_STAGES = 8           # stages of a tableau
+MAX_STAGES_IMPLICIT = 4  # stages of an implicit tableau (a nonzero entry on or above the diagonal of A)
+R_INF = "R(inf) = 0"     # label of the optional row det(A - 1 b^T) = 0 (order(..., extra="r_inf_zero"))
+EXTRAS = ("r_inf_zero",)
 MAX_FREE_SETS = 20       # free-set choices tried for the Krawczyk test
 MAX_WITNESS_CANDIDATES = 3   # per box entry: this many simplest rationals of its box (then the written decimal)
 MAX_WITNESS_POINTS = 512     # candidate points evaluated exactly by the exact-witness step
@@ -240,6 +276,20 @@ def _peval(P, x):
     return s
 
 
+def _pdet(M):
+    """The determinant of a square matrix of polynomials, expanded (Leibniz: a sum over permutations, a product
+    with a zero entry skipped; s <= MAX_STAGES_IMPLICIT here, so at most 24 terms)."""
+    from itertools import permutations
+    n, out = len(M), {}
+    for perm in permutations(range(n)):
+        inv = sum(perm[a] > perm[c] for a in range(n) for c in range(a + 1, n))
+        t = _pconst(-1 if inv % 2 else 1)
+        for i in range(n):
+            t = _pmul(t, M[i][perm[i]]) if t else t
+        out = _padd(out, t)
+    return out
+
+
 def _pevali(P, X):
     """Natural interval extension of the expanded polynomial over the box X (a list of intervals)."""
     lo = hi = Fraction(0)
@@ -307,14 +357,20 @@ class Problem:
     """Box variables (name, value, half-width), A and b as polynomials in them, and the conditions g = 0, each
     (label, g, required) with g = expression - required."""
 
-    def __init__(self, method: dict, p: int):
+    def __init__(self, method: dict, p: int, extra: str | None = None):
         if not isinstance(p, int) or isinstance(p, bool) or not 1 <= p <= MAX_ORDER:
             raise Unsupported(f"order {p!r}: this module decides orders 1..{MAX_ORDER}")
+        if extra is not None and extra not in EXTRAS:
+            raise Unsupported(f"extra {extra!r}: one of {EXTRAS} or None")
         self.p = p
         self.names: list[str] = []
         self.center: list[Fraction] = []
         self.half: list[Fraction] = []
         self.extra: list[tuple[str, dict, Fraction]] = []
+        self.implicit = False
+        self.assumptions: list[dict] = []
+        self.claim_extra = extra
+        self.detA = None
         if not isinstance(method, dict) or len(method) != 1 or next(iter(method)) not in ("butcher", "shu_osher"):
             raise Unsupported("method: {'butcher': {'A', 'b'[, 'c']}} or {'shu_osher': {'alpha', 'beta'}}")
         self.form = next(iter(method))
@@ -323,7 +379,25 @@ class Problem:
             self._butcher(body)
         else:
             self._shu_osher(body)
+        if extra == "r_inf_zero":
+            self._r_inf_row()
         self.conditions = self._tree_conditions() + self.extra
+
+    def _r_inf_row(self):
+        """det(A - 1 b^T) = 0 as one more condition (label R_INF), and det A (self.detA), both expanded by the
+        Leibniz formula. det(A - 1 b^T) = det A (1 - b^T A^-1 1) = det A R(inf), so the row says R(inf) = 0 only
+        where det A != 0: `verify` shows that at the witness (exactly) or over X x {fixed} (an enclosure), else
+        UNKNOWN. A table whose det A is 0 as a polynomial (every explicit table) is refused: deg Q < s."""
+        if self.form != "butcher" or not self.implicit:
+            raise Unsupported("R(inf) = 0 on an explicit table: det A = 0 (deg Q < s), so it is never L-stable; "
+                              "refused (an implicit Butcher table is needed)")
+        s = self.s
+        self.detA = _pdet(self.A)
+        if not self.detA:
+            raise Unsupported("R(inf) = 0: det A is 0 for every table of this form (structural zeros), so "
+                              "deg Q < s; refused")
+        M = [[_padd(self.A[i][j], {m: -v for m, v in self.b[j].items()}) for j in range(s)] for i in range(s)]
+        self.extra.append((R_INF, _pdet(M), Fraction(0)))
 
     def _poly(self, name, x):
         v, h = entry(x)
@@ -343,14 +417,21 @@ class Problem:
             raise Unsupported(f"{s} stages: this module decides 1..{MAX_STAGES}")
         if len(A) != s or any(not isinstance(r, list) or len(r) != s for r in A):
             raise Unsupported(f"A must be {s} x {s} for {s} weights b")
-        for i in range(s):
-            for j in range(i, s):
-                v, h = entry(A[i][j])
-                if v != 0:
-                    raise Unsupported(f"A[{i + 1}][{j + 1}] = {A[i][j]}: explicit methods only (zero on and above "
-                                      "the diagonal)")
+        # on and above the diagonal: a printed zero ("0", "0.000", an exact 0) is an exact structural zero; any
+        # other entry there makes the table implicit and is read like every other entry (a box or an exact value)
+        zero = [[j >= i and entry(A[i][j])[0] == 0 for j in range(s)] for i in range(s)]
+        self.implicit = any(j >= i and not zero[i][j] for i in range(s) for j in range(s))
+        if self.implicit and s > MAX_STAGES_IMPLICIT:
+            raise Unsupported(f"implicit table with {s} stages: this module decides implicit tables of at most "
+                              f"{MAX_STAGES_IMPLICIT} stages (the implicit stage limit MAX_STAGES_IMPLICIT = "
+                              f"{MAX_STAGES_IMPLICIT})")
+        if self.implicit:
+            self.assumptions = [{"entry": f"A[{i + 1}][{j + 1}]", "printed": str(A[i][j]), "value": "0"}
+                                for i in range(s) for j in range(i, s) if zero[i][j]]
         self.s = s
-        self.A = [[self._poly(f"A[{i + 1}][{j + 1}]", A[i][j]) if j < i else {} for j in range(s)] for i in range(s)]
+        # box variables in row-major order over all of A (j >= i included), then b: this fixes the witness order
+        self.A = [[{} if zero[i][j] else self._poly(f"A[{i + 1}][{j + 1}]", A[i][j]) for j in range(s)]
+                  for i in range(s)]
         self.b = [self._poly(f"b[{i + 1}]", b[i]) for i in range(s)]
         if c is not None:
             if not isinstance(c, list) or len(c) != s:
@@ -358,7 +439,7 @@ class Problem:
             for i in range(s):
                 ci = self._poly(f"c[{i + 1}]", c[i])
                 g = ci
-                for j in range(i):
+                for j in range(s):
                     g = _padd(g, {m: -v for m, v in self.A[i][j].items()})
                 self.extra.append((f"c[{i + 1}] = sum_j A[{i + 1}][j]", g, Fraction(0)))
 
@@ -369,6 +450,11 @@ class Problem:
         s = len(al)
         if not 1 <= s <= MAX_STAGES:
             raise Unsupported(f"{s} stages: this module decides 1..{MAX_STAGES}")
+        rows = [r for i in range(s) for r in (al[i], be[i] if i < len(be) else [])]
+        if any(isinstance(r, list) and len(r) == i + 2 for i in range(s) for r in rows[2 * i:2 * i + 2]):
+            raise Unsupported("implicit Shu-Osher input (a row lists a coefficient on its own stage): refused; this "
+                              "module reads Shu-Osher forms of explicit methods only (give an implicit table in "
+                              "Butcher form)")
         if len(be) != s or any(not isinstance(al[i], list) or not isinstance(be[i], list) or len(al[i]) != i + 1
                                or len(be[i]) != i + 1 for i in range(s)):
             raise Unsupported("Shu-Osher arrays: row i (i = 1..s) must list the coefficients of u_0..u_{i-1}")
@@ -418,7 +504,7 @@ class Problem:
         key = (i, id(w))
         if key not in self._rowcache:
             acc: dict = {}
-            for j in range(i):
+            for j in range(self.s):
                 acc = _padd(acc, _pmul(self.A[i][j], w[j]))
             self._rowcache[key] = (acc, w)
         return self._rowcache[key][0]
@@ -559,6 +645,7 @@ class _Search:
         self.box = prob.box()
         self.grad: dict = {}
         self.witness_stats = None
+        self.more = prob.implicit or prob.claim_extra is not None   # certificates carry the implicit keys
 
     def tick(self, what):
         if time.monotonic() > self.deadline:
@@ -570,23 +657,38 @@ class _Search:
         return self.grad[(k, i)]
 
     # REFUTED
+    def enclose(self, g, deriv):
+        """(enclosure of g over the whole box, form): the natural extension, then, if that holds 0, the mean-value
+        form at the printed values; deriv(i) is dg/dx_i."""
+        enc = _pevali(g, self.box)
+        if enc[0] <= 0 <= enc[1] and self.box:
+            v = _peval(g, self.P.center)
+            mv = (v, v)
+            for i in _pvars(g):
+                mv = _iadd(mv, _imul(_pevali(deriv(i), self.box), (-self.P.half[i], self.P.half[i])))
+            return mv, "mean_value"
+        return enc, "natural"
+
     def refute(self):
-        n = len(self.box)
-        mid = self.P.center
         for k, (label, g, req) in enumerate(self.P.conditions):
             self.tick("refutation")
-            enc = _pevali(g, self.box)
-            form = "natural"
-            if enc[0] <= 0 <= enc[1] and n:
-                v = _peval(g, mid)
-                mv = (v, v)
-                for i in _pvars(g):
-                    d = _pevali(self.dg(k, i), self.box)
-                    mv = _iadd(mv, _imul(d, (-self.P.half[i], self.P.half[i])))
-                enc, form = mv, "mean_value"
-            if not enc[0] <= 0 <= enc[1]:
-                return {"condition": label, "required": str(req),
-                        "enclosure": _ivstr((enc[0] + req, enc[1] + req)), "interval_form": form}
+            enc, form = self.enclose(g, lambda i, k=k: self.dg(k, i))
+            if enc[0] <= 0 <= enc[1]:
+                continue
+            out = {"condition": label, "required": str(req),
+                   "enclosure": _ivstr((enc[0] + req, enc[1] + req)), "interval_form": form}
+            if label == R_INF:
+                # Q10 as registered: the z^s coefficients of P (+-det(A - 1 b^T), the row) AND of Q (+-det A)
+                # must both exclude 0 over the whole box; then R(inf) = P_s / Q_s != 0 for every method in it.
+                # The z^s coefficient of Q = det(I - zA) is (-1)^s det A and that of P = det(I - zA + z 1 b^T)
+                # is (-1)^s det(A - 1 b^T), so this test is Q10 as registered, not a new rule.
+                # With det A's enclosure holding 0 the row is not used for a refutation (verify decides).
+                denc, dform = self.enclose(self.P.detA, lambda i: _pderiv(self.P.detA, i))
+                if denc[0] <= 0 <= denc[1]:
+                    continue
+                out.update(det_A=_ivstr(denc), det_A_interval_form=dform,
+                           stability_condition="r_inf")      # box-wide: no method in the box has R(inf) = 0
+            return out
         return None
 
     # VERIFIED
@@ -746,12 +848,30 @@ class _Search:
         inside = all(X[a][0] < image[a][0] and image[a][1] < X[a][1] for a in range(m))
         if not inside:
             return None, "the Krawczyk image is not strictly inside the sub-box"
+        det = None
+        if P.claim_extra:
+            det = _pevali(P.detA, Xfull)
+            if det[0] <= 0 <= det[1]:
+                return None, "det A is not shown != 0 over X x {fixed} (its enclosure contains 0)"
         fixed = {P.names[i]: _fstr(x[i]) for i in range(len(x)) if i not in F}
-        return {"conditions": [P.conditions[k][0] for k in rows], "free": [P.names[i] for i in F],
+        cert = {"conditions": [P.conditions[k][0] for k in rows], "free": [P.names[i] for i in F],
                 "fixed": fixed, "center": {P.names[i]: _fstr(x[i]) for i in F},
                 "subbox": {P.names[i]: _ivstr(iv) for i, iv in zip(F, X)},
                 "Y": [[_fstr(v) for v in row] for row in Y],
-                "image": {P.names[i]: _ivstr(iv) for i, iv in zip(F, image)}}, None
+                "image": {P.names[i]: _ivstr(iv) for i, iv in zip(F, image)}}
+        if self.more:
+            cert.update(self.over(Xfull, det))
+        return cert, None
+
+    def over(self, Xfull, det):
+        """The keys of an implicit (or R(inf)) route-(ii) certificate: every entry of A and b as an interval over
+        X x {fixed} (exact entries and fixed box entries as points), and the enclosure of det A there."""
+        P = self.P
+        out = {"table_over_X": {"A": [[_ivstr(_pevali(a, Xfull)) for a in row] for row in P.A],
+                                "b": [_ivstr(_pevali(v, Xfull)) for v in P.b]}}
+        if det is not None:
+            out["det_A"] = _ivstr(det)
+        return out
 
     def witness(self):
         """An exact point of the box where every condition is 0, or None; sets self.witness_stats."""
@@ -780,26 +900,46 @@ class _Search:
             if _pvars(g):
                 rows.append(k)
             elif g:
-                return None, f"condition {label} fails exactly"   # not reached: refute() catches it
+                # refute() catches it, except the R(inf) row where det A = 0 too (Q10 needs both nonzero)
+                return None, f"condition {label} fails exactly"
             else:
                 exact_ok.append(label)
         if not rows:
-            return {"conditions": [], "free": [], "fixed": {P.names[i]: _fstr(P.center[i])
+            cert = {"conditions": [], "free": [], "fixed": {P.names[i]: _fstr(P.center[i])
                                                             for i in range(len(P.names))},
-                    "center": {}, "subbox": {}, "Y": [], "image": {}, "exact": exact_ok}, None
+                    "center": {}, "subbox": {}, "Y": [], "image": {}, "exact": exact_ok}
+            if self.more:
+                pt = [(v, v) for v in P.center]
+                det = _pevali(P.detA, pt) if P.claim_extra else None
+                if det is not None and det[0] == 0:
+                    return None, "det A = 0 at the box entries' printed values: R(inf) = 0 is not shown (deg Q < s)"
+                cert.update(self.over(pt, det))
+            return cert, None
         wnote = ""
         if witness:
             w = self.witness()
             if w is not None:
-                return {"method": "exact witness", "witness": {P.names[i]: _fstr(v) for i, v in enumerate(w)},
+                cert = {"method": "exact witness", "witness": {P.names[i]: _fstr(v) for i, v in enumerate(w)},
                         "conditions": [lab for lab, _, _ in P.conditions],
-                        "points_tried": self.witness_stats["points_tried"]}, None
+                        "points_tried": self.witness_stats["points_tried"]}
+                if self.more:
+                    cert["table_at_witness"] = {"A": [[_fstr(_peval(a, w)) for a in row] for row in P.A],
+                                                "b": [_fstr(_peval(v, w)) for v in P.b]}
+                if P.claim_extra:
+                    d = _peval(P.detA, w)
+                    if d == 0:
+                        return None, ("det A = 0 at the exact witness (found after "
+                                      f"{self.witness_stats['points_tried']} points): R(inf) = 0 is not shown there "
+                                      "(deg Q < s); never a pass")
+                    cert["det_A"] = _fstr(d)
+                return cert, None
             st = self.witness_stats
             wnote = (f"no exact witness among {st['points_tried']} candidate points"
                      + (f" (bound MAX_WITNESS_POINTS = {MAX_WITNESS_POINTS} reached)" if st["bound_hit"] else
                         " (all candidate points tried)") + "; ")
         if len(P.names) < len(rows):
-            return None, (wnote + f"fewer decimal entries ({len(P.names)}) than conditions that involve them "
+            return None, (wnote + ("overdetermined: " if self.more else "")
+                          + f"fewer decimal entries ({len(P.names)}) than conditions that involve them "
                           f"({len(rows)}): no square system to certify")
         x, why = self.newton_point(rows)
         if x is None:
@@ -849,9 +989,12 @@ def _widths(box: dict) -> str:
 
 
 def text(verdict: str, p: int, *, exact: bool, condition: str | None = None, reason: str | None = None,
-         certificate: dict | None = None) -> str:
+         certificate: dict | None = None, extra: str | None = None) -> str:
     """The printed sentence of a verdict, generated from it and its certificate (labels agreed 2026-12-02: a box
-    VERIFIED says 'a method in the box' and names its witness; a box REFUTED gives every entry's half-width)."""
+    VERIFIED says 'a method in the box' and names its witness; a box REFUTED gives every entry's half-width).
+    With extra="r_inf_zero" the claim reads "order p and R(inf) = 0"."""
+    if extra:
+        p = f"{p} and {R_INF}"
     if verdict == VERIFIED:
         if exact:
             return f"VERIFIED: this tableau has order {p}"
@@ -875,16 +1018,17 @@ def text(verdict: str, p: int, *, exact: bool, condition: str | None = None, rea
 
 
 def order(method: dict, p: int, *, free_sets: list | None = None, seconds: float | None = None,
-          witness: bool = True) -> dict:
+          witness: bool = True, extra: str | None = None) -> dict:
     """The verdict on "the printed tableau `method` has order p" (box semantics; see the module docstring).
     Returns {"verdict", "text", "certificate", "reason", "exact", "witness_search", "seconds"}. `free_sets`, if
     given, replaces the heuristic's list of free sets (each a list of entry names such as "A[2][1]", "b[3]",
     "alpha[2][0]"). `witness=False` skips the exact-witness step (tests use it to reach the Krawczyk step);
-    witness_search is None when the step did not run, else {points_tried, bound, bound_hit, found}."""
+    witness_search is None when the step did not run, else {points_tried, bound, bound_hit, found}.
+    `extra="r_inf_zero"` adds det(A - 1 b^T) = 0 (label R_INF) to the same system (module docstring, IMPLICIT)."""
     from . import rk_box_recheck
     t0 = time.monotonic()
     limit = MAX_SECONDS if seconds is None else seconds
-    prob = Problem(method, p)
+    prob = Problem(method, p, extra)
     exact = not prob.names
     out = {"exact": exact}
 
@@ -894,12 +1038,15 @@ def order(method: dict, p: int, *, free_sets: list | None = None, seconds: float
             if not ok:
                 verdict, reason, cert = UNKNOWN, f"certificate failed re-check: {why}", cert
         out.update(verdict=verdict, certificate=cert, reason=reason,
-                   text=text(verdict, p, exact=exact, condition=condition, reason=reason, certificate=cert),
+                   text=text(verdict, p, exact=exact, condition=condition, reason=reason, certificate=cert,
+                             extra=extra),
                    witness_search=search.witness_stats, seconds=time.monotonic() - t0)
         return out
 
     base = {"form": prob.form, "input": method[prob.form], "p": p,
             "box": {n: _ivstr(iv) for n, iv in zip(prob.names, prob.box())}}
+    if prob.implicit or extra is not None:
+        base.update(implicit=prob.implicit, extra=extra, assumptions=prob.assumptions)
     search = _Search(prob, t0 + limit)
     try:
         ref = search.refute()

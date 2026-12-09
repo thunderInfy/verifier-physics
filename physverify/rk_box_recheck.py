@@ -15,6 +15,15 @@ recomputed with the certificate's Y (any Y is valid) and must lie strictly insid
 VERIFIED by an exact witness (method "exact witness"): the witness names exactly the box entries, each value lies
 in its box (the exact entries keep their written values), and every condition we generate evaluates exactly to 0
 there (point evaluation with Fractions; nothing taken from the certificate but the witness).
+IMPLICIT TABLES (2026-12-09): a printed zero on or above the diagonal is a structural zero (never a box entry);
+any other entry there is read like the rest, and the conditions use the full A (c = A1 over all j). The
+certificate's "assumptions" must name exactly those printed zeros. With "extra": "r_inf_zero" the row
+det(A - 1 b^T) = 0 is one more condition, computed here by Laplace expansion in interval forward-mode arithmetic
+(the forward module expands it by the Leibniz formula), and det A (same route) must be nonzero at the witness or
+exclude 0 over X x {fixed}; "table_at_witness" / "table_over_X" and "det_A" must be what we recompute. A REFUTED
+on that row (Q10 as registered) also needs det A, by the same route, excluded from 0 over the whole box (natural
+or mean-value form) and meeting the certificate's "det_A"; det(A - 1 b^T) alone refutes nothing. A Shu-Osher
+row listing a coefficient on its own stage (an implicit Shu-Osher form) is not read: the re-check fails.
 """
 
 from __future__ import annotations
@@ -157,13 +166,13 @@ def _entries(cert):
     if form == "butcher":
         A, b, c = inp["A"], inp["b"], inp.get("c")
         s = len(b)
+        if len(A) != s or any(len(r) != s for r in A):
+            raise ValueError("A is not s x s")
         for i in range(s):
             for j in range(s):
                 v, h = _read(A[i][j])
-                if j >= i:
-                    if v != 0:
-                        raise ValueError("not explicit")
-                    continue
+                if j >= i and v == 0:
+                    continue          # a printed zero on or above the diagonal: an exact structural zero
                 out[f"A[{i + 1}][{j + 1}]"] = (v, h)
             out[f"b[{i + 1}]"] = _read(b[i])
             if c is not None:
@@ -171,6 +180,8 @@ def _entries(cert):
     elif form == "shu_osher":
         al, be = inp["alpha"], inp["beta"]
         s = len(al)
+        if len(be) != s or any(len(al[i]) != i + 1 or len(be[i]) != i + 1 for i in range(s)):
+            raise ValueError("Shu-Osher rows must list u_0..u_{i-1} only (an implicit Shu-Osher form is not read)")
         for i in range(s):
             for k in range(i + 1):
                 out[f"alpha[{i + 1}][{k}]"] = _read(al[i][k])
@@ -180,20 +191,60 @@ def _entries(cert):
     return out, s
 
 
+def _structure(cert):
+    """(implicit?, names of the printed zeros on or above the diagonal) of a Butcher input, read from its text."""
+    if cert["form"] != "butcher":
+        return False, []
+    A = cert["input"]["A"]
+    s = len(A)
+    zeros = [f"A[{i + 1}][{j + 1}]" for i in range(s) for j in range(i, s) if _read(A[i][j])[0] == 0]
+    return len(zeros) < s * (s + 1) // 2, zeros
+
+
+def _det(M):
+    """Determinant by Laplace expansion along the first row (None = a structural zero entry), in D arithmetic."""
+    n = len(M)
+    if n == 1:
+        return M[0][0] if M[0][0] is not None else D.c(0)
+    acc = D.c(0)
+    for j in range(n):
+        if M[0][j] is None:
+            continue
+        minor = [row[:j] + row[j + 1:] for row in M[1:]]
+        t = _mul(M[0][j], _det(minor))
+        acc = _add(acc, t if j % 2 == 0 else _neg(t))
+    return acc
+
+
+def _butcher_ab(cert, val):
+    """A (None where a printed zero on or above the diagonal stands) and b of a Butcher input under val."""
+    s = _entries(cert)[1]
+    A = [[val.get(f"A[{i + 1}][{j + 1}]") for j in range(s)] for i in range(s)]
+    for i in range(s):
+        for j in range(i):
+            if A[i][j] is None:
+                raise ValueError(f"A[{i + 1}][{j + 1}] missing")
+    return A, [val[f"b[{i + 1}]"] for i in range(s)]
+
+
 def _conditions(cert, val):
     """{label: D of (expression - required)} for the valuation val: name -> D."""
     form, s, p = cert["form"], _entries(cert)[1], cert["p"]
     zero, one = D.c(0), D.c(1)
     out = {}
     if form == "butcher":
-        A = [[val[f"A[{i + 1}][{j + 1}]"] if j < i else zero for j in range(s)] for i in range(s)]
-        b = [val[f"b[{i + 1}]"] for i in range(s)]
+        A, b = _butcher_ab(cert, val)
         if cert["input"].get("c") is not None:
             for i in range(s):
                 acc = val[f"c[{i + 1}]"]
-                for j in range(i):
-                    acc = _add(acc, _neg(A[i][j]))
+                for j in range(s):
+                    if A[i][j] is not None:
+                        acc = _add(acc, _neg(A[i][j]))
                 out[f"c[{i + 1}] = sum_j A[{i + 1}][j]"] = acc
+        if cert.get("extra") == "r_inf_zero":
+            # det(A - 1 b^T) by Laplace expansion (the forward module expands it by Leibniz)
+            out["R(inf) = 0"] = _det([[_add(A[i][j], _neg(b[j])) if A[i][j] is not None else _neg(b[j])
+                                       for j in range(s)] for i in range(s)])
     else:
         al = [[val[f"alpha[{i + 1}][{k}]"] for k in range(i + 1)] for i in range(s)]
         be = [[val[f"beta[{i + 1}][{k}]"] for k in range(i + 1)] for i in range(s)]
@@ -210,7 +261,7 @@ def _conditions(cert, val):
                 for l in range(k + 1, i):
                     acc = _add(acc, _mul(al[i - 1][l], K[(l, k)]))
                 K[(i, k)] = acc
-        A = [[K[(i, j)] if j < i else zero for j in range(s)] for i in range(s)]
+        A = [[K[(i, j)] if j < i else None for j in range(s)] for i in range(s)]
         b = [K[(s, j)] for j in range(s)]
 
     memo = {}
@@ -223,8 +274,9 @@ def _conditions(cert, val):
                 rows = []
                 for i in range(s):
                     acc = zero
-                    for j in range(i):
-                        acc = _add(acc, _mul(A[i][j], w[j]))
+                    for j in range(s):
+                        if A[i][j] is not None:
+                            acc = _add(acc, _mul(A[i][j], w[j]))
                     rows.append(acc)
                 vec = [_mul(vec[i], rows[i]) for i in range(s)]
             memo[t] = vec
@@ -259,6 +311,18 @@ def _recheck(cert):
     theirs = {n: (Fraction(a), Fraction(b)) for n, (a, b) in cert["box"].items()}
     if theirs != box:
         return False, "the certificate's box is not the printed box"
+    implicit, zeros = _structure(cert)
+    extra = cert.get("extra")
+    if extra not in (None, "r_inf_zero"):
+        return False, f"unknown extra {extra!r}"
+    if extra is not None and not implicit:
+        return False, "R(inf) = 0 on an explicit table (det A = 0)"
+    if implicit or extra is not None:
+        if cert.get("implicit") is not implicit:
+            return False, "the certificate's 'implicit' is not the input's"
+        named = [a["entry"] for a in cert["assumptions"]]
+        if sorted(named) != sorted(zeros) or any(Fraction(a["value"]) != 0 for a in cert["assumptions"]):
+            return False, "the assumptions are not the printed zeros on or above the diagonal"
     point = {n: D.c(v) for n, (v, h) in ent.items() if not h}
     over_box = dict(point)
     for n, (lo, hi) in box.items():
@@ -269,23 +333,25 @@ def _recheck(cert):
         if lab not in conds:
             return False, f"unknown condition {cert['condition']}"
         g = conds[lab]
+        if (cert.get("stability_condition") == "r_inf") != (lab == "R(inf) = 0"):
+            return False, "stability_condition r_inf must name exactly the R(inf) = 0 row"
         req = Fraction(cert["required"])
         elo, ehi = Fraction(cert["enclosure"][0]) - req, Fraction(cert["enclosure"][1]) - req
         if ehi < g.lo or elo > g.hi:
             return False, "the certificate's enclosure does not meet the re-computed one"
-        if g.lo > 0 or g.hi < 0:
-            return True, ""
         mid = dict(point)
         mid.update({n: D.c((lo + hi) / 2) for n, (lo, hi) in box.items()})
-        v = _conditions(cert, mid)[lab].lo
-        lo = hi = v
-        for n, (a, b) in g.d.items():
-            h = (box[n][1] - box[n][0]) / 2
-            w = _m((a, b), (-h, h))
-            lo, hi = lo + w[0], hi + w[1]
-        if lo > 0 or hi < 0:
-            return True, ""
-        return False, "the condition is not excluded over the box"
+        if not _excluded(g, lambda: _conditions(cert, mid)[lab].lo, box):
+            return False, "the condition is not excluded over the box"
+        if lab == "R(inf) = 0":
+            # Q10: the z^s coefficient of Q (+-det A, own Laplace expansion) must exclude 0 over the box too
+            d = _det(_butcher_ab(cert, over_box)[0])
+            c = cert["det_A"]
+            if Fraction(c[1]) < d.lo or Fraction(c[0]) > d.hi:
+                return False, "the certificate's det_A does not meet the re-computed one"
+            if not _excluded(d, lambda: _det(_butcher_ab(cert, mid)[0]).lo, box):
+                return False, "det A is not excluded from 0 over the box (Q10 needs both z^s coefficients != 0)"
+        return True, ""
     if cert["kind"] != "verified":
         return False, f"kind {cert['kind']!r}"
     if cert.get("method") == "exact witness":
@@ -310,6 +376,13 @@ def _recheck(cert):
             return False, f"condition {lab} is neither in the system nor exactly satisfied over the box"
     if set(labels) - set(whole):
         return False, "unknown conditions in the system"
+    onX = dict(point)
+    onX.update({n: D.c(v) for n, v in fixed.items()})
+    onX.update({n: D(X[n][0], X[n][1], {n: (Fraction(1), Fraction(1))}) for n in free})
+    if implicit or extra is not None:
+        ok, why = _implicit_keys(cert, onX, "table_over_X", extra)
+        if not ok:
+            return False, why
     if not free:
         return True, ""
     at = dict(point)
@@ -319,9 +392,6 @@ def _recheck(cert):
     f = [gx[l].lo for l in labels]
     if any(gx[l].lo != gx[l].hi for l in labels):
         return False, "point evaluation is not a point"
-    onX = dict(point)
-    onX.update({n: D.c(v) for n, v in fixed.items()})
-    onX.update({n: D(X[n][0], X[n][1], {n: (Fraction(1), Fraction(1))}) for n in free})
     gX = _conditions(cert, onX)
     zero = (Fraction(0), Fraction(0))
     J = [[gX[l].d.get(n, zero) for n in free] for l in labels]
@@ -345,6 +415,19 @@ def _recheck(cert):
     return True, ""
 
 
+def _excluded(g, at_mid, box):
+    """Does 0 lie outside g's natural (nested) enclosure over the box, or else outside the mean-value form
+    at_mid() + sum_n g'_n(box) [-h_n, h_n] at the box midpoints?"""
+    if g.lo > 0 or g.hi < 0:
+        return True
+    lo = hi = at_mid()
+    for n, (a, b) in g.d.items():
+        h = (box[n][1] - box[n][0]) / 2
+        w = _m((a, b), (-h, h))
+        lo, hi = lo + w[0], hi + w[1]
+    return lo > 0 or hi < 0
+
+
 def _recheck_witness(cert, point, box):
     """An exact witness: it names every box entry once, each value lies in that entry's box, and at the witness
     (with the exact entries at their written values) EVERY condition up to p, and every Shu-Osher row sum or c
@@ -360,4 +443,33 @@ def _recheck_witness(cert, point, box):
     for lab, g in _conditions(cert, at).items():
         if not (g.lo == 0 == g.hi):
             return False, f"condition {lab} does not hold exactly at the witness"
+    implicit, _zeros = _structure(cert)
+    if implicit or cert.get("extra") is not None:
+        return _implicit_keys(cert, at, "table_at_witness", cert.get("extra"))
+    return True, ""
+
+
+def _implicit_keys(cert, val, key, extra):
+    """The keys an implicit (or R(inf)) certificate adds, recomputed under val (the witness, or X x {fixed}):
+    every entry of A and b (a structural zero is 0) equals the certificate's, and with R(inf) = 0, det A (own
+    Laplace expansion) excludes 0 and meets the certificate's det_A."""
+    A, b = _butcher_ab(cert, val)
+    zero = D.c(0)
+    ours = [[x if x is not None else zero for x in row] for row in A] + [b]
+    theirs = [list(row) for row in cert[key]["A"]] + [list(cert[key]["b"])]
+    if len(theirs) != len(ours) or any(len(t) != len(o) for t, o in zip(theirs, ours)):
+        return False, f"{key} has the wrong shape"
+    for t_row, o_row in zip(theirs, ours):
+        for t, o in zip(t_row, o_row):
+            lo, hi = (Fraction(t), Fraction(t)) if key == "table_at_witness" else (Fraction(t[0]), Fraction(t[1]))
+            if (lo, hi) != (o.lo, o.hi):
+                return False, f"{key} is not the table under the certificate's values"
+    if extra == "r_inf_zero":
+        d = _det(A)
+        if d.lo <= 0 <= d.hi:
+            return False, "det A is not shown != 0 (R(inf) = 0 needs det A != 0)"
+        c = cert["det_A"]
+        lo, hi = (Fraction(c), Fraction(c)) if key == "table_at_witness" else (Fraction(c[0]), Fraction(c[1]))
+        if hi < d.lo or lo > d.hi:
+            return False, "the certificate's det_A does not meet the re-computed one"
     return True, ""

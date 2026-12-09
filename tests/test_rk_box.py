@@ -424,7 +424,7 @@ def test_a_binary_float_entry_is_refused():
     with pytest.raises(R.Unsupported):
         R.order(_set(GILL, ["b", 0], 1 / 6), 4)
     with pytest.raises(R.Unsupported):
-        R.order(_set(GILL, ["A", 0, 1], "0.5"), 4)       # above the diagonal: explicit only
+        R.order(_set(GILL, ["A", 0, 1], 0.5), 4)         # above the diagonal too (test_rk_box_implicit.py)
     with pytest.raises(R.Unsupported):
         R.order(GILL, 6)
 
