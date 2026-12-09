@@ -1,0 +1,22 @@
+Archived (size bytes, sha256 of the RUN file; 'worktree prefix removed': the copy has the absolute worktree path prefix of the run replaced by nothing, so its paths are repository-relative):
+  run.log	865	fdf71bd47ceebab9fa71de3967139545e4526e60b52e3e14ed0e8ae57359a7a5
+  state.json	14704	21d5945150e219ba9d7b8497f76ac0be6ec61aae677327c33deb641ce0122ec2
+  w/1f37b8084d016bbb/0/member_adapter.bin	144	61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e
+  w/1f37b8084d016bbb/0/member_g1.json	853	d1f2b7590993be2aad8b0bc75911edea7745dec89093b909a34978c1f8270bda
+  w/1f37b8084d016bbb/0/stderr.txt	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  w/1f37b8084d016bbb/0/trace.jsonl	6728	cc809264a394eb13103a9cb5318d1c0acc8e3ef99a2de6c1ad33f5d02bf5c8f2	worktree prefix removed
+  w/1f37b8084d016bbb/member/perk2_6.bin	144	61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e
+  w/1f37b8084d016bbb/member/perk2_6.member.txt	1223	5b00321f1efa39e597c475a043eac2d365a884d71c47eb4c8d0a79da51df877b
+  w/1f37b8084d016bbb/member/perk3_8.bin	168	a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b
+  w/1f37b8084d016bbb/member/perk3_8.member.txt	1394	4b68af6a92176d22495db44a83db7ae2d54354ec1a499a1f277f05caf8664b6d
+  w/1f37b8084d016bbb/member/stderr.txt	2731	1e0e594dd9a95ba204b5bf37fd1398ccd1ddd4526676843ce3507da1dfcd23ac
+  w/9d8cec05923874b8/0/member_adapter.bin	168	a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b
+  w/9d8cec05923874b8/0/member_g1.json	853	d51d31e32cc4639e013a734ff8b41b5a3edef23c238f1652a37bea8b840c2679
+  w/9d8cec05923874b8/0/stderr.txt	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  w/9d8cec05923874b8/0/trace.jsonl	8938	1e1f1321e14241cfea8e0be0d33c95987831e9f0ddc3aa921c19dd58c241ae27	worktree prefix removed
+  w/9d8cec05923874b8/member/perk2_6.bin	144	61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e
+  w/9d8cec05923874b8/member/perk2_6.member.txt	1223	5b00321f1efa39e597c475a043eac2d365a884d71c47eb4c8d0a79da51df877b
+  w/9d8cec05923874b8/member/perk3_8.bin	168	a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b
+  w/9d8cec05923874b8/member/perk3_8.member.txt	1394	4b68af6a92176d22495db44a83db7ae2d54354ec1a499a1f277f05caf8664b6d
+  w/9d8cec05923874b8/member/stderr.txt	2731	f5eb84cef416e29f9809a7886c42135f529475ef46ad183f6f4215a9b8ffb842
+Not archived: 0 files, by reason:

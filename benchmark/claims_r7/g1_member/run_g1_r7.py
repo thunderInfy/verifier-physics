@@ -55,6 +55,7 @@ R, MF = P.R, P.MF
 FREEZE = os.path.join(R7, "g1_writers", "FREEZE_G1_R7.json")
 ARCHIVE = os.path.join(HERE, "run_g1_r7")
 SCHEMA = "claims_r7/g1 run v1"
+WT_PREFIX = ROOT + os.sep            # the run's absolute paths into the worktree (the adapter file in the trace)
 NOT_ARCHIVED = (
     (lambda parts: "depot" in parts, "Julia depot written by the probe sandbox (compile caches)"),
     (lambda parts: ".config" in parts or ".mpl" in parts, "user config written by the probe sandbox"),
@@ -182,12 +183,18 @@ def archive(run_dir, dest=ARCHIVE):
             if why:
                 skipped.append(row + (why,))
                 continue
-            kept.append(row)
             q = os.path.join(dest, rel)
             os.makedirs(os.path.dirname(q), exist_ok=True)
-            shutil.copy2(p, q)
-    lines = ["Archived (size bytes, sha256 of the RUN file):"]
-    lines += [f"  {r}\t{s}\t{h}" for r, s, h in kept]
+            data = open(p, "rb").read()
+            if WT_PREFIX.encode() in data:
+                data = data.replace(WT_PREFIX.encode(), b"")
+                row += ("worktree prefix removed",)
+            with open(q, "wb") as fh:
+                fh.write(data)
+            kept.append(row)
+    lines = ["Archived (size bytes, sha256 of the RUN file; 'worktree prefix removed': the copy has the absolute "
+             "worktree path prefix of the run replaced by nothing, so its paths are repository-relative):"]
+    lines += ["  " + "\t".join(map(str, r)) for r in kept]
     lines += [f"Not archived: {len(skipped)} files, by reason:"]
     for w in dict.fromkeys(x[3] for x in skipped):
         rows = [x for x in skipped if x[3] == w]

@@ -1,0 +1,599 @@
+{
+ "keys": {
+  "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534": {
+   "config": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534",
+   "default_config": true,
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534",
+   "repo": "trixi-framework/Trixi.jl",
+   "result": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "3602879701896397/36028797018963968",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "6061980070580443/72057594037927936",
+      "8349538737005145/72057594037927936",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "4063679092918107/36028797018963968",
+      "0",
+      "6744960012771083/36028797018963968",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "2196043923040315/18014398509481984",
+      "0",
+      "0",
+      "5009715480752479/18014398509481984",
+      "0",
+      "0"
+     ],
+     [
+      "1604087193853825/18014398509481984",
+      "0",
+      "0",
+      "0",
+      "7403112060887167/18014398509481984",
+      "0"
+     ]
+    ],
+    "adapter": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534/adapter.jl",
+    "b": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "c": [
+     "0",
+     "3602879701896397/36028797018963968",
+     "3602879701896397/18014398509481984",
+     "5404319552844595/18014398509481984",
+     "3602879701896397/9007199254740992",
+     "1/2"
+    ],
+    "c_note": null,
+    "config": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534",
+    "flag": null,
+    "gamma": [
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "gamma_out": "1",
+    "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+    "layer2": {
+     "detail": "no pinned Julia layer-2 code (13.4 code is Python)",
+     "status": "not run"
+    },
+    "member": {
+     "fresh_sha256": "61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e",
+     "member_sha256": "61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e",
+     "status": "OK"
+    },
+    "member_channel": {
+     "adapter_member_num_stages": 6,
+     "adapter_member_sha256": "61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e",
+     "adapter_member_type": "Trixi.PairedExplicitRK2",
+     "member_sha256": "61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e",
+     "observed": [
+      {
+       "calls": 3,
+       "error": null,
+       "num_stages": 6,
+       "same_object": true,
+       "sha256": "61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e",
+       "site": "PERK_k1!",
+       "type": "Trixi.PairedExplicitRK2"
+      },
+      {
+       "calls": 3,
+       "error": null,
+       "num_stages": 6,
+       "same_object": true,
+       "sha256": "61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e",
+       "site": "PERK_k2!",
+       "type": "Trixi.PairedExplicitRK2"
+      },
+      {
+       "calls": 12,
+       "error": null,
+       "num_stages": 6,
+       "same_object": true,
+       "sha256": "61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e",
+       "site": "PERK_ki!",
+       "type": "Trixi.PairedExplicitRK2"
+      }
+     ],
+     "status": "OK",
+     "steps_observed": 3
+    },
+    "member_wording": "for the member with sha256 61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e",
+    "problems": [],
+    "rk_round2": {
+     "nonautonomous_exact_order": 2,
+     "nonautonomous_within_bound_order": 2,
+     "orders": {
+      "1": {
+       "autonomous": "VERIFIED",
+       "nonautonomous": "VERIFIED"
+      },
+      "2": {
+       "autonomous": "VERIFIED",
+       "nonautonomous": "VERIFIED"
+      },
+      "3": {
+       "autonomous": "COMPUTED-OUTSIDE-BOUND",
+       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+      },
+      "4": {
+       "autonomous": "COMPUTED-OUTSIDE-BOUND",
+       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+      }
+     },
+     "stage_times": [
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT"
+     ],
+     "table_kind": "COMPUTED"
+    },
+    "scope": "the executed path at the three probed (t, h) pairs only",
+    "table_kind": "COMPUTED",
+    "used_float": true,
+    "verdict": "ACCEPTED",
+    "y_rule": [
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 1"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 2"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 3"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 4"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 5"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 6"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "output"
+     }
+    ]
+   },
+   "status": "READY"
+  },
+  "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e": {
+   "config": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e",
+   "default_config": false,
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e",
+   "repo": "trixi-framework/Trixi.jl",
+   "result": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "3602879701896397/18014398509481984",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "5994054864735591/18014398509481984",
+      "4846818156228813/72057594037927936",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "4439623939800353/9007199254740992",
+      "0",
+      "3858782452176967/36028797018963968",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "5812039452918205/9007199254740992",
+      "0",
+      "0",
+      "1393719950874589/9007199254740992",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "7066682162574947/9007199254740992",
+      "0",
+      "0",
+      "0",
+      "7762068368664179/36028797018963968",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "6756360867948653/9007199254740992",
+      "0",
+      "0",
+      "0",
+      "0",
+      "2250838386792339/9007199254740992",
+      "0",
+      "0"
+     ],
+     [
+      "2814509410383333/9007199254740992",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "6756360867948653/36028797018963968",
+      "0"
+     ]
+    ],
+    "adapter": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e/adapter.jl",
+    "b": [
+     "1/6",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/6",
+     "2/3"
+    ],
+    "c": [
+     "0",
+     "3602879701896397/18014398509481984",
+     "3602879701896397/9007199254740992",
+     "5404319552844595/9007199254740992",
+     "3602879701896397/4503599627370496",
+     "1",
+     "1",
+     "1/2"
+    ],
+    "c_note": null,
+    "config": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e",
+    "flag": null,
+    "gamma": [
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "gamma_out": "1",
+    "increment_verdict": "AFFINE-BUT-INCONSISTENT",
+    "layer2": {
+     "detail": "no pinned Julia layer-2 code (13.4 code is Python)",
+     "status": "not run"
+    },
+    "member": {
+     "fresh_sha256": "a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b",
+     "member_sha256": "a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b",
+     "status": "OK"
+    },
+    "member_channel": {
+     "adapter_member_num_stages": 8,
+     "adapter_member_sha256": "a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b",
+     "adapter_member_type": "Trixi.PairedExplicitRK3",
+     "member_sha256": "a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b",
+     "observed": [
+      {
+       "calls": 3,
+       "error": null,
+       "num_stages": 8,
+       "same_object": true,
+       "sha256": "a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b",
+       "site": "PERK_k1!",
+       "type": "Trixi.PairedExplicitRK3"
+      },
+      {
+       "calls": 3,
+       "error": null,
+       "num_stages": 8,
+       "same_object": true,
+       "sha256": "a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b",
+       "site": "PERK_k2!",
+       "type": "Trixi.PairedExplicitRK3"
+      },
+      {
+       "calls": 18,
+       "error": null,
+       "num_stages": 8,
+       "same_object": true,
+       "sha256": "a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b",
+       "site": "PERK_ki!",
+       "type": "Trixi.PairedExplicitRK3"
+      }
+     ],
+     "status": "OK",
+     "steps_observed": 3
+    },
+    "member_wording": "for the member with sha256 a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b",
+    "problems": [],
+    "rk_round2": {
+     "nonautonomous_exact_order": 1,
+     "nonautonomous_within_bound_order": 3,
+     "orders": {
+      "1": {
+       "autonomous": "VERIFIED",
+       "nonautonomous": "COMPUTED-WITHIN-BOUND"
+      },
+      "2": {
+       "autonomous": "COMPUTED-WITHIN-BOUND",
+       "nonautonomous": "COMPUTED-WITHIN-BOUND"
+      },
+      "3": {
+       "autonomous": "COMPUTED-WITHIN-BOUND",
+       "nonautonomous": "COMPUTED-WITHIN-BOUND"
+      },
+      "4": {
+       "autonomous": "COMPUTED-OUTSIDE-BOUND",
+       "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+      }
+     },
+     "stage_times": [
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT-WITHIN-BOUND",
+      "CONSISTENT-WITHIN-BOUND",
+      "CONSISTENT",
+      "CONSISTENT-WITHIN-BOUND",
+      "CONSISTENT",
+      "CONSISTENT-WITHIN-BOUND"
+     ],
+     "table_kind": "COMPUTED"
+    },
+    "scope": "the executed path at the three probed (t, h) pairs only",
+    "table_kind": "COMPUTED",
+    "used_float": true,
+    "verdict": "ACCEPTED",
+    "y_rule": [
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 1"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 2"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 3"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 4"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 5"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 6"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 7"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "stage 8"
+     },
+     {
+      "S": "1",
+      "bound": "0",
+      "gap": "0",
+      "kind": "EXACT",
+      "n": 0,
+      "status": "CONSISTENT",
+      "target": "1",
+      "value": "1",
+      "where": "output"
+     }
+    ]
+   },
+   "status": "READY"
+  }
+ },
+ "schema": "claims_r7/g1 run v1",
+ "starts": [
+  {
+   "at": "2026-12-09T03:46:31Z",
+   "done_before": [],
+   "env": {
+    "trixi-framework/Trixi.jl": {
+     "reason": null,
+     "status": "OK"
+    }
+   },
+   "sha256": {
+    "benchmark/claims_r7/g1_member/claim_0/MEMBER.txt": "ad14079c528c9124fa5a0b2bb65dd749f3e06fcdbf1d336d1e5e6dc0d7dbdd9c",
+    "benchmark/claims_r7/g1_member/claim_1/MEMBER.txt": "8c905db6f61f543401ae11debae9bfaca47063f7fa94cfe787fee150af1fb1dc",
+    "benchmark/claims_r7/g1_member/member.jl": "fe369b02fbd83182a98a329ec78867b2b98a71b3188bd5dde1560d238c25a7a5",
+    "benchmark/claims_r7/g1_member/member_hash.jl": "82f9a83bfafa81ecc41ec4a91e995267ed7acd22690b20478a9b4c5e8a76cbd5",
+    "benchmark/claims_r7/g1_member/member_hook.jl": "009ac80f00769da738c662d6f0786ef3e65fe4f44fd366a2751c550e6136bc2d",
+    "benchmark/claims_r7/g1_member/member_r7.py": "fd5a8c13b158c100e4dc353591eafdeeaaa55ea53d47f7695ff7e073eba56c19",
+    "benchmark/claims_r7/g1_member/probe_g1_main.jl": "e68e869a5643bd39334591d65e0e46b39c2374affd653430e005bea6dd671cb1",
+    "benchmark/claims_r7/g1_member/probe_g1_r7.py": "654b528849a1be70dd11007545dc61abbb894cd64776378b2ae4885046d444bd",
+    "benchmark/claims_r7/g1_member/run_g1_r7.py": "ce5a1811693095d4d06b8c09e4c1104cbd03cc06789cfca6f5c6641755bfb131",
+    "benchmark/claims_r7/g1_member/run_probe_g1.jl": "1dee7c1c32f1d258b15683c14e1aff3be3ac3746acf946942c053a9ec8cbf0d4",
+    "benchmark/claims_r7/g1_member/sb_g1.sh": "3e3d3b6736e1423f962028ca7b7d589da9237846e53f53a6d34f6143fb5e7f0f",
+    "benchmark/claims_r7/g1_writers/FREEZE_G1_R7.json": "19ecf6242b8198cd34f02ea7cd9c4dba775b20a64340b27ff269170233cae1b1"
+   }
+  }
+ ],
+ "wall_s": {
+  "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534": 108.8,
+  "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e": 115.2
+ }
+}

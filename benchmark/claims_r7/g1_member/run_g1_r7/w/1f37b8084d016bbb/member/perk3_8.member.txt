@@ -1,0 +1,30 @@
+member: Trixi.PairedExplicitRK3(8, tspan, semi)
+docs line: docs/src/time_integration.md:192
+type: Trixi.PairedExplicitRK3
+num_stages: 8
+field order: a_matrix (2 x 6, column-major), c (8), dt_opt
+encoding: IEEE 754 binary64, little-endian, 8 bytes per value, concatenated in field order
+doubles: 21
+coefficients sha256: a6d10ae6c682399b0cc87e655c0ac0768a1a3db543c789d7f4d0865d1e51792b
+values (name, binary64 bit pattern as hex, shortest round-trip decimal):
+  a_matrix[1,1] 0x3fd54b8fa6fa0d67 0.33273688608479407
+  a_matrix[2,1] 0x3fb13827ca7e30cd 0.06726311391520597
+  a_matrix[1,2] 0x3fdf8ba0ffbc7a42 0.4928972718643402
+  a_matrix[2,2] 0x3fbb6b159aa7b08e 0.10710272813565977
+  a_matrix[1,3] 0x3fe4a604e30301bd 0.645266002065959
+  a_matrix[2,3] 0x3fc3ce52da5a5f74 0.15473399793404108
+  a_matrix[1,4] 0x3fe91b1c280a7663 0.78455932445986
+  a_matrix[2,4] 0x3fcb938f5fd62673 0.21544067554014
+  a_matrix[1,5] 0x3fe800dfd982286d 0.7501067398273001
+  a_matrix[2,5] 0x3fcffc8099f75e4c 0.24989326017269986
+  a_matrix[1,6] 0x3fd3ff90133eebca 0.312473315043175
+  a_matrix[2,6] 0x3fc800dfd982286d 0.18752668495682503
+  c[1] 0x0000000000000000 0.0
+  c[2] 0x3fc999999999999a 0.2
+  c[3] 0x3fd999999999999a 0.4
+  c[4] 0x3fe3333333333333 0.6
+  c[5] 0x3fe999999999999a 0.8
+  c[6] 0x3ff0000000000000 1.0
+  c[7] 0x3ff0000000000000 1.0
+  c[8] 0x3fe0000000000000 0.5
+  dt_opt 0x3f81dfc8e0000000 0.008727616630494595

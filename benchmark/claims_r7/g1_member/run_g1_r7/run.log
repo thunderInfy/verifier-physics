@@ -1,0 +1,14 @@
+start 2026-12-09T03:46:31Z env OK; 0 keys already done
+key trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534 2026-12-09T03:46:31Z
+  $ julia --startup-file=no --history-file=no jl (timeout 1200s) 2026-12-09T03:46:31Z
+  exit 0 2026-12-09T03:47:29Z
+  $ julia --startup-file=no jl run_probe_g1.jl (timeout 600s) 2026-12-09T03:47:29Z
+  exit 0 2026-12-09T03:48:19Z
+  -> READY ACCEPTED wall 108.8 s 2026-12-09T03:48:20Z
+key trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e 2026-12-09T03:48:20Z
+  $ julia --startup-file=no --history-file=no jl (timeout 1200s) 2026-12-09T03:48:20Z
+  exit 0 2026-12-09T03:49:15Z
+  $ julia --startup-file=no jl run_probe_g1.jl (timeout 600s) 2026-12-09T03:49:15Z
+  exit 0 2026-12-09T03:50:15Z
+  -> READY ACCEPTED wall 115.2 s 2026-12-09T03:50:15Z
+run done 2026-12-09T03:50:15Z
