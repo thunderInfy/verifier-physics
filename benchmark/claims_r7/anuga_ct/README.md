@@ -1,6 +1,7 @@
 # anuga COMPUTED-TRANSCRIBED groundwork (round 7)
 
-Status, 2026-12-09: **groundwork started before G1 finished; no transcription or scoring.** PREREG_R7.md (entry
+Status, 2026-12-09: **groundwork, then phase A (transcriptions, mutation control, coverage, probed inputs; see
+"Phase A" below); no scoring.** The groundwork sections below describe the state before phase A. PREREG_R7.md (entry
 "2026-12-08 Round 7: two evidence grades for compiled code", item 3) puts the anuga generic RK2/RK3 claims
 (anuga_core #3, #11, #4, #12) after G1 in our review order. So this directory holds only the parts whose result
 cannot depend on any claim's outcome: the provenance check, the helper list and coverage tooling, and the
@@ -15,6 +16,10 @@ mutation-control harness. Basis for the route: `../SCOPE_COMPILED_R7.md` section
 | coverage tool (gcov) + demo | `helpers_r7.py build-cov / cover`, `demo_inputs_coverage.json` | 1(ii) |
 | bitwise harness + seeded faults | `mutation_harness.py` -> `MUTATION_DEMO_R7.{md,json}` (toy only) | 1(i) |
 | tests | `tests/test_anuga_ct_r7.py` | all |
+| phase A: domain per claim | `trace_sw_step.py` -> `traces_sw/*.json`; `domains_r7.py` -> `DOMAINS_R7.{md,json}` | scope |
+| phase A: transcriptions | `transcriptions_r7.py` | 1(i), 1(v) |
+| phase A: bitwise, mutants, coverage, probed inputs | `phase_a_r7.py` -> `PHASE_A_R7.{md,json}` | 1(i), 1(ii), 1(v) |
+| phase A tests | `tests/test_anuga_ct_r7_phase_a.py` | all |
 
 Each generator has `--check` (the MD is the render of the committed JSON; with the scratch inputs given, a fresh
 build equals the JSON). CI has no scratch area, so there only the render/trace-consistency checks run.
@@ -118,6 +123,42 @@ equivalent rewrite PASS bit for bit on 3 input sets; all 5 mutants (1 sign, 3 in
    the shipped helper (through its Cython entry) on the probed inputs; any surviving mutant voids that helper.
 4. Then the shadow trace and the replay (iv), and only then exact types.
 
+## Phase A (2026-12-09): domains, transcriptions, mutation control, inputs (no claim outcome)
+
+Still no exact-type run of the step, no coefficient table, order, grade or verdict, no shadow trace or replay. Every
+COMPUTED-TRANSCRIBED line here carries the 2026-12-09 entry item 4 limit: the .so files are mapped to their sources,
+not rebuilt.
+
+- **Domains** (`DOMAINS_R7.md`). #11 and #12: `Generic_Domain`, settled by the claims' own evidence (the
+  Generic_Domain docstring, generic_domain.py.md:650 / 659). #3 and #4: **defaulted (ambiguous)**, and phase A
+  **STOPs** for them (see r7 limits below).
+- **Transcriptions** (`transcriptions_r7.py`): `_update` (with the 631 `x == 0` arm, the 641 division and the 645
+  reset; writes two arrays), `_saxpy_centroid_values`, `_backup_centroid_values`, and the numpy `/ c` of
+  generic_domain.py:2415 named `_py_divide_centroid_values`. They use only the integer literals 0 and 1, so they run
+  on exact types as they stand.
+- **Bitwise** (`PHASE_A_R7.md`): all four equal the shipped entries bit for bit on every helper input set (15
+  sets). Line 638's two arms ran at helper level only (sets U3, U4).
+- **Mutants** (every site): `_update` 11 of 12 killed; the survivor is `err = -1` -> `-2`, which cannot be seen
+  through the entry (pyx:86 only asserts `err == 0`). We think it is equivalent, but under the letter of item 1 (i)
+  it voids `_update`'s part until the team rules. `_saxpy_centroid_values` 6/6, `_backup_centroid_values` 2/2,
+  `_py_divide_centroid_values` 2/2 killed. The last two have no sign or coefficient site.
+- **Probed inputs** (fixed now, reasons in PHASE_A_R7): a Generic_Domain subclass, 4 triangles x 2 quantities, a zero
+  entry in each, RHS `-0.5*y + 0.25*t`, dt 0.125, order 1, rk2 and rk3, one step. Step-level coverage is complete
+  except `_update` 638-639 (exempt for Generic_Domain claims, entry item 2). The stepped state is kept only as a sha256.
+
+## r7 limits
+
+- anuga_core#3 and anuga_core#4: domain **defaulted (ambiguous)**. Their scheme names come only from the DE1/DE2
+  sections of flow_algorithms.rst (shallow water), while their function and tableau come from the Generic_Domain
+  docstring. The round 5 resolution says Generic_Domain but calls that choice not forced. The stricter reading (the
+  shallow-water Domain) cannot be carried out as the brief describes. On that Domain the rk2/rk3 step calls none of
+  `_update`, `_saxpy_centroid_values`, `_backup_centroid_values` (traces_sw/). Its state update is
+  `core_update_conserved_quantities`, whose `x*c/c` (core_kernels.c:2453) is why PREREG_R7.md keeps DE1/DE2 NOT
+  REACHED. PREREG_R7.md:66 also calls all four claims "generic". The team has to rule on their domain before any
+  phase A result counts for them. If they are ruled Generic_Domain, PHASE_A_R7 applies to them unchanged.
+- The round 5 rk2 resolution's `why_not_forced` says the shallow-water override uses the "same Quantity.update /
+  saxpy C kernels on CPU". The traces show it does not (DOMAINS_R7). The record is not edited.
+
 ## Reproducing (scratch area: `/tmp/w0708/r7_anuga/`: `dl/` wheel, `src/` clone, `venv/`, `cov/`)
 
 ```
@@ -129,7 +170,15 @@ uv run python wheel_check.py build --wheel dl/<wheel> --tree src
 uv run -q --no-project --python venv/bin/python python -I trace_step.py --method rk2 --order 1 --out traces/trace_rk2_order1.json   # x4
 uv run python helpers_r7.py build --src src --objdir cov
 uv run python mutation_harness.py demo
+# phase A (scratch for phase A only: /tmp/w0708/r7_anuga/phase_a/)
+uv run -q --no-project --python venv/bin/python python -I trace_sw_step.py --method rk2 --out traces_sw/trace_sw_rk2.json   # x2
+uv run python domains_r7.py
+uv run -q --no-project --python venv/bin/python python -I phase_a_r7.py run --src src --scratch phase_a
+uv run python phase_a_r7.py --check --venv-python venv/bin/python --src src --scratch phase_a
 ```
+
+Phase A wall times: each shallow-water trace ~3 s; `phase_a_r7.py run` ~6.5 s (bitwise 0.01 s, mutants 0.04 s,
+helper coverage 0.3 s, each probed step's trace + record + gcov ~3 s).
 
 Wall times on this VM: wheel download ~10 s; wheel check ~2 s; venv + install 2 s; each trace ~3 s; helpers build
 (compile + gcov) < 1 s; mutation demo < 1 s.

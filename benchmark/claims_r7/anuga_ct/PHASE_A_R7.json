@@ -1,0 +1,1082 @@
+{
+ "applies_to": "Everything here is on the Generic_Domain path. It applies to claims #11 and #12 (DOMAINS_R7: settled, Generic_Domain), and to #3 and #4 only if their domain is ruled Generic_Domain (DOMAINS_R7: defaulted (ambiguous), STOP: the shallow-water Domain's step calls none of these helpers).",
+ "bitwise": {
+  "_backup_centroid_values": [
+   {
+    "set": "B1",
+    "verdict": "PASS",
+    "why": null
+   },
+   {
+    "set": "B2 one element",
+    "verdict": "PASS",
+    "why": null
+   },
+   {
+    "set": "B3",
+    "verdict": "PASS",
+    "why": null
+   }
+  ],
+  "_py_divide_centroid_values": [
+   {
+    "set": "D1 c = 3",
+    "verdict": "PASS",
+    "why": null
+   },
+   {
+    "set": "D2 c = 3, signed zeros",
+    "verdict": "PASS",
+    "why": null
+   },
+   {
+    "set": "D3 c = 0.1",
+    "verdict": "PASS",
+    "why": null
+   }
+  ],
+  "_saxpy_centroid_values": [
+   {
+    "set": "S1 rk2 weights",
+    "verdict": "PASS",
+    "why": null
+   },
+   {
+    "set": "S2 rk3 stage-2 weights",
+    "verdict": "PASS",
+    "why": null
+   },
+   {
+    "set": "S3 rk3 final weights, near overflow",
+    "verdict": "PASS",
+    "why": null
+   },
+   {
+    "set": "S4 rounding weights",
+    "verdict": "PASS",
+    "why": null
+   }
+  ],
+  "_update": [
+   {
+    "set": "U1 generic path (semi_implicit_update = 0)",
+    "verdict": "PASS",
+    "why": null
+   },
+   {
+    "set": "U2 semi-implicit, all denominators > 0",
+    "verdict": "PASS",
+    "why": null
+   },
+   {
+    "set": "U3 helper only: 638 both arms (denominator 0, < 0, > 0)",
+    "verdict": "PASS",
+    "why": null
+   },
+   {
+    "set": "U4 helper only: x == 0 (+0.0, -0.0) with nonzero semi_implicit_update; 638 true arm last",
+    "verdict": "PASS",
+    "why": null
+   },
+   {
+    "set": "U5 one element",
+    "verdict": "PASS",
+    "why": null
+   }
+  ]
+ },
+ "builder_sha256": "2c224e315d28015be4c2df5ed4ea3f420024b76314f259133438a7ba6aa49fba",
+ "environment": {
+  "anuga": "4.2.0",
+  "numpy": "2.5.5",
+  "omp_num_threads": null,
+  "python": "3.12.3",
+  "so": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.cpython-312-x86_64-linux-gnu.so",
+  "so_equals_wheel_check": true,
+  "so_sha256": "09b5162f1a82419871ac0711063e52fbd497b90608c6c381bc36ffba96c65cd8",
+  "so_sha256_in_wheel_check": "09b5162f1a82419871ac0711063e52fbd497b90608c6c381bc36ffba96c65cd8"
+ },
+ "helper_inputs": {
+  "_backup_centroid_values": [
+   {
+    "N": 4,
+    "centroid_backup_values": [
+     "0x1.2000000000000p+3",
+     "0x1.0000000000000p+3",
+     "0x1.c000000000000p+2",
+     "0x1.8000000000000p+2"
+    ],
+    "centroid_values": [
+     "0x1.999999999999ap-4",
+     "-0x0.0p+0",
+     "0x1.7e43c8800759cp+996",
+     "-0x1.c000000000000p+1"
+    ],
+    "id": "B1"
+   },
+   {
+    "N": 1,
+    "centroid_backup_values": [
+     "0x0.0p+0"
+    ],
+    "centroid_values": [
+     "0x1.0000000000000p-1"
+    ],
+    "id": "B2 one element"
+   },
+   {
+    "N": 5,
+    "centroid_backup_values": [
+     "-0x1.0000000000000p+0",
+     "-0x1.0000000000000p+1",
+     "-0x1.8000000000000p+1",
+     "-0x1.0000000000000p+2",
+     "-0x1.4000000000000p+2"
+    ],
+    "centroid_values": [
+     "0x1.5555555555555p-2",
+     "0x0.0000000000001p-1022",
+     "-0x1.0000000000000p+1",
+     "0x0.0p+0",
+     "0x1.5000000000000p+5"
+    ],
+    "id": "B3"
+   }
+  ],
+  "_py_divide_centroid_values": [
+   {
+    "N": 4,
+    "c": "0x1.8000000000000p+1",
+    "centroid_values": [
+     "0x1.0000000000000p+0",
+     "0x1.999999999999ap-4",
+     "-0x1.0000000000000p+1",
+     "0x0.00000000007e8p-1022"
+    ],
+    "id": "D1 c = 3"
+   },
+   {
+    "N": 3,
+    "c": "0x1.8000000000000p+1",
+    "centroid_values": [
+     "0x0.0p+0",
+     "-0x0.0p+0",
+     "0x1.c000000000000p+2"
+    ],
+    "id": "D2 c = 3, signed zeros"
+   },
+   {
+    "N": 2,
+    "c": "0x1.999999999999ap-4",
+    "centroid_values": [
+     "0x1.0000000000000p+0",
+     "-0x1.8000000000000p+1"
+    ],
+    "id": "D3 c = 0.1"
+   }
+  ],
+  "_saxpy_centroid_values": [
+   {
+    "N": 4,
+    "a": "0x1.0000000000000p-1",
+    "b": "0x1.0000000000000p-1",
+    "centroid_backup_values": [
+     "0x1.6666666666666p-1",
+     "0x1.3333333333333p-2",
+     "0x1.0000000000000p+0",
+     "0x0.0p+0"
+    ],
+    "centroid_values": [
+     "0x1.999999999999ap-4",
+     "-0x1.3333333333333p-2",
+     "0x1.1c37937e08000p+53",
+     "0x0.0000000000001p-1022"
+    ],
+    "id": "S1 rk2 weights"
+   },
+   {
+    "N": 5,
+    "a": "0x1.0000000000000p-2",
+    "b": "0x1.8000000000000p-1",
+    "centroid_backup_values": [
+     "0x1.999999999999ap-3",
+     "0x1.3333333333333p-1",
+     "-0x0.0p+0",
+     "0x0.0p+0",
+     "0x1.0000000000000p+0"
+    ],
+    "centroid_values": [
+     "0x1.5555555555555p-2",
+     "-0x1.0000000000000p+1",
+     "0x0.0p+0",
+     "-0x0.0p+0",
+     "0x0.03739a252b281p-1022"
+    ],
+    "id": "S2 rk3 stage-2 weights"
+   },
+   {
+    "N": 3,
+    "a": "0x1.0000000000000p+1",
+    "b": "0x1.0000000000000p+0",
+    "centroid_backup_values": [
+     "0x1.3333333333333p-2",
+     "-0x1.1ccf385ebc8a0p+1023",
+     "0x1.2000000000000p+1"
+    ],
+    "centroid_values": [
+     "0x1.999999999999ap-4",
+     "0x1.fffffffffffffp+1021",
+     "-0x1.6000000000000p+2"
+    ],
+    "id": "S3 rk3 final weights, near overflow"
+   },
+   {
+    "N": 3,
+    "a": "0x1.999999999999ap-4",
+    "b": "-0x1.6666666666666p-1",
+    "centroid_backup_values": [
+     "-0x1.0000000000000p+0",
+     "0x1.0000000000000p-1",
+     "0x1.2492492492492p-3"
+    ],
+    "centroid_values": [
+     "0x1.0000000000000p+0",
+     "0x1.0000000000000p+1",
+     "0x1.8000000000000p+1"
+    ],
+    "id": "S4 rounding weights"
+   }
+  ],
+  "_update": [
+   {
+    "N": 5,
+    "centroid_values": [
+     "0x0.0p+0",
+     "0x1.3333333333333p-2",
+     "-0x1.b333333333333p+0",
+     "0x1.0000000000000p-30",
+     "0x1.2a05f20000000p+33"
+    ],
+    "explicit_update": [
+     "0x1.0000000000000p+0",
+     "-0x1.999999999999ap-3",
+     "0x1.5555555555555p-2",
+     "0x1.4000000000000p+2",
+     "-0x1.a13b860000000p+32"
+    ],
+    "id": "U1 generic path (semi_implicit_update = 0)",
+    "semi_implicit_update": [
+     "0x0.0p+0",
+     "0x0.0p+0",
+     "0x0.0p+0",
+     "0x0.0p+0",
+     "0x0.0p+0"
+    ],
+    "timestep": "0x1.999999999999ap-4"
+   },
+   {
+    "N": 4,
+    "centroid_values": [
+     "0x1.0000000000000p-1",
+     "-0x1.0000000000000p-2",
+     "0x1.8000000000000p+1",
+     "0x1.999999999999ap-4"
+    ],
+    "explicit_update": [
+     "0x1.6666666666666p-1",
+     "0x0.0p+0",
+     "-0x1.4000000000000p+1",
+     "0x1.0624dd2f1a9fcp-10"
+    ],
+    "id": "U2 semi-implicit, all denominators > 0",
+    "semi_implicit_update": [
+     "-0x1.3333333333333p-2",
+     "-0x1.999999999999ap-5",
+     "-0x1.8000000000000p+2",
+     "-0x1.999999999999ap-3"
+    ],
+    "timestep": "0x1.0000000000000p-3"
+   },
+   {
+    "N": 4,
+    "centroid_values": [
+     "0x1.0000000000000p+0",
+     "0x1.0000000000000p+1",
+     "-0x1.0000000000000p+0",
+     "0x1.0000000000000p-2"
+    ],
+    "explicit_update": [
+     "0x1.999999999999ap-4",
+     "0x1.999999999999ap-3",
+     "0x1.3333333333333p-2",
+     "0x1.999999999999ap-2"
+    ],
+    "id": "U3 helper only: 638 both arms (denominator 0, < 0, > 0)",
+    "semi_implicit_update": [
+     "0x1.0000000000000p+1",
+     "0x1.4000000000000p+2",
+     "-0x1.0000000000000p+0",
+     "0x1.999999999999ap-4"
+    ],
+    "timestep": "0x1.0000000000000p-1"
+   },
+   {
+    "N": 4,
+    "centroid_values": [
+     "0x0.0p+0",
+     "-0x0.0p+0",
+     "0x1.8000000000000p-1",
+     "0x1.2492492492492p-3"
+    ],
+    "explicit_update": [
+     "0x1.8000000000000p+0",
+     "-0x1.0000000000000p+0",
+     "0x0.0p+0",
+     "0x1.999999999999ap-3"
+    ],
+    "id": "U4 helper only: x == 0 (+0.0, -0.0) with nonzero semi_implicit_update; 638 true arm last",
+    "semi_implicit_update": [
+     "0x1.8000000000000p+1",
+     "-0x1.0000000000000p+1",
+     "-0x1.0000000000000p-1",
+     "0x1.2000000000000p+3"
+    ],
+    "timestep": "0x1.0000000000000p-2"
+   },
+   {
+    "N": 1,
+    "centroid_values": [
+     "0x1.999999999999ap-3"
+    ],
+    "explicit_update": [
+     "-0x1.3333333333333p-1"
+    ],
+    "id": "U5 one element",
+    "semi_implicit_update": [
+     "-0x1.999999999999ap-4"
+    ],
+    "timestep": "0x1.5555555555555p-2"
+   }
+  ]
+ },
+ "helper_level_coverage": {
+  "coverage_build": {
+   "commands": [
+    "gcc -O0 -g --coverage -fPIC -I<src>/anuga/utilities -c <src>/anuga/abstract_2d_finite_volumes/quantity_openmp.c -o quantity_openmp.o",
+    "gcc -shared --coverage quantity_openmp.o -o libquantity_cov.so"
+   ],
+   "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "gaps": {
+   "_backup_centroid_values": {
+    "arcs_not_taken_at": [],
+    "complete": true,
+    "exempted": [],
+    "lines_not_executed": []
+   },
+   "_saxpy_centroid_values": {
+    "arcs_not_taken_at": [],
+    "complete": true,
+    "exempted": [],
+    "lines_not_executed": []
+   },
+   "_update": {
+    "arcs_not_taken_at": [],
+    "complete": true,
+    "exempted": [],
+    "lines_not_executed": []
+   }
+  },
+  "inputs_sha256": "a4ee558f9c8275159315e5a1ccb64301ba5ddbd6478d3106fbd9b4e8a4d062d4",
+  "per_helper": {
+   "_backup_centroid_values": {
+    "branch_arcs": 2,
+    "branch_arcs_not_taken_at": [],
+    "branch_arcs_taken": 2,
+    "end_line": 593,
+    "executions": 3,
+    "lines_executed": 4,
+    "lines_instrumented": 4,
+    "lines_not_executed": [],
+    "start_line": 581
+   },
+   "_saxpy_centroid_values": {
+    "branch_arcs": 2,
+    "branch_arcs_not_taken_at": [],
+    "branch_arcs_taken": 2,
+    "end_line": 610,
+    "executions": 4,
+    "lines_executed": 4,
+    "lines_instrumented": 4,
+    "lines_not_executed": [],
+    "start_line": 596
+   },
+   "_update": {
+    "branch_arcs": 6,
+    "branch_arcs_not_taken_at": [],
+    "branch_arcs_taken": 6,
+    "end_line": 649,
+    "executions": 5,
+    "lines_executed": 12,
+    "lines_instrumented": 12,
+    "lines_not_executed": [],
+    "start_line": 613
+   }
+  }
+ },
+ "limits": [
+  "limit (PREREG_R7.md, 2026-12-09 entry, item 4): the shipped .so is mapped to its record-commit sources (WHEEL_CHECK_R7), not rebuilt; only the bitwise check ties the transcription to the code that runs",
+  "FMA contraction in the shipped binary (of `a*Q + b*Q_backup`, quantity_openmp.c:606, or `Q + dt*E`, 634) was not checked by disassembly; the bitwise check would expose it as a mismatch on inputs where the fused and unfused results differ."
+ ],
+ "mutation": {
+  "_backup_centroid_values": {
+   "killed": 2,
+   "kinds_without_site": [
+    "sign",
+    "coefficient"
+   ],
+   "mutants": [
+    {
+     "change": "no site of this kind",
+     "kind": "sign",
+     "result": "NO MUTANT",
+     "site": null
+    },
+    {
+     "change": "line 3: centroid_backup_values[k] -> centroid_backup_values[k - 1] (store)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 0,
+     "why": "centroid_backup_values[0]: 0x1.999999999999ap-4 vs -0x0.0p+0"
+    },
+    {
+     "change": "line 3: centroid_values[k] -> centroid_values[k - 1] (load)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 1,
+     "why": "centroid_backup_values[0]: 0x1.999999999999ap-4 vs -0x1.c000000000000p+1"
+    },
+    {
+     "change": "no site of this kind",
+     "kind": "coefficient",
+     "result": "NO MUTANT",
+     "site": null
+    }
+   ],
+   "survived": 0
+  },
+  "_py_divide_centroid_values": {
+   "killed": 2,
+   "kinds_without_site": [
+    "sign",
+    "coefficient"
+   ],
+   "mutants": [
+    {
+     "change": "no site of this kind",
+     "kind": "sign",
+     "result": "NO MUTANT",
+     "site": null
+    },
+    {
+     "change": "line 3: centroid_values[k] -> centroid_values[k - 1] (store)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 0,
+     "why": "centroid_values[0]: 0x1.5555555555555p-2 vs 0x1.1111111111111p-5"
+    },
+    {
+     "change": "line 3: centroid_values[k] -> centroid_values[k - 1] (load)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 1,
+     "why": "centroid_values[0]: 0x1.5555555555555p-2 vs 0x0.00000000002a3p-1022"
+    },
+    {
+     "change": "no site of this kind",
+     "kind": "coefficient",
+     "result": "NO MUTANT",
+     "site": null
+    }
+   ],
+   "survived": 0
+  },
+  "_saxpy_centroid_values": {
+   "killed": 6,
+   "kinds_without_site": [],
+   "mutants": [
+    {
+     "change": "line 3: a * centroid_values[k] + b * centroid_backup_values[k] -> a * centroid_values[k] - b * centroid_backup_values[k]",
+     "kind": "sign",
+     "result": "KILLED",
+     "site": 0,
+     "why": "centroid_values[0]: 0x1.9999999999999p-2 vs -0x1.3333333333333p-2"
+    },
+    {
+     "change": "line 3: centroid_values[k] -> centroid_values[k - 1] (store)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 0,
+     "why": "centroid_values[0]: 0x1.9999999999999p-2 vs 0x0.0p+0"
+    },
+    {
+     "change": "line 3: centroid_values[k] -> centroid_values[k - 1] (load)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 1,
+     "why": "centroid_values[0]: 0x1.9999999999999p-2 vs 0x1.6666666666666p-2"
+    },
+    {
+     "change": "line 3: centroid_backup_values[k] -> centroid_backup_values[k - 1] (load)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 2,
+     "why": "centroid_values[0]: 0x1.9999999999999p-2 vs 0x1.999999999999ap-5"
+    },
+    {
+     "change": "line 3: a * centroid_values[k] -> (a + 1.0) * centroid_values[k]",
+     "kind": "coefficient",
+     "result": "KILLED",
+     "site": 0,
+     "why": "centroid_values[0]: 0x1.9999999999999p-2 vs 0x1.0000000000000p-1"
+    },
+    {
+     "change": "line 3: b * centroid_backup_values[k] -> (b + 1.0) * centroid_backup_values[k]",
+     "kind": "coefficient",
+     "result": "KILLED",
+     "site": 1,
+     "why": "centroid_values[0]: 0x1.9999999999999p-2 vs 0x1.1999999999999p+0"
+    }
+   ],
+   "survived": 0
+  },
+  "_update": {
+   "killed": 11,
+   "kinds_without_site": [],
+   "mutants": [
+    {
+     "change": "line 6: centroid_values[k] += timestep * explicit_update[k] -> centroid_values[k] -= timestep * explicit_update[k]",
+     "kind": "sign",
+     "result": "KILLED",
+     "site": 0,
+     "why": "centroid_values[0]: 0x1.999999999999ap-4 vs -0x1.999999999999ap-4"
+    },
+    {
+     "change": "line 7: 1 - timestep * semi_implicit_update[k] -> 1 + timestep * semi_implicit_update[k]",
+     "kind": "sign",
+     "result": "KILLED",
+     "site": 1,
+     "why": "centroid_values[0]: 0x1.17d05f417d060p-1 vs 0x1.45306eb3e4530p-1"
+    },
+    {
+     "change": "line 4: centroid_values[k] -> centroid_values[k - 1] (load)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 0,
+     "why": "return 0 vs 1"
+    },
+    {
+     "change": "line 5: semi_implicit_update[k] -> semi_implicit_update[k - 1] (store)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 1,
+     "why": "semi_implicit_update[1]: 0x0.0p+0 vs -0x0.0p+0"
+    },
+    {
+     "change": "line 5: semi_implicit_update[k] -> semi_implicit_update[k - 1] (load)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 2,
+     "why": "centroid_values[0]: 0x1.17d05f417d060p-1 vs 0x1.1e79e79e79e7ap-1"
+    },
+    {
+     "change": "line 6: centroid_values[k] -> centroid_values[k - 1] (store)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 3,
+     "why": "centroid_values[0]: 0x1.999999999999ap-4 vs -0x1.47ae147ae147cp-6"
+    },
+    {
+     "change": "line 6: explicit_update[k] -> explicit_update[k - 1] (load)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 4,
+     "why": "centroid_values[0]: 0x1.999999999999ap-4 vs -0x1.4dc9380000000p+29"
+    },
+    {
+     "change": "line 7: semi_implicit_update[k] -> semi_implicit_update[k - 1] (load)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 5,
+     "why": "centroid_values[0]: 0x1.17d05f417d060p-1 vs 0x1.2576a2576a258p-1"
+    },
+    {
+     "change": "line 11: centroid_values[k] -> centroid_values[k - 1] (store)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 6,
+     "why": "centroid_values[0]: 0x1.17d05f417d060p-1 vs 0x1.3483483483484p-1"
+    },
+    {
+     "change": "line 12: semi_implicit_update[k] -> semi_implicit_update[k - 1] (store)",
+     "kind": "index",
+     "result": "KILLED",
+     "site": 7,
+     "why": "centroid_values[3]: 0x1.4816f0068db8cp-4 vs 0x1.9a1cac083126fp-4"
+    },
+    {
+     "change": "line 7: 1 -> 2",
+     "kind": "coefficient",
+     "result": "KILLED",
+     "site": 0,
+     "why": "centroid_values[0]: 0x1.999999999999ap-4 vs 0x1.999999999999ap-5"
+    },
+    {
+     "change": "line 9: 1 -> 2",
+     "kind": "coefficient",
+     "note_after_run": "Written after seeing the run. The mutant turns `err = -1` (quantity_openmp.c:639) into `err = -2`. Through the shipped entry the value of err is not observable: pyx:86 only asserts `err == 0`, so -1 and -2 behave the same (the assertion is raised either way, the arrays are identical). We think it is an equivalent mutant, not a missed fault. Under the letter of item 1 (i) it still voids _update's part of the grade unless the team rules that a mutant equivalent at the reference's interface does not count. The input sets were not changed after this result (no input could kill it).",
+     "result": "SURVIVED",
+     "site": 1,
+     "why": null
+    }
+   ],
+   "survived": 1
+  }
+ },
+ "probe": {
+  "inputs": {
+   "boundary": "Dirichlet 0 on every tag (read by nothing in this right-hand side)",
+   "conserved_quantities": [
+    "u",
+    "v"
+   ],
+   "domain": "Generic_Domain subclass (ProbeDomain below): compute_fluxes writes explicit_update; apply_protection_against_isolated_degenerate_timesteps does nothing (only subclasses define it)",
+   "dt": 0.125,
+   "evolve": "set_fixed_flux_timestep(dt); evolve(yieldstep=dt, finaltime=dt): one step",
+   "lam": -0.5,
+   "mesh": "mesh_factory.rectangular(2, 1): 4 triangles",
+   "methods": [
+    "rk2",
+    "rk3"
+   ],
+   "mu": 0.25,
+   "rhs": "explicit_update = lam * centroid_values + mu * t, per quantity, t = domain.get_time()",
+   "set_default_order": 1,
+   "y0": {
+    "u": [
+     0.0,
+     0.5,
+     -0.25,
+     1.0
+    ],
+    "v": [
+     1.0,
+     -0.75,
+     0.125,
+     0.0
+    ]
+   }
+  },
+  "reasons": [
+   "Generic_Domain: the domain of all four claims (DOMAINS_R7). Its right-hand side hook is compute_fluxes, the extension point Advection_Domain uses; nothing of the package is redefined.",
+   "4 triangles x 2 quantities: more than one element per array, so an index fault in a helper moves a value, and two quantities show the per-quantity calls; small enough to keep every trace short.",
+   "y0 holds an exact 0.0 in each quantity, so the first stage's _update runs the x == 0.0 arm of quantity_openmp.c:631; the other entries run its other arm. Signs are mixed.",
+   "Right-hand side lam*y + mu*t: depends on the state (so the stages couple) and on t (so the stage times enter the values the replay must reproduce). lam, mu, dt and y0 are dyadic, so the doubles are short; the RK3 `/ 3` still rounds (as SCOPE_COMPILED_R7.md 3.1 (b) expects).",
+   "set_default_order(1): the claims are about the time stepper; order 1 removes the two order-2 compiled calls (gradients, vertex/edge extrapolation) that do not write the state (anuga_ct/README.md, item 5), so the helper list is exactly the state writers.",
+   "rk2 for #3 and #11, rk3 for #4 and #12; one step each.",
+   "No semi-implicit forcing (Generic_Domain starts forcing_terms empty, generic_domain.py:297), so line 638's true arm is not on this path; PREREG 2026-12-09 entry, items 1-2."
+  ]
+ },
+ "record_commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+ "schema": "anuga-ct-phase-a-r7/1",
+ "step": {
+  "rk2": {
+   "calls_file_sha256": "69ca190df9aed17b3015e436953dcb18e5dd4400f32a63ee7448b5fdcaf9ad07",
+   "calls_per_helper": {
+    "_backup_centroid_values": 2,
+    "_saxpy_centroid_values": 2,
+    "_update": 4
+   },
+   "compiled_calls": [
+    "backup_centroid_values",
+    "backup_centroid_values",
+    "update",
+    "update",
+    "update",
+    "update",
+    "saxpy_centroid_values",
+    "saxpy_centroid_values"
+   ],
+   "compiled_functions": [
+    "backup_centroid_values",
+    "saxpy_centroid_values",
+    "update"
+   ],
+   "compiled_writes_state": [
+    "saxpy_centroid_values",
+    "update"
+   ],
+   "coverage": {
+    "_backup_centroid_values": {
+     "branch_arcs": 2,
+     "branch_arcs_not_taken_at": [],
+     "branch_arcs_taken": 2,
+     "end_line": 593,
+     "executions": 2,
+     "lines_executed": 4,
+     "lines_instrumented": 4,
+     "lines_not_executed": [],
+     "start_line": 581
+    },
+    "_saxpy_centroid_values": {
+     "branch_arcs": 2,
+     "branch_arcs_not_taken_at": [],
+     "branch_arcs_taken": 2,
+     "end_line": 610,
+     "executions": 2,
+     "lines_executed": 4,
+     "lines_instrumented": 4,
+     "lines_not_executed": [],
+     "start_line": 596
+    },
+    "_update": {
+     "branch_arcs": 6,
+     "branch_arcs_not_taken_at": [
+      638
+     ],
+     "branch_arcs_taken": 5,
+     "end_line": 649,
+     "executions": 4,
+     "lines_executed": 11,
+     "lines_instrumented": 12,
+     "lines_not_executed": [
+      639
+     ],
+     "start_line": 613
+    }
+   },
+   "gaps_generic_domain": {
+    "_backup_centroid_values": {
+     "arcs_not_taken_at": [],
+     "complete": true,
+     "exempted": [],
+     "lines_not_executed": []
+    },
+    "_saxpy_centroid_values": {
+     "arcs_not_taken_at": [],
+     "complete": true,
+     "exempted": [],
+     "lines_not_executed": []
+    },
+    "_update": {
+     "arcs_not_taken_at": [],
+     "complete": true,
+     "exempted": [
+      639,
+      "arc@638"
+     ],
+     "lines_not_executed": []
+    }
+   },
+   "gaps_no_exemption": {
+    "_backup_centroid_values": {
+     "arcs_not_taken_at": [],
+     "complete": true,
+     "exempted": [],
+     "lines_not_executed": []
+    },
+    "_saxpy_centroid_values": {
+     "arcs_not_taken_at": [],
+     "complete": true,
+     "exempted": [],
+     "lines_not_executed": []
+    },
+    "_update": {
+     "arcs_not_taken_at": [
+      638
+     ],
+     "complete": false,
+     "exempted": [],
+     "lines_not_executed": [
+      639
+     ]
+    }
+   },
+   "python_state_ops": {},
+   "y1_sha256": "ededa0170a3b7a23c7b507ec56c3e7b66093820b88938b7fc5e61875f1ecca29",
+   "y1_sha256_record_run": "ededa0170a3b7a23c7b507ec56c3e7b66093820b88938b7fc5e61875f1ecca29"
+  },
+  "rk3": {
+   "calls_file_sha256": "d6468dc7986fec6bfdea39c4818739a4d57c058416c2aca22bd6965e0d5945f7",
+   "calls_per_helper": {
+    "_backup_centroid_values": 2,
+    "_saxpy_centroid_values": 4,
+    "_update": 6
+   },
+   "compiled_calls": [
+    "backup_centroid_values",
+    "backup_centroid_values",
+    "update",
+    "update",
+    "update",
+    "update",
+    "saxpy_centroid_values",
+    "saxpy_centroid_values",
+    "update",
+    "update",
+    "saxpy_centroid_values",
+    "saxpy_centroid_values"
+   ],
+   "compiled_functions": [
+    "backup_centroid_values",
+    "saxpy_centroid_values",
+    "update"
+   ],
+   "compiled_writes_state": [
+    "saxpy_centroid_values",
+    "update"
+   ],
+   "coverage": {
+    "_backup_centroid_values": {
+     "branch_arcs": 2,
+     "branch_arcs_not_taken_at": [],
+     "branch_arcs_taken": 2,
+     "end_line": 593,
+     "executions": 2,
+     "lines_executed": 4,
+     "lines_instrumented": 4,
+     "lines_not_executed": [],
+     "start_line": 581
+    },
+    "_saxpy_centroid_values": {
+     "branch_arcs": 2,
+     "branch_arcs_not_taken_at": [],
+     "branch_arcs_taken": 2,
+     "end_line": 610,
+     "executions": 4,
+     "lines_executed": 4,
+     "lines_instrumented": 4,
+     "lines_not_executed": [],
+     "start_line": 596
+    },
+    "_update": {
+     "branch_arcs": 6,
+     "branch_arcs_not_taken_at": [
+      638
+     ],
+     "branch_arcs_taken": 5,
+     "end_line": 649,
+     "executions": 6,
+     "lines_executed": 11,
+     "lines_instrumented": 12,
+     "lines_not_executed": [
+      639
+     ],
+     "start_line": 613
+    }
+   },
+   "gaps_generic_domain": {
+    "_backup_centroid_values": {
+     "arcs_not_taken_at": [],
+     "complete": true,
+     "exempted": [],
+     "lines_not_executed": []
+    },
+    "_saxpy_centroid_values": {
+     "arcs_not_taken_at": [],
+     "complete": true,
+     "exempted": [],
+     "lines_not_executed": []
+    },
+    "_update": {
+     "arcs_not_taken_at": [],
+     "complete": true,
+     "exempted": [
+      639,
+      "arc@638"
+     ],
+     "lines_not_executed": []
+    }
+   },
+   "gaps_no_exemption": {
+    "_backup_centroid_values": {
+     "arcs_not_taken_at": [],
+     "complete": true,
+     "exempted": [],
+     "lines_not_executed": []
+    },
+    "_saxpy_centroid_values": {
+     "arcs_not_taken_at": [],
+     "complete": true,
+     "exempted": [],
+     "lines_not_executed": []
+    },
+    "_update": {
+     "arcs_not_taken_at": [
+      638
+     ],
+     "complete": false,
+     "exempted": [],
+     "lines_not_executed": [
+      639
+     ]
+    }
+   },
+   "python_state_ops": {
+    "anuga/abstract_2d_finite_volumes/generic_domain.py:2415 (saxpy_conserved_quantities)": [
+     "centroid_values"
+    ]
+   },
+   "y1_sha256": "7939ec6a2b74c6d0f214c86801e75a0d30f605af18abad43966f436ed6ca0343",
+   "y1_sha256_record_run": "7939ec6a2b74c6d0f214c86801e75a0d30f605af18abad43966f436ed6ca0343"
+  }
+ },
+ "transcriptions": {
+  "_backup_centroid_values": {
+   "cited_lines": [
+    "quantity_openmp.c:588",
+    "quantity_openmp.c:589",
+    "quantity_openmp.c:592"
+   ],
+   "origin": {
+    "entry": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx:89 backup_centroid_values (C call at 103)",
+    "source": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593"
+   },
+   "signature": [
+    [
+     "N",
+     "int64"
+    ],
+    [
+     "centroid_values",
+     "double*"
+    ],
+    [
+     "centroid_backup_values",
+     "double*"
+    ]
+   ],
+   "source": "def _backup_centroid_values(N, centroid_values, centroid_backup_values):\n    for k in range(N):  # quantity_openmp.c:588\n        centroid_backup_values[k] = centroid_values[k]  # quantity_openmp.c:589\n    return 0  # quantity_openmp.c:592\n"
+  },
+  "_py_divide_centroid_values": {
+   "cited_lines": [
+    "generic_domain.py:2415",
+    "generic_domain.py:2415"
+   ],
+   "origin": {
+    "entry": "anuga/abstract_2d_finite_volumes/generic_domain.py:2408 Generic_Domain.saxpy_conserved_quantities (runs 2415)",
+    "source": "anuga/abstract_2d_finite_volumes/generic_domain.py:2415"
+   },
+   "signature": [
+    [
+     "N",
+     "int64"
+    ],
+    [
+     "c",
+     "double"
+    ],
+    [
+     "centroid_values",
+     "double*"
+    ]
+   ],
+   "source": "def _py_divide_centroid_values(N, c, centroid_values):\n    for k in range(N):  # generic_domain.py:2415 (numpy elementwise true division by the scalar c)\n        centroid_values[k] = centroid_values[k] / c  # generic_domain.py:2415\n    return 0  # (a Python statement has no return value; 0 stands for \"no error\")\n"
+  },
+  "_saxpy_centroid_values": {
+   "cited_lines": [
+    "quantity_openmp.c:605",
+    "quantity_openmp.c:606",
+    "quantity_openmp.c:609"
+   ],
+   "origin": {
+    "entry": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx:105 saxpy_centroid_values (C call at 119)",
+    "source": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610"
+   },
+   "signature": [
+    [
+     "N",
+     "int64"
+    ],
+    [
+     "a",
+     "double"
+    ],
+    [
+     "b",
+     "double"
+    ],
+    [
+     "centroid_values",
+     "double*"
+    ],
+    [
+     "centroid_backup_values",
+     "double*"
+    ]
+   ],
+   "source": "def _saxpy_centroid_values(N, a, b, centroid_values, centroid_backup_values):\n    for k in range(N):  # quantity_openmp.c:605\n        centroid_values[k] = a * centroid_values[k] + b * centroid_backup_values[k]  # quantity_openmp.c:606\n    return 0  # quantity_openmp.c:609\n"
+  },
+  "_update": {
+   "cited_lines": [
+    "quantity_openmp.c:623",
+    "quantity_openmp.c:626",
+    "quantity_openmp.c:630",
+    "quantity_openmp.c:631",
+    "quantity_openmp.c:634",
+    "quantity_openmp.c:637",
+    "quantity_openmp.c:638",
+    "quantity_openmp.c:639",
+    "quantity_openmp.c:641",
+    "quantity_openmp.c:645",
+    "quantity_openmp.c:648"
+   ],
+   "origin": {
+    "entry": "anuga/abstract_2d_finite_volumes/quantity_openmp_ext.pyx:38 update (C call at 84; assert err == 0 at 86)",
+    "source": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649"
+   },
+   "signature": [
+    [
+     "N",
+     "int64"
+    ],
+    [
+     "timestep",
+     "double"
+    ],
+    [
+     "centroid_values",
+     "double*"
+    ],
+    [
+     "explicit_update",
+     "double*"
+    ],
+    [
+     "semi_implicit_update",
+     "double*"
+    ]
+   ],
+   "source": "def _update(N, timestep, centroid_values, explicit_update, semi_implicit_update):\n    err = 0  # quantity_openmp.c:623\n    for k in range(N):  # quantity_openmp.c:626\n        x = centroid_values[k]  # quantity_openmp.c:630\n        semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x  # quantity_openmp.c:631\n        centroid_values[k] += timestep * explicit_update[k]  # quantity_openmp.c:634\n        denominator = 1 - timestep * semi_implicit_update[k]  # quantity_openmp.c:637\n        if denominator <= 0:  # quantity_openmp.c:638\n            err = -1  # quantity_openmp.c:639 (the OpenMP min-reduction of err, 625, gives -1 too)\n        else:\n            centroid_values[k] /= denominator  # quantity_openmp.c:641\n        semi_implicit_update[k] = 0  # quantity_openmp.c:645\n    return err  # quantity_openmp.c:648\n"
+  }
+ },
+ "transcriptions_sha256": "522bd63427f1feb05e4dee709fc26c58a56607d61b599cfad4dd0c8311164b33",
+ "update_638_helper_level": {
+  "entry_raised_per_set": {
+   "U1 generic path (semi_implicit_update = 0)": false,
+   "U2 semi-implicit, all denominators > 0": false,
+   "U3 helper only: 638 both arms (denominator 0, < 0, > 0)": true,
+   "U4 helper only: x == 0 (+0.0, -0.0) with nonzero semi_implicit_update; 638 true arm last": true,
+   "U5 one element": false
+  },
+  "note": "helper only, not on any claim's path, no verdict evidence (PREREG 2026-12-09 entry, item 3)"
+ },
+ "wall_seconds": {
+  "bitwise": 0.01,
+  "helper_coverage": 0.27,
+  "mutation": 0.04,
+  "step_rk2": 3.11,
+  "step_rk3": 3.12,
+  "total": 6.55
+ }
+}
