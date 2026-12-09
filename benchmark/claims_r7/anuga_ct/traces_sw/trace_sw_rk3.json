@@ -1,0 +1,346 @@
+{
+ "anuga": "4.2.0",
+ "domain": "anuga.Domain (shallow water), rectangular_cross_domain(1, 1)",
+ "dt": 0.0078125,
+ "flow_algorithm": "DE0",
+ "forcing_terms": [
+  "manning_friction_semi_implicit"
+ ],
+ "method": "rk3",
+ "multiprocessor_mode": 1,
+ "quantity_openmp_state_helpers_called": [],
+ "semi_implicit_writers": [
+  "anuga.shallow_water.sw_domain_openmp_ext.manning_friction_flat_semi_implicit",
+  "anuga.shallow_water.sw_domain_openmp_ext.update_conserved_quantities"
+ ],
+ "state_writers": [
+  "anuga.shallow_water.sw_domain_openmp_ext.saxpy_conserved_quantities",
+  "anuga.shallow_water.sw_domain_openmp_ext.update_conserved_quantities"
+ ],
+ "step_compiled_calls": [
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:8046 (backup_conserved_quantities)",
+   "function": "backup_conserved_quantities",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.centroid_backup_values",
+    "xmomentum.centroid_backup_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:6150 (protect_against_infinitesimal_and_negative_heights)",
+   "function": "protect_new",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:5979 (distribute_to_vertices_and_edges)",
+   "function": "extrapolate_second_order_edge_sw",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:5624 (compute_fluxes)",
+   "function": "compute_fluxes_ext_central",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.explicit_update",
+    "xmomentum.explicit_update",
+    "ymomentum.explicit_update"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/friction.py:36 (manning_friction_semi_implicit)",
+   "function": "manning_friction_flat_semi_implicit",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "xmomentum.semi_implicit_update"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:6228 (update_conserved_quantities)",
+   "function": "update_conserved_quantities",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.centroid_values",
+    "xmomentum.centroid_values",
+    "xmomentum.semi_implicit_update",
+    "ymomentum.centroid_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:6150 (protect_against_infinitesimal_and_negative_heights)",
+   "function": "protect_new",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:5979 (distribute_to_vertices_and_edges)",
+   "function": "extrapolate_second_order_edge_sw",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.edge_values",
+    "xmomentum.edge_values",
+    "ymomentum.edge_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.boundary_values",
+    "xmomentum.boundary_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.boundary_values",
+    "xmomentum.boundary_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.boundary_values",
+    "xmomentum.boundary_values",
+    "ymomentum.boundary_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.boundary_values",
+    "xmomentum.boundary_values",
+    "ymomentum.boundary_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:5624 (compute_fluxes)",
+   "function": "compute_fluxes_ext_central",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.explicit_update",
+    "xmomentum.explicit_update",
+    "ymomentum.explicit_update"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/friction.py:36 (manning_friction_semi_implicit)",
+   "function": "manning_friction_flat_semi_implicit",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "xmomentum.semi_implicit_update",
+    "ymomentum.semi_implicit_update"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:6228 (update_conserved_quantities)",
+   "function": "update_conserved_quantities",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.centroid_values",
+    "xmomentum.centroid_values",
+    "xmomentum.semi_implicit_update",
+    "ymomentum.centroid_values",
+    "ymomentum.semi_implicit_update"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:8061 (saxpy_conserved_quantities)",
+   "function": "saxpy_conserved_quantities",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.centroid_values",
+    "xmomentum.centroid_values",
+    "ymomentum.centroid_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:6150 (protect_against_infinitesimal_and_negative_heights)",
+   "function": "protect_new",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:5979 (distribute_to_vertices_and_edges)",
+   "function": "extrapolate_second_order_edge_sw",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.edge_values",
+    "xmomentum.edge_values",
+    "ymomentum.edge_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.boundary_values",
+    "xmomentum.boundary_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.boundary_values",
+    "xmomentum.boundary_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.boundary_values",
+    "xmomentum.boundary_values",
+    "ymomentum.boundary_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.boundary_values",
+    "xmomentum.boundary_values",
+    "ymomentum.boundary_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:5624 (compute_fluxes)",
+   "function": "compute_fluxes_ext_central",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.explicit_update",
+    "xmomentum.explicit_update",
+    "ymomentum.explicit_update"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/friction.py:36 (manning_friction_semi_implicit)",
+   "function": "manning_friction_flat_semi_implicit",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "xmomentum.semi_implicit_update",
+    "ymomentum.semi_implicit_update"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:6228 (update_conserved_quantities)",
+   "function": "update_conserved_quantities",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.centroid_values",
+    "xmomentum.centroid_values",
+    "xmomentum.semi_implicit_update",
+    "ymomentum.centroid_values",
+    "ymomentum.semi_implicit_update"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:8061 (saxpy_conserved_quantities)",
+   "function": "saxpy_conserved_quantities",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.centroid_values",
+    "xmomentum.centroid_values",
+    "ymomentum.centroid_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:6150 (protect_against_infinitesimal_and_negative_heights)",
+   "function": "protect_new",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": []
+  },
+  {
+   "called_from": "anuga/shallow_water/shallow_water_domain.py:5979 (distribute_to_vertices_and_edges)",
+   "function": "extrapolate_second_order_edge_sw",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.edge_values",
+    "stage.vertex_values",
+    "xmomentum.edge_values",
+    "xmomentum.vertex_values",
+    "ymomentum.edge_values",
+    "ymomentum.vertex_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.boundary_values",
+    "xmomentum.boundary_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.boundary_values",
+    "xmomentum.boundary_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.boundary_values",
+    "xmomentum.boundary_values",
+    "ymomentum.boundary_values"
+   ]
+  },
+  {
+   "called_from": "anuga/shallow_water/boundaries.py:220 (evaluate_segment)",
+   "function": "evaluate_reflective_segment",
+   "module": "anuga.shallow_water.sw_domain_openmp_ext",
+   "writes": [
+    "stage.boundary_values",
+    "xmomentum.boundary_values",
+    "ymomentum.boundary_values"
+   ]
+  }
+ ],
+ "step_python_writes": [],
+ "timestepping_method": "rk3",
+ "y1_sha256": "7bff08bc5d7c9bcf47ff16a66a6b7e4730a65dad6fcdd7b4e5f6cd549f19ac37"
+}

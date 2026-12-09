@@ -1,0 +1,240 @@
+{
+ "claims": [
+  {
+   "against_generic": [
+    "rst_7",
+    "rst_144",
+    "rst_151",
+    "res_rk2_nf"
+   ],
+   "claim": "GeoscienceAustralia/anuga_core#3",
+   "claim_evidence": [
+    "docstr_rk2",
+    "rst_144",
+    "rst_151"
+   ],
+   "domain": "shallow-water Domain (stricter reading; see STOP)",
+   "function": "evolve_one_rk2_step",
+   "order": 2,
+   "scheme": "Heun's predictor–corrector",
+   "settling_candidates": [
+    "res_rk2",
+    "scope_48",
+    "prereg_66"
+   ],
+   "status": "defaulted (ambiguous)",
+   "stop": true,
+   "why": "The claim's own evidence is split: its function and tableau come from the Generic_Domain docstring (generic_domain.py.md:650-654), but its scheme name comes only from the DE1 section of flow_algorithms.rst, which is about the shallow-water equations (rst:7) and is selected with domain.set_flow_algorithm, a shallow-water Domain method (shallow_water_domain.py:4788). The record's resolution names Generic_Domain but says itself that the choice was not forced (why_not_forced), and SCOPE / PREREG inherit that resolution. No line settles which domain the claim is about.",
+   "writer": "A"
+  },
+  {
+   "against_generic": [],
+   "also": [
+    "res_rk2",
+    "scope_48",
+    "prereg_66"
+   ],
+   "claim": "GeoscienceAustralia/anuga_core#11",
+   "claim_evidence": [
+    "docstr_rk2"
+   ],
+   "domain": "Generic_Domain",
+   "function": "evolve_one_rk2_step",
+   "order": 2,
+   "scheme": "RK",
+   "settled_by": "docstr_rk2",
+   "status": "settled",
+   "stop": false,
+   "why": "The claim's only evidence is the docstring of Generic_Domain.evolve_one_rk2_step (lines 651-654 under the header at 650, which names the class); the record resolves to the same method.",
+   "writer": "B"
+  },
+  {
+   "against_generic": [
+    "rst_7",
+    "rst_181",
+    "rst_188",
+    "res_rk3_nf"
+   ],
+   "claim": "GeoscienceAustralia/anuga_core#4",
+   "claim_evidence": [
+    "docstr_rk3",
+    "rst_181",
+    "rst_188"
+   ],
+   "domain": "shallow-water Domain (stricter reading; see STOP)",
+   "function": "evolve_one_rk3_step",
+   "order": 3,
+   "scheme": "SSP-RK3",
+   "settling_candidates": [
+    "res_rk3",
+    "scope_11",
+    "prereg_66"
+   ],
+   "status": "defaulted (ambiguous)",
+   "stop": true,
+   "why": "As #3: function and tableau from the Generic_Domain docstring (generic_domain.py.md:659-664), scheme name only from the DE2 section of flow_algorithms.rst (shallow water, rst:7). The record's resolution names Generic_Domain but says the choice was not forced.",
+   "writer": "A"
+  },
+  {
+   "against_generic": [],
+   "also": [
+    "res_rk3",
+    "scope_11",
+    "prereg_66"
+   ],
+   "claim": "GeoscienceAustralia/anuga_core#12",
+   "claim_evidence": [
+    "docstr_rk3"
+   ],
+   "domain": "Generic_Domain",
+   "function": "evolve_one_rk3_step",
+   "order": 3,
+   "scheme": "RK",
+   "settled_by": "docstr_rk3",
+   "status": "settled",
+   "stop": false,
+   "why": "The claim's only evidence is the docstring of Generic_Domain.evolve_one_rk3_step (lines 660-664 under the header at 659); the record resolves to the same method.",
+   "writer": "B"
+  }
+ ],
+ "quotes": {
+  "docstr_rk2": {
+   "file": "benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md",
+   "line": 650,
+   "text": "[docstring: anuga.abstract_2d_finite_volumes.generic_domain.Generic_Domain.evolve_one_rk2_step (anuga/abstract_2d_finite_volumes/generic_domain.py, line 2179)]"
+  },
+  "docstr_rk3": {
+   "file": "benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/_docstrings/anuga/abstract_2d_finite_volumes/generic_domain.py.md",
+   "line": 659,
+   "text": "[docstring: anuga.abstract_2d_finite_volumes.generic_domain.Generic_Domain.evolve_one_rk3_step (anuga/abstract_2d_finite_volumes/generic_domain.py, line 2258)]"
+  },
+  "prereg_66": {
+   "file": "benchmark/claims_r7/PREREG_R7.md",
+   "line": 66,
+   "text": "3. Scope decisions: anuga generic RK2/RK3 (#3, #11, #4, #12) by COMPUTED-TRANSCRIBED, after G1. moose (6 keys, 7"
+  },
+  "prereg_69": {
+   "file": "benchmark/claims_r7/PREREG_R7.md",
+   "line": 69,
+   "text": "their state update computes x*c/c at each stage (core_kernels.c:2453 at the record commit), a nonlinear operation"
+  },
+  "res_rk2": {
+   "file": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841/attempt1/resolution.json",
+   "line": 43,
+   "text": "\"value\": \"Generic_Domain.evolve_one_rk2_step (generic_domain.py:2179), whose state updates run in C _update (quantity_openmp.c:634) and _saxpy_centroid_values (quantity_openmp.c:606)\","
+  },
+  "res_rk2_nf": {
+   "file": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk2-step__908ca2d841/attempt1/resolution.json",
+   "line": 45,
+   "text": "\"why_not_forced\": \"Other sites with the same name: the Domain.evolve_one_rk2_step override in shallow_water/shallow_water_domain.py:6748 (same Quantity.update / saxpy C kernels on CPU; GPU dispatch to _evolve_one_rk2_step_c/_gpu at 6762/6764), gpu_evolve_one_rk2_step in shallow_water/gpu/gpu_kernels.c:686 and its Cython wrapper evolve_one_rk2_step_gpu in shallow_water/sw_domain_gpu_ext.pyx:2275. All perform the state arithmetic in compiled code; the generic one is chosen as the most direct, solver-agnostic owner of the name.\""
+  },
+  "res_rk3": {
+   "file": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102/attempt1/resolution.json",
+   "line": 43,
+   "text": "\"value\": \"Generic_Domain.evolve_one_rk3_step (generic_domain.py:2258), whose state updates run in the Cython quantity_openmp_ext.update (quantity_openmp_ext.pyx:84)\","
+  },
+  "res_rk3_nf": {
+   "file": "benchmark/adapters_r5/adapters/GeoscienceAustralia__anuga_core__evolve-one-rk3-step__9fac99c102/attempt1/resolution.json",
+   "line": 45,
+   "text": "\"why_not_forced\": \"Other sites with this name: shallow_water/shallow_water_domain.py:7902 (Domain.evolve_one_rk3_step override, same structure, same Q.update/saxpy Cython kernels, RHS from the compiled shallow-water flux kernels); shallow_water/sw_domain_gpu_ext.pyx:2296 evolve_one_rk3_step_gpu and gpu/gpu_kernels.c:823 gpu_evolve_one_rk3_step (GPU path, C). The generic one is the base definition and is the most directly named.\""
+  },
+  "rst_144": {
+   "file": "benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/flow_algorithms.rst",
+   "line": 144,
+   "text": "DE1 — Runge–Kutta 2, CFL 1.0"
+  },
+  "rst_151": {
+   "file": "benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/flow_algorithms.rst",
+   "line": 151,
+   "text": "* **Time stepping:** 2nd-order Runge–Kutta (Heun's predictor–corrector) —"
+  },
+  "rst_181": {
+   "file": "benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/flow_algorithms.rst",
+   "line": 181,
+   "text": "DE2 — SSP-RK3, CFL 1.0"
+  },
+  "rst_188": {
+   "file": "benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/flow_algorithms.rst",
+   "line": 188,
+   "text": "* **Time stepping:** strong-stability-preserving 3rd-order Runge–Kutta — three"
+  },
+  "rst_7": {
+   "file": "benchmark/claims_r5/docs/GeoscienceAustralia__anuga_core/docs/source/setup_anuga_script/flow_algorithms.rst",
+   "line": 7,
+   "text": "ANUGA's flow algorithm controls how the shallow water equations are advanced in"
+  },
+  "scope_11": {
+   "file": "benchmark/claims_r7/SCOPE_COMPILED_R7.md",
+   "line": 44,
+   "text": "### 1.1 anuga `evolve_one_rk2_step` / `evolve_one_rk3_step` (claims #3, #11, #4, #12)"
+  },
+  "scope_48": {
+   "file": "benchmark/claims_r7/SCOPE_COMPILED_R7.md",
+   "line": 48,
+   "text": "- **Python (the scheme).** `Generic_Domain.evolve_one_rk2_step`, `abstract_2d_finite_volumes/generic_domain.py:2179`:"
+  }
+ },
+ "record_note": "The round 5 record's why_not_forced for rk2 says the shallow-water override uses the 'same Quantity.update / saxpy C kernels on CPU'; the traces in traces_sw/ show it does not (it uses the sw_domain_openmp_ext kernels). We note this; the record is not edited.",
+ "schema": "anuga-ct-domains-r7/1",
+ "shallow_water_traces": {
+  "rk2": {
+   "compiled_functions": [
+    "anuga.shallow_water.sw_domain_openmp_ext.backup_conserved_quantities",
+    "anuga.shallow_water.sw_domain_openmp_ext.compute_fluxes_ext_central",
+    "anuga.shallow_water.sw_domain_openmp_ext.evaluate_reflective_segment",
+    "anuga.shallow_water.sw_domain_openmp_ext.extrapolate_second_order_edge_sw",
+    "anuga.shallow_water.sw_domain_openmp_ext.manning_friction_flat_semi_implicit",
+    "anuga.shallow_water.sw_domain_openmp_ext.protect_new",
+    "anuga.shallow_water.sw_domain_openmp_ext.saxpy_conserved_quantities",
+    "anuga.shallow_water.sw_domain_openmp_ext.update_conserved_quantities"
+   ],
+   "flow_algorithm": "DE0",
+   "forcing_terms": [
+    "manning_friction_semi_implicit"
+   ],
+   "multiprocessor_mode": 1,
+   "quantity_openmp_state_helpers_called": [],
+   "semi_implicit_writers": [
+    "anuga.shallow_water.sw_domain_openmp_ext.manning_friction_flat_semi_implicit",
+    "anuga.shallow_water.sw_domain_openmp_ext.update_conserved_quantities"
+   ],
+   "state_writers": [
+    "anuga.shallow_water.sw_domain_openmp_ext.saxpy_conserved_quantities",
+    "anuga.shallow_water.sw_domain_openmp_ext.update_conserved_quantities"
+   ]
+  },
+  "rk3": {
+   "compiled_functions": [
+    "anuga.shallow_water.sw_domain_openmp_ext.backup_conserved_quantities",
+    "anuga.shallow_water.sw_domain_openmp_ext.compute_fluxes_ext_central",
+    "anuga.shallow_water.sw_domain_openmp_ext.evaluate_reflective_segment",
+    "anuga.shallow_water.sw_domain_openmp_ext.extrapolate_second_order_edge_sw",
+    "anuga.shallow_water.sw_domain_openmp_ext.manning_friction_flat_semi_implicit",
+    "anuga.shallow_water.sw_domain_openmp_ext.protect_new",
+    "anuga.shallow_water.sw_domain_openmp_ext.saxpy_conserved_quantities",
+    "anuga.shallow_water.sw_domain_openmp_ext.update_conserved_quantities"
+   ],
+   "flow_algorithm": "DE0",
+   "forcing_terms": [
+    "manning_friction_semi_implicit"
+   ],
+   "multiprocessor_mode": 1,
+   "quantity_openmp_state_helpers_called": [],
+   "semi_implicit_writers": [
+    "anuga.shallow_water.sw_domain_openmp_ext.manning_friction_flat_semi_implicit",
+    "anuga.shallow_water.sw_domain_openmp_ext.update_conserved_quantities"
+   ],
+   "state_writers": [
+    "anuga.shallow_water.sw_domain_openmp_ext.saxpy_conserved_quantities",
+    "anuga.shallow_water.sw_domain_openmp_ext.update_conserved_quantities"
+   ]
+  }
+ },
+ "stricter_reading_consequence": "Under the stricter (shallow-water Domain) reading the brief's recipe for a defaulted claim cannot be applied, so phase A STOPS for this claim: (1) on the shallow-water Domain the rk2/rk3 step never calls quantity_openmp_ext.update / saxpy_centroid_values / backup_centroid_values (traces_sw/: quantity_openmp_state_helpers_called is empty); `_update` and its line 638 are not on that path at all. Its state writers are sw_domain_openmp_ext.update_conserved_quantities (-> core_update_conserved_quantities, anuga/shallow_water/gpu/core_kernels.c:2400, via sw_domain_openmp.c:402) and saxpy_conserved_quantities (-> core_saxpy_conserved_quantities, core_kernels.c:2714, which also does the RK3 `/ c` in C); the semi-implicit writer is the C kernel manning_friction_flat_semi_implicit (friction.py:36), not friction.py:139-140 (linear_friction, not a default forcing term). (2) That update kernel computes x*c/c (core_kernels.c:2453), the reason PREREG_R7.md keeps DE1/DE2 NOT REACHED (line 69 below); transcribing it here would contradict that entry. (3) PREREG_R7.md line 66 calls all four claims 'generic'. The brief says PREREG wins and to STOP on a difference: the domain of this claim needs a ruling before any phase A piece is graded for it.",
+ "summary": {
+  "GeoscienceAustralia/anuga_core#11": "settled: Generic_Domain",
+  "GeoscienceAustralia/anuga_core#12": "settled: Generic_Domain",
+  "GeoscienceAustralia/anuga_core#3": "defaulted (ambiguous): shallow-water Domain (stricter reading; see STOP)",
+  "GeoscienceAustralia/anuga_core#4": "defaulted (ambiguous): shallow-water Domain (stricter reading; see STOP)"
+ }
+}
