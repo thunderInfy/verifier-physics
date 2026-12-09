@@ -249,3 +249,27 @@ def test_chain_adds_up_catches_a_wrong_row():
     for i in range(len(ch["rows"])):
         bad = [dict(r, count=r["count"] + (k == i)) for k, r in enumerate(ch["rows"])]
         assert not P.chain_adds_up(bad, ch["checks"]), f"row {i} is in no check"
+
+
+# ---------------------------------------------------------------- the UNDER-SPECIFIED why names each citation once
+
+def test_why_once_drops_repeated_citations_only():
+    rec = {"open_range": [
+        {"file": "d.md", "line": 3, "match": "at least five", "where": "claim quote", "text": "x"},
+        {"file": "d.md", "line": 3, "match": "at least five", "where": "cited line", "text": "- x"},
+        {"file": "d.md", "line": 9, "match": "at least two", "where": "cited line", "text": "y"}]}
+    d = L.under_specified(rec)
+    assert d["class"] == L.UNDER_SPECIFIED
+    assert d["why"].count("d.md:3 'at least five'") == 2          # the rule itself is unchanged
+    once = P.why_once(d["why"])
+    assert once == ("open range (d.md:3 'at least five'; d.md:9 'at least two'), no docs-named member, "
+                    "no reachable example names the data")
+    assert P.why_once(once) == once
+    assert P.why_once("the docs name a member: a:1; a:1") == "the docs name a member: a:1; a:1"
+
+
+def test_committed_report_prints_the_trixi_quote_once():
+    with open(os.path.join(os.path.dirname(P.__file__), "REPORT_RECLASS_R7.md")) as fh:
+        line = next(x for x in fh if x.startswith("UNDER-SPECIFIED:"))
+    assert "trixi-framework/Trixi.jl#2" in line
+    assert line.count("docs/src/time_integration.md:220 'at least five'") == 1

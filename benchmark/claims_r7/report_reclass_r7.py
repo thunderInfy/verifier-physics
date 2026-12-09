@@ -100,6 +100,21 @@ def rhs_rule_provenance(path: str = RHS_RULE) -> dict:
     return {"subject": RHS_RULE_SUBJECT, "sha256": sha, "as_decided": sha == RHS_RULE_SHA256}
 
 
+_US_HEAD, _US_TAIL = "open range (", "), no docs-named member, no reachable example names the data"
+
+
+def why_once(why: str) -> str:
+    """link_chain_r7.under_specified's why with each cited 'file:line 'match'' named once. The link-chain record
+    keeps the claim quote and the cited line as two open-range entries (they differ in 'where' and 'text'), and the
+    why lists both, so a claim whose quote is its cited line (Trixi.jl #2) printed the same citation twice. The rule
+    and the record are unchanged (link_chain_r7.py is pinned by the record's builder_sha256); only the printed why
+    drops repeats. A why of any other form is returned as is."""
+    if not (why.startswith(_US_HEAD) and why.endswith(_US_TAIL)):
+        return why
+    cited = why[len(_US_HEAD):-len(_US_TAIL)].split("; ")
+    return _US_HEAD + "; ".join(dict.fromkeys(cited)) + _US_TAIL
+
+
 def _order(ids, pre):
     return sorted(ids, key=lambda c: (pre.index(c) if c in pre else len(pre), c))
 
@@ -119,7 +134,8 @@ def build(pre: list[str], under_specified: dict, rhs_rows: list[dict], expected=
     return {
         "denominators": {"preregistered": len(pre), "after_entry": len(pre) - len(moved)},
         "moved": moved,
-        "under_specified": {"count": len(us), "claims": [{"claim": c, "why": under_specified[c]["why"]} for c in us]},
+        "under_specified": {"count": len(us), "claims": [{"claim": c, "why": why_once(under_specified[c]["why"])}
+                                                                 for c in us]},
         "link_chain": link_chain_provenance(link_chain_path),
         "no_injectable_rhs": {"count": len(rhs), "limitation": LIMITATION, "same_operator": SAME_OPERATOR,
                               "stated_in_advance": STATED_IN_ADVANCE, "rule":rhs_rule_provenance(rhs_rule_path),

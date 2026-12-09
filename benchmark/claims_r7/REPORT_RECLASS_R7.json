@@ -496,7 +496,7 @@
   "claims": [
    {
     "claim": "trixi-framework/Trixi.jl#2",
-    "why": "open range (docs/src/time_integration.md:220 'at least five'; docs/src/time_integration.md:220 'at least five'), no docs-named member, no reachable example names the data"
+    "why": "open range (docs/src/time_integration.md:220 'at least five'), no docs-named member, no reachable example names the data"
    }
   ],
   "count": 1
