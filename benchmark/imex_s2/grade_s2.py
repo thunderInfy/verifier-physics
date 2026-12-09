@@ -60,7 +60,11 @@ that evaluate one; make_inputs.py docstring); per key and in total, the rows tha
 (benchmark/prereg/20261209T200504Z-imex-s2-grading-clarify.md) makes no prediction (a literal with fewer than 4
 places). Grader extras (route, n, m, reasons, rank diagnostics) per key for a hand check. FINDINGS (report only, never
 read by a grade) are printed beside their keys: ARK2GKC's docstring cites [GKC2013] while the shipped default table
-differs from the paper's.
+differs from the paper's. NOT APPLICABLE (report only, field "not_applicable", never read by a grade): per key and in
+total, the cells of a row that do not apply to the case the source has ((a) and (b) on R; all three on S and X; the
+exact cell on D), by column and by the cell's form. For a run already graded,
+    uv run python benchmark/imex_s2/grade_s2.py --run 1 --not-applicable-only
+writes NOT_APPLICABLE_run1.json / .md and leaves GRADES_run1.* as committed.
 """
 from __future__ import annotations
 
@@ -263,6 +267,99 @@ def grade_b(form: str, k: int | None, cell: str, b: dict | None) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- cells that do not apply (REPORT ONLY)
+# Which representation case a key has is fixed by the source (predictions (b) HOW A ROW READS; grading
+# clarifications (2)), so of the three cells of a row only some apply: on R the exact cell; on S none of the three
+# (the S rule of (b) is graded in their place); on D the (a) and (b) cells; on X none (only the case letter). The
+# cells that do not apply are COUNTED here, never graded: nothing below is read by grade_key or totals_of.
+
+NA_COLUMNS = ("exact", "a", "b")
+APPLIES = {"R": ("exact",), "S": (), "D": ("a", "b"), "X": ()}
+FORM_LABEL = {
+    "exact": {"VERIFIED": "VERIFIED (exact)", "none": "n/a (no prediction)"},
+    "a": {"a1": "PASS (a1), witness = the literature table",
+          "a1_if_4_places": "PASS (a1), witness = the literature table, if every printed literal has >= 4 places",
+          "pass_any": "PASS by (a1) or (a2) (route not predicted)",
+          "pass_if_n_ge_m": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+          "unknown_no_square": "UNKNOWN (no square system)",
+          "none": "no prediction"},
+    "b": {"pass_rational": "PASS (conditional), literals read as rationals",
+          "pass_surd": "PASS (conditional), every literal in Q(sqrt k)",
+          "none": "no prediction"},
+}
+
+
+def _form_of(col: str, cell: str) -> str:
+    return {"exact": form_exact, "a": form_a, "b": lambda c: form_b(c)[0]}[col](cell)
+
+
+def not_applicable_key(row: dict, rec: dict | None, inp: dict | None) -> dict:
+    """The cells of one row that do not apply, given the case the run read (the class grade_key reads)."""
+    case = (inp or {}).get("class", "X") if rec is not None else None
+    applies = APPLIES.get(case, ())
+    why = f"not applicable: case {case}" if case else "not applicable: key missing from the run file"
+    cells = []
+    for col in NA_COLUMNS:
+        if col in applies:
+            continue
+        f = _form_of(col, row[col])
+        cells.append({"column": col, "form": f, "label": FORM_LABEL[col][f], "cell": row[col], "why": why})
+    return {"key": row["key"], "case": case, "predicted_case": letter(row["type"]), "cells": cells}
+
+
+def not_applicable_totals(per_key: list[dict]) -> dict:
+    by_col = {c: {"total": 0, "by_form": {}, "by_case": {}} for c in NA_COLUMNS}
+    by_case_form: dict[str, dict[str, dict[str, int]]] = {}
+    for k in per_key:
+        case = k["case"] or "missing"
+        for c in k["cells"]:
+            col = by_col[c["column"]]
+            col["total"] += 1
+            col["by_form"][c["label"]] = col["by_form"].get(c["label"], 0) + 1
+            col["by_case"][case] = col["by_case"].get(case, 0) + 1
+            d = by_case_form.setdefault(case, {}).setdefault(c["column"], {})
+            d[c["label"]] = d.get(c["label"], 0) + 1
+    for col in by_col.values():
+        col["by_form"] = dict(sorted(col["by_form"].items()))
+        col["by_case"] = dict(sorted(col["by_case"].items()))
+    return {"total": sum(c["total"] for c in by_col.values()),
+            "keys_with_any": sum(1 for k in per_key if k["cells"]),
+            "by_column": by_col,
+            "by_case_column_form": {c: by_case_form[c] for c in sorted(by_case_form)}}
+
+
+def not_applicable(run: dict, rows: dict, inputs: dict) -> dict:
+    """REPORT ONLY: the prediction cells that do not apply, per key and in total (never read by a grade)."""
+    recs = {r["key"]: r for r in run.get("keys", [])}
+    inp = {k["key"]: k for k in inputs["keys"]}
+    per_key = [not_applicable_key(row, recs.get(k), inp.get(k)) for k, row in rows.items()]
+    return {"report_only": "counted, never graded: no grade reads this field", "totals":
+            not_applicable_totals(per_key), "keys": [k for k in per_key if k["cells"]]}
+
+
+def render_na_md(na: dict) -> list[str]:
+    t = na["totals"]
+    L = [f"Prediction cells that do not apply (REPORT ONLY, never graded): {t['total']} in total, on "
+         f"{t['keys_with_any']} keys. On a key read as case R the (a) and (b) cells do not apply; on case S none of "
+         "the three (the S rule of predictions (b) is graded instead of the exact cell); on case D the exact cell; on "
+         "case X none (predictions (b); grading clarifications (2)).", ""]
+    for col, c in t["by_column"].items():
+        L.append(f"- column {col}: {c['total']} (by case: "
+                 + (", ".join(f"{k} {v}" for k, v in c["by_case"].items()) or "none") + ")")
+        for lab, n in c["by_form"].items():
+            L.append(f"  - {n} x '{lab}'")
+    L += ["", "By case, column and form:", ""]
+    for case, cols in t["by_case_column_form"].items():
+        L.append(f"- case {case}: " + "; ".join(
+            f"{col}: " + ", ".join(f"{n} x '{lab}'" for lab, n in forms.items()) for col, forms in cols.items()))
+    L += ["", "| key | case read (predicted) | column | cell form | cell text |", "|---|---|---|---|---|"]
+    for k in na["keys"]:
+        for c in k["cells"]:
+            L.append("| " + " | ".join(_cell(x) for x in [k["key"], f"{k['case'] or '-'} ({k['predicted_case']})",
+                                                           c["column"], c["label"], c["cell"]]) + " |")
+    return L
+
+
 def grade_key(row: dict, rec: dict | None, inp: dict | None) -> dict:
     preds = []
     want = letter(row["type"])
@@ -339,7 +436,9 @@ def grade_rows(run: dict, rows: dict, inputs: dict) -> dict:
         g["extras"] = extras_of(r, inp.get(g["key"]))
     totals = totals_of(grades, recs, inp)
     return {"predictions": PREDICTIONS, "run": run.get("run"), "inputs_sha256": run.get("inputs_sha256"),
-            "main_sha": run.get("main_sha"), "notes": notes, "totals": totals, "keys": grades}
+            "main_sha": run.get("main_sha"), "notes": notes, "totals": totals, "keys": grades,
+            # REPORT ONLY (computed after every grade, read by none)
+            "not_applicable": not_applicable(run, rows, inputs)}
 
 
 def extras_of(r: dict, inp: dict | None) -> list[str]:
@@ -477,8 +576,10 @@ def render_md(g: dict) -> str:
           f"{t['r_float_division_source_slashes']} `/` written in the source (each once); "
           f"{t['r_float_division_entries_written']} table entries that evaluate one (each source once, defaults "
           f"not counted again; a written `/` used by two entries counts twice)",
-          f"- routes: {t['routes']}", "",
-          "## Per key", "",
+          f"- routes: {t['routes']}", ""]
+    if g.get("not_applicable"):
+        L += ["## Cells that do not apply (report only)", ""] + render_na_md(g["not_applicable"]) + [""]
+    L += ["## Per key", "",
           f"[T] beside every (b) verdict: CONDITIONAL on its identification assumption; {TRUST_B}.", "",
           "| key | scheme | case | graded predictions | result | (b), conditional | why |",
           "|---|---|---|---|---|---|---|"]
@@ -515,12 +616,37 @@ def grade_file(n: int, out_dir: Path = OUT_DIR, write: bool = True) -> dict:
     return g
 
 
+def not_applicable_file(n: int, out_dir: Path = OUT_DIR, write: bool = True) -> dict:
+    """NOT_APPLICABLE_run<n>.json / .md from the predictions entry, the INPUTS file the run names and run_<n>.json
+    only (no reader call, no grade; GRADES_run<n>.* and run_<n>.json are not touched)."""
+    run = json.loads((Path(out_dir) / f"run_{n}.json").read_text(encoding="utf-8"))
+    inputs = json.loads((ROOT / run["inputs"]).read_text(encoding="utf-8"))
+    rows = read_predictions((ROOT / PREDICTIONS).read_text(encoding="utf-8"))
+    na = {"predictions": PREDICTIONS, "run": run.get("run"), "inputs": run["inputs"],
+          "inputs_sha256": run.get("inputs_sha256"), **not_applicable(run, rows, inputs)}
+    if write:
+        (Path(out_dir) / f"NOT_APPLICABLE_run{n}.json").write_text(
+            json.dumps(na, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        md = [f"# IMEX stage 2, run {na['run']}: prediction cells that do not apply (report only)", "",
+              f"From {PREDICTIONS}, {na['inputs']} (sha256 {na['inputs_sha256']}) and run_{n}.json only; no reader "
+              f"call, no grade. GRADES_run{n}.* are unchanged (benchmark/imex_s2/grade_s2.py, not_applicable).", ""]
+        (Path(out_dir) / f"NOT_APPLICABLE_run{n}.md").write_text("\n".join(md + render_na_md(na)) + "\n",
+                                                                encoding="utf-8")
+    return na
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--run", type=int, required=True)
     ap.add_argument("--out", type=Path, default=OUT_DIR)
     ap.add_argument("--stdout", action="store_true")
+    ap.add_argument("--not-applicable-only", action="store_true",
+                    help="write only NOT_APPLICABLE_run<n>.json/.md (the GRADES files are not touched)")
     a = ap.parse_args(argv)
+    if a.not_applicable_only:
+        na = not_applicable_file(a.run, a.out, write=not a.stdout)
+        print(f"cells that do not apply: {na['totals']['total']} on {na['totals']['keys_with_any']} keys")
+        return
     g = grade_file(a.run, a.out, write=not a.stdout)
     if a.stdout:
         print(render_md(g), end="")

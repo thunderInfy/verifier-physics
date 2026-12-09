@@ -327,6 +327,73 @@ def test_ark2gkc_finding_is_reported_and_never_grades(synthetic_run):
     assert md.count("FINDING (report only, not a grade)") == 4       # in two table rows and two list lines
 
 
+def _with_s_key(run, doc):
+    """The synthetic run plus a case S key #8 (exact VERIFIED) predicted S, and a key #9 missing from the run."""
+    import copy
+    run, doc, rows = copy.deepcopy(run), copy.deepcopy(doc), predictions()
+    run["keys"].append({"key": f"{REPO}#8", "exact": {"verdict": "VERIFIED", "reason": None}})
+    doc["keys"].append(key(8, "S", 2, ["exact"]))
+    rows[f"{REPO}#8"] = row(8, "irrational, Q(sqrt 2)", a="PASS by (a1) or (a2) if the certificate's n >= m = 6, "
+                            "else UNKNOWN (no square system)", b="PASS (conditional), every literal in Q(sqrt 2)")
+    rows[f"{REPO}#9"] = row(9, "decimal", a="UNKNOWN (no square system): n = 2 < m = 4")
+    return run, doc, rows
+
+
+def test_not_applicable_cells_per_key_and_in_total(synthetic_run):
+    """Cells that do not apply to the case the source has: (a), (b) on R; all three on S and X; exact on D."""
+    run, doc, rows = _with_s_key(*synthetic_run[:2])
+    na = gs.grade_rows(run, rows, doc)["not_applicable"]
+    by = {k["key"].split("#")[1]: k for k in na["keys"]}
+    cols = {n: [(c["column"], c["form"]) for c in k["cells"]] for n, k in by.items()}
+    assert cols == {"1": [("a", "a1"), ("b", "pass_rational")],
+                    "2": [("exact", "none")], "3": [("exact", "none")], "4": [("exact", "none")],
+                    "5": [("exact", "VERIFIED"), ("a", "a1"), ("b", "pass_rational")],
+                    "8": [("exact", "none"), ("a", "pass_if_n_ge_m"), ("b", "pass_surd")],
+                    "9": [("exact", "none"), ("a", "unknown_no_square"), ("b", "none")]}
+    assert by["8"]["cells"][1]["why"] == "not applicable: case S" and by["8"]["predicted_case"] == "S"
+    assert by["2"]["cells"][0]["why"] == "not applicable: case D"
+    assert by["9"]["case"] is None and "missing" in by["9"]["cells"][0]["why"]
+    t = na["totals"]
+    assert t["total"] == 14 and t["keys_with_any"] == 7
+    assert {c: v["total"] for c, v in t["by_column"].items()} == {"exact": 6, "a": 4, "b": 4}
+    assert t["by_column"]["a"]["by_form"] == {
+        "PASS (a1), witness = the literature table": 2,
+        "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)": 1,
+        "UNKNOWN (no square system)": 1}
+    assert t["by_column"]["a"]["by_case"] == {"R": 1, "S": 1, "X": 1, "missing": 1}
+    assert t["by_column"]["exact"]["by_case"] == {"D": 3, "S": 1, "X": 1, "missing": 1}
+    assert t["by_column"]["exact"]["by_form"] == {"VERIFIED (exact)": 1, "n/a (no prediction)": 5}
+    assert t["by_case_column_form"]["S"] == {
+        "exact": {"n/a (no prediction)": 1},
+        "a": {"PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)": 1},
+        "b": {"PASS (conditional), every literal in Q(sqrt k)": 1}}
+    md = gs.render_md(gs.grade_rows(run, rows, doc))
+    assert "## Cells that do not apply (report only)" in md and "14 in total, on 7 keys" in md
+
+
+def test_not_applicable_is_never_read_by_a_grade(synthetic_run, monkeypatch):
+    run, doc, rows = _with_s_key(*synthetic_run[:2])
+    plain = gs.grade_rows(run, rows, doc)
+    monkeypatch.setattr(gs, "not_applicable", lambda *a: {"forged": True})
+    forged = gs.grade_rows(run, rows, doc)
+    assert {k: v for k, v in forged.items() if k != "not_applicable"} == \
+        {k: v for k, v in plain.items() if k != "not_applicable"}
+
+
+def test_run1_grades_unchanged_by_the_report_field():
+    """Recomputing run 1's grades from the committed run_1.json gives the committed GRADES_run1.json byte for byte,
+    once the report-only field is dropped; NOT_APPLICABLE_run1.json is what the grader computes."""
+    out = ROOT / "benchmark" / "imex_s2" / "out"
+    committed = (out / "GRADES_run1.json").read_text(encoding="utf-8")
+    g = gs.grade_file(1, out, write=False)
+    assert "not_applicable" not in json.loads(committed)
+    g = {k: v for k, v in g.items() if k != "not_applicable"}
+    assert json.dumps(g, indent=1, ensure_ascii=False) + "\n" == committed
+    na = gs.not_applicable_file(1, out, write=False)
+    assert json.dumps(na, indent=1, ensure_ascii=False) + "\n" == \
+        (out / "NOT_APPLICABLE_run1.json").read_text(encoding="utf-8")
+
+
 def test_mismatch_stops_the_run_with_a_partial_file(tmp_path):
     pop = population()
     keys = pop[:2] + [stop_keys()[0]] + pop[2:]

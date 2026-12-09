@@ -1,0 +1,1527 @@
+{
+ "predictions": "benchmark/prereg/20261209T141930Z-prereg-imex-s2-predictions.md",
+ "run": 1,
+ "inputs": "benchmark/imex_s2/out/INPUTS.json",
+ "inputs_sha256": "57964f690a16f4bc46073eae547babbbfc0f3805552b1eb77bc05361d018101a",
+ "report_only": "counted, never graded: no grade reads this field",
+ "totals": {
+  "total": 145,
+  "keys_with_any": 59,
+  "by_column": {
+   "exact": {
+    "total": 39,
+    "by_form": {
+     "VERIFIED (exact)": 3,
+     "n/a (no prediction)": 36
+    },
+    "by_case": {
+     "D": 6,
+     "S": 32,
+     "X": 1
+    }
+   },
+   "a": {
+    "total": 53,
+    "by_form": {
+     "PASS (a1), witness = the literature table": 21,
+     "PASS (a1), witness = the literature table, if every printed literal has >= 4 places": 2,
+     "PASS by (a1) or (a2) (route not predicted)": 6,
+     "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)": 22,
+     "UNKNOWN (no square system)": 2
+    },
+    "by_case": {
+     "R": 20,
+     "S": 32,
+     "X": 1
+    }
+   },
+   "b": {
+    "total": 53,
+    "by_form": {
+     "PASS (conditional), every literal in Q(sqrt k)": 22,
+     "PASS (conditional), literals read as rationals": 23,
+     "no prediction": 8
+    },
+    "by_case": {
+     "R": 20,
+     "S": 32,
+     "X": 1
+    }
+   }
+  },
+  "by_case_column_form": {
+   "D": {
+    "exact": {
+     "n/a (no prediction)": 6
+    }
+   },
+   "R": {
+    "a": {
+     "PASS (a1), witness = the literature table": 18,
+     "PASS (a1), witness = the literature table, if every printed literal has >= 4 places": 2
+    },
+    "b": {
+     "PASS (conditional), literals read as rationals": 20
+    }
+   },
+   "S": {
+    "exact": {
+     "n/a (no prediction)": 30,
+     "VERIFIED (exact)": 2
+    },
+    "a": {
+     "PASS by (a1) or (a2) (route not predicted)": 6,
+     "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)": 22,
+     "UNKNOWN (no square system)": 2,
+     "PASS (a1), witness = the literature table": 2
+    },
+    "b": {
+     "PASS (conditional), every literal in Q(sqrt k)": 22,
+     "no prediction": 8,
+     "PASS (conditional), literals read as rationals": 2
+    }
+   },
+   "X": {
+    "exact": {
+     "VERIFIED (exact)": 1
+    },
+    "a": {
+     "PASS (a1), witness = the literature table": 1
+    },
+    "b": {
+     "PASS (conditional), literals read as rationals": 1
+    }
+   }
+  }
+ },
+ "keys": [
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#10",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#11",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#12",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#13",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_any",
+     "label": "PASS by (a1) or (a2) (route not predicted)",
+     "cell": "PASS by (a1) or (a2) (route not predicted): n = 10 decimal entries (A_I 3, b_I 2, A_E 3, b_E 2 in the [BPR12] table) >= m = 6",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#14",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (tableau not seen)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "none",
+     "label": "no prediction",
+     "cell": "no prediction",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#15",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "unknown_no_square",
+     "label": "UNKNOWN (no square system)",
+     "cell": "UNKNOWN (no square system, ikraw Q1): a 3-row pair of ARS type has at most n = 12 nonzero entries (A_E 3, A_I 3, b_E 3, b_I 3) and at least m = 18 order <= 3 coloured conditions involve A entries; no rational witness expected (irrational table)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "none",
+     "label": "no prediction",
+     "cell": "no prediction",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#16",
+   "case": "D",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case D"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#17",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1_if_4_places",
+     "label": "PASS (a1), witness = the literature table, if every printed literal has >= 4 places",
+     "cell": "PASS (a1), witness = the literature table, if every printed literal has >= 4 places (simplest rational in each half-ulp box is the exact entry)",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#18",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_any",
+     "label": "PASS by (a1) or (a2) (route not predicted)",
+     "cell": "PASS by (a1) or (a2) (route not predicted): n = 14 (A_E 3, A_I 5, b_E 3, b_I 3) >= m = 6",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#21",
+   "case": "D",
+   "predicted_case": "D",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a (no exact table exists in the literature)",
+     "why": "not applicable: case D"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#22",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#23",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#24",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#25",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#26",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#27",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 3)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#28",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#29",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#30",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "none",
+     "label": "no prediction",
+     "cell": "no prediction (the paper's printed decimal is not within 1 ulp of (2 -/+ sqrt 3)/3; identification may fail)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#31",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "none",
+     "label": "no prediction",
+     "cell": "no prediction (the paper's printed decimal is not within 1 ulp of (2 -/+ sqrt 3)/3; identification may fail)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#32",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#33",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#34",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#35",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if n >= m, else UNKNOWN (no square system); expected UNKNOWN: two implicit stages leave few irrational entries against the order-3 conditions that involve them; n not counted",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 3)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#36",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#37",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_any",
+     "label": "PASS by (a1) or (a2) (route not predicted)",
+     "cell": "PASS by (a1) or (a2) (route not predicted): with rational entries exact, n = 3 (A_I) >= m = 2 (E[I], I[I]); with all entries decimal, n >= 9 >= m = 6",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#38",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#39",
+   "case": "S",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "VERIFIED",
+     "label": "VERIFIED (exact)",
+     "cell": "VERIFIED (exact)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#41",
+   "case": "D",
+   "predicted_case": "D",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a (no exact table in the literature)",
+     "why": "not applicable: case D"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#47",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#48",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#49",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#50",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "unknown_no_square",
+     "label": "UNKNOWN (no square system)",
+     "cell": "UNKNOWN (no square system, ikraw Q1): a 3-row pair of ARS type has at most n = 12 nonzero entries (A_E 3, A_I 3, b_E 3, b_I 3) and at least m = 18 order <= 3 coloured conditions involve A entries; no rational witness expected (irrational table)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "none",
+     "label": "no prediction",
+     "cell": "no prediction",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#51",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (tableau not seen)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "none",
+     "label": "no prediction",
+     "cell": "no prediction",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#52",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_any",
+     "label": "PASS by (a1) or (a2) (route not predicted)",
+     "cell": "PASS by (a1) or (a2) (route not predicted): n = 10 decimal entries (A_I 3, b_I 2, A_E 3, b_E 2 in the [BPR12] table) >= m = 6",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#53",
+   "case": "D",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case D"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#54",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1_if_4_places",
+     "label": "PASS (a1), witness = the literature table, if every printed literal has >= 4 places",
+     "cell": "PASS (a1), witness = the literature table, if every printed literal has >= 4 places (simplest rational in each half-ulp box is the exact entry)",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#55",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#56",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#57",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#58",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#59",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 3)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#60",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#61",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#62",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "none",
+     "label": "no prediction",
+     "cell": "no prediction (the paper's printed decimal is not within 1 ulp of (2 -/+ sqrt 3)/3; identification may fail)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#63",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if the certificate's n >= m = 6, else UNKNOWN (no square system); n not counted (table not rebuilt)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "none",
+     "label": "no prediction",
+     "cell": "no prediction (the paper's printed decimal is not within 1 ulp of (2 -/+ sqrt 3)/3; identification may fail)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#64",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#65",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#66",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#67",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_if_n_ge_m",
+     "label": "PASS by (a1) or (a2) if the certificate's n >= m, else UNKNOWN (no square system)",
+     "cell": "PASS by (a1) or (a2) if n >= m, else UNKNOWN (no square system); expected UNKNOWN: two implicit stages leave few irrational entries against the order-3 conditions that involve them; n not counted",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 3)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#68",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#69",
+   "case": "D",
+   "predicted_case": "D",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a (no exact table exists in the literature)",
+     "why": "not applicable: case D"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#70",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#73",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_any",
+     "label": "PASS by (a1) or (a2) (route not predicted)",
+     "cell": "PASS by (a1) or (a2) (route not predicted): n = 14 (A_E 3, A_I 5, b_E 3, b_I 3) >= m = 6",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#74",
+   "case": "S",
+   "predicted_case": "S",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a: the literature table is irrational; exact rationals in the source would not be this table (no prediction)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "pass_any",
+     "label": "PASS by (a1) or (a2) (route not predicted)",
+     "cell": "PASS by (a1) or (a2) (route not predicted): with rational entries exact, n = 3 (A_I) >= m = 2 (E[I], I[I]); with all entries decimal, n >= 9 >= m = 6",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_surd",
+     "label": "PASS (conditional), every literal in Q(sqrt k)",
+     "cell": "PASS (conditional), every literal in Q(sqrt 2)",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#75",
+   "case": "R",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case R"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case R"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#76",
+   "case": "S",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "VERIFIED",
+     "label": "VERIFIED (exact)",
+     "cell": "VERIFIED (exact)",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case S"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case S"
+    }
+   ]
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#77",
+   "case": "D",
+   "predicted_case": "D",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "none",
+     "label": "n/a (no prediction)",
+     "cell": "n/a (no exact table in the literature)",
+     "why": "not applicable: case D"
+    }
+   ]
+  },
+  {
+   "key": "mberto79/XCALibre.jl#0",
+   "case": "X",
+   "predicted_case": "R",
+   "cells": [
+    {
+     "column": "exact",
+     "form": "VERIFIED",
+     "label": "VERIFIED (exact)",
+     "cell": "VERIFIED (exact)",
+     "why": "not applicable: case X"
+    },
+    {
+     "column": "a",
+     "form": "a1",
+     "label": "PASS (a1), witness = the literature table",
+     "cell": "PASS (a1), witness = the literature table",
+     "why": "not applicable: case X"
+    },
+    {
+     "column": "b",
+     "form": "pass_rational",
+     "label": "PASS (conditional), literals read as rationals",
+     "cell": "PASS (conditional), literals read as rationals",
+     "why": "not applicable: case X"
+    }
+   ]
+  }
+ ]
+}
