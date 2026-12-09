@@ -200,3 +200,35 @@ exact-type run for anuga #3, #4, #11, #12. No claim outcome had been computed.
    override uses the same Quantity.update / saxpy C kernels; the phase A traces (anuga_ct/traces_sw) show it does not
    (it uses sw_domain_openmp_ext.update_conserved_quantities / saxpy_conserved_quantities). The round 5 record is left
    as it stands.
+
+## 2026-12-09 Round 7, anuga COMPUTED-TRANSCRIBED: how the exact-type run decides branches in the transcription (written after phase B hit the obstacle, before any grade was computed)
+
+Written after phase B (benchmark/claims_r7/anuga_ct/REPORT_ANUGA_CT_R7) stopped at the transcription's
+`x == 0` test (quantity_openmp.c:631), which the linear-form probe rejects as a data-dependent branch, and before any
+coefficient table, order or grade for anuga #3, #4, #11, #12 was computed. The transcription is not changed: it is the
+step the phase A bitwise check certified.
+
+1. Valued forms. In the exact-type run each state entry is a linear form (as in physverify.stepmap) carried in
+   lockstep with its exact value (Fraction) at the probed inputs of PHASE_A_R7. Doubles are never used to decide
+   anything.
+2. Two kinds of comparison.
+   (a) Constant-form comparisons: every operand is structurally a constant form. They are decided exactly from the
+       form; no value is read. (Example: the line 637 denominator is the constant form 1, so line 638 is decided from
+       the form, and line 641 divides by the constant 1.)
+   (b) Value-decided comparisons: some operand is a non-constant form (example: line 631, `x == 0` on a state entry).
+       The branch taken is the one the exact value selects, and it is logged with its site.
+3. Arm rule, for every value-decided comparison: the result is computed as a form under both arms. The step is graded
+   only if the two forms are identical at every value-decided comparison; then the coefficient table does not depend
+   on the path, and the report says so. If any pair differs, NO GRADE. "Path-conditional" is used only where an arm
+   raises, and only at constant-form comparisons as in 2 (a).
+4. Division. Division by a constant non-zero form is linear. A numerator counts as zero only if it is structurally the
+   constant-0 form; then numerator / d is the constant-0 form for any d that is not structurally the zero form (the
+   identity holds wherever d is non-zero; no value of d is read). A numerator that evaluates to 0 at the probed inputs
+   but is not structurally 0 is never read as 0: dividing it by a non-constant form is nonlinear and gives NO GRADE.
+5. Negative controls, committed with the machinery and run before any claim run: (i) a toy step whose two arms at a
+   value-decided branch give different forms must give NO GRADE; (ii) a toy step whose numerator evaluates to 0 at the
+   probed inputs but is not structurally 0 must give NO GRADE or the right form, never a silent 0. Both must also be
+   shown to fail if the corresponding rule is disabled (so the controls test something). If either control does not
+   behave as stated, no claim is run.
+6. Grade name unchanged: COMPUTED-TRANSCRIBED, with every carried line of the earlier entries (trusted step named,
+   item 4 limit, EQUIVALENT-AT-INTERFACE line, #3/#4 NOT REACHED clause on the grade's line).
