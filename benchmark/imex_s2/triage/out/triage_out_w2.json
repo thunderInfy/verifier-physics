@@ -1,0 +1,772 @@
+[
+ {
+  "id": "T001",
+  "classes": [
+   "order"
+  ],
+  "cite": [
+   "docs/src/user_guide/3_numerical_setup.md:106"
+  ],
+  "note": "Explicit 2-stage SSP-RK2 / Heun, a single explicit tableau; 2nd order stated (also _docstrings/src/Solvers/Solvers_4_Godunov.jl.md:41)."
+ },
+ {
+  "id": "T004",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:780"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T069",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:271"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T007",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:119"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T060",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:135"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T046",
+  "classes": [
+   "OUT: parametrised_family"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:286"
+  ],
+  "note": "The given evidence is only the table row (order 3), but the SSP333 docstring calls it a family parametrised by beta (default 1/2 + sqrt(3)/6). Unsure: IMEX order for the default beta is an alternative reading (docs/src/algorithm_formulations/ode_solvers.md:310)."
+ },
+ {
+  "id": "T073",
+  "classes": [
+   "OUT: rosenbrock_w"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/rosenbrock.jl.md:87"
+  ],
+  "note": "\"A 3-stage, 2nd-order Rosenbrock method\"."
+ },
+ {
+  "id": "T052",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:679"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T026",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:727"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T062",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:207"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T010",
+  "classes": [
+   "OUT: not_a_tableau_claim"
+  ],
+  "cite": [
+   "docs/src/solver_update.md:21"
+  ],
+  "note": "Generic \"implicit-explicit step function\"; no scheme, table or property stated."
+ },
+ {
+  "id": "T059",
+  "classes": [
+   "OUT: not_a_tableau_claim"
+  ],
+  "cite": [
+   "docs/src/index.md:9"
+  ],
+  "note": "Framework description and the timesteps argument; no time-stepping scheme or property stated."
+ },
+ {
+  "id": "T014",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:239"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T020",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:806"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T066",
+  "classes": [
+   "OUT: parametrised_family"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:286"
+  ],
+  "note": "\"Family of IMEX SSPRK algorithms parametrized by the value beta\", with order 3 stated for the family."
+ },
+ {
+  "id": "T031",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:581"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T019",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:621"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T042",
+  "classes": [
+   "OUT: not_a_tableau_claim"
+  ],
+  "cite": [
+   "_docstrings/pygimli/solver/solver.py.md:920"
+  ],
+  "note": "Only names theta = 1 as implicit Euler inside a theta-parametrised solver; no order or stability stated. parametrised_family is an alternative reading."
+ },
+ {
+  "id": "T065",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:663"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T077",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:215"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T017",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:297"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T044",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:223"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T035",
+  "classes": [
+   "OUT: not_a_tableau_claim"
+  ],
+  "cite": [
+   "docs/src/solver.md:54"
+  ],
+  "note": "States only that implicit Euler (with damped Newton) is used; no order or stability property stated."
+ },
+ {
+  "id": "T038",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:175"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T032",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:563"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T013",
+  "classes": [
+   "OUT: rosenbrock_w"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:1096"
+  ],
+  "note": "\"A 3-stage, 2nd-order Rosenbrock method\"; used via RosenbrockAlgorithm."
+ },
+ {
+  "id": "T054",
+  "classes": [
+   "OUT: parametrised_family"
+  ],
+  "cite": [
+   "docs/src/user_guide/3_numerical_setup.md:21"
+  ],
+  "note": "CrankNicolson(psi) has an off-centring coefficient psi: second order only for psi = 1 (the default), first order for values in between (3_numerical_setup.md:28; _docstrings/src/Discretise/Discretise_0_types.jl.md:79-81). Unsure: the default psi = 1 is the fixed trapezoidal rule with order 2 stated, so \"order\" is an alternative reading."
+ },
+ {
+  "id": "T006",
+  "classes": [
+   "OUT: not_a_tableau_claim"
+  ],
+  "cite": [
+   "docs/src/solver_update.md:21"
+  ],
+  "note": "\"The current solver adopts implicit-explicit (IMEX) uniformly\"; no specific table or property stated."
+ },
+ {
+  "id": "T074",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:85"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T053",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:797"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T037",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:305"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T023",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:770"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T039",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:631"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T027",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:159"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T029",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:735"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T043",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:703"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T050",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:191"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T072",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:279"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T064",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:111"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T041",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:687"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T063",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/algorithm_formulations/ode_solvers.md:288"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages). Only the table row (Order column) states it."
+ },
+ {
+  "id": "T009",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:671"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T045",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:103"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T055",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:340"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T049",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:597"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T061",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:613"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T015",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:639"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T016",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:199"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T076",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:247"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T036",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:753"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T075",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:589"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T034",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:331"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T070",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:127"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T025",
+  "classes": [
+   "L-stable"
+  ],
+  "cite": [
+   "framework/doc/content/source/timeintegrators/LStableDirk2.md:22"
+  ],
+  "note": "\"The method is L-stable\" and it is given as a Butcher tableau. No order is stated in the quotes (the name suggests 2, but that is not recorded). No idaholab__moose docs folder was provided, so the cite comes from the evidence quote."
+ },
+ {
+  "id": "T068",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:183"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T030",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:711"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T024",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:143"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T002",
+  "classes": [
+   "OUT: multistep"
+  ],
+  "cite": [
+   "framework/doc/content/source/timeintegrators/BDF2.md:5"
+  ],
+  "note": "\"a linear, two-step, second-order method\". No idaholab__moose docs folder was provided, so the cite comes from the evidence quote."
+ },
+ {
+  "id": "T067",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:745"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T003",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:761"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T058",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:655"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T018",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:719"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T071",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:231"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T057",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:94"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T048",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:167"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T051",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:263"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T056",
+  "classes": [
+   "OUT: not_a_tableau_claim"
+  ],
+  "cite": [
+   "_docstrings/pygimli/solver/solver.py.md:1005"
+  ],
+  "note": "Only names theta = 0 as \"Backward difference scheme (implicit)\" in a theta-parametrised function; no property stated. parametrised_family is an alternative reading."
+ },
+ {
+  "id": "T021",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:647"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T005",
+  "classes": [
+   "order"
+  ],
+  "cite": [
+   "docs/src/user_guide/3_numerical_setup.md:20"
+  ],
+  "note": "Implicit Euler taken as a one-stage RK table; first order stated."
+ },
+ {
+  "id": "T028",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:788"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T033",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:605"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T040",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:321"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages). paper_version switches between two fixed coefficient sets (the default is \"more stable but less accurate\"); not treated as a free-parameter family."
+ },
+ {
+  "id": "T022",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:255"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T047",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:695"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T011",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:313"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T012",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:151"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ },
+ {
+  "id": "T008",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:572"
+  ],
+  "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+ }
+]
