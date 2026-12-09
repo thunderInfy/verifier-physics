@@ -1,0 +1,86 @@
+{
+ "adapter_file": "adapter.jl",
+ "call_path": [
+  {
+   "line": 142,
+   "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+   "what": "struct PairedExplicitRK3 <: AbstractPairedExplicitRKSingle: the type the function string names"
+  },
+  {
+   "line": 164,
+   "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+   "what": "constructor PairedExplicitRK3(num_stages, tspan, semi), the docs call Trixi.PairedExplicitRK3(8, tspan, semi) named in MEMBER.txt (docs :192)"
+  },
+  {
+   "line": 173,
+   "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+   "what": "constructor from eigenvalues: compute_PairedExplicitRK3_butcher_tableau gives a_matrix, c, dt_opt"
+  },
+  {
+   "line": 212,
+   "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+   "what": "init(ode::ODEProblem, alg::PairedExplicitRK3; dt, callback) builds the PairedExplicitRK3Integrator"
+  },
+  {
+   "line": 241,
+   "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl",
+   "what": "step!(integrator::PairedExplicitRK3Integrator): one PERK3 step (stages via PERK_k1!, PERK_k2!, PERK_ki!; state update at :276)"
+  }
+ ],
+ "choices": [
+  {
+   "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:241",
+   "value": "Trixi.PairedExplicitRK3 with scheme PairedExplicitRK3 maps to struct PairedExplicitRK3 (methods_PERK3.jl:142), stepped by step!(::PairedExplicitRK3Integrator) at methods_PERK3.jl:241",
+   "what": "resolution",
+   "why_not_forced": "The scheme string equals the type name. Other places seen: PairedExplicitRK2 (methods_PERK2.jl) and PairedExplicitRK4 (methods_PERK4.jl), other PERK members not named; Trixi.solve and solve! (time_integration.jl:103, :111) loop over step! and do not take exactly one step."
+  },
+  {
+   "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:164",
+   "value": "const MEMBER = Trixi.PairedExplicitRK3(8, tspan, semi), with semi from docs/src/time_integration.md:99-118 and tspan = (0.0, 1.0) from :144, text copied verbatim after the usings of :92-93",
+   "what": "member construction",
+   "why_not_forced": "Member channel: the constructor call MEMBER.txt names; the coefficients are computed by the code from the spectrum of semi."
+  },
+  {
+   "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:145",
+   "value": "Float64",
+   "what": "coefficient type",
+   "why_not_forced": "The struct stores a_matrix::Matrix{Float64} and c::Vector{Float64}, computed numerically by the code; Float64 is the only type the member holds."
+  },
+  {
+   "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:187",
+   "value": "SHAPE = (1,)",
+   "what": "state shape",
+   "why_not_forced": "The integrator requires uType <: AbstractVector; the smallest vector has length 1."
+  },
+  {
+   "cite": "src/time_integration/paired_explicit_runge_kutta/paired_explicit_runge_kutta.jl:155",
+   "value": "tspan = (t, t + 2h)",
+   "what": "end time",
+   "why_not_forced": "Any end time beyond t + h keeps dt = h in modify_dt_for_tstops! and limit_dt! (time_integration.jl:46)."
+  },
+  {
+   "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:213",
+   "value": "callback = nothing",
+   "what": "callbacks",
+   "why_not_forced": "The keyword default; no step-size callback, so h is not changed."
+  },
+  {
+   "cite": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl:229",
+   "value": "ODEProblem default (SciMLBase NullParameters); the right-hand side wrapper ignores p",
+   "what": "ODE parameters p",
+   "why_not_forced": "p is only forwarded to the right-hand side, which is the caller's f."
+  }
+ ],
+ "contract": "state",
+ "function": "Trixi.PairedExplicitRK3",
+ "language": "julia",
+ "no_adapter_reason": null,
+ "notes": "step returns integrator.u after one step!, the new state. step! also runs handle_callbacks! (no callbacks) and check_max_iter! (maxiters default typemax(Int)). The member is built once at top level from the docs lines, as the member channel requires; each step call builds a fresh ODEProblem and integrator.",
+ "reason": null,
+ "schema": "adapters_r5/resolution v1",
+ "status": "RESOLVED",
+ "step_site": {
+  "line": 241,
+  "path": "src/time_integration/paired_explicit_runge_kutta/methods_PERK3.jl"
+ }
+}
