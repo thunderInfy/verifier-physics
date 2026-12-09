@@ -120,3 +120,41 @@ def test_h3_install_scripts_pin_the_recorded_h3_interpreter():
         assert asked == ["3.12.15"], script
     asked = re.findall(r"uv venv[^\n]*--python (\S+) \"\$ROOT/venv-py\"", (C6 / "rebuild_env_r6.sh").read_text())
     assert asked == sorted(_recorded_python())
+
+
+# ---------------------------------------------------------------- the committed .md is the generator's output
+
+def test_committed_md_regenerates_byte_identical():
+    """ENV_REBUILD_R6.md, history included, is markdown() of the committed json plus the history lines written
+    after it (HISTORY_AFTER_JSON, counts from the committed freeze); `env_rebuild_r6.py --check` does the same."""
+    doc = E.from_json(json.loads((C6 / "ENV_REBUILD_R6.json").read_text()))
+    assert E.markdown(doc) == (C6 / "ENV_REBUILD_R6.md").read_text()
+    assert E.main(["--check"]) == 0
+
+
+def test_history_after_json_not_in_json_and_counts_derived():
+    doc = json.loads((C6 / "ENV_REBUILD_R6.json").read_text())
+    assert doc["history"] == list(E.HISTORY)
+    (line,) = E.history_after_json()
+    assert line not in doc["history"]
+    freeze = (ROOT / "benchmark" / "claims_r7" / "env" / "venv-py.freeze.txt").read_text()
+    n = len(freeze.splitlines())
+    assert f"({n} lines;" in line and f"to the {n} pins installed" in line
+    md = (C6 / "ENV_REBUILD_R6.md").read_text()
+    assert md.endswith(f"- {line}\n")
+
+
+def test_history_after_json_refuses_a_freeze_that_is_not_the_pins(tmp_path):
+    lock = tmp_path / "logs"
+    lock.mkdir()
+    (lock / "gimli-org__pyGIMLi.freeze.txt").write_text("a==1\nb==2\n")
+    env_sh = lambda n: "c==3" if n == "PY_PACKAGES" else ""
+    good = tmp_path / "good.txt"
+    good.write_text("a==1\nb==2\nc==3\n")
+    (line,) = E.history_after_json(str(good), str(lock), env_sh)
+    assert "(3 lines;" in line and "the 3 pins" in line
+    bad = tmp_path / "bad.txt"
+    bad.write_text("a==1\nb==9\nc==3\n")
+    import pytest
+    with pytest.raises(ValueError):
+        E.history_after_json(str(bad), str(lock), env_sh)

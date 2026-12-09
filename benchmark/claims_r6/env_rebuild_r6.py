@@ -60,6 +60,21 @@ HISTORY = (
     "worktree directory), and jl_fixtures/jl_mutants also in the 'file' field (the RUN directory); every other "
     "field is equal.",
 )
+# History entries written after ENV_REBUILD_R6.json was last generated: the json's "history" is HISTORY only, and
+# markdown() appends these after it. The counts are recomputed from the committed files (history_after_json), so a
+# change to the freeze or to the pins shows up as a --check failure rather than a stale number.
+VENV_PY_FREEZE_R7 = os.path.join(ROOT, "benchmark", "claims_r7", "env", "venv-py.freeze.txt")
+HISTORY_AFTER_JSON = (
+    "2026-12-08 (round 7 housekeeping): the full freeze of venv-py is now committed as "
+    "benchmark/claims_r7/env/venv-py.freeze.txt ({freeze_lines} lines; `uv pip freeze --python "
+    "/tmp/w0708/venv-py/bin/python`, since the uv-made venv has no pip, so `pip freeze --all` cannot run in it) with "
+    "benchmark/claims_r7/env/venv-py.interpreter.txt (sys.version and the interpreter's sha256). It is "
+    "byte-identical to the rebuild's own /tmp/w0708/venv-py.freeze.txt and to the {pins} pins installed (env.sh "
+    "PY_PACKAGES plus the round 3 pyGIMLi freeze), so the transitive packages of venv-py are now recorded, not only "
+    "the top-level pins. tests/test_venv_py_freeze_r7.py checks the live env against both files (skipped where "
+    "/tmp/w0708 is absent). This line was appended by hand; env_rebuild_r6.py's HISTORY and ENV_REBUILD_R6.json do "
+    "not carry it.",
+)
 OUT_JSON = os.path.join(HERE, "ENV_REBUILD_R6.json")
 OUT_MD = os.path.join(HERE, "ENV_REBUILD_R6.md")
 
@@ -124,6 +139,28 @@ def env_sh_value(name):
     r = subprocess.run(["bash", "-c", f"source {shlex.quote(ENV_SH)} >/dev/null 2>&1; printf %s \"${name}\""],
                        capture_output=True, text=True, check=True)
     return r.stdout
+
+
+def venv_py_pins(lock=LOCK, env_sh=None):
+    """The set rebuild_env_r6.sh installs into venv-py: the round 3 pyGIMLi freeze, overridden by env.sh's
+    PY_PACKAGES (parse_freeze form)."""
+    env_sh = env_sh if env_sh is not None else env_sh_value
+    pins = parse_freeze(open(os.path.join(lock, "gimli-org__pyGIMLi.freeze.txt")).read())
+    pins.update(parse_freeze("\n".join(env_sh("PY_PACKAGES").split())))
+    return pins
+
+
+def history_after_json(freeze=VENV_PY_FREEZE_R7, lock=LOCK, env_sh=None):
+    """HISTORY_AFTER_JSON with its counts filled in from the committed files: the line count of the committed venv-py
+    freeze and the number of pins (venv_py_pins). Raises if the freeze's packages are not exactly the pins, since
+    the line says they are equal."""
+    text = open(freeze).read()
+    pins = venv_py_pins(lock, env_sh)
+    frozen = parse_freeze(text)
+    if frozen != pins:
+        raise ValueError(f"{freeze} is not the venv-py pin set: {freeze_diff(pins, frozen)}")
+    n = len(text.splitlines())
+    return tuple(h.format(freeze_lines=n, pins=len(pins)) for h in HISTORY_AFTER_JSON)
 
 
 def run(cmd):
@@ -217,8 +254,7 @@ def build(gates=None):
     for k, p in pys.items():
         new = parse_freeze(freeze_of(p))
         if k == "venv-py":
-            old = parse_freeze(open(os.path.join(LOCK, "gimli-org__pyGIMLi.freeze.txt")).read())
-            old.update(parse_freeze("\n".join(env_sh_value("PY_PACKAGES").split())))
+            old = venv_py_pins()
             lock = ("no committed freeze: env.sh PY_PACKAGES + benchmark/stepmap/out/harvest_env/logs/"
                     "gimli-org__pyGIMLi.freeze.txt")
             marker = os.path.exists(f"{W}/done.venv")
@@ -264,7 +300,10 @@ def build(gates=None):
     return doc
 
 
-def markdown(doc):
+def markdown(doc, after_json=None):
+    """ENV_REBUILD_R6.md from the json document; after_json: the history lines not carried by the json (default
+    history_after_json())."""
+    after_json = history_after_json() if after_json is None else after_json
     L = ["# Round 6: probe environment rebuild (ENV_REBUILD_R6)", "",
          "Written by `benchmark/claims_r6/env_rebuild_r6.py` after `benchmark/claims_r6/rebuild_env_r6.sh` "
          "(committed lockfiles only: Julia `Pkg.instantiate` of the committed Manifest.toml, Python "
@@ -319,8 +358,26 @@ def markdown(doc):
         L += [f"  - `{n}` sha256 `{h}`" for n, h in g["sha256"].items()]
     if not doc["gates"]:
         L.append("- not run")
-    L += ["", "## History of this rebuild (interpreter of venv-py)", ""] + [f"- {h}" for h in doc["history"]]
+    L += ["", "## History of this rebuild (interpreter of venv-py)", ""] + [f"- {h}" for h in (*doc["history"], *after_json)]
     return "\n".join(L) + "\n"
+
+
+def from_json(doc):
+    """The document as build() made it, from the committed json, which was dumped with sort_keys: restore the two
+    insertion orders markdown() prints in (doc["python"]: venv-py first, then h3/py/* sorted; an interpreter's
+    "recorded": interpreter_records' order, env.sh, exec_r2/out, then the lockfile)."""
+    doc = dict(doc)
+    doc["python"] = {k: doc["python"][k] for k in sorted(doc["python"], key=lambda k: (k != "venv-py", k))}
+    rank = lambda s: (0 if s.startswith("env.sh") else 1 if s.startswith("exec_r2/") else 2, s)
+    envs = []
+    for e in doc["environments"]:
+        it = e.get("interpreter")
+        if it is not None:
+            rec = {s: it["recorded"][s] for s in sorted(it["recorded"], key=rank)}
+            e = {**e, "interpreter": {**it, "recorded": rec}}
+        envs.append(e)
+    doc["environments"] = envs
+    return doc
 
 
 def main(argv=None):
@@ -328,7 +385,15 @@ def main(argv=None):
     ap.add_argument("--gate", action="append", metavar="LABEL=RUN/gate_r6.json")
     ap.add_argument("--keep-gates", action="store_true",
                     help="carry over the gate records of the committed ENV_REBUILD_R6.json (before any --gate)")
+    ap.add_argument("--check", action="store_true",
+                    help="render the .md from the committed ENV_REBUILD_R6.json (no environment read) and compare it "
+                         "byte for byte with the committed .md; write nothing")
     a = ap.parse_args(argv)
+    if a.check:
+        want = markdown(from_json(json.load(open(OUT_JSON))))
+        ok = open(OUT_MD).read() == want
+        print("ENV_REBUILD_R6.md: " + ("identical to its rendering from ENV_REBUILD_R6.json" if ok else "DIFFERS"))
+        return 0 if ok else 1
     kept = json.load(open(OUT_JSON))["gates"] if a.keep_gates and os.path.exists(OUT_JSON) else []
     doc = build(a.gate)
     doc["gates"] = kept + doc["gates"]
