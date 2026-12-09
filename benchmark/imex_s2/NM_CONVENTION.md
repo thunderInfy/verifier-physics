@@ -84,10 +84,11 @@ are graded as written.
 
 ## The literal-variable rule (addendum (c) item 3)
 
-Our pending addendum (c) to the stage 2 entry makes the box variables of readings (a) and (b) the SOURCE'S decimal
-literals, not the table's entries. The code is `imex_box.imex_order_box_lit(literals, A_E, b_E, A_I, b_I, p)`
-(re-checked by `imex_box_recheck`, which re-reads the expressions with Python's own parser), beside the entry-wise
-reader above, which is unchanged:
+Addendum (c) to the stage 2 entry (`benchmark/prereg/20261209T170555Z-imex-s2-addendum-c.md`, item (3)) makes the
+box variables of readings (a) and (b) the SOURCE'S decimal literals, not the table's entries, and says "n = the
+number of literal variables". The code is `imex_box.imex_order_box_lit(literals, A_E, b_E, A_I, b_I, p)`
+(re-checked by `imex_box_recheck`, which re-reads the expressions with Python's own parser and re-counts n,
+n_in_conditions, n_named and m), beside the entry-wise reader above, which is unchanged:
 
 - Variables: one per named literal (`literals` = ordered {name: "d.ddd"}; the name is one variable wherever it is
   used) and one per unnamed decimal literal occurrence inside an entry (named by its entry, or "entry#k" when the
@@ -95,34 +96,61 @@ reader above, which is unchanged:
   before a literal is part of it.
 - Entries: expressions over those names, unnamed literals, integers and exact rationals ("11/18" is exact), with
   + - * / ^ ** and parentheses, read as exact polynomials in the literal variables. Refused: a divisor or exponent
-  containing a literal (rational-function entries are not implemented), functions such as sqrt (class S: the exact
-  field path), implicit multiplication ("2γ"), exponent notation, unlisted names, binary floats.
+  containing a literal (rational-function entries; see the departure below), functions such as sqrt (class S: the
+  exact field path), implicit multiplication ("2γ"), exponent notation, unlisted names, binary floats.
 - Structure: as the entry-wise rule, applied to an entry's value at the printed literals (on or above the diagonal
-  of A_E it must be 0; on or above the diagonal of A_I a value 0 is a structural zero).
-- n = the literal variables that appear in some coloured-tree condition after expansion. `n_literals` = every
-  literal listed. m = as the entry-wise rule (conditions whose expansion contains a variable).
-- With every entry its own unnamed literal, the search, verdict, route, m, texts and certificate are the
-  entry-wise reader's (`test_every_entry_its_own_literal_matches_entry_wise`, on this file's stage 1 and synthetic
-  pairs); n differs only by entries that appear in no condition (ARS222 at 17 digits, p = 1: 4 literal variables
-  in the conditions, the b entries, against the entry-wise 10).
+  of A_E it must be 0; on or above the diagonal of A_I a value 0 is a structural zero). A literal that occurs only
+  in structural zeros is not a variable.
+- n = the number of literal variables: the named literals used in some non-structural entry plus the unnamed
+  literal occurrences in non-structural entries. These are exactly the box variables the search runs over (the keys
+  of the certificate's `printed_box`). n is counted whenever the input is read, also when the order is refused.
+- `n_in_conditions` = the literal variables that appear in some coloured-tree condition after expansion (None when
+  the order is refused). It is a diagnostic beside n: n_in_conditions <= n, and the two differ by the literals
+  that drop out of every expanded condition.
+- `n_named` = every literal listed in `literals` (unnamed occurrences not included).
+- m = as the entry-wise rule (conditions whose expansion contains a variable).
+- With n < m and no witness, the UNKNOWN reason is rk_box's "fewer decimal entries (n) than conditions that involve
+  them (m)". With n >= m > n_in_conditions it is "fewer literal variables in the conditions (n_in_conditions = k)
+  than conditions that involve them (m = M): no square system". The rank reason ("coloured conditions dependent")
+  needs n_in_conditions >= m. Literal-reader reasons end "(n = N, n_in_conditions = K, m = M)".
+- With every entry its own unnamed literal, the search, verdict, route, n, m and certificate are the entry-wise
+  reader's (`test_every_entry_its_own_literal_matches_entry_wise`, on this file's stage 1 and synthetic pairs); the
+  reason differs only by the n_in_conditions in its counts. ARS222 at 17 digits, p = 1: n = 10 in both readers,
+  n_in_conditions = 4 (the b entries).
 
 Where the literal rule moves n (stage 1 tables only):
 
 9. **Tying through a name.** ARS222 (stage 1 g2 = 1 - 1/sqrt 2, δ = 1 - 1/(2 g2)) with `γ = 0.2928932188134525`
    and `δ = -0.7071067811865475` named, every entry an expression in them (b_E = (δ, 1 - δ, 0), ...): n = 2,
-   n_literals = 2, against the entry-wise n = 10. At p = 1 both E and I are identically 0 (m = 0, n = 0: VERIFIED
-   for every pair in the box); at p = 2, m = 4 (E[E] = E[I] and I[E] = I[I] after expansion), n = 2 < m and no
-   rational witness: UNKNOWN, where the entry-wise reading of the same digits is VERIFIED by Krawczyk (n = 10,
-   m = 6). The IMEX midpoint with its two halves written as one name `h = 0.5`: n = 1; written as "0.5" twice:
-   n = 2; m = 4 and the witness 1/2 decides both.
+   n_named = 2, against the entry-wise n = 10. At p = 1 both E and I are identically 0 (m = 0,
+   n_in_conditions = 0: VERIFIED for every pair in the box); at p = 2, m = 4 (E[E] = E[I] and I[E] = I[I] after
+   expansion), n = n_in_conditions = 2 < m and no rational witness: UNKNOWN, where the entry-wise reading of the
+   same digits is VERIFIED by Krawczyk (n = 10, m = 6); at p = 3, n = n_in_conditions = 2, m = 16, REFUTED box-wide.
+   The IMEX midpoint with its two halves written as one name `h = 0.5`: n = n_in_conditions = 1, n_named = 1;
+   written as "0.5" twice: n = n_in_conditions = 2, n_named = 0; m = 4 and the witness 1/2 decides both.
 10. **Derived entries.** A stage 1 cubic constant as one literal: γ = root of 6x^3 - 18x^2 + 9x - 1 printed to 16
    places (0.4358665215084590), the SD3 implicit table (b1 = -3/2 γ^2 + 4γ - 1/4, b2 = 3/2 γ^2 - 5γ + 5/4) and an
    explicit half derived in the test file (a42 = a43 = 1/2 exactly, a41 = 0, a31 and a32 polynomials in γ reduced
    modulo the cubic, so that the exact pair has order 3; this is a stage 1 construction, not a stage 2 table):
-   n = 1, n_literals = 1. p = 1: m = 0 (b . 1 - 1 is identically 0); p = 2: m = 4; p = 3: m = 18. n < m and the
+   n = 1, n_named = 1 at every p. p = 1: m = 0 (b . 1 - 1 is identically 0), n_in_conditions = 0, VERIFIED for
+   every pair in the box; p = 2: m = 4, n_in_conditions = 1; p = 3: m = 18, n_in_conditions = 1. n < m and the
    one-variable box holds no rational root: UNKNOWN at p = 2 and 3. The same digits written entry by entry (every
-   entry its own unnamed literal) give n = 15, m = 20 at p = 3 in both readers.
-11. **Literals that drop out.** A literal used only in entries that appear in no expanded condition is listed in
-   `n_literals` and searched over, but not counted in n. When that leaves n < m although the search has at least m
-   variables, the reason says "fewer literal variables in the conditions (n) than conditions that involve them
-   (m): no square system" (`test_literal_reason_when_unused_literals_hide_n_below_m`).
+   entry its own unnamed literal) give n = 15, n_in_conditions = 15, n_named = 0, m = 20 at p = 3 (the entry-wise
+   reader: n = 15, m = 20).
+11. **Literals that drop out.** b_E = b_I = (t*t, 1/2) with t = 1/sqrt 2 to 16 places named, and unnamed decimals
+   "0.3" in A_E[2][1] and "0.7" in A_I[2][2], at p = 1: n = 3 (t and the two unnamed occurrences), n_in_conditions
+   = 1 (t; the A entries appear in no order-1 condition), n_named = 1, m = 2 (E and I, both t^2 - 1/2). n >= m, so
+   rk_box's n < m test does not fire; the reason says "fewer literal variables in the conditions
+   (n_in_conditions = 1) than conditions that involve them (m = 2): no square system"
+   (`test_literal_reason_when_unused_literals_hide_n_below_m`). A conditional prediction "PASS if n >= m" reads
+   n = 3 here.
+
+**Departure from addendum (c)(3).** The addendum lets derived entries be "exact polynomials or rational functions
+in the literal variables". The reader implements polynomials only: an entry with a literal in a divisor or in an
+exponent (a rational function of the literals) is refused, not read. A stage 2 key whose table hits this refusal is
+reported as a reader refusal, route "refused", not as a verdict on the claim. The reader's dict for it has verdict
+UNKNOWN, `refused` True, route None, n and m None, and a reason naming the entry, e.g. "refused: A_E[2][1]: division
+by a decimal literal: this reader takes polynomial entries in the literal variables (rational-function entries are
+not implemented)". Also outside (c)(3)'s literal variables: a name bound to an
+expression rather than to a decimal literal (e.g. `a = 1 - γ`) is a derived name, not a literal variable; the
+input builder inlines its expression into the entries that use it, so it adds nothing to n.

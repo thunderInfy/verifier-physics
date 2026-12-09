@@ -27,8 +27,9 @@ Literal-variable certificates (kind "imex_order_box_lit"): the input's entries a
 expression parser (ast; "^" as "**"), a minus applied directly to a decimal constant being a negative literal; the
 box variables are re-derived (listed literals used in a non-structural entry, and every unnamed literal of a
 non-structural entry, named by its entry or entry#k), each entry is evaluated in the algebra at hand (our
-polynomials, or D numbers, so enclosures are of the composed entries, nested), n is re-counted as the literal
-variables in some expanded condition and n_literals as the listed ones; the checks above are then the same.
+polynomials, or D numbers, so enclosures are of the composed entries, nested), n is re-counted as the box
+variables (all literal variables), n_in_conditions as the literal variables in some expanded condition (None when
+the order is outside 1..3) and n_named as the listed literals; the checks above are then the same.
 Never raises: a malformed certificate fails the re-check.
 """
 
@@ -376,24 +377,43 @@ def recheck(verdict: dict) -> tuple[bool, str]:
 
 
 def counts(inp, p) -> tuple[int | None, int | None]:
-    """(n, m) of the pair under our own reading (m None if p is outside 1..3). With "literals" in inp the
-    literal-variable rule: n = the literal variables in some expanded condition (None if p is outside 1..3)."""
-    lit = "literals" in inp
-    rd = _LitReading(inp) if lit else _EntryReading(inp)
+    """(n, m) of the pair under our own reading (m None if p is outside 1..3): n = the box variables (with
+    "literals" in inp, the literal variables: listed ones used, and unnamed occurrences)."""
+    if "literals" in inp:
+        c = lit_counts(inp, p)
+        return c["n"], c["m"]
+    rd = _EntryReading(inp)
     if p not in _COUNTS or isinstance(p, bool):
-        return (None if lit else len(rd.box)), None
-    polys = _polys(rd, p)
-    return _n(rd, polys, lit), sum(1 for g in polys.values() if any(k for k in g))
+        return len(rd.box), None
+    return len(rd.box), _count_m(_polys(rd, p))
+
+
+def lit_counts(inp, p) -> dict:
+    """{"n", "n_in_conditions", "n_named", "m"} of literal input under our own reading (n_in_conditions and m are
+    None when p is outside 1..3)."""
+    rd = _LitReading(inp)
+    out = {"n": len(rd.box), "n_in_conditions": None, "n_named": len(inp["literals"]), "m": None}
+    if p in _COUNTS and not isinstance(p, bool):
+        polys = _polys(rd, p)
+        out.update(n_in_conditions=_n_in(polys), m=_count_m(polys))
+    return out
 
 
 def _polys(rd, p):
     return _residuals(rd.pair({nm: {(nm,): Fraction(1)} for nm in rd.box}, _Poly), rd.s, p, _Poly)
 
 
-def _n(rd, polys, lit):
-    if not lit:
-        return len(rd.box)
+def _count_m(polys):
+    return sum(1 for g in polys.values() if any(k for k in g))
+
+
+def _n_in(polys):
+    """The box variables that appear in some expanded condition."""
     return len({v for g in polys.values() for k in g for v in k})
+
+
+def _is_count(x, want):
+    return x == want and not isinstance(x, bool) and (want is None or type(x) is int)
 
 
 def _recheck(verd, c):
@@ -402,19 +422,20 @@ def _recheck(verd, c):
     box, s = rd.box, rd.s
     if {nm: (Fraction(a), Fraction(b)) for nm, (a, b) in c["printed_box"].items()} != box:
         return False, "the certificate's printed_box is not the printed box of the input"
-    if lit and (c["n_literals"] != len(c["input"]["literals"]) or isinstance(c["n_literals"], bool)):
-        return False, f"n_literals = {c['n_literals']!r}, re-counted {len(c['input']['literals'])}"
+    if not _is_count(c["n"], len(box)):
+        return False, f"n = {c['n']!r}, re-counted {len(box)}"
+    if lit and not _is_count(c["n_named"], len(c["input"]["literals"])):
+        return False, f"n_named = {c['n_named']!r}, re-counted {len(c['input']['literals'])}"
     p = c["p"]
     if p not in _COUNTS or isinstance(p, bool):
-        if verd != "UNKNOWN" or c.get("m") is not None or (c["n"] != (None if lit else len(box))):
-            return False, f"order {p!r} outside 1..3 gives no verdict and no m"
+        if verd != "UNKNOWN" or c.get("m") is not None or (lit and c["n_in_conditions"] is not None):
+            return False, f"order {p!r} outside 1..3 gives no verdict, no m and no n_in_conditions"
         return True, ""
     polys = _polys(rd, p)
-    n = _n(rd, polys, lit)
-    if c["n"] != n or isinstance(c["n"], bool):
-        return False, f"n = {c['n']!r}, re-counted {n}"
+    if lit and not _is_count(c["n_in_conditions"], _n_in(polys)):
+        return False, f"n_in_conditions = {c['n_in_conditions']!r}, re-counted {_n_in(polys)}"
     involve = [lab for lab, g in polys.items() if any(k for k in g)]
-    if c["m"] != len(involve) or isinstance(c["m"], bool):
+    if not _is_count(c["m"], len(involve)):
         return False, f"m = {c['m']!r}, re-counted {len(involve)}"
     if verd == "UNKNOWN":
         return True, ""

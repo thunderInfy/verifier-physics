@@ -63,20 +63,28 @@ above the diagonal of A_I a value 0 is a structural zero (recorded in "assumptio
 The search variables are the listed literals used in some non-structural entry (listed order), then the unnamed
 ones (A_E row-major, b_E, A_I, b_I); everything else (enclosures, witness, Krawczyk, texts, routes, m) is as above
 over these variables, so "the listed entries fixed" of the (a2) text are listed literal variables. Counts:
-  n = the literal variables that appear in some coloured-tree condition after expansion (a literal used only in
-      entries that drop out of every expanded condition is not counted; None when the order is refused);
-  n_literals = every literal listed in `literals` (unnamed occurrences not included);
-  m = as above. With n < m and no witness the UNKNOWN reason is rk_box's "fewer decimal entries (N) than
-      conditions that involve them (m)", N = the search variables (= n when every one appears in a condition), or,
-      when N >= m > n, "fewer literal variables in the conditions (n) than conditions that involve them (m): no
-      square system".
-With every entry its own unnamed literal the search, verdict, route, m and certificate are the entry-wise
-reader's; n then differs only by the box entries that appear in no condition.
+  n = the number of literal variables (addendum (c) item 3): one per listed literal used in a non-structural
+      entry, plus one per unnamed decimal literal occurrence in a non-structural entry; = the box variables
+      searched over (counted also when the order is refused);
+  n_in_conditions = the literal variables that appear in some coloured-tree condition after expansion (a literal
+      used only in entries that drop out of every expanded condition is not counted; None when the order is
+      refused);
+  n_named = every literal listed in `literals` (unnamed occurrences not included);
+  m = as above. With n < m and no witness the UNKNOWN reason is rk_box's "fewer decimal entries (n) than
+      conditions that involve them (m)", or, when n >= m > n_in_conditions, "fewer literal variables in the
+      conditions (n_in_conditions = k) than conditions that involve them (m = M): no square system". The rank
+      reason fires with n_in_conditions >= m. Reasons end "(n = N, n_in_conditions = K, m = M)".
+With every entry its own unnamed literal the search, verdict, route, n, m and certificate are the entry-wise
+reader's; the reason differs only by the n_in_conditions in its counts.
+Not read here (refused, not a verdict on the claim): an entry with a literal in a divisor or exponent (a rational
+function of the literals, which addendum (c) item 3 allows). A name bound to an expression rather than a decimal
+literal is not a literal variable; the input builder inlines it into the entries.
 A VERIFIED never says the decimal pair has the property: the texts are, for (a2), the entry's (d)(a2) sentence
 verbatim, "an exact order-p tableau x* in the box, the root certified unique in sub-box X with the listed entries
 fixed at the listed values, has the property", and for (a1) the same with the exact witness in place of the root.
 
-THE RE-CHECK. Every VERIFIED and REFUTED, and the n and m of every verdict that counted them, are re-derived by
+THE RE-CHECK. Every VERIFIED and REFUTED, and the n and m (literal input: also n_in_conditions and n_named) of
+every verdict that counted them, are re-derived by
 physverify/imex_box_recheck.py, which shares no code with this module or rk_box.py (its own coloured trees by
 grafting, its own polynomial expansion for n, m and the exact checks, rk_box_recheck's interval forward-mode
 arithmetic for enclosures and the Krawczyk image). A failure there is UNKNOWN('certificate failed re-check: ...').
@@ -470,7 +478,11 @@ class LitProblem(ImexProblem):
         return str((AE if nm == "A_E" else AI)[i][j])
 
     def n_count(self):
-        """n: the literal variables that appear in some condition after expansion (None if not counted)."""
+        """n (addendum (c) item 3): the literal variables, named and unnamed occurrences = the box variables."""
+        return len(self.names)
+
+    def n_in_conditions(self):
+        """The literal variables that appear in some condition after expansion (None if not counted)."""
         if self.conditions is None:
             return None
         return len({i for _lab, g, _r in self.conditions for i in _pvars(g)})
@@ -583,11 +595,13 @@ def imex_order_box_lit(literals: dict, AE, bE, AI, bI, p: int, *, free_sets: lis
     `literals` = an ordered {name: decimal literal text}; each entry an expression (text) over those names,
     unnamed decimal literals, integers and exact rationals ("11/18" is exact), with + - * / ^ ** and parentheses,
     a polynomial in the literal variables (a divisor or exponent must be constant). The same keys as
-    imex_order_box plus "n_literals" (every literal listed); n counts the literal variables that appear in some
-    condition after expansion. Free-set names are variable names ("γ", or "A_E[2][1]" for an unnamed literal)."""
+    imex_order_box plus "n_in_conditions" (literal variables in some expanded condition) and "n_named" (every
+    literal listed); n counts all literal variables, the box variables searched over. Free-set names are
+    variable names ("γ", or "A_E[2][1]" for an unnamed literal)."""
     out = _run("imex_order_box_lit", lambda: LitProblem(literals, AE, bE, AI, bI, p),
                {"literals": literals, "A_E": AE, "b_E": bE, "A_I": AI, "b_I": bI}, p, free_sets, seconds, witness)
-    out["n_literals"] = len(literals) if isinstance(literals, dict) else None
+    out["n_in_conditions"] = (out["certificate"] or {}).get("n_in_conditions")
+    out["n_named"] = len(literals) if isinstance(literals, dict) else None
     return out
 
 
@@ -616,11 +630,14 @@ def _run(kind, build, inp, p, free_sets, seconds, witness) -> dict:
     except Unsupported as e:
         return done(UNKNOWN, reason=f"refused: {e}", refused=True)
     n = prob.n_count()
+    lit = isinstance(prob, LitProblem)
+    k = prob.n_in_conditions() if lit else n      # the variables in some condition (entry-wise: n itself)
     cert.update(kind=kind, p=p, input=inp, n=n, m=None, route=None, box=None, c_convention=C_CONVENTION,
                 assumptions=prob.assumptions,
                 printed_box={nm: _ivstr(iv) for nm, iv in zip(prob.names, prob.box())})
-    if isinstance(prob, LitProblem):
-        cert.update(n_literals=len(prob.literals), variables=prob.variables)
+    if lit:
+        cert.update(n_in_conditions=k, n_named=len(prob.literals), variables=prob.variables)
+    nk = f"n = {n}, n_in_conditions = {k}" if lit else f"n = {n}"
     if prob.conditions is None:
         return done(UNKNOWN, reason=f"refused: order {p!r}: IMEX order is decided for 1..{IMEX_MAX_ORDER} (the "
                                     f"stage-1 cap IMEX_MAX_ORDER = {IMEX_MAX_ORDER}); m not counted", refused=True)
@@ -628,7 +645,7 @@ def _run(kind, build, inp, p, free_sets, seconds, witness) -> dict:
     cert.update(m=m, conditions_exact=[lab for lab, g, _ in prob.conditions if not _pvars(g)])
     if prob.s > IMEX_MAX_STAGES:
         return done(UNKNOWN, reason=f"limit: {prob.s} stages per side (physverify/imex_box.py IMEX_MAX_STAGES = "
-                                    f"{IMEX_MAX_STAGES}); n = {n}, m = {m}")
+                                    f"{IMEX_MAX_STAGES}); {nk}, m = {m}")
 
     if not prob.names:
         # the pair is a point: stage 1's exact decision, cross-checked against our constant conditions
@@ -651,19 +668,19 @@ def _run(kind, build, inp, p, free_sets, seconds, witness) -> dict:
         sc, why = search.verify(free_sets, witness)
     except rk_box._Limit as e:
         out["witness_search"] = search.witness_stats
-        return done(UNKNOWN, reason=f"{e}; n = {n}, m = {m}")
+        return done(UNKNOWN, reason=f"{e}; {nk}, m = {m}")
     out["witness_search"] = search.witness_stats
     if sc is None:
         rank, at = search.jacobian_rank()
         out["jacobian_rank"] = rank
         pre = ""
-        if n < m <= len(prob.names):     # literal variables in no condition: rk_box's own n < m check missed it
-            pre = (f"fewer literal variables in the conditions (n = {n}) than conditions that involve them "
-                   f"(m = {m}): no square system; ")
-        elif rank is not None and n >= m and rank < m:
+        if k < m <= n:                   # literal variables in no condition: rk_box's own n < m check missed it
+            pre = (f"fewer literal variables in the conditions (n_in_conditions = {k}) than conditions that "
+                   f"involve them (m = {m}): no square system; ")
+        elif rank is not None and k >= m and rank < m:
             pre = (f"coloured conditions dependent: Jacobian rank {rank} < m = {m} at {at} (numerical rank), no "
                    "square regular system; ")
-        return done(UNKNOWN, reason=f"no condition excluded over the box; {pre}{why} (n = {n}, m = {m})")
+        return done(UNKNOWN, reason=f"no condition excluded over the box; {pre}{why} ({nk}, m = {m})")
     cert["search"] = {"kind": "verified", **sc}
     if sc.get("method") == "exact witness":
         return done(VERIFIED, "exact_witness")
