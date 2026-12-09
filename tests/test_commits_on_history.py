@@ -53,6 +53,8 @@ OFF_HISTORY = {
                 "work branch; carried onto main as c7f9e01 (same message, author date and ARTIFACT_PREREG.md line)"),
     "16025b9": ("papers/scheme-claims/lean_measured_fee9d14.json file_commit_note: the store was collected at this "
                 "branch commit, rebased to fee9d14 on main"),
+    "9ad4a54": ("benchmark/imex_s2/out/B_RECHECK_run1.md and .json head_sha: the work-branch HEAD recorded when the "
+                "reading (b) re-check ran, rebased to ef4797e on main"),
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a

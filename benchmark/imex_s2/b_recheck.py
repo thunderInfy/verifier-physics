@@ -74,7 +74,7 @@ def build() -> dict:
         "scope": SCOPE,
         "run": str(RUN.relative_to(ROOT)), "run_sha256": _sha(RUN),
         "inputs": str(INPUTS.relative_to(ROOT)), "inputs_sha256": _sha(INPUTS),
-        "main_sha": _git("rev-parse", "main"), "head_sha": _git("rev-parse", "HEAD"),
+        "main_sha": _git("rev-parse", "main"),
         "modules_sha256": {m: _sha(ROOT / m) for m in MODULES},
         "keys": keys,
         "counts": {s: sum(1 for k in keys if k["status"] == s) for s in (R.RECHECKED, R.FAILED, R.NOT_RECHECKED)},
@@ -88,8 +88,8 @@ def build() -> dict:
 def render_md(d: dict) -> str:
     L = ["# Reading (b), run 1: independent re-check", "",
          f"Script `benchmark/imex_s2/b_recheck.py`, module `physverify/identify_recheck.py`. Run `{d['run']}` "
-         f"(sha256 `{d['run_sha256'][:16]}`), inputs `{d['inputs']}`. main `{d['main_sha'][:12]}`, "
-         f"HEAD `{d['head_sha'][:12]}`. Wall time {d['seconds']} s.", "",
+         f"(sha256 `{d['run_sha256'][:16]}`), inputs `{d['inputs']}` (sha256 `{d['inputs_sha256'][:16]}`). "
+         f"main `{d['main_sha'][:12]}`. Wall time {d['seconds']} s.", "",
          f"Scope: {d['scope']}.", "",
          "| key | scheme | p | (b) verdict | re-check | reason |", "|---|---|---|---|---|---|"]
     for k in d["keys"]:
