@@ -23,11 +23,20 @@ What is checked:
   box, the system is exactly our m conditions that involve a box entry (square: |free| = m), every other condition
   is the constant 0, and the Krawczyk image (recomputed with the certificate's Y over X x {fixed}) lies strictly
   inside X.
+Literal-variable certificates (kind "imex_order_box_lit"): the input's entries are re-read by Python's own
+expression parser (ast; "^" as "**"), a minus applied directly to a decimal constant being a negative literal; the
+box variables are re-derived (listed literals used in a non-structural entry, and every unnamed literal of a
+non-structural entry, named by its entry or entry#k), each entry is evaluated in the algebra at hand (our
+polynomials, or D numbers, so enclosures are of the composed entries, nested), n is re-counted as the literal
+variables in some expanded condition and n_literals as the listed ones; the checks above are then the same.
 Never raises: a malformed certificate fails the re-check.
 """
 
 from __future__ import annotations
 
+import ast
+import re
+import unicodedata
 from fractions import Fraction
 
 from .rk_box_recheck import D, _add, _excluded, _m, _mul, _read
@@ -180,6 +189,182 @@ def _pair(val, s):
                 [val[f"b_{c}[{i + 1}]"] for i in range(s)]) for c in "EI"}
 
 
+class _EntryReading:
+    """The entry-wise reading: every decimal entry is a box variable named by its position."""
+
+    def __init__(self, inp):
+        self.inp = inp
+        self.ent, self.s = _entries(inp)
+        self.box = {nm: (v - h, v + h) for nm, (v, h) in self.ent.items() if h}
+
+    def pair(self, assign, alg):
+        val = {nm: (assign[nm] if nm in self.box else alg.const(v)) for nm, (v, _h) in self.ent.items()}
+        return _pair(val, self.s)
+
+    def exact_flat(self, key):
+        x = self.inp[key]
+        flat = [e for r in x for e in r] if key.startswith("A") else list(x)
+        return [_read(e)[0] for e in flat]
+
+
+# ---------------------------------------------------------------- the literal-variable reading (Python's ast)
+
+_DECTXT = re.compile(r"^\d+\.\d+$")
+_BIN = {ast.Add: "add", ast.Sub: "sub", ast.Mult: "mul", ast.Div: "div", ast.Pow: "pow"}
+
+
+def _lit_tree(src, names):
+    """An entry as a tree (("num", q) | ("lit", text) | ("name", nm) | ("neg", a) | (op, a, b)) by Python's own
+    parser, "^" read as "**". A minus applied directly to a decimal constant is a negative literal."""
+    if isinstance(src, bool) or isinstance(src, float):
+        raise ValueError("binary float entry")
+    if isinstance(src, (int, Fraction)):
+        return ("num", Fraction(src))
+    text = src.replace("^", "**").strip()
+    root = ast.parse(text, mode="eval").body
+
+    def seg(nd):
+        return ast.get_source_segment(text, nd)
+
+    def walk(nd):
+        if isinstance(nd, ast.BinOp) and type(nd.op) in _BIN:
+            return (_BIN[type(nd.op)], walk(nd.left), walk(nd.right))
+        if isinstance(nd, ast.UnaryOp) and isinstance(nd.op, ast.USub):
+            o = nd.operand
+            if isinstance(o, ast.Constant) and type(o.value) is float:
+                return walk(o)[:1] + ("-" + walk(o)[1],)
+            return ("neg", walk(o))
+        if isinstance(nd, ast.UnaryOp) and isinstance(nd.op, ast.UAdd):
+            return walk(nd.operand)
+        if isinstance(nd, ast.Constant) and type(nd.value) is int and seg(nd).isdigit():
+            return ("num", Fraction(nd.value))
+        if isinstance(nd, ast.Constant) and type(nd.value) is float and _DECTXT.match(seg(nd)):
+            return ("lit", seg(nd))
+        if isinstance(nd, ast.Name) and nd.id in names:
+            return ("name", nd.id)
+        raise ValueError(f"unreadable piece {seg(nd)!r} of {src!r}")
+    return walk(root)
+
+
+def _leaves(t, kind):
+    if t[0] == kind:
+        return [t]
+    return [x for c in t[1:] if isinstance(c, tuple) for x in _leaves(c, kind)]
+
+
+def _const(t):
+    """The exact value of a tree without literals or names (a divisor or an exponent)."""
+    if t[0] == "num":
+        return t[1]
+    if t[0] == "neg":
+        return -_const(t[1])
+    if t[0] in ("lit", "name"):
+        raise ValueError("a divisor or exponent with a literal")
+    a, b = _const(t[1]), _const(t[2])
+    if t[0] == "pow":
+        if b.denominator != 1 or b < 0:
+            raise ValueError("exponent not a nonnegative integer")
+        return a ** int(b)
+    return {"add": a + b, "sub": a - b, "mul": a * b, "div": a / b}[t[0]]
+
+
+def _ev(t, var, alg):
+    """The tree in the algebra alg; var(leaf) gives a literal or name leaf's value."""
+    op = t[0]
+    if op == "num":
+        return alg.const(t[1])
+    if op in ("lit", "name"):
+        return var(t)
+    if op == "neg":
+        return alg.mul(alg.const(-1), _ev(t[1], var, alg))
+    if op == "div":
+        return alg.mul(alg.const(1 / _const(t[2])), _ev(t[1], var, alg))
+    if op == "pow":
+        out, a = alg.const(1), _ev(t[1], var, alg)
+        for _ in range(int(_const(t[2]))):
+            out = alg.mul(out, a)
+        return out
+    a, b = _ev(t[1], var, alg), _ev(t[2], var, alg)
+    if op == "sub":
+        b = alg.mul(alg.const(-1), b)
+    return alg.add(a, b) if op in ("add", "sub") else alg.mul(a, b)
+
+
+class _Frac:
+    zero = staticmethod(lambda: Fraction(0))
+    const = staticmethod(Fraction)
+    add = staticmethod(lambda a, b: a + b)
+    mul = staticmethod(lambda a, b: a * b)
+
+
+class _LitReading:
+    """Box variables = the listed literals used in a non-structural entry (by name) and every unnamed literal of
+    a non-structural entry (named by its entry, or entry#k when the entry holds several, k left to right)."""
+
+    def __init__(self, inp):
+        self.inp = inp
+        lits = {unicodedata.normalize("NFKC", k): v for k, v in inp["literals"].items()}
+        if len(lits) != len(inp["literals"]):
+            raise ValueError("literal names collide")
+        self.lits = {k: _read(v) for k, v in lits.items()}
+        if any(h == 0 for _v, h in self.lits.values()):
+            raise ValueError("a listed literal is not a decimal")
+        AE, bE, AI, bI = inp["A_E"], inp["b_E"], inp["A_I"], inp["b_I"]
+        s = self.s = len(bE)
+        if s < 1 or len(bI) != s or any(len(A) != s or any(len(r) != s for r in A) for A in (AE, AI)):
+            raise ValueError("the pair's shapes do not agree")
+        cells = [(f"A_{c}[{i + 1}][{j + 1}]", A[i][j], (j >= i))
+                 for c, A in (("E", AE),) for i in range(s) for j in range(s)]
+        cells += [(f"b_E[{i + 1}]", bE[i], False) for i in range(s)]
+        cells += [(f"A_I[{i + 1}][{j + 1}]", AI[i][j], j >= i) for i in range(s) for j in range(s)]
+        cells += [(f"b_I[{i + 1}]", bI[i], False) for i in range(s)]
+        self.trees, self.value, unnamed, used = {}, {}, {}, []
+        printed = lambda leaf: (self.lits[leaf[1]][0] if leaf[0] == "name" else _read(leaf[1])[0])  # noqa: E731
+        for w, x, upper in cells:
+            t = _lit_tree(x, self.lits)
+            v = _ev(t, printed, _Frac)
+            self.value[w] = v
+            if upper and v == 0:
+                continue                                    # structural zero
+            if upper and w.startswith("A_E"):
+                raise ValueError("A_E is not strictly lower triangular")
+            ls = _leaves(t, "lit")
+            for k, leaf in enumerate(ls):
+                unnamed[id(leaf)] = (w if len(ls) == 1 else f"{w}#{k + 1}", leaf[1])
+            used += [leaf[1] for leaf in _leaves(t, "name")]
+            self.trees[w] = t
+        self.unnamed = unnamed
+        self.box = {}
+        for nm in self.lits:
+            if nm in used:
+                v, h = self.lits[nm]
+                self.box[nm] = (v - h, v + h)
+        for vn, txt in unnamed.values():
+            v, h = _read(txt)
+            self.box[vn] = (v - h, v + h)
+
+    def varname(self, leaf):
+        return leaf[1] if leaf[0] == "name" else self.unnamed[id(leaf)][0]
+
+    def pair(self, assign, alg):
+        val = {w: _ev(t, lambda leaf: assign[self.varname(leaf)], alg) for w, t in self.trees.items()}
+        return _pair(val, self.s)
+
+    def exact_flat(self, key):
+        s = self.s
+        if key.startswith("A"):
+            return [self.value[f"{key}[{i + 1}][{j + 1}]"] for i in range(s) for j in range(s)]
+        return [self.value[f"{key}[{i + 1}]"] for i in range(s)]
+
+
+def _reading(c):
+    if c["kind"] == "imex_order_box_lit":
+        return _LitReading(c["input"])
+    if c["kind"] != "imex_order_box":
+        raise ValueError(f"certificate kind {c['kind']!r}")
+    return _EntryReading(c["input"])
+
+
 # ---------------------------------------------------------------- the re-check
 
 def recheck(verdict: dict) -> tuple[bool, str]:
@@ -190,35 +375,44 @@ def recheck(verdict: dict) -> tuple[bool, str]:
         return False, f"malformed certificate ({type(e).__name__}: {e})"
 
 
-def counts(inp, p) -> tuple[int, int | None]:
-    """(n, m) of the pair under our own reading (m None if p is outside 1..3)."""
-    ent, s = _entries(inp)
-    box = [nm for nm, (_v, h) in ent.items() if h]
+def counts(inp, p) -> tuple[int | None, int | None]:
+    """(n, m) of the pair under our own reading (m None if p is outside 1..3). With "literals" in inp the
+    literal-variable rule: n = the literal variables in some expanded condition (None if p is outside 1..3)."""
+    lit = "literals" in inp
+    rd = _LitReading(inp) if lit else _EntryReading(inp)
     if p not in _COUNTS or isinstance(p, bool):
-        return len(box), None
-    polys = _polys(ent, s, p)
-    return len(box), sum(1 for g in polys.values() if any(k for k in g))
+        return (None if lit else len(rd.box)), None
+    polys = _polys(rd, p)
+    return _n(rd, polys, lit), sum(1 for g in polys.values() if any(k for k in g))
 
 
-def _polys(ent, s, p):
-    val = {nm: ({(nm,): Fraction(1)} if h else _Poly.const(v)) for nm, (v, h) in ent.items()}
-    return _residuals(_pair(val, s), s, p, _Poly)
+def _polys(rd, p):
+    return _residuals(rd.pair({nm: {(nm,): Fraction(1)} for nm in rd.box}, _Poly), rd.s, p, _Poly)
+
+
+def _n(rd, polys, lit):
+    if not lit:
+        return len(rd.box)
+    return len({v for g in polys.values() for k in g for v in k})
 
 
 def _recheck(verd, c):
-    ent, s = _entries(c["input"])
-    box = {nm: (v - h, v + h) for nm, (v, h) in ent.items() if h}
+    rd = _reading(c)
+    lit = c["kind"] == "imex_order_box_lit"
+    box, s = rd.box, rd.s
     if {nm: (Fraction(a), Fraction(b)) for nm, (a, b) in c["printed_box"].items()} != box:
         return False, "the certificate's printed_box is not the printed box of the input"
-    n = len(box)
-    if c["n"] != n or isinstance(c["n"], bool):
-        return False, f"n = {c['n']!r}, re-counted {n}"
+    if lit and (c["n_literals"] != len(c["input"]["literals"]) or isinstance(c["n_literals"], bool)):
+        return False, f"n_literals = {c['n_literals']!r}, re-counted {len(c['input']['literals'])}"
     p = c["p"]
     if p not in _COUNTS or isinstance(p, bool):
-        if verd != "UNKNOWN" or c.get("m") is not None:
+        if verd != "UNKNOWN" or c.get("m") is not None or (c["n"] != (None if lit else len(box))):
             return False, f"order {p!r} outside 1..3 gives no verdict and no m"
         return True, ""
-    polys = _polys(ent, s, p)
+    polys = _polys(rd, p)
+    n = _n(rd, polys, lit)
+    if c["n"] != n or isinstance(c["n"], bool):
+        return False, f"n = {c['n']!r}, re-counted {n}"
     involve = [lab for lab, g in polys.items() if any(k for k in g)]
     if c["m"] != len(involve) or isinstance(c["m"], bool):
         return False, f"m = {c['m']!r}, re-counted {len(involve)}"
@@ -227,29 +421,26 @@ def _recheck(verd, c):
     route = c["route"]
     if route not in _LABEL_BOX or c["box"] != _LABEL_BOX[route]:
         return False, f"route {route!r} with box label {c.get('box')!r}"
-    point = {nm: D.c(v) for nm, (v, h) in ent.items() if not h}
 
     if route == "box_wide":
         if verd != "REFUTED":
             return False, "route box_wide gives only REFUTED"
         S = c["search"]
         lab = S["condition"]
-        over = dict(point)
-        over.update({nm: D(lo, hi, {nm: (Fraction(1), Fraction(1))}) for nm, (lo, hi) in box.items()})
-        conds = _residuals(_pair(over, s), s, p, _Dnum)
+        over = {nm: D(lo, hi, {nm: (Fraction(1), Fraction(1))}) for nm, (lo, hi) in box.items()}
+        conds = _residuals(rd.pair(over, _Dnum), s, p, _Dnum)
         if lab not in conds:
             return False, f"unknown coloured tree {lab!r}"
         g, req = conds[lab], Fraction(S["required"])
         if Fraction(S["enclosure"][1]) - req < g.lo or Fraction(S["enclosure"][0]) - req > g.hi:
             return False, "the certificate's enclosure does not meet the re-computed one"
-        mid = dict(point)
-        mid.update({nm: D.c((lo + hi) / 2) for nm, (lo, hi) in box.items()})
-        if not _excluded(g, lambda: _residuals(_pair(mid, s), s, p, _Dnum)[lab].lo, box):
+        mid = {nm: D.c((lo + hi) / 2) for nm, (lo, hi) in box.items()}
+        if not _excluded(g, lambda: _residuals(rd.pair(mid, _Dnum), s, p, _Dnum)[lab].lo, box):
             return False, f"coloured tree {lab} is not excluded over the printed box"
         return True, ""
 
     if route == "exact":
-        if n == 0:
+        if not box:
             trees = _trees(p)
             size = lambda u: 1 + sum(size(k) for k in u[1])       # noqa: E731
             # the named tree is the first failing one by (order, label), the rule of irk_imex.imex_order
@@ -262,10 +453,8 @@ def _recheck(verd, c):
                 return False, "the embedded imex_order verdict is not this verdict"
             shown = {"A_E": ec["A_E"], "b_E": ec["b_E"], "A_I": ec["A_I"], "b_I": ec["b_I"]}
             for key, x in shown.items():
-                ours = c["input"][key]
-                flat = (lambda v: [e for r in v for e in r]) if key.startswith("A") else list
-                if any(len(e) != 1 for e in flat(x)) or \
-                        [_read(e)[0] for e in flat(ours)] != [Fraction(e[0]) for e in flat(x)]:
+                flat = [e for r in x for e in r] if key.startswith("A") else list(x)
+                if any(len(e) != 1 for e in flat) or rd.exact_flat(key) != [Fraction(e[0]) for e in flat]:
                     return False, f"the embedded imex_order verdict is about another {key}"
             from . import irk_recheck
             ok, why = irk_recheck.recheck(ex)
@@ -284,8 +473,8 @@ def _recheck(verd, c):
         for nm, v in w.items():
             if not box[nm][0] <= v <= box[nm][1]:
                 return False, f"witness value of {nm} outside its box"
-        at = {nm: (_Poly.const(w[nm]) if nm in w else _Poly.const(v)) for nm, (v, _h) in ent.items()}
-        for lab, g in _residuals(_pair(at, s), s, p, _Poly).items():
+        at = {nm: _Poly.const(v) for nm, v in w.items()}
+        for lab, g in _residuals(rd.pair(at, _Poly), s, p, _Poly).items():
             if g:
                 return False, f"coloured tree {lab} does not hold exactly at the witness"
         return True, ""
@@ -309,13 +498,12 @@ def _recheck(verd, c):
         return False, "the system is not square"
     if any(g for lab, g in polys.items() if lab not in labels):
         return False, "a condition outside the system is not exactly 0"
-    at = dict(point)
-    at.update({nm: D.c(v) for nm, v in fixed.items()})
+    at = {nm: D.c(v) for nm, v in fixed.items()}
     onX = dict(at)
     at.update({nm: D.c(v) for nm, v in xt.items()})
     onX.update({nm: D(X[nm][0], X[nm][1], {nm: (Fraction(1), Fraction(1))}) for nm in free})
-    gx = _residuals(_pair(at, s), s, p, _Dnum)
-    gX = _residuals(_pair(onX, s), s, p, _Dnum)
+    gx = _residuals(rd.pair(at, _Dnum), s, p, _Dnum)
+    gX = _residuals(rd.pair(onX, _Dnum), s, p, _Dnum)
     if any(gx[lab].lo != gx[lab].hi for lab in labels):
         return False, "point evaluation is not a point"
     f = [gx[lab].lo for lab in labels]
