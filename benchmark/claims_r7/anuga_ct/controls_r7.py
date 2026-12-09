@@ -210,7 +210,7 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "run":
-        doc = build()
+        doc = json.loads(dumps(build()))
         with open(OUT_JSON, "w") as fh:
             fh.write(dumps(doc))
         with open(OUT_MD, "w") as fh:
@@ -225,7 +225,7 @@ def main(argv=None) -> int:
             if fh.read() != render_md(doc):
                 print("FAIL: the MD is not the render of the JSON")
                 ok = False
-        if dumps(build()) != dumps(doc):
+        if dumps(json.loads(dumps(build()))) != dumps(doc):
             print("FAIL: a fresh run of the controls differs from the JSON")
             ok = False
         if not doc["all_controls_behave"]:

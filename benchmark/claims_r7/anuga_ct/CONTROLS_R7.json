@@ -1,0 +1,481 @@
+{
+ "all_controls_behave": true,
+ "runs": [
+  {
+   "comparisons": {
+    "a": 0,
+    "b": 6
+   },
+   "lockstep": {
+    "forms_checked": 12,
+    "mismatches": [],
+    "ok": true
+   },
+   "outcome": "NO GRADE",
+   "probe_class": null,
+   "probe_op": null,
+   "probe_verdict": "RK-FORM",
+   "rules": {
+    "arm_rule": true,
+    "structural_zero": true
+   },
+   "silent_zero_divisions": [],
+   "structural_zero_divisions": 0,
+   "table": {
+    "A": [
+     [
+      "0"
+     ]
+    ],
+    "b": [
+     "2"
+    ],
+    "c": [
+     "0"
+    ]
+   },
+   "table_is_euler": false,
+   "toy": "ARMS_DIFFER",
+   "value_decided": [
+    {
+     "arm_false": "1/4*k[1,0] + 1*y[0]",
+     "arm_note": null,
+     "arm_true": "1/8*k[1,0] + 1*y[0]",
+     "arms_identical": false,
+     "branch": false,
+     "op": "=="
+    },
+    {
+     "arm_false": "1/4*k[1,1] + 1*y[1]",
+     "arm_note": null,
+     "arm_true": "1/8*k[1,1] + 1*y[1]",
+     "arms_identical": false,
+     "branch": false,
+     "op": "=="
+    },
+    {
+     "arm_false": "1/8*k[1,0] + 1*y[0]",
+     "arm_note": null,
+     "arm_true": "1/16*k[1,0] + 1*y[0]",
+     "arms_identical": false,
+     "branch": false,
+     "op": "=="
+    },
+    {
+     "arm_false": "1/8*k[1,1] + 1*y[1]",
+     "arm_note": null,
+     "arm_true": "1/16*k[1,1] + 1*y[1]",
+     "arms_identical": false,
+     "branch": false,
+     "op": "=="
+    },
+    {
+     "arm_false": "1/16*k[1,0] + 1*y[0]",
+     "arm_note": null,
+     "arm_true": "1/32*k[1,0] + 1*y[0]",
+     "arms_identical": false,
+     "branch": false,
+     "op": "=="
+    },
+    {
+     "arm_false": "1/16*k[1,1] + 1*y[1]",
+     "arm_note": null,
+     "arm_true": "1/32*k[1,1] + 1*y[1]",
+     "arms_identical": false,
+     "branch": false,
+     "op": "=="
+    }
+   ],
+   "why": "arm rule: 6 value-decided comparison(s) with arms not identical"
+  },
+  {
+   "comparisons": {
+    "a": 0,
+    "b": 6
+   },
+   "lockstep": {
+    "forms_checked": 12,
+    "mismatches": [],
+    "ok": true
+   },
+   "outcome": "GRADE",
+   "probe_class": null,
+   "probe_op": null,
+   "probe_verdict": "RK-FORM",
+   "rules": {
+    "arm_rule": false,
+    "structural_zero": true
+   },
+   "silent_zero_divisions": [],
+   "structural_zero_divisions": 0,
+   "table": {
+    "A": [
+     [
+      "0"
+     ]
+    ],
+    "b": [
+     "2"
+    ],
+    "c": [
+     "0"
+    ]
+   },
+   "table_is_euler": false,
+   "toy": "ARMS_DIFFER",
+   "value_decided": [
+    {
+     "arm_false": null,
+     "arm_note": "arm rule off (negative control)",
+     "arm_true": null,
+     "arms_identical": null,
+     "branch": false,
+     "op": "=="
+    },
+    {
+     "arm_false": null,
+     "arm_note": "arm rule off (negative control)",
+     "arm_true": null,
+     "arms_identical": null,
+     "branch": false,
+     "op": "=="
+    },
+    {
+     "arm_false": null,
+     "arm_note": "arm rule off (negative control)",
+     "arm_true": null,
+     "arms_identical": null,
+     "branch": false,
+     "op": "=="
+    },
+    {
+     "arm_false": null,
+     "arm_note": "arm rule off (negative control)",
+     "arm_true": null,
+     "arms_identical": null,
+     "branch": false,
+     "op": "=="
+    },
+    {
+     "arm_false": null,
+     "arm_note": "arm rule off (negative control)",
+     "arm_true": null,
+     "arms_identical": null,
+     "branch": false,
+     "op": "=="
+    },
+    {
+     "arm_false": null,
+     "arm_note": "arm rule off (negative control)",
+     "arm_true": null,
+     "arms_identical": null,
+     "branch": false,
+     "op": "=="
+    }
+   ],
+   "why": "arm rule OFF: arms not checked"
+  },
+  {
+   "comparisons": {
+    "a": 0,
+    "b": 0
+   },
+   "lockstep": {
+    "forms_checked": 2,
+    "mismatches": [],
+    "ok": true
+   },
+   "outcome": "NO GRADE",
+   "probe_class": "nonlinear op on the state",
+   "probe_op": "the map's output is a nonlinear value",
+   "probe_verdict": "REJECTED",
+   "rules": {
+    "arm_rule": true,
+    "structural_zero": true
+   },
+   "silent_zero_divisions": [],
+   "structural_zero_divisions": 0,
+   "table": null,
+   "table_is_euler": false,
+   "toy": "VALUE_ZERO",
+   "value_decided": [],
+   "why": "the reused probe returned REJECTED (nonlinear op on the state: the map's output is a nonlinear value)"
+  },
+  {
+   "comparisons": {
+    "a": 0,
+    "b": 0
+   },
+   "lockstep": {
+    "forms_checked": 12,
+    "mismatches": [],
+    "ok": true
+   },
+   "outcome": "GRADE",
+   "probe_class": null,
+   "probe_op": null,
+   "probe_verdict": "RK-FORM",
+   "rules": {
+    "arm_rule": true,
+    "structural_zero": false
+   },
+   "silent_zero_divisions": [
+    {
+     "divisor": "1*y[0]",
+     "numerator": "value 0 (1*y[0] + -1*y[1])",
+     "result": "0 (value-zero read: rule off)",
+     "site": null
+    },
+    {
+     "divisor": "1*y[1]",
+     "numerator": "value 0 (1*y[0] + -1*y[1])",
+     "result": "0 (value-zero read: rule off)",
+     "site": null
+    },
+    {
+     "divisor": "1*y[0]",
+     "numerator": "value 0 (1*y[0] + -1*y[1])",
+     "result": "0 (value-zero read: rule off)",
+     "site": null
+    },
+    {
+     "divisor": "1*y[1]",
+     "numerator": "value 0 (1*y[0] + -1*y[1])",
+     "result": "0 (value-zero read: rule off)",
+     "site": null
+    },
+    {
+     "divisor": "1*y[0]",
+     "numerator": "value 0 (1*y[0] + -1*y[1])",
+     "result": "0 (value-zero read: rule off)",
+     "site": null
+    },
+    {
+     "divisor": "1*y[1]",
+     "numerator": "value 0 (1*y[0] + -1*y[1])",
+     "result": "0 (value-zero read: rule off)",
+     "site": null
+    }
+   ],
+   "structural_zero_divisions": 0,
+   "table": {
+    "A": [
+     [
+      "0"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "c": [
+     "0"
+    ]
+   },
+   "table_is_euler": true,
+   "toy": "VALUE_ZERO",
+   "value_decided": [],
+   "why": "no value-decided comparison"
+  },
+  {
+   "comparisons": {
+    "a": 0,
+    "b": 6
+   },
+   "lockstep": {
+    "forms_checked": 12,
+    "mismatches": [],
+    "ok": true
+   },
+   "outcome": "GRADE",
+   "probe_class": null,
+   "probe_op": null,
+   "probe_verdict": "RK-FORM",
+   "rules": {
+    "arm_rule": true,
+    "structural_zero": true
+   },
+   "silent_zero_divisions": [],
+   "structural_zero_divisions": 6,
+   "table": {
+    "A": [
+     [
+      "0"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "c": [
+     "0"
+    ]
+   },
+   "table_is_euler": true,
+   "toy": "STRUCT_ZERO",
+   "value_decided": [
+    {
+     "arm_false": "0",
+     "arm_note": null,
+     "arm_true": "0",
+     "arms_identical": true,
+     "branch": true,
+     "op": "=="
+    },
+    {
+     "arm_false": "0",
+     "arm_note": null,
+     "arm_true": "0",
+     "arms_identical": true,
+     "branch": false,
+     "op": "=="
+    },
+    {
+     "arm_false": "0",
+     "arm_note": null,
+     "arm_true": "0",
+     "arms_identical": true,
+     "branch": true,
+     "op": "=="
+    },
+    {
+     "arm_false": "0",
+     "arm_note": null,
+     "arm_true": "0",
+     "arms_identical": true,
+     "branch": false,
+     "op": "=="
+    },
+    {
+     "arm_false": "0",
+     "arm_note": null,
+     "arm_true": "0",
+     "arms_identical": true,
+     "branch": true,
+     "op": "=="
+    },
+    {
+     "arm_false": "0",
+     "arm_note": null,
+     "arm_true": "0",
+     "arms_identical": true,
+     "branch": false,
+     "op": "=="
+    }
+   ],
+   "why": "both arms identical at every value-decided comparison"
+  },
+  {
+   "comparisons": {
+    "a": 6,
+    "b": 0
+   },
+   "lockstep": {
+    "forms_checked": 12,
+    "mismatches": [],
+    "ok": true
+   },
+   "outcome": "GRADE",
+   "probe_class": null,
+   "probe_op": null,
+   "probe_verdict": "RK-FORM",
+   "rules": {
+    "arm_rule": true,
+    "structural_zero": true
+   },
+   "silent_zero_divisions": [],
+   "structural_zero_divisions": 0,
+   "table": {
+    "A": [
+     [
+      "0"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "c": [
+     "0"
+    ]
+   },
+   "table_is_euler": true,
+   "toy": "CONST_CMP",
+   "value_decided": [],
+   "why": "no value-decided comparison"
+  }
+ ],
+ "schema": "anuga-ct-controls-r7/1",
+ "toys": {
+  "ARMS_DIFFER": {
+   "control": "(i)",
+   "expect_on": "NO GRADE",
+   "rule": "arm_rule",
+   "source": "def _toy(N, timestep, cv, eu, s, bk):\n    for k in range(N):\n        cv[k] = cv[k] + timestep * eu[k] if cv[k] == 0 else cv[k] + 2 * timestep * eu[k]\n    return 0\n",
+   "y0": [
+    "1/2",
+    "3/4"
+   ]
+  },
+  "CONST_CMP": {
+   "control": null,
+   "expect_on": "GRADE (Euler)",
+   "rule": null,
+   "source": "def _toy(N, timestep, cv, eu, s, bk):\n    err = 0\n    for k in range(N):\n        cv[k] += timestep * eu[k]\n        d = 1 - timestep * s[k]\n        if d <= 0:\n            err = -1\n        else:\n            cv[k] /= d\n    return err\n",
+   "y0": [
+    "1/4",
+    "-1/2"
+   ]
+  },
+  "STRUCT_ZERO": {
+   "control": null,
+   "expect_on": "GRADE (Euler)",
+   "rule": null,
+   "source": "def _toy(N, timestep, cv, eu, s, bk):\n    for k in range(N):\n        x = cv[k]\n        s[k] = 0 if x == 0 else s[k] / x\n        cv[k] += timestep * eu[k]\n    return 0\n",
+   "y0": [
+    "0",
+    "1/2"
+   ]
+  },
+  "VALUE_ZERO": {
+   "control": "(ii)",
+   "expect_on": "NO GRADE or the right form",
+   "rule": "structural_zero",
+   "source": "def _toy(N, timestep, cv, eu, s, bk):\n    for k in range(N):\n        cv[k] = cv[k] + timestep * eu[k] + (bk[0] - bk[1]) / bk[k]\n    return 0\n",
+   "y0": [
+    "1/2",
+    "1/2"
+   ]
+  }
+ },
+ "valued_forms_sha256": "088dae83b5a435001096780b87504ba69cc4ce9e39358fac14772ff285ab3c7c",
+ "verdicts": [
+  {
+   "behaves": true,
+   "behaves_with_rules_on": true,
+   "control": "(i)",
+   "expect": "NO GRADE",
+   "fails_with_rule_off": true,
+   "rule": "arm_rule",
+   "toy": "ARMS_DIFFER"
+  },
+  {
+   "behaves": true,
+   "behaves_with_rules_on": true,
+   "control": "(ii)",
+   "expect": "NO GRADE or the right form",
+   "fails_with_rule_off": true,
+   "rule": "structural_zero",
+   "toy": "VALUE_ZERO"
+  },
+  {
+   "behaves": true,
+   "control": null,
+   "expect": "GRADE (Euler)",
+   "toy": "STRUCT_ZERO"
+  },
+  {
+   "behaves": true,
+   "control": null,
+   "expect": "GRADE (Euler)",
+   "toy": "CONST_CMP"
+  }
+ ]
+}
