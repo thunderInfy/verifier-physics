@@ -1148,7 +1148,7 @@ def round7(n: Numbers) -> str:
                      ("GradesDate", "Round 7: two evidence grades for compiled code"),
                      ("GOneDate", "Round 7, G1: the Trixi.jl PERK member channel"),
                      ("WritersDate", "Round 7, G1: adapter writers for Trixi.jl #0 and #1"),
-                     ("AnugaDate", "Round 7, anuga COMPUTED-TRANSCRIBED")):
+                     ("AnugaDate", "Round 7, anuga COMPUTED-TRANSCRIBED: the `_update` error branch")):
         hit = [v for t, v in heads.items() if t.startswith(title)]
         if len(hit) != 1:
             raise SystemExit(f"round 7: {len(hit)} PREREG_R7.md headings start with {title!r}")
