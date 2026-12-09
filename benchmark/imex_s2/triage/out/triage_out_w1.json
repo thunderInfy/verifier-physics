@@ -1,0 +1,772 @@
+[
+ {
+  "id": "T067",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:745"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T019",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:621"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T003",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:761"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\"). Table cites GKC2013, docstring cites PR2005 (reference mismatch, order agrees)."
+ },
+ {
+  "id": "T026",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:727"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T020",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:806"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T062",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:207"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T040",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:321"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\"). ARK2GKC has a boolean keyword paper_version selecting paper coefficients vs. modified ones (two fixed tables, not a continuous parameter); order 2 stated. Could be argued OUT: parametrised_family."
+ },
+ {
+  "id": "T012",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:151"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T041",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:687"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T076",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:247"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T075",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:589"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T008",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:572"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T022",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:255"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T030",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:711"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T005",
+  "classes": [
+   "order"
+  ],
+  "cite": [
+   "docs/src/user_guide/3_numerical_setup.md:20"
+  ],
+  "note": "Implicit (backward) Euler, stated first order; one-stage RK table."
+ },
+ {
+  "id": "T051",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:263"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T068",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:183"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T017",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:297"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T011",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:313"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T024",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:143"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T037",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:305"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T031",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:581"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T006",
+  "classes": [
+   "OUT: not_a_tableau_claim"
+  ],
+  "cite": [
+   "The current solver adopts implicit-explicit (IMEX) uniformly."
+  ],
+  "note": "Generic statement that the solver is IMEX; no tableau, order or stability property."
+ },
+ {
+  "id": "T065",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:663"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T060",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:135"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T056",
+  "classes": [
+   "OUT: parametrised_family"
+  ],
+  "cite": [
+   "_docstrings/pygimli/solver/solver.py.md:1005"
+  ],
+  "note": "theta-method with free parameter theta; quote only names the theta=0 member, no order or stability property stated. Could also be OUT: not_a_tableau_claim."
+ },
+ {
+  "id": "T046",
+  "classes": [
+   "OUT: parametrised_family"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:286"
+  ],
+  "note": "Table row docs/src/algorithm_formulations/ode_solvers.md:310 gives order 3, but SSP333 is documented as a family parametrised by β (SSP333(; β = 1/2 + √3/6))."
+ },
+ {
+  "id": "T044",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:223"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T010",
+  "classes": [
+   "OUT: not_a_tableau_claim"
+  ],
+  "cite": [
+   "Implicit-explicit step function"
+  ],
+  "note": "Generic IMEX step function; no tableau property stated."
+ },
+ {
+  "id": "T036",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:753"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T043",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:703"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T074",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:85"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T071",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:231"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T023",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:770"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T054",
+  "classes": [
+   "OUT: parametrised_family"
+  ],
+  "cite": [
+   "docs/src/user_guide/3_numerical_setup.md:21"
+  ],
+  "note": "CrankNicolson(ψ) has a free off-centring coefficient ψ (ψ=1 trapezoidal 2nd order, ψ=0 backward Euler, in between 1st order; docs/src/user_guide/3_numerical_setup.md:29), and it reuses the previous step time derivative ddtⁿ. Alternative reading: an order claim for the default ψ=1 trapezoidal rule."
+ },
+ {
+  "id": "T032",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:563"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T057",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:94"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T053",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:797"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T034",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:331"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T055",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:340"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T066",
+  "classes": [
+   "OUT: parametrised_family"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:286"
+  ],
+  "note": "\"Family of IMEX SSPRK algorithms parametrized by the value β\", 3rd order stated for the family; default β gives one table."
+ },
+ {
+  "id": "T014",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:239"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T025",
+  "classes": [
+   "L-stable"
+  ],
+  "cite": [
+   "framework/doc/content/source/timeintegrators/LStableDirk2.md:22"
+  ],
+  "note": "No documentation folder for idaholab/moose; worked from quotes (\"The method is L-stable\"). Order not stated in the quotes (only implied by the name \"Dirk2\"), so no order class."
+ },
+ {
+  "id": "T059",
+  "classes": [
+   "OUT: not_a_tableau_claim"
+  ],
+  "cite": [
+   "docs/src/index.md:9"
+  ],
+  "note": "Framework description (implicit finite-volume methods); no time-stepping method property stated."
+ },
+ {
+  "id": "T035",
+  "classes": [
+   "OUT: not_a_tableau_claim"
+  ],
+  "cite": [
+   "docs/src/method.md:121"
+  ],
+  "note": "Only says implicit Euler (with damped Newton) is the default transient solver; no order or stability property stated."
+ },
+ {
+  "id": "T042",
+  "classes": [
+   "OUT: parametrised_family"
+  ],
+  "cite": [
+   "_docstrings/pygimli/solver/solver.py.md:920"
+  ],
+  "note": "theta-method with free parameter theta; quote only names the theta=1 member (implicit Euler), no order or stability property stated. Could also be OUT: not_a_tableau_claim."
+ },
+ {
+  "id": "T048",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:167"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T070",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:127"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T002",
+  "classes": [
+   "OUT: multistep"
+  ],
+  "cite": [
+   "framework/doc/content/source/timeintegrators/BDF2.md:5"
+  ],
+  "note": "\"linear, two-step, second-order method\". No folder for moose; from quotes."
+ },
+ {
+  "id": "T021",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:647"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T007",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:119"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T038",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:175"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T015",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:639"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T052",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:679"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T047",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:695"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T077",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:215"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T029",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:735"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T045",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:103"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T001",
+  "classes": [
+   "order"
+  ],
+  "cite": [
+   "_docstrings/src/Solvers/Solvers_4_Godunov.jl.md:44"
+  ],
+  "note": "SSP-RK2/Heun explicit 2-stage RK, stated 2nd order; also docs/src/user_guide/3_numerical_setup.md:106."
+ },
+ {
+  "id": "T072",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:279"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\"). Table cites GKC2013, docstring cites PR2005 (reference mismatch, order agrees)."
+ },
+ {
+  "id": "T069",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:271"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T039",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:631"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T028",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:788"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T050",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:191"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T004",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:780"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T063",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/algorithm_formulations/ode_solvers.md:288"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\"). ARK2GKC has a boolean keyword paper_version selecting paper coefficients vs. modified ones (two fixed tables, not a continuous parameter); order 2 stated. Could be argued OUT: parametrised_family."
+ },
+ {
+  "id": "T013",
+  "classes": [
+   "OUT: rosenbrock_w"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:1096"
+  ],
+  "note": "\"3-stage, 2nd-order Rosenbrock method\"."
+ },
+ {
+  "id": "T027",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:159"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T049",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:597"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T061",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:613"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T058",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:655"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T064",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:111"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T016",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/imex_tableaus.jl.md:199"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T033",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:605"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T009",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:671"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ },
+ {
+  "id": "T073",
+  "classes": [
+   "OUT: rosenbrock_w"
+  ],
+  "cite": [
+   "_docstrings/src/solvers/rosenbrock.jl.md:86"
+  ],
+  "note": "\"3-stage, 2nd-order Rosenbrock method\"."
+ },
+ {
+  "id": "T018",
+  "classes": [
+   "IMEX order"
+  ],
+  "cite": [
+   "docs/src/api/ode_solvers.md:719"
+  ],
+  "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+ }
+]
