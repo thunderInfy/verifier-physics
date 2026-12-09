@@ -1019,6 +1019,10 @@ it was written; we repeat that here.
   input chosen.
 \item[\hn{rSevenWritersDate}, G1 adapter writers] Written after the member records were frozen and before any
   writer session for these keys existed.
+\item[\hn{rSevenRulingsDate}, anuga: the domain of \#3/\#4, and mutants equivalent at the entry point] Written after
+  the phase~A mutation results and before any phase~B run. No claim outcome had been computed.
+\item[\hn{rSevenBranchDate}, anuga: how the exact-type run decides branches] Written after the first grading attempt
+  stopped (below) and before any coefficient table, order or grade was computed.
 \end{description}
 
 \textbf{The count chain.} Table~\ref{tab:r7chain} is the chain as the report gives it, every row with its source
@@ -1107,11 +1111,94 @@ and the BLAS\,=\,4 member leaves a residual of $2^{-\hn{gOneBlasFourEqExp}}$ in 
 construction solves. So \#1's grade depends on the member. A run of the docs call alone on another machine could get
 a different grade, and it would be grading a different method.
 
-\textbf{What remains.} The \hn{rSevenAnuga} anuga claims among the \hn{rSevenReclassAfter} (generic RK2/RK3, \#3,
-\#4, \#11, \#12) are being graded under COMPUTED-TRANSCRIBED. The dated entries exist, and nothing has been scored
-yet. Of the rest of the \hn{rSevenReclassAfter}, the JSON records \hn{rSevenParked} moose claims as parked and
-\hn{rSevenDeNr} anuga claims (DE1/DE2) as NOT REACHED (compiled). The \hn{rSevenPrecheck} moose claims removed by
-round~6's compiled pre-check stay in the \hn{rSevenAfter}, not reached.
+\textbf{anuga: a grade for compiled helpers.} The \hn{rSevenAnuga} anuga claims among the \hn{rSevenReclassAfter}
+(generic RK2/RK3: \#3, \#4, \#11, \#12) do their state arithmetic in compiled C helpers, which our exact types
+cannot enter. The entry of \hn{rSevenGradesDate} defined a grade for this case, COMPUTED-TRANSCRIBED, before any
+code for it existed. We transcribed the \hn{rSevenCtHelpers} operations that write the state (three C helpers and
+one numpy division) into Python. Each transcription was checked bit for bit against the shipped wheel's compiled
+entry points on doubles, on \hn{rSevenCtBitSets} input sets, with a mutation control: of \hn{rSevenCtMutAll} seeded
+faults, \hn{rSevenCtMutKilled} were caught and \hn{rSevenCtEquiv} is EQUIVALENT-AT-INTERFACE (below). The shipped
+Python orchestration was then run with the transcriptions in place of the helpers, on exact arithmetic, and the
+coefficient table read from that run. So the grade is about the transcription run on exact arithmetic, not about
+the compiled bytes, and the bitwise check is an inductive check at the probed inputs, not a proof of the
+transcription. COMPUTED-TRANSCRIBED is its own grade, on its own line in every table. It is never merged into
+\vw{VERIFIED} or \vw{COMPUTED-WITHIN-BOUND}.
+
+\textbf{Results.} Table~\ref{tab:r7anuga} has one line per claim; all \hn{rSevenCtGraded} are COMPUTED-TRANSCRIBED.
+\begin{description}[style=nextline,leftmargin=2.2em,font=\normalfont\itshape]
+\item[\#3 and \#11, generic RK2] The table is Heun's method exactly: every entry of $A$, $b$ and $c$ has radius~0.
+  The order conditions pass exactly up to order~2 and fail at order~3. Graded COMPUTED-TRANSCRIBED, order~2.
+\item[\#4 and \#12, generic RK3] The table is the Shu--Osher SSP-RK3. $A$ and $c$ are exact. The order conditions
+  pass exactly up to order~3 at the computed $b = (1/6, 1/6, 2/3)$ and fail at order~4; that exact pass is what the
+  grade rests on. $b$ carries a small radius only because the source divides the state by the double \code{3.0}
+  (\fp{generic_domain.py:2415}). The exact run counts one rounding at that division (\fp{physverify/stepmap/forms.py},
+  the division of a form by a double); \code{3.0} itself enters exact. The radius is about
+  $\hn{rSevenCtRadMin}\times10^{-\hn{rSevenCtRadExp}}$ for $b_1$ and $b_2$ and about
+  $\hn{rSevenCtRadMax}\times10^{-\hn{rSevenCtRadExp}}$ for $b_3$; the table gives the largest. It bounds how far
+  the $b$ of the run in doubles may lie from the exact values. We ran no check of the order conditions over the
+  radius, so we say nothing about order~3 for other $b$ inside it. Graded COMPUTED-TRANSCRIBED, order~3.
+\end{description}
+For \#3 and \#4 the grade is about the generic tableau of \code{Generic\_Domain}, as the rulings entry narrowed it.
+The Domain-specific DE1/DE2 paths, where their scheme names come from, are NOT REACHED; the table says so on the
+same line. In every run the only value-decided comparison was the \code{x == 0} test in \code{\_update}
+(\hn{rSevenCtTwoKindB} times for RK2, \hn{rSevenCtThreeKindB} for RK3), and both arms gave the same form every time,
+so the table does not depend on the path. None of the four entries behind these grades states an expected grade or
+order, so there is no prediction to compare with.
+
+\begin{table}[!tbp]
+\centering\footnotesize
+\input{r7_anuga_table.tex}
+\caption{anuga, COMPUTED-TRANSCRIBED, one line per claim. ``Claimed'' is the scheme and order the docs give.
+Generated by \fp{tools/harvest_numbers.py} from \fp{benchmark/claims_r7/anuga_ct/REPORT_ANUGA_CT_R7.json}; the
+script checks that each table equals the valued run's and that the order conditions pass exactly at orders 1 to
+$p$ and fail at $p+1$. The radius of $b$ is the largest of its entries' radii; $A$ and $c$ are exact in every row.}
+\label{tab:r7anuga}
+\end{table}
+
+\textbf{How branches were decided.} The first grading attempt gave no grade. The transcription of \code{\_update}
+tests \code{x == 0} on a state entry, and the linear-form probe cannot decide that: it returned
+\vw{\hn{rSevenCtFirstVerdict}} (a data-dependent branch), and the other arm divides by a form. The branch-rule entry
+was written after that and before any grade. Comparisons whose operands are all structurally constant are decided
+from the structure; the others by the exact value at the probed inputs, and logged. A table is accepted only if both
+arms of every value-decided comparison give the same form, so that it is independent of the path. A numerator
+counts as zero only if it is structurally zero, never because its value is zero. Two negative controls were
+committed and run before any claim, and both bit. A toy whose two arms differ gave NO GRADE with the rules on
+(\hn{rSevenCtCtlArms} comparisons with different arms); with the arm rule off it was graded, wrongly, with
+$b = \hn{rSevenCtCtlArmOffB}$. A toy whose numerator is zero in value but not in structure gave NO GRADE (the probe
+rejected it as nonlinear); with the structural-zero rule off it read \hn{rSevenCtCtlZeros} divisions as silent
+zeros and was graded. The \hn{rSevenCtCtlPos} positive toys were graded as Euler, as they should be.
+
+\textbf{EQUIVALENT-AT-INTERFACE.} The one seeded fault not caught changes \code{\_update}'s error code from $-1$ to
+$-2$. The rulings entry defines EQUIVALENT-AT-INTERFACE: run through the same entry wrapper, the mutant gives
+identical bits in every array and the identical exception, on every helper input. This one does, on all
+\hn{rSevenCtEqSets} helper sets, including the \hn{rSevenCtEqRaise} where the error arm raises. The equivalence
+holds only relative to that entry point, which asserts that the code is zero and nothing more. It is counted neither
+as killed nor as survived. It excuses nothing in the arithmetic: in \code{\_update}, \hn{rSevenCtKillSign} sign,
+\hn{rSevenCtKillIndex} index and \hn{rSevenCtKillCoefficient} coefficient faults on the state arithmetic still fail
+the bitwise check.
+
+\textbf{What the grades trust.}
+\begin{itemize}[nosep]
+\item The transcription: each grade row of the report names the C source lines and our replacement.
+\item The error branch of \code{\_update} is unreachable on the \code{Generic\_Domain} path: argued from the code
+  and observed in the traces, with no proof.
+\item The shipped compiled files are mapped to their sources but were not rebuilt, so ``built from these bytes'' is
+  not shown. Only the bitwise check ties the transcription to the code that runs.
+\item The domain rule: an ambiguous claim defaults to the stricter reading, the shallow-water Domain with its
+  Manning friction. Phase~A applied it to \#3 and \#4 and stopped, since that step calls none of the transcribed
+  helpers. The rulings entry then ruled them \code{Generic\_Domain}, citing the entry of \hn{rSevenGradesDate}, which
+  calls all four claims generic, and narrowed what is graded.
+\end{itemize}
+\textbf{Erratum, found in round~7.} The round~5 record of the RK2 claim says, in its \code{why\_not\_forced} field,
+that the shallow-water step uses the same C kernels as the generic one; the traces show it uses others. The
+round~5 record is left as it stands.
+
+\textbf{Where the count stands.} Of the \hn{rSevenReclassAfter} reclassified claims, \hn{rSevenCtGraded} (the anuga
+generic RK2/RK3 claims) are now graded COMPUTED-TRANSCRIBED. They are outside both denominators, so the
+\hn{rSevenPrereg} preregistered claims and the \hn{rSevenAfter} after the entry are unchanged. Of the rest of the
+\hn{rSevenReclassAfter}, the JSON records \hn{rSevenParked} moose claims as parked and \hn{rSevenDeNr} anuga claims
+(DE1/DE2) as NOT REACHED (compiled). The \hn{rSevenPrecheck} moose claims removed by round~6's compiled pre-check
+stay in the \hn{rSevenAfter}, not reached.
 
 % =====================================================================================================
 \section{Limits}\label{sec:limits}
@@ -1156,6 +1243,9 @@ round~6's compiled pre-check stay in the \hn{rSevenAfter}, not reached.
 \item \textbf{Round~7's writers are blind, not independent.} The two sessions per claim behind ``no injectable
   right-hand side'' do not see each other's output, and the G1 writers saw no hashes or residuals, but all share one
   model family and the same inputs, so their errors can be correlated (Section~\ref{sec:r7}).
+\item \textbf{The anuga grades are about a transcription.} The \hn{rSevenCtGraded} COMPUTED-TRANSCRIBED grades are
+  about our transcription of the compiled helpers, run on exact arithmetic; the unreached error branch of
+  \code{\_update} is argued, not proved, and the compiled bytes were not rebuilt (Section~\ref{sec:r7}).
 \item \textbf{The G1 member result is from one machine.} The \hn{gOneMembers} members at BLAS threads
   \hn{gOneThreads} were built on our VM only.
 \item \textbf{The docs page's own member is unknown.} The G1 verdicts are for the members we froze, not for whatever

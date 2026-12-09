@@ -218,6 +218,82 @@ def test_round7_generator_fails_closed_on_a_missing_key(tmp_path, monkeypatch):
         hn.round7(hn.Numbers())
 
 
+def test_round7_anuga_numbers_match_the_reports():
+    """The anuga COMPUTED-TRANSCRIBED values in sec:r7, read back from the anuga_ct JSON by a plain path."""
+    from fractions import Fraction
+    num = _numbers()
+    ct = ROOT / "benchmark" / "claims_r7" / "anuga_ct"
+    rep = json.loads((ct / "REPORT_ANUGA_CT_R7.json").read_text())
+    ctl = json.loads((ct / "CONTROLS_R7.json").read_text())
+    pha = json.loads((ct / "PHASE_A_R7.json").read_text())
+    grades = {g["claim"].split("#")[1]: g for g in rep["grades"]}
+    assert sorted(grades, key=int) == ["3", "4", "11", "12"] and num["rSevenCtGraded"] == "4" == num["rSevenAnuga"]
+    for k, (m, p) in {"3": ("rk2", 2), "11": ("rk2", 2), "4": ("rk3", 3), "12": ("rk3", 3)}.items():
+        g = grades[k]
+        assert (g["method"], g["order"]) == (m, p) and g["grade"].startswith("COMPUTED-TRANSCRIBED:")
+        assert "VERIFIED" not in g["grade"]
+        assert bool(g["not_reached_de"]) == (k in ("3", "4"))
+    v2, v3 = (rep["methods"][m]["exact"]["valued"] for m in ("rk2", "rk3"))
+    # Heun exactly; Shu-Osher SSP-RK3 with A and c exact
+    assert (v2["analyse"]["A"], v2["analyse"]["b"], v2["analyse"]["c"]) == ([["0", "0"], ["1", "0"]], ["1/2", "1/2"], ["0", "1"])
+    assert v3["analyse"]["b"] == ["1/6", "1/6", "2/3"] and v3["analyse"]["c"] == ["0", "1", "1/2"]
+    assert v3["analyse"]["A"] == [["0", "0", "0"], ["1", "0", "0"], ["1/4", "1/4", "0"]]
+    assert all(x == "0" for r in v2["analyse"]["radius"]["A"] for x in r) and set(v2["analyse"]["radius"]["b"]) == {"0"}
+    rb = [Fraction(x) for x in v3["analyse"]["radius"]["b"]]
+    assert num["rSevenCtRadMax"] == "7.4" and num["rSevenCtRadMin"] == "1.85" and num["rSevenCtRadExp"] == "17"
+    assert abs(float(max(rb)) - 7.4e-17) < 0.05e-17 and abs(float(min(rb)) - 1.85e-17) < 0.005e-17
+    assert (int(num["rSevenCtTwoKindB"]), int(num["rSevenCtThreeKindB"])) == (v2["summary"]["counts"]["b"], v3["summary"]["counts"]["b"]) == (48, 72)
+    # controls: rule on -> NO GRADE, rule off -> graded
+    runs = {(r["toy"], r["rules"]["arm_rule"], r["rules"]["structural_zero"]): r for r in ctl["runs"]}
+    assert runs[("ARMS_DIFFER", True, True)]["outcome"] == runs[("VALUE_ZERO", True, True)]["outcome"] == "NO GRADE"
+    assert runs[("ARMS_DIFFER", False, True)]["outcome"] == runs[("VALUE_ZERO", True, False)]["outcome"] == "GRADE"
+    assert num["rSevenCtCtlArmOffB"] == "2" and num["rSevenCtCtlArms"] == "6" and num["rSevenCtCtlZeros"] == "6"
+    assert num["rSevenCtCtlPos"] == "2"
+    # mutation and EQUIVALENT-AT-INTERFACE
+    assert (num["rSevenCtMutKilled"], num["rSevenCtMutAll"], num["rSevenCtEquiv"]) == ("21", "22", "1")
+    assert sum(h["killed"] for h in pha["mutation"].values()) == 21 and pha["mutation"]["_update"]["survived"] == 1
+    assert num["rSevenCtEqSets"] == str(len(rep["equivalence"]["rows"])) == "5" and num["rSevenCtEqRaise"] == "2"
+    assert (num["rSevenCtKillSign"], num["rSevenCtKillIndex"], num["rSevenCtKillCoefficient"]) == ("2", "4", "1")
+    assert num["rSevenCtBitSets"] == "15" and num["rSevenCtHelpers"] == "4"
+    # the section: no anuga row is called VERIFIED; the table has one line per claim
+    tab = [l for l in (PAPER / "r7_anuga_table.tex").read_text().splitlines() if l.startswith(r"\#")]
+    assert len(tab) == 4 and all("COMPUTED-TRANSCRIBED" in l and "VERIFIED" not in l.replace("COMPUTED-TRANSCRIBED", "") for l in tab)
+    assert sum("DE1/DE2 NOT REACHED" in l for l in tab) == 2
+
+
+def test_round7_anuga_generator_fails_closed(tmp_path, monkeypatch):
+    """A missing field, a moved radius or a controls file the report did not read stops the generator."""
+    import pytest
+    hn = _load()
+    src = ROOT / "benchmark" / "claims_r7"
+    work = tmp_path / "claims_r7"
+    (work / "anuga_ct").mkdir(parents=True)
+    for name in ("PREREG_R7.md", "REPORT_RECLASS_R7.json"):
+        (work / name).write_bytes((src / name).read_bytes())
+    for name in ("REPORT_ANUGA_CT_R7.json", "REPORT_ANUGA_CT_R7.md", "CONTROLS_R7.json", "PHASE_A_R7.json"):
+        (work / "anuga_ct" / name).write_bytes((src / "anuga_ct" / name).read_bytes())
+    monkeypatch.setattr(hn, "R7", work)
+    monkeypatch.setattr(hn, "rel", lambda p: p.as_posix())
+    hn.round7_anuga(hn.Numbers())   # the copy as is: passes
+    rp = work / "anuga_ct" / "REPORT_ANUGA_CT_R7.json"
+    good = rp.read_bytes()
+    rep = json.loads(good)
+    del rep["methods"]["rk3"]["exact"]["valued"]["analyse"]["radius"]
+    rp.write_text(json.dumps(rep))
+    with pytest.raises(KeyError):
+        hn.round7_anuga(hn.Numbers())
+    rep = json.loads(good)
+    rep["methods"]["rk3"]["exact"]["valued"]["analyse"]["radius"]["b"][2] = "1/10"
+    rp.write_text(json.dumps(rep))
+    with pytest.raises(SystemExit, match="radius"):
+        hn.round7_anuga(hn.Numbers())
+    rp.write_bytes(good)
+    cp = work / "anuga_ct" / "CONTROLS_R7.json"
+    cp.write_bytes(cp.read_bytes() + b"\n")
+    with pytest.raises(SystemExit, match="CONTROLS_R7"):
+        hn.round7_anuga(hn.Numbers())
+
+
 def test_dated_lines_cover_section_12():
     hn = _load()
     rows = hn.dated_lines()

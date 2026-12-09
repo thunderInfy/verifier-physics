@@ -1283,6 +1283,186 @@ def round7(n: Numbers) -> str:
     return "\n".join(out) + "\n"
 
 
+def _sci(q: Fraction, digits: int) -> tuple[str, int]:
+    """q > 0 -> (mantissa with `digits` significant digits, e) for q ~ mantissa * 10^-e."""
+    m, e = f"{float(q):.{digits - 1}e}".split("e")
+    if int(e) >= 0:
+        raise SystemExit(f"round 7 anuga: {q} is not below 1")
+    return m, -int(e)
+
+
+def _entry(pre: str, title: str) -> tuple[str, str]:
+    """The PREREG_R7.md entry whose heading title starts with `title` -> (date, full text); exactly one must match."""
+    parts = re.split(r"^## (\d{4}-\d\d-\d\d) (.+)$", pre, flags=re.M)
+    hits = [(parts[i], parts[i + 1] + "\n" + parts[i + 2]) for i in range(1, len(parts), 3)
+            if parts[i + 1].startswith(title)]
+    if len(hits) != 1:
+        raise SystemExit(f"round 7 anuga: {len(hits)} PREREG_R7.md headings start with {title!r}")
+    return hits[0]
+
+
+def round7_anuga(n: Numbers) -> str:
+    """Round 7, anuga COMPUTED-TRANSCRIBED (anuga_ct/REPORT_ANUGA_CT_R7.json, CONTROLS_R7.json, PHASE_A_R7.json).
+    Every field is read by its exact name; a missing one raises. Returns the grade table's text."""
+    ct = R7 / "anuga_ct"
+    rp, cp, pp = ct / "REPORT_ANUGA_CT_R7.json", ct / "CONTROLS_R7.json", ct / "PHASE_A_R7.json"
+    rep, ctl, pha = jload(rp), jload(cp), jload(pp)
+    src, csrc, psrc = rel(rp), rel(cp), rel(pp)
+    if not all(rep["ancestry_at_generation"][k] is True for k in ("phase_a", "step0", "step0_branch", "controls")):
+        raise SystemExit("round 7 anuga: the report's ancestry checks did not all hold")
+    if rep["controls"]["controls_json_sha256"] != sha256(cp) or rep["controls"]["ok"] is not True:
+        raise SystemExit("round 7 anuga: CONTROLS_R7.json is not the file the report's controls gate read, or the gate failed")
+    # which claims: the count chain's COMPUTED-TRANSCRIBED row
+    rows = jload(R7 / "REPORT_RECLASS_R7.json")["count_chain"]["rows"]
+    scope = [r for r in rows if r["label"].startswith("of the 12: in scope for COMPUTED-TRANSCRIBED")]
+    if len(scope) != 1:
+        raise SystemExit("round 7 anuga: no single COMPUTED-TRANSCRIBED row in REPORT_RECLASS_R7.json")
+    grades = rep["grades"]
+    if sorted(g["claim"] for g in grades) != sorted(_claims_in(scope[0]["label"])):
+        raise SystemExit("round 7 anuga: the graded claims differ from the count chain's COMPUTED-TRANSCRIBED row")
+    order_of = {"rk2": 2, "rk3": 3}
+    kind_b = {}
+    for g in grades:
+        m, p = g["method"], g["order"]
+        if order_of[m] != p:
+            raise SystemExit(f"round 7 anuga: {g['claim']} is {m} with order {p}")
+        if not g["grade"].startswith(f"COMPUTED-TRANSCRIBED: claimed order {p} HOLDS on the transcribed step") \
+                or "VERIFIED" in g["grade"]:
+            raise SystemExit(f"round 7 anuga: {g['claim']}'s grade is not COMPUTED-TRANSCRIBED for order {p}")
+        v = rep["methods"][m]["exact"]["valued"]
+        a = v["analyse"]
+        if g["table"] != {"A": a["A"], "b": a["b"], "c": a["c"]}:
+            raise SystemExit(f"round 7 anuga: {g['claim']}'s table differs from methods.{m}.exact.valued.analyse")
+        if not (v["gradable"] is True and v["summary"]["all_b_arms_identical"] is True and v["summary"]["lockstep"]["ok"] is True
+                and v["rules"] == {"arm_rule": True, "structural_zero": True}):
+            raise SystemExit(f"round 7 anuga: {m}'s valued run is not gradable with both rules on")
+        nb = v["summary"]["counts"]["b"]
+        if f"both arms identical at all {nb} value-decided comparisons" not in g["grade"]:
+            raise SystemExit(f"round 7 anuga: {g['claim']}'s grade does not state {nb} value-decided comparisons")
+        kind_b[m] = nb
+        o = a["rk_round2"]["orders"]
+        ok = [k for k in sorted(o, key=int) if o[k]["autonomous"] == o[k]["nonautonomous"] == "VERIFIED"]
+        if ok != [str(k) for k in range(1, p + 1)] or a["rk_round2"]["nonautonomous_exact_order"] != p \
+                or set(o[str(p + 1)].values()) != {"COMPUTED-OUTSIDE-BOUND"}:
+            raise SystemExit(f"round 7 anuga: {m}'s order conditions do not pass exactly at orders 1..{p} and fail at {p + 1}")
+        sites_b = [s for s in v["summary"]["per_site"] if s.endswith("kind b")]
+        if sites_b != ["_update line 5 (quantity_openmp.c:631) == kind b"] or v["summary"]["per_site"][sites_b[0]]["count"] != nb:
+            raise SystemExit(f"round 7 anuga: {m}'s value-decided comparisons are not all the x == 0 test")
+        generic = g["key"] in ("3", "4")
+        if bool(g["not_reached_de"]) != generic or bool(g["graded_statement"]) != generic:
+            raise SystemExit(f"round 7 anuga: {g['claim']}'s DE1/DE2 clause is not where the rulings entry puts it")
+        # first attempt (phase B): the linear-form probe stopped at the x == 0 test
+        f = rep["methods"][m]["exact"]["forms"]["analyse"]
+        if (f["verdict"], f["class"], f["op"]) != ("REJECTED", "data-dependent branch", "compare =="):
+            raise SystemExit(f"round 7 anuga: {m}'s first exact-type run is not REJECTED at a data-dependent ==")
+    n.put("rSevenCtGraded", len(grades), f"{src} :: grades[*] whose grade starts 'COMPUTED-TRANSCRIBED: claimed order p HOLDS'")
+    n.put("rSevenCtTwoKindB", kind_b["rk2"], f"{src} :: methods.rk2.exact.valued.summary.counts.b")
+    n.put("rSevenCtThreeKindB", kind_b["rk3"], f"{src} :: methods.rk3.exact.valued.summary.counts.b")
+    n.put("rSevenCtFirstVerdict", "REJECTED", f"{src} :: methods.rk2/rk3.exact.forms.analyse.verdict (class data-dependent branch)")
+    # radii: rk2 all 0; rk3 only b, maximum stated in the radius note
+    flat = lambda t: [x for r in t for x in (r if isinstance(r, list) else [r])]
+    r2 = rep["methods"]["rk2"]["exact"]["valued"]["analyse"]["radius"]
+    r3 = rep["methods"]["rk3"]["exact"]["valued"]["analyse"]["radius"]
+    if set(flat(r2["A"]) + r2["b"] + r2["c"]) != {"0"} or set(flat(r3["A"]) + r3["c"]) != {"0"} or "0" in r3["b"]:
+        raise SystemExit("round 7 anuga: radii are not 0 for rk2 and for rk3's A and c, nonzero for rk3's b")
+    rb = [Fraction(x) for x in r3["b"]]
+    for g in grades:
+        if g["method"] == "rk3" and f"b carries a radius of at most {max(rb)} " not in g["radius_note"]:
+            raise SystemExit(f"round 7 anuga: {g['claim']}'s radius note does not state the maximum of b's radii")
+        if g["method"] == "rk2" and not g["radius_note"].startswith("the rk2 table is exact (all radii 0"):
+            raise SystemExit(f"round 7 anuga: {g['claim']}'s radius note does not say the table is exact")
+    if not (rb[0] == rb[1] == min(rb) < rb[2] == max(rb)):
+        raise SystemExit("round 7 anuga: rk3's b radii are not b1 = b2 < b3 as the paper says")
+    hi, lo = _sci(max(rb), 2), _sci(min(rb), 3)
+    if hi[1] != lo[1]:
+        raise SystemExit("round 7 anuga: the smallest and largest b radii have different decimal exponents")
+    n.put("rSevenCtRadMax", hi[0], f"{src} :: max of methods.rk3.exact.valued.analyse.radius.b ({max(rb)}), mantissa")
+    n.put("rSevenCtRadMin", lo[0], f"{src} :: min of methods.rk3.exact.valued.analyse.radius.b ({min(rb)}), mantissa")
+    n.put("rSevenCtRadExp", hi[1], f"{src} :: methods.rk3.exact.valued.analyse.radius.b, decimal exponent e (10^-e)")
+    # controls (branch-rule entry item 5)
+    if ctl["all_controls_behave"] is not True:
+        raise SystemExit("round 7 anuga: CONTROLS_R7.json says a control misbehaved")
+
+    def run(toy: str, arm: bool, zero: bool) -> dict:
+        hit = [r for r in ctl["runs"] if r["toy"] == toy and r["rules"] == {"arm_rule": arm, "structural_zero": zero}]
+        if len(hit) != 1:
+            raise SystemExit(f"round 7 anuga: {len(hit)} control runs for {toy} {arm} {zero}")
+        return hit[0]
+    ad_on, ad_off = run("ARMS_DIFFER", True, True), run("ARMS_DIFFER", False, True)
+    vz_on, vz_off = run("VALUE_ZERO", True, True), run("VALUE_ZERO", True, False)
+    if (ad_on["outcome"], ad_off["outcome"], vz_on["outcome"], vz_off["outcome"]) != ("NO GRADE", "GRADE", "NO GRADE", "GRADE"):
+        raise SystemExit("round 7 anuga: the controls are not NO GRADE with the rules on and GRADE with their rule off")
+    differ = [x for x in ad_on["value_decided"] if x["arms_identical"] is False]
+    if not differ or vz_on["probe_verdict"] != "REJECTED" or vz_off["table"]["b"] != ["1"] or ad_off["table"]["b"] == ["1"]:
+        raise SystemExit("round 7 anuga: the controls' tables or probe verdicts are not what the paper says")
+    n.put("rSevenCtCtlArms", len(differ), f"{csrc} :: runs[ARMS_DIFFER, rules on].value_decided with arms_identical false")
+    n.put("rSevenCtCtlArmOffB", ", ".join(ad_off["table"]["b"]), f"{csrc} :: runs[ARMS_DIFFER, arm_rule off].table.b")
+    n.put("rSevenCtCtlZeros", len(vz_off["silent_zero_divisions"]), f"{csrc} :: len(runs[VALUE_ZERO, structural_zero off].silent_zero_divisions)")
+    pos = [v for v in ctl["verdicts"] if v["control"] is None]
+    if not pos or any(v["expect"] != "GRADE (Euler)" or v["behaves"] is not True for v in pos):
+        raise SystemExit("round 7 anuga: the positive toys are not all graded as Euler")
+    n.put("rSevenCtCtlPos", len(pos), f"{csrc} :: verdicts with control null (positive toys), all GRADE (Euler) and behaving")
+    # EQUIVALENT-AT-INTERFACE and the mutation control
+    eq = rep["equivalence"]
+    if not (eq["identical_on_all_sets"] is True and eq["wrapper_equals_shipped_entry_on_all_sets"] is True
+            and all(r["mutant_equals_original"] and r["shipped_equals_original"] for r in eq["rows"])):
+        raise SystemExit("round 7 anuga: the equivalent mutant is not identical on every helper set")
+    n.put("rSevenCtEqSets", len(eq["rows"]), f"{src} :: len(equivalence.rows) (helper input sets, all identical)")
+    n.put("rSevenCtEqRaise", len(eq["sets_with_638_true_arm"]), f"{src} :: len(equivalence.sets_with_638_true_arm)")
+    ck = rep["cited_kills_2b"]
+    for k in ("sign", "index", "coefficient"):
+        if not ck[k]:
+            raise SystemExit(f"round 7 anuga: no cited {k} kill for _update")
+        n.put(f"rSevenCtKill{k.capitalize()}", len(ck[k]), f"{src} :: len(cited_kills_2b.{k})")
+    mut = pha["mutation"]
+    killed = sum(h["killed"] for h in mut.values())
+    survived = sum(h["survived"] for h in mut.values())
+    made = [x for h in mut.values() for x in h["mutants"] if x["result"] != "NO MUTANT"]
+    if killed + survived != len(made) or survived != 1 or mut["_update"]["survived"] != 1:
+        raise SystemExit("round 7 anuga: PHASE_A_R7 mutation counts do not add up to one _update survivor")
+    n.put("rSevenCtMutKilled", killed, f"{psrc} :: sum of mutation.*.killed")
+    n.put("rSevenCtMutAll", len(made), f"{psrc} :: mutation.*.mutants with result other than NO MUTANT")
+    n.put("rSevenCtEquiv", survived, f"{psrc} :: sum of mutation.*.survived (all in _update; {src} :: equivalence tests it)")
+    n.put("rSevenCtHelpers", len(mut), f"{psrc} :: len(mutation) (transcribed helpers)")
+    sets = [r for h in pha["bitwise"].values() for r in h]
+    if any(r["verdict"] != "PASS" for r in sets):
+        raise SystemExit("round 7 anuga: a PHASE_A_R7 bitwise set did not PASS")
+    n.put("rSevenCtBitSets", len(sets), f"{psrc} :: bitwise.*[*] (helper input sets, all PASS)")
+    # the dated entries: dates, their own timing words, and no stated expectation
+    pre = (R7 / "PREREG_R7.md").read_text()
+    for k, title, says in (("RulingsDate", "Round 7, anuga COMPUTED-TRANSCRIBED: domain of #3/#4",
+                            "(written after phase A mutation results, before any phase B run)"),
+                           ("BranchDate", "Round 7, anuga COMPUTED-TRANSCRIBED: how the exact-type run decides",
+                            "(written after phase B hit the obstacle, before any grade was computed)")):
+        date, text = _entry(pre, title)
+        if says not in text.splitlines()[0]:
+            raise SystemExit(f"round 7 anuga: the {k} entry's heading no longer says {says!r}")
+        n.put(f"rSeven{k}", date, f"benchmark/claims_r7/PREREG_R7.md :: date of the heading '## <date> {title} ...'")
+    for title in ("Round 7: two evidence grades for compiled code", "Round 7, anuga COMPUTED-TRANSCRIBED: the `_update`",
+                  "Round 7, anuga COMPUTED-TRANSCRIBED: domain of #3/#4",
+                  "Round 7, anuga COMPUTED-TRANSCRIBED: how the exact-type run decides"):
+        if re.search(r"expect|predict", _entry(pre, title)[1], re.I):
+            raise SystemExit(f"round 7 anuga: the entry {title!r} now states an expectation; the paper says none does")
+    if "Erratum (rulings entry item 3): the round 5 rk2 record's why_not_forced" not in (ct / "REPORT_ANUGA_CT_R7.md").read_text():
+        raise SystemExit("round 7 anuga: REPORT_ANUGA_CT_R7.md no longer carries the erratum")
+    # the table: one line per claim
+    out = [f"% generated by tools/harvest_numbers.py from {src} (sha256 {sha256(rp)}); do not edit",
+           r"\setlength{\tabcolsep}{4pt}",
+           r"\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{1.9cm} "
+           r">{\raggedright\arraybackslash}p{1.5cm} l l l >{\raggedright\arraybackslash}X@{}}",
+           r"\toprule claim (step) & claimed & $A$ (non-zero) & $b$ & $c$ & radius of $b$ & grade\\ \midrule"]
+    for g in sorted(grades, key=lambda g: (g["method"], int(g["key"]))):
+        t = g["table"]
+        nz = ", ".join(f"$a_{{{i + 1}{j + 1}}} = {x}$" for i, r in enumerate(t["A"]) for j, x in enumerate(r) if x != "0")
+        rad = "0" if g["method"] == "rk2" else rf"${hi[0]}\times 10^{{-{hi[1]}}}$"
+        de = "; DE1/DE2 NOT REACHED" if g["not_reached_de"] else ""
+        scheme = tex(g["scheme"]).replace("\u2013", "--")   # the docs' en dash; the paper's fonts lack the glyph
+        out.append(rf"\#{g['key']} ({g['method']}) & {scheme}, {g['order']} & {nz} & "
+                   rf"{', '.join(t['b'])} & {', '.join(t['c'])} & {rad} & \mbox{{COMPUTED-TRANSCRIBED}}, order {g['order']}{de}\\")
+    out += [r"\bottomrule", r"\end{tabularx}"]
+    return "\n".join(out) + "\n"
+
+
 # ---------------------------------------------------------------------------------------------------- prereg
 # Timing of each dated line, as the line itself states it. Each entry is (class, quote); the quote must occur in
 # the line (checked), so the class is traceable to the record's own words. AFTER = the line says it was written
@@ -1571,13 +1751,14 @@ def build() -> dict[Path, str]:
     r6t = round6(n)
     fill_r7(n)
     r7t = round7(n)
+    r7a = round7_anuga(n)
     dl = prereg(n)
     gt = guard_rows(n)
     return {OUT / "numbers.tex": n.text(), OUT / "repo_table.tex": repo_table(pop, r1, rb),
             OUT / "dated_lines_table.tex": dated_table(dl), OUT / "guard_table.tex": gt,
             OUT / "alluvial_figure.tex": alluvial_figure(r1, r2), OUT / "probe_figure.tex": probe_figure(),
             OUT / "status_figure.tex": status_figure(), OUT / "r6_reach_table.tex": r6t,
-            OUT / "r7_count_table.tex": r7t}
+            OUT / "r7_count_table.tex": r7t, OUT / "r7_anuga_table.tex": r7a}
 
 
 def main(argv: list[str]) -> int:
