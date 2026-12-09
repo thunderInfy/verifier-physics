@@ -1,0 +1,201 @@
+"""Round 7 anuga COMPUTED-TRANSCRIBED step 4: the valued forms of the branch-rule entry (PREREG_R7.md, "how the
+exact-type run decides branches in the transcription", items 1-4) and its negative controls (item 5).
+benchmark/claims_r7/anuga_ct/valued_forms_r7.py, controls_r7.py. None of these needs the anuga venv."""
+import os
+import sys
+from fractions import Fraction
+
+import numpy as np
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CT = os.path.join(ROOT, "benchmark", "claims_r7", "anuga_ct")
+sys.path.insert(0, CT)
+
+import controls_r7 as C  # noqa: E402
+import transcriptions_r7 as T  # noqa: E402
+import valued_forms_r7 as VF  # noqa: E402
+from physverify.stepmap.forms import ExactNum, LinearForm, Opaque, ProbeRaise, Run  # noqa: E402
+
+
+def forms(*values):
+    run = Run()
+    ctx = VF.Ctx(run)
+    out = []
+    for i, v in enumerate(values):
+        b = ("y", i)
+        ctx.basis[b] = Fraction(v)
+        out.append(VF.ValuedForm({b: Fraction(1)}, run, None, Fraction(v), ctx))
+    return run, ctx, out
+
+
+# ---------------------------------------------------------------- item 1: lockstep values
+
+
+def test_linear_ops_carry_the_value():
+    run, ctx, (x, y) = forms(Fraction(1, 2), Fraction(-3, 4))
+    h = ExactNum(Fraction(1, 8), run)
+    z = (x + h * y) * 3 - y / 2 + 0
+    assert isinstance(z, VF.ValuedForm)
+    assert z.coef == {("y", 0): 3, ("y", 1): Fraction(3, 8) - Fraction(1, 2)}
+    assert z.value == 3 * (Fraction(1, 2) + Fraction(1, 8) * Fraction(-3, 4)) - Fraction(-3, 8)
+    assert VF.lockstep(ctx, [np.array([z, -z], dtype=object)])["ok"]
+
+
+def test_lockstep_detects_a_wrong_value():
+    run, ctx, (x,) = forms(1)
+    bad = VF.ValuedForm(x.coef, run, None, Fraction(2), ctx)
+    assert not VF.lockstep(ctx, [np.array([bad], dtype=object)])["ok"]
+
+
+# ---------------------------------------------------------------- item 2: two kinds of comparison
+
+
+def _with(ctx, src, name, *args):
+    fn = VF.instrument(name, src)
+    with VF.use(ctx, fn):
+        return fn(*args)
+
+
+def test_constant_compare_is_kind_a_and_reads_no_value():
+    run, ctx, _ = forms()
+    src = "def g(d):\n    return 1 if d <= 0 else 2\n"
+    assert _with(ctx, src, "g", ExactNum(1, run)) == 2
+    assert _with(ctx, src, "g", LinearForm({}, run)) == 1      # a basis-free form is the constant 0
+    assert [r["kind"] for r in ctx.log] == ["a", "a"]
+
+
+def test_form_compare_is_kind_b_decided_by_value():
+    run, ctx, (x, y) = forms(0, Fraction(1, 2))
+    src = "def g(x):\n    return 7 if x == 0 else 7\n"
+    _with(ctx, src, "g", x)
+    _with(ctx, src, "g", y)
+    assert [(r["kind"], r["branch"]) for r in ctx.log] == [("b", True), ("b", False)]
+    assert all(r["arms_identical"] for r in ctx.log)
+
+
+def test_compare_outside_a_transcription_still_stops():
+    run, ctx, (x,) = forms(0)
+    with pytest.raises(ProbeRaise):
+        bool(x == 0)
+
+
+# ---------------------------------------------------------------- item 3: both arms
+
+
+def test_both_arms_differ_is_logged():
+    run, ctx, (x,) = forms(1)
+    src = "def g(x):\n    return x if x == 0 else 2 * x\n"
+    r = _with(ctx, src, "g", x)
+    assert r.coef == {("y", 0): 2}
+    rec = ctx.log[0]
+    assert rec["arms_identical"] is False and rec["arm_true"] == "1*y[0]" and rec["arm_false"] == "2*y[0]"
+
+
+def test_both_arms_with_a_call_fail_closed():
+    run, ctx, (x,) = forms(1)
+    src = "def g(x):\n    return abs(0) if x == 0 else 0\n"
+    _with(ctx, src, "g", x)
+    assert ctx.log[0]["arms_identical"] is False
+
+
+def test_if_statement_on_a_form_fails_closed():
+    run, ctx, (x,) = forms(1)
+    src = "def g(x):\n    if x == 0:\n        return 0\n    return 0\n"
+    _with(ctx, src, "g", x)
+    assert ctx.log[0]["kind"] == "b" and ctx.log[0]["arms_identical"] is False
+
+
+def test_arm_rule_off_checks_nothing():
+    run, ctx, (x,) = forms(1)
+    ctx.rules["arm_rule"] = False
+    _with(ctx, "def g(x):\n    return x if x == 0 else 2 * x\n", "g", x)
+    assert ctx.log[0]["arms_identical"] is None
+
+
+# ---------------------------------------------------------------- item 4: division
+
+
+def test_structural_zero_numerator_gives_zero():
+    run, ctx, (x,) = forms(0)              # the divisor's VALUE is 0, it is not structurally 0
+    assert (0 / x) == 0 and (Fraction(0) / x) == 0 and (LinearForm({}, run) / x) == 0
+    assert all(d["numerator"] == "structural 0" for d in ctx.divisions)
+
+
+def test_value_zero_numerator_is_never_read_as_zero():
+    run, ctx, (x, y, z) = forms(Fraction(1, 2), Fraction(1, 2), 3)
+    num = x - y                             # value 0, not structurally 0
+    assert num.value == 0 and num.coef
+    assert isinstance(num / z, Opaque)
+    assert not ctx.divisions
+
+
+def test_value_zero_rule_off_reads_zero():
+    run, ctx, (x, y, z) = forms(Fraction(1, 2), Fraction(1, 2), 3)
+    ctx.rules["structural_zero"] = False
+    assert ((x - y) / z) == 0 and "rule off" in ctx.divisions[0]["result"]
+
+
+def test_nonzero_number_over_form_is_nonlinear_and_zero_form_divisor_stops():
+    run, ctx, (x,) = forms(2)
+    assert isinstance(1 / x, Opaque)
+    with pytest.raises(ProbeRaise):
+        x / LinearForm({}, run)
+
+
+def test_division_by_a_constant_is_linear():
+    run, ctx, (x,) = forms(Fraction(3, 2))
+    z = x / ExactNum(3, run)
+    assert z.coef == {("y", 0): Fraction(1, 3)} and z.value == Fraction(1, 2)
+
+
+# ---------------------------------------------------------------- the transcription: instrumented == original
+
+
+def test_instrumented_update_equals_original_on_doubles():
+    import phase_a_r7 as P
+    orig = T.load("_update")
+    inst = VF.instrument("_update", T.SOURCES["_update"])
+    for s in P.HELPER_INPUTS["_update"]:
+        outs = []
+        for fn in (orig, inst):
+            arrs = {n: [float(x) for x in s[n]] for n in ("centroid_values", "explicit_update",
+                                                         "semi_implicit_update")}
+            with VF.use(VF.Ctx(), inst):
+                err = fn(len(arrs["centroid_values"]), float(s["timestep"]), arrs["centroid_values"],
+                         arrs["explicit_update"], arrs["semi_implicit_update"])
+            outs.append((err, {n: [(type(x).__name__, float(x).hex()) for x in v] for n, v in arrs.items()}))
+        assert outs[0] == outs[1], s["id"]
+
+
+def test_update_631_on_valued_forms_gives_identical_arms():
+    run, ctx, (a, b) = forms(0, Fraction(1, 2))
+    h = ExactNum(Fraction(1, 8), run)
+    cv = [a, b]
+    eu = [b * 2, a * 3]
+    si = [0, 0]
+    fn = VF.instrument("_update", T.SOURCES["_update"])
+    with VF.use(ctx, fn):
+        assert fn(2, h, cv, eu, si) == 0
+    kinds = [(r["site"]["mirrors"], r["kind"]) for r in ctx.log]
+    assert kinds == [("quantity_openmp.c:631", "b"), ("quantity_openmp.c:638", "a")] * 2
+    assert all(r["arms_identical"] for r in ctx.log if r["kind"] == "b")
+    assert si == [0, 0] and cv[0].coef == {("y", 0): 1, ("y", 1): Fraction(1, 4)}
+
+
+# ---------------------------------------------------------------- item 5: the controls
+
+
+def test_controls_behave_and_fail_with_their_rule_off():
+    doc = C.build()
+    v = {x["toy"]: x for x in doc["verdicts"]}
+    assert v["ARMS_DIFFER"]["behaves_with_rules_on"] and v["ARMS_DIFFER"]["fails_with_rule_off"]
+    assert v["VALUE_ZERO"]["behaves_with_rules_on"] and v["VALUE_ZERO"]["fails_with_rule_off"]
+    assert v["STRUCT_ZERO"]["behaves"] and v["CONST_CMP"]["behaves"]
+    assert doc["all_controls_behave"]
+
+
+def test_controls_generator_check():
+    if not os.path.isfile(C.OUT_JSON):
+        pytest.skip("CONTROLS_R7.json not generated yet")
+    assert C.main(["--check"]) == 0
