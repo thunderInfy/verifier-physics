@@ -12,11 +12,15 @@ or a clone) and runs, per key, what INPUTS lists under "runs":
   b      reading (b): physverify.identify.decide_imex_b on the same literal-variable input (conditional).
 A key with class X (no table) gets route "refused" and no reader call.
 
-BEFORE ANY VERDICT of a key that runs (a) or (b), the variable list of each parser (name, printed string, order) is
-computed from the input alone and compared (impl notes (5)); a mismatch STOPS the run before that key's readers run.
-Reading (a)'s `refused: True` is recorded as route "refused". For every (a) UNKNOWN whose reason is rank deficiency
-(the certificate's jacobian_rank < m), a FLOAT diagnostic (benchmark/imex_s2/rank_diag.py; no verdict depends on it)
-lists a maximal independent set of the conditions at the Newton point and what each other condition depends on.
+BEFORE ANY VERDICT of a key with a literal-variable input (R and D), the variable list of each parser (name, printed
+string, order) is computed from the input alone and compared (impl notes (5)): (a)'s from imex_box.LitProblem (its
+parser, naming and order; if it refuses the input, from its parser alone), (b)'s from identify's parser in
+decide_imex_b's order. A mismatch STOPS the run before that key's readers run.
+Reading (a)'s `refused: True` is recorded as route "refused" (an UNKNOWN that is not a refusal keeps route None).
+For every (a) UNKNOWN by rank deficiency (the reader's jacobian_rank < m with n_in_conditions >= m, its own rule for
+the "coloured conditions dependent" reason), a FLOAT diagnostic (benchmark/imex_s2/rank_diag.py; no verdict depends
+on it) lists a maximal independent set of the conditions and what each other condition depends on, at the Newton
+point of (a)'s search, recomputed with the reader's own classes (the verdict dict does not carry the point).
 
 THE RECORD (out/run_<n>.json): the INPUTS path and sha256, HEAD's commit (main_sha) and whether the tree was clean,
 the sha256 of every physverify module the readings use, start / finish times, and per key: the normalised outcome of
@@ -67,7 +71,8 @@ def _git(*args) -> str:
 
 def preflight() -> list[str]:
     missing = []
-    for mod, name in ((imex_box, "imex_order_box_lit"), (identify, "decide_imex_b"),
+    for mod, name in ((imex_box, "imex_order_box_lit"), (imex_box, "LitProblem"), (imex_box, "_ImexSearch"),
+                      (imex_box, "_Parser"), (identify, "decide_imex_b"), (identify, "_Parser"),
                       (imex_box_recheck, "recheck"), (irk_imex, "imex_order")):
         if not callable(getattr(mod, name, None)):
             missing.append(f"{mod.__name__}.{name} does not exist")
@@ -94,10 +99,35 @@ def variables_b(lit: dict) -> list[list[str]]:
     return [[n, parser.inline.get(n, parser.literals.get(n))] for n in used]
 
 
-def variables_a(lit: dict) -> list[list[str]]:
-    """[name, printed string] in reader (a)'s order (its own parser)."""
-    return [list(x) for x in imex_box.literal_variables(lit["literals"], lit["A_E"], lit["b_E"], lit["A_I"],
-                                                         lit["b_I"])]
+def variables_a(lit: dict, p: int) -> tuple[list[list[str]], str]:
+    """([name, printed string] in reader (a)'s order, how it was read). Reader (a)'s own problem builder
+    (imex_box.LitProblem: its parser, its variable naming and order); if that builder refuses the input, the list is
+    read from (a)'s parser alone (every cell, no structural filter) and the refusal is recorded."""
+    try:
+        prob = imex_box.LitProblem(lit["literals"], lit["A_E"], lit["b_E"], lit["A_I"], lit["b_I"], p)
+        return [[n, d["literal"]] for n, d in prob.variables.items()], "imex_box.LitProblem"
+    except imex_box.Unsupported as e:
+        how = f"imex_box.LitProblem refused ({e}); listed from imex_box._Parser alone"
+    names, unnamed = [], []
+    s = len(lit["b_E"])
+    cells = [(f"A_{c}[{i + 1}][{j + 1}]", lit[f"A_{c}"][i][j]) for c in "E" for i in range(s) for j in range(s)]
+    cells += [(f"b_E[{i + 1}]", lit["b_E"][i]) for i in range(s)]
+    cells += [(f"A_I[{i + 1}][{j + 1}]", lit["A_I"][i][j]) for i in range(s) for j in range(s)]
+    cells += [(f"b_I[{i + 1}]", lit["b_I"][i]) for i in range(s)]
+    for w, x in cells:
+        if not isinstance(x, str):
+            continue
+        try:
+            t = imex_box._Parser(x, lit["literals"], w).parse()
+        except imex_box.Unsupported:
+            continue
+        for nm in imex_box._names_in(t):
+            if nm not in names:
+                names.append(nm)
+        lits = imex_box._lits_in(t)
+        unnamed += [[w if len(lits) == 1 else f"{w}#{k + 1}", leaf[1]] for k, leaf in enumerate(lits)]
+    named = [[n, lit["literals"][n]] for n in lit["literals"] if n in names]
+    return named + unnamed, how
 
 
 # ---------------------------------------------------------------- one key
@@ -105,6 +135,8 @@ def variables_a(lit: dict) -> list[list[str]]:
 def _norm_a(v: dict) -> dict:
     route = "refused" if v.get("refused") else v.get("route")
     return {"verdict": v.get("verdict"), "route": route, "n": v.get("n"), "m": v.get("m"),
+            "n_in_conditions": v.get("n_in_conditions"), "n_named": v.get("n_named"),
+            "jacobian_rank": v.get("jacobian_rank"), "refused": bool(v.get("refused")),
             "reason": v.get("reason"), "seconds": round(v.get("seconds") or 0, 3)}
 
 
@@ -119,17 +151,27 @@ def _norm_b(v: dict) -> dict:
 
 
 def rank_deficient(v: dict) -> bool:
-    cert = v.get("certificate") or {}
-    r, m = cert.get("jacobian_rank"), cert.get("m")
-    return v.get("verdict") == "UNKNOWN" and isinstance(r, int) and isinstance(m, int) and r < m
+    """An (a) UNKNOWN by rank deficiency: the reader's jacobian_rank < m with n_in_conditions >= m (the reader's own
+    rule for its "coloured conditions dependent" reason)."""
+    r, m, k = v.get("jacobian_rank"), v.get("m"), v.get("n_in_conditions")
+    return (v.get("verdict") == "UNKNOWN" and all(isinstance(x, int) for x in (r, m, k)) and k >= m and r < m)
 
 
-def newton_point(v: dict) -> tuple[dict, str]:
-    cert = v.get("certificate") or {}
-    pt = cert.get("newton_point")
-    if isinstance(pt, dict) and pt:
-        return pt, "the certificate's Newton point"
-    return {}, "the printed values (the certificate has no Newton point)"
+def newton_point(lit: dict, p: int) -> tuple[dict, str]:
+    """The Newton point of reading (a)'s search, recomputed with the reader's own classes (imex_box.LitProblem,
+    _ImexSearch.newton_point on the rows that involve a variable, as rk_box._Search.verify calls it; deterministic).
+    The verdict dict does not carry the point. Falls back to the printed values when Newton fails."""
+    from physverify.rk_box import _pvars
+    prob = imex_box.LitProblem(lit["literals"], lit["A_E"], lit["b_E"], lit["A_I"], lit["b_I"], p)
+    search = imex_box._ImexSearch(prob, time.monotonic() + imex_box.IMEX_MAX_SECONDS, imex_box.IMEX_MAX_SECONDS)
+    rows = [k for k, (_lab, g, _req) in enumerate(prob.conditions) if _pvars(g)]
+    try:
+        x, why = search.newton_point(rows)
+    except Exception as e:  # a limit inside the search: diagnostic only
+        x, why = None, f"{type(e).__name__}: {e}"
+    if x is None:
+        return {}, f"the printed values (Newton failed: {why})"
+    return {n: str(v) for n, v in zip(prob.names, x)}, "the Newton point of reading (a)'s search (recomputed)"
 
 
 def run_key(k: dict) -> dict:
@@ -141,9 +183,11 @@ def run_key(k: dict) -> dict:
                    seconds=round(time.monotonic() - t0, 3))
         return rec
     lit = k.get("literal")
-    if "a" in k["runs"] or "b" in k["runs"]:
-        va, vb = variables_a(lit), variables_b(lit)
-        rec["variables"] = {"a": va, "b": vb, "inputs": [[x["name"], x["text"]] for x in lit["variables"]]}
+    if lit is not None:
+        va, how = variables_a(lit, k["p"])
+        vb = variables_b(lit)
+        rec["variables"] = {"a": va, "a_read_by": how, "b": vb,
+                            "inputs": [[x["name"], x["text"]] for x in lit["variables"]]}
         if va != vb:
             rec["seconds"] = round(time.monotonic() - t0, 3)
             raise Stop(f"{k['key']}: readers (a) and (b) parse different variable lists: (a) {va}; (b) {vb}", rec)
@@ -166,7 +210,7 @@ def run_key(k: dict) -> dict:
             a["recheck"] = None
         rec["a"] = a
         if rank_deficient(v):
-            pt, label = newton_point(v)
+            pt, label = newton_point(lit, k["p"])
             rec["rank_diagnostic"] = rank_diag.diagnose(lit["literals"], lit["A_E"], lit["b_E"], lit["A_I"],
                                                         lit["b_I"], k["p"], pt, label)
     if "b" in k["runs"]:

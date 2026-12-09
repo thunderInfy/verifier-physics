@@ -178,6 +178,34 @@ def test_committed_inputs_are_a_rebuild():
     assert (ROOT / "benchmark/imex_s2/out/INPUTS.md").read_text(encoding="utf-8") == md
 
 
+def test_committed_inputs_parse_alike_in_both_parsers():
+    """PARSE ONLY (no value, condition, search or identification): every literal-form entry of INPUTS.json is
+    accepted by reader (a)'s parser and reader (b)'s parser, holds no inline decimal literal (every literal is listed,
+    so the two parsers' different names for inline literals never arise), and both see the same names."""
+    from physverify import identify, imex_box
+    doc = json.loads((ROOT / "benchmark/imex_s2/out/INPUTS.json").read_text(encoding="utf-8"))
+    checked = 0
+    for k in doc["keys"]:
+        lit = k["literal"]
+        if lit is None:
+            continue
+        used = set()
+        pb = identify._Parser(lit["literals"])
+        for t in ("A_E", "b_E", "A_I", "b_I"):
+            rows = lit[t] if isinstance(lit[t][0], list) else [lit[t]]
+            for i, r in enumerate(rows):
+                for j, x in enumerate(r):
+                    ta = imex_box._Parser(x, lit["literals"], f"{t}[{i}][{j}]").parse()
+                    tb = pb.parse(x, f"{t}[{i}][{j}]", t.startswith("A") and j >= i)
+                    assert imex_box._lits_in(ta) == [], (k["key"], t, x)
+                    assert set(imex_box._names_in(ta)) == set(identify._names(tb)), (k["key"], t, x)
+                    used |= set(imex_box._names_in(ta))
+                    checked += 1
+        assert pb.inline == {}
+        assert used == set(lit["literals"]), k["key"]
+    assert checked > 0
+
+
 def test_committed_inputs_shape():
     doc = json.loads((ROOT / "benchmark/imex_s2/out/INPUTS.json").read_text(encoding="utf-8"))
     assert doc["counts"]["graded_keys"] == 59

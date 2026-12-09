@@ -26,7 +26,8 @@ ARS443_bE = ["1/4", "7/4", "3/4", "-7/4", "0"]
 ARS443_I = [["0", "0", "0", "0", "0"], ["0", "1/2", "0", "0", "0"], ["0", "1/6", "1/2", "0", "0"],
             ["0", "-1/2", "1/2", "1/2", "0"], ["0", "3/2", "-3/2", "1/2", "1/2"]]
 ARS443_bI = ["0", "3/2", "-3/2", "1/2", "1/2"]
-G2 = "0.2928932188134524"           # (2 - sqrt 2)/2, the stage 1 SD2 constant g2, 16 significant digits
+G2 = "0.29289322"           # (2 - sqrt 2)/2 = 0.2928932188..., the stage 1 SD2 constant g2, rounded to 8 digits
+#                             (D = 8 admits 2x^2 - 4x + 1, height 4; 8 digits keep (b) fast)
 
 
 def lit(literals, AE, bE, AI, bI, named=None):
@@ -47,9 +48,10 @@ def population():
     #1 R: ARS443 (stage 1, exact, IMEX order 3);
     #2 D: SSP2(2,2,2)'s implicit side with gamma printed (g2), a (b)-identified literal (Q(sqrt 2));
     #3 D: ARS222 with delta = 1 - 1/(2 gamma) written over the literal: a rational-function entry;
-    #4 D: b_E = b_I and c_E = c_I printed to 2 places at order 2: n >= m and a rank-deficient system (UNKNOWN);
-    #5 X: no table;
-    #6 D: an inline literal next to a named one where the two parsers name the variables differently (a stop)."""
+    #4 D: a 2-stage pair at order 2 printed to 8 digits with c_2 = sqrt(2)/2: every root of the six conditions has
+       b_E = b_I and c_E = c_I, so the Jacobian is rank-deficient there (n = 7 >= m = 6, UNKNOWN by rank);
+    #5 X: no table.
+    The stop keys are stop_keys()."""
     k1 = key(1, "R", 3, ["exact", "a"], exact={"field": None, "A_E": ARS443_E, "b_E": ARS443_bE,
                                                 "A_I": ARS443_I, "b_I": ARS443_bI},
              literal=lit({}, ARS443_E, ARS443_bE, ARS443_I, ARS443_bI))
@@ -60,15 +62,25 @@ def population():
         ["(1 - 1/(2*g))", "(1 - (1 - 1/(2*g)))", "0"], [["0", "0", "0"], ["0", "g", "0"], ["0", "1 - g", "g"]],
         ["0", "1 - g", "g"]))
     k4 = key(4, "D", 2, ["a", "b"], literal=lit(
-        {"a21": "0.50", "u21": "0.50", "u22": "0.00", "b1": "0.25", "b2": "0.75", "w1": "0.25", "w2": "0.75"},
-        [["0", "0"], ["a21", "0"]], ["b1", "b2"], [["0", "0"], ["u21", "u22"]], ["w1", "w2"]))
+        {"c": "0.70710678", "b1": "0.29289322", "b2": "0.70710678", "u21": "0.40710678", "u22": "0.30000000",
+         "w1": "0.29289322", "w2": "0.70710678"},
+        [["0", "0"], ["c", "0"]], ["b1", "b2"], [["0", "0"], ["u21", "u22"]], ["w1", "w2"]))
     k5 = key(5, "X", 1, [])
     return [k1, k2, k3, k4, k5]
 
 
-def stop_key():
-    return key(6, "D", 1, ["a", "b"], literal=lit(
+def stop_keys():
+    """Two inputs on which the parsers of (a) and (b) give different variable lists (each must stop the run):
+    #6 inline unnamed literals: (a) names a lone one by its entry ("A_E[2][1]") and lists named literals first,
+       (b) names it "A_E[2][1]#1" and lists in first-use order;
+    #7 a NAMED literal printed 0 on the diagonal of A_I: (a) reads the entry's value 0 as a structural zero (no
+       variable), (b) keeps the name as a variable."""
+    k6 = key(6, "D", 1, ["a", "b"], literal=lit(
         {"g": G2}, [["0", "0"], ["0.5", "0"]], ["g", "1 - g"], [["0", "0"], ["0", "0.5"]], ["g", "1 - g"]))
+    k7 = key(7, "D", 1, ["a", "b"], literal=lit(
+        {"g": G2, "z": "0.00"}, [["0", "0"], ["g", "0"]], ["g", "1 - g"], [["z", "0"], ["g", "0"]],
+        ["g", "1 - g"]))
+    return [k6, k7]
 
 
 # ---------------------------------------------------------------- synthetic predictions
@@ -171,10 +183,130 @@ def test_b_forms():
 # ---------------------------------------------------------------- the rank diagnostic
 
 def test_rank_diag_on_coupled_order_2():
-    """b_E = b_I and c_E = c_I: E[E] - E[I] - I[E] + I[I] is stationary; the six order <= 2 conditions have rank 5
-    in the seven variables of #4 (I and E tie through b1 + b2 = w1 + w2 only at the point, not as functions)."""
+    """#4 at its printed values (there b_E = b_I and c_E = c_I exactly): E[E] - E[I] - I[E] + I[I] is stationary,
+    so the six order <= 2 conditions have rank 5 in the seven variables."""
     k = population()[3]["literal"]
     d = rank_diag.diagnose(k["literals"], k["A_E"], k["b_E"], k["A_I"], k["b_I"], 2, {}, "printed values")
     assert d["m"] == 6 and d["rank"] == 5
     assert len(d["independent"]) == 5 and len(d["dependent"]) == 1
     assert d["label"].startswith("diagnostic")
+
+
+# ---------------------------------------------------------------- end to end on the synthetic population
+
+def write_inputs(tmp_path, keys):
+    doc = {"schema": "synthetic", "keys": keys, "limit": [], "out": []}
+    p = tmp_path / "INPUTS.json"
+    p.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    return p, doc
+
+
+@pytest.fixture(scope="module")
+def synthetic_run(tmp_path_factory):
+    tmp = tmp_path_factory.mktemp("s2run")
+    path, doc = write_inputs(tmp, population())
+    out = run_s2.run(1, path, tmp)
+    return json.loads(out.read_text(encoding="utf-8")), doc, tmp
+
+
+def test_run_records_every_key(synthetic_run):
+    run, _doc, _tmp = synthetic_run
+    assert run["stopped"] is None and run["finished"]
+    assert [r["key"] for r in run["keys"]] == [f"{REPO}#{n}" for n in range(1, 6)]
+    assert run["main_sha"] and set(run["modules_sha256"]) >= {"imex_box.py", "identify.py", "imex_box_recheck.py"}
+    by = {r["key"].split("#")[1]: r for r in run["keys"]}
+    # R: the exact path and (a) with no variable
+    assert by["1"]["exact"]["verdict"] == "VERIFIED"
+    assert (by["1"]["a"]["verdict"], by["1"]["a"]["route"], by["1"]["a"]["n"]) == ("VERIFIED", "exact", 0)
+    assert "b" not in by["1"]
+    # (b)-identified literal: gamma = (2 - sqrt 2)/2 from 2x^2 - 4x + 1, conditional
+    assert by["2"]["b"]["verdict"] == "VERIFIED" and by["2"]["b"]["assumed_coeffs"] == [[1, -4, 2]]
+    assert by["2"]["b"]["raw"]["conditional"] is True
+    assert by["2"]["a"]["recheck"]["ok"] is True
+    # rational-function entry: (a) refused (route "refused"), (b) still reads the key
+    a3 = by["3"]["a"]
+    assert (a3["verdict"], a3["route"], a3["refused"]) == ("UNKNOWN", "refused", True)
+    assert "division by a decimal literal" in a3["reason"]
+    assert by["3"]["variables"]["a_read_by"].startswith("imex_box.LitProblem refused")
+    assert by["3"]["b"]["verdict"] == "VERIFIED"
+    # rank-deficient UNKNOWN: n >= m, the reader's rank 5 < 6, and the float diagnostic
+    a4 = by["4"]["a"]
+    assert (a4["verdict"], a4["route"], a4["n"], a4["m"], a4["jacobian_rank"]) == ("UNKNOWN", None, 7, 6, 5)
+    d = by["4"]["rank_diagnostic"]
+    assert d["rank"] == 5 and d["dependent"][0]["condition"] == "I[I]" and "Newton point" in d["point"]
+    assert "rank_diagnostic" not in by["2"] and "rank_diagnostic" not in by["3"]
+    # X: no reader call
+    assert by["5"]["route"] == "refused" and not any(p in by["5"] for p in ("exact", "a", "b"))
+    # the two parsers agreed on every key that has a literal form
+    for n in "1234":
+        assert by[n]["variables"]["a"] == by[n]["variables"]["b"]
+
+
+def test_grades_of_the_synthetic_run(synthetic_run):
+    run, doc, _tmp = synthetic_run
+    g = gs.grade_rows(run, predictions(), doc)
+    res = {k["key"].split("#")[1]: k for k in g["keys"]}
+    assert [res[n]["result"] for n in "12345"] == ["HIT", "MISS", "MISS", "MISS", "MISS"]
+    case = {n: res[n]["predictions"][0]["result"] for n in "12345"}
+    assert case == {"1": "HIT", "2": "MISS", "3": "MISS", "4": "HIT", "5": "MISS"}     # case letters
+    a = {n: next((p for p in res[n]["predictions"] if p["what"].startswith("reading (a)")), None) for n in "234"}
+    assert a["2"]["result"] == "HIT"                       # VERIFIED, route exact (m = 0)
+    assert a["3"]["result"] == "MISS" and "refused" in a["3"]["why"]
+    assert a["4"]["result"] == "MISS" and "n = 7 >= m = 6" in a["4"]["why"]   # as written: UNKNOWN by rank
+    # (b): its own column, conditional, never pooled with (a)
+    assert res["2"]["b_result"] == "HIT" and res["3"]["b_result"] == "HIT" and res["4"]["b_result"] is None
+    assert all(not p["what"].startswith("reading (b)") for k in g["keys"] for p in k["predictions"])
+    t = g["totals"]
+    assert t["keys_hit"] == "1 of 5" and t["keys_hit_of_frozen"] == "1 of 89"
+    assert t["keys_hit_of_in_scope"] == "1 of 63"
+    assert t["keys_hit_by_repo"] == {REPO: "1 of 5"}
+    assert t["b_conditional_hit"] == "2 of 2"
+    assert t["keys_a_refused_rational_function"] == [f"{REPO}#3"]
+    assert t["keys_b_decided"] == [f"{REPO}#2", f"{REPO}#3"]
+    assert t["keys_verdict_on_b_alone"] == [f"{REPO}#3"]
+    assert t["keys_b_limit_field"] == []
+    md = gs.render_md(g)
+    assert "CONDITIONAL" in md and gs.TRUST_B in md and "1 of 89" in md and "rank diagnostic" in md
+
+
+def test_mismatch_stops_the_run_with_a_partial_file(tmp_path):
+    pop = population()
+    keys = pop[:2] + [stop_keys()[0]] + pop[2:]
+    path, _ = write_inputs(tmp_path, keys)
+    with pytest.raises(SystemExit, match="STOPPED"):
+        run_s2.run(1, path, tmp_path)
+    run = json.loads((tmp_path / "run_1.json").read_text(encoding="utf-8"))
+    assert "different variable lists" in run["stopped"]
+    assert [r["key"] for r in run["keys"]] == [f"{REPO}#1", f"{REPO}#2", f"{REPO}#6"]
+    assert not any(p in run["keys"][-1] for p in ("exact", "a", "b"))      # no verdict recorded for the key
+
+
+def test_structural_named_zero_mismatch_stops(tmp_path):
+    path, _ = write_inputs(tmp_path, [stop_keys()[1]])
+    with pytest.raises(SystemExit, match="STOPPED"):
+        run_s2.run(1, path, tmp_path)
+    run = json.loads((tmp_path / "run_1.json").read_text(encoding="utf-8"))
+    assert run["keys"][0]["variables"]["b"] == [["g", G2], ["z", "0.00"]]
+    assert run["keys"][0]["variables"]["a"] == [["g", G2]]
+
+
+def test_recheck_failure_stops(tmp_path, monkeypatch):
+    monkeypatch.setattr(run_s2.imex_box_recheck, "recheck", lambda v: (False, "forged"))
+    path, _ = write_inputs(tmp_path, population()[:2])
+    with pytest.raises(SystemExit, match="failed imex_box_recheck: forged"):
+        run_s2.run(1, path, tmp_path)
+    run = json.loads((tmp_path / "run_1.json").read_text(encoding="utf-8"))
+    assert run["keys"][0]["a"]["recheck"] == {"ok": False, "why": "forged"}
+
+
+def test_a_run_file_is_never_overwritten(tmp_path):
+    path, _ = write_inputs(tmp_path, [population()[4]])
+    run_s2.run(1, path, tmp_path)
+    before = (tmp_path / "run_1.json").read_text(encoding="utf-8")
+    with pytest.raises(SystemExit, match="never overwritten"):
+        run_s2.run(1, path, tmp_path)
+    assert (tmp_path / "run_1.json").read_text(encoding="utf-8") == before
+
+
+def test_preflight_passes_on_the_real_readers():
+    assert run_s2.preflight() == []

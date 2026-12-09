@@ -32,14 +32,18 @@ THE FORMS (every distinct cell text of (g), matched by its opening words; a cell
   (a)    'PASS (a1), witness = the literature table' -> VERIFIED with route exact_witness (a1).
          '..., if every printed literal has >= 4 places ...' -> the same when every literal variable of the input has
                               >= 4 digits after the point; otherwise no prediction (condition not met, reported).
-         'PASS by (a1) or (a2) (route not predicted)...' -> VERIFIED, route exact_witness or krawczyk.
+         'PASS by (a1) or (a2) (route not predicted)...' -> VERIFIED, route exact_witness, krawczyk or exact (our
+                              choice: "exact" with n > 0 is m = 0, every condition holding identically over the whole
+                              box, a PASS stronger than either; the route is reported).
          'PASS by (a1) or (a2) if [the certificate's] n >= m[ = 6], else UNKNOWN (no square system)...' -> with the
                               certificate's n and m (the brief and (c)(4): "graded as written"): n >= m -> VERIFIED
                               by (a1) or (a2); n < m -> UNKNOWN with n < m. A row's stated m (= 6) that differs from
                               the certificate's m is reported beside the grade, not graded.
-         'UNKNOWN (no square system...' -> UNKNOWN with the certificate's n < m. An UNKNOWN with n >= m (rank, a
-                              Krawczyk failure, a limit) or a refusal is a miss (predictions (c): "No row predicts an
-                              UNKNOWN for a built limit").
+         'UNKNOWN (no square system...' -> UNKNOWN with no square system: the certificate's n < m, or its
+                              n_in_conditions < m (the reader's "fewer literal variables in the conditions" UNKNOWN,
+                              also no square system). An UNKNOWN for another reason (rank, a Krawczyk failure, a
+                              limit) or a refusal is a miss (predictions (c): "No row predicts an UNKNOWN for a built
+                              limit").
          'no prediction...'  -> no prediction.
   (b)    'PASS (conditional), literals read as rationals' -> (b) VERIFIED with every assumed literal of degree 1.
          'PASS (conditional), every literal in Q(sqrt k)' -> (b) VERIFIED with the field Q(sqrt k) or Q (every
@@ -72,7 +76,7 @@ FROZEN = 89
 IN_SCOPE = 63
 LETTER = (("exact rational", "R"), ("decimal", "D"), ("irrational", "S"))
 COLS = ("key", "scheme", "claim", "source", "literature", "confidence", "type", "exact", "a", "b", "reason")
-PASS_ROUTES = ("exact_witness", "krawczyk")
+PASS_ROUTES = ("exact_witness", "krawczyk", "exact")      # "exact": n > 0, m = 0, every condition holds identically
 IMPL_NOTES = "benchmark/prereg/20261209T182328Z-imex-s2-impl-notes.md"
 TRUST_B = ("identify.py has no independent re-check module; its uniqueness claim rests on exact Sturm counts after a "
            "float screen proved (docstring) never to drop a candidate with a root in the box, and on tests against "
@@ -207,8 +211,10 @@ def grade_a(form: str, cell: str, a: dict | None, inp: dict) -> dict:
         else:
             ok, want = v == "UNKNOWN", f"UNKNOWN, no square system (n = {n} < m = {m})"
     elif form == "unknown_no_square":
-        ok = v == "UNKNOWN" and isinstance(n, int) and isinstance(m, int) and n < m
-        want = "UNKNOWN with the certificate's n < m (no square system)"
+        k = (a or {}).get("n_in_conditions")
+        ok = v == "UNKNOWN" and isinstance(m, int) and (
+            (isinstance(n, int) and n < m) or (isinstance(k, int) and k < m))
+        want = "UNKNOWN with no square system (the certificate's n < m, or n_in_conditions < m)"
     else:
         raise GradeError(form)
     out["result"] = "HIT" if ok else "MISS"
@@ -364,7 +370,8 @@ def totals_of(grades, recs, inp) -> dict:
     b_hit = [g for g in bg if g["b_result"] == "HIT"]
     # counts the brief asks for
     a_rf = sorted(k for k, r in recs.items() if r.get("a") and r["a"].get("route") == "refused"
-                  and "rational function" in (r["a"].get("reason") or ""))
+                  and re.search(r"division by a decimal literal|an exponent with a decimal literal",
+                                r["a"].get("reason") or ""))
     b_field = sorted(k for k, r in recs.items() if r.get("b") and "limit: field" in (r["b"].get("reason") or ""))
     b_decided = sorted(k for k, r in recs.items() if r.get("b") and r["b"].get("verdict") in ("VERIFIED", "REFUTED"))
 
