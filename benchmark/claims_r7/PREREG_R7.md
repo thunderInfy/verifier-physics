@@ -173,3 +173,30 @@ blind writer sessions and not from us. This entry adds rules on top of the G1 en
 4. With N = 1 there is no writer disagreement; each key's verdict line is the one adapter's, graded under the round 6
    single-adapter rule, worded "for the member with sha256 ...".
 5. Reporting: unchanged from the G1 entry items 4, 5 and 8 (verdict wording, secondary BLAS line, both denominators).
+
+## 2026-12-09 Round 7, anuga COMPUTED-TRANSCRIBED: domain of #3/#4 and mutants equivalent at the entry point (written after phase A mutation results, before any phase B run)
+
+Written after phase A (benchmark/claims_r7/anuga_ct/PHASE_A_R7) and before the shadow trace, the replay or any
+exact-type run for anuga #3, #4, #11, #12. No claim outcome had been computed.
+
+1. Domain of #3 and #4. They are graded as Generic_Domain claims. Settling line: this file's 2026-12-08 compiled-grades
+   entry, item 3 (line 66), written before any input was chosen, names all four as "generic RK2/RK3", and their tableau
+   and function evidence is the Generic_Domain docstring (DOMAINS_R7). The graded statement is narrowed to "the generic
+   RK2/RK3 coefficient table the Generic_Domain docstring describes", not "DE1/DE2". Every report row for #3 and #4
+   carries, on the same line as its grade, that the DE1/DE2 shallow-water path the scheme names come from stays NOT
+   REACHED (compiled: x*c/c at core_kernels.c:2453 at the record commit).
+2. EQUIVALENT-AT-INTERFACE. A mutant of a transcribed helper is EQUIVALENT-AT-INTERFACE if and only if it changes no
+   state value and nothing the shipped Cython entry point returns or raises. For `_update` the entry point checks the
+   helper's error code only as: assert err == 0, "update: division by zero in semi implicit update - call Stephen :)"
+   (a) It is shown by execution, not by argument: the mutant and the original transcription are run through the same
+       entry wrapper on all helper-level inputs, including the error arm (line 638 taken), and give identical state
+       bits in every array and an identical exception (type and message), printed in the report.
+   (b) It does not void the helper's part of the grade under item 1 (i) of the compiled-grades entry only if, for that
+       same helper, at least one seeded sign, one index and one coefficient fault on the state arithmetic FAIL the
+       bitwise check. If any such fault survives, the grade is void, as item 1 (i) says.
+   (c) EQUIVALENT-AT-INTERFACE mutants are listed on their own line in every anuga COMPUTED-TRANSCRIBED report, and
+       the equivalence is stated as holding only relative to that entry point.
+3. Erratum, carried in the phase B report only: the round 5 rk2 record's why_not_forced says the shallow-water
+   override uses the same Quantity.update / saxpy C kernels; the phase A traces (anuga_ct/traces_sw) show it does not
+   (it uses sw_domain_openmp_ext.update_conserved_quantities / saxpy_conserved_quantities). The round 5 record is left
+   as it stands.
