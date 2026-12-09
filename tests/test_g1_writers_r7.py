@@ -326,8 +326,11 @@ def test_override_only_the_two_keys():
         m, cfg = {"repo": P.REPO, "language": "julia"}, {"adapter": "a.jl", "config": key}
         a, b = _harvest_launch("/run", key, 0, m, cfg), P.launch_config("/run", key, 0, m, cfg)
         assert b["sb"] == P.SB_G1 and a["sb"] == H.SB
-        assert [x for x in b["cmd"] if x not in a["cmd"]] == ["--project=/tmp/w0708/h3/r7/trixi-framework__Trixi.jl/jl"]
-        assert [x for x in a["cmd"] if x not in b["cmd"]] == ["--project=/tmp/w0708/h3/jl/trixi-framework__Trixi.jl"]
+        assert [x for x in b["cmd"] if x not in a["cmd"]] == ["--project=/tmp/w0708/h3/r7/trixi-framework__Trixi.jl/jl",
+                                                              P.RUN_PROBE_G1]
+        assert [x for x in a["cmd"] if x not in b["cmd"]] == ["--project=/tmp/w0708/h3/jl/trixi-framework__Trixi.jl",
+                                                              P.RUN_PROBE_JL]
+        assert len(a["cmd"]) == len(b["cmd"])
         assert (a["wdir"], a["timeout"]) == (b["wdir"], b["timeout"])
 
 
@@ -374,12 +377,15 @@ def test_member_step_ok_on_frozen_bytes(monkeypatch, tmp_path):
     assert H.SB.endswith("benchmark/stepmap/sb.sh")
 
 
-def test_member_mismatch_is_not_reached_without_verdict(monkeypatch, tmp_path):
+def test_docs_rebuild_mismatch_is_member_not_constructed(monkeypatch, tmp_path):
+    """The docs rebuild is an environment check (2026-12-09 entry, item 3): a rebuild that does not hash to MEMBER.txt
+    is NOT REACHED "member not constructed", and the probe does not run."""
     fake_member_run(monkeypatch, frozen_bytes(MID0)[:-1] + b"\x01")
-    monkeypatch.setattr(H, "_probe_config", lambda *a: pytest.fail("probe ran after a member mismatch"))
+    monkeypatch.setattr(H, "_probe_config", lambda *a: pytest.fail("probe ran after a failed environment check"))
     res = P.probe_config(str(tmp_path), MID0, 0, {"repo": P.REPO, "language": "julia"},
                          {"adapter": "a.jl", "config": MID0}, _null_log())
-    assert res["status"] == "NOT REACHED" and res["reason"] == "member mismatch"
+    assert res["status"] == "NOT REACHED" and res["reason"] == "member not constructed"
+    assert res["member"]["check"] == "environment (docs rebuild)" and "member mismatch" in res["detail"]
     assert res["member_sha256"] == "61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e"
     assert res["fresh_sha256"] and res["fresh_sha256"] != res["member_sha256"]
     assert "verdict" not in res
@@ -397,28 +403,46 @@ def test_probe_entry_member_mismatch_record(monkeypatch, tmp_path):
     adapter.write_text("x")
     e = {"key": MID0, "repo": P.REPO, "status": P.MF.READY, "language": "julia", "adapter": str(adapter),
          "adapter_sha256": sha(b"x")}
-    monkeypatch.setattr(P, "member_step", lambda *a: {"status": "NOT REACHED", "reason": "member mismatch",
-                                                      "member_sha256": "a" * 64, "fresh_sha256": "b" * 64})
+    monkeypatch.setattr(P, "probe_config", lambda *a: {"status": "NOT REACHED", "reason": "member mismatch",
+                                                        "member_sha256": "a" * 64, "fresh_sha256": "a" * 64,
+                                                        "adapter_member_sha256": "b" * 64})
     rec = P.probe_entry(str(tmp_path), e, {P.REPO: {"status": "OK"}}, _null_log(), root="/")
     assert rec["status"] == P.NOT_REACHED_MEMBER and "result" not in rec
     out = P.outcome_of(rec)
     assert out == {"reached": False, "cause": "NOT REACHED (member mismatch)", "member_sha256": "a" * 64,
-                   "fresh_sha256": "b" * 64}
+                   "fresh_sha256": "a" * 64, "adapter_member_sha256": "b" * 64}
+    for reason in ("member not exposed", "member not used", "member not constructed"):
+        monkeypatch.setattr(P, "probe_config", lambda *a: {"status": "NOT REACHED", "reason": reason,
+                                                            "member_sha256": "a" * 64, "fresh_sha256": None})
+        rec = P.probe_entry(str(tmp_path), e, {P.REPO: {"status": "OK"}}, _null_log(), root="/")
+        assert rec["status"] == f"NOT REACHED ({reason})" and "result" not in rec
+        assert P.outcome_of(rec)["cause"] == f"NOT REACHED ({reason})"
 
 
 def test_member_ok_probe_runs_inside_override(monkeypatch, tmp_path):
     under = []
+    want = "61dadf1b46de29d3beba3f2cb7b78e9da74ab74129b0eeeb0383fb5c83103f0e"
 
     def timed(wdir, timeout, cmd, log):
         under.append((H.SB, list(map(str, cmd))))
+        os.makedirs(wdir, exist_ok=True)           # what run_probe_g1.jl writes for an adapter that steps MEMBER
+        with open(os.path.join(wdir, P.MEMBER_BIN), "wb") as fh:
+            fh.write(frozen_bytes(MID0))
+        obs = [{"site": s, "type": "Trixi.PairedExplicitRK2", "sha256": want, "calls": n, "num_stages": 6,
+                "same_object": True, "error": None} for s, n in (("PERK_k1!", 2), ("PERK_k2!", 2), ("PERK_ki!", 8))]
+        with open(os.path.join(wdir, P.MEMBER_JSON), "w") as fh:
+            json.dump({"schema": P.MEMBER_SCHEMA, "stage": "traced", "observed": obs,
+                       "member": {"exposed": True, "type": "Trixi.PairedExplicitRK2", "num_stages": 6, "sha256": want,
+                                  "error": None}}, fh)
         return "crash", "tail"
     monkeypatch.setattr(H, "_timed_sb", timed)
-    monkeypatch.setattr(P, "member_step", lambda *a: {"status": "OK", "member_sha256": "c" * 64,
-                                                      "fresh_sha256": "c" * 64})
+    monkeypatch.setattr(P, "member_step", lambda *a: {"status": "OK", "member_sha256": want, "fresh_sha256": want})
     res = P.probe_config(str(tmp_path), MID0, 0, {"repo": P.REPO, "language": "julia"},
                          {"adapter": "a.jl", "config": MID0}, _null_log())
-    assert res["verdict"] == "UNKNOWN" and res["member_wording"] == "for the member with sha256 " + "c" * 64
+    assert res["verdict"] == "UNKNOWN" and res["member_wording"] == "for the member with sha256 " + want
+    assert res["member_channel"]["status"] == "OK" and res["member_channel"]["steps_observed"] == 2
     assert under[0][0] == P.SB_G1 and P.G1_PROJECT in under[0][1] and P.HARVEST_PROJECT not in under[0][1]
+    assert P.RUN_PROBE_G1 in under[0][1] and P.RUN_PROBE_JL not in under[0][1]
     assert H._timed_sb is timed and H.SB.endswith("benchmark/stepmap/sb.sh")
 
 
