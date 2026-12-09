@@ -308,5 +308,27 @@ def test_a_run_file_is_never_overwritten(tmp_path):
     assert (tmp_path / "run_1.json").read_text(encoding="utf-8") == before
 
 
+def test_s_key_through_the_exact_field_path():
+    """Case S end to end on stage 1's ARS222 (gamma = 1 - sqrt(2)/2, delta = 1 - 1/(2 gamma); stage 1 run 2: IMEX
+    order 2 VERIFIED, order 3 REFUTED), written as harvest sympy forms and turned into Q(sqrt 2) coordinates by
+    make_inputs; never read by (a) or (b)."""
+    import make_inputs as mi
+    g, d = "(1 - sqrt(2)/2)", "(1 - 1/(2*(1 - sqrt(2)/2)))"
+
+    def S(sym):
+        return {"class": "S" if "sqrt" in sym else "R", "expr": sym, "sympy": sym, "origin": "literal"}
+    z = S("0")
+    t = {"A_E": {"entries": [[z, z, z], [S(g), z, z], [S(d), S(f"(1 - {d})"), z]]},
+         "b_E": {"entries": [S(d), S(f"(1 - {d})"), z]},
+         "A_I": {"entries": [[z, z, z], [z, S(g), z], [z, S(f"(1 - {g})"), S(g)]]},
+         "b_I": {"entries": [z, S(f"(1 - {g})"), S(g)]}}
+    k = mi.surd_of(t)
+    ex = {"field": mi.FIELDS[k], **mi.exact_tables(t, k)}
+    assert ex["b_E"] == [["0", "-1/2"], ["1", "1/2"], "0"]
+    for p, want in ((2, "VERIFIED"), (3, "REFUTED")):
+        r = run_s2.run_key(key(8, "S", p, ["exact"], exact=ex))
+        assert r["exact"]["verdict"] == want and "a" not in r and "b" not in r and "variables" not in r
+
+
 def test_preflight_passes_on_the_real_readers():
     assert run_s2.preflight() == []
