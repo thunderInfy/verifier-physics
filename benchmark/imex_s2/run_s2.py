@@ -22,7 +22,9 @@ the "coloured conditions dependent" reason), a FLOAT diagnostic (benchmark/imex_
 on it) lists a maximal independent set of the conditions and what each other condition depends on, at the Newton
 point of (a)'s search, recomputed with the reader's own classes (the verdict dict does not carry the point).
 
-THE RECORD (out/run_<n>.json): the INPUTS path and sha256, HEAD's commit (main_sha) and whether the tree was clean,
+THE RECORD (out/run_<n>.json): the INPUTS path and sha256, HEAD's commit (main_sha) and whether the tree was clean
+(both taken before the run writes anything; run 1 recorded tree_clean = false because the placeholder run file was
+written first, though the tree was clean at launch),
 the sha256 of every physverify module the readings use, start / finish times, and per key: the normalised outcome of
 each reading (verdict, route, n, m, reason, seconds), the full verdict dicts (every certificate), the recheck result,
 the variable lists, the diagnostic, and the key's wall seconds. The file is rewritten after every key, so a crash
@@ -240,6 +242,8 @@ def run(n: int, inputs: Path = INPUTS, out_dir: Path = OUT_DIR) -> Path:
     if missing:
         raise SystemExit("not started (no key was run): " + "; ".join(missing))
     doc = json.loads(Path(inputs).read_text(encoding="utf-8"))
+    # the tree as launched: taken before this run writes anything (the placeholder below would make it dirty)
+    main_sha, tree_clean = _git("rev-parse", "HEAD"), _git("status", "--porcelain") == ""
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "x", encoding="utf-8") as f:
         f.write("{}\n")
@@ -248,7 +252,7 @@ def run(n: int, inputs: Path = INPUTS, out_dir: Path = OUT_DIR) -> Path:
     except ValueError:
         rel = str(Path(inputs).resolve())
     out = {"run": n, "inputs": rel, "inputs_sha256": _sha(Path(inputs)),
-           "main_sha": _git("rev-parse", "HEAD"), "tree_clean": _git("status", "--porcelain") == "",
+           "main_sha": main_sha, "tree_clean": tree_clean,
            "modules_sha256": {m: _sha(ROOT / "physverify" / m) for m in MODULES},
            "started": _now(), "finished": None, "stopped": None, "keys": []}
     _write(path, out)

@@ -433,6 +433,31 @@ def test_a_run_file_is_never_overwritten(tmp_path):
     assert (tmp_path / "run_1.json").read_text(encoding="utf-8") == before
 
 
+@pytest.mark.parametrize("dirty", [False, True])
+def test_tree_clean_is_taken_before_the_run_writes(tmp_path, monkeypatch, dirty):
+    """In a temporary git repo whose out/ is inside the tree: a clean tree records tree_clean = true even though the
+    run then writes out/run_1.json there; an untracked file at launch records false. main_sha is that repo's HEAD."""
+    import subprocess
+    repo = tmp_path / "repo"
+    repo.mkdir()
+
+    def git(*a):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a], cwd=repo,
+                              capture_output=True, text=True, check=True).stdout.strip()
+    git("init", "-q")
+    (repo / "README").write_text("x\n", encoding="utf-8")
+    git("add", "README")
+    git("commit", "-q", "-m", "init")
+    if dirty:
+        (repo / "stray.txt").write_text("y\n", encoding="utf-8")
+    monkeypatch.setattr(run_s2, "ROOT", repo)
+    path, _ = write_inputs(tmp_path, [population()[4]])          # INPUTS outside the repo
+    run = json.loads(run_s2.run(1, path, repo / "out").read_text(encoding="utf-8"))
+    assert run["tree_clean"] is (not dirty)
+    assert run["main_sha"] == git("rev-parse", "HEAD")
+    assert git("status", "--porcelain")                            # the run file itself is now untracked
+
+
 def test_s_key_through_the_exact_field_path():
     """Case S end to end on stage 1's ARS222 (gamma = 1 - sqrt(2)/2, delta = 1 - 1/(2 gamma); stage 1 run 2: IMEX
     order 2 VERIFIED, order 3 REFUTED), written as harvest sympy forms and turned into Q(sqrt 2) coordinates by
