@@ -1,0 +1,2382 @@
+{
+ "what": "IMEX stage 2 triage, reconciled by benchmark/imex_s2/reconcile_triage.py (rules in its docstring)",
+ "entry": "benchmark/prereg/20261209T105719Z-imex-stage2.md",
+ "addendum": "benchmark/prereg/20261209T125137Z-prereg-imex-s2-triage.md",
+ "inputs": {
+  "triage_out_w1.json": "ffcc4bbe933839c6fb9b3bb13a64fb18597e95fe9e19db5db96f9204ca221d9e",
+  "triage_out_w2.json": "674c943639c74cd64182e56aeb4b651868938d5c4b8a94a1865e79293472f91a",
+  "frozen_keys.json": "e3afc4f511e0c491f9b6e2eab038c90cbbdb42e6a429e4789e3904ca753ce801",
+  "triage_controls_key.json": "14b61302b505691c4b345196982db8f9a5ee0d395e247b8f7637c6fa988f8762",
+  "TRIAGE_ITEMS_w1.json": "3c81f66fc1d5d2ec159f0beefb6bf827ec999df1735dda6aab0f8a034dc70689",
+  "TRIAGE_ITEMS_w2.json": "1a00b6400f5267e7744594b7c569e8bc38cbb571596dda1968b942254936e91f",
+  "ID_MAP.json": "5c3b36dce37236dd8ecb37bcb7af0a851cee41d5de5000f53e563c2242580666"
+ },
+ "counts": {
+  "keys": 74,
+  "reconciled": 74,
+  "unresolved": 0,
+  "out_keys": 11,
+  "in_scope_keys": 63,
+  "in_scope_claims": 63,
+  "by_branch": {
+   "out": 11,
+   "agree": 63,
+   "stricter": 0,
+   "unordered": 0
+  },
+  "keys_with_class": {
+   "order": 1,
+   "A-stable": 0,
+   "L-stable": 0,
+   "IMEX order": 62,
+   "same-abscissae": 0,
+   "OUT: multistep": 0,
+   "OUT: rosenbrock_w": 2,
+   "OUT: solver_tolerance": 0,
+   "OUT: parametrised_family": 5,
+   "OUT: not_a_tableau_claim": 4,
+   "OUT: triage_disagreement": 0
+  }
+ },
+ "agreement": {
+  "definition": "a key agrees when both writers give the same class set (order ignored); on the 74 stage 2 keys only, controls excluded",
+  "pooled": {
+   "k": 72,
+   "n": 74
+  },
+  "by_repo": {
+   "CliMA/ClimaTimeSteppers.jl": {
+    "n": 66,
+    "agree": 66
+   },
+   "WIAS-PDELib/VoronoiFVM.jl": {
+    "n": 1,
+    "agree": 1
+   },
+   "gimli-org/pyGIMLi": {
+    "n": 2,
+    "agree": 0
+   },
+   "mberto79/XCALibre.jl": {
+    "n": 2,
+    "agree": 2
+   },
+   "sintefmath/Jutul.jl": {
+    "n": 1,
+    "agree": 1
+   },
+   "vavrines/Kinetic.jl": {
+    "n": 2,
+    "agree": 2
+   }
+  }
+ },
+ "limit": {
+  "definition": "reconciled IMEX order claims whose item stated_order is above 3: LIMIT, counted on their own line, never graded",
+  "keys": [
+   "CliMA/ClimaTimeSteppers.jl#19",
+   "CliMA/ClimaTimeSteppers.jl#20",
+   "CliMA/ClimaTimeSteppers.jl#71",
+   "CliMA/ClimaTimeSteppers.jl#72"
+  ],
+  "count": 4,
+  "undetermined": [],
+  "undetermined_definition": "reconciled IMEX order claims whose item stated_order is null: the entry does not fix their order"
+ },
+ "unresolved": [],
+ "controls": [
+  {
+   "id": "T001",
+   "name": "control-order",
+   "expected_classes": [
+    "order"
+   ],
+   "hit_rule": "hit iff the writer's classes contain 'order' and no 'OUT: ...' class; any other extra class is a miss",
+   "w1": {
+    "classes": [
+     "order"
+    ],
+    "hit": true
+   },
+   "w2": {
+    "classes": [
+     "order"
+    ],
+    "hit": true
+   }
+  },
+  {
+   "id": "T002",
+   "name": "control-multistep",
+   "expected_classes": [
+    "OUT: multistep"
+   ],
+   "hit_rule": "hit iff the writer's classes contain 'OUT: multistep'; an extra 'order' is tolerated (OUT dominates); classes without 'OUT: multistep' (e.g. ['order'] alone) are a miss",
+   "w1": {
+    "classes": [
+     "OUT: multistep"
+    ],
+    "hit": true
+   },
+   "w2": {
+    "classes": [
+     "OUT: multistep"
+    ],
+    "hit": true
+   }
+  },
+  {
+   "id": "T025",
+   "name": "control-lstable",
+   "expected_classes": [
+    "L-stable"
+   ],
+   "hit_rule": "hit iff the writer's classes contain 'L-stable' and no 'OUT: ...' class; an extra 'A-stable' or 'order' is tolerated (L-stability implies A-stability; the docs give a tableau); any OUT class is a miss",
+   "w1": {
+    "classes": [
+     "L-stable"
+    ],
+    "hit": true
+   },
+   "w2": {
+    "classes": [
+     "L-stable"
+    ],
+    "hit": true
+   }
+  }
+ ],
+ "keys": [
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#10",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T032",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:563"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:563"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 1
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#11",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T008",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:572"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:572"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 1
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#12",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T031",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:581"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:581"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#13",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T033",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:605"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:605"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#14",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T049",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:597"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:597"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#15",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T075",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:589"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:589"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#16",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T061",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:613"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:613"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#17",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T019",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:621"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:621"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#18",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T063",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/algorithm_formulations/ode_solvers.md:288"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\"). ARK2GKC has a boolean keyword paper_version selecting paper coefficients vs. modified ones (two fixed tables, not a continuous parameter); order 2 stated. Could be argued OUT: parametrised_family."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/algorithm_formulations/ode_solvers.md:288"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages). Only the table row (Order column) states it."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#19",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T053",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:797"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:797"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 4
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#20",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T020",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:806"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:806"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 5
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#21",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T004",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:780"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:780"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#22",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T028",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:788"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:788"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#23",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T039",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:631"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:631"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#24",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T015",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:639"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:639"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#25",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T021",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:647"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:647"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#26",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T058",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:655"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:655"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#27",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T065",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:663"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:663"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#28",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T009",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:671"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:671"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#29",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T052",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:679"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:679"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#30",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T041",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:687"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:687"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#31",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T047",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:695"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:695"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#32",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T043",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:703"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:703"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#33",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T030",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:711"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:711"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#34",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T018",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:719"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:719"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#35",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T026",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:727"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:727"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#36",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T029",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:735"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:735"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#37",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T067",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:745"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:745"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#38",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T036",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:753"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:753"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#39",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T003",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:761"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\"). Table cites GKC2013, docstring cites PR2005 (reference mismatch, order agrees)."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:761"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#40",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T046",
+   "status": "reconciled",
+   "branch": "out",
+   "classes": [
+    "OUT: parametrised_family"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "OUT: parametrised_family"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:286"
+    ],
+    "note": "Table row docs/src/algorithm_formulations/ode_solvers.md:310 gives order 3, but SSP333 is documented as a family parametrised by β (SSP333(; β = 1/2 + √3/6))."
+   },
+   "w2": {
+    "classes": [
+     "OUT: parametrised_family"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:286"
+    ],
+    "note": "The given evidence is only the table row (order 3), but the SSP333 docstring calls it a family parametrised by beta (default 1/2 + sqrt(3)/6). Unsure: IMEX order for the default beta is an alternative reading (docs/src/algorithm_formulations/ode_solvers.md:310)."
+   },
+   "stated_order": 3,
+   "out_writer": "w1"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#41",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T023",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:770"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:770"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#46",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T013",
+   "status": "reconciled",
+   "branch": "out",
+   "classes": [
+    "OUT: rosenbrock_w"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "OUT: rosenbrock_w"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:1096"
+    ],
+    "note": "\"3-stage, 2nd-order Rosenbrock method\"."
+   },
+   "w2": {
+    "classes": [
+     "OUT: rosenbrock_w"
+    ],
+    "cite": [
+     "docs/src/api/ode_solvers.md:1096"
+    ],
+    "note": "\"A 3-stage, 2nd-order Rosenbrock method\"; used via RosenbrockAlgorithm."
+   },
+   "stated_order": 2,
+   "out_writer": "w1"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#47",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T074",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:85"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:85"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 1
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#48",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T057",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:94"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:94"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 1
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#49",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T045",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:103"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:103"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#50",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T064",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:111"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:111"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#51",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T007",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:119"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:119"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#52",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T070",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:127"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:127"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#53",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T060",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:135"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:135"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#54",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T024",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:143"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:143"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#55",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T012",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:151"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:151"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#56",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T027",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:159"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:159"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#57",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T048",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:167"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:167"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#58",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T038",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:175"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:175"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#59",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T068",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:183"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:183"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#60",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T050",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:191"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:191"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#61",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T016",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:199"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:199"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#62",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T062",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:207"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:207"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#63",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T077",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:215"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:215"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#64",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T044",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:223"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:223"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#65",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T071",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:231"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:231"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#66",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T014",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:239"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:239"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#67",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T076",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:247"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:247"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#68",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T022",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:255"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:255"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#69",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T037",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:305"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:305"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#70",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T011",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:313"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:313"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#71",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T034",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:331"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:331"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 4
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#72",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T055",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:340"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:340"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 5
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#73",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T040",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:321"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\"). ARK2GKC has a boolean keyword paper_version selecting paper coefficients vs. modified ones (two fixed tables, not a continuous parameter); order 2 stated. Could be argued OUT: parametrised_family."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:321"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages). paper_version switches between two fixed coefficient sets (the default is \"more stable but less accurate\"); not treated as a free-parameter family."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#74",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T051",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:263"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:263"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#75",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T069",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:271"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:271"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#76",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T072",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:279"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\"). Table cites GKC2013, docstring cites PR2005 (reference mismatch, order agrees)."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:279"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 2
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#77",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T017",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "IMEX order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:297"
+    ],
+    "note": "IMEX ARK/SSPRK pair; the stated order is for the pair as one algorithm (\"An IMEX ... algorithm ... with N implicit stages, M explicit stages, and kth order accuracy\")."
+   },
+   "w2": {
+    "classes": [
+     "IMEX order"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:297"
+    ],
+    "note": "An IMEX ARK/SSPRK pair whose order is stated for the pair (implicit + explicit stages)."
+   },
+   "stated_order": 3
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#78",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T066",
+   "status": "reconciled",
+   "branch": "out",
+   "classes": [
+    "OUT: parametrised_family"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "OUT: parametrised_family"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:286"
+    ],
+    "note": "\"Family of IMEX SSPRK algorithms parametrized by the value β\", 3rd order stated for the family; default β gives one table."
+   },
+   "w2": {
+    "classes": [
+     "OUT: parametrised_family"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/imex_tableaus.jl.md:286"
+    ],
+    "note": "\"Family of IMEX SSPRK algorithms parametrized by the value beta\", with order 3 stated for the family."
+   },
+   "stated_order": 3,
+   "out_writer": "w1"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#83",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "id": "T073",
+   "status": "reconciled",
+   "branch": "out",
+   "classes": [
+    "OUT: rosenbrock_w"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "OUT: rosenbrock_w"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/rosenbrock.jl.md:86"
+    ],
+    "note": "\"3-stage, 2nd-order Rosenbrock method\"."
+   },
+   "w2": {
+    "classes": [
+     "OUT: rosenbrock_w"
+    ],
+    "cite": [
+     "_docstrings/src/solvers/rosenbrock.jl.md:87"
+    ],
+    "note": "\"A 3-stage, 2nd-order Rosenbrock method\"."
+   },
+   "stated_order": 2,
+   "out_writer": "w1"
+  },
+  {
+   "key": "WIAS-PDELib/VoronoiFVM.jl#0",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "id": "T035",
+   "status": "reconciled",
+   "branch": "out",
+   "classes": [
+    "OUT: not_a_tableau_claim"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "OUT: not_a_tableau_claim"
+    ],
+    "cite": [
+     "docs/src/method.md:121"
+    ],
+    "note": "Only says implicit Euler (with damped Newton) is the default transient solver; no order or stability property stated."
+   },
+   "w2": {
+    "classes": [
+     "OUT: not_a_tableau_claim"
+    ],
+    "cite": [
+     "docs/src/solver.md:54"
+    ],
+    "note": "States only that implicit Euler (with damped Newton) is used; no order or stability property stated."
+   },
+   "stated_order": null,
+   "out_writer": "w1"
+  },
+  {
+   "key": "gimli-org/pyGIMLi#3",
+   "repo": "gimli-org/pyGIMLi",
+   "id": "T042",
+   "status": "reconciled",
+   "branch": "out",
+   "classes": [
+    "OUT: parametrised_family"
+   ],
+   "agree": false,
+   "w1": {
+    "classes": [
+     "OUT: parametrised_family"
+    ],
+    "cite": [
+     "_docstrings/pygimli/solver/solver.py.md:920"
+    ],
+    "note": "theta-method with free parameter theta; quote only names the theta=1 member (implicit Euler), no order or stability property stated. Could also be OUT: not_a_tableau_claim."
+   },
+   "w2": {
+    "classes": [
+     "OUT: not_a_tableau_claim"
+    ],
+    "cite": [
+     "_docstrings/pygimli/solver/solver.py.md:920"
+    ],
+    "note": "Only names theta = 1 as implicit Euler inside a theta-parametrised solver; no order or stability stated. parametrised_family is an alternative reading."
+   },
+   "stated_order": null,
+   "out_writer": "w1"
+  },
+  {
+   "key": "gimli-org/pyGIMLi#5",
+   "repo": "gimli-org/pyGIMLi",
+   "id": "T056",
+   "status": "reconciled",
+   "branch": "out",
+   "classes": [
+    "OUT: parametrised_family"
+   ],
+   "agree": false,
+   "w1": {
+    "classes": [
+     "OUT: parametrised_family"
+    ],
+    "cite": [
+     "_docstrings/pygimli/solver/solver.py.md:1005"
+    ],
+    "note": "theta-method with free parameter theta; quote only names the theta=0 member, no order or stability property stated. Could also be OUT: not_a_tableau_claim."
+   },
+   "w2": {
+    "classes": [
+     "OUT: not_a_tableau_claim"
+    ],
+    "cite": [
+     "_docstrings/pygimli/solver/solver.py.md:1005"
+    ],
+    "note": "Only names theta = 0 as \"Backward difference scheme (implicit)\" in a theta-parametrised function; no property stated. parametrised_family is an alternative reading."
+   },
+   "stated_order": null,
+   "out_writer": "w1"
+  },
+  {
+   "key": "mberto79/XCALibre.jl#0",
+   "repo": "mberto79/XCALibre.jl",
+   "id": "T005",
+   "status": "reconciled",
+   "branch": "agree",
+   "classes": [
+    "order"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "order"
+    ],
+    "cite": [
+     "docs/src/user_guide/3_numerical_setup.md:20"
+    ],
+    "note": "Implicit (backward) Euler, stated first order; one-stage RK table."
+   },
+   "w2": {
+    "classes": [
+     "order"
+    ],
+    "cite": [
+     "docs/src/user_guide/3_numerical_setup.md:20"
+    ],
+    "note": "Implicit Euler taken as a one-stage RK table; first order stated."
+   },
+   "stated_order": 1
+  },
+  {
+   "key": "mberto79/XCALibre.jl#1",
+   "repo": "mberto79/XCALibre.jl",
+   "id": "T054",
+   "status": "reconciled",
+   "branch": "out",
+   "classes": [
+    "OUT: parametrised_family"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "OUT: parametrised_family"
+    ],
+    "cite": [
+     "docs/src/user_guide/3_numerical_setup.md:21"
+    ],
+    "note": "CrankNicolson(ψ) has a free off-centring coefficient ψ (ψ=1 trapezoidal 2nd order, ψ=0 backward Euler, in between 1st order; docs/src/user_guide/3_numerical_setup.md:29), and it reuses the previous step time derivative ddtⁿ. Alternative reading: an order claim for the default ψ=1 trapezoidal rule."
+   },
+   "w2": {
+    "classes": [
+     "OUT: parametrised_family"
+    ],
+    "cite": [
+     "docs/src/user_guide/3_numerical_setup.md:21"
+    ],
+    "note": "CrankNicolson(psi) has an off-centring coefficient psi: second order only for psi = 1 (the default), first order for values in between (3_numerical_setup.md:28; _docstrings/src/Discretise/Discretise_0_types.jl.md:79-81). Unsure: the default psi = 1 is the fixed trapezoidal rule with order 2 stated, so \"order\" is an alternative reading."
+   },
+   "stated_order": 2,
+   "out_writer": "w1"
+  },
+  {
+   "key": "sintefmath/Jutul.jl#0",
+   "repo": "sintefmath/Jutul.jl",
+   "id": "T059",
+   "status": "reconciled",
+   "branch": "out",
+   "classes": [
+    "OUT: not_a_tableau_claim"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "OUT: not_a_tableau_claim"
+    ],
+    "cite": [
+     "docs/src/index.md:9"
+    ],
+    "note": "Framework description (implicit finite-volume methods); no time-stepping method property stated."
+   },
+   "w2": {
+    "classes": [
+     "OUT: not_a_tableau_claim"
+    ],
+    "cite": [
+     "docs/src/index.md:9"
+    ],
+    "note": "Framework description and the timesteps argument; no time-stepping scheme or property stated."
+   },
+   "stated_order": null,
+   "out_writer": "w1"
+  },
+  {
+   "key": "vavrines/Kinetic.jl#0",
+   "repo": "vavrines/Kinetic.jl",
+   "id": "T010",
+   "status": "reconciled",
+   "branch": "out",
+   "classes": [
+    "OUT: not_a_tableau_claim"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "OUT: not_a_tableau_claim"
+    ],
+    "cite": [
+     "Implicit-explicit step function"
+    ],
+    "note": "Generic IMEX step function; no tableau property stated."
+   },
+   "w2": {
+    "classes": [
+     "OUT: not_a_tableau_claim"
+    ],
+    "cite": [
+     "docs/src/solver_update.md:21"
+    ],
+    "note": "Generic \"implicit-explicit step function\"; no scheme, table or property stated."
+   },
+   "stated_order": null,
+   "out_writer": "w1"
+  },
+  {
+   "key": "vavrines/Kinetic.jl#1",
+   "repo": "vavrines/Kinetic.jl",
+   "id": "T006",
+   "status": "reconciled",
+   "branch": "out",
+   "classes": [
+    "OUT: not_a_tableau_claim"
+   ],
+   "agree": true,
+   "w1": {
+    "classes": [
+     "OUT: not_a_tableau_claim"
+    ],
+    "cite": [
+     "The current solver adopts implicit-explicit (IMEX) uniformly."
+    ],
+    "note": "Generic statement that the solver is IMEX; no tableau, order or stability property."
+   },
+   "w2": {
+    "classes": [
+     "OUT: not_a_tableau_claim"
+    ],
+    "cite": [
+     "docs/src/solver_update.md:21"
+    ],
+    "note": "\"The current solver adopts implicit-explicit (IMEX) uniformly\"; no specific table or property stated."
+   },
+   "stated_order": null,
+   "out_writer": "w1"
+  }
+ ]
+}
