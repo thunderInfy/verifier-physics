@@ -1,10 +1,3 @@
-<!--
-IMEX stage 2, step (c): blind triage brief (benchmark/prereg, the IMEX stage 2 entry). Inputs built by
-benchmark/imex_s2/make_triage_inputs.py; the exact sandbox files are listed in SANDBOX_FILES.txt and hashed in
-INPUT_HASHES.json.
-Disclosure: two blind writers, same model, so blind but not independent; the agreement count is a consistency measure,
-not inter-rater reliability.
--->
 # Triage brief
 
 You are given a list of claims about time-stepping methods in numerical software packages, and the documentation
@@ -12,15 +5,15 @@ text each claim was extracted from. For each claim, say which property of the me
 
 ## Your files
 
-- `TRIAGE_ITEMS_w*.json`: a JSON list of items. Each item has exactly these fields:
+- The items file (its name starts with `TRIAGE_ITEMS`): a JSON list of items. Each item has exactly these fields:
   - `id`: an opaque identifier (e.g. `T017`). Use it in your output.
-  - `repo`: the package the claim is about (`owner/name`), or null when the text is not from a package.
+  - `repo`: the package the claim is about (`owner/name`).
   - `function`: the function or type name the claim is about, as stated, or null.
   - `scheme`: the scheme name as stated, or null.
   - `stated_order`: the order of accuracy as stated, or null when none was stated.
   - `evidence`: the verbatim text the claim was taken from, a list of `{file, lines, quote}`: `file` is a path inside
     that package's documentation folder, `lines` the line range `[first, last]` in that file, and `quote` the text
-    (whitespace may be collapsed). `file` and `lines` are null when the text is not from a documentation file.
+    (whitespace may be collapsed).
 - Documentation folders, one per package, named `<owner>__<name>` (e.g. `CliMA__ClimaTimeSteppers.jl`). You may search and read
   them to understand an item's context (about 2 MB in all: search them, do not read them whole). Not every item's package has a folder here; then work from the quotes.
 
@@ -33,8 +26,8 @@ Put each claim in one class from this list (copied verbatim from our pre-registe
 
 order | A-stable | L-stable | IMEX order | same-abscissae | OUT: multistep | OUT: rosenbrock_w | OUT: solver_tolerance | OUT: parametrised_family | OUT: not_a_tableau_claim | OUT: triage_disagreement (set only by the disagreement rule below, never by a writer)
 
-You may NOT use `OUT: triage_disagreement`: it is an outcome we assign afterwards when two answers conflict, not a
-class you can choose. Every other class is open to you.
+You may NOT use `OUT: triage_disagreement`: it is an outcome we may assign afterwards, not a class you can
+choose. Every other class is open to you.
 
 Short glosses (ours, to fix the vocabulary, not a hint about any item):
 - `order`: the claim states the order of accuracy of one Runge-Kutta coefficient table (Butcher tableau).

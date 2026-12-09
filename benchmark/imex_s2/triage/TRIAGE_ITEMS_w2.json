@@ -1598,15 +1598,50 @@
  },
  {
   "id": "T025",
-  "repo": null,
-  "function": null,
-  "scheme": null,
+  "repo": "idaholab/moose",
+  "function": "LStableDirk2",
+  "scheme": "LStableDirk2",
   "stated_order": null,
   "evidence": [
    {
-    "file": null,
-    "lines": null,
-    "quote": "3-stage L-stable SDIRK: A = [[g3, 0, 0], [(1 - g3)/2, g3, 0], [b1, b2, g3]], b = (b1, b2, g3), b1 = -(6 g3^2 - 16 g3 + 1)/4 = 1.2084966..., b2 = (6 g3^2 - 20 g3 + 5)/4 = -0.6443631..."
+    "file": "framework/doc/content/source/timeintegrators/LStableDirk2.md",
+    "lines": [
+     1,
+     1
+    ],
+    "quote": "# LStableDirk2"
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/LStableDirk2.md",
+    "lines": [
+     5,
+     5
+    ],
+    "quote": "This method can be expressed as a Runge-Kutta method with the following Butcher Tableau:"
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/LStableDirk2.md",
+    "lines": [
+     22,
+     22
+    ],
+    "quote": "The method is L-stable:"
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/LStableDirk2.md",
+    "lines": [
+     29,
+     29
+    ],
+    "quote": "This method is derived in detail in [!cite](alexander1967)."
+   },
+   {
+    "file": "framework/doc/content/source/timeintegrators/LStableDirk2.md",
+    "lines": [
+     29,
+     32
+    ],
+    "quote": "This method is more expensive than Crank-Nicolson, but has the advantage of being L-stable (the same type of stability as the implicit Euler method) so may be more suitable for \"stiff\" problems."
    }
   ]
  },

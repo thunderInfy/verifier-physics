@@ -15,8 +15,10 @@ code and the method_class it is read from, the list-filled order (an order the w
 provenance, notes, resolution and fill notes, field tags of the evidence, language, queue status, verdicts.
 ITEM_FIELDS / EVIDENCE_FIELDS below are the allowlist; build() asserts every item has exactly those fields.
 
-CONTROLS. Three items with a known class, built the same way and under the same schema (CONTROLS below); their
-sources and expected classes go to triage_controls_key.json, which is never a sandbox input.
+CONTROLS. Three items with a known class: resolved round 5 claims whose keys are not among the 89 frozen keys, built
+the same way and under the same schema (CONTROLS below). For one of them, lines of its docs file that state the
+property but that the round 5 writers did not cite are added verbatim to its evidence (quote-checked). Their sources,
+any added evidence, expected classes and hit rules go to triage_controls_key.json, which is never a sandbox input.
 
 IDS. The 77 items are numbered T001..T077 in an order drawn with random.Random(ID_SEED) from (frozen key order, then
 the controls), so an id says nothing about the key or about being a control. Each writer's file holds the items in
@@ -43,7 +45,6 @@ FROZEN = HERE / "frozen_keys.json"
 FROZEN_SHA256 = "e3afc4f511e0c491f9b6e2eab038c90cbbdb42e6a429e4789e3904ca753ce801"   # the stage 2 entry's pin
 QUEUE = ROOT / "benchmark/adapters_r5/QUEUE.json"
 QUEUE_SHA256 = "22165813db14755deb0e52e7d15fb074f1fd8d24f711334b9cb449a6460c5283"
-LADDER_ENTRY = "benchmark/prereg/20261209T084957Z-prereg-imex-s1-ladder.md"
 BRIEF = "benchmark/imex_s2/triage/TRIAGE_BRIEF.md"
 DOCS = "benchmark/claims_r5/docs"
 
@@ -53,24 +54,38 @@ EVIDENCE_FIELDS = ("file", "lines", "quote")
 ID_SEED = 0
 WRITER_SEEDS = {"w1": 1, "w2": 2}
 
-# Controls: (name, source, expected class, why). 'key' controls are resolved round 5 claims built like the 74
-# items; the 'ladder' control is a verbatim substring of the stage 1 ladder entry (its line 17, the table heading
-# and the table, without the bracketed citation, which also states an order).
-LADDER_LINE = 17
-LADDER_QUOTE = ("3-stage L-stable SDIRK: A = [[g3, 0, 0], [(1 - g3)/2, g3, 0], [b1, b2, g3]], b = (b1, b2, g3), "
-                "b1 = -(6 g3^2 - 16 g3 + 1)/4 = 1.2084966..., b2 = (6 g3^2 - 20 g3 + 5)/4 = -0.6443631...")
+# Controls: (name, source, expected class, hit rule, why). Each is a resolved round 5 claim built like the 74 items,
+# its key outside the 89 frozen keys. 'add_evidence' rows are lines of the same claim's docs file that the round 5
+# writers did not cite; they are added verbatim (each passes check_evidence against the repository's docs bundle)
+# so that the property is stated in the item's own evidence, and are listed in the controls key.
+MOOSE_LSD2 = "framework/doc/content/source/timeintegrators/LStableDirk2.md"
 CONTROLS = (
-    {"name": "control-order", "kind": "key", "key": "mberto79/XCALibre.jl#3", "expected": ["order"],
+    {"name": "control-order", "key": "mberto79/XCALibre.jl#3", "expected": ["order"],
+     "hit": "hit iff the writer's classes contain 'order' and no 'OUT: ...' class; any other extra class is a miss",
      "why": "IN DOMAIN stage B claim (QUEUE.json entry RK2, stage_b true, both writers, order docs-stated 2), not "
             "among the 89 frozen keys: explicit 2-stage SSP Runge-Kutta, 2nd order"},
-    {"name": "control-multistep", "kind": "key", "key": "idaholab/moose#4", "expected": ["OUT: multistep"],
+    {"name": "control-multistep", "key": "idaholab/moose#4", "expected": ["OUT: multistep"],
+     "hit": "hit iff the writer's classes contain 'OUT: multistep'; an extra 'order' is tolerated (OUT dominates); "
+            "classes without 'OUT: multistep' (e.g. ['order'] alone) are a miss",
      "why": "stage B OUT OF DOMAIN claim whose reported code is multistep (QUEUE.json no_adapter): BDF2, 'a linear, "
-            "two-step, second-order method'; its docs bundle is not in the sandbox, so the writers see the quotes "
-            "only"},
-    {"name": "control-lstable", "kind": "ladder", "source": f"{LADDER_ENTRY} line {LADDER_LINE} (table SD3)",
-     "cited": "Alexander, SIAM J. Numer. Anal. 14 (1977) 1006-1021", "expected": ["L-stable"],
-     "why": "stage 1 ladder positive SD3, the 3-stage L-stable SDIRK (L-stable VERIFIED in stage 1 runs 1 and 2); "
-            "no repository, so repo and the evidence file and lines are null"},
+            "two-step, second-order method'; its docs bundle (idaholab__moose) is not in the sandbox, so the "
+            "writers see the quotes only"},
+    {"name": "control-lstable", "key": "idaholab/moose#23", "expected": ["L-stable"],
+     "add_evidence": ({"file": MOOSE_LSD2, "lines": [22, 22], "quote": "The method is L-stable:"},
+                      {"file": MOOSE_LSD2, "lines": [29, 32],
+                       "quote": "This method is more expensive than Crank-Nicolson, but has the advantage of being "
+                                "L-stable (the same type of stability as the implicit Euler method) so may be more "
+                                "suitable for \"stiff\" problems."}),
+     "hit": "hit iff the writer's classes contain 'L-stable' and no 'OUT: ...' class; an extra 'A-stable' or "
+            "'order' is tolerated (L-stability implies A-stability; the docs give a tableau); any OUT class is a "
+            "miss",
+     "why": "round 5 claim on LStableDirk2 (writer B only; QUEUE.json no_adapter, method_class other), not among the "
+            "89 frozen keys (frozen moose keys are #0, #3, #8, #9, #15, #26). Its docs file states 'The method is "
+            "L-stable:' (line 22) and again at lines 29-32; the round 5 writer cited lines 1, 5 and 29 only, so "
+            "those two lines are added verbatim as evidence. Its docs bundle (idaholab__moose) is not in the "
+            "sandbox, so the writers see the quotes only (as for control-multistep); since every real item's "
+            "bundle is in the sandbox, the two moose controls are identifiable as the only items without a "
+            "folder: they test reading, not blindness"},
 )
 
 
@@ -161,7 +176,7 @@ def build() -> dict[str, str]:
     repos = sorted({k["repo"] for k in frozen["keys"] if k["in_stage2"]}, key=str.lower)
     frozen_all = {k["key"] for k in frozen["keys"]}
 
-    ctl_keys = [c["key"] for c in CONTROLS if c["kind"] == "key"]
+    ctl_keys = [c["key"] for c in CONTROLS]
     claims = resolved_claims({k.rpartition("#")[0] for k in keys + ctl_keys})
 
     q_fun = {x["claim_key"]: x["function"] for x in queue["no_adapter"]}
@@ -171,19 +186,22 @@ def build() -> dict[str, str]:
 
     rows = [("key", k, item_of(claims[k])) for k in keys]
     controls_key = []
+    C, _RS, _RP, IH, QR = _r5()
     for c in CONTROLS:
-        if c["kind"] == "key":
-            assert c["key"] not in frozen_all, c["key"]
-            it = item_of(claims[c["key"]])
-            src = {"key": c["key"], "path": "benchmark/adapters_r5/QUEUE.json"}
-        else:
-            text = (ROOT / LADDER_ENTRY).read_text(encoding="utf-8").split("\n")[LADDER_LINE - 1]
-            assert LADDER_QUOTE in text, "ladder quote not verbatim in the entry"
-            it = {"repo": None, "function": None, "scheme": None, "stated_order": None,
-                  "evidence": [{"file": None, "lines": None, "quote": LADDER_QUOTE}]}
-            src = {"path": LADDER_ENTRY, "line": LADDER_LINE, "cited": c["cited"]}
+        assert c["key"] not in frozen_all, c["key"]
+        it = item_of(claims[c["key"]])
+        src = {"key": c["key"], "path": "benchmark/adapters_r5/QUEUE.json"}
+        add = [dict(e) for e in c.get("add_evidence", ())]
+        if add:
+            repo = c["key"].rpartition("#")[0]
+            problems = C.check_evidence({"doc_evidence": add}, str(IH.bundle_dir(repo, QR.R5)))
+            assert not problems, problems
+            assert all(e["file"] in {x["file"] for x in it["evidence"]} for e in add), "added row from another file"
+            it["evidence"] = sorted(it["evidence"] + add, key=lambda e: (e["lines"], e["quote"]))
+            src["added_evidence"] = add
         rows.append(("control", c["name"], it))
-        controls_key.append({"name": c["name"], "source": src, "expected_classes": c["expected"], "why": c["why"]})
+        controls_key.append({"name": c["name"], "source": src, "expected_classes": c["expected"],
+                             "hit_rule": c["hit"], "why": c["why"]})
 
     order = list(range(len(rows)))
     random.Random(ID_SEED).shuffle(order)

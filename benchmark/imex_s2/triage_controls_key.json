@@ -10,6 +10,7 @@
    "expected_classes": [
     "order"
    ],
+   "hit_rule": "hit iff the writer's classes contain 'order' and no 'OUT: ...' class; any other extra class is a miss",
    "why": "IN DOMAIN stage B claim (QUEUE.json entry RK2, stage_b true, both writers, order docs-stated 2), not among the 89 frozen keys: explicit 2-stage SSP Runge-Kutta, 2nd order",
    "id": "T001"
   },
@@ -22,20 +23,39 @@
    "expected_classes": [
     "OUT: multistep"
    ],
-   "why": "stage B OUT OF DOMAIN claim whose reported code is multistep (QUEUE.json no_adapter): BDF2, 'a linear, two-step, second-order method'; its docs bundle is not in the sandbox, so the writers see the quotes only",
+   "hit_rule": "hit iff the writer's classes contain 'OUT: multistep'; an extra 'order' is tolerated (OUT dominates); classes without 'OUT: multistep' (e.g. ['order'] alone) are a miss",
+   "why": "stage B OUT OF DOMAIN claim whose reported code is multistep (QUEUE.json no_adapter): BDF2, 'a linear, two-step, second-order method'; its docs bundle (idaholab__moose) is not in the sandbox, so the writers see the quotes only",
    "id": "T002"
   },
   {
    "name": "control-lstable",
    "source": {
-    "path": "benchmark/prereg/20261209T084957Z-prereg-imex-s1-ladder.md",
-    "line": 17,
-    "cited": "Alexander, SIAM J. Numer. Anal. 14 (1977) 1006-1021"
+    "key": "idaholab/moose#23",
+    "path": "benchmark/adapters_r5/QUEUE.json",
+    "added_evidence": [
+     {
+      "file": "framework/doc/content/source/timeintegrators/LStableDirk2.md",
+      "lines": [
+       22,
+       22
+      ],
+      "quote": "The method is L-stable:"
+     },
+     {
+      "file": "framework/doc/content/source/timeintegrators/LStableDirk2.md",
+      "lines": [
+       29,
+       32
+      ],
+      "quote": "This method is more expensive than Crank-Nicolson, but has the advantage of being L-stable (the same type of stability as the implicit Euler method) so may be more suitable for \"stiff\" problems."
+     }
+    ]
    },
    "expected_classes": [
     "L-stable"
    ],
-   "why": "stage 1 ladder positive SD3, the 3-stage L-stable SDIRK (L-stable VERIFIED in stage 1 runs 1 and 2); no repository, so repo and the evidence file and lines are null",
+   "hit_rule": "hit iff the writer's classes contain 'L-stable' and no 'OUT: ...' class; an extra 'A-stable' or 'order' is tolerated (L-stability implies A-stability; the docs give a tableau); any OUT class is a miss",
+   "why": "round 5 claim on LStableDirk2 (writer B only; QUEUE.json no_adapter, method_class other), not among the 89 frozen keys (frozen moose keys are #0, #3, #8, #9, #15, #26). Its docs file states 'The method is L-stable:' (line 22) and again at lines 29-32; the round 5 writer cited lines 1, 5 and 29 only, so those two lines are added verbatim as evidence. Its docs bundle (idaholab__moose) is not in the sandbox, so the writers see the quotes only (as for control-multistep); since every real item's bundle is in the sandbox, the two moose controls are identifiable as the only items without a folder: they test reading, not blindness",
    "id": "T025"
   }
  ]

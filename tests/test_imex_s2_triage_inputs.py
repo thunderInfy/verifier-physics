@@ -128,15 +128,67 @@ def test_input_hashes(mod):
 
 
 def test_controls_are_real(mod):
-    """Each control's item text is real repository data: the ladder quote is in the entry at its line; the key
-    controls' quotes are the items the resolver gives for their keys (checked by the rerun test) and each is not
-    among the frozen keys."""
+    """Each control is a resolved round 5 claim (its item is what the resolver gives for its key, checked by the
+    rerun test) whose key is not among the frozen keys; any evidence row added to it is verbatim in its repository's
+    docs bundle (check_evidence) and appears in the item."""
+    import sys
+    sys.path.insert(0, str(ROOT / "benchmark/claims_r5"))
+    from check_evidence import check_evidence
     frozen = {k["key"] for k in json.loads((DIR / "frozen_keys.json").read_text(encoding="utf-8"))["keys"]}
     ctl = json.loads((DIR / "triage_controls_key.json").read_text(encoding="utf-8"))["controls"]
+    assert [c["id"] for c in ctl] == ["T001", "T002", "T025"]
+    assert [c["source"]["key"] for c in ctl] == ["mberto79/XCALibre.jl#3", "idaholab/moose#4", "idaholab/moose#23"]
     for c in ctl:
-        if "key" in c["source"]:
-            assert c["source"]["key"] not in frozen
-        else:
-            line = (ROOT / c["source"]["path"]).read_text(encoding="utf-8").split("\n")[c["source"]["line"] - 1]
-            item = next(x for x in _items("w1") if x["id"] == c["id"])
-            assert item["evidence"][0]["quote"] in line
+        assert c["source"]["key"] not in frozen
+        item = next(x for x in _items("w1") if x["id"] == c["id"])
+        assert item["repo"] == c["source"]["key"].rpartition("#")[0]
+        add = c["source"].get("added_evidence", [])
+        if add:
+            bundle = ROOT / "benchmark/claims_r5/docs" / item["repo"].replace("/", "__")
+            assert check_evidence({"doc_evidence": add}, bundle) == []
+            assert all(e in item["evidence"] for e in add)
+    lst = next(c for c in ctl if c["name"] == "control-lstable")
+    assert lst["expected_classes"] == ["L-stable"]
+    assert any("L-stable" in e["quote"] for e in lst["source"]["added_evidence"])
+
+
+def test_controls_have_hit_rules():
+    ctl = {c["name"]: c for c in
+           json.loads((DIR / "triage_controls_key.json").read_text(encoding="utf-8"))["controls"]}
+    for c in ctl.values():
+        assert c["hit_rule"].startswith("hit iff"), c["name"]
+        for cls in c["expected_classes"]:
+            assert f"'{cls}'" in c["hit_rule"], c["name"]
+    ms = ctl["control-multistep"]["hit_rule"]
+    assert "an extra 'order' is tolerated" in ms and "['order'] alone) are a miss" in ms
+
+
+def test_no_null_provenance():
+    """Every item, controls included, has a repository and a real file and line range for each evidence row, so no
+    item stands out by null fields; the brief no longer describes null repo/file/lines."""
+    for w in ("w1", "w2"):
+        for it in _items(w):
+            assert it["repo"], it["id"]
+            for e in it["evidence"]:
+                assert e["file"] and isinstance(e["lines"], list) and len(e["lines"]) == 2, it["id"]
+    brief = (TRI / "TRIAGE_BRIEF.md").read_text(encoding="utf-8")
+    for phrase in ("not from a package", "are null when", "not from a documentation file"):
+        assert phrase not in brief, phrase
+
+
+def test_brief_has_no_study_context():
+    """The brief (a sandbox input) does not name the study, its stage, a second writer, or controls. The verbatim class
+    list line and the class name 'IMEX order' (with its gloss) are the only allowed exceptions."""
+    lines = (TRI / "TRIAGE_BRIEF.md").read_text(encoding="utf-8").split("\n")
+    class_line = [ln for ln in lines if ln.startswith("order | A-stable |")]
+    assert len(class_line) == 1
+    rest = "\n".join(ln for ln in lines if ln not in class_line)
+    rest = rest.replace("`IMEX order`", "").replace("implicit-explicit", "")
+    assert not rest.lstrip().startswith("<!--") and "<!--" not in rest
+    for bad in ("IMEX", "imex", "stage", "Stage", "writer", "Writer", "second", "two answers", "other answer",
+                "control", "Control", "w1", "w2", "w*", "inter-rater"):
+        assert bad not in rest, bad
+    assert not re.search(r"\bagreement\b", rest)
+    readme = (TRI / "README.md").read_text(encoding="utf-8")
+    assert "two blind writers, same model, so blind but not independent" in readme
+    assert "README.md" not in (TRI / "SANDBOX_FILES.txt").read_text(encoding="utf-8")
