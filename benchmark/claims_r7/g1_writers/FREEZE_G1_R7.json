@@ -1,0 +1,36 @@
+{
+ "keys": [
+  {
+   "adapter": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534/adapter.jl",
+   "adapter_sha256": "e8aa9000a73456a738215d514508ad8f0ca1889f388f5fe66ce081e342d20bce",
+   "claim": "trixi-framework/Trixi.jl#0",
+   "final": "PASS",
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK2__PairedExplicitRK2__c150ee3534"
+  },
+  {
+   "adapter": "benchmark/claims_r7/g1_writers/out/trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e/adapter.jl",
+   "adapter_sha256": "201f2b60524a7fd86261f86a74ddbb73713f2c49012c093f609a00c3d10c387f",
+   "claim": "trixi-framework/Trixi.jl#1",
+   "final": "PASS",
+   "key": "trixi-framework__Trixi.jl__Trixi-PairedExplicitRK3__PairedExplicitRK3__47cabb546e"
+  }
+ ],
+ "probe_code": {
+  "benchmark/claims_r7/g1_member/claim_0/MEMBER.txt": "ad14079c528c9124fa5a0b2bb65dd749f3e06fcdbf1d336d1e5e6dc0d7dbdd9c",
+  "benchmark/claims_r7/g1_member/claim_1/MEMBER.txt": "8c905db6f61f543401ae11debae9bfaca47063f7fa94cfe787fee150af1fb1dc",
+  "benchmark/claims_r7/g1_member/member.jl": "fe369b02fbd83182a98a329ec78867b2b98a71b3188bd5dde1560d238c25a7a5",
+  "benchmark/claims_r7/g1_member/member_hash.jl": "82f9a83bfafa81ecc41ec4a91e995267ed7acd22690b20478a9b4c5e8a76cbd5",
+  "benchmark/claims_r7/g1_member/member_hook.jl": "009ac80f00769da738c662d6f0786ef3e65fe4f44fd366a2751c550e6136bc2d",
+  "benchmark/claims_r7/g1_member/member_r7.py": "fd5a8c13b158c100e4dc353591eafdeeaaa55ea53d47f7695ff7e073eba56c19",
+  "benchmark/claims_r7/g1_member/probe_g1_main.jl": "e68e869a5643bd39334591d65e0e46b39c2374affd653430e005bea6dd671cb1",
+  "benchmark/claims_r7/g1_member/probe_g1_r7.py": "654b528849a1be70dd11007545dc61abbb894cd64776378b2ae4885046d444bd",
+  "benchmark/claims_r7/g1_member/run_probe_g1.jl": "1dee7c1c32f1d258b15683c14e1aff3be3ac3746acf946942c053a9ec8cbf0d4",
+  "benchmark/claims_r7/g1_member/sb_g1.sh": "3e3d3b6736e1423f962028ca7b7d589da9237846e53f53a6d34f6143fb5e7f0f"
+ },
+ "schema": "claims_r7/g1 freeze v1",
+ "smoke": {
+  "path": "benchmark/claims_r7/g1_writers/SMOKE_G1_R7.json",
+  "sha256": "94c9eb73480c5ff096acdcc5522a94f71cd50c0bcb26841b69edcf4cd5f1c9e2"
+ },
+ "what": "the adapters the G1 probe gets (PREREG_R7.md, 2026-12-09 G1 writers entry); committed before any probe of Trixi.jl #0 / #1"
+}
