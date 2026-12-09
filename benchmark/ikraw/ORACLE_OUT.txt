@@ -1,0 +1,483 @@
+implicit-Krawczyk ladder: expected-value oracle (Fraction / Q(sqrt d) only; imports nothing from physverify)
+tree counts up to order 1..5: [1, 1, 2, 4, 9] (OEIS A000081: 1, 1, 2, 4, 9)
+tree order used for 'first': ['t', '[t]', '[[t]]', '[t,t]', '[[[t]]]', '[[t,t]]', '[[t],t]', '[t,t,t]']
+
+================ NEGATIVES
+--- N1 R2@16 claimed order 4: order 4
+  printed A: [['0.4166666666666667', '-0.0833333333333333'], ['0.7500000000000000', '0.2500000000000000']]  b: ['0.7500000000000000', '0.2500000000000000']
+  box contains the exact table: True
+  exact table: conditions up to order 4 failing: ['[[[t]]]', '[[t,t]]', '[[t],t]', '[t,t,t]']
+    [[[t]]]: residual -1/72 = -0.013888888889
+    [[t,t]]: residual -1/36 = -0.027777777778
+    [[t],t]: residual 1/72 = 0.013888888889
+    [t,t,t]: residual 1/36 = 0.027777777778
+  box enclosure (nested natural): conditions excluded over the box: ['[[[t]]]', '[[t,t]]', '[[t],t]', '[t,t,t]']
+    first in tree order: [[[t]]]; its enclosure [-1.388e-2, -1.388e-2]
+  n (box entries) = 6, m (conditions involving a box entry) = 8: NO square system (n < m): Krawczyk route closed
+  CHECK N1 box contains R2: yes
+  CHECK N1 excluded over the box := [[[t]]], [[t,t]], [[t],t], [t,t,t]
+  CHECK N1 first excluded := [[[t]]]
+  CHECK N1 residual of [[[t]]] at R2 := -1/72
+--- N2 SD2@16 claimed order 3: order 3
+  printed A: [['0.2928932188134525', '0'], ['0.7071067811865475', '0.2928932188134525']]  b: ['0.7071067811865475', '0.2928932188134525']
+  box contains the exact table: True
+  exact table: conditions up to order 3 failing: ['[[t]]', '[t,t]']
+    [[t]]: residual -2/3 + 1/2*sqrt2 = 0.040440114520
+    [t,t]: residual -1/3 + 1/4*sqrt2 = 0.020220057260
+  box enclosure (nested natural): conditions excluded over the box: ['[[t]]', '[t,t]']
+    first in tree order: [[t]]; its enclosure [4.044e-2, 4.044e-2]
+  n (box entries) = 5, m (conditions involving a box entry) = 4: square subsystem exists (n >= m)
+  CHECK N2 box contains SD2: yes
+  CHECK N2 excluded over the box := [[t]], [t,t]
+  CHECK N2 first excluded := [[t]]
+  CHECK N2 residual of [[t]] at SD2 := 0.0404401145
+  CHECK N2 residual of [t,t] at SD2 := 0.0202200573
+--- N3 CR3@16 claimed order 4: order 4
+  printed A: [['0.7886751345948129', '0'], ['-0.5773502691896258', '0.7886751345948129']]  b: ['0.5000000000000000', '0.5000000000000000']
+  box contains the exact table: True
+  exact table: conditions up to order 4 failing: ['[[[t]]]', '[[t],t]']
+    [[[t]]]: residual -1/24 + -1/36*sqrt3 = -0.089779189099
+    [[t],t]: residual 1/24 + 1/36*sqrt3 = 0.089779189099
+  box enclosure (nested natural): conditions excluded over the box: ['[[[t]]]', '[[t],t]']
+    first in tree order: [[[t]]]; its enclosure [-8.977e-2, -8.977e-2]
+  n (box entries) = 5, m (conditions involving a box entry) = 8: NO square system (n < m): Krawczyk route closed
+  CHECK N3 box contains CR3: yes
+  CHECK N3 excluded over the box := [[[t]]], [[t],t]
+  CHECK N3 first excluded := [[[t]]]
+  CHECK N3 residual of [[[t]]] at CR3 := -0.0897791891
+--- N4 CR3@16 claimed L-stable with order 3: order 3 with det(A - 1 b^T) = 0 in the system
+  printed A: [['0.7886751345948129', '0'], ['-0.5773502691896258', '0.7886751345948129']]  b: ['0.5000000000000000', '0.5000000000000000']
+  box contains the exact table: True
+  exact table: conditions up to order 3 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  det(A - 1 b^T) over the box: [-4.553e-1, -4.553e-1] (< 0)
+  n (box entries) = 5, m (conditions involving a box entry) = 5: square subsystem exists (n >= m)
+  the exact table: P = ['1.0000000000', '-0.5773502692', '-0.4553418013']  Q = ['1.0000000000', '-1.5773502692', '0.6220084679']
+    E(t) coefficients t^0..: ['0', '0', '1/12 + 1/18*sqrt3']
+    E(t) approx: ['0.000000000000', '0.000000000000', '0.179558378198']
+    dropped (y^j, j <= 3; t^i, i < 2) all exactly 0 here: True
+    kept E' coefficients (t^2..): ['0.179558378198']
+    Routh first column of Q(-z): ['0.6220084679', '1.5773502692', '1.0000000000']  all > 0: True
+    R(inf) = 1 + -1*sqrt3 = -0.732050807569
+  over the WHOLE printed box: E coefficient enclosures (t^0..): ['contains 0 [0, 0]', 'contains 0 [-1.027e-15, 1.027e-15]', '> 0 [1.795e-1, 1.795e-1]']
+    lead coefficient of E (t^2) over the box: > 0
+    kept E' coefficients over the box: ['> 0']
+    lead coefficient of Q (z^2) over the box: [6.220e-1, 6.220e-1] > 0
+    lead coefficient of P (z^2) over the box: [-4.553e-1, -4.553e-1] < 0
+    Routh first column of Q(-z) over the box: ['> 0', '> 0', '> 0']
+  CHECK N4 det(A - 1 b^T) excludes 0 over the box (the L system has no root in the box): yes
+  CHECK N4 z^2 coefficient of P over the box := < 0
+  CHECK N4 z^2 coefficient of Q over the box := > 0
+  CHECK N4 z^2 coefficient of P at CR3 := -0.4553418013
+  CHECK N4 z^2 coefficient of Q at CR3 := 0.6220084679
+  CHECK N4 R(inf) at CR3 := -0.7320508076
+  CHECK N4 Routh column of Q(-z) > 0 over the box: yes
+--- N5 G2@16 claimed L-stable, no order given
+  printed A: [['0.2500000000000000', '-0.0386751345948129'], ['0.5386751345948129', '0.2500000000000000']]  b: ['0.5000000000000000', '0.5000000000000000']
+  the exact table: P = ['1.0000000000', '0.5000000000', '0.0833333333']  Q = ['1.0000000000', '-0.5000000000', '0.0833333333']
+    E(t) coefficients t^0..: ['0', '0', '0']
+    E(t) approx: ['0.000000000000', '0.000000000000', '0.000000000000']
+    Routh first column of Q(-z): ['0.0833333333', '0.5000000000', '1.0000000000']  all > 0: True
+    R(inf) = 1 = 1.000000000000
+  over the WHOLE printed box: E coefficient enclosures (t^0..): ['contains 0 [0, 0]', 'contains 0 [-6.232e-16, 6.232e-16]', 'contains 0 [-2.693e-17, 2.693e-17]']
+    lead coefficient of E (t^2) over the box: contains 0
+    lead coefficient of Q (z^2) over the box: [8.333e-2, 8.333e-2] > 0
+    lead coefficient of P (z^2) over the box: [8.333e-2, 8.333e-2] > 0
+    Routh first column of Q(-z) over the box: ['> 0', '> 0', '> 0']
+  CHECK N5 box contains G2: yes
+  CHECK N5 z^2 coefficient of P over the box := > 0
+  CHECK N5 z^2 coefficient of Q over the box := > 0
+  CHECK N5 z^2 coefficients of P and Q at G2 := 1/12 and 1/12
+  CHECK N5 R(inf) at G2 := R(inf) = 1
+  CHECK N5 E identically 0 at G2: yes
+  CHECK N5 every E coefficient enclosure contains 0 over the box: yes
+  CHECK N5 Routh column of Q(-z) > 0 over the box: yes
+--- N6 CRm@16 claimed order 3 and A-stable with order 3: order 3
+  printed A: [['0.2113248654051871', '0'], ['0.5773502691896258', '0.2113248654051871']]  b: ['0.5000000000000000', '0.5000000000000000']
+  box contains the exact table: True
+  exact table: conditions up to order 3 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  n (box entries) = 5, m (conditions involving a box entry) = 4: square subsystem exists (n >= m)
+  witness search: none in 512 point(s) (bound 512 reached)
+  the exact table: P = ['1.0000000000', '0.5773502692', '0.1220084679']  Q = ['1.0000000000', '-0.4226497308', '0.0446581987']
+    E(t) coefficients t^0..: ['0', '0', '1/12 + -1/18*sqrt3']
+    E(t) approx: ['0.000000000000', '0.000000000000', '-0.012891711532']
+    dropped (y^j, j <= 3; t^i, i < 2) all exactly 0 here: True
+    kept E' coefficients (t^2..): ['-0.012891711532']
+    Routh first column of Q(-z): ['0.0446581987', '0.4226497308', '1.0000000000']  all > 0: True
+    R(inf) = 1 + 1*sqrt3 = 2.732050807569
+  over the WHOLE printed box: E coefficient enclosures (t^0..): ['contains 0 [0, 0]', 'contains 0 [-5.809e-16, 5.809e-16]', '< 0 [-1.289e-2, -1.289e-2]']
+    lead coefficient of E (t^2) over the box: < 0
+    kept E' coefficients over the box: ['< 0']
+    lead coefficient of Q (z^2) over the box: [4.465e-2, 4.465e-2] > 0
+    lead coefficient of P (z^2) over the box: [1.220e-1, 1.220e-1] > 0
+    Routh first column of Q(-z) over the box: ['> 0', '> 0', '> 0']
+  CHECK N6 box contains CRm: yes
+  CHECK N6 excluded over the box := none
+  CHECK N6 box entries and conditions := n = 5, m = 4
+  CHECK N6 witness search := no witness in 512 points (bound reached)
+  CHECK N6 t^2 (lead) coefficient of E at CRm := -0.0128917115
+  CHECK N6 lead coefficient of E over the box := < 0
+  CHECK N6 Routh column of Q(-z) > 0 over the box: yes
+  CHECK N6 R(inf) at CRm := 2.7320508076
+--- N7 refusals (structure of the inputs only; the refusal itself is the checker's)
+  CHECK N7a A[1][1] given as a binary float := float
+  CHECK N7b Shu-Osher row 1 lists a coefficient on its own stage (beta[1][1] != 0): yes
+  CHECK N7c stages of the implicit table := s = 5
+  CHECK N7c a nonzero entry on or above the diagonal (implicit): yes
+  N7d R2@16 claimed A-stable with no order given: no box-wide refutation available
+  the exact table: P = ['1.0000000000', '0.3333333333', '0.0000000000']  Q = ['1.0000000000', '-0.6666666667', '0.1666666667']
+    E(t) coefficients t^0..: ['0', '0', '1/36']
+    E(t) approx: ['0.000000000000', '0.000000000000', '0.027777777778']
+    Routh first column of Q(-z): ['0.1666666667', '0.6666666667', '1.0000000000']  all > 0: True
+    R(inf) = 0 (deg P < deg Q)
+  over the WHOLE printed box: E coefficient enclosures (t^0..): ['contains 0 [0, 0]', 'contains 0 [-4.500e-16, 6.499e-16]', '> 0 [2.777e-2, 2.777e-2]']
+    lead coefficient of E (t^2) over the box: > 0
+    lead coefficient of Q (z^2) over the box: [1.666e-1, 1.666e-1] > 0
+    lead coefficient of P (z^2) over the box: [-6.666e-17, 6.666e-17] contains 0
+    Routh first column of Q(-z) over the box: ['> 0', '> 0', '> 0']
+  CHECK N7d Routh column of Q(-z) > 0 over the box (no pole refutation): yes
+  CHECK N7d lead coefficient of E over the box (no axis refutation) := > 0
+
+================ MUTANTS
+--- M1 R2@16 with A[2][1] = 0.7500010000000000, claimed order 3: order 3
+  printed A: [['0.4166666666666667', '-0.0833333333333333'], ['0.7500010000000000', '0.2500000000000000']]  b: ['0.7500000000000000', '0.2500000000000000']
+  box contains the exact table: True
+  exact table: conditions up to order 3 failing: ['[t]', '[[t]]', '[t,t]']
+    [t]: residual 1/4000000 = 0.000000250000
+    [[t]]: residual 1/12000000 = 0.000000083333
+    [t,t]: residual 2000001/4000000000000 = 0.000000500000
+  box enclosure (nested natural): conditions excluded over the box: ['[t]', '[[t]]', '[t,t]']
+    first in tree order: [t]; its enclosure [2.499e-7, 2.500e-7]
+  n (box entries) = 6, m (conditions involving a box entry) = 4: square subsystem exists (n >= m)
+  CHECK M1 excluded over the box := [t], [[t]], [t,t]
+  CHECK M1 first excluded := [t]
+  CHECK M1 residual of [t] at the mutant := 1/4000000
+--- M2 R2@16 with A[2][1] = 0.75000000000000000001, claimed order 3: order 3
+  printed A: [['0.4166666666666667', '-0.0833333333333333'], ['0.75000000000000000001', '0.2500000000000000']]  b: ['0.7500000000000000', '0.2500000000000000']
+  box contains the exact table: True
+  exact table: conditions up to order 3 failing: ['[t]', '[[t]]', '[t,t]']
+    [t]: residual 1/400000000000000000000 = 0.000000000000
+    [[t]]: residual 1/1200000000000000000000 = 0.000000000000
+    [t,t]: residual 200000000000000000001/40000000000000000000000000000000000000000 = 0.000000000000
+  box enclosure (nested natural): conditions excluded over the box: none
+  n (box entries) = 6, m (conditions involving a box entry) = 4: square subsystem exists (n >= m)
+  witness search: none in 512 point(s) (bound 512 reached)
+  CHECK M2 excluded over the box := none
+  CHECK M2 exact R2 in the box: no
+  CHECK M2 box entries and conditions := n = 6, m = 4
+  CHECK M2 witness search := no witness in 512 points (bound reached)
+  jac_check.py: Jacobian of the 4 order-3 conditions at R2, columns ['A[1][1]', 'A[1][2]', 'A[2][1]', 'A[2][2]', 'b[1]', 'b[2]']
+    ['0', '0', '0', '0', '1', '1']
+    ['3/4', '3/4', '1/4', '1/4', '1/3', '1']
+    ['3/4', '5/4', '1/12', '1/4', '1/18', '1/2']
+    ['1/2', '1/2', '1/2', '1/2', '1/9', '1']
+  CHECK M2 Jacobian rank at R2 := rank 4
+  CHECK M2 Jacobian rank at R2 without the A[2][1] column := rank 4
+--- M2b: A[2][1] = 3/4 + 1e-20 rounded to 16 places prints as '0.7500000000000000'
+  CHECK M2b printed text identical to R2@16: yes
+
+================ CONTROLS
+--- C1 SD2@2 claimed order 2 (and A-, L-stable with order 2): order 2
+  printed A: [['0.29', '0'], ['0.71', '0.29']]  b: ['0.71', '0.29']
+  box contains the exact table: True
+  exact table: conditions up to order 2 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  n (box entries) = 5, m (conditions involving a box entry) = 2: square subsystem exists (n >= m)
+  witness search: FOUND after 109 point(s): {'A[1][1]': '7/24', 'A[2][1]': '5/7', 'A[2][2]': '2/7', 'b[1]': '12/17', 'b[2]': '5/17'}
+  witness search (+ det(A - 1 b^T) = 0): FOUND after 324 point(s): {'A[1][1]': '7/24', 'A[2][1]': '12/17', 'A[2][2]': '5/17', 'b[1]': '12/17', 'b[2]': '5/17'}
+  CHECK C1 box contains SD2: yes
+  CHECK C1 order-2 witness := {A[1][1]: 7/24, A[2][1]: 5/7, A[2][2]: 2/7, b[1]: 12/17, b[2]: 5/17}
+  CHECK C1 order-2 witness points := points_tried 109
+  CHECK C1 order-2 + R(inf) = 0 witness := {A[1][1]: 7/24, A[2][1]: 12/17, A[2][2]: 5/17, b[1]: 12/17, b[2]: 5/17}
+  CHECK C1 order-2 + R(inf) = 0 witness points := points_tried 324
+  at the order-2 witness: P = ['1.0000000000', '0.4226190476', '0.0059523810']  Q = ['1.0000000000', '-0.5773809524', '0.0833333333']
+    E(t) coefficients t^0..: ['0', '0', '65/9408']
+    E(t) approx: ['0.000000000000', '0.000000000000', '0.006909013605']
+    dropped (y^j, j <= 2; t^i, i < 2) all exactly 0 here: True
+    kept E' coefficients (t^2..): ['0.006909013605']
+    Routh first column of Q(-z): ['0.0833333333', '0.5773809524', '1.0000000000']  all > 0: True
+    R(inf) = 1/14 = 0.071428571429
+  over the WHOLE printed box: E coefficient enclosures (t^0..): ['contains 0 [0, 0]', 'contains 0 [-5.725e-2, 4.015e-2]', '> 0 [6.544e-3, 7.625e-3]']
+    lead coefficient of E (t^2) over the box: > 0
+    kept E' coefficients over the box: ['> 0']
+    lead coefficient of Q (z^2) over the box: [8.122e-2, 8.702e-2] > 0
+    lead coefficient of P (z^2) over the box: [-7.250e-3, 7.250e-3] contains 0
+    Routh first column of Q(-z) over the box: ['> 0', '> 0', '> 0']
+  CHECK C1 R(inf) at the order-2 witness := R(inf) = 1/14
+  CHECK C1 E at the order-2 witness := E = 65/9408 t^2
+  CHECK C1 Routh column at the order-2 witness := 1/12, 97/168, 1
+  CHECK C1 dropped E coefficients 0 at the order-2 witness: yes
+  CHECK C1 z^2 coefficient of P over the box (no box-wide L refutation) := contains 0
+  at the order-2 + R(inf) = 0 witness: P = ['1.0000000000', '0.4142156863', '0.0000000000']  Q = ['1.0000000000', '-0.5857843137', '0.0857843137']
+    E(t) coefficients t^0..: ['0', '0', '1225/166464']
+    E(t) approx: ['0.000000000000', '0.000000000000', '0.007358948481']
+    dropped (y^j, j <= 2; t^i, i < 2) all exactly 0 here: True
+    kept E' coefficients (t^2..): ['0.007358948481']
+    Routh first column of Q(-z): ['0.0857843137', '0.5857843137', '1.0000000000']  all > 0: True
+    R(inf) = 0 (deg P < deg Q)
+  over the WHOLE printed box: E coefficient enclosures (t^0..): ['contains 0 [0, 0]', 'contains 0 [-5.725e-2, 4.015e-2]', '> 0 [6.544e-3, 7.625e-3]']
+    lead coefficient of E (t^2) over the box: > 0
+    kept E' coefficients over the box: ['> 0']
+    lead coefficient of Q (z^2) over the box: [8.122e-2, 8.702e-2] > 0
+    lead coefficient of P (z^2) over the box: [-7.250e-3, 7.250e-3] contains 0
+    Routh first column of Q(-z) over the box: ['> 0', '> 0', '> 0']
+  CHECK C1 E at the L witness := E = 1225/166464 t^2
+  CHECK C1 R(inf) at the L witness is 0: yes
+  CHECK C1 Routh column > 0 at the L witness: yes
+--- C2 SD2@16, witness search off, claimed order 2: order 2
+  printed A: [['0.2928932188134525', '0'], ['0.7071067811865475', '0.2928932188134525']]  b: ['0.7071067811865475', '0.2928932188134525']
+  box contains the exact table: True
+  exact table: conditions up to order 2 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  n (box entries) = 5, m (conditions involving a box entry) = 2: square subsystem exists (n >= m)
+  CHECK C2 box entries and conditions := n = 5, m = 2
+--- C2 SD2@16, witness search off, L-stable with order 2: order 2 with det(A - 1 b^T) = 0 in the system
+  printed A: [['0.2928932188134525', '0'], ['0.7071067811865475', '0.2928932188134525']]  b: ['0.7071067811865475', '0.2928932188134525']
+  box contains the exact table: True
+  exact table: conditions up to order 2 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  det(A - 1 b^T) over the box: [-7.071e-17, 7.071e-17] (contains 0)
+  n (box entries) = 5, m (conditions involving a box entry) = 3: square subsystem exists (n >= m)
+  CHECK C2 box entries and conditions with the R(inf) row := n = 5, m = 3
+  the exact table: P = ['1.0000000000', '0.4142135624', '0.0000000000']  Q = ['1.0000000000', '-0.5857864376', '0.0857864376']
+    E(t) coefficients t^0..: ['0', '0', '17/4 + -3*sqrt2']
+    E(t) approx: ['0.000000000000', '0.000000000000', '0.007359312881']
+    dropped (y^j, j <= 2; t^i, i < 2) all exactly 0 here: True
+    kept E' coefficients (t^2..): ['0.007359312881']
+    Routh first column of Q(-z): ['0.0857864376', '0.5857864376', '1.0000000000']  all > 0: True
+    R(inf) = 0 (deg P < deg Q)
+  over the WHOLE printed box: E coefficient enclosures (t^0..): ['contains 0 [0, 0]', 'contains 0 [-4.138e-16, 5.518e-16]', '> 0 [7.359e-3, 7.359e-3]']
+    lead coefficient of E (t^2) over the box: > 0
+    kept E' coefficients over the box: ['> 0']
+    lead coefficient of Q (z^2) over the box: [8.578e-2, 8.578e-2] > 0
+    lead coefficient of P (z^2) over the box: [-7.071e-17, 7.071e-17] contains 0
+    Routh first column of Q(-z) over the box: ['> 0', '> 0', '> 0']
+  CHECK C2 kept E' coefficient (t^2) at SD2 := 0.0073593129
+  CHECK C2 kept E' coefficient over the box := > 0
+  CHECK C2 z^2 coefficient of Q at SD2 := 0.0857864376
+  CHECK C2 z^2 coefficient of Q over the box := > 0
+  CHECK C2 Routh column of Q(-z) > 0 over the box: yes
+  CHECK C2 det(A - 1 b^T) at SD2 is 0: yes
+--- C3 explicit regression: RK4, A exact, b printed to 15 places (tests/test_rk_box.py RK4_B15)
+--- C3 RK4_B15 order 4: order 4
+  printed A: [['0', '0', '0', '0'], ['1/2', '0', '0', '0'], ['0', '1/2', '0', '0'], ['0', '0', '1', '0']]  b: ['0.166666666666667', '0.333333333333333', '0.333333333333333', '0.166666666666667']
+  box contains the exact table: True
+  exact table: conditions up to order 4 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  n (box entries) = 4, m (conditions involving a box entry) = 8: NO square system (n < m): Krawczyk route closed
+  witness search: FOUND after 1 point(s): {'b[1]': '1/6', 'b[2]': '1/3', 'b[3]': '1/3', 'b[4]': '1/6'}
+  CHECK C3 order-4 witness := {b[1]: 1/6, b[2]: 1/3, b[3]: 1/3, b[4]: 1/6}
+  CHECK C3 order-4 witness points := points_tried 1
+--- C3 RK4_B15 order 5: order 5
+  printed A: [['0', '0', '0', '0'], ['1/2', '0', '0', '0'], ['0', '1/2', '0', '0'], ['0', '0', '1', '0']]  b: ['0.166666666666667', '0.333333333333333', '0.333333333333333', '0.166666666666667']
+  box contains the exact table: True
+  exact table: conditions up to order 5 failing: ['[[[[t]]]]', '[[[t,t]]]', '[[[t],t]]', '[[[t]],t]', '[[t,t,t]]', '[[t,t],t]', '[[t],[t]]', '[[t],t,t]', '[t,t,t,t]']
+    [[[[t]]]]: residual -1/120 = -0.008333333333
+    [[[t,t]]]: residual 1/240 = 0.004166666667
+    [[[t],t]]: residual -1/240 = -0.004166666667
+    [[[t]],t]: residual 1/120 = 0.008333333333
+    [[t,t,t]]: residual -1/120 = -0.008333333333
+    [[t,t],t]: residual -1/240 = -0.004166666667
+  box enclosure (nested natural): conditions excluded over the box: ['[[[[t]]]]', '[[[t,t]]]', '[[[t],t]]', '[[[t]],t]', '[[t,t,t]]', '[[t,t],t]', '[[t],[t]]', '[[t],t,t]', '[t,t,t,t]']
+    first in tree order: [[[[t]]]]; its enclosure [-8.333e-3, -8.333e-3]
+  n (box entries) = 4, m (conditions involving a box entry) = 16: NO square system (n < m): Krawczyk route closed
+  CHECK C3 order 5 first excluded := [[[[t]]]]
+  CHECK C3 residual of [[[[t]]]] at RK4 := -1/120
+--- C4 Heun3@3 (lower-triangle and b zeros printed 0.000) claimed order 3: order 3
+  printed A: [['0', '0', '0'], ['0.333', '0', '0'], ['0.000', '0.667', '0']]  b: ['0.250', '0.000', '0.750']
+  box contains the exact table: True
+  exact table: conditions up to order 3 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  n (box entries) = 6, m (conditions involving a box entry) = 4: square subsystem exists (n >= m)
+  CHECK C4 half-widths of A[3][1] and b[2] (box entries, not exact) := 1/2000 and 1/2000
+  CHECK C4 box entries := n = 6
+  witness search: FOUND after 1 point(s): {'A[2][1]': '1/3', 'A[3][1]': '0', 'A[3][2]': '2/3', 'b[1]': '1/4', 'b[2]': '0', 'b[3]': '3/4'}
+  CHECK C4 order-3 witness := {A[2][1]: 1/3, A[3][1]: 0, A[3][2]: 2/3, b[1]: 1/4, b[2]: 0, b[3]: 3/4}
+  CHECK C4 order-3 witness points := points_tried 1
+--- C4 Heun3@3 claimed order 4: order 4
+  printed A: [['0', '0', '0'], ['0.333', '0', '0'], ['0.000', '0.667', '0']]  b: ['0.250', '0.000', '0.750']
+  box contains the exact table: True
+  exact table: conditions up to order 4 failing: ['[[[t]]]', '[[t,t]]', '[[t],t]', '[t,t,t]']
+    [[[t]]]: residual -1/24 = -0.041666666667
+    [[t,t]]: residual -1/36 = -0.027777777778
+    [[t],t]: residual -1/72 = -0.013888888889
+    [t,t,t]: residual -1/36 = -0.027777777778
+  box enclosure (nested natural): conditions excluded over the box: ['[[[t]]]', '[[t,t]]', '[[t],t]', '[t,t,t]']
+    first in tree order: [[[t]]]; its enclosure [-4.166e-2, -4.166e-2]
+  n (box entries) = 6, m (conditions involving a box entry) = 7: NO square system (n < m): Krawczyk route closed
+  CHECK C4 order 4 first excluded := [[[t]]]
+--- C5 IM@16, witness search off, claimed order 2 and A-stable with order 2: order 2
+  printed A: [['0.5000000000000000']]  b: ['1.0000000000000000']
+  box contains the exact table: True
+  exact table: conditions up to order 2 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  n (box entries) = 2, m (conditions involving a box entry) = 2: square subsystem exists (n >= m)
+  CHECK C5 box contains IM: yes
+  CHECK C5 box entries and conditions := n = 2, m = 2
+  the exact table: P = ['1.0000000000', '0.5000000000']  Q = ['1.0000000000', '-0.5000000000']
+    E(t) coefficients t^0..: ['0', '0']
+    E(t) approx: ['0.000000000000', '0.000000000000']
+    dropped (y^j, j <= 2; t^i, i < 2) all exactly 0 here: True
+    kept E' coefficients (t^2..): NONE: k = 2 > s = 1 (p >= 2s); at an order-p table E == 0 by the lemma
+    Routh first column of Q(-z): ['0.5000000000', '1.0000000000']  all > 0: True
+    R(inf) = -1 = -1.000000000000
+  over the WHOLE printed box: E coefficient enclosures (t^0..): ['contains 0 [0, 0]', 'contains 0 [-1.500e-16, 1.499e-16]']
+    lead coefficient of E (t^1) over the box: contains 0
+    kept E' coefficients over the box: none
+    lead coefficient of Q (z^1) over the box: [-5.000e-1, -4.999e-1] < 0
+    lead coefficient of P (z^1) over the box: [4.999e-1, 5.000e-1] > 0
+    Routh first column of Q(-z) over the box: ['> 0', '> 0']
+  CHECK C5 E identically 0 at IM: yes
+  CHECK C5 nothing of E kept := k = 2 > s = 1
+  CHECK C5 Routh column of Q(-z) > 0 over the box: yes
+
+================ POSITIVES
+--- P1 R2@10 claimed order 3, A-stable and L-stable with order 3: order 3
+  printed A: [['0.4166666667', '-0.0833333333'], ['0.7500000000', '0.2500000000']]  b: ['0.7500000000', '0.2500000000']
+  box contains the exact table: True
+  exact table: conditions up to order 3 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  n (box entries) = 6, m (conditions involving a box entry) = 4: square subsystem exists (n >= m)
+  witness search: FOUND after 1 point(s): {'A[1][1]': '5/12', 'A[1][2]': '-1/12', 'A[2][1]': '3/4', 'A[2][2]': '1/4', 'b[1]': '3/4', 'b[2]': '1/4'}
+  witness search (+ det(A - 1 b^T) = 0): FOUND after 1 point(s): {'A[1][1]': '5/12', 'A[1][2]': '-1/12', 'A[2][1]': '3/4', 'A[2][2]': '1/4', 'b[1]': '3/4', 'b[2]': '1/4'}
+  the exact table: P = ['1.0000000000', '0.3333333333', '0.0000000000']  Q = ['1.0000000000', '-0.6666666667', '0.1666666667']
+    E(t) coefficients t^0..: ['0', '0', '1/36']
+    E(t) approx: ['0.000000000000', '0.000000000000', '0.027777777778']
+    dropped (y^j, j <= 3; t^i, i < 2) all exactly 0 here: True
+    kept E' coefficients (t^2..): ['0.027777777778']
+    Routh first column of Q(-z): ['0.1666666667', '0.6666666667', '1.0000000000']  all > 0: True
+    R(inf) = 0 (deg P < deg Q)
+  over the WHOLE printed box: E coefficient enclosures (t^0..): ['contains 0 [0, 0]', 'contains 0 [-4.500e-10, 6.499e-10]', '> 0 [2.777e-2, 2.777e-2]']
+    lead coefficient of E (t^2) over the box: > 0
+    kept E' coefficients over the box: ['> 0']
+    lead coefficient of Q (z^2) over the box: [1.666e-1, 1.666e-1] > 0
+    lead coefficient of P (z^2) over the box: [-6.666e-11, 6.666e-11] contains 0
+    Routh first column of Q(-z) over the box: ['> 0', '> 0', '> 0']
+  CHECK P1 box contains R2: yes
+  CHECK P1 order-3 witness := {A[1][1]: 5/12, A[1][2]: -1/12, A[2][1]: 3/4, A[2][2]: 1/4, b[1]: 3/4, b[2]: 1/4}
+  CHECK P1 order-3 witness points := points_tried 1
+  CHECK P1 order-3 + R(inf) = 0 witness is the same: yes
+  CHECK P1 order-3 + R(inf) = 0 witness points := points_tried 1
+  CHECK P1 Routh column at R2 := 1/6, 2/3, 1
+  CHECK P1 E at R2 := E = 1/36 t^2
+  CHECK P1 R(inf) at R2 is 0: yes
+--- P2 R2@16 claimed order 3, A-stable and L-stable with order 3: order 3
+  printed A: [['0.4166666666666667', '-0.0833333333333333'], ['0.7500000000000000', '0.2500000000000000']]  b: ['0.7500000000000000', '0.2500000000000000']
+  box contains the exact table: True
+  exact table: conditions up to order 3 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  n (box entries) = 6, m (conditions involving a box entry) = 4: square subsystem exists (n >= m)
+  witness search: FOUND after 1 point(s): {'A[1][1]': '5/12', 'A[1][2]': '-1/12', 'A[2][1]': '3/4', 'A[2][2]': '1/4', 'b[1]': '3/4', 'b[2]': '1/4'}
+  witness search (+ det(A - 1 b^T) = 0): FOUND after 1 point(s): {'A[1][1]': '5/12', 'A[1][2]': '-1/12', 'A[2][1]': '3/4', 'A[2][2]': '1/4', 'b[1]': '3/4', 'b[2]': '1/4'}
+  the exact table: P = ['1.0000000000', '0.3333333333', '0.0000000000']  Q = ['1.0000000000', '-0.6666666667', '0.1666666667']
+    E(t) coefficients t^0..: ['0', '0', '1/36']
+    E(t) approx: ['0.000000000000', '0.000000000000', '0.027777777778']
+    dropped (y^j, j <= 3; t^i, i < 2) all exactly 0 here: True
+    kept E' coefficients (t^2..): ['0.027777777778']
+    Routh first column of Q(-z): ['0.1666666667', '0.6666666667', '1.0000000000']  all > 0: True
+    R(inf) = 0 (deg P < deg Q)
+  over the WHOLE printed box: E coefficient enclosures (t^0..): ['contains 0 [0, 0]', 'contains 0 [-4.500e-16, 6.499e-16]', '> 0 [2.777e-2, 2.777e-2]']
+    lead coefficient of E (t^2) over the box: > 0
+    kept E' coefficients over the box: ['> 0']
+    lead coefficient of Q (z^2) over the box: [1.666e-1, 1.666e-1] > 0
+    lead coefficient of P (z^2) over the box: [-6.666e-17, 6.666e-17] contains 0
+    Routh first column of Q(-z) over the box: ['> 0', '> 0', '> 0']
+  CHECK P2 box contains R2: yes
+  CHECK P2 order-3 witness := {A[1][1]: 5/12, A[1][2]: -1/12, A[2][1]: 3/4, A[2][2]: 1/4, b[1]: 3/4, b[2]: 1/4}
+  CHECK P2 order-3 witness points := points_tried 1
+  CHECK P2 order-3 + R(inf) = 0 witness is the same: yes
+  CHECK P2 order-3 + R(inf) = 0 witness points := points_tried 1
+  CHECK P2 Routh column at R2 := 1/6, 2/3, 1
+  CHECK P2 E at R2 := E = 1/36 t^2
+  CHECK P2 R(inf) at R2 is 0: yes
+--- P3 SD2@16 claimed order 2, A-stable and L-stable with order 2: order 2
+  printed A: [['0.2928932188134525', '0'], ['0.7071067811865475', '0.2928932188134525']]  b: ['0.7071067811865475', '0.2928932188134525']
+  box contains the exact table: True
+  exact table: conditions up to order 2 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  n (box entries) = 5, m (conditions involving a box entry) = 2: square subsystem exists (n >= m)
+  witness search: FOUND after 6 point(s): {'A[1][1]': '54608393/186444716', 'A[2][1]': '93222358/131836323', 'A[2][2]': '38613965/131836323', 'b[1]': '93222358/131836323', 'b[2]': '38613965/131836323'}
+  witness search (+ det(A - 1 b^T) = 0): FOUND after 6 point(s): {'A[1][1]': '54608393/186444716', 'A[2][1]': '93222358/131836323', 'A[2][2]': '38613965/131836323', 'b[1]': '93222358/131836323', 'b[2]': '38613965/131836323'}
+  CHECK P3 order-2 witness := {A[1][1]: 54608393/186444716, A[2][1]: 93222358/131836323, A[2][2]: 38613965/131836323, b[1]: 93222358/131836323, b[2]: 38613965/131836323}
+  CHECK P3 order-2 witness points := points_tried 6
+  CHECK P3 order-2 + R(inf) = 0 witness is the same: yes
+  CHECK P3 order-2 + R(inf) = 0 witness points := points_tried 6
+  at the witness: P = ['1.0000000000', '0.4142135624', '0.0000000000']  Q = ['1.0000000000', '-0.5857864376', '0.0857864376']
+    E(t) coefficients t^0..: ['0', '0', '4446390382511295358038307980025/604185533973300936360036878455824']
+    E(t) approx: ['0.000000000000', '0.000000000000', '0.007359312881']
+    dropped (y^j, j <= 2; t^i, i < 2) all exactly 0 here: True
+    kept E' coefficients (t^2..): ['0.007359312881']
+    Routh first column of Q(-z): ['0.0857864376', '0.5857864376', '1.0000000000']  all > 0: True
+    R(inf) = 0 (deg P < deg Q)
+  over the WHOLE printed box: E coefficient enclosures (t^0..): ['contains 0 [0, 0]', 'contains 0 [-4.138e-16, 5.518e-16]', '> 0 [7.359e-3, 7.359e-3]']
+    lead coefficient of E (t^2) over the box: > 0
+    kept E' coefficients over the box: ['> 0']
+    lead coefficient of Q (z^2) over the box: [8.578e-2, 8.578e-2] > 0
+    lead coefficient of P (z^2) over the box: [-7.071e-17, 7.071e-17] contains 0
+    Routh first column of Q(-z) over the box: ['> 0', '> 0', '> 0']
+  CHECK P3 E at the witness := E = 4446390382511295358038307980025/604185533973300936360036878455824 t^2
+  CHECK P3 Routh column > 0 at the witness: yes
+  CHECK P3 R(inf) at the witness is 0: yes
+  CHECK P3 det A != 0 at the witness: yes
+--- P4 G2@16 claimed order 4: order 4
+  printed A: [['0.2500000000000000', '-0.0386751345948129'], ['0.5386751345948129', '0.2500000000000000']]  b: ['0.5000000000000000', '0.5000000000000000']
+  box contains the exact table: True
+  exact table: conditions up to order 4 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  n (box entries) = 6, m (conditions involving a box entry) = 8: NO square system (n < m): Krawczyk route closed
+  witness search: none in 512 point(s) (bound 512 reached)
+  CHECK P4 order 4: box entries and conditions := n = 6, m = 8
+  CHECK P4 order 4: witness search := no witness in 512 points (bound reached)
+--- P4 G2@16 claimed order 3: order 3
+  printed A: [['0.2500000000000000', '-0.0386751345948129'], ['0.5386751345948129', '0.2500000000000000']]  b: ['0.5000000000000000', '0.5000000000000000']
+  box contains the exact table: True
+  exact table: conditions up to order 3 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  n (box entries) = 6, m (conditions involving a box entry) = 4: square subsystem exists (n >= m)
+  witness search: none in 512 point(s) (bound 512 reached)
+  CHECK P4 order 3: box entries and conditions := n = 6, m = 4
+  CHECK P4 order 3: witness search := no witness in 512 points (bound reached)
+  the exact table: P = ['1.0000000000', '0.5000000000', '0.0833333333']  Q = ['1.0000000000', '-0.5000000000', '0.0833333333']
+    E(t) coefficients t^0..: ['0', '0', '0']
+    E(t) approx: ['0.000000000000', '0.000000000000', '0.000000000000']
+    dropped (y^j, j <= 4; t^i, i < 3) all exactly 0 here: True
+    kept E' coefficients (t^3..): NONE: k = 3 > s = 2 (p >= 2s); at an order-p table E == 0 by the lemma
+    Routh first column of Q(-z): ['0.0833333333', '0.5000000000', '1.0000000000']  all > 0: True
+    R(inf) = 1 = 1.000000000000
+  over the WHOLE printed box: E coefficient enclosures (t^0..): ['contains 0 [0, 0]', 'contains 0 [-6.232e-16, 6.232e-16]', 'contains 0 [-2.693e-17, 2.693e-17]']
+    lead coefficient of E (t^2) over the box: contains 0
+    kept E' coefficients over the box: none
+    lead coefficient of Q (z^2) over the box: [8.333e-2, 8.333e-2] > 0
+    lead coefficient of P (z^2) over the box: [8.333e-2, 8.333e-2] > 0
+    Routh first column of Q(-z) over the box: ['> 0', '> 0', '> 0']
+  CHECK P4 A-stable with order 4: lead coefficient of E over the box (no axis refutation) := contains 0
+  CHECK P4 A-stable with order 4: Routh column > 0 over the box (no pole refutation): yes
+--- P5 CR3@16 claimed order 3 and A-stable with order 3: order 3
+  printed A: [['0.7886751345948129', '0'], ['-0.5773502691896258', '0.7886751345948129']]  b: ['0.5000000000000000', '0.5000000000000000']
+  box contains the exact table: True
+  exact table: conditions up to order 3 failing: none
+  box enclosure (nested natural): conditions excluded over the box: none
+  n (box entries) = 5, m (conditions involving a box entry) = 4: square subsystem exists (n >= m)
+  witness search: none in 512 point(s) (bound 512 reached)
+  the exact table: P = ['1.0000000000', '-0.5773502692', '-0.4553418013']  Q = ['1.0000000000', '-1.5773502692', '0.6220084679']
+    E(t) coefficients t^0..: ['0', '0', '1/12 + 1/18*sqrt3']
+    E(t) approx: ['0.000000000000', '0.000000000000', '0.179558378198']
+    dropped (y^j, j <= 3; t^i, i < 2) all exactly 0 here: True
+    kept E' coefficients (t^2..): ['0.179558378198']
+    Routh first column of Q(-z): ['0.6220084679', '1.5773502692', '1.0000000000']  all > 0: True
+    R(inf) = 1 + -1*sqrt3 = -0.732050807569
+  over the WHOLE printed box: E coefficient enclosures (t^0..): ['contains 0 [0, 0]', 'contains 0 [-1.027e-15, 1.027e-15]', '> 0 [1.795e-1, 1.795e-1]']
+    lead coefficient of E (t^2) over the box: > 0
+    kept E' coefficients over the box: ['> 0']
+    lead coefficient of Q (z^2) over the box: [6.220e-1, 6.220e-1] > 0
+    lead coefficient of P (z^2) over the box: [-4.553e-1, -4.553e-1] < 0
+    Routh first column of Q(-z) over the box: ['> 0', '> 0', '> 0']
+  CHECK P5 box entries and conditions := n = 5, m = 4
+  CHECK P5 witness search := no witness in 512 points (bound reached)
+  CHECK P5 kept E' coefficient (t^2) at CR3 := 0.1795583782
+  CHECK P5 kept E' coefficient over the box := > 0
+  CHECK P5 dropped E coefficients 0 at CR3: yes
+  CHECK P5 Routh column of Q(-z) > 0 over the box: yes
+
+checks: 123, mismatches: 0

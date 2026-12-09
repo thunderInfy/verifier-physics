@@ -121,7 +121,8 @@ Each is refused with a reason code (decision 6).
 
 ## Stage 2: E low-coefficient lemma (tests)
 
-2026-12-09. Status: tested on the stage-1 positives and one generic 2-stage case; not a proof for general s.
+2026-12-09. Status: tested on the stage-1 positives and one generic 2-stage case; proved for every s in the section
+"Stage 2: E low-coefficient lemma (proof)" below (these tests stay as regression).
 
 - STATEMENT. Let (A, b) be an exact table of order p, P = det(I - zA + z 1 b^T), Q = det(I - zA) and
   E(y) = |Q(iy)|^2 - |P(iy)|^2. Then the coefficients of y^j in E are 0 for every j <= p. Our derivation:
@@ -143,3 +144,28 @@ Each is refused with a reason code (decision 6).
   holds on the whole 2-stage order-p variety.
 - NOT COVERED. s >= 3 symbolically; the y^4 coefficient of the 2-stage order-4 case; any proof for general s. The
   derivation above is the argument we rely on, and these tests check it on the cases listed and nowhere else.
+
+## Stage 2: E low-coefficient lemma (proof)
+
+2026-12-09. Status: proved (elementary), any number of stages s. A textbook statement is expected in Hairer-Wanner,
+Solving ODEs II, ch. IV.3; that locator is unconfirmed (not checked against the book).
+
+- CLAIM. (A, b) exact, real, of order p (every tree condition up to order p holds); P = det(I - zA + z 1 b^T),
+  Q = det(I - zA), E(y) = |Q(iy)|^2 - |P(iy)|^2. Then the coefficients of y^0..y^p in E are 0.
+- PROOF. (1) P and Q have real coefficients, so for real y the conjugate of Q(iy) is Q(-iy), and likewise for P:
+  E(y) = Q(iy) Q(-iy) - P(iy) P(-iy). (2) Q(0) = 1, so Q is a unit in the formal power series ring Q[[z]] (and
+  R = P/Q is analytic at 0): R(z) = P(z)/Q(z) is a legitimate formal series, and E = Q(iy) Q(-iy) (1 - R(iy) R(-iy))
+  holds as an identity of formal series in y. (3) R(z) = 1 + z b^T (I - zA)^-1 1 = 1 + sum_{k>=0} (b^T A^k 1) z^(k+1),
+  and b^T A^k 1 is the left side of the condition of the tall tree with k + 1 vertices (b^T 1 for k = 0, the tree t;
+  b^T A^(k-1) c with c = A1 for k >= 1), whose gamma is (k + 1)!. Order p includes these conditions for k + 1 <= p, so R(z) = e^z + O(z^(p+1)). Only the tall trees are
+  used, so this holds even when the stage order is lower than p. (4) R has real coefficients, so
+  R(z) R(-z) = (e^z + O(z^(p+1))) (e^(-z) + O(z^(p+1))) = 1 + O(z^(p+1)); at z = iy, 1 - R(iy) R(-iy) = O(y^(p+1)).
+  (5) Q(iy) Q(-iy) is a polynomial, so E = O(y^(p+1)) as a formal series; E is a polynomial, so its coefficients of
+  y^0..y^p are 0. (E is even in y, so in t = y^2 every t^i with 2i <= p has coefficient 0.)
+- SCOPE. The lemma is about x* only (order p exactly there); at other points of X the dropped coefficients are not 0,
+  and we never enclose E over X: E'(x*) lies in the enclosure of E' over X x {fixed}.
+- CONSEQUENCE FOR p >= 2s. deg_t E <= s <= p/2, so every coefficient is dropped and E == 0 at x*: a proved pass of
+  the axis condition there (decision Q2 of the implicit-Krawczyk prereg entry,
+  benchmark/prereg/20261209T112416Z-prereg-ikraw-ladder.md); the pole test is still required.
+- TESTS. tests/test_irk_e_vanishing.py (section above) stays as regression; it checks instances of this statement
+  with physverify/irk.py and is not the proof.
