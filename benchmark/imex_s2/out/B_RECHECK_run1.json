@@ -1,0 +1,109 @@
+{
+ "what": "independent re-check of the reading (b) verdicts of IMEX stage 2 run 1",
+ "scope": "conditional check only: IF each literal equals the claimed algebraic number, THEN the pair has (or lacks) order p; the identification (the claimed polynomial is the unique admissible one within H_max) is NOT re-checked",
+ "run": "benchmark/imex_s2/out/run_1.json",
+ "run_sha256": "546a6da43a7681e9868683c537b3ffe818fa34b019c9ded2ee29fb85a3eadffd",
+ "inputs": "benchmark/imex_s2/out/INPUTS.json",
+ "inputs_sha256": "57964f690a16f4bc46073eae547babbbfc0f3805552b1eb77bc05361d018101a",
+ "main_sha": "639899c37931cce0ae6716080b1c77064a262ed7",
+ "head_sha": "9ad4a54ca52dbc9cbbbb278000559bc4d4b50b23",
+ "modules_sha256": {
+  "physverify/identify_recheck.py": "e6554815077876062eb6c699211901bcaab7eb686359e074a1f537f070d393ac",
+  "physverify/identify.py": "da282ea14383b6fba816ccac1aa4871fb0e89cf50e0e219e82fc3addac7cea6e"
+ },
+ "keys": [
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#16",
+   "scheme": "ARS343",
+   "p": 3,
+   "b_verdict": "UNKNOWN",
+   "status": "NOT RECHECKED",
+   "reason": "verdict 'UNKNOWN': nothing conditional to re-check",
+   "checked": [],
+   "seconds": 0.0
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#21",
+   "scheme": "DBM453",
+   "p": 3,
+   "b_verdict": "UNKNOWN",
+   "status": "NOT RECHECKED",
+   "reason": "verdict 'UNKNOWN': nothing conditional to re-check",
+   "checked": [],
+   "seconds": 0.0
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#41",
+   "scheme": "SSP433",
+   "p": 3,
+   "b_verdict": "VERIFIED",
+   "status": "RECHECKED",
+   "reason": null,
+   "checked": [
+    "entries read: 3 literal variable(s), the certificate's assumed list",
+    "α = 0.24169426078821: [2, -9, 3] irreducible, one root in the printed box, in the claimed interval, root index 1",
+    "β = 0.06042356519705: [1, -18, 24] irreducible, one root in the printed box, in the claimed interval, root index 1",
+    "η = 0.12915286960590: [-7, 48, 48] irreducible, one root in the printed box, in the claimed interval, root index 2",
+    "field: Q(sqrt 57); literals as a + b sqrt 57: α = ['3/2', '-1/6'], β = ['3/8', '-1/24'], η = ['-1/2', '1/12']",
+    "certificate field: generator α, 2 member(s) agree",
+    "embedded imex_order tables equal the entries evaluated here",
+    "20 coloured-tree conditions of order <= 3: all exactly 0"
+   ],
+   "seconds": 0.0109
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#53",
+   "scheme": "ARS343",
+   "p": 3,
+   "b_verdict": "UNKNOWN",
+   "status": "NOT RECHECKED",
+   "reason": "verdict 'UNKNOWN': nothing conditional to re-check",
+   "checked": [],
+   "seconds": 0.0
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#69",
+   "scheme": "DBM453",
+   "p": 3,
+   "b_verdict": "UNKNOWN",
+   "status": "NOT RECHECKED",
+   "reason": "verdict 'UNKNOWN': nothing conditional to re-check",
+   "checked": [],
+   "seconds": 0.0
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#77",
+   "scheme": "SSP433",
+   "p": 3,
+   "b_verdict": "VERIFIED",
+   "status": "RECHECKED",
+   "reason": null,
+   "checked": [
+    "entries read: 3 literal variable(s), the certificate's assumed list",
+    "α = 0.24169426078821: [2, -9, 3] irreducible, one root in the printed box, in the claimed interval, root index 1",
+    "β = 0.06042356519705: [1, -18, 24] irreducible, one root in the printed box, in the claimed interval, root index 1",
+    "η = 0.12915286960590: [-7, 48, 48] irreducible, one root in the printed box, in the claimed interval, root index 2",
+    "field: Q(sqrt 57); literals as a + b sqrt 57: α = ['3/2', '-1/6'], β = ['3/8', '-1/24'], η = ['-1/2', '1/12']",
+    "certificate field: generator α, 2 member(s) agree",
+    "embedded imex_order tables equal the entries evaluated here",
+    "20 coloured-tree conditions of order <= 3: all exactly 0"
+   ],
+   "seconds": 0.0094
+  }
+ ],
+ "counts": {
+  "RECHECKED": 2,
+  "FAILED": 0,
+  "NOT RECHECKED": 4
+ },
+ "stage1_kat": {
+  "source": "benchmark/imex_s2/out/B_PRERUN.json",
+  "literal": "0.4358665215084590",
+  "polynomial": "6x^3 - 18x^2 + 9x - 1",
+  "root_index": 2,
+  "pair_verdict": null,
+  "status": "literal step passes",
+  "reason": null
+ },
+ "seconds": 0.041
+}
