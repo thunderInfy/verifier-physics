@@ -1,8 +1,8 @@
 # anuga COMPUTED-TRANSCRIBED groundwork (round 7)
 
-Status, 2026-12-09: **groundwork, then phase A (transcriptions, mutation control, coverage, probed inputs; see
+Status, 2026-12-09: **step 4 graded #3/#11 (order 2) and #4/#12 (order 3) COMPUTED-TRANSCRIBED (see "Step 4" at the end).** Before that: groundwork, then phase A (transcriptions, mutation control, coverage, probed inputs; see
 "Phase A" below), then phase B (see "Phase B" at the end): no claim graded; the exact-type run stops at `_update`'s
-`x == 0` and needs a ruling.** The groundwork sections below describe the state before phase A. PREREG_R7.md (entry
+`x == 0` and needed the branch-rule entry. The groundwork sections below describe the state before phase A. PREREG_R7.md (entry
 "2026-12-08 Round 7: two evidence grades for compiled code", item 3) puts the anuga generic RK2/RK3 claims
 (anuga_core #3, #11, #4, #12) after G1 in our review order. So this directory holds only the parts whose result
 cannot depend on any claim's outcome: the provenance check, the helper list and coverage tooling, and the
@@ -23,6 +23,9 @@ mutation-control harness. Basis for the route: `../SCOPE_COMPILED_R7.md` section
 | phase A tests | `tests/test_anuga_ct_r7_phase_a.py` | all |
 | phase B: equivalence, shadow trace, replay, exact types, grades | `phase_b_r7.py` -> `REPORT_ANUGA_CT_R7.{md,json}` | 1(i), 1(iv), 1(v); rulings entry |
 | phase B tests | `tests/test_anuga_ct_r7_phase_b.py` | all |
+| step 4: valued forms, branch rules | `valued_forms_r7.py` (used by `phase_b_r7.py` kind `valued`) | branch-rule entry 1-4 |
+| step 4: negative controls | `controls_r7.py` -> `CONTROLS_R7.{md,json}` | branch-rule entry 5 |
+| step 4 tests | `tests/test_anuga_ct_r7_step4.py` | all |
 
 Each generator has `--check` (the MD is the render of the committed JSON; with the scratch inputs given, a fresh
 build equals the JSON). CI has no scratch area, so there only the render/trace-consistency checks run.
@@ -226,3 +229,48 @@ uv run -q --no-project --python venv/bin/python python -I phase_b_r7.py run --de
 ```
 
 Wall time: the whole `run` ~9.5 s (equivalence 0.1 s; each shadow ~1.7 s; replay < 0.01 s; each exact run ~1.5 s).
+
+## Step 4 (2026-12-09): branch rules on valued forms, controls, grades (`REPORT_ANUGA_CT_R7.md`, `CONTROLS_R7.md`)
+
+Order (each its own commit): the branch-rule entry was appended to PREREG_R7.md ("R7 anuga: branch-rule entry ...");
+then `valued_forms_r7.py` and `controls_r7.py` with tests; then CONTROLS_R7 (run before any claim run); then the
+extended `phase_b_r7.py`, the commit the step 4 runs are made from; then the report. A dev run in scratch was made
+before the committed run (as in phase B); it gave the same grades.
+
+- **Valued forms** (`valued_forms_r7.py`, entry items 1-4). `ValuedForm` subclasses `physverify.stepmap.forms.
+  LinearForm` (unchanged) and carries the exact value at the probed inputs; values never decide anything except a
+  kind b comparison. Comparisons in a transcription are routed through hooks by an AST rewrite of its text (the text
+  is phase A's; a test checks the rewritten `_update` equals the original bit for bit on every phase A helper set).
+  Kind a (all operands structurally constant: a number or a basis-free form) is decided from the operands; kind b by
+  the exact values, logged. At a kind b inside `A if C else B` both arms are evaluated (pure arms only) and compared
+  as forms; an `if` statement on a kind b fails closed. `0 / form` (structural 0) is 0; a value-zero numerator over a
+  form stays nonlinear. Lockstep: every form is re-evaluated from its coefficients and the basis values.
+- **Controls** (`controls_r7.py` -> `CONTROLS_R7`, item 5): (i) arms differ -> NO GRADE; with the arm rule off it is
+  graded (b = 2), so the control tests something. (ii) value-zero numerator `(y0 - y1) / y_k` at y0 = y1 -> NO GRADE
+  (REJECTED nonlinear); with the structural-zero rule off, 6 silent zeros and an Euler table is graded. Two positive
+  toys (the 631 shape, the 637-641 shape) are graded as Euler.
+- **Claims.** The shipped Generic_Domain rk2/rk3 orchestration, the three C entries replaced by the instrumented
+  transcriptions, the state in valued forms, numpy's `/ 3.0` (generic_domain.py:2415) on the exact objects; reused
+  `collect` + `analyse` + `attach_verdicts` at its three (t, h) pairs, values from PHASE_A_R7's y0, lam, mu; and once
+  at PHASE_A_R7's own point (t = 0, h = 1/8). Only two comparison sites run: 631 `x == 0` (kind b: 48 for rk2, 72
+  for rk3, both arms `0` every time) and 638 `denominator <= 0` (kind a, denominator the constant 1, always false).
+  rk2: A = [[0,0],[1,0]], b = (1/2,1/2), c = (0,1); rk3: A = [[0,0,0],[1,0,0],[1/4,1/4,0]], b = (1/6,1/6,2/3),
+  c = (0,1,1/2). rk_round2 certifies order 2 (rk2) and 3 (rk3), autonomous and non-autonomous, and not the next
+  order. At t = 0 the carried values equal the Fraction run and the 631 branches equal the doubles run.
+- **Grades:** #3, #11 COMPUTED-TRANSCRIBED, claimed order 2 holds; #4, #12 COMPUTED-TRANSCRIBED, claimed order 3
+  holds; with the trusted step, the item 4 limit, the EQUIVALENT-AT-INTERFACE clause and, for #3/#4, the DE1/DE2 NOT
+  REACHED clause on the row. rk3's b entries carry floating-point metadata from the double `3.0` (radius about 2e-17
+  each); the y-coefficients are exact and the table kind is COMPUTED.
+- **Limits:** the bitwise check and replay are inductive at the probed inputs, not a proof of the transcription; the
+  .so files are mapped to sources, not rebuilt; the table holds for the executed path, and the path question at 631
+  is settled only because both arms gave the same form everywhere (item 3).
+
+Reproduce (scratch: `/tmp/w0708/r7_anuga/step4/`):
+
+```
+uv run python controls_r7.py run            # and --check
+uv run -q --no-project --python venv/bin/python python -I phase_b_r7.py run --scratch step4/run   # from the clean run commit
+uv run python phase_b_r7.py --check [--venv-python venv/bin/python --scratch DIR]
+```
+
+Wall times: controls ~0.2 s; the whole `phase_b_r7.py run` ~12.4 s (each valued run ~1.6 s).
