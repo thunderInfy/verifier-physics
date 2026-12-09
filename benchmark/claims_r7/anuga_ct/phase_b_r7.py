@@ -49,6 +49,7 @@ import os
 import subprocess
 import sys
 import time
+from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -956,6 +957,32 @@ def VALUED_SITES_TEXT(va: dict) -> str:  # noqa: N802 - a text builder used like
             f"identical: {s['all_b_arms_identical']}; structural-zero divisions {len(s['divisions'])}")
 
 
+def _flat(x) -> list[str]:
+    return [y for z in x for y in _flat(z)] if isinstance(x, list) else [x]
+
+
+def radius_note(method: str, a: dict, order: int) -> str:
+    """The radius clause of a graded row, read from the valued run's analyse record (radius strings: '0' exact,
+    a rational bound gamma_n S otherwise, recognise._radius). rk3's b is divided by the double 3.0 at
+    generic_domain.py:2415: 3.0 enters exact (forms.float_meta, dyadic), and the quotient form / 3.0 is counted as one
+    rounding because a double took part and the exact quotient is not a double (forms.meta_div, forms.py:136)."""
+    rad = a["radius"]
+    y_exact = all(r["kind"] == "EXACT" for r in a["y_rule"])
+    nz = {k: [Fraction(v) for v in _flat(rad[k]) if v != "0"] for k in ("A", "b", "c")}
+    if y_exact and not any(nz.values()):
+        return f"the {method} table is exact (all radii 0: A, b, c and the y-coefficients)"
+    if y_exact and nz["b"] and not nz["A"] and not nz["c"] and method == "rk3":
+        mx = max(nz["b"])
+        return (f"b carries a radius of at most {mx} (about {float(mx):.3g}) from the double constant 3.0 at "
+                f"generic_domain.py:2415 (the exact-type run counts one rounding for the division of a form by a "
+                f"double whose exact quotient is not a double, physverify/stepmap/forms.py:136; A, c and "
+                f"y-coefficients exact); the order-{order} certificate is not affected by that radius: rk_round2's "
+                f"VERIFIED is the exact pass at the computed values b = ({', '.join(a['b'])}), and the radius only "
+                f"bounds how far the doubles run's b may be from them (no box check was needed or made)")
+    return (f"radii A {rad['A']}, b {rad['b']}, c {rad['c']}; y-coefficients all EXACT: {y_exact} (no qualifier "
+            "written for this case)")
+
+
 def grades(doc: dict) -> list[dict]:
     import domains_r7 as DOM
     us = update_status(doc)
@@ -964,7 +991,7 @@ def grades(doc: dict) -> list[dict]:
         method = "rk2" if c["function"].endswith("rk2_step") else "rk3"
         m = doc["methods"][method]
         num_key = c["claim"].rsplit("#", 1)[1]
-        reasons, grade, table = [], None, None
+        reasons, grade, table, rnote = [], None, None, None
         if not (m["replay"]["per_event_equal"] and m["replay"]["final_equal"]):
             grade = "NO GRADE (STOP: replay not bit for bit, first stage that differs: " \
                     f"{m['replay']['first_stage_that_differs']})"
@@ -984,6 +1011,7 @@ def grades(doc: dict) -> list[dict]:
             if va and va["gradable"] and prof.get("orders"):
                 lab = prof["orders"][str(c["order"])]
                 table = {k: va["analyse"].get(k) for k in ("A", "b", "c")}
+                rnote = radius_note(method, va["analyse"], c["order"])
                 holds = lab["autonomous"] in CERTIFIED and lab["nonautonomous"] in CERTIFIED
                 nb = va["summary"]["counts"]["b"]
                 what = (f"rk_round2 certifies order {c['order']} on this table, autonomous and non-autonomous"
@@ -1024,7 +1052,7 @@ def grades(doc: dict) -> list[dict]:
                            f"after the step: {', '.join(fr['element_types'])}.")
         reasons.append(us["why"] + ".")
         rows.append({"claim": c["claim"], "key": num_key, "method": method, "scheme": c["scheme"],
-                     "order": c["order"], "grade": grade, "table": table, "trusted_step": _trusted(method),
+                     "order": c["order"], "grade": grade, "table": table, "radius_note": rnote, "trusted_step": _trusted(method),
                      "not_reached_de": NOT_REACHED_DE if c.get("ruling") else None,
                      "graded_statement": c.get("graded_statement"), "reasons": reasons})
     return rows
@@ -1042,6 +1070,8 @@ def row_line(r: dict) -> str:
     if r.get("table"):
         t = r["table"]
         s += f"; table A = {t['A']}, b = {t['b']}, c = {t['c']}"
+    if r.get("radius_note"):
+        s += f"; {r['radius_note']}"
     if r["not_reached_de"]:
         s += f"; graded statement: {r['graded_statement']}; {r['not_reached_de']}"
     s += f"; trusted step: {r['trusted_step']}; {LIMIT}; {EQUIV_CLAUSE}."
@@ -1295,6 +1325,8 @@ def consistency(doc: dict) -> list[str]:
             errs.append(f"{r['claim']}: the NOT REACHED clause is not on the grade line")
         if "COMPUTED-TRANSCRIBED" in r["grade"] and LIMIT not in row_line(r):
             errs.append(f"{r['claim']}: limit missing")
+        if r["grade"].startswith("COMPUTED-TRANSCRIBED") and not r.get("radius_note"):
+            errs.append(f"{r['claim']}: radius clause missing")
     if not doc["controls"]["ok"]:
         errs.append("the negative controls did not behave, yet the report exists")
     with open(os.path.join(HERE, "valued_forms_r7.py"), "rb") as fh:

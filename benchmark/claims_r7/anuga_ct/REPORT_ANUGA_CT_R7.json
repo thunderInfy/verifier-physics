@@ -468,6 +468,7 @@
    "method": "rk2",
    "not_reached_de": "DE1/DE2 shallow-water path NOT REACHED (compiled, x*c/c at core_kernels.c:2453)",
    "order": 2,
+   "radius_note": "the rk2 table is exact (all radii 0: A, b, c and the y-coefficients)",
    "reasons": [
     "Step 4 (branch-rule entry): valued-form run of the shipped orchestration with the instrumented transcriptions at the reused probe's three (t, h) pairs, values from PHASE_A_R7's y0, lam, mu: RK-FORM, table A = [['0', '0'], ['1', '0']], b = ['1/2', '1/2'], c = ['0', '1']; comparisons kind a 48, kind b 48 (_update line 5 (quantity_openmp.c:631) == kind b: 48 (branches {'False': 42, 'True': 6}); _update line 8 (quantity_openmp.c:638) <= kind a: 48 (branches {'False': 48})); every kind b with both arms identical: True; structural-zero divisions 48; lockstep True (72 forms). Not graded (the grade is the order): this table is the textbook Heun / explicit trapezoidal tableau (A21 = 1, b = (1/2, 1/2), c = (0, 1)).",
     "Phase B, before the branch-rule entry: the reused probe on plain LinearForms stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631) (kept below).",
@@ -505,6 +506,7 @@
    "method": "rk2",
    "not_reached_de": null,
    "order": 2,
+   "radius_note": "the rk2 table is exact (all radii 0: A, b, c and the y-coefficients)",
    "reasons": [
     "Step 4 (branch-rule entry): valued-form run of the shipped orchestration with the instrumented transcriptions at the reused probe's three (t, h) pairs, values from PHASE_A_R7's y0, lam, mu: RK-FORM, table A = [['0', '0'], ['1', '0']], b = ['1/2', '1/2'], c = ['0', '1']; comparisons kind a 48, kind b 48 (_update line 5 (quantity_openmp.c:631) == kind b: 48 (branches {'False': 42, 'True': 6}); _update line 8 (quantity_openmp.c:638) <= kind a: 48 (branches {'False': 48})); every kind b with both arms identical: True; structural-zero divisions 48; lockstep True (72 forms). Not graded (the grade is the order): this table is the textbook Heun / explicit trapezoidal tableau (A21 = 1, b = (1/2, 1/2), c = (0, 1)).",
     "Phase B, before the branch-rule entry: the reused probe on plain LinearForms stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631) (kept below).",
@@ -542,6 +544,7 @@
    "method": "rk3",
    "not_reached_de": "DE1/DE2 shallow-water path NOT REACHED (compiled, x*c/c at core_kernels.c:2453)",
    "order": 3,
+   "radius_note": "b carries a radius of at most 2/27021597764222973 (about 7.4e-17) from the double constant 3.0 at generic_domain.py:2415 (the exact-type run counts one rounding for the division of a form by a double whose exact quotient is not a double, physverify/stepmap/forms.py:136; A, c and y-coefficients exact); the order-3 certificate is not affected by that radius: rk_round2's VERIFIED is the exact pass at the computed values b = (1/6, 1/6, 2/3), and the radius only bounds how far the doubles run's b may be from them (no box check was needed or made)",
    "reasons": [
     "Step 4 (branch-rule entry): valued-form run of the shipped orchestration with the instrumented transcriptions at the reused probe's three (t, h) pairs, values from PHASE_A_R7's y0, lam, mu: RK-FORM, table A = [['0', '0', '0'], ['1', '0', '0'], ['1/4', '1/4', '0']], b = ['1/6', '1/6', '2/3'], c = ['0', '1', '1/2']; comparisons kind a 72, kind b 72 (_update line 5 (quantity_openmp.c:631) == kind b: 72 (branches {'False': 66, 'True': 6}); _update line 8 (quantity_openmp.c:638) <= kind a: 72 (branches {'False': 72})); every kind b with both arms identical: True; structural-zero divisions 72; lockstep True (96 forms). Not graded (the grade is the order): this table is the Shu-Osher SSP-RK3 tableau (A21 = 1, A31 = A32 = 1/4, b = (1/6, 1/6, 2/3), c = (0, 1, 1/2)).",
     "Phase B, before the branch-rule entry: the reused probe on plain LinearForms stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631) (kept below).",
@@ -588,6 +591,7 @@
    "method": "rk3",
    "not_reached_de": null,
    "order": 3,
+   "radius_note": "b carries a radius of at most 2/27021597764222973 (about 7.4e-17) from the double constant 3.0 at generic_domain.py:2415 (the exact-type run counts one rounding for the division of a form by a double whose exact quotient is not a double, physverify/stepmap/forms.py:136; A, c and y-coefficients exact); the order-3 certificate is not affected by that radius: rk_round2's VERIFIED is the exact pass at the computed values b = (1/6, 1/6, 2/3), and the radius only bounds how far the doubles run's b may be from them (no box check was needed or made)",
    "reasons": [
     "Step 4 (branch-rule entry): valued-form run of the shipped orchestration with the instrumented transcriptions at the reused probe's three (t, h) pairs, values from PHASE_A_R7's y0, lam, mu: RK-FORM, table A = [['0', '0', '0'], ['1', '0', '0'], ['1/4', '1/4', '0']], b = ['1/6', '1/6', '2/3'], c = ['0', '1', '1/2']; comparisons kind a 72, kind b 72 (_update line 5 (quantity_openmp.c:631) == kind b: 72 (branches {'False': 66, 'True': 6}); _update line 8 (quantity_openmp.c:638) <= kind a: 72 (branches {'False': 72})); every kind b with both arms identical: True; structural-zero divisions 72; lockstep True (96 forms). Not graded (the grade is the order): this table is the Shu-Osher SSP-RK3 tableau (A21 = 1, A31 = A32 = 1/4, b = (1/6, 1/6, 2/3), c = (0, 1, 1/2)).",
     "Phase B, before the branch-rule entry: the reused probe on plain LinearForms stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631) (kept below).",

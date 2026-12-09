@@ -229,6 +229,38 @@ def test_report_step4_rows():
             assert pa["y1_values_equal_fraction_run"] and pa["branches_equal_doubles"]
 
 
+def test_report_radius_clause_on_grade_rows():
+    from fractions import Fraction
+    B, d = _report()
+    with open(B.OUT_MD) as fh:
+        lines = fh.read().splitlines()
+    for r in d["grades"]:
+        a = d["methods"][r["method"]]["exact"]["valued"]["analyse"]
+        row = [ln for ln in lines if ln.startswith(f"- **{r['claim']}**")]
+        assert len(row) == 1 and row[0] == B.row_line(r)
+        if r["method"] == "rk2":
+            assert all(x == "0" for k in ("A", "b", "c") for x in B._flat(a["radius"][k]))
+            assert "the rk2 table is exact (all radii 0" in row[0]
+        else:
+            mx = max(Fraction(x) for x in a["radius"]["b"])
+            assert mx > 0 and all(x == "0" for k in ("A", "c") for x in B._flat(a["radius"][k]))
+            assert all(y["kind"] == "EXACT" for y in a["y_rule"])
+            assert (f"b carries a radius of at most {mx} (about {float(mx):.3g}) from the double constant 3.0 at "
+                    "generic_domain.py:2415") in row[0]
+            assert "A, c and y-coefficients exact" in row[0] and "physverify/stepmap/forms.py:136" in row[0]
+            assert "not exact" not in row[0] and "the rk2 table is exact" not in row[0]
+
+
+def test_radius_cause_is_the_division_not_the_constant():
+    # 3.0 enters exact; the division of a 1/2-coefficient by it is counted as one rounding (forms.py:136)
+    from fractions import Fraction
+    from physverify.stepmap import forms as F
+    three = F.float_meta(Fraction(3))
+    assert not three.floating and three.fp
+    q = F.meta_div(F.exact_meta(Fraction(1, 2)), three, Fraction(3), Fraction(1, 6))
+    assert q.n == 1 and F.bound(q) == Fraction(1, 54043195528445946)
+
+
 def test_report_b_rows_rendered():
     B, d = _report()
     with open(B.OUT_MD) as fh:

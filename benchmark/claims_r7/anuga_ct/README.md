@@ -259,8 +259,10 @@ before the committed run (as in phase B); it gave the same grades.
   order. At t = 0 the carried values equal the Fraction run and the 631 branches equal the doubles run.
 - **Grades:** #3, #11 COMPUTED-TRANSCRIBED, claimed order 2 holds; #4, #12 COMPUTED-TRANSCRIBED, claimed order 3
   holds; with the trusted step, the item 4 limit, the EQUIVALENT-AT-INTERFACE clause and, for #3/#4, the DE1/DE2 NOT
-  REACHED clause on the row. rk3's b entries carry floating-point metadata from the double `3.0` (radius about 2e-17
-  each); the y-coefficients are exact and the table kind is COMPUTED.
+  REACHED clause on the row. rk3's b entries carry floating-point metadata from the division by the double `3.0`
+  (radii 1.85e-17, 1.85e-17, 7.4e-17: one counted rounding, gamma_1 times |b_i|, because the exact quotient is not a
+  double; `3.0` itself enters exact); A, c and the y-coefficients are exact and the table kind is COMPUTED. The rk3
+  rows state this radius (largest b radius, read from the JSON); the rk2 rows state that the rk2 table is exact.
 - **Limits:** the bitwise check and replay are inductive at the probed inputs, not a proof of the transcription; the
   .so files are mapped to sources, not rebuilt; the table holds for the executed path, and the path question at 631
   is settled only because both arms gave the same form everywhere (item 3).
