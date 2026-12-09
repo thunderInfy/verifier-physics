@@ -47,7 +47,9 @@ def test_consistency():
 def test_ancestry_true_for_the_report():
     anc = B.ancestry(doc())
     assert anc["phase_a"] is True and anc["step0"] is True
-    assert doc()["ancestry_at_generation"] == {"phase_a": True, "step0": True, "run_from": "found"}
+    assert anc["step0_branch"] is True and anc["controls"] is True
+    assert doc()["ancestry_at_generation"] == {"phase_a": True, "step0": True, "step0_branch": True,
+                                               "controls": True, "run_from": "found"}
 
 
 @pytest.mark.skipif(not have_history(), reason="needs the git history")

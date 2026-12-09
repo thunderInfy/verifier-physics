@@ -199,3 +199,40 @@ def test_controls_generator_check():
     if not os.path.isfile(C.OUT_JSON):
         pytest.skip("CONTROLS_R7.json not generated yet")
     assert C.main(["--check"]) == 0
+
+
+# ---------------------------------------------------------------- the step 4 rows of REPORT_ANUGA_CT_R7
+
+
+def _report():
+    import json
+    import phase_b_r7 as B
+    with open(B.OUT_JSON) as fh:
+        return B, json.load(fh)
+
+
+def test_report_step4_rows():
+    B, d = _report()
+    assert d["controls"]["ok"] and d["valued_forms_sha256"] == d["controls"]["valued_forms_sha256"]
+    for r in d["grades"]:
+        va = d["methods"][r["method"]]["exact"]["valued"]
+        line = B.row_line(r)
+        assert B.LIMIT in line and B.EQUIV_CLAUSE in line and "trusted step:" in line
+        assert r["claim"].endswith(("#3", "#4")) == (B.NOT_REACHED_DE in line)
+        assert va["summary"]["rules"] == VF.RULES_DEFAULT
+        if r["grade"].startswith("COMPUTED-TRANSCRIBED"):
+            assert va["gradable"] and va["summary"]["all_b_arms_identical"] and va["summary"]["lockstep"]["ok"]
+            assert "does not depend on the path" in r["grade"]
+            assert all(b["arms_identical"] is True for b in va["b_rows"])
+            assert len(va["b_rows"]) == va["summary"]["counts"]["b"] > 0
+            pa = va["phase_a_point"]
+            assert pa["y1_values_equal_fraction_run"] and pa["branches_equal_doubles"]
+
+
+def test_report_b_rows_rendered():
+    B, d = _report()
+    with open(B.OUT_MD) as fh:
+        text = fh.read()
+    n = sum(len(m["exact"]["valued"]["b_rows"]) for m in d["methods"].values())
+    rows = [ln for ln in text.splitlines() if ln.startswith("| ") and "(quantity_openmp.c:631)" in ln]
+    assert len(rows) == n

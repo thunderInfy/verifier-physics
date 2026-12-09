@@ -23,6 +23,13 @@ Pieces (each in the anuga 4.2.0 wheel venv, the shipped compiled code as referen
        inputs; logs the `x == 0` (631) and 638 decisions per `_update` call for comparison with the doubles run;
    (b) kind `forms`: the round 5 machinery unchanged, `physverify.stepmap.recognise.collect` + `analyse` (LinearForm
        states, ExactNum t and h); the coefficient table and `attach_verdicts` (rk_round2) only if it returns RK-FORM.
+       Kept as the phase B record: it stops at `_update`'s `x == 0` (quantity_openmp.c:631).
+   (c) kind `valued` (step 4, PREREG_R7.md branch-rule entry items 1-4): the same probe, the state in
+       valued_forms_r7.ValuedForm, the entries over the transcriptions instrumented by valued_forms_r7.instrument
+       (comparisons kind a / b, both arms at every kind b, structural-zero division); at the three probe pairs and
+       once at PHASE_A_R7's own point (t = 0, h = dt) to compare values with (a) and branches with the doubles run.
+5. Step 4 runs only if CONTROLS_R7.json (controls_r7.py, item 5) says every control behaves and was made with the
+   same valued_forms_r7.py; the grades come from (c).
 
 Commands
   uv run -q --no-project --python <venv>/bin/python python -I phase_b_r7.py run --scratch <dir>
@@ -60,7 +67,13 @@ REL = "benchmark/claims_r7/anuga_ct/"
 PHASE_A_SUBJECT = ("R7 anuga CT phase A: transcriptions, bitwise check vs the shipped entries, mutation control, "
                    "coverage, probed inputs")
 STEP0_PREFIX = "R7 anuga: rulings entry"
-RUN_FROM_PREFIX = "R7 anuga CT phase B: phase_b_r7.py"
+STEP0_BRANCH_PREFIX = "R7 anuga: branch-rule entry"
+CONTROLS_PREFIX = "R7 anuga CT step 4: CONTROLS_R7"
+# the first phase B report (no grade) was made from this commit; since step 4 the whole report is re-run from a commit
+# whose subject starts with RUN_FROM_PREFIX
+PHASE_B_FIRST_RUN_SUBJECT = ("R7 anuga CT phase B: phase_b_r7.py (equivalence by execution, shadow trace, replay, "
+                             "exact-type runs, grades), the commit the phase B runs are made from")
+RUN_FROM_PREFIX = "R7 anuga CT step 4: phase_b_r7.py"
 
 # quantity_openmp_ext.pyx:86 at the record commit (quoted in the rulings entry, item 2)
 ENTRY_MSG = "update: division by zero in semi implicit update - call Stephen :)"
@@ -588,6 +601,8 @@ def exact_main(a) -> int:
     qs = P.PROBE["conserved_quantities"]
     out = {"method": a.method, "kind": a.kind}
 
+    if a.kind == "valued":
+        return valued_main(a)
     if a.kind == "fraction":
         run = FM.Run()
         dt = FM.ExactNum(Fraction(P.PROBE["dt"]), run)
@@ -642,6 +657,116 @@ def exact_main(a) -> int:
     return 0
 
 
+def valued_main(a) -> int:
+    """Step 4 (branch-rule entry items 1-4): the shipped orchestration with the entries over the INSTRUMENTED
+    transcriptions (valued_forms_r7.instrument: comparisons and conditional expressions routed through the rule hooks;
+    the text is phase A's), the state in valued forms. Probed (a) by the reused collect + analyse at its three
+    (t, h) pairs, values from PHASE_A_R7's y0, lam, mu; (b) once more at PHASE_A_R7's own point (t = 0, h = dt), to
+    compare the carried values with the Fraction run and the value-decided branches with the doubles run."""
+    import numpy as num
+    from fractions import Fraction
+
+    import valued_forms_r7 as VF
+    from physverify.stepmap.probe import probe_once
+    from physverify.stepmap.recognise import RK_FORM, analyse, attach_verdicts, collect
+
+    UI = VF.instrument("_update", T.SOURCES["_update"])
+    SI = VF.instrument("_saxpy_centroid_values", T.SOURCES["_saxpy_centroid_values"])
+    BI = VF.instrument("_backup_centroid_values", T.SOURCES["_backup_centroid_values"])
+    calls = []
+
+    def e_update(q, timestep):
+        ctx = VF.active()
+        mark = len(ctx.log)
+        raised = False
+        try:
+            entry_update(UI, q, timestep)
+        except AssertionError:
+            raised = True
+            raise
+        finally:
+            ctx.n_update = getattr(ctx, "n_update", 0) + 1
+            for r in ctx.log[mark:]:
+                r["update_call"] = ctx.n_update
+            r631 = [r for r in ctx.log[mark:] if r["site"]["mirrors"] == "quantity_openmp.c:631"]
+            for i, r in enumerate(r631):
+                r["element"] = i
+            calls.append({"zero_entries_631": [i for i, r in enumerate(r631) if r["branch"]],
+                          "entry_raised_638": raised})
+
+    patch_entries({"update": e_update, "backup_centroid_values": lambda q: entry_backup(BI, q),
+                   "saxpy_centroid_values": lambda q, x, y: entry_saxpy(SI, q, x, y)})
+    qs = P.PROBE["conserved_quantities"]
+    lam, mu = Fraction(P.PROBE["lam"]), Fraction(P.PROBE["mu"])
+
+    def inner(t, y, h, f):
+        def rhs(dom):
+            Y = num.empty((len(qs), len(dom)), dtype=object)
+            for i, n in enumerate(qs):
+                Y[i, :] = dom.quantities[n].centroid_values
+            k = f(dom.get_time(), Y)
+            k = k.a if hasattr(k, "a") else k
+            for i, n in enumerate(qs):
+                dom.quantities[n].explicit_update[:] = k[i]
+        domain, _c = make_domain(a.method, start=t, dt=h, rhs=rhs, exact=True)
+        for i, n in enumerate(qs):
+            domain.quantities[n].centroid_values[:] = (y.a if hasattr(y, "a") else y)[i]
+        for _t in domain.evolve(yieldstep=h, finaltime=t + h):
+            pass
+        res = num.empty((len(qs), len(domain)), dtype=object)
+        for i, n in enumerate(qs):
+            res[i, :] = domain.quantities[n].centroid_values
+        return res
+
+    def y_value(idx):
+        return Fraction(P.PROBE["y0"][qs[idx[0]]][idx[1]])
+
+    def rhs_value(t, vals):
+        out = num.empty(vals.shape, dtype=object)
+        for idx in num.ndindex(*vals.shape):
+            out[idx] = lam * vals[idx] + mu * t
+        return out
+
+    fns = (UI, SI, BI)
+    ctxs = []
+    trace = collect(VF.valued_step(inner, y_value, rhs_value, fns=fns, ctxs=ctxs), (len(qs), 4), glue=(ME,))
+    res = analyse(trace, "state")
+    if res.get("verdict") == RK_FORM:
+        attach_verdicts(res)
+    summ = VF.summary(ctxs)
+    ok, why = VF.gradable(res, summ)
+    b_rows = [{"pair": i + 1, "update_call": r.get("update_call"), "element": r.get("element"),
+               **{k: r[k] for k in ("op", "operands", "branch", "arms_identical", "arm_true", "arm_false")},
+               "site": f"{r['site']['transcription']} line {r['site']['line']} ({r['site']['mirrors']})"}
+              for i, c in enumerate(ctxs) for r in c.log if r["kind"] == "b"]
+    del summ["value_decided"]  # replaced by b_rows (the same records, with the pair, call and element)
+    pairs = [{k: p.get(k) for k in ("t", "h", "status", "raise", "error")} | {"f_calls": len(p["calls"])}
+             for p in trace["pairs"]]
+    probe_calls = list(calls)
+
+    # PHASE_A_R7's own point: t = 0, h = dt
+    calls.clear()
+    ctx0 = []
+    r0 = probe_once(VF.valued_step(inner, y_value, rhs_value, fns=fns, ctxs=ctx0), Fraction(0),
+                    Fraction(P.PROBE["dt"]), (len(qs), 4), glue=(ME,))
+    s0 = VF.summary(ctx0)
+    y1v = None
+    if r0["out"] is not None and not isinstance(r0["out"], str):
+        y1v = {n: [str(VF.value_of(e, ctx0[0])) for e in r0["out"][i]] for i, n in enumerate(qs)}
+    out = {"method": a.method, "kind": "valued",
+           "rules": summ["rules"], "pairs": pairs, "analyse": json.loads(json.dumps(res, default=str)),
+           "summary": summ, "b_rows": b_rows, "gradable": ok, "gradable_why": why, "update_calls_pairs": probe_calls,
+           "phase_a_point": {"t": "0", "h": str(Fraction(P.PROBE["dt"])),
+                             "status": "raise" if r0["raise"] else "error" if r0["error"] else "ok",
+                             "error": r0["error"], "raise": r0["raise"].as_dict() if r0["raise"] else None,
+                             "summary": {k: v for k, v in s0.items() if k != "value_decided"},
+                             "update_calls": list(calls), "y1_values": y1v},
+           "trace_sha256": sha256_bytes(json.dumps(trace, sort_keys=True, default=str).encode())}
+    with open(a.out, "w") as fh:
+        json.dump(out, fh, sort_keys=True, default=str)
+    return 0
+
+
 def doubles_branches(tr: dict) -> list[dict]:
     """The 631 / 638 decisions of each shipped `update` call in the shadow trace (inputs from the recorded values)."""
     out = []
@@ -681,6 +806,9 @@ def run(scratch: str, dev: bool = False) -> dict:
     with open(P.OUT_JSON) as fh:
         phase_a = json.load(fh)
 
+    controls = controls_status()
+    if not controls["ok"]:
+        raise SystemExit("STOP (branch-rule entry item 5): " + controls["why"])
     t0 = time.monotonic()
     eq = equivalence()
     wall["equivalence"] = time.monotonic() - t0
@@ -711,7 +839,7 @@ def run(scratch: str, dev: bool = False) -> dict:
             m["exact"] = None  # STOP for this method: no exact-type run, no grade
             methods[method] = m
             continue
-        for kind in ("fraction", "forms"):
+        for kind in ("fraction", "forms", "valued"):
             t3 = time.monotonic()
             ep = os.path.join(scratch, f"exact_{method}_{kind}.json")
             subprocess.run([sys.executable, "-I", ME, "_exact", "--method", method, "--kind", kind, "--out", ep],
@@ -727,6 +855,12 @@ def run(scratch: str, dev: bool = False) -> dict:
         dbl = [{k: v for k, v in r.items() if k in ("zero_entries_631", "entry_raised_638")}
                for r in m["doubles_branches"]]
         fr["branches_equal_doubles"] = dbl == fr["update_calls"]
+        va = m["exact"]["valued"]
+        pa = va["phase_a_point"]
+        pa["y1_values_equal_fraction_run"] = pa["y1_values"] == fr["y1_exact"]
+        pa["branches_equal_doubles"] = dbl == pa["update_calls"]
+        pa["y1_values_sha256"] = sha256_bytes(json.dumps(pa["y1_values"], sort_keys=True).encode())
+        del pa["y1_values"]  # kept only as its sha256, like the Fraction run's
         del fr["y1_exact"]  # kept only as its sha256 (the exact y1 is not needed for any rule)
         methods[method] = m
     wall["total"] = time.monotonic() - t0
@@ -736,8 +870,12 @@ def run(scratch: str, dev: bool = False) -> dict:
     with open(os.path.join(HERE, "transcriptions_r7.py"), "rb") as fh:
         tr_sha = sha256_bytes(fh.read())
     doc = {"schema": SCHEMA, "record_commit": T.RECORD_COMMIT, "builder_sha256": me_sha,
-           "transcriptions_sha256": tr_sha,
+           "transcriptions_sha256": tr_sha, "valued_forms_sha256": controls["valued_forms_sha256"],
+           "controls": controls,
            "commits": {"phase_a_subject": PHASE_A_SUBJECT, "step0_subject": step0_subject(),
+                       "step0_branch_subject": step0_subject(STEP0_BRANCH_PREFIX),
+                       "controls_subject": step0_subject(CONTROLS_PREFIX),
+                       "phase_b_first_run_subject": PHASE_B_FIRST_RUN_SUBJECT,
                        "run_from_subject": run_from},
            "environment": {"python": sys.version.split()[0], "anuga": anuga.__version__, "numpy": numpy.__version__,
                            "omp_num_threads": os.environ.get("OMP_NUM_THREADS")},
@@ -750,11 +888,29 @@ def run(scratch: str, dev: bool = False) -> dict:
     return doc
 
 
-def step0_subject() -> str:
-    lines = [s for s in git("log", "--format=%s").splitlines() if s.startswith(STEP0_PREFIX)]
+def step0_subject(prefix: str = STEP0_PREFIX) -> str:
+    lines = [s for s in git("log", "--format=%s").splitlines() if s.startswith(prefix)]
     if len(lines) != 1:
-        raise SystemExit(f"expected exactly one commit whose subject starts with {STEP0_PREFIX!r}, found {len(lines)}")
+        raise SystemExit(f"expected exactly one commit whose subject starts with {prefix!r}, found {len(lines)}")
     return lines[0]
+
+
+def controls_status() -> dict:
+    """Branch-rule entry item 5: the committed controls (CONTROLS_R7.json) behave, and were made with the
+    valued_forms_r7.py the claim runs use (same sha256). Otherwise no claim is run."""
+    import controls_r7 as C
+    with open(C.OUT_JSON, "rb") as fh:
+        raw = fh.read()
+    cd = json.loads(raw)
+    with open(os.path.join(HERE, "valued_forms_r7.py"), "rb") as fh:
+        vf = sha256_bytes(fh.read())
+    ok = cd["all_controls_behave"] and cd["valued_forms_sha256"] == vf
+    why = ("" if ok else "the controls do not all behave" if not cd["all_controls_behave"] else
+           "CONTROLS_R7.json was made with another valued_forms_r7.py")
+    return {"ok": ok, "why": why, "valued_forms_sha256": vf, "controls_json_sha256": sha256_bytes(raw),
+            "verdicts": cd["verdicts"],
+            "runs": [{k: r[k] for k in ("toy", "rules", "outcome", "why", "table", "silent_zero_divisions")}
+                     for r in cd["runs"]]}
 
 
 # ---------------------------------------------------------------- grades
@@ -784,6 +940,22 @@ def update_status(doc: dict) -> dict:
                     "a fault kind has no killed mutant on the state arithmetic") + ": `_update` is void"}
 
 
+CERTIFIED = ("VERIFIED", "WITHIN-WRITTEN-PRECISION")
+SCHEME_NOTE = {
+    "rk2": "Not graded (the grade is the order): this table is the textbook Heun / explicit trapezoidal tableau "
+           "(A21 = 1, b = (1/2, 1/2), c = (0, 1)).",
+    "rk3": "Not graded (the grade is the order): this table is the Shu-Osher SSP-RK3 tableau (A21 = 1, A31 = A32 = "
+           "1/4, b = (1/6, 1/6, 2/3), c = (0, 1, 1/2)).",
+}
+
+
+def VALUED_SITES_TEXT(va: dict) -> str:  # noqa: N802 - a text builder used like a constant
+    s = va["summary"]
+    sites = "; ".join(f"{k}: {v['count']} (branches {v['branches']})" for k, v in s["per_site"].items())
+    return (f"comparisons kind a {s['counts']['a']}, kind b {s['counts']['b']} ({sites}); every kind b with both arms "
+            f"identical: {s['all_b_arms_identical']}; structural-zero divisions {len(s['divisions'])}")
+
+
 def grades(doc: dict) -> list[dict]:
     import domains_r7 as DOM
     us = update_status(doc)
@@ -800,19 +972,43 @@ def grades(doc: dict) -> list[dict]:
             grade = "NO GRADE (`_update` void under item 1 (i))"
         else:
             fo = m["exact"]["forms"]
+            va = m["exact"].get("valued")
             v = fo["analyse"].get("verdict")
-            if v == "RK-FORM" and fo["analyse"].get("rk_round2"):
-                prof = fo["analyse"]["rk_round2"]
-                lab = prof["orders"].get(str(c["order"]), prof["orders"].get(c["order"], {}))
-                table = {k: fo["analyse"].get(k) for k in ("A", "b", "c")}
-                grade = f"COMPUTED-TRANSCRIBED: order {c['order']} {lab}"
+            rt = fo.get("raise_in_transcription") or {}
+            where = (f"transcription {rt.get('transcription')} line {rt.get('line')} `{rt.get('statement')}` "
+                     f"({rt.get('mirrors')})") if rt else "no transcription frame"
+            first = next((p for p in fo["pairs"] if p["status"] != "ok"), None)
+            op = (first.get("raise") or {}).get("op") if first else None
+            cls = (first.get("raise") or {}).get("class") if first else None
+            prof = (va or {}).get("analyse", {}).get("rk_round2") or {}
+            if va and va["gradable"] and prof.get("orders"):
+                lab = prof["orders"][str(c["order"])]
+                table = {k: va["analyse"].get(k) for k in ("A", "b", "c")}
+                holds = lab["autonomous"] in CERTIFIED and lab["nonautonomous"] in CERTIFIED
+                nb = va["summary"]["counts"]["b"]
+                what = (f"rk_round2 certifies order {c['order']} on this table, autonomous and non-autonomous"
+                        if holds else f"rk_round2 at order {c['order']}: autonomous {lab['autonomous']}, "
+                        f"non-autonomous {lab['nonautonomous']}")
+                grade = (f"COMPUTED-TRANSCRIBED: claimed order {c['order']} "
+                         f"{'HOLDS' if holds else 'NOT CERTIFIED'} on the transcribed step ({what}; exact "
+                         f"non-autonomous order {prof.get('nonautonomous_exact_order')}; table kind "
+                         f"{va['analyse'].get('table_kind')}; reported on its own line, not ranked with the other "
+                         "grades, compiled-grades entry item 1); "
+                         f"the coefficient table does not depend on the path (both arms identical at all {nb} "
+                         "value-decided comparisons, branch-rule entry item 3)")
+                reasons.append(f"Step 4 (branch-rule entry): valued-form run of the shipped orchestration with the "
+                               f"instrumented transcriptions at the reused probe's three (t, h) pairs, values from "
+                               f"PHASE_A_R7's y0, lam, mu: {va['analyse']['verdict']}, table A = {table['A']}, b = "
+                               f"{table['b']}, c = {table['c']}; {VALUED_SITES_TEXT(va)}; lockstep "
+                               f"{va['summary']['lockstep']['ok']} ({va['summary']['lockstep']['forms_checked']} "
+                               f"forms). {SCHEME_NOTE.get(method, '')}")
+                reasons.append(f"Phase B, before the branch-rule entry: the reused probe on plain LinearForms stopped "
+                               f"with {v} '{cls}', op '{op}', at {where} (kept below).")
+            elif va:
+                grade = (f"NO GRADE (step 4: {va['gradable_why']}; branch-rule entry item 3 or the reused probe; no "
+                         "coefficient table graded)")
+                reasons.append(f"Step 4 valued-form run: {VALUED_SITES_TEXT(va)}.")
             else:
-                rt = fo.get("raise_in_transcription") or {}
-                where = (f"transcription {rt.get('transcription')} line {rt.get('line')} `{rt.get('statement')}` "
-                         f"({rt.get('mirrors')})") if rt else "no transcription frame"
-                first = next((p for p in fo["pairs"] if p["status"] != "ok"), None)
-                op = (first.get("raise") or {}).get("op") if first else None
-                cls = (first.get("raise") or {}).get("class") if first else None
                 grade = ("NO GRADE (COMPUTED-TRANSCRIBED not reached: the exact-type run on the reused probe stopped "
                          f"with {v} '{cls}', op '{op}', at {where}; no coefficient table)")
                 reasons.append("The reused round 5 probe (physverify.stepmap, unchanged) represents the state by "
@@ -837,11 +1033,18 @@ def grades(doc: dict) -> list[dict]:
 # ---------------------------------------------------------------- render
 
 
+EQUIV_CLAUSE = ("EQUIVALENT-AT-INTERFACE: `_update` mutant err = -1 -> -2 (quantity_openmp.c:639), relative to "
+                "quantity_openmp_ext.update only (see below)")
+
+
 def row_line(r: dict) -> str:
     s = f"- **{r['claim']}** ({r['method']}, claimed {r['scheme']}, order {r['order']}): {r['grade']}"
+    if r.get("table"):
+        t = r["table"]
+        s += f"; table A = {t['A']}, b = {t['b']}, c = {t['c']}"
     if r["not_reached_de"]:
         s += f"; graded statement: {r['graded_statement']}; {r['not_reached_de']}"
-    s += f"; trusted step: {r['trusted_step']}; {LIMIT}."
+    s += f"; trusted step: {r['trusted_step']}; {LIMIT}; {EQUIV_CLAUSE}."
     return s
 
 
@@ -885,19 +1088,87 @@ def _exc(x):
     return "no exception" if e is None else f"{e['type']}('{e['message']}')"
 
 
+def step4_md(doc: dict) -> list[str]:
+    """The step 4 section: controls, the valued-form runs, the comparison log (every value-decided comparison)."""
+    co = doc["controls"]
+    L = ["## Step 4: branch rules on valued forms (branch-rule entry, PREREG_R7.md)", "",
+         "Machinery: `valued_forms_r7.py` (sha256 `" + doc["valued_forms_sha256"][:16] + "...`): valued forms (item 1), "
+         "comparisons routed by an AST rewrite of each transcription's text (item 2: kind a constant-form, decided "
+         "from the form; kind b value-decided, by the exact value), both arms computed and compared at every kind b "
+         "(item 3), structural-zero division (item 4). physverify/stepmap and the transcriptions are unchanged; the "
+         "table and order are read by the reused `recognise.collect` + `analyse` + `attach_verdicts`.", "",
+         "### Negative controls (item 5; CONTROLS_R7.md, run and committed before any claim run)", "",
+         f"Controls behave as stated, made with the same valued_forms_r7.py: **{co['ok']}** (CONTROLS_R7.json sha256 "
+         f"`{co['controls_json_sha256'][:16]}...`).", ""]
+    for v in co["verdicts"]:
+        runs = [r for r in co["runs"] if r["toy"] == v["toy"]]
+        txt = "; ".join(f"rules {'on' if all(r['rules'].values()) else 'with ' + ', '.join(k for k, x in r['rules'].items() if not x) + ' off'}: "
+                        f"{r['outcome']} ({r['why']}), table {r['table']}"
+                        + (f", {len(r['silent_zero_divisions'])} silent zeros" if r["silent_zero_divisions"] else "")
+                        for r in runs)
+        if v.get("control"):
+            L.append(f"- control {v['control']} {v['toy']}: expected {v['expect']}; {txt}. Behaves with rules on: "
+                     f"**{v['behaves_with_rules_on']}**; fails with its rule off: **{v['fails_with_rule_off']}**.")
+        else:
+            L.append(f"- positive toy {v['toy']}: expected {v['expect']}; {txt}. Behaves: **{v['behaves']}**.")
+    L.append("")
+    for method, m in doc["methods"].items():
+        va = (m.get("exact") or {}).get("valued")
+        if not va:
+            continue
+        a, s, pa = va["analyse"], va["summary"], va["phase_a_point"]
+        L += [f"### {method}: valued-form run", "",
+              f"- Rules: {s['rules']}. Pairs (reused probe): " + "; ".join(
+                  f"t={p['t']} h={p['h']} {p['status']}, {p['f_calls']} f calls" for p in va["pairs"]) + ".",
+              f"- Reused probe: **{a.get('verdict')}**, table kind {a.get('table_kind')}; A = {a.get('A')}, b = "
+              f"{a.get('b')}, c = {a.get('c')} (c note: {a.get('c_note')}); radius A {a['radius']['A']}, b "
+              f"{a['radius']['b']}, c {a['radius']['c']}; y-coefficients {a.get('gamma')} / output "
+              f"{a.get('gamma_out')}, all EXACT: {all(r['kind'] == 'EXACT' for r in a['y_rule'])}.",
+              "- rk_round2: " + "; ".join(f"order {p}: autonomous {o['autonomous']}, non-autonomous "
+                                          f"{o['nonautonomous']}" for p, o in a["rk_round2"]["orders"].items())
+              + f"; exact non-autonomous order {a['rk_round2'].get('nonautonomous_exact_order')}; stage times "
+              f"{a['rk_round2'].get('stage_times')}." if a.get("rk_round2") else "- rk_round2: not run.",
+              f"- Gradable (item 3 and lockstep): **{va['gradable']}** ({va['gradable_why']}).",
+              f"- Comparison log (three pairs): {VALUED_SITES_TEXT(va)}. Lockstep: {s['lockstep']['ok']} "
+              f"({s['lockstep']['forms_checked']} forms re-evaluated from their coefficients).",
+              f"- At PHASE_A_R7's own point (t = {pa['t']}, h = {pa['h']}): {pa['status']}; comparisons kind a "
+              f"{pa['summary']['counts']['a']}, kind b {pa['summary']['counts']['b']}, every kind b with both arms "
+              f"identical: {pa['summary']['all_b_arms_identical']}; carried values of the stepped state equal the "
+              f"Fraction run's: **{pa['y1_values_equal_fraction_run']}**; per `_update` call the 631 branch taken "
+              f"(by value) and the 638 arm equal the doubles run's: **{pa['branches_equal_doubles']}** "
+              f"({pa['update_calls']}).", "",
+              "Every value-decided comparison (kind b) at the three pairs, with both arms:", "",
+              "| pair | `_update` call | element | site | operands | branch (by value) | true arm | false arm | "
+              "identical |", "|---|---|---|---|---|---|---|---|---|"]
+        for r in va["b_rows"]:
+            L.append(f"| {r['pair']} | {r['update_call']} | {r['element']} | {r['site']} | `{r['operands'][0]} "
+                     f"{r['op']} {r['operands'][1]}` | {r['branch']} | {r['arm_true']} | {r['arm_false']} | "
+                     f"{r['arms_identical']} |")
+        L.append("")
+    return L
+
+
 def render_md(doc: dict) -> str:
     anc = doc.get("ancestry_at_generation", {})
-    L = ["# REPORT_ANUGA_CT_R7: anuga COMPUTED-TRANSCRIBED, phase B (anuga_core #3, #4, #11, #12)", "",
+    cm = doc["commits"]
+    L = ["# REPORT_ANUGA_CT_R7: anuga COMPUTED-TRANSCRIBED, phase B and step 4 (anuga_core #3, #4, #11, #12)", "",
          "Generated by `phase_b_r7.py run`; `phase_b_r7.py --check` re-renders it and re-checks the ancestry. "
          "PREREG_R7.md: compiled-grades entry item 1 (i)-(v) and item 3; 2026-12-09 `_update` entry items 1-4; "
-         "2026-12-09 rulings entry items 1-3. Upstream record id (anuga_core) `" + doc["record_commit"] + "`.", "",
+         "2026-12-09 rulings entry items 1-3; 2026-12-09 branch-rule entry items 1-6. Upstream record id "
+         "(anuga_core) `" + doc["record_commit"] + "`.", "",
          "## Commits", "",
-         f"- Phase A inputs and coverage: \"{doc['commits']['phase_a_subject']}\"; ancestor of the run commit: "
+         f"- Phase A inputs and coverage: \"{cm['phase_a_subject']}\"; ancestor of the run commit: "
          f"**{anc.get('phase_a')}**.",
-         f"- Rulings entry (step 0): \"{doc['commits']['step0_subject']}\"; ancestor of the run commit: "
+         f"- Rulings entry (phase B step 0): \"{cm['step0_subject']}\"; ancestor of the run commit: "
          f"**{anc.get('step0')}**.",
-         f"- The phase B runs were made from the commit \"{doc['commits']['run_from_subject']}\" (clean work tree "
-         "checked by the generator). The checks are `git merge-base --is-ancestor`, commits found by subject.", "",
+         f"- Branch-rule entry (step 4 step 0): \"{cm['step0_branch_subject']}\"; ancestor of the run commit: "
+         f"**{anc.get('step0_branch')}**.",
+         f"- Negative controls (branch-rule entry item 5), committed and run before any claim run: "
+         f"\"{cm['controls_subject']}\"; ancestor of the run commit: **{anc.get('controls')}**.",
+         f"- The runs in this report (the phase B pieces re-run, and step 4) were made from the commit "
+         f"\"{cm['run_from_subject']}\" (clean work tree checked by the generator). The first phase B report (no "
+         f"grade) was made from \"{cm['phase_b_first_run_subject']}\". The checks are `git merge-base "
+         "--is-ancestor`, commits found by subject.", "",
          "## Grades (one row per claim)", ""]
     L += [row_line(r) for r in doc["grades"]]
     L += ["", "Reasons:", ""]
@@ -955,6 +1226,7 @@ def render_md(doc: dict) -> str:
                               + f", {p['f_calls']} f calls" for p in fo["pairs"])
                   + "; stop inside " + _where(fo["raise_in_transcription"]) + "; anuga call path: "
                   + " <- ".join(fo.get("raise_call_path") or []) + ".", ""]
+    L += step4_md(doc)
     if any(r["grade"].startswith("NO GRADE (COMPUTED-TRANSCRIBED not reached") for r in doc["grades"]):
         L += ["## What a grade needs now", ""] + [f"- {x}" for x in RULING_NEEDED] + [""]
     L += ["## Limits and notes", "", f"- {LIMIT} (on every COMPUTED-TRANSCRIBED line above).", f"- {FMA_LINE}",
@@ -971,12 +1243,17 @@ def render_md(doc: dict) -> str:
 # ---------------------------------------------------------------- check
 
 
+ANCESTORS = ("phase_a", "step0", "step0_branch", "controls")
+ANCESTOR_FIELD = {"phase_a": "phase_a_subject", "step0": "step0_subject", "step0_branch": "step0_branch_subject",
+                  "controls": "controls_subject"}
+
+
 def ancestry(doc: dict) -> dict:
     """{'phase_a', 'step0'}: True / False from `git merge-base --is-ancestor X RUN`, or 'not found'."""
     try:
         log = git("log", "--format=%H%x09%s").splitlines()
     except Exception:  # noqa: BLE001
-        return {"phase_a": "not found", "step0": "not found", "run_from": "not found"}
+        return {k: "not found" for k in ANCESTORS + ("run_from",)}
     by = {}
     for ln in log:
         h, s = ln.split("\t", 1)
@@ -987,8 +1264,8 @@ def ancestry(doc: dict) -> dict:
         return v[0] if len(v) == 1 else None
     run = one(doc["commits"]["run_from_subject"])
     out = {"run_from": "found" if run else "not found"}
-    for k, s in (("phase_a", doc["commits"]["phase_a_subject"]), ("step0", doc["commits"]["step0_subject"])):
-        h = one(s)
+    for k in ANCESTORS:
+        h = one(doc["commits"][ANCESTOR_FIELD[k]])
         if not (h and run):
             out[k] = "not found"
             continue
@@ -1018,6 +1295,18 @@ def consistency(doc: dict) -> list[str]:
             errs.append(f"{r['claim']}: the NOT REACHED clause is not on the grade line")
         if "COMPUTED-TRANSCRIBED" in r["grade"] and LIMIT not in row_line(r):
             errs.append(f"{r['claim']}: limit missing")
+    if not doc["controls"]["ok"]:
+        errs.append("the negative controls did not behave, yet the report exists")
+    with open(os.path.join(HERE, "valued_forms_r7.py"), "rb") as fh:
+        if doc["valued_forms_sha256"] != sha256_bytes(fh.read()):
+            errs.append("valued_forms_r7.py changed since the run")
+    for r in doc["grades"]:
+        if EQUIV_CLAUSE not in row_line(r):
+            errs.append(f"{r['claim']}: EQUIVALENT-AT-INTERFACE clause missing")
+        va = doc["methods"][r["method"]]["exact"]["valued"]
+        if "does not depend on the path" in r["grade"] and not (va["summary"]["all_b_arms_identical"]
+                                                                and va["summary"]["rules"]["arm_rule"]):
+            errs.append(f"{r['claim']}: 'does not depend on the path' without item 3 holding everywhere")
     for method, m in doc["methods"].items():
         if m["shadow"]["y1_sha256"] != m["shadow"]["y1_sha256_phase_a"]:
             errs.append(f"{method}: the shadow run's stepped state differs from phase A's")
@@ -1040,7 +1329,7 @@ def check(a) -> int:
     else:
         anc = ancestry(doc)
         rec = doc.get("ancestry_at_generation", {})
-        for k in ("phase_a", "step0"):
+        for k in ANCESTORS:
             if anc[k] is not True:
                 print(f"FAIL: {k} commit is not an ancestor of the run commit ({anc[k]})")
                 ok = False
@@ -1072,7 +1361,7 @@ def main(argv=None) -> int:
     ap.add_argument("--scratch")
     ap.add_argument("--venv-python")
     ap.add_argument("--method", choices=["rk2", "rk3"])
-    ap.add_argument("--kind", choices=["fraction", "forms"])
+    ap.add_argument("--kind", choices=["fraction", "forms", "valued"])
     ap.add_argument("--out")
     ap.add_argument("--out-json", default=OUT_JSON)
     ap.add_argument("--no-md", action="store_true")
