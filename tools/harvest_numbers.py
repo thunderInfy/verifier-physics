@@ -14,6 +14,7 @@ Outputs (all under papers/artifact-harvest/):
   dated_lines_table.tex   every dated line of benchmark/ARTIFACT_PREREG.md section 12
   guard_table.tex         every refusal cause the loaders emit, with its decide site (file:line, checked here)
   r6_reach_table.tex      the 23 round 6 claims by cause-table row (benchmark/claims_r6/REPORT_R6_M3.json)
+  r7_count_table.tex      the round 7 count chain (benchmark/claims_r7/REPORT_RECLASS_R7.json)
 """
 from __future__ import annotations
 
@@ -1051,6 +1052,237 @@ def fill_r7(n: Numbers):
         raise SystemExit("fill: the audit's recomputed round 5 fills differ from this re-resolution")
 
 
+# ---------------------------------------------------------------------------------------------------- round 7
+def _prereg_r7_headings() -> dict[str, str]:
+    """PREREG_R7.md entry title -> date, from its '## YYYY-MM-DD title' headings."""
+    out = {}
+    for line in (R7 / "PREREG_R7.md").read_text().splitlines():
+        m = re.match(r"## (\d{4}-\d\d-\d\d) (.+)$", line)
+        if m:
+            out[m.group(2)] = m.group(1)
+    return out
+
+
+def _pow2_exp(q: Fraction) -> int:
+    """e for |q| = 2^-e exactly; refuses anything else."""
+    q = abs(q)
+    if q == 0 or q.numerator != 1 or q.denominator & (q.denominator - 1):
+        raise SystemExit(f"round 7: {q} is not a power of two")
+    return q.denominator.bit_length() - 1
+
+
+def _near_pow2_exp(q: Fraction) -> int:
+    """e for q = 2^-e to within one part in 10^9 (a rounding bound that is 2^-e plus a few ulps)."""
+    import math
+    x = -math.log2(float(q))
+    if abs(x - round(x)) > 1e-9:
+        raise SystemExit(f"round 7: {q} is not within 1e-9 of a power of two")
+    return round(x)
+
+
+def _licence(s: str, heads: dict[str, str]) -> str:
+    """'PREREG_R7.md <date> "<title>", item <k>' -> table text; the entry must exist with that date."""
+    m = re.fullmatch(r'PREREG_R7\.md (\d{4}-\d\d-\d\d) "(.+)", item (\d+)', s)
+    if not m or heads.get(m.group(2)) != m.group(1):
+        raise SystemExit(f"round 7: licence {s!r} names no PREREG_R7.md entry")
+    short = re.sub(r"^Round 7: ", "", m.group(2)).split(" (")[0].split(",")[0]
+    return f"{m.group(1)}, ``{tex(short)}'', item {m.group(3)}"
+
+
+def _claims_in(label: str) -> list[str]:
+    """'... (owner/repo #1, #2)' -> ['owner/repo#1', 'owner/repo#2'] (the last parenthesis of a row label)."""
+    m = re.search(r"\(([\w.-]+/[\w.-]+) (#\d+(?:, #\d+)*)\)$", label)
+    if not m:
+        raise SystemExit(f"round 7: no claim list in {label!r}")
+    return [m.group(1) + c for c in m.group(2).split(", ")]
+
+
+def round7(n: Numbers) -> str:
+    """Round 7: the count chain (REPORT_RECLASS_R7.json, as a table) and the G1 member probe of Trixi.jl #0 and #1
+    (REPORT_G1_R7.json, checked against its PIN). Returns the count-chain table's text."""
+    heads = _prereg_r7_headings()
+    rp = R7 / "REPORT_RECLASS_R7.json"
+    rc = jload(rp)
+    src = rel(rp)
+    rows = rc["count_chain"]["rows"]
+
+    def row(prefix: str) -> tuple[int, dict]:
+        hit = [(i, r) for i, r in enumerate(rows) if r["label"].startswith(prefix)]
+        if len(hit) != 1:
+            raise SystemExit(f"round 7: {len(hit)} count-chain rows start with {prefix!r}")
+        return hit[0]
+
+    for c in rc["count_chain"]["checks"]:   # re-check the report's own sums
+        if "parts" in c and rows[c["whole"]]["count"] != sum(rows[i]["count"] for i in c["parts"]):
+            raise SystemExit(f"round 7: count-chain check {c} fails")
+        if "minus" in c and rows[c["start"]]["count"] - sum(rows[i]["count"] for i in c["minus"]) != rows[c["equals"]]["count"]:
+            raise SystemExit(f"round 7: count-chain check {c} fails")
+    if rc["differs_from_expected"] is not None or sorted(rc["moved"]) != sorted(rc["expected"]):
+        raise SystemExit("round 7: the moved set differs from the expected set; the paper says they are equal")
+    named = {"Queue": "round 5 claims IN DOMAIN at queue time", "Prereg": "preregistered denominator",
+             "Reclass": "round 5 adapter-stage reclassifications (not among",
+             "UnderSpec": "minus UNDER-SPECIFIED", "NoRhs": "minus OUT OF DOMAIN: no injectable",
+             "After": "denominator after the entry", "ReachedRSix": "of the 15: reached in round 6",
+             "Precheck": "of the 15: removed by the compiled pre-check", "Pending": "of the 15: pending G1",
+             "Moose": "minus idaholab/moose#20", "ReclassAfter": "reclassifications after the entry",
+             "Anuga": "of the 12: in scope for COMPUTED-TRANSCRIBED", "Parked": "of the 12: parked",
+             "DeNr": "of the 12: NOT REACHED (compiled)"}
+    idx = {}
+    for k, prefix in named.items():
+        i, r = row(prefix)
+        idx[k] = i
+        n.put(f"rSeven{k}", r["count"], f"{src} :: count_chain.rows[{i}].count ({prefix} ...)")
+    d = rc["denominators"]
+    if (d["preregistered"], d["after_entry"]) != (rows[idx["Prereg"]]["count"], rows[idx["After"]]["count"]):
+        raise SystemExit("round 7: denominators differ from the count-chain rows")
+    ph = [r for r in rows if r["post_hoc"]]
+    if any(not r["licensed_by"] for r in ph) or any(r["licensed_by"] and not r["post_hoc"] for r in rows):
+        raise SystemExit("round 7: the paper says every licensed row is post hoc and every post-hoc row is licensed")
+    n.put("rSevenPostHocRows", len(ph), f"{src} :: count_chain.rows with post_hoc true")
+    n.put("rSevenRows", len(rows), f"{src} :: len(count_chain.rows)")
+    sessions = {len(c["call_paths"]) for c in rc["no_injectable_rhs"]["claims"]}
+    if len(sessions) != 1:
+        raise SystemExit("round 7: the no-injectable-RHS claims have different numbers of writer sessions")
+    n.put("rSevenRhsWriters", sessions.pop(), f"{src} :: len(no_injectable_rhs.claims[*].call_paths) (writer sessions per claim, all equal)")
+    for k, title in (("ClassDate", "Round 7: two classifications applied before queueing"),
+                     ("GradesDate", "Round 7: two evidence grades for compiled code"),
+                     ("GOneDate", "Round 7, G1: the Trixi.jl PERK member channel"),
+                     ("WritersDate", "Round 7, G1: adapter writers for Trixi.jl #0 and #1"),
+                     ("AnugaDate", "Round 7, anuga COMPUTED-TRANSCRIBED")):
+        hit = [v for t, v in heads.items() if t.startswith(title)]
+        if len(hit) != 1:
+            raise SystemExit(f"round 7: {len(hit)} PREREG_R7.md headings start with {title!r}")
+        n.put(f"rSeven{k}", hit[0], f"benchmark/claims_r7/PREREG_R7.md :: date of the heading '## <date> {title} ...'")
+    pre = (R7 / "PREREG_R7.md").read_text()
+    for quote in ("It is a rule made after seeing outcomes", "Everything below is a rule chosen knowing those residuals",
+                  "it was added before any writer ran", "and before any helper is transcribed or any probe input"):
+        if quote not in pre:
+            raise SystemExit(f"round 7: PREREG_R7.md no longer says {quote!r}")
+    # the table
+    out = [f"% generated by tools/harvest_numbers.py from {src} (sha256 {sha256(rp)}); do not edit",
+           r"\begin{tabularx}{\textwidth}{@{}r r >{\raggedright\arraybackslash}X "
+           r">{\raggedright\arraybackslash}p{4.3cm} l@{}}",
+           r"\toprule row & count & what is counted & licensed by (PREREG\_R7.md entry) & post hoc\\ \midrule"]
+    for i, r in enumerate(rows):
+        lic = _licence(r["licensed_by"], heads) if r["licensed_by"] else "--"
+        sep = r"\midrule" if i in (idx["Prereg"], idx["Reclass"]) else ""
+        if sep:
+            out.append(sep)
+        out.append(f"{i} & {r['count']} & {tex(r['label'])} & {lic} & {'post hoc' if r['post_hoc'] else '--'}\\\\")
+    out += [r"\bottomrule", r"\end{tabularx}"]
+
+    # G1
+    gp = R7 / "REPORT_G1_R7.json"
+    g = jload(gp)
+    gsrc = rel(gp)
+    pin = re.search(r"sha256 of `REPORT_G1_R7\.json` = `([0-9a-f]{64})`", (R7 / "REPORT_G1_R7.md").read_text())
+    if not pin or pin.group(1) != sha256(gp):
+        raise SystemExit("round 7: REPORT_G1_R7.json does not match the PIN in REPORT_G1_R7.md")
+    by = {c["claim"]: c for c in g["claims"]}
+    pend = _claims_in(rows[idx["Pending"]]["label"])
+    if sorted(by) != sorted(pend) or sorted(g["denominators"]["g1_claims_reached"]) != sorted(pend):
+        raise SystemExit("round 7: REPORT_G1_R7.json's claims differ from the count chain's pending-G1 row")
+    if (g["denominators"]["preregistered"], g["denominators"]["after_entry"]) != (d["preregistered"], d["after_entry"]):
+        raise SystemExit("round 7: REPORT_G1_R7.json's denominators differ from REPORT_RECLASS_R7.json")
+    n.put("gOneReached", len(g["denominators"]["g1_claims_reached"]), f"{gsrc} :: len(denominators.g1_claims_reached)")
+    reached6 = _claims_in(rows[idx["ReachedRSix"]]["label"])
+    if len(reached6) != rows[idx["ReachedRSix"]]["count"] or set(reached6) & set(pend):
+        raise SystemExit("round 7: the reached-in-round-6 row's claim list does not match its count")
+    n.put("rSevenReachedNow", len(reached6) + len(g["denominators"]["g1_claims_reached"]),
+          f"{src} :: count of row '{named['ReachedRSix']}' + {gsrc} :: len(denominators.g1_claims_reached)")
+    rr = sorted({_repo(c).split("/")[1] for c in reached6 + pend})
+    n.put("rSevenReachedRepos", " and ".join(rr) if len(rr) <= 2 else ", ".join(rr[:-1]) + f" and {rr[-1]}",
+          f"{src} :: repositories of the reached-in-round-6 row's claims and of {gsrc} :: denominators.g1_claims_reached")
+    writers, rewrites, smoke = set(), 0, 0
+    for tag, claim in (("Zero", "trixi-framework/Trixi.jl#0"), ("One", "trixi-framework/Trixi.jl#1")):
+        c = by[claim]
+        v, mc = c["verdict"], c["member_channel"]
+        if c["comparison"]["flag"] != "MATCH" or v["verdict"] != "ACCEPTED" or v["harvest_verdict"] != "ACCEPTED":
+            raise SystemExit(f"round 7: {claim} is not ACCEPTED with MATCH")
+        if mc["status"] != "OK" or not (c["member_sha256"] == mc["adapter_member_sha256"] == mc["fresh_sha256"]):
+            raise SystemExit(f"round 7: {claim}'s three member readings do not agree")
+        if not c["outcome"].startswith(f"ACCEPTED for the member with sha256 {c['member_sha256']}"):
+            raise SystemExit(f"round 7: {claim}'s outcome is not worded for the member")
+        n.put(f"gOne{tag}Sha", c["member_sha256"][:8], f"{gsrc} :: claims[{claim}].member_sha256, first 8 hex digits")
+        n.put(f"gOne{tag}Steps", mc["steps_observed"], f"{gsrc} :: claims[{claim}].member_channel.steps_observed")
+        n.put(f"gOne{tag}Verdict", v["verdict"], f"{gsrc} :: claims[{claim}].verdict.verdict")
+        n.put(f"gOne{tag}Match", c["comparison"]["flag"], f"{gsrc} :: claims[{claim}].comparison.flag")
+        w = c["writer"]
+        writers.add(w["writers"])
+        rewrites += w["rewrites_used"]
+        smoke += w["smoke_first_attempt"] == "PASS" and w["smoke_final"] == "PASS"
+    if writers != {1}:
+        raise SystemExit("round 7: the paper says one writer session per key")
+    n.put("gOneWriters", 1, f"{gsrc} :: claims[*].writer.writers (all equal)")
+    n.put("gOneRewrites", rewrites, f"{gsrc} :: sum of claims[*].writer.rewrites_used")
+    n.put("gOneSmokePass", smoke, f"{gsrc} :: claims[*] with writer.smoke_first_attempt and smoke_final PASS")
+    n.put("gOneKeys", len({c["key"] for c in g["claims"]}), f"{gsrc} :: distinct claims[*].key")
+    sm = jload(R7 / "g1_writers" / "SMOKE_G1_R7.json")
+    if sorted(r["final"] for r in sm["rows"]) != ["PASS"] * len(g["claims"]):
+        raise SystemExit("round 7: SMOKE_G1_R7.json does not record PASS for every G1 key")
+    fz = jload(R7 / "g1_writers" / "FREEZE_G1_R7.json")
+    if {k["claim"]: k["adapter_sha256"] for k in fz["keys"]} != {c["claim"]: c["writer"]["adapter_sha256"] for c in g["claims"]}:
+        raise SystemExit("round 7: the probed adapters are not the ones FREEZE_G1_R7.json pins")
+    # #0: the orders VERIFIED on both sides
+    o0 = by["trixi-framework/Trixi.jl#0"]["verdict"]["orders"]
+    ver = [int(k) for k in sorted(o0, key=int) if o0[k]["autonomous"] == o0[k]["nonautonomous"] == "VERIFIED"]
+    if ver != list(range(1, len(ver) + 1)):
+        raise SystemExit("round 7: #0's VERIFIED orders are not 1..p")
+    n.put("gOneZeroVerOrder", max(ver), f"{gsrc} :: claims[#0].verdict.orders: highest order VERIFIED on both sides (all below too)")
+    # #1: order 3 within bound; where
+    c1 = by["trixi-framework/Trixi.jl#1"]
+    o1 = c1["verdict"]["orders"]
+    if o1["3"]["nonautonomous"] != "COMPUTED-WITHIN-BOUND" or any(o1[k]["nonautonomous"] == "VERIFIED" for k in o1):
+        raise SystemExit("round 7: #1's non-autonomous order 3 is not COMPUTED-WITHIN-BOUND or something is VERIFIED")
+    if "at best COMPUTED-WITHIN-BOUND, never VERIFIED" not in c1["expected"]:
+        raise SystemExit("round 7: #1's expected line no longer holds the quoted words")
+    bl = c1["bound_line"]
+    if set(bl["residuals_order3"]["stored c (x = c)"].values()) != {"0"} \
+            or set(bl["residuals_order3"]["row sums (x = r)"].values()) == {"0"}:
+        raise SystemExit("round 7: #1's order conditions are not exact against stored c and inexact on the row sums")
+    off = [r for r in bl["stage_rows"] if Fraction(r["c_minus_row_sum"]) != 0]
+    if [r["row"] for r in off] != bl["rows_off"]:
+        raise SystemExit("round 7: rows_off differs from the stage rows")
+    n.put("gOneOneRowsOff", ", ".join(map(str, bl["rows_off"])), f"{gsrc} :: claims[#1].bound_line.rows_off")
+    n.put("gOneOneRowMaxExp", min(_pow2_exp(Fraction(r["c_minus_row_sum"])) for r in off),
+          f"{gsrc} :: claims[#1].bound_line.stage_rows: largest |c_minus_row_sum| = 2^-e, e")
+    tight = min(off, key=lambda r: Fraction(r["bound"]) / abs(Fraction(r["c_minus_row_sum"])))
+    ratio = Fraction(tight["bound"]) / abs(Fraction(tight["c_minus_row_sum"]))
+    n.put("gOneOneTightRow", tight["row"], f"{gsrc} :: claims[#1].bound_line.stage_rows: row with the least bound / |c - row sum|")
+    n.put("gOneOneTightResExp", _pow2_exp(Fraction(tight["c_minus_row_sum"])), f"{gsrc} :: that row's |c_minus_row_sum| = 2^-e, e")
+    n.put("gOneOneTightBoundExp", _near_pow2_exp(Fraction(tight["bound"])), f"{gsrc} :: that row's bound ~ 2^-e, e")
+    n.put("gOneOneTightFactor", round(float(ratio)), f"{gsrc} :: that row's bound / |c_minus_row_sum|, rounded ({float(ratio):.15g})")
+    # secondary BLAS line
+    sb = g["secondary_blas_line"]
+    sp = ROOT / sb["file"]
+    if sha256(sp) != sb["sha256"]:
+        raise SystemExit("round 7: SPIKE_G1_R7.md differs from the sha256 REPORT_G1_R7.json cites")
+    threads = []
+    for r in sb["perk3_rows"]:
+        m = re.match(r"\| (\d+) ", r["text"])
+        threads.append(int(m.group(1)))
+        if sp.read_text().splitlines()[r["line"] - 1] != r["text"]:
+            raise SystemExit(f"round 7: SPIKE_G1_R7.md line {r['line']} no longer holds the cited row")
+    n.put("gOneMembers", len(threads), f"{gsrc} :: len(secondary_blas_line.perk3_rows) (one member per BLAS setting)")
+    n.put("gOneThreads", ", ".join(map(str, threads[:-1])) + f" and {threads[-1]}",
+          f"{gsrc} :: secondary_blas_line.perk3_rows[*].text, first cell (BLAS threads)")
+    t2 = next(r["text"] for r in sb["perk3_rows"] if r["text"].startswith("| 2 "))
+    if "exactly order 3 in the doubles" not in t2 or threads[0] != 1:
+        raise SystemExit("round 7: the BLAS 2 row no longer says exactly order 3, or the first row is not BLAS 1")
+    t4 = next(r["text"] for r in sb["perk3_rows"] if r["text"].startswith("| 4 "))
+    m = re.fullmatch(r"\| 4 \| [^|]+\| \*\*2\^-(\d+)\*\* \|.*", t4)
+    if not m:
+        raise SystemExit("round 7: the BLAS 4 row's equation residual cell is not '**2^-e**'")
+    n.put("gOneBlasFourEqExp", int(m.group(1)), f"{gsrc} :: secondary_blas_line.perk3_rows (BLAS 4), NLsolve equation cell 2^-e, e")
+    if "order 2 is exact in all three members" not in sb["perk2"]["text"]:
+        raise SystemExit("round 7: the PERK2 secondary line no longer says exact in all three members")
+    m = re.search(r"so 1e-11 is about 1e-(\d+) relative", sp.read_text())
+    if not m:
+        raise SystemExit("round 7: SPIKE_G1_R7.md no longer states the relative spectrum change")
+    n.put("gOneSpecRelExp", int(m.group(1)), f"{rel(sp)} (sha256 cited in {gsrc}) :: 'so 1e-11 is about 1e-e relative', e")
+    return "\n".join(out) + "\n"
+
+
 # ---------------------------------------------------------------------------------------------------- prereg
 # Timing of each dated line, as the line itself states it. Each entry is (class, quote); the quote must occur in
 # the line (checked), so the class is traceable to the record's own words. AFTER = the line says it was written
@@ -1338,12 +1570,14 @@ def build() -> dict[Path, str]:
     round5b(n)
     r6t = round6(n)
     fill_r7(n)
+    r7t = round7(n)
     dl = prereg(n)
     gt = guard_rows(n)
     return {OUT / "numbers.tex": n.text(), OUT / "repo_table.tex": repo_table(pop, r1, rb),
             OUT / "dated_lines_table.tex": dated_table(dl), OUT / "guard_table.tex": gt,
             OUT / "alluvial_figure.tex": alluvial_figure(r1, r2), OUT / "probe_figure.tex": probe_figure(),
-            OUT / "status_figure.tex": status_figure(), OUT / "r6_reach_table.tex": r6t}
+            OUT / "status_figure.tex": status_figure(), OUT / "r6_reach_table.tex": r6t,
+            OUT / "r7_count_table.tex": r7t}
 
 
 def main(argv: list[str]) -> int:

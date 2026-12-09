@@ -135,6 +135,89 @@ def test_round6_numbers_match_the_report_and_add_up():
     assert "%" not in sec and "percent" not in sec.lower()
 
 
+def test_round7_numbers_match_the_reports_and_add_up():
+    """The sec:r7 counts and G1 values: read back from REPORT_RECLASS_R7.json and REPORT_G1_R7.json by a plain path."""
+    from fractions import Fraction
+    num = _numbers()
+    r7 = ROOT / "benchmark" / "claims_r7"
+    rc = json.loads((r7 / "REPORT_RECLASS_R7.json").read_text())
+    rows = rc["count_chain"]["rows"]
+    counts = [r["count"] for r in rows]
+    i = {k: int(v) for k, v in num.items() if k.startswith("rSeven") and v.isdigit()}
+    # the chain the paper states: 36 = 23 + 13; 23 -> 15; 13 -> 12
+    assert (i["rSevenQueue"], i["rSevenPrereg"], i["rSevenReclass"]) == (counts[0], counts[1], counts[2])
+    assert i["rSevenQueue"] == i["rSevenPrereg"] + i["rSevenReclass"]
+    assert i["rSevenPrereg"] - i["rSevenUnderSpec"] - i["rSevenNoRhs"] == i["rSevenAfter"] == rc["denominators"]["after_entry"]
+    assert i["rSevenPrereg"] == rc["denominators"]["preregistered"]
+    assert i["rSevenReclass"] - i["rSevenMoose"] == i["rSevenReclassAfter"]
+    assert i["rSevenReachedRSix"] + i["rSevenPrecheck"] + i["rSevenPending"] == i["rSevenAfter"]
+    assert i["rSevenAnuga"] + i["rSevenParked"] + i["rSevenDeNr"] == i["rSevenReclassAfter"]
+    assert i["rSevenUnderSpec"] + i["rSevenNoRhs"] == len(rc["moved"])
+    assert i["rSevenPostHocRows"] == sum(r["post_hoc"] for r in rows) and i["rSevenRows"] == len(rows)
+    # the table: one line per row; post hoc exactly where the JSON says so
+    tab = [l for l in (PAPER / "r7_count_table.tex").read_text().splitlines() if re.match(r"\d+ & \d+ & ", l)]
+    assert len(tab) == len(rows)
+    for k, (line, r) in enumerate(zip(tab, rows)):
+        assert line.startswith(f"{k} & {r['count']} & ")
+        assert line.endswith("& post hoc\\\\") == r["post_hoc"]
+        assert (r["licensed_by"] is None) == (" & -- & " in line)
+    # G1
+    g = json.loads((r7 / "REPORT_G1_R7.json").read_text())
+    by = {c["claim"]: c for c in g["claims"]}
+    c0, c1 = by["trixi-framework/Trixi.jl#0"], by["trixi-framework/Trixi.jl#1"]
+    assert num["gOneZeroSha"] == c0["member_sha256"][:8] and num["gOneOneSha"] == c1["member_sha256"][:8]
+    assert num["gOneZeroVerdict"] == num["gOneOneVerdict"] == "ACCEPTED"
+    assert num["gOneZeroMatch"] == num["gOneOneMatch"] == "MATCH"
+    assert all(c0["verdict"]["orders"][k][s] == "VERIFIED" for k in ("1", "2") for s in ("autonomous", "nonautonomous"))
+    assert int(num["gOneZeroVerOrder"]) == 2
+    assert c1["verdict"]["orders"]["3"]["nonautonomous"] == "COMPUTED-WITHIN-BOUND"
+    assert int(num["gOneReached"]) == len(g["denominators"]["g1_claims_reached"]) == i["rSevenPending"]
+    assert i["rSevenReachedNow"] == i["rSevenReachedRSix"] + int(num["gOneReached"])
+    assert num["gOneRewrites"] == "0" and num["gOneWriters"] == "1" and num["gOneSmokePass"] == num["gOneKeys"] == "2"
+    st = {r["row"]: r for r in c1["bound_line"]["stage_rows"]}
+    assert num["gOneOneRowsOff"] == "3, 4, 6, 8"
+    row8 = st[int(num["gOneOneTightRow"])]
+    assert abs(Fraction(row8["c_minus_row_sum"])) == Fraction(1, 2 ** int(num["gOneOneTightResExp"]))
+    assert int(num["gOneOneTightResExp"]) == int(num["gOneOneRowMaxExp"]) == 55
+    assert Fraction(1, 2 ** 54) <= Fraction(row8["bound"]) < Fraction(1, 2 ** 54) * (1 + Fraction(1, 10 ** 9))
+    assert num["gOneOneTightBoundExp"] == "54" and num["gOneOneTightFactor"] == "2"
+    assert num["gOneMembers"] == str(len(g["secondary_blas_line"]["perk3_rows"])) and num["gOneThreads"] == "1, 2 and 4"
+    assert num["gOneBlasFourEqExp"] == "54" and num["gOneSpecRelExp"] == "14"
+    # sec:r7 prints no percentage and every \hn in it is defined (the global test checks the source line)
+    body = (PAPER / "main.tex").read_text()
+    sec = body.split(r"\label{sec:r7}", 1)[1].split(r"\section{", 1)[0]
+    sec = "\n".join(l for l in sec.splitlines() if not l.lstrip().startswith("%"))
+    assert "%" not in sec and "percent" not in sec.lower()
+    assert "proven" not in sec.lower()
+
+
+def test_round7_generator_fails_closed_on_a_missing_key(tmp_path, monkeypatch):
+    """A report without a field the paper reads stops the generator; it never writes a default."""
+    hn = _load()
+    src = ROOT / "benchmark" / "claims_r7"
+    work = tmp_path / "claims_r7"
+    work.mkdir()
+    for name in ("PREREG_R7.md", "REPORT_RECLASS_R7.json", "REPORT_G1_R7.json", "REPORT_G1_R7.md", "SPIKE_G1_R7.md"):
+        (work / name).write_bytes((src / name).read_bytes())
+    (work / "g1_writers").mkdir()
+    for name in ("SMOKE_G1_R7.json", "FREEZE_G1_R7.json"):
+        (work / "g1_writers" / name).write_bytes((src / "g1_writers" / name).read_bytes())
+    monkeypatch.setattr(hn, "R7", work)
+    monkeypatch.setattr(hn, "rel", lambda p: p.as_posix())   # the copies are outside the repository
+    hn.round7(hn.Numbers())   # the copy as is: passes
+    rc = json.loads((work / "REPORT_RECLASS_R7.json").read_text())
+    del rc["denominators"]["after_entry"]
+    (work / "REPORT_RECLASS_R7.json").write_text(json.dumps(rc))
+    import pytest
+    with pytest.raises(KeyError):
+        hn.round7(hn.Numbers())
+    (work / "REPORT_RECLASS_R7.json").write_bytes((src / "REPORT_RECLASS_R7.json").read_bytes())
+    g = json.loads((work / "REPORT_G1_R7.json").read_text())
+    (work / "REPORT_G1_R7.json").write_text(json.dumps(g) + "\n")   # bytes differ from the PIN
+    with pytest.raises(SystemExit, match="PIN"):
+        hn.round7(hn.Numbers())
+
+
 def test_dated_lines_cover_section_12():
     hn = _load()
     rows = hn.dated_lines()

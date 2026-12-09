@@ -76,7 +76,9 @@ adapter failed. The other \hn{rFiveNotReached} of \hn{rFiveInDomain} claims neve
 reach, not the verdict logic, limits what we can say. Round~6, on the same claims with a new keying, reached
 \hn{rSixMThree} of \hn{rSixClaims} claims, all \vw{ACCEPTED}, with no defect found. Its gate passes only under a
 convention we adopted for one adapter form; without it, \hn{rSixMThreePb} of \hn{rSixClaims} claims were probed and
-the gate fails.
+the gate fails. Round~7 reached the two Trixi.jl claims, both \vw{ACCEPTED}, with order~3 for one of them only within a
+rounding bound, and found that the docs' constructor calls do not name one method: the coefficients change with the
+BLAS thread count, so its verdicts are for frozen coefficient bytes, named by sha256.
 \end{abstract}
 
 \paragraph{How to read the grades.} Each claim carries one of three marks. \gP\ means a number from a run whose
@@ -992,13 +994,124 @@ and \hn{fillChanged} of \hn{fillRFiveFills} round-5 fills changes. An audit of e
 rounds 4 to 6 (\fp{benchmark/claims_r7/AUDIT_FILL_R7.md}) found \hn{fillAuditNameOrders}, \hn{fillAuditContradicted}
 of them contradicted by its evidence, and \hn{fillAuditReal} reported verdicts resting on one.
 
-\textbf{Next: round~7, preregistered, not run.} A dated entry of 2026-12-08 (\fp{benchmark/claims_r7/PREREG_R7.md}),
-written after rounds 5 and 6 and labelled as a rule made after seeing outcomes, adds two classifications applied
-before queueing. UNDER-SPECIFIED: the docs give only an open range and no example reachable by a committed
-link-chain check names the member, decided from that record alone. OUT OF DOMAIN, no injectable right-hand side:
-the step cannot take our $f$ without redefining package internals, and two writer sessions must each return that
-reason naming the same stage operator. Round~7 has no results yet. Its reports must give both denominators: the
-preregistered \hn{rSixClaims} claims and the count after the entry, with the moved claims listed by key.
+% =====================================================================================================
+\section{Round 7: two classifications, and a constructor call that names no single method}\label{sec:r7}
+
+Round~7 has two parts so far. The first moves some claims out of the count by rules written after rounds 5 and 6.
+The second reaches the two Trixi.jl claims that round~6 left as NOT REACHED, and in doing so finds that the docs'
+constructor calls do not name one method. The preregistration calls this second part G1, a name unrelated to the
+loader's guard G1 (Section~\ref{sec:guards}). Every rule is a dated entry in \fp{benchmark/claims_r7/PREREG_R7.md}; the
+counts are from \fp{REPORT_RECLASS_R7.json} and the G1 results from \fp{REPORT_G1_R7.json} (its sha256 checked against
+the PIN in \fp{REPORT_G1_R7.md}), both in that directory.
+
+\textbf{The entries, in order, and when each was written.} Each entry says in its first lines what was known when
+it was written; we repeat that here.
+\begin{description}[style=nextline,leftmargin=2.2em,font=\normalfont\itshape]
+\item[\hn{rSevenClassDate}, two classifications applied before queueing] Written after rounds 5 and 6 reported
+  the claims it moves as NOT REACHED. It calls itself ``a rule made after seeing outcomes''.
+\item[\hn{rSevenGradesDate}, two evidence grades for compiled code] Defines COMPUTED-TRANSCRIBED and RECOVERED before
+  any code for them exists. Its item~3 also applies one post-hoc label (moose \#20, below).
+\item[\hn{rSevenGOneDate}, G1, the Trixi.jl member channel] Written after both G1 spikes, so after we knew the
+  coefficients and their order residuals at three BLAS settings. It says every rule in it was chosen knowing those
+  residuals. It states the expected outcome of both probes.
+\item[\hn{rSevenAnugaDate}, anuga COMPUTED-TRANSCRIBED, the error branch and the wheel limit] Written after
+  groundwork whose result cannot depend on any claim's outcome, and before any helper was transcribed or any probe
+  input chosen.
+\item[\hn{rSevenWritersDate}, G1 adapter writers] Written after the member records were frozen and before any
+  writer session for these keys existed.
+\end{description}
+
+\textbf{The count chain.} Table~\ref{tab:r7chain} is the chain as the report gives it, every row with its source
+in the JSON. The \hn{rSevenQueue} claims that were in domain at queue time in round~5 split into the
+\hn{rSevenPrereg} in-domain claims (the preregistered population of round~6) and \hn{rSevenReclass} claims that round~5
+reclassified at the adapter stage as compiled. The first entry moves \hn{rSevenUnderSpec} claim (Trixi.jl \#2,
+UNDER-SPECIFIED: the docs say only ``at least five'' stages) and \hn{rSevenNoRhs} claims (XCALibre.jl \#3--\#9, OUT OF
+DOMAIN: no injectable right-hand side, where each needed \hn{rSevenRhsWriters} blind writer sessions to name the same
+stage operator), so \hn{rSevenPrereg} becomes \hn{rSevenAfter}. The second entry takes moose \#20 out of the
+\hn{rSevenReclass}, because it states no scheme and no order, so \hn{rSevenReclass} becomes
+\hn{rSevenReclassAfter}. It is not one of the \hn{rSevenPrereg} and does not touch that count. The \hn{rSevenPostHocRows}
+rows the JSON marks post hoc are the three subtractions, and each cites the entry and item that licenses it.
+
+Two things are separate here. The \emph{rules} were written after the outcomes they act on were known, and they are
+post hoc. Their \emph{application} was predicted: item~3 of the first entry names the set it expects to move,
+stated before the rules were run, and the report finds the moved set equal to it. Nobody moved a claim by hand. One
+weakness remains: the link-chain record that decides UNDER-SPECIFIED was built on the same day, after the expected
+answer was known (the report says so). So for every round~7 result we give both denominators, the preregistered
+\hn{rSevenPrereg} claims and the \hn{rSevenAfter} after the entry. Neither one replaces the other.
+
+\begin{table}[!tbp]
+\centering\footnotesize
+\input{r7_count_table.tex}
+\caption{The round~7 count chain, all \hn{rSevenRows} rows. Generated by \fp{tools/harvest_numbers.py} from
+\fp{benchmark/claims_r7/REPORT_RECLASS_R7.json}, which writes no report unless its sums hold (rows 0--3, 4--7, 7--10,
+11--13, 13--16); the script checks them again. ``Licensed by'' names the \fp{PREREG_R7.md} entry by date, title and
+item, and the script checks that the entry exists with that date. Row~10's label dates from before the G1 probe.}
+\label{tab:r7chain}
+\end{table}
+
+\textbf{G1: the docs name a family, not a method.} This finding comes from two spikes run before the
+probe, not from a pinned run. Trixi.jl \#0 and \#1 claim second and third order for the
+methods built by \code{PairedExplicitRK2(6, tspan, semi)} and \code{PairedExplicitRK3(8, tspan, semi)}. These calls
+build their coefficients with an optimiser over the eigenvalues of the semidiscretisation's Jacobian. On our VM the
+Jacobian is bitwise stable. The eigenvalues are not: under multithreaded OpenBLAS they move by about
+$10^{-\hn{gOneSpecRelExp}}$ relative, and the optimiser turns that into different coefficients. At BLAS threads
+\hn{gOneThreads} we got \hn{gOneMembers} distinct members of each family, each reproducible byte for byte at its own
+setting [tested, one machine; \fp{SPIKE_G1_R7.md}]. Julia's default thread count follows the CPU count, so the member
+a run gets depends on the machine. Which member the published docs page used we do not know: it was built with
+another Julia, on an unknown runner, with no manifest [conjecture: probably none of ours]. This is not a defect claim
+against the package. The docs promise an order, and the spread is in the optimiser's free choices. It does change
+what a verdict can be about. A verdict is about a \emph{member}: frozen coefficient bytes plus pinned code, named by
+the sha256 of those bytes (\fp{g1_member/claim_*/MEMBER.txt}). It is never about the constructor call.
+
+We froze the BLAS\,=\,1 member, chosen by a rule that does not look at residuals: it is the single-threaded build, and
+it reproduces the first spike's tables byte for byte, on a machine with a different CPU count. We did not choose the
+BLAS\,=\,2 member, even though it is the one that is exactly order~3 for \#1. Choosing it would select the member by
+its outcome.
+
+\textbf{How the adapters were made.} The entry of \hn{rSevenWritersDate} fixed the rules before any writer ran.
+Each of the \hn{gOneKeys} keys had \hn{gOneWriters} writer session, and it was blind: no coefficient hashes, no
+spike, no prereg text, no expected orders, and nothing about BLAS threads. The writers got the docs lines, the
+constructor call and the contract. The contract line that makes the adapter expose the member it built as
+\code{MEMBER} was added before any writer ran (\fp{CONTRACT_G1_R7.md}, ``Member channel''). Both adapters passed
+round~6's smoke at the first attempt (\hn{gOneSmokePass} of \hn{gOneKeys}), so \hn{gOneRewrites} rewrites were used.
+They were frozen by sha256 before any probe (\fp{FREEZE_G1_R7.json}). The harness, not the writer, pins
+\code{OPENBLAS\_NUM\_THREADS=1}. The probe checks the member three ways: the hash of the adapter's \code{MEMBER}, the
+hash of a fresh rebuild from the docs call, and the hash of the coefficients the package's own step code actually ran
+with, recorded at every call of that code the probe observed (\hn{gOneZeroSteps} for \#0, \hn{gOneOneSteps} for
+\#1). For both keys all three equal \fp{MEMBER.txt}.
+The writers were blind, but they were not independent: they share one model and the same inputs.
+
+\textbf{Results}\gP. Both claims are in both denominators: \hn{gOneReached} of \hn{rSevenPrereg} preregistered claims
+and \hn{gOneReached} of \hn{rSevenAfter} after the entry. With round~6's \hn{rSevenReachedRSix}, \hn{rSevenReachedNow}
+of the \hn{rSevenAfter} claims have now been reached (\hn{rSevenReachedNow} of \hn{rSevenPrereg}). Both expected
+outcomes below were written in the G1 entry of \hn{rSevenGOneDate}, and the writer rules on \hn{rSevenWritersDate},
+before the probe ran.
+\begin{description}[style=nextline,leftmargin=2.2em,font=\normalfont\itshape]
+\item[Trixi.jl \#0, for the member with sha256 \code{\hn{gOneZeroSha}\ldots}] \vw{\hn{gOneZeroVerdict}}. Orders 1 to
+  \hn{gOneZeroVerOrder} are \vw{VERIFIED} on both the autonomous and the non-autonomous side: the order conditions
+  hold exactly in the rationals of the stored doubles. Expected: order~2 exact. Comparison: \hn{gOneZeroMatch}.
+\item[Trixi.jl \#1, for the member with sha256 \code{\hn{gOneOneSha}\ldots}] \vw{\hn{gOneOneVerdict}}, with order~3
+  \vw{COMPUTED-WITHIN-BOUND}. It is not certified. Expected: ``at best COMPUTED-WITHIN-BOUND, never VERIFIED''.
+  Comparison: \hn{gOneOneMatch}.
+\end{description}
+Here is where ``within bound'' sits for \#1. Against the stored stage times $c$, the order conditions up to order~3
+hold exactly. But the stored $c$ differs from the row sums of $A$ in rows \hn{gOneOneRowsOff}, by up to
+$2^{-\hn{gOneOneRowMaxExp}}$, and that is what keeps the claim from certification. Each difference is inside its
+rounding bound. The tightest margin is row~\hn{gOneOneTightRow}: it is off by $2^{-\hn{gOneOneTightResExp}}$ against a
+bound of about $2^{-\hn{gOneOneTightBoundExp}}$, a factor of \hn{gOneOneTightFactor}. In both cases \vw{ACCEPTED} means
+the published order matched what the code does. Nothing was caught.
+
+\textbf{Secondary line, not a verdict and not scored.} The spike also measured the members we did not freeze. Order~2
+is exact in all \hn{gOneMembers} members of \#0. For \#1, the BLAS\,=\,2 member is exactly order~3 in the doubles,
+and the BLAS\,=\,4 member leaves a residual of $2^{-\hn{gOneBlasFourEqExp}}$ in the nonlinear equation its
+construction solves. So \#1's grade depends on the member. A run of the docs call alone on another machine could get
+a different grade, and it would be grading a different method.
+
+\textbf{What remains.} The \hn{rSevenAnuga} anuga claims among the \hn{rSevenReclassAfter} (generic RK2/RK3, \#3,
+\#4, \#11, \#12) are being graded under COMPUTED-TRANSCRIBED. The dated entries exist, and nothing has been scored
+yet. Of the rest of the \hn{rSevenReclassAfter}, the JSON records \hn{rSevenParked} moose claims as parked and
+\hn{rSevenDeNr} anuga claims (DE1/DE2) as NOT REACHED (compiled). The \hn{rSevenPrecheck} moose claims removed by
+round~6's compiled pre-check stay in the \hn{rSevenAfter}, not reached.
 
 % =====================================================================================================
 \section{Limits}\label{sec:limits}
@@ -1040,8 +1153,15 @@ preregistered \hn{rSixClaims} claims and the count after the entry, with the mov
   \hn{rSixReachedRepo} (Section~\ref{sec:r6}).
 \item \textbf{Round~6's gate passes on a convention.} Without the LSRK wrapper convention, M3p is \hn{rSixMThreePb}
   of \hn{rSixClaims} claims and the gate fails (Section~\ref{sec:r6}).
-\item \textbf{Round~7's writers are blind, not independent.} Its two writer sessions per key do not see each other's
-  output, but they share one model family and one brief, so their errors can be correlated.
+\item \textbf{Round~7's writers are blind, not independent.} The two sessions per claim behind ``no injectable
+  right-hand side'' do not see each other's output, and the G1 writers saw no hashes or residuals, but all share one
+  model family and the same inputs, so their errors can be correlated (Section~\ref{sec:r7}).
+\item \textbf{The G1 member result is from one machine.} The \hn{gOneMembers} members at BLAS threads
+  \hn{gOneThreads} were built on our VM only.
+\item \textbf{The docs page's own member is unknown.} The G1 verdicts are for the members we froze, not for whatever
+  the published page ran.
+\item \textbf{The population is still small and concentrated.} After round~7 it is \hn{rSevenAfter} claims (or
+  \hn{rSevenPrereg} preregistered), and all \hn{rSevenReachedNow} reached ones are in \hn{rSevenReachedRepos}.
 \item \textbf{Grep recall was not measured.}
 \item \textbf{Guards are not blind to round~1.} They were designed after several repositories' extraction outputs
   were seen (s12). Round~2's blind loader is blind to round-2 records only.
