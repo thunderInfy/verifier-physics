@@ -1,10 +1,12 @@
 {
  "ancestry_at_generation": {
+  "controls": true,
   "phase_a": true,
   "run_from": "found",
-  "step0": true
+  "step0": true,
+  "step0_branch": true
  },
- "builder_sha256": "6ca4f6b35fd36308b709d8b0fd65070695c6f7fce150289703903a9cb47adcb8",
+ "builder_sha256": "9deb8e911825c07efbd5c6ebb69c9f45841e1d291d1ec2de40582706c817cb4f",
  "cited_kills_2b": {
   "coefficient": [
    {
@@ -56,9 +58,215 @@
   ]
  },
  "commits": {
+  "controls_subject": "R7 anuga CT step 4: CONTROLS_R7 (negative controls run before any claim run: both NO GRADE with the rules on, both graded wrongly with their rule switched off; two positive toys graded as Euler)",
   "phase_a_subject": "R7 anuga CT phase A: transcriptions, bitwise check vs the shipped entries, mutation control, coverage, probed inputs",
-  "run_from_subject": "R7 anuga CT phase B: phase_b_r7.py (equivalence by execution, shadow trace, replay, exact-type runs, grades), the commit the phase B runs are made from",
+  "phase_b_first_run_subject": "R7 anuga CT phase B: phase_b_r7.py (equivalence by execution, shadow trace, replay, exact-type runs, grades), the commit the phase B runs are made from",
+  "run_from_subject": "R7 anuga CT step 4: phase_b_r7.py (valued-form runs under the branch-rule entry, controls gate, grades from the valued run, ancestry for the branch-rule entry and the controls), the commit the step 4 runs are made from",
+  "step0_branch_subject": "R7 anuga: branch-rule entry (valued forms, constant-form vs value-decided comparisons, both-arms rule, structural-zero division, negative controls), before any grade was computed",
   "step0_subject": "R7 anuga: rulings entry (domain of #3/#4 = Generic_Domain, EQUIVALENT-AT-INTERFACE by execution, erratum), before any phase B run"
+ },
+ "controls": {
+  "controls_json_sha256": "c29f549e984b8e0bf792118e7febb5a261529cab836e3b2d3193d1033c3286c9",
+  "ok": true,
+  "runs": [
+   {
+    "outcome": "NO GRADE",
+    "rules": {
+     "arm_rule": true,
+     "structural_zero": true
+    },
+    "silent_zero_divisions": [],
+    "table": {
+     "A": [
+      [
+       "0"
+      ]
+     ],
+     "b": [
+      "2"
+     ],
+     "c": [
+      "0"
+     ]
+    },
+    "toy": "ARMS_DIFFER",
+    "why": "arm rule: 6 value-decided comparison(s) with arms not identical"
+   },
+   {
+    "outcome": "GRADE",
+    "rules": {
+     "arm_rule": false,
+     "structural_zero": true
+    },
+    "silent_zero_divisions": [],
+    "table": {
+     "A": [
+      [
+       "0"
+      ]
+     ],
+     "b": [
+      "2"
+     ],
+     "c": [
+      "0"
+     ]
+    },
+    "toy": "ARMS_DIFFER",
+    "why": "arm rule OFF: arms not checked"
+   },
+   {
+    "outcome": "NO GRADE",
+    "rules": {
+     "arm_rule": true,
+     "structural_zero": true
+    },
+    "silent_zero_divisions": [],
+    "table": null,
+    "toy": "VALUE_ZERO",
+    "why": "the reused probe returned REJECTED (nonlinear op on the state: the map's output is a nonlinear value)"
+   },
+   {
+    "outcome": "GRADE",
+    "rules": {
+     "arm_rule": true,
+     "structural_zero": false
+    },
+    "silent_zero_divisions": [
+     {
+      "divisor": "1*y[0]",
+      "numerator": "value 0 (1*y[0] + -1*y[1])",
+      "result": "0 (value-zero read: rule off)",
+      "site": null
+     },
+     {
+      "divisor": "1*y[1]",
+      "numerator": "value 0 (1*y[0] + -1*y[1])",
+      "result": "0 (value-zero read: rule off)",
+      "site": null
+     },
+     {
+      "divisor": "1*y[0]",
+      "numerator": "value 0 (1*y[0] + -1*y[1])",
+      "result": "0 (value-zero read: rule off)",
+      "site": null
+     },
+     {
+      "divisor": "1*y[1]",
+      "numerator": "value 0 (1*y[0] + -1*y[1])",
+      "result": "0 (value-zero read: rule off)",
+      "site": null
+     },
+     {
+      "divisor": "1*y[0]",
+      "numerator": "value 0 (1*y[0] + -1*y[1])",
+      "result": "0 (value-zero read: rule off)",
+      "site": null
+     },
+     {
+      "divisor": "1*y[1]",
+      "numerator": "value 0 (1*y[0] + -1*y[1])",
+      "result": "0 (value-zero read: rule off)",
+      "site": null
+     }
+    ],
+    "table": {
+     "A": [
+      [
+       "0"
+      ]
+     ],
+     "b": [
+      "1"
+     ],
+     "c": [
+      "0"
+     ]
+    },
+    "toy": "VALUE_ZERO",
+    "why": "no value-decided comparison"
+   },
+   {
+    "outcome": "GRADE",
+    "rules": {
+     "arm_rule": true,
+     "structural_zero": true
+    },
+    "silent_zero_divisions": [],
+    "table": {
+     "A": [
+      [
+       "0"
+      ]
+     ],
+     "b": [
+      "1"
+     ],
+     "c": [
+      "0"
+     ]
+    },
+    "toy": "STRUCT_ZERO",
+    "why": "both arms identical at every value-decided comparison"
+   },
+   {
+    "outcome": "GRADE",
+    "rules": {
+     "arm_rule": true,
+     "structural_zero": true
+    },
+    "silent_zero_divisions": [],
+    "table": {
+     "A": [
+      [
+       "0"
+      ]
+     ],
+     "b": [
+      "1"
+     ],
+     "c": [
+      "0"
+     ]
+    },
+    "toy": "CONST_CMP",
+    "why": "no value-decided comparison"
+   }
+  ],
+  "valued_forms_sha256": "088dae83b5a435001096780b87504ba69cc4ce9e39358fac14772ff285ab3c7c",
+  "verdicts": [
+   {
+    "behaves": true,
+    "behaves_with_rules_on": true,
+    "control": "(i)",
+    "expect": "NO GRADE",
+    "fails_with_rule_off": true,
+    "rule": "arm_rule",
+    "toy": "ARMS_DIFFER"
+   },
+   {
+    "behaves": true,
+    "behaves_with_rules_on": true,
+    "control": "(ii)",
+    "expect": "NO GRADE or the right form",
+    "fails_with_rule_off": true,
+    "rule": "structural_zero",
+    "toy": "VALUE_ZERO"
+   },
+   {
+    "behaves": true,
+    "control": null,
+    "expect": "GRADE (Euler)",
+    "toy": "STRUCT_ZERO"
+   },
+   {
+    "behaves": true,
+    "control": null,
+    "expect": "GRADE (Euler)",
+    "toy": "CONST_CMP"
+   }
+  ],
+  "why": ""
  },
  "environment": {
   "anuga": "4.2.0",
@@ -254,70 +462,168 @@
  "grades": [
   {
    "claim": "GeoscienceAustralia/anuga_core#3",
-   "grade": "NO GRADE (COMPUTED-TRANSCRIBED not reached: the exact-type run on the reused probe stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631); no coefficient table)",
+   "grade": "COMPUTED-TRANSCRIBED: claimed order 2 HOLDS on the transcribed step (rk_round2 certifies order 2 on this table, autonomous and non-autonomous; exact non-autonomous order 2; table kind COMPUTED; reported on its own line, not ranked with the other grades, compiled-grades entry item 1); the coefficient table does not depend on the path (both arms identical at all 48 value-decided comparisons, branch-rule entry item 3)",
    "graded_statement": "the generic RK2/RK3 coefficient table the Generic_Domain docstring describes",
    "key": "3",
    "method": "rk2",
    "not_reached_de": "DE1/DE2 shallow-water path NOT REACHED (compiled, x*c/c at core_kernels.c:2453)",
    "order": 2,
    "reasons": [
-    "The reused round 5 probe (physverify.stepmap, unchanged) represents the state by LinearForms; `_update`'s `x == 0` test (quantity_openmp.c:631), kept in the transcription because dropping it is not faithful, is a comparison of a state value, which the probe stops on as a data-dependent branch. Its else arm `s / x` would also be a division by a form (nonlinear for the probe). No rule in PREREG_R7.md says how to decide that branch on exact types; we did not add one after the fact.",
+    "Step 4 (branch-rule entry): valued-form run of the shipped orchestration with the instrumented transcriptions at the reused probe's three (t, h) pairs, values from PHASE_A_R7's y0, lam, mu: RK-FORM, table A = [['0', '0'], ['1', '0']], b = ['1/2', '1/2'], c = ['0', '1']; comparisons kind a 48, kind b 48 (_update line 5 (quantity_openmp.c:631) == kind b: 48 (branches {'False': 42, 'True': 6}); _update line 8 (quantity_openmp.c:638) <= kind a: 48 (branches {'False': 48})); every kind b with both arms identical: True; structural-zero divisions 48; lockstep True (72 forms). Not graded (the grade is the order): this table is the textbook Heun / explicit trapezoidal tableau (A21 = 1, b = (1/2, 1/2), c = (0, 1)).",
+    "Phase B, before the branch-rule entry: the reused probe on plain LinearForms stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631) (kept below).",
     "Fraction run at the probed inputs (rk2): ran through; 631/638 decisions equal the doubles run's: True; element types after the step: ExactNum.",
     "EQUIVALENT-AT-INTERFACE by execution and a killed sign, index and coefficient fault on the state arithmetic: `_update`'s part is not void (rulings entry item 2)."
    ],
    "scheme": "Heun's predictor–corrector",
-   "table": null,
+   "table": {
+    "A": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "c": [
+     "0",
+     "1"
+    ]
+   },
    "trusted_step": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593 by transcriptions_r7.py:66 `_backup_centroid_values`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649 by transcriptions_r7.py:47 `_update`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610 by transcriptions_r7.py:61 `_saxpy_centroid_values`"
   },
   {
    "claim": "GeoscienceAustralia/anuga_core#11",
-   "grade": "NO GRADE (COMPUTED-TRANSCRIBED not reached: the exact-type run on the reused probe stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631); no coefficient table)",
+   "grade": "COMPUTED-TRANSCRIBED: claimed order 2 HOLDS on the transcribed step (rk_round2 certifies order 2 on this table, autonomous and non-autonomous; exact non-autonomous order 2; table kind COMPUTED; reported on its own line, not ranked with the other grades, compiled-grades entry item 1); the coefficient table does not depend on the path (both arms identical at all 48 value-decided comparisons, branch-rule entry item 3)",
    "graded_statement": null,
    "key": "11",
    "method": "rk2",
    "not_reached_de": null,
    "order": 2,
    "reasons": [
-    "The reused round 5 probe (physverify.stepmap, unchanged) represents the state by LinearForms; `_update`'s `x == 0` test (quantity_openmp.c:631), kept in the transcription because dropping it is not faithful, is a comparison of a state value, which the probe stops on as a data-dependent branch. Its else arm `s / x` would also be a division by a form (nonlinear for the probe). No rule in PREREG_R7.md says how to decide that branch on exact types; we did not add one after the fact.",
+    "Step 4 (branch-rule entry): valued-form run of the shipped orchestration with the instrumented transcriptions at the reused probe's three (t, h) pairs, values from PHASE_A_R7's y0, lam, mu: RK-FORM, table A = [['0', '0'], ['1', '0']], b = ['1/2', '1/2'], c = ['0', '1']; comparisons kind a 48, kind b 48 (_update line 5 (quantity_openmp.c:631) == kind b: 48 (branches {'False': 42, 'True': 6}); _update line 8 (quantity_openmp.c:638) <= kind a: 48 (branches {'False': 48})); every kind b with both arms identical: True; structural-zero divisions 48; lockstep True (72 forms). Not graded (the grade is the order): this table is the textbook Heun / explicit trapezoidal tableau (A21 = 1, b = (1/2, 1/2), c = (0, 1)).",
+    "Phase B, before the branch-rule entry: the reused probe on plain LinearForms stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631) (kept below).",
     "Fraction run at the probed inputs (rk2): ran through; 631/638 decisions equal the doubles run's: True; element types after the step: ExactNum.",
     "EQUIVALENT-AT-INTERFACE by execution and a killed sign, index and coefficient fault on the state arithmetic: `_update`'s part is not void (rulings entry item 2)."
    ],
    "scheme": "RK",
-   "table": null,
+   "table": {
+    "A": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "c": [
+     "0",
+     "1"
+    ]
+   },
    "trusted_step": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593 by transcriptions_r7.py:66 `_backup_centroid_values`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649 by transcriptions_r7.py:47 `_update`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610 by transcriptions_r7.py:61 `_saxpy_centroid_values`"
   },
   {
    "claim": "GeoscienceAustralia/anuga_core#4",
-   "grade": "NO GRADE (COMPUTED-TRANSCRIBED not reached: the exact-type run on the reused probe stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631); no coefficient table)",
+   "grade": "COMPUTED-TRANSCRIBED: claimed order 3 HOLDS on the transcribed step (rk_round2 certifies order 3 on this table, autonomous and non-autonomous; exact non-autonomous order 3; table kind COMPUTED; reported on its own line, not ranked with the other grades, compiled-grades entry item 1); the coefficient table does not depend on the path (both arms identical at all 72 value-decided comparisons, branch-rule entry item 3)",
    "graded_statement": "the generic RK2/RK3 coefficient table the Generic_Domain docstring describes",
    "key": "4",
    "method": "rk3",
    "not_reached_de": "DE1/DE2 shallow-water path NOT REACHED (compiled, x*c/c at core_kernels.c:2453)",
    "order": 3,
    "reasons": [
-    "The reused round 5 probe (physverify.stepmap, unchanged) represents the state by LinearForms; `_update`'s `x == 0` test (quantity_openmp.c:631), kept in the transcription because dropping it is not faithful, is a comparison of a state value, which the probe stops on as a data-dependent branch. Its else arm `s / x` would also be a division by a form (nonlinear for the probe). No rule in PREREG_R7.md says how to decide that branch on exact types; we did not add one after the fact.",
+    "Step 4 (branch-rule entry): valued-form run of the shipped orchestration with the instrumented transcriptions at the reused probe's three (t, h) pairs, values from PHASE_A_R7's y0, lam, mu: RK-FORM, table A = [['0', '0', '0'], ['1', '0', '0'], ['1/4', '1/4', '0']], b = ['1/6', '1/6', '2/3'], c = ['0', '1', '1/2']; comparisons kind a 72, kind b 72 (_update line 5 (quantity_openmp.c:631) == kind b: 72 (branches {'False': 66, 'True': 6}); _update line 8 (quantity_openmp.c:638) <= kind a: 72 (branches {'False': 72})); every kind b with both arms identical: True; structural-zero divisions 72; lockstep True (96 forms). Not graded (the grade is the order): this table is the Shu-Osher SSP-RK3 tableau (A21 = 1, A31 = A32 = 1/4, b = (1/6, 1/6, 2/3), c = (0, 1, 1/2)).",
+    "Phase B, before the branch-rule entry: the reused probe on plain LinearForms stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631) (kept below).",
     "Fraction run at the probed inputs (rk3): ran through; 631/638 decisions equal the doubles run's: True; element types after the step: ExactNum.",
     "EQUIVALENT-AT-INTERFACE by execution and a killed sign, index and coefficient fault on the state arithmetic: `_update`'s part is not void (rulings entry item 2)."
    ],
    "scheme": "SSP-RK3",
-   "table": null,
+   "table": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "1/4",
+      "1/4",
+      "0"
+     ]
+    ],
+    "b": [
+     "1/6",
+     "1/6",
+     "2/3"
+    ],
+    "c": [
+     "0",
+     "1",
+     "1/2"
+    ]
+   },
    "trusted_step": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593 by transcriptions_r7.py:66 `_backup_centroid_values`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649 by transcriptions_r7.py:47 `_update`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610 by transcriptions_r7.py:61 `_saxpy_centroid_values`; anuga/abstract_2d_finite_volumes/generic_domain.py:2415 by transcriptions_r7.py:71 `_py_divide_centroid_values`"
   },
   {
    "claim": "GeoscienceAustralia/anuga_core#12",
-   "grade": "NO GRADE (COMPUTED-TRANSCRIBED not reached: the exact-type run on the reused probe stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631); no coefficient table)",
+   "grade": "COMPUTED-TRANSCRIBED: claimed order 3 HOLDS on the transcribed step (rk_round2 certifies order 3 on this table, autonomous and non-autonomous; exact non-autonomous order 3; table kind COMPUTED; reported on its own line, not ranked with the other grades, compiled-grades entry item 1); the coefficient table does not depend on the path (both arms identical at all 72 value-decided comparisons, branch-rule entry item 3)",
    "graded_statement": null,
    "key": "12",
    "method": "rk3",
    "not_reached_de": null,
    "order": 3,
    "reasons": [
-    "The reused round 5 probe (physverify.stepmap, unchanged) represents the state by LinearForms; `_update`'s `x == 0` test (quantity_openmp.c:631), kept in the transcription because dropping it is not faithful, is a comparison of a state value, which the probe stops on as a data-dependent branch. Its else arm `s / x` would also be a division by a form (nonlinear for the probe). No rule in PREREG_R7.md says how to decide that branch on exact types; we did not add one after the fact.",
+    "Step 4 (branch-rule entry): valued-form run of the shipped orchestration with the instrumented transcriptions at the reused probe's three (t, h) pairs, values from PHASE_A_R7's y0, lam, mu: RK-FORM, table A = [['0', '0', '0'], ['1', '0', '0'], ['1/4', '1/4', '0']], b = ['1/6', '1/6', '2/3'], c = ['0', '1', '1/2']; comparisons kind a 72, kind b 72 (_update line 5 (quantity_openmp.c:631) == kind b: 72 (branches {'False': 66, 'True': 6}); _update line 8 (quantity_openmp.c:638) <= kind a: 72 (branches {'False': 72})); every kind b with both arms identical: True; structural-zero divisions 72; lockstep True (96 forms). Not graded (the grade is the order): this table is the Shu-Osher SSP-RK3 tableau (A21 = 1, A31 = A32 = 1/4, b = (1/6, 1/6, 2/3), c = (0, 1, 1/2)).",
+    "Phase B, before the branch-rule entry: the reused probe on plain LinearForms stopped with REJECTED 'data-dependent branch', op 'compare ==', at transcription _update line 5 `semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x` (quantity_openmp.c:631) (kept below).",
     "Fraction run at the probed inputs (rk3): ran through; 631/638 decisions equal the doubles run's: True; element types after the step: ExactNum.",
     "EQUIVALENT-AT-INTERFACE by execution and a killed sign, index and coefficient fault on the state arithmetic: `_update`'s part is not void (rulings entry item 2)."
    ],
    "scheme": "RK",
-   "table": null,
+   "table": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "1/4",
+      "1/4",
+      "0"
+     ]
+    ],
+    "b": [
+     "1/6",
+     "1/6",
+     "2/3"
+    ],
+    "c": [
+     "0",
+     "1",
+     "1/2"
+    ]
+   },
    "trusted_step": "anuga/abstract_2d_finite_volumes/quantity_openmp.c:581-593 by transcriptions_r7.py:66 `_backup_centroid_values`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:613-649 by transcriptions_r7.py:47 `_update`; anuga/abstract_2d_finite_volumes/quantity_openmp.c:596-610 by transcriptions_r7.py:61 `_saxpy_centroid_values`; anuga/abstract_2d_finite_volumes/generic_domain.py:2415 by transcriptions_r7.py:71 `_py_divide_centroid_values`"
   }
  ],
@@ -458,6 +764,1776 @@
       ]
      },
      "y1_exact_sha256": "061543c7498f07ec94116d2aca113ada6c1c6fb6bb7f717168b3ca639bba12fa"
+    },
+    "valued": {
+     "analyse": {
+      "A": [
+       [
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "0"
+       ]
+      ],
+      "alpha": [
+       "1",
+       "1"
+      ],
+      "b": [
+       "1/2",
+       "1/2"
+      ],
+      "c": [
+       "0",
+       "1"
+      ],
+      "c_note": null,
+      "c_read": [
+       "0",
+       "1"
+      ],
+      "contract": "state",
+      "gamma": [
+       "1",
+       "1"
+      ],
+      "gamma_out": "1",
+      "inexact": {
+       "A": [
+        [
+         false,
+         false
+        ],
+        [
+         false,
+         false
+        ]
+       ],
+       "b": [
+        false,
+        false
+       ],
+       "c": [
+        false,
+        false
+       ]
+      },
+      "problems": [],
+      "radius": {
+       "A": [
+        [
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0"
+        ]
+       ],
+       "b": [
+        "0",
+        "0"
+       ],
+       "c": [
+        "0",
+        "0"
+       ]
+      },
+      "rk_round2": {
+       "nonautonomous_exact_order": 2,
+       "nonautonomous_within_bound_order": 2,
+       "orders": {
+        "1": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "2": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "3": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        },
+        "4": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        }
+       },
+       "stage_times": [
+        "CONSISTENT",
+        "CONSISTENT"
+       ],
+       "table_kind": "COMPUTED"
+      },
+      "scope": "the executed path at the three probed (t, h) pairs only",
+      "stages": 2,
+      "table_kind": "COMPUTED",
+      "used_float": true,
+      "verdict": "RK-FORM",
+      "y_rule": [
+       {
+        "S": "1",
+        "bound": "0",
+        "gap": "0",
+        "kind": "EXACT",
+        "n": 0,
+        "status": "CONSISTENT",
+        "target": "1",
+        "value": "1",
+        "where": "stage 1"
+       },
+       {
+        "S": "1",
+        "bound": "0",
+        "gap": "0",
+        "kind": "EXACT",
+        "n": 0,
+        "status": "CONSISTENT",
+        "target": "1",
+        "value": "1",
+        "where": "stage 2"
+       },
+       {
+        "S": "1",
+        "bound": "0",
+        "gap": "0",
+        "kind": "EXACT",
+        "n": 0,
+        "status": "CONSISTENT",
+        "target": "1",
+        "value": "1",
+        "where": "output"
+       }
+      ]
+     },
+     "b_rows": [
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": true,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1*y[0,0]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1*y[0,1]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1*y[0,2]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1*y[0,3]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1*y[1,0]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1*y[1,1]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1*y[1,2]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": true,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1*y[1,3]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,0,0] + 1*y[0,0]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,0,1] + 1*y[0,1]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,0,2] + 1*y[0,2]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,0,3] + 1*y[0,3]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,1,0] + 1*y[1,0]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,1,1] + 1*y[1,1]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,1,2] + 1*y[1,2]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,1,3] + 1*y[1,3]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": true,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1*y[0,0]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1*y[0,1]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1*y[0,2]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1*y[0,3]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1*y[1,0]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1*y[1,1]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1*y[1,2]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": true,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1*y[1,3]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,0,0] + 1*y[0,0]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,0,1] + 1*y[0,1]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,0,2] + 1*y[0,2]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,0,3] + 1*y[0,3]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,1,0] + 1*y[1,0]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,1,1] + 1*y[1,1]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,1,2] + 1*y[1,2]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,1,3] + 1*y[1,3]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": true,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1*y[0,0]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1*y[0,1]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1*y[0,2]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1*y[0,3]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1*y[1,0]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1*y[1,1]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1*y[1,2]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": true,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1*y[1,3]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,0,0] + 1*y[0,0]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,0,1] + 1*y[0,1]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,0,2] + 1*y[0,2]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,0,3] + 1*y[0,3]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,1,0] + 1*y[1,0]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,1,1] + 1*y[1,1]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,1,2] + 1*y[1,2]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,1,3] + 1*y[1,3]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      }
+     ],
+     "gradable": true,
+     "gradable_why": "both arms identical at every value-decided comparison",
+     "kind": "valued",
+     "method": "rk2",
+     "pairs": [
+      {
+       "error": null,
+       "f_calls": 2,
+       "h": "1/8",
+       "raise": null,
+       "status": "ok",
+       "t": "1/2"
+      },
+      {
+       "error": null,
+       "f_calls": 2,
+       "h": "1/16",
+       "raise": null,
+       "status": "ok",
+       "t": "3/4"
+      },
+      {
+       "error": null,
+       "f_calls": 2,
+       "h": "1/32",
+       "raise": null,
+       "status": "ok",
+       "t": "5/8"
+      }
+     ],
+     "phase_a_point": {
+      "branches_equal_doubles": true,
+      "error": null,
+      "h": "1/8",
+      "raise": null,
+      "status": "ok",
+      "summary": {
+       "all_b_arms_identical": true,
+       "counts": {
+        "a": 16,
+        "b": 16
+       },
+       "divisions": [
+        {
+         "divisor": "1*y[0,0]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[0,1]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[0,2]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[0,3]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[1,0]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[1,1]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[1,2]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[1,3]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,0,0] + 1*y[0,0]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,0,1] + 1*y[0,1]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,0,2] + 1*y[0,2]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,0,3] + 1*y[0,3]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,1,0] + 1*y[1,0]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,1,1] + 1*y[1,1]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,1,2] + 1*y[1,2]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,1,3] + 1*y[1,3]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        }
+       ],
+       "lockstep": {
+        "forms_checked": 24,
+        "mismatches": [],
+        "ok": true
+       },
+       "per_site": {
+        "_update line 5 (quantity_openmp.c:631) == kind b": {
+         "branches": {
+          "False": 12,
+          "True": 4
+         },
+         "count": 16
+        },
+        "_update line 8 (quantity_openmp.c:638) <= kind a": {
+         "branches": {
+          "False": 16
+         },
+         "count": 16
+        }
+       },
+       "rules": {
+        "arm_rule": true,
+        "structural_zero": true
+       }
+      },
+      "t": "0",
+      "update_calls": [
+       {
+        "entry_raised_638": false,
+        "zero_entries_631": [
+         0
+        ]
+       },
+       {
+        "entry_raised_638": false,
+        "zero_entries_631": [
+         3
+        ]
+       },
+       {
+        "entry_raised_638": false,
+        "zero_entries_631": [
+         0
+        ]
+       },
+       {
+        "entry_raised_638": false,
+        "zero_entries_631": [
+         3
+        ]
+       }
+      ],
+      "y1_values_equal_fraction_run": true,
+      "y1_values_sha256": "061543c7498f07ec94116d2aca113ada6c1c6fb6bb7f717168b3ca639bba12fa"
+     },
+     "rules": {
+      "arm_rule": true,
+      "structural_zero": true
+     },
+     "summary": {
+      "all_b_arms_identical": true,
+      "counts": {
+       "a": 48,
+       "b": 48
+      },
+      "divisions": [
+       {
+        "divisor": "1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,0,0] + 1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,0,1] + 1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,0,2] + 1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,0,3] + 1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,1,0] + 1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,1,1] + 1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,1,2] + 1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,1,3] + 1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,0,0] + 1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,0,1] + 1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,0,2] + 1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,0,3] + 1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,1,0] + 1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,1,1] + 1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,1,2] + 1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,1,3] + 1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,0,0] + 1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,0,1] + 1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,0,2] + 1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,0,3] + 1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,1,0] + 1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,1,1] + 1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,1,2] + 1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,1,3] + 1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       }
+      ],
+      "lockstep": {
+       "forms_checked": 72,
+       "mismatches": [],
+       "ok": true
+      },
+      "per_site": {
+       "_update line 5 (quantity_openmp.c:631) == kind b": {
+        "branches": {
+         "False": 42,
+         "True": 6
+        },
+        "count": 48
+       },
+       "_update line 8 (quantity_openmp.c:638) <= kind a": {
+        "branches": {
+         "False": 48
+        },
+        "count": 48
+       }
+      },
+      "rules": {
+       "arm_rule": true,
+       "structural_zero": true
+      }
+     },
+     "trace_sha256": "c4e1ef29dec3a42bf2b3b9ae3b130c8905da22a1dc4bca3d63939f5db43c29e8",
+     "update_calls_pairs": [
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        0
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        3
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        0
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        3
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        0
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        3
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      }
+     ]
     }
    },
    "replay": {
@@ -983,6 +3059,2562 @@
       ]
      },
      "y1_exact_sha256": "f5e370dfcc7ff283c2bce36a18315ef1a4485639fb3dab1ef6809dd783f40e92"
+    },
+    "valued": {
+     "analyse": {
+      "A": [
+       [
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "1/4",
+        "1/4",
+        "0"
+       ]
+      ],
+      "alpha": [
+       "1",
+       "1",
+       "1"
+      ],
+      "b": [
+       "1/6",
+       "1/6",
+       "2/3"
+      ],
+      "c": [
+       "0",
+       "1",
+       "1/2"
+      ],
+      "c_note": null,
+      "c_read": [
+       "0",
+       "1",
+       "1/2"
+      ],
+      "contract": "state",
+      "gamma": [
+       "1",
+       "1",
+       "1"
+      ],
+      "gamma_out": "1",
+      "inexact": {
+       "A": [
+        [
+         false,
+         false,
+         false
+        ],
+        [
+         false,
+         false,
+         false
+        ],
+        [
+         false,
+         false,
+         false
+        ]
+       ],
+       "b": [
+        true,
+        true,
+        true
+       ],
+       "c": [
+        false,
+        false,
+        false
+       ]
+      },
+      "problems": [],
+      "radius": {
+       "A": [
+        [
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0"
+        ]
+       ],
+       "b": [
+        "1/54043195528445946",
+        "1/54043195528445946",
+        "2/27021597764222973"
+       ],
+       "c": [
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      "rk_round2": {
+       "nonautonomous_exact_order": 3,
+       "nonautonomous_within_bound_order": 3,
+       "orders": {
+        "1": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "2": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "3": {
+         "autonomous": "VERIFIED",
+         "nonautonomous": "VERIFIED"
+        },
+        "4": {
+         "autonomous": "COMPUTED-OUTSIDE-BOUND",
+         "nonautonomous": "COMPUTED-OUTSIDE-BOUND"
+        }
+       },
+       "stage_times": [
+        "CONSISTENT",
+        "CONSISTENT",
+        "CONSISTENT"
+       ],
+       "table_kind": "COMPUTED"
+      },
+      "scope": "the executed path at the three probed (t, h) pairs only",
+      "stages": 3,
+      "table_kind": "COMPUTED",
+      "used_float": true,
+      "verdict": "RK-FORM",
+      "y_rule": [
+       {
+        "S": "1",
+        "bound": "0",
+        "gap": "0",
+        "kind": "EXACT",
+        "n": 0,
+        "status": "CONSISTENT",
+        "target": "1",
+        "value": "1",
+        "where": "stage 1"
+       },
+       {
+        "S": "1",
+        "bound": "0",
+        "gap": "0",
+        "kind": "EXACT",
+        "n": 0,
+        "status": "CONSISTENT",
+        "target": "1",
+        "value": "1",
+        "where": "stage 2"
+       },
+       {
+        "S": "1",
+        "bound": "0",
+        "gap": "0",
+        "kind": "EXACT",
+        "n": 0,
+        "status": "CONSISTENT",
+        "target": "1",
+        "value": "1",
+        "where": "stage 3"
+       },
+       {
+        "S": "1",
+        "bound": "0",
+        "gap": "0",
+        "kind": "EXACT",
+        "n": 0,
+        "status": "CONSISTENT",
+        "target": "1",
+        "value": "1",
+        "where": "output"
+       }
+      ]
+     },
+     "b_rows": [
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": true,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1*y[0,0]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1*y[0,1]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1*y[0,2]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1*y[0,3]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1*y[1,0]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1*y[1,1]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1*y[1,2]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": true,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1*y[1,3]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,0,0] + 1*y[0,0]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,0,1] + 1*y[0,1]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,0,2] + 1*y[0,2]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,0,3] + 1*y[0,3]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,1,0] + 1*y[1,0]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,1,1] + 1*y[1,1]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,1,2] + 1*y[1,2]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/8*k[1,1,3] + 1*y[1,3]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,0,0] + 1/32*k[2,0,0] + 1*y[0,0]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 5
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,0,1] + 1/32*k[2,0,1] + 1*y[0,1]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 5
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,0,2] + 1/32*k[2,0,2] + 1*y[0,2]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 5
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,0,3] + 1/32*k[2,0,3] + 1*y[0,3]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 5
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,1,0] + 1/32*k[2,1,0] + 1*y[1,0]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 6
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,1,1] + 1/32*k[2,1,1] + 1*y[1,1]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 6
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,1,2] + 1/32*k[2,1,2] + 1*y[1,2]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 6
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,1,3] + 1/32*k[2,1,3] + 1*y[1,3]",
+        "0"
+       ],
+       "pair": 1,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 6
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": true,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1*y[0,0]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1*y[0,1]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1*y[0,2]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1*y[0,3]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1*y[1,0]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1*y[1,1]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1*y[1,2]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": true,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1*y[1,3]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,0,0] + 1*y[0,0]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,0,1] + 1*y[0,1]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,0,2] + 1*y[0,2]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,0,3] + 1*y[0,3]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,1,0] + 1*y[1,0]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,1,1] + 1*y[1,1]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,1,2] + 1*y[1,2]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/16*k[1,1,3] + 1*y[1,3]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/64*k[1,0,0] + 1/64*k[2,0,0] + 1*y[0,0]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 5
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/64*k[1,0,1] + 1/64*k[2,0,1] + 1*y[0,1]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 5
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/64*k[1,0,2] + 1/64*k[2,0,2] + 1*y[0,2]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 5
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/64*k[1,0,3] + 1/64*k[2,0,3] + 1*y[0,3]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 5
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/64*k[1,1,0] + 1/64*k[2,1,0] + 1*y[1,0]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 6
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/64*k[1,1,1] + 1/64*k[2,1,1] + 1*y[1,1]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 6
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/64*k[1,1,2] + 1/64*k[2,1,2] + 1*y[1,2]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 6
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/64*k[1,1,3] + 1/64*k[2,1,3] + 1*y[1,3]",
+        "0"
+       ],
+       "pair": 2,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 6
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": true,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1*y[0,0]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1*y[0,1]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1*y[0,2]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1*y[0,3]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 1
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1*y[1,0]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1*y[1,1]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1*y[1,2]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": true,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1*y[1,3]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 2
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,0,0] + 1*y[0,0]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,0,1] + 1*y[0,1]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,0,2] + 1*y[0,2]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,0,3] + 1*y[0,3]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 3
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,1,0] + 1*y[1,0]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,1,1] + 1*y[1,1]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,1,2] + 1*y[1,2]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/32*k[1,1,3] + 1*y[1,3]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 4
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/128*k[1,0,0] + 1/128*k[2,0,0] + 1*y[0,0]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 5
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/128*k[1,0,1] + 1/128*k[2,0,1] + 1*y[0,1]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 5
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/128*k[1,0,2] + 1/128*k[2,0,2] + 1*y[0,2]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 5
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/128*k[1,0,3] + 1/128*k[2,0,3] + 1*y[0,3]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 5
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 0,
+       "op": "==",
+       "operands": [
+        "1/128*k[1,1,0] + 1/128*k[2,1,0] + 1*y[1,0]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 6
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 1,
+       "op": "==",
+       "operands": [
+        "1/128*k[1,1,1] + 1/128*k[2,1,1] + 1*y[1,1]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 6
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 2,
+       "op": "==",
+       "operands": [
+        "1/128*k[1,1,2] + 1/128*k[2,1,2] + 1*y[1,2]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 6
+      },
+      {
+       "arm_false": "0",
+       "arm_true": "0",
+       "arms_identical": true,
+       "branch": false,
+       "element": 3,
+       "op": "==",
+       "operands": [
+        "1/128*k[1,1,3] + 1/128*k[2,1,3] + 1*y[1,3]",
+        "0"
+       ],
+       "pair": 3,
+       "site": "_update line 5 (quantity_openmp.c:631)",
+       "update_call": 6
+      }
+     ],
+     "gradable": true,
+     "gradable_why": "both arms identical at every value-decided comparison",
+     "kind": "valued",
+     "method": "rk3",
+     "pairs": [
+      {
+       "error": null,
+       "f_calls": 3,
+       "h": "1/8",
+       "raise": null,
+       "status": "ok",
+       "t": "1/2"
+      },
+      {
+       "error": null,
+       "f_calls": 3,
+       "h": "1/16",
+       "raise": null,
+       "status": "ok",
+       "t": "3/4"
+      },
+      {
+       "error": null,
+       "f_calls": 3,
+       "h": "1/32",
+       "raise": null,
+       "status": "ok",
+       "t": "5/8"
+      }
+     ],
+     "phase_a_point": {
+      "branches_equal_doubles": true,
+      "error": null,
+      "h": "1/8",
+      "raise": null,
+      "status": "ok",
+      "summary": {
+       "all_b_arms_identical": true,
+       "counts": {
+        "a": 24,
+        "b": 24
+       },
+       "divisions": [
+        {
+         "divisor": "1*y[0,0]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[0,1]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[0,2]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[0,3]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[1,0]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[1,1]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[1,2]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1*y[1,3]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,0,0] + 1*y[0,0]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,0,1] + 1*y[0,1]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,0,2] + 1*y[0,2]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,0,3] + 1*y[0,3]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,1,0] + 1*y[1,0]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,1,1] + 1*y[1,1]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,1,2] + 1*y[1,2]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/8*k[1,1,3] + 1*y[1,3]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/32*k[1,0,0] + 1/32*k[2,0,0] + 1*y[0,0]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/32*k[1,0,1] + 1/32*k[2,0,1] + 1*y[0,1]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/32*k[1,0,2] + 1/32*k[2,0,2] + 1*y[0,2]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/32*k[1,0,3] + 1/32*k[2,0,3] + 1*y[0,3]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/32*k[1,1,0] + 1/32*k[2,1,0] + 1*y[1,0]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/32*k[1,1,1] + 1/32*k[2,1,1] + 1*y[1,1]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/32*k[1,1,2] + 1/32*k[2,1,2] + 1*y[1,2]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        },
+        {
+         "divisor": "1/32*k[1,1,3] + 1/32*k[2,1,3] + 1*y[1,3]",
+         "numerator": "structural 0",
+         "result": "0",
+         "site": {
+          "line": 5,
+          "mirrors": "quantity_openmp.c:631",
+          "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+          "transcription": "_update"
+         }
+        }
+       ],
+       "lockstep": {
+        "forms_checked": 32,
+        "mismatches": [],
+        "ok": true
+       },
+       "per_site": {
+        "_update line 5 (quantity_openmp.c:631) == kind b": {
+         "branches": {
+          "False": 20,
+          "True": 4
+         },
+         "count": 24
+        },
+        "_update line 8 (quantity_openmp.c:638) <= kind a": {
+         "branches": {
+          "False": 24
+         },
+         "count": 24
+        }
+       },
+       "rules": {
+        "arm_rule": true,
+        "structural_zero": true
+       }
+      },
+      "t": "0",
+      "update_calls": [
+       {
+        "entry_raised_638": false,
+        "zero_entries_631": [
+         0
+        ]
+       },
+       {
+        "entry_raised_638": false,
+        "zero_entries_631": [
+         3
+        ]
+       },
+       {
+        "entry_raised_638": false,
+        "zero_entries_631": [
+         0
+        ]
+       },
+       {
+        "entry_raised_638": false,
+        "zero_entries_631": [
+         3
+        ]
+       },
+       {
+        "entry_raised_638": false,
+        "zero_entries_631": []
+       },
+       {
+        "entry_raised_638": false,
+        "zero_entries_631": []
+       }
+      ],
+      "y1_values_equal_fraction_run": true,
+      "y1_values_sha256": "f5e370dfcc7ff283c2bce36a18315ef1a4485639fb3dab1ef6809dd783f40e92"
+     },
+     "rules": {
+      "arm_rule": true,
+      "structural_zero": true
+     },
+     "summary": {
+      "all_b_arms_identical": true,
+      "counts": {
+       "a": 72,
+       "b": 72
+      },
+      "divisions": [
+       {
+        "divisor": "1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,0,0] + 1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,0,1] + 1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,0,2] + 1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,0,3] + 1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,1,0] + 1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,1,1] + 1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,1,2] + 1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/8*k[1,1,3] + 1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,0,0] + 1/32*k[2,0,0] + 1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,0,1] + 1/32*k[2,0,1] + 1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,0,2] + 1/32*k[2,0,2] + 1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,0,3] + 1/32*k[2,0,3] + 1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,1,0] + 1/32*k[2,1,0] + 1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,1,1] + 1/32*k[2,1,1] + 1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,1,2] + 1/32*k[2,1,2] + 1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,1,3] + 1/32*k[2,1,3] + 1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,0,0] + 1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,0,1] + 1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,0,2] + 1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,0,3] + 1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,1,0] + 1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,1,1] + 1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,1,2] + 1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/16*k[1,1,3] + 1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/64*k[1,0,0] + 1/64*k[2,0,0] + 1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/64*k[1,0,1] + 1/64*k[2,0,1] + 1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/64*k[1,0,2] + 1/64*k[2,0,2] + 1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/64*k[1,0,3] + 1/64*k[2,0,3] + 1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/64*k[1,1,0] + 1/64*k[2,1,0] + 1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/64*k[1,1,1] + 1/64*k[2,1,1] + 1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/64*k[1,1,2] + 1/64*k[2,1,2] + 1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/64*k[1,1,3] + 1/64*k[2,1,3] + 1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,0,0] + 1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,0,1] + 1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,0,2] + 1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,0,3] + 1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,1,0] + 1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,1,1] + 1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,1,2] + 1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/32*k[1,1,3] + 1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/128*k[1,0,0] + 1/128*k[2,0,0] + 1*y[0,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/128*k[1,0,1] + 1/128*k[2,0,1] + 1*y[0,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/128*k[1,0,2] + 1/128*k[2,0,2] + 1*y[0,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/128*k[1,0,3] + 1/128*k[2,0,3] + 1*y[0,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/128*k[1,1,0] + 1/128*k[2,1,0] + 1*y[1,0]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/128*k[1,1,1] + 1/128*k[2,1,1] + 1*y[1,1]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/128*k[1,1,2] + 1/128*k[2,1,2] + 1*y[1,2]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       },
+       {
+        "divisor": "1/128*k[1,1,3] + 1/128*k[2,1,3] + 1*y[1,3]",
+        "numerator": "structural 0",
+        "result": "0",
+        "site": {
+         "line": 5,
+         "mirrors": "quantity_openmp.c:631",
+         "statement": "semi_implicit_update[k] = 0 if x == 0 else semi_implicit_update[k] / x",
+         "transcription": "_update"
+        }
+       }
+      ],
+      "lockstep": {
+       "forms_checked": 96,
+       "mismatches": [],
+       "ok": true
+      },
+      "per_site": {
+       "_update line 5 (quantity_openmp.c:631) == kind b": {
+        "branches": {
+         "False": 66,
+         "True": 6
+        },
+        "count": 72
+       },
+       "_update line 8 (quantity_openmp.c:638) <= kind a": {
+        "branches": {
+         "False": 72
+        },
+        "count": 72
+       }
+      },
+      "rules": {
+       "arm_rule": true,
+       "structural_zero": true
+      }
+     },
+     "trace_sha256": "51600af2fffc7ca0b93ffd28da76ada285c551c6f5ff1f84aec9f016aea81a01",
+     "update_calls_pairs": [
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        0
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        3
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        0
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        3
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        0
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": [
+        3
+       ]
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      },
+      {
+       "entry_raised_638": false,
+       "zero_entries_631": []
+      }
+     ]
     }
    },
    "replay": {
@@ -1568,16 +6200,19 @@
  "record_commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
  "schema": "anuga-ct-report-r7/1",
  "transcriptions_sha256": "522bd63427f1feb05e4dee709fc26c58a56607d61b599cfad4dd0c8311164b33",
+ "valued_forms_sha256": "088dae83b5a435001096780b87504ba69cc4ce9e39358fac14772ff285ab3c7c",
  "wall_seconds": {
   "equivalence": 0.1,
-  "exact_rk2_forms": 1.54,
-  "exact_rk2_fraction": 1.53,
-  "exact_rk3_forms": 1.53,
-  "exact_rk3_fraction": 1.5,
+  "exact_rk2_forms": 1.48,
+  "exact_rk2_fraction": 1.5,
+  "exact_rk2_valued": 1.58,
+  "exact_rk3_forms": 1.44,
+  "exact_rk3_fraction": 1.49,
+  "exact_rk3_valued": 1.56,
   "replay_rk2": 0.0,
   "replay_rk3": 0.0,
-  "shadow_rk2": 1.56,
-  "shadow_rk3": 1.66,
-  "total": 9.42
+  "shadow_rk2": 1.65,
+  "shadow_rk3": 1.61,
+  "total": 12.43
  }
 }

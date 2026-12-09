@@ -55,12 +55,12 @@ def test_ancestry_true_for_the_report():
 @pytest.mark.skipif(not have_history(), reason="needs the git history")
 def test_ancestry_logic_detects_a_non_ancestor():
     d = doc()
-    swapped = {**d, "commits": {"phase_a_subject": d["commits"]["run_from_subject"],
-                                "step0_subject": d["commits"]["step0_subject"],
+    swapped = {**d, "commits": {**d["commits"], "phase_a_subject": d["commits"]["run_from_subject"],
                                 "run_from_subject": d["commits"]["phase_a_subject"]}}
     anc = B.ancestry(swapped)
     assert anc["phase_a"] is False      # the run commit is not an ancestor of phase A's
     assert anc["step0"] is False        # nor is the step-0 entry (written after phase A)
+    assert anc["step0_branch"] is False and anc["controls"] is False
     missing = {**d, "commits": {**d["commits"], "phase_a_subject": "no such subject"}}
     assert B.ancestry(missing)["phase_a"] == "not found"
 
