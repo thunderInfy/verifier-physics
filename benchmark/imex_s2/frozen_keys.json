@@ -1,0 +1,713 @@
+{
+ "what": "IMEX stage 2 frozen claim keys (benchmark/imex_s2/freeze_keys.py)",
+ "source": {
+  "path": "benchmark/adapters_r5/QUEUE.json",
+  "sha256": "22165813db14755deb0e52e7d15fb074f1fd8d24f711334b9cb449a6460c5283",
+  "rule": "no_adapter claims whose reported 15.A5 code is implicit or imex_implicit_part"
+ },
+ "counts": {
+  "frozen": 89,
+  "by_tag": {
+   "imex_implicit": 66,
+   "implicit": 23
+  },
+  "by_language": {
+   "compiled": 14,
+   "julia": 72,
+   "mixed": 1,
+   "python": 2
+  },
+  "in_stage2": 74,
+  "out": 15,
+  "by_repo": {
+   "CliMA/ClimaTimeSteppers.jl": {
+    "n": 66,
+    "in_stage2": 66
+   },
+   "code-saturne/code_saturne": {
+    "n": 3,
+    "in_stage2": 0
+   },
+   "cselab/aphros": {
+    "n": 1,
+    "in_stage2": 0
+   },
+   "flexi-framework/flexi": {
+    "n": 1,
+    "in_stage2": 0
+   },
+   "GeoscienceAustralia/anuga_core": {
+    "n": 1,
+    "in_stage2": 0
+   },
+   "gimli-org/pyGIMLi": {
+    "n": 2,
+    "in_stage2": 2
+   },
+   "idaholab/moose": {
+    "n": 6,
+    "in_stage2": 0
+   },
+   "mberto79/XCALibre.jl": {
+    "n": 2,
+    "in_stage2": 2
+   },
+   "mdolab/adflow": {
+    "n": 3,
+    "in_stage2": 0
+   },
+   "sintefmath/Jutul.jl": {
+    "n": 1,
+    "in_stage2": 1
+   },
+   "vavrines/Kinetic.jl": {
+    "n": 2,
+    "in_stage2": 2
+   },
+   "WIAS-PDELib/VoronoiFVM.jl": {
+    "n": 1,
+    "in_stage2": 1
+   }
+  }
+ },
+ "keys": [
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#10",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#11",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#12",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#13",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#14",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#15",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#16",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#17",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#18",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#19",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#20",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#21",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#22",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#23",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#24",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#25",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#26",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#27",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#28",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#29",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#30",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#31",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#32",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#33",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#34",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#35",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#36",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#37",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#38",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#39",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#40",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#41",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#46",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#47",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#48",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#49",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#50",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#51",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#52",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#53",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#54",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#55",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#56",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#57",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#58",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#59",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#60",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#61",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#62",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#63",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#64",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#65",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#66",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#67",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#68",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#69",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#70",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#71",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#72",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#73",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#74",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#75",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#76",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#77",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#78",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#83",
+   "repo": "CliMA/ClimaTimeSteppers.jl",
+   "tag": "implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "code-saturne/code_saturne#0",
+   "repo": "code-saturne/code_saturne",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "code-saturne/code_saturne#2",
+   "repo": "code-saturne/code_saturne",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "code-saturne/code_saturne#4",
+   "repo": "code-saturne/code_saturne",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "cselab/aphros#0",
+   "repo": "cselab/aphros",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "flexi-framework/flexi#7",
+   "repo": "flexi-framework/flexi",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "GeoscienceAustralia/anuga_core#0",
+   "repo": "GeoscienceAustralia/anuga_core",
+   "tag": "implicit",
+   "language": "mixed",
+   "in_stage2": false,
+   "out_reason": "Python operator over a C kernel: own later round"
+  },
+  {
+   "key": "gimli-org/pyGIMLi#3",
+   "repo": "gimli-org/pyGIMLi",
+   "tag": "implicit",
+   "language": "python",
+   "in_stage2": true
+  },
+  {
+   "key": "gimli-org/pyGIMLi#5",
+   "repo": "gimli-org/pyGIMLi",
+   "tag": "implicit",
+   "language": "python",
+   "in_stage2": true
+  },
+  {
+   "key": "idaholab/moose#0",
+   "repo": "idaholab/moose",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "idaholab/moose#3",
+   "repo": "idaholab/moose",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "idaholab/moose#8",
+   "repo": "idaholab/moose",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "idaholab/moose#9",
+   "repo": "idaholab/moose",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "idaholab/moose#15",
+   "repo": "idaholab/moose",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "idaholab/moose#26",
+   "repo": "idaholab/moose",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "mberto79/XCALibre.jl#0",
+   "repo": "mberto79/XCALibre.jl",
+   "tag": "implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "mberto79/XCALibre.jl#1",
+   "repo": "mberto79/XCALibre.jl",
+   "tag": "implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "mdolab/adflow#3",
+   "repo": "mdolab/adflow",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "mdolab/adflow#5",
+   "repo": "mdolab/adflow",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "mdolab/adflow#6",
+   "repo": "mdolab/adflow",
+   "tag": "implicit",
+   "language": "compiled",
+   "in_stage2": false,
+   "out_reason": "compiled C/C++/Fortran source: own later round (compiled spike)"
+  },
+  {
+   "key": "sintefmath/Jutul.jl#0",
+   "repo": "sintefmath/Jutul.jl",
+   "tag": "implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "vavrines/Kinetic.jl#0",
+   "repo": "vavrines/Kinetic.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "vavrines/Kinetic.jl#1",
+   "repo": "vavrines/Kinetic.jl",
+   "tag": "imex_implicit",
+   "language": "julia",
+   "in_stage2": true
+  },
+  {
+   "key": "WIAS-PDELib/VoronoiFVM.jl#0",
+   "repo": "WIAS-PDELib/VoronoiFVM.jl",
+   "tag": "implicit",
+   "language": "julia",
+   "in_stage2": true
+  }
+ ]
+}
