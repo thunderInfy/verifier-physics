@@ -5,6 +5,8 @@ import os
 import re
 import sys
 
+import pytest
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = os.path.join(ROOT, "benchmark", "claims_r7", "writer_rhs")
 sys.path.insert(0, os.path.join(ROOT, "benchmark", "claims_r7"))
@@ -102,3 +104,64 @@ def test_spawn_script_is_current_and_runs_two_sessions_per_method():
 def test_known_paths_resolve_a_session_path():
     known = MI.known_paths("RK2", INPUTS)
     assert R.norm_path("repo/src/XCALibre.jl", known) == "src/XCALibre.jl"
+
+
+# ---------------------------------------------------------------- build: all folders or none
+
+def _fake_rec(methods=("M1", "M2", "M3")):
+    src = {"a.jl": b"x = 1\n"}
+    rec = {"methods": {}}
+    for meth in methods:
+        files = MI.payload("o/r", meth, src)
+        files["MANIFEST.json"] = MI.manifest("o/r", "c0", "t0", files)
+        rec["methods"][meth] = {"repo": "o/r",
+                                "files": [{"path": p, "sha256": MI.sha(b), "bytes": len(b)} for p, b in files.items()]}
+    return rec, src
+
+
+def test_build_writes_every_folder_and_no_temporary(tmp_path):
+    rec, src = _fake_rec()
+    out = tmp_path / "out"
+    MI.build("clones", str(out), rec=rec, read=lambda c, r: ("c0", "t0", src))
+    assert sorted(x.name for x in out.iterdir()) == ["M1", "M2", "M3"]
+    assert (out / "M2" / "METHOD.txt").read_bytes() == b"M2"
+    assert (out / "M2" / "repo" / "a.jl").read_bytes() == src["a.jl"]
+
+
+def test_build_failure_on_second_method_leaves_nothing_and_rerun_succeeds(tmp_path):
+    rec, src = _fake_rec()
+    out = tmp_path / "out"
+    calls = []
+
+    def failing(c, r):
+        calls.append(r)
+        if len(calls) == 2:
+            raise RuntimeError("forced failure on the 2nd method")
+        return "c0", "t0", src
+
+    with pytest.raises(RuntimeError):
+        MI.build("clones", str(out), rec=rec, read=failing)
+    assert len(calls) == 2
+    assert list(out.iterdir()) == []                 # no M1, no temporary directory
+    MI.build("clones", str(out), rec=rec, read=lambda c, r: ("c0", "t0", src))
+    assert sorted(x.name for x in out.iterdir()) == ["M1", "M2", "M3"]
+
+
+def test_build_refused_check_on_second_method_leaves_nothing(tmp_path):
+    rec, src = _fake_rec()
+    rec["methods"]["M2"]["files"][0]["sha256"] = "0" * 64
+    out = tmp_path / "out"
+    with pytest.raises(SystemExit, match="M2: the folder differs"):
+        MI.build("clones", str(out), rec=rec, read=lambda c, r: ("c0", "t0", src))
+    assert list(out.iterdir()) == []
+
+
+def test_build_refuses_a_non_empty_target_before_writing(tmp_path):
+    rec, src = _fake_rec()
+    out = tmp_path / "out"
+    (out / "M3").mkdir(parents=True)
+    (out / "M3" / "keep").write_text("k")
+    with pytest.raises(SystemExit, match="not empty"):
+        MI.build("clones", str(out), rec=rec, read=lambda c, r: ("c0", "t0", src))
+    assert sorted(x.name for x in out.iterdir()) == ["M3"]
+    assert (out / "M3" / "keep").read_text() == "k"

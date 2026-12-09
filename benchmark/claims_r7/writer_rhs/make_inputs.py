@@ -23,7 +23,9 @@ import hashlib
 import importlib.util
 import json
 import os
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -127,23 +129,48 @@ def dumps(doc) -> str:
     return json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
 
 
-def build(clones: str, out: str) -> None:
-    rec = json.loads(INPUTS.read_text())
-    for method, m in rec["methods"].items():
-        commit, tree, src = read_sources(clones, m["repo"])
-        files = payload(m["repo"], method, src)
-        files["MANIFEST.json"] = manifest(m["repo"], commit, tree, files)
-        got = [{"path": p, "sha256": sha(b), "bytes": len(b)} for p, b in files.items()]
-        if got != m["files"]:
-            raise SystemExit(f"{method}: the folder differs from inputs.json: refused")
-        d = Path(out) / method
-        if d.exists() and any(d.iterdir()):
+def build(clones: str, out: str, rec: dict | None = None, read=None) -> None:
+    """Write OUT/<method>/ for every method of inputs.json (rec), all or nothing.
+
+    Every folder is built and checked against inputs.json inside one temporary directory under OUT; only when all
+    are written are they renamed into place. Any failure (a refused check, a source read error) removes the temporary
+    directory and any folder already renamed by this call, so a rerun starts from the same OUT. A target that exists
+    and is not empty is refused before anything is written. read: read_sources (the tests pass a stand-in)."""
+    rec = rec if rec is not None else json.loads(INPUTS.read_text())
+    read = read or read_sources
+    outp = Path(out)
+    for method in rec["methods"]:
+        d = outp / method
+        if d.exists() and (not d.is_dir() or any(d.iterdir())):
             raise SystemExit(f"{d} exists and is not empty")
-        for p, b in files.items():
-            q = d / p
-            q.parent.mkdir(parents=True, exist_ok=True)
-            q.write_bytes(b)
-            os.chmod(q, 0o644)
+    outp.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix=".make_inputs.", dir=outp))
+    placed = []
+    try:
+        for method, m in rec["methods"].items():
+            commit, tree, src = read(clones, m["repo"])
+            files = payload(m["repo"], method, src)
+            files["MANIFEST.json"] = manifest(m["repo"], commit, tree, files)
+            got = [{"path": p, "sha256": sha(b), "bytes": len(b)} for p, b in files.items()]
+            if got != m["files"]:
+                raise SystemExit(f"{method}: the folder differs from inputs.json: refused")
+            for p, b in files.items():
+                q = tmp / method / p
+                q.parent.mkdir(parents=True, exist_ok=True)
+                q.write_bytes(b)
+                os.chmod(q, 0o644)
+        for method in rec["methods"]:
+            d = outp / method
+            if d.exists():
+                d.rmdir()                      # empty (checked above)
+            os.rename(tmp / method, d)
+            placed.append(d)
+    except BaseException:
+        for d in placed:
+            shutil.rmtree(d, ignore_errors=True)
+        raise
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def known_paths(method: str, rec: dict | None = None) -> list[str]:
