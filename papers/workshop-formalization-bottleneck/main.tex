@@ -67,11 +67,11 @@ blind automated readers, no failure we can locate traces to a checker verdict (i
 separately). We keep apart \TA{} \emph{translator failures}: a claim kind states the claim, or the
 part at issue, and the reading gets it wrong (e.g.\ the printed precision); \LB{} \emph{description-language
 limits}: no claim kind (\rn{families.kinds} today) states the claim; and between them \emph{narrowing}, \LB{}
-forcing \TA: a kind states only a special case, and the reading marks it \emph{equivalent} to an ``every''
-sentence, for which it is only \emph{necessary}. For \LB, of \rn{blind.sentences} clean sentences in three blind
+forcing \TA: a kind states only a special case or a part, related wrongly to the sentence (\emph{equivalent} when
+only \emph{necessary}, or not implied at all). For \LB, of \rn{blind.sentences} clean sentences in three blind
 sets the primary reader stated none in full and \rn{blind.stated} in part; the other \rn{blind.unstated} bound from
 above, for this reader, those with no statable part (they include its misses). The commonest recorded reason is a class of schemes (\rn{heldout.gaps.class} of \rn{heldout.gaps}, \rn{v2.gaps.class} of \rn{v2.gaps} and
-\rn{v3.a1.gap.class} of \rn{v3.gaps} unformalised entries). For \TA{} the evidence is thin: \rn{v4.r1.special.wrong}
+\rn{v3.a1.gap.class} of \rn{v3.gaps} unformalised entries). For pure \TA{} the evidence is thin: \rn{v4.r1.special.wrong}
 scored field and \rn{printed.body.literal} unscored readings by our scripts. A preregistered reading policy failed its agreement bar in
 round 1 (\rn{policy.rate} of readings identical) and passed in round 2 by the smallest passing count. Limits: the
 confirmatory set decides \rn{v4.r1.printed} of \rn{v4.fields} fields as printed, so the checker's accuracy on
@@ -92,9 +92,9 @@ On that checker's record, verification fails in formalization, in two ways needi
 \emph{translator failure}, where a kind states the claim or the part at issue but the reading gets it wrong (a
 printed decimal stated as exact, a condition dropped); \LB{} a \emph{description-language limit}, where no kind
 states it, most often a claim about every scheme of a class. Between them is \emph{narrowing}, \LB{} forcing \TA: a
-kind states only a special case, which is \emph{necessary} for an ``every'' sentence (the sentence implies it); the
-narrowing is forced, and the error \TA{} is marking the case \emph{equivalent} to the sentence, counted in the
-first score even where the narrowing rule later applies the right direction (Table~\ref{tab:errors}). The counts
+kind states only a special case or a part, and the error \TA{} is its relation to the sentence: \emph{equivalent}
+when only \emph{necessary} (an ``every'' sentence implies it), or not implied at all; counted in the first score
+even if a later rule removes it (Table~\ref{tab:errors}). The counts
 \LB{} come from blind sets; the errors \TA{} are few and partly from development data.
 
 % ====================================================================================================
@@ -148,11 +148,11 @@ set (sentences) & stated (sent.) & class gaps (entries) & agreement (sent.; fiel
 \paragraph{The sentences.} Outside set 1 has \rn{outside.items} sentences from \rn{outside.sources} sources, split
 by source into a development half (\rn{dev.items}; read with the expected values in view, the checker then tuned on
 them: fit only) and a held-out half (\rn{outside.heldout.items}; \rn{heldout.clean.items} from \emph{clean} sources,
-ones we had not read while building the checker; the others are \emph{contaminated}). Set 2 has \rn{v2.all.items} (\rn{v2.clean.items} clean), set 3
+unread while we built the checker; the others are \emph{contaminated}). Set 2 has \rn{v2.all.items} (\rn{v2.clean.items} clean), set 3
 \rn{v3.items} from \rn{v3.sources} sources, set 4 \rn{v4.items} from \rn{v4.sources}. Collectors who had not seen the checker took every sentence that asserts a property of a
 named or defined scheme, or of a stated class of schemes, from abstracts, theorem statements and conclusions, and
 fixed two expected values (alone; with every hypothesis the source states), each TRUE, FALSE or UNSURE (not scored),
-frozen before any reading. Each is a \emph{field}, the scored unit.
+frozen before any reading. Each is a scored \emph{field}.
 
 \paragraph{Readers and protocol.} In sets 1--3 a blind primary reader read every sentence, a second reader a subset
 for agreement; they saw the sentence, scheme, hypotheses and locations (in set 3 also whether it says ``every'' or
@@ -168,11 +168,11 @@ spec format writes) or L (a new layer, for objects it cannot write, e.g.\ two sp
 sentence; this is the count that would test the checker on published claims. It is decided \emph{on a special
 case} if only for a narrower statement the reader wrote (the reading fixes a parameter the sentence leaves free).
 Checking one case of an ``every'' sentence can show it false, never true, so by the \emph{narrowing rule} a \V{} on
-that case is scored \NR{} (not refuted) and an \R{} stands; for a ``some'' sentence only a \V{} stands. The rule was
+that case is scored \NR{} and an \R{} stands; for a ``some'' sentence only a \V{} stands. The rule was
 written after the verdicts of set 2 were seen, and that set's quantifiers were marked afterwards with the verdicts
-in view; for set 3 it was fixed in advance. A later rule, the \emph{special-case amendment}, goes further: a
-verdict on a special case is never scored against the sentence's expected value. A set's \emph{first score} is the
-one recorded before any rule written after its data (for set 2 the narrowing rule; for set 4 the amendments).
+in view; for set 3 it was fixed in advance. The later \emph{special-case amendment} never scores a verdict on a
+special case against the sentence's expected value. A set's \emph{first score} is the
+one recorded before any rule written after its data (set 2: the narrowing rule; set 4: the amendments).
 
 \begin{figure}[tb]\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\footnotesize\textbf{Worked example}
 (set 2, record \code{barsukow\_uzh\_notes:13}). \emph{Sentence:} a slope method for linear advection ``is stable and
@@ -256,9 +256,9 @@ condition dropped & set 2: our erratum-check scripts read printed statements lit
   source's definition excludes the counterexample; unscored & \rv{printed.body.literal} of \rv{v2.errata} \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{\LB{} forcing \TA: narrowing, where no kind states the whole claim; the error is
-  marking the case equivalent}} \\
-quantifier loss & set 2: ``every slope'' read as the central slope (the box); dev: a kind that skips integer CFL $\nu$,
-  the counterexample's, marked equivalent by a spec writer & \rv{v2.clean.wrongreading} fields; dev: one sentence \\
+  the part's relation to it}} \\
+quantifier loss & set 2: ``every slope'' read as the central slope (the box); dev: a spec writer marked
+  equivalent a kind without the counterexample's integer CFL $\nu$ & \rv{v2.clean.wrongreading} fields; dev: one sentence \\
 part of the claim dropped & set 4, second reader: no kind has two operators, so the class spec drops the downwind
   one (Section~\ref{sec:errors}); dev, one sentence: a lookup row did the same
   & \rv{v4.r2.special.wrong} fields \\
@@ -282,8 +282,9 @@ Table~\ref{tab:errors} lists every reading error on record; in set 2's first sco
 within half a unit of its last digit of $C$ (the rounding test), so a preregistered rule labels it printed rounding
 (the \R{} is kept): an exact checker refuted a true statement read too literally. In the dropped-operator
 row the spec writer marked the class narrowed and the data incomparable, so nothing passed as printed; the two
-fields are wrong only in the special-case column (\R{} on the narrowed class, against TRUE), which the special-case
-amendment drops.
+fields are wrong only in the special-case column (\R{} against TRUE), which the special-case amendment drops; the \R{}
+is right: negative coefficients act on the one operator, not the downwind one, so the sentence does not imply the
+spec.
 
 \paragraph{Development rerun (illustrative, not a result).} After set 4 we added claim kinds from development data
 and reran the later readings of sets 3 and 4 through two pipelines (each with its own blind spec writer).
@@ -300,8 +301,9 @@ misses errors both share: in the development rerun both verified the same narrow
 quantifier loss), expected FALSE. Readers diverge most on hypotheses; with no record of which is right, we cannot
 count dropped against invented assumptions. Printed decimals need a tolerance.
 On these sets the failures we can locate come before the check (a scoped reading, not a measurement of the checker
-on published claims). No sentence was stated in full; most errors are forced narrowings marked equivalent; pure \TA{} is one
-precision field and our scripts. Next: non-model, other-family and specialist readers.\label{body:end}
+on published claims). No sentence was stated in full; scored errors: \rn{v2.clean.wrongreading} fields marked
+equivalent, \rn{v4.r2.special.wrong} dropping an operator (special-case column) and \rn{v4.r1.special.wrong}
+precision field; unscored: our scripts' \rn{printed.body.literal} readings. Next: non-model, other-family and specialist readers.\label{body:end}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
