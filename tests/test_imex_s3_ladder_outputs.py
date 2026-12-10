@@ -12,7 +12,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "benchmark" / "imex_s3"))
 sys.path.insert(0, str(ROOT / "benchmark" / "imex_s3" / "exploratory"))
 
-import ladder  # noqa: E402
+import importlib.util  # noqa: E402
+
+
+def _load(name, path):
+    """Load by file path under a unique name: benchmark/ikraw/ladder.py is also a module called 'ladder'."""
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+ladder = _load("imex_s3_ladder", ROOT / "benchmark" / "imex_s3" / "ladder.py")  # noqa: E402
 import ladder_plan  # noqa: E402
 import ladder_recheck  # noqa: E402
 from dbm453_identities import same_up_to_float_noise  # noqa: E402
