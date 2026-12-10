@@ -1,0 +1,5476 @@
+{
+ "what": "IMEX stage 3 ladder plan (prereg addendum (u)): every choice of L1-L4, computed before any Krawczyk step",
+ "record": {
+  "inputs": {
+   "benchmark/imex_s2/out/INPUTS.json": "57964f690a16f4bc46073eae547babbbfc0f3805552b1eb77bc05361d018101a",
+   "benchmark/imex_s2/out/HARVEST.json": "7194fbf68f14ff6bbb0c9c9e33b1fe097eb7a6fe35993c8c7f658b10ff336a0c",
+   "benchmark/imex_s3/out/RERUN_TIE.json": "5369ccbf938d5991d5abf85ad580b6bcc12b9d993f476199362dee6006342331",
+   "benchmark/prereg/20261209T235959Z-imex-s3-addendum-t.md": "99cafbf330edb8668d9f8adbc8b305f203f9c2b4d326fb0336039218afe24e63",
+   "benchmark/prereg/20261209T235959Z-imex-s3-addendum-u.md": "9dbd8e29b8a53278c69f2a3088c7c6b1361fb5870b1e5bb33f562fdc6b9fc625"
+  },
+  "modules_sha256": {
+   "imex_box.py": "caded8976b460e15bd7433fab2d0552d7ed1331b31998b484258371162ed7af8",
+   "literal_expr.py": "0eb20e457b8199c45e3669b1ba10a3a810121cfbc6c250c432d735629d13a6dd",
+   "rk_box.py": "b03820ac613ae019f6a5c9cd8e73ba35158f33f6c74376c5bee85353500b4547",
+   "irk_imex.py": "aead0517cd8ee1c6723d60e03a00f9c03f0582189d2b21242dcf1a93ad3c2f66",
+   "identify.py": "f836e92aa98897b1afc60552ba2846d102cc7dad165e5d311a70f18a53749eb9",
+   "identify_recheck.py": "e6554815077876062eb6c699211901bcaab7eb686359e074a1f537f070d393ac",
+   "imex_box_recheck.py": "bfe006c12acc9c8606ee9a82e0ab739e8baa5b13da0f2643d4ac6b1b9b9e9c56",
+   "rk_box_recheck.py": "59a71ab21e24218b0a5fd8f9eb44588919dc3092d983af83d6801d10bc615384"
+  },
+  "ladder_plan.py": "c49da6df8f5c8e92e7624599c4666e08385063e4a0331c4e8e1955e2c9f3c1e2"
+ },
+ "readings": {
+  "A1 pivoting": "(u)(2) 'exact column-pivoted elimination of the Jacobian at the printed point (largest |pivot|, ties broken by registered variable order)': the kept conditions are processed as rows in their registered order; for each row, after exact elimination of the columns already chosen, the column with the largest |entry| among the columns not yet chosen is chosen (ties: the earliest variable in registered order); then that column is eliminated from the rows below. If a row has no nonzero entry left, the Jacobian of the kept conditions is singular at the printed point: UNKNOWN 'Jacobian of the kept conditions singular at the printed point'. Complete pivoting (largest |entry| over all remaining rows and columns) is computed too, as a diagnostic only (not used), so the plan shows whether the choice of reading matters.",
+  "A2 Y": "(u)(2) 'preconditioner = float64 inverse of the midpoint Jacobian rounded to rationals': the midpoint Jacobian is exact (Fractions at the box centre), each entry is rounded to the nearest float64 (float(Fraction)), and the float64 inverse is computed by Gauss-Jordan elimination with partial pivoting in plain Python floats (IEEE binary64, no BLAS: deterministic across machines); each entry of the result is converted exactly (Fraction(float)). A zero float pivot or a non-finite entry => UNKNOWN 'float64 midpoint Jacobian not invertible'. Nothing certified rests on Y (any Y gives a valid test).",
+  "A3 L3 keys": "(u)(3) 'any key where c defaults to row sums in both tables': found from HARVEST.json (INPUTS.json holds no c; module docstring). Every laddered key qualifies (all are IMEXTableau calls passing neither c_exp nor c_imp), so L3 is planned for ARS343, DBM453 and SSP433.",
+  "A4 T2 elimination": "(u)(3) 'eliminate the first-column entry of A_E in rows 2..s as in DBM453_IDENTITIES.md': per row i = 2..s, d_i = (row sum of A_E) - (row sum of A_I) as a polynomial in the tied variables. If d_i is the zero polynomial, c_E,i = c_I,i holds identically and nothing is eliminated in that row. Otherwise A_E[i][1] must be +-(one literal variable v) with d_i linear in v (constant nonzero dd_i/dv); v := the solution of d_i = 0, substituted everywhere. If A_E[i][1] is anything else, L3 is UNKNOWN 'T2 elimination not defined: A_E[i][1] is not a literal variable' (does not arise here). Row 1 is not eliminated ((u)(3) says rows 2..s); its gap d_1 is handled by the gap rule like every row.",
+  "A5 private": "Our reading of 'that row's private c-tie variables' (the task's): a literal variable of the tied view that occurs in row i of A_E or A_I and in no other row of either table and in no b entry (so after the tie b_E_j = A_I[5][j] = b_I[j] is NOT private). The eliminated A_E[i][1] and the named literals (named: true in INPUTS.json) are never movers. 'Non-pivot' = not among the L3 free variables.",
+  "A6 movers": "gap_i = d_i at the printed values of every tied variable (the eliminated A_E[i][1] at its printed value). Mover k (coefficient a_k = dd_i/dk, required constant with |a_k| = 1; otherwise UNKNOWN 'ambiguous: mover coefficient not +-1', does not arise here) moves by -sign(a_k) * gap_i * w_k / sum w, w_k = its half-ulp half-width, so that d_i = 0 with the eliminated A_E[i][1] at its printed value. gap_i != 0 with no mover => UNKNOWN 'no fixed variable to close the gap'. Named literals (gamma) that are not pivots stay at their printed values. The fixed point of every other non-pivot variable is its printed value.",
+  "A7 L3 box and post-check": "L3 Krawczyk: the box X is the printed half-ulp box of the L3 free variables, midpoint = their printed values ((u)(2)'s box, as (u)(3) says 'as in (2)'); the post-check evaluates each eliminated A_E[i][1] (its elimination polynomial) over X x {fixed} by the natural interval extension of the expanded polynomial, exact, and requires it inside the closed half-ulp box of A_E[i][1].",
+  "A9 ARS343 and (u)(6)": "(u)(6) says ARS343's L1/L2 report UNKNOWN 'overdetermined, dependences not identities' unless every dependence is an identity, and does not say what happens then. The plan finds m' = 3 > n = 2 with EVERY dependence a residual identity, so the 'unless' branch applies; with m' > n no square subsystem exists, so L2 (and L3, where T2 holds identically and changes nothing) is UNKNOWN 'overdetermined: m' = 3 > n = 2, no square subsystem'. We report that (6)'s premise is false here rather than use its reason string.",
+  "A8 non-identity at L3": "(u)(3) names no reason string for a dependent condition that is not a residual identity on the c-tied variables; we use (u)(2)'s 'non-identity dependence'."
+ },
+ "conflicts": {
+  "C1 L1": "(u)(1) defines L1 as 'float64 outward-rounded interval Krawczyk (the stage 2 routine, unchanged except for the tied variables)' and (u)(2) gives L1 and L2 the printed half-ulp box of the free variables and Y = the float64 inverse of the midpoint Jacobian. The stage 2 routine (physverify/imex_box.py reuses rk_box._Search.krawczyk unchanged) is NOT float64 outward-rounded: it evaluates K(X) in exact rational interval arithmetic (rk_box._pevali, Fraction endpoints), with Y = an inverse rounded to 200 significant bits (rk_box._inverse, MANTISSA_BITS = 200), over a sub-box of radius min(h * 1e-12, room / 2) around a Newton point (rk_box.SUBBOX), not over the printed box. No float64 interval Krawczyk exists in physverify. So 'the stage 2 routine, unchanged' and '(u)(2)'s box and Y in float64 outward-rounded arithmetic' cannot both hold. Per the brief ('stop and report the conflict rather than resolve it') L1 is NOT RUN on any key; the team decides. Note for that decision: an outward-rounded float64 evaluation of the (u)(2) Krawczyk operator encloses the exact one with the same Y, so if L2 fails, a float64 L1 on the same box and Y fails too; the converse does not hold."
+ },
+ "stop": [],
+ "dbm453_m_prime_expected": 10,
+ "keys": [
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#16",
+   "scheme": "ARS343",
+   "p": 3,
+   "tie": {
+    "tag": "[tie:text]",
+    "unnamed": [],
+    "classes": {}
+   },
+   "view": {
+    "literals": {
+     "γ": "0.4358665215084590",
+     "a42": "0.5529291480359398"
+    },
+    "A_E": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "γ",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "((1-9/2*γ+3/2*γ^2)*a42+(11/4-21/2*γ+15/4*γ^2)*(a42)-7/2+13*γ-9/2*γ^2)",
+      "((-1+9/2*γ-3/2*γ^2)*a42+(-11/4+21/2*γ-15/4*γ^2)*(a42)+4-25/2*γ+9/2*γ^2)",
+      "0",
+      "0"
+     ],
+     [
+      "(1-a42-(a42))",
+      "a42",
+      "(a42)",
+      "0"
+     ]
+    ],
+    "b_E": [
+     "0",
+     "(-3/2*γ^2+4*γ-1/4)",
+     "(3/2*γ^2-5*γ+5/4)",
+     "γ"
+    ],
+    "A_I": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "γ",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "(1-γ)/2",
+      "γ",
+      "0"
+     ],
+     [
+      "0",
+      "(-3/2*γ^2+4*γ-1/4)",
+      "(3/2*γ^2-5*γ+5/4)",
+      "γ"
+     ]
+    ],
+    "b_I": [
+     "0",
+     "(-3/2*γ^2+4*γ-1/4)",
+     "(3/2*γ^2-5*γ+5/4)",
+     "γ"
+    ]
+   },
+   "view_sha256": "6fa9471e7554b11eda022cff5642c4239ed9a6864617b701eaf823c7593d3a3d",
+   "variables": [
+    {
+     "name": "γ",
+     "printed": "0.4358665215084590",
+     "named": true,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_E[2][1]",
+      "A_E[3][1]",
+      "A_E[3][2]",
+      "b_E[2]",
+      "b_E[3]",
+      "b_E[4]",
+      "A_I[2][2]",
+      "A_I[3][2]",
+      "A_I[3][3]",
+      "A_I[4][2]",
+      "A_I[4][3]",
+      "A_I[4][4]",
+      "b_I[2]",
+      "b_I[3]",
+      "b_I[4]"
+     ]
+    },
+    {
+     "name": "a42",
+     "printed": "0.5529291480359398",
+     "named": true,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_E[3][1]",
+      "A_E[3][2]",
+      "A_E[4][1]",
+      "A_E[4][2]",
+      "A_E[4][3]"
+     ]
+    }
+   ],
+   "conditions": [
+    "E",
+    "I",
+    "E[E]",
+    "E[I]",
+    "I[E]",
+    "I[I]",
+    "E[E,E]",
+    "E[E,I]",
+    "E[E[E]]",
+    "E[E[I]]",
+    "E[I,I]",
+    "E[I[E]]",
+    "E[I[I]]",
+    "I[E,E]",
+    "I[E,I]",
+    "I[E[E]]",
+    "I[E[I]]",
+    "I[I,I]",
+    "I[I[E]]",
+    "I[I[I]]"
+   ],
+   "system_sha256": "0c0eab56a78f5195fe6347de0fa422172977cf69dd6d5d1ddcd58a38df9d2349",
+   "residuals_at_printed": {
+    "E": "0",
+    "I": "0",
+    "E[E]": "955264149458802824883360263/4000000000000000000000000000000000000000000000",
+    "E[I]": "955264149458802824883360263/4000000000000000000000000000000000000000000000",
+    "I[E]": "955264149458802824883360263/4000000000000000000000000000000000000000000000",
+    "I[I]": "955264149458802824883360263/4000000000000000000000000000000000000000000000",
+    "E[E,E]": "2792044808058302843605642784447411490682453/24000000000000000000000000000000000000000000000000000000000000",
+    "E[E,I]": "2792044808058302843605642784447411490682453/24000000000000000000000000000000000000000000000000000000000000",
+    "E[E[E]]": "62774533221285475831277878650111510450913888445570119188593693297534583811/120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "E[E[I]]": "62774533221285475831277878650111510450913888445570119188593693297534583811/120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "E[I,I]": "2792044808058302843605642784447411490682453/24000000000000000000000000000000000000000000000000000000000000",
+    "E[I[E]]": "-73747640318105631044438004552588509317547/12000000000000000000000000000000000000000000000000000000000000",
+    "E[I[I]]": "-73747640318105631044438004552588509317547/12000000000000000000000000000000000000000000000000000000000000",
+    "I[E,E]": "2792044808058302843605642784447411490682453/24000000000000000000000000000000000000000000000000000000000000",
+    "I[E,I]": "2792044808058302843605642784447411490682453/24000000000000000000000000000000000000000000000000000000000000",
+    "I[E[E]]": "62774533221285475831277878650111510450913888445570119188593693297534583811/120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "I[E[I]]": "62774533221285475831277878650111510450913888445570119188593693297534583811/120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "I[I,I]": "2792044808058302843605642784447411490682453/24000000000000000000000000000000000000000000000000000000000000",
+    "I[I[E]]": "-73747640318105631044438004552588509317547/12000000000000000000000000000000000000000000000000000000000000",
+    "I[I[I]]": "-73747640318105631044438004552588509317547/12000000000000000000000000000000000000000000000000000000000000"
+   },
+   "c_default": {
+    "source": "CliMA/ClimaTimeSteppers.jl::ARS343",
+    "call_lines": [
+     324,
+     338
+    ],
+    "c_exp_passed": false,
+    "c_imp_passed": false,
+    "constructor_defaults_are_row_sums": true,
+    "both_default": true
+   },
+   "u2": {
+    "n": 2,
+    "m": 18,
+    "m_prime": 3,
+    "kept": [
+     "E[E]",
+     "E[E,E]",
+     "E[E[E]]"
+    ],
+    "dependent": [
+     {
+      "condition": "E",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[I]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[E,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[E[I]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I[E]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I[I]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,E]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[E]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[I]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[E]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[I]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     }
+    ],
+    "monomials": 10,
+    "dependent_count": 17,
+    "kept_count": 3,
+    "non_identity": [],
+    "status": "UNKNOWN",
+    "reason": "overdetermined: m' = 3 > n = 2, no square subsystem",
+    "free": null,
+    "fixed": null
+   },
+   "L1": {
+    "status": "NOT RUN",
+    "reason": "conflict C1: the stage 2 routine is not the float64 interval Krawczyk of (u)(1)/(u)(2); reported, not resolved"
+   },
+   "L2": {
+    "status": "UNKNOWN",
+    "reason": "overdetermined: m' = 3 > n = 2, no square subsystem"
+   },
+   "L3": {
+    "row_gap_polynomials": {
+     "1": {},
+     "2": {},
+     "3": {},
+     "4": {}
+    },
+    "eliminations": [
+     {
+      "row": 2,
+      "eliminated": null,
+      "note": "c_E = c_I holds identically in this row"
+     },
+     {
+      "row": 3,
+      "eliminated": null,
+      "note": "c_E = c_I holds identically in this row"
+     },
+     {
+      "row": 4,
+      "eliminated": null,
+      "note": "c_E = c_I holds identically in this row"
+     }
+    ],
+    "system_sha256": "0c0eab56a78f5195fe6347de0fa422172977cf69dd6d5d1ddcd58a38df9d2349",
+    "variables": [
+     "γ",
+     "a42"
+    ],
+    "m_prime": 3,
+    "kept": [
+     "E[E]",
+     "E[E,E]",
+     "E[E[E]]"
+    ],
+    "dependent": [
+     {
+      "condition": "E",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[I]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[E,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[E[I]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I[E]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I[I]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,E]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[E]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[I]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[E]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[I]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     }
+    ],
+    "monomials": 10,
+    "kept_count": 3,
+    "dependent_count": 17,
+    "non_identity": [],
+    "status": "UNKNOWN",
+    "reason": "overdetermined: m' = 3 > 2 variables"
+   },
+   "L4": {
+    "status": "READY",
+    "call": "identify.decide_imex_b(literals, A_E, b_E, A_I, b_I, p, tie='text', unnamed=<names flagged named: false>), stage 2 defaults; then identify_recheck.recheck(<tied view>, verdict)"
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#21",
+   "scheme": "DBM453",
+   "p": 3,
+   "tie": {
+    "tag": "[tie:text]",
+    "unnamed": [
+     "A_E_2_1",
+     "A_E_3_1",
+     "A_E_3_2",
+     "A_E_4_1",
+     "A_E_4_2",
+     "A_E_4_3",
+     "A_E_5_1",
+     "A_E_5_2",
+     "A_E_5_3",
+     "A_E_5_4",
+     "b_E_1",
+     "b_E_2",
+     "b_E_3",
+     "b_E_4",
+     "A_I_2_1",
+     "A_I_3_1",
+     "A_I_3_2",
+     "A_I_4_1",
+     "A_I_4_2",
+     "A_I_4_3",
+     "A_I_5_1",
+     "A_I_5_2",
+     "A_I_5_3",
+     "A_I_5_4"
+    ],
+    "classes": {
+     "A_E_2_1": [
+      [
+       "A_E[2][1]",
+       "+"
+      ]
+     ],
+     "A_E_3_1": [
+      [
+       "A_E[3][1]",
+       "-"
+      ]
+     ],
+     "A_E_3_2": [
+      [
+       "A_E[3][2]",
+       "+"
+      ]
+     ],
+     "A_E_4_1": [
+      [
+       "A_E[4][1]",
+       "-"
+      ]
+     ],
+     "A_E_4_2": [
+      [
+       "A_E[4][2]",
+       "+"
+      ]
+     ],
+     "A_E_4_3": [
+      [
+       "A_E[4][3]",
+       "+"
+      ]
+     ],
+     "A_E_5_1": [
+      [
+       "A_E[5][1]",
+       "-"
+      ]
+     ],
+     "A_E_5_2": [
+      [
+       "A_E[5][2]",
+       "+"
+      ]
+     ],
+     "A_E_5_3": [
+      [
+       "A_E[5][3]",
+       "+"
+      ]
+     ],
+     "A_E_5_4": [
+      [
+       "A_E[5][4]",
+       "+"
+      ]
+     ],
+     "b_E_1": [
+      [
+       "b_E[1]",
+       "+"
+      ],
+      [
+       "A_I[5][1]",
+       "+"
+      ],
+      [
+       "b_I[1]",
+       "+"
+      ]
+     ],
+     "b_E_2": [
+      [
+       "b_E[2]",
+       "-"
+      ],
+      [
+       "A_I[5][2]",
+       "-"
+      ],
+      [
+       "b_I[2]",
+       "-"
+      ]
+     ],
+     "b_E_3": [
+      [
+       "b_E[3]",
+       "+"
+      ],
+      [
+       "A_I[5][3]",
+       "+"
+      ],
+      [
+       "b_I[3]",
+       "+"
+      ]
+     ],
+     "b_E_4": [
+      [
+       "b_E[4]",
+       "-"
+      ],
+      [
+       "A_I[5][4]",
+       "-"
+      ],
+      [
+       "b_I[4]",
+       "-"
+      ]
+     ],
+     "A_I_2_1": [
+      [
+       "A_I[2][1]",
+       "-"
+      ]
+     ],
+     "A_I_3_1": [
+      [
+       "A_I[3][1]",
+       "-"
+      ]
+     ],
+     "A_I_3_2": [
+      [
+       "A_I[3][2]",
+       "+"
+      ]
+     ],
+     "A_I_4_1": [
+      [
+       "A_I[4][1]",
+       "-"
+      ]
+     ],
+     "A_I_4_2": [
+      [
+       "A_I[4][2]",
+       "+"
+      ]
+     ],
+     "A_I_4_3": [
+      [
+       "A_I[4][3]",
+       "+"
+      ]
+     ]
+    }
+   },
+   "view": {
+    "literals": {
+     "A_E_2_1": "0.10306208811591838",
+     "A_E_3_1": "0.94124866143519894",
+     "A_E_3_2": "1.6626399742527356",
+     "A_E_4_1": "1.3670975201437765",
+     "A_E_4_2": "1.3815852911016873",
+     "A_E_4_3": "1.2673234025619065",
+     "A_E_5_1": "0.81287582068772448",
+     "A_E_5_2": "0.81223739060505738",
+     "A_E_5_3": "0.90644429603699305",
+     "A_E_5_4": "0.094194134045674111",
+     "b_E_1": "0.87795339639076675",
+     "b_E_2": "0.72692641526151547",
+     "b_E_3": "0.7520413715737272",
+     "b_E_4": "0.22898029400415088",
+     "γ": "0.32591194130117247",
+     "A_I_2_1": "0.2228498531852541",
+     "A_I_3_1": "0.46801347074080545",
+     "A_I_3_2": "0.86349284225716961",
+     "A_I_4_1": "0.46509906651927421",
+     "A_I_4_2": "0.81063103116959553",
+     "A_I_4_3": "0.61036726756832357"
+    },
+    "A_E": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "A_E_2_1",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "-A_E_3_1",
+      "A_E_3_2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "-A_E_4_1",
+      "A_E_4_2",
+      "A_E_4_3",
+      "0",
+      "0"
+     ],
+     [
+      "-A_E_5_1",
+      "A_E_5_2",
+      "A_E_5_3",
+      "A_E_5_4",
+      "0"
+     ]
+    ],
+    "b_E": [
+     "b_E_1",
+     "-b_E_2",
+     "b_E_3",
+     "-b_E_4",
+     "γ"
+    ],
+    "A_I": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "-A_I_2_1",
+      "γ",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "-A_I_3_1",
+      "A_I_3_2",
+      "γ",
+      "0",
+      "0"
+     ],
+     [
+      "-A_I_4_1",
+      "A_I_4_2",
+      "A_I_4_3",
+      "γ",
+      "0"
+     ],
+     [
+      "b_E_1",
+      "(-b_E_2)",
+      "b_E_3",
+      "(-b_E_4)",
+      "γ"
+     ]
+    ],
+    "b_I": [
+     "b_E_1",
+     "(-b_E_2)",
+     "b_E_3",
+     "(-b_E_4)",
+     "γ"
+    ]
+   },
+   "view_sha256": "890f50668073bd81ea37dfe21abed6fc385a6cbe3d23814973188b6bee3cfbeb",
+   "variables": [
+    {
+     "name": "A_E_2_1",
+     "printed": "0.10306208811591838",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_E[2][1]"
+     ]
+    },
+    {
+     "name": "A_E_3_1",
+     "printed": "0.94124866143519894",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_E[3][1]"
+     ]
+    },
+    {
+     "name": "A_E_3_2",
+     "printed": "1.6626399742527356",
+     "named": false,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_E[3][2]"
+     ]
+    },
+    {
+     "name": "A_E_4_1",
+     "printed": "1.3670975201437765",
+     "named": false,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_E[4][1]"
+     ]
+    },
+    {
+     "name": "A_E_4_2",
+     "printed": "1.3815852911016873",
+     "named": false,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_E[4][2]"
+     ]
+    },
+    {
+     "name": "A_E_4_3",
+     "printed": "1.2673234025619065",
+     "named": false,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_E[4][3]"
+     ]
+    },
+    {
+     "name": "A_E_5_1",
+     "printed": "0.81287582068772448",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_E[5][1]"
+     ]
+    },
+    {
+     "name": "A_E_5_2",
+     "printed": "0.81223739060505738",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_E[5][2]"
+     ]
+    },
+    {
+     "name": "A_E_5_3",
+     "printed": "0.90644429603699305",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_E[5][3]"
+     ]
+    },
+    {
+     "name": "A_E_5_4",
+     "printed": "0.094194134045674111",
+     "named": false,
+     "half_width": "1/2000000000000000000",
+     "in": [
+      "A_E[5][4]"
+     ]
+    },
+    {
+     "name": "b_E_1",
+     "printed": "0.87795339639076675",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "b_E[1]",
+      "A_I[5][1]",
+      "b_I[1]"
+     ]
+    },
+    {
+     "name": "b_E_2",
+     "printed": "0.72692641526151547",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "b_E[2]",
+      "A_I[5][2]",
+      "b_I[2]"
+     ]
+    },
+    {
+     "name": "b_E_3",
+     "printed": "0.7520413715737272",
+     "named": false,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "b_E[3]",
+      "A_I[5][3]",
+      "b_I[3]"
+     ]
+    },
+    {
+     "name": "b_E_4",
+     "printed": "0.22898029400415088",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "b_E[4]",
+      "A_I[5][4]",
+      "b_I[4]"
+     ]
+    },
+    {
+     "name": "γ",
+     "printed": "0.32591194130117247",
+     "named": true,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "b_E[5]",
+      "A_I[2][2]",
+      "A_I[3][3]",
+      "A_I[4][4]",
+      "A_I[5][5]",
+      "b_I[5]"
+     ]
+    },
+    {
+     "name": "A_I_2_1",
+     "printed": "0.2228498531852541",
+     "named": false,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_I[2][1]"
+     ]
+    },
+    {
+     "name": "A_I_3_1",
+     "printed": "0.46801347074080545",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_I[3][1]"
+     ]
+    },
+    {
+     "name": "A_I_3_2",
+     "printed": "0.86349284225716961",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_I[3][2]"
+     ]
+    },
+    {
+     "name": "A_I_4_1",
+     "printed": "0.46509906651927421",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_I[4][1]"
+     ]
+    },
+    {
+     "name": "A_I_4_2",
+     "printed": "0.81063103116959553",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_I[4][2]"
+     ]
+    },
+    {
+     "name": "A_I_4_3",
+     "printed": "0.61036726756832357",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_I[4][3]"
+     ]
+    }
+   ],
+   "conditions": [
+    "E",
+    "I",
+    "E[E]",
+    "E[I]",
+    "I[E]",
+    "I[I]",
+    "E[E,E]",
+    "E[E,I]",
+    "E[E[E]]",
+    "E[E[I]]",
+    "E[I,I]",
+    "E[I[E]]",
+    "E[I[I]]",
+    "I[E,E]",
+    "I[E,I]",
+    "I[E[E]]",
+    "I[E[I]]",
+    "I[I,I]",
+    "I[I[E]]",
+    "I[I[I]]"
+   ],
+   "system_sha256": "59579638e4777b87e8c746bbc92add5296544f555d693fd924056f517b171dfa",
+   "residuals_at_printed": {
+    "E": "7/100000000000000000",
+    "I": "7/100000000000000000",
+    "E[E]": "4315386904934911007/100000000000000000000000000000000000",
+    "E[I]": "85281409431069741/5000000000000000000000000000000000",
+    "I[E]": "4315386904934911007/100000000000000000000000000000000000",
+    "I[I]": "85281409431069741/5000000000000000000000000000000000",
+    "E[E,E]": "29322174693147033697431969171042923861/300000000000000000000000000000000000000000000000000000",
+    "E[E,I]": "2026107659778984308104345341645964547/30000000000000000000000000000000000000000000000000000",
+    "E[E[E]]": "70650319693161611982944548419973597/3000000000000000000000000000000000000000000000000000",
+    "E[E[I]]": "198717255750861732992943681741199973/15000000000000000000000000000000000000000000000000000",
+    "E[I,I]": "27999946256081631016298145445181969/750000000000000000000000000000000000000000000000000",
+    "E[I[E]]": "848588193417546911767145868944951887/30000000000000000000000000000000000000000000000000000",
+    "E[I[I]]": "29623498130413355553851836575866527/3000000000000000000000000000000000000000000000000000",
+    "I[E,E]": "29322174693147033697431969171042923861/300000000000000000000000000000000000000000000000000000",
+    "I[E,I]": "2026107659778984308104345341645964547/30000000000000000000000000000000000000000000000000000",
+    "I[E[E]]": "70650319693161611982944548419973597/3000000000000000000000000000000000000000000000000000",
+    "I[E[I]]": "198717255750861732992943681741199973/15000000000000000000000000000000000000000000000000000",
+    "I[I,I]": "27999946256081631016298145445181969/750000000000000000000000000000000000000000000000000",
+    "I[I[E]]": "848588193417546911767145868944951887/30000000000000000000000000000000000000000000000000000",
+    "I[I[I]]": "29623498130413355553851836575866527/3000000000000000000000000000000000000000000000000000"
+   },
+   "c_default": {
+    "source": "CliMA/ClimaTimeSteppers.jl::DBM453",
+    "call_lines": [
+     808,
+     834
+    ],
+    "c_exp_passed": false,
+    "c_imp_passed": false,
+    "constructor_defaults_are_row_sums": true,
+    "both_default": true
+   },
+   "u2": {
+    "n": 21,
+    "m": 20,
+    "m_prime": 10,
+    "kept": [
+     "E",
+     "E[E]",
+     "E[I]",
+     "E[E,E]",
+     "E[E,I]",
+     "E[E[E]]",
+     "E[E[I]]",
+     "E[I,I]",
+     "E[I[E]]",
+     "E[I[I]]"
+    ],
+    "dependent": [
+     {
+      "condition": "I",
+      "coefficients": {
+       "E": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I]",
+      "coefficients": {
+       "E[I]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,E]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,I]",
+      "coefficients": {
+       "E[E,I]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[E]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[I]]",
+      "coefficients": {
+       "E[E[I]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I,I]",
+      "coefficients": {
+       "E[I,I]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[E]]",
+      "coefficients": {
+       "E[I[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[I]]",
+      "coefficients": {
+       "E[I[I]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     }
+    ],
+    "monomials": 145,
+    "dependent_count": 10,
+    "kept_count": 10,
+    "non_identity": [],
+    "pivoting": {
+     "jacobian_rank_at_printed": 10,
+     "complete_pivoting_free_diagnostic": [
+      "A_E_2_1",
+      "A_E_3_2",
+      "A_E_4_1",
+      "A_E_5_4",
+      "A_I_2_1",
+      "A_I_3_1",
+      "A_I_4_3",
+      "b_E_1",
+      "b_E_4",
+      "γ"
+     ],
+     "free_in_pivot_order": [
+      "b_E_1",
+      "b_E_4",
+      "A_E_3_1",
+      "A_E_2_1",
+      "A_I_2_1",
+      "A_I_3_1",
+      "γ",
+      "A_E_5_4",
+      "A_E_4_1",
+      "A_I_4_3"
+     ],
+     "pivots": [
+      "1",
+      "-12818111735198173/10000000000000000",
+      "15062109891130816853066242476003/20028299586247145312500000000000",
+      "1123699616909448696978613785636979/1250000000000000000000000000000000",
+      "-7746940298817827356583165534970943754526032041416035911018682985553/19814532728409504192007111050933520000000000000000000000000000000000",
+      "1383676166740217955328658130961391814231238924561109804205202566653858120025517059693296369885739913/1549388059763565471316633106994188750905206408283207182203736597110600000000000000000000000000000000",
+      "87843475989096861132938039507827846520889038776441439192745281376811501726676504363575196298139923427325185976071576499629483434730114583555037200802483323978975813591/233645201896913728952995260703546930437131977939004070552215185265623700521668559640279005062087796284037548498157156089040016327040000000000000000000000000000000000000",
+      "58722409950510170585596142985116139353985769275686104513621212843601092047746340570047651592001649386404484133775235771889316957219187811467789267220691389584765669162196844800587050763/56878650702940217583577380581318530622275652607745831877302569691485447368023036575414939603045600419193057919506345783510090523987749192851886587519607952276386839300172500000000000000000000000000000000",
+      "303491216233149246525922173285516416676157185155656328536882172687808872731772439538101635637164396321397848928924804482571422586599052964389905482691328683121762784480275254131435831994536898334187633/750744839695892066324600852748749249996009211222528310247197977544890338101309171434824746843689881103946925195093706328157776537069894507910656522501151599106053874928750000000000000000000000000000000",
+      "29010531413921301122952114145670228570363892856780479378688751866991311815171275730661186213773771098563393063257057601819904293262676457735073649700281107718235623590427987110426937607521928268122609120256167470444773907/47420502536429569769675339575861940105649560180571301333887839482470136364339443677828380568306936925218413895144500700401784779156102025685922731670520106737775435075043008458036848749146390364716817656250000000000000000000000000000000"
+     ],
+     "free": [
+      "A_E_2_1",
+      "A_E_3_1",
+      "A_E_4_1",
+      "A_E_5_4",
+      "b_E_1",
+      "b_E_4",
+      "γ",
+      "A_I_2_1",
+      "A_I_3_1",
+      "A_I_4_3"
+     ],
+     "complete_pivoting_agrees": false
+    },
+    "status": "READY",
+    "reason": null,
+    "free": [
+     "A_E_2_1",
+     "A_E_3_1",
+     "A_E_4_1",
+     "A_E_5_4",
+     "b_E_1",
+     "b_E_4",
+     "γ",
+     "A_I_2_1",
+     "A_I_3_1",
+     "A_I_4_3"
+    ],
+    "fixed": {
+     "A_E_3_2": "4156599935631839/2500000000000000",
+     "A_E_4_2": "13815852911016873/10000000000000000",
+     "A_E_4_3": "2534646805123813/2000000000000000",
+     "A_E_5_1": "2540236939649139/3125000000000000",
+     "A_E_5_2": "40611869530252869/50000000000000000",
+     "A_E_5_3": "18128885920739861/20000000000000000",
+     "b_E_2": "72692641526151547/100000000000000000",
+     "b_E_3": "940051714467159/1250000000000000",
+     "A_I_3_2": "86349284225716961/100000000000000000",
+     "A_I_4_1": "46509906651927421/100000000000000000",
+     "A_I_4_2": "81063103116959553/100000000000000000"
+    },
+    "box": {
+     "A_E_2_1": [
+      "824496704927347/8000000000000000",
+      "20612417623183677/200000000000000000"
+     ],
+     "A_E_3_1": [
+      "188249732287039787/200000000000000000",
+      "188249732287039789/200000000000000000"
+     ],
+     "A_E_4_1": [
+      "27341950402875529/20000000000000000",
+      "27341950402875531/20000000000000000"
+     ],
+     "A_E_5_4": [
+      "188388268091348221/2000000000000000000",
+      "188388268091348223/2000000000000000000"
+     ],
+     "b_E_1": [
+      "175590679278153349/200000000000000000",
+      "175590679278153351/200000000000000000"
+     ],
+     "b_E_4": [
+      "1831842352033207/8000000000000000",
+      "45796058800830177/200000000000000000"
+     ],
+     "γ": [
+      "65182388260234493/200000000000000000",
+      "13036477652046899/40000000000000000"
+     ],
+     "A_I_2_1": [
+      "4456997063705081/20000000000000000",
+      "4456997063705083/20000000000000000"
+     ],
+     "A_I_3_1": [
+      "93602694148161089/200000000000000000",
+      "93602694148161091/200000000000000000"
+     ],
+     "A_I_4_3": [
+      "122073453513664713/200000000000000000",
+      "24414690702732943/40000000000000000"
+     ]
+    },
+    "mid": {
+     "A_E_2_1": "5153104405795919/50000000000000000",
+     "A_E_3_1": "47062433071759947/50000000000000000",
+     "A_E_4_1": "2734195040287553/2000000000000000",
+     "A_E_5_4": "94194134045674111/1000000000000000000",
+     "b_E_1": "3511813585563067/4000000000000000",
+     "b_E_4": "1431126837525943/6250000000000000",
+     "γ": "32591194130117247/100000000000000000",
+     "A_I_2_1": "2228498531852541/10000000000000000",
+     "A_I_3_1": "9360269414816109/20000000000000000",
+     "A_I_4_3": "61036726756832357/100000000000000000"
+    }
+   },
+   "L1": {
+    "status": "NOT RUN",
+    "reason": "conflict C1: the stage 2 routine is not the float64 interval Krawczyk of (u)(1)/(u)(2); reported, not resolved"
+   },
+   "L2": {
+    "status": "READY",
+    "reason": null
+   },
+   "L3": {
+    "row_gap_polynomials": {
+     "1": {},
+     "2": {
+      "A_E_2_1": "1",
+      "γ": "-1",
+      "A_I_2_1": "1"
+     },
+     "3": {
+      "A_E_3_1": "-1",
+      "A_E_3_2": "1",
+      "γ": "-1",
+      "A_I_3_1": "1",
+      "A_I_3_2": "-1"
+     },
+     "4": {
+      "A_E_4_1": "-1",
+      "A_E_4_2": "1",
+      "A_E_4_3": "1",
+      "γ": "-1",
+      "A_I_4_1": "1",
+      "A_I_4_2": "-1",
+      "A_I_4_3": "-1"
+     },
+     "5": {
+      "A_E_5_1": "-1",
+      "A_E_5_2": "1",
+      "A_E_5_3": "1",
+      "A_E_5_4": "1",
+      "b_E_1": "-1",
+      "b_E_2": "1",
+      "b_E_3": "-1",
+      "b_E_4": "1",
+      "γ": "-1"
+     }
+    },
+    "eliminations": [
+     {
+      "row": 2,
+      "eliminated": "A_E_2_1",
+      "expression": {
+       "γ": "1",
+       "A_I_2_1": "-1"
+      }
+     },
+     {
+      "row": 3,
+      "eliminated": "A_E_3_1",
+      "expression": {
+       "A_E_3_2": "1",
+       "γ": "-1",
+       "A_I_3_1": "1",
+       "A_I_3_2": "-1"
+      }
+     },
+     {
+      "row": 4,
+      "eliminated": "A_E_4_1",
+      "expression": {
+       "A_E_4_2": "1",
+       "A_E_4_3": "1",
+       "γ": "-1",
+       "A_I_4_1": "1",
+       "A_I_4_2": "-1",
+       "A_I_4_3": "-1"
+      }
+     },
+     {
+      "row": 5,
+      "eliminated": "A_E_5_1",
+      "expression": {
+       "A_E_5_2": "1",
+       "A_E_5_3": "1",
+       "A_E_5_4": "1",
+       "b_E_1": "-1",
+       "b_E_2": "1",
+       "b_E_3": "-1",
+       "b_E_4": "1",
+       "γ": "-1"
+      }
+     }
+    ],
+    "system_sha256": "0a04cfebec244eb9d44174bd28ba67599352a4338f7651f2ad38ecea85f2d637",
+    "variables": [
+     "A_E_3_2",
+     "A_E_4_2",
+     "A_E_4_3",
+     "A_E_5_2",
+     "A_E_5_3",
+     "A_E_5_4",
+     "b_E_1",
+     "b_E_2",
+     "b_E_3",
+     "b_E_4",
+     "γ",
+     "A_I_2_1",
+     "A_I_3_1",
+     "A_I_3_2",
+     "A_I_4_1",
+     "A_I_4_2",
+     "A_I_4_3"
+    ],
+    "m_prime": 5,
+    "kept": [
+     "E",
+     "E[E]",
+     "E[E,E]",
+     "E[E[E]]",
+     "E[I[E]]"
+    ],
+    "dependent": [
+     {
+      "condition": "I",
+      "coefficients": {
+       "E": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[E,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[E[I]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I[I]]",
+      "coefficients": {
+       "E[I[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,E]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[E]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[I]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[E]]",
+      "coefficients": {
+       "E[I[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[I]]",
+      "coefficients": {
+       "E[I[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     }
+    ],
+    "monomials": 67,
+    "kept_count": 5,
+    "dependent_count": 15,
+    "non_identity": [],
+    "pivoting": {
+     "jacobian_rank_at_printed": 5,
+     "complete_pivoting_free_diagnostic": [
+      "A_I_2_1",
+      "A_I_3_1",
+      "b_E_1",
+      "b_E_4",
+      "γ"
+     ],
+     "free_in_pivot_order": [
+      "b_E_1",
+      "b_E_4",
+      "A_I_2_1",
+      "A_I_4_1",
+      "γ"
+     ],
+     "pivots": [
+      "1",
+      "-16022639668997717/12500000000000000",
+      "-3909726464409876326773661385950957/5000000000000000000000000000000000",
+      "-5602455834995234239690189284702909034469977419323115201692619427208815319746194947153/6264413834358387520322942595925729864776910696516900000000000000000000000000000000000",
+      "-29326636334629972749238968689625716073916695267192127655111799584633546853238702809160739983452980137549120838549531867/112049116699904684793803785694058180689399548386462304033852388544176306394923898943060000000000000000000000000000000000"
+     ],
+     "free": [
+      "b_E_1",
+      "b_E_4",
+      "γ",
+      "A_I_2_1",
+      "A_I_4_1"
+     ],
+     "complete_pivoting_agrees": false
+    },
+    "rows": [
+     {
+      "row": 1,
+      "gap": "0",
+      "private": [],
+      "movers": [],
+      "moves": {}
+     },
+     {
+      "row": 2,
+      "gap": "1/100000000000000000",
+      "private": [
+       "A_I_2_1"
+      ],
+      "movers": [],
+      "moves": {}
+     },
+     {
+      "row": 3,
+      "gap": "3/100000000000000000",
+      "private": [
+       "A_E_3_2",
+       "A_I_3_1",
+       "A_I_3_2"
+      ],
+      "movers": [
+       "A_E_3_2",
+       "A_I_3_1",
+       "A_I_3_2"
+      ],
+      "moves": {
+       "A_E_3_2": {
+        "coefficient": "1",
+        "delta": "-1/40000000000000000",
+        "value": "66505598970109423/40000000000000000",
+        "half_width": "1/20000000000000000",
+        "inside_box": true
+       },
+       "A_I_3_1": {
+        "coefficient": "1",
+        "delta": "-1/400000000000000000",
+        "value": "187205388296322179/400000000000000000",
+        "half_width": "1/200000000000000000",
+        "inside_box": true
+       },
+       "A_I_3_2": {
+        "coefficient": "-1",
+        "delta": "1/400000000000000000",
+        "value": "69079427380573569/80000000000000000",
+        "half_width": "1/200000000000000000",
+        "inside_box": true
+       }
+      },
+      "gap_after": "0"
+     },
+     {
+      "row": 4,
+      "gap": "-3/50000000000000000",
+      "private": [
+       "A_E_4_2",
+       "A_E_4_3",
+       "A_I_4_1",
+       "A_I_4_2",
+       "A_I_4_3"
+      ],
+      "movers": [
+       "A_E_4_2",
+       "A_E_4_3",
+       "A_I_4_2",
+       "A_I_4_3"
+      ],
+      "moves": {
+       "A_E_4_2": {
+        "coefficient": "1",
+        "delta": "3/110000000000000000",
+        "value": "75987191010592803/55000000000000000",
+        "half_width": "1/20000000000000000",
+        "inside_box": true
+       },
+       "A_E_4_3": {
+        "coefficient": "1",
+        "delta": "3/110000000000000000",
+        "value": "69702787140904859/55000000000000000",
+        "half_width": "1/20000000000000000",
+        "inside_box": true
+       },
+       "A_I_4_2": {
+        "coefficient": "-1",
+        "delta": "-3/1100000000000000000",
+        "value": "22292353357163877/27500000000000000",
+        "half_width": "1/200000000000000000",
+        "inside_box": true
+       },
+       "A_I_4_3": {
+        "coefficient": "-1",
+        "delta": "-3/1100000000000000000",
+        "value": "167850998581288981/275000000000000000",
+        "half_width": "1/200000000000000000",
+        "inside_box": true
+       }
+      },
+      "gap_after": "0"
+     },
+     {
+      "row": 5,
+      "gap": "-9/1000000000000000000",
+      "private": [
+       "A_E_5_2",
+       "A_E_5_3",
+       "A_E_5_4"
+      ],
+      "movers": [
+       "A_E_5_2",
+       "A_E_5_3",
+       "A_E_5_4"
+      ],
+      "moves": {
+       "A_E_5_2": {
+        "coefficient": "1",
+        "delta": "3/700000000000000000",
+        "value": "568566173423540169/700000000000000000",
+        "half_width": "1/200000000000000000",
+        "inside_box": true
+       },
+       "A_E_5_3": {
+        "coefficient": "1",
+        "delta": "3/700000000000000000",
+        "value": "317255503612947569/350000000000000000",
+        "half_width": "1/200000000000000000",
+        "inside_box": true
+       },
+       "A_E_5_4": {
+        "coefficient": "1",
+        "delta": "3/7000000000000000000",
+        "value": "32967946915985939/350000000000000000",
+        "half_width": "1/2000000000000000000",
+        "inside_box": true
+       }
+      },
+      "gap_after": "0"
+     }
+    ],
+    "eliminated_at_fixed_point": {
+     "A_E_2_1": {
+      "value": "10306208811591837/100000000000000000",
+      "printed": "5153104405795919/50000000000000000",
+      "half_width": "1/200000000000000000",
+      "inside_box": false
+     },
+     "A_E_3_1": {
+      "value": "47062433071759947/50000000000000000",
+      "printed": "47062433071759947/50000000000000000",
+      "half_width": "1/200000000000000000",
+      "inside_box": true
+     },
+     "A_E_4_1": {
+      "value": "2734195040287553/2000000000000000",
+      "printed": "2734195040287553/2000000000000000",
+      "half_width": "1/20000000000000000",
+      "inside_box": true
+     },
+     "A_E_5_1": {
+      "value": "2540236939649139/3125000000000000",
+      "printed": "2540236939649139/3125000000000000",
+      "half_width": "1/200000000000000000",
+      "inside_box": true
+     }
+    },
+    "pre_check": {
+     "inside": {
+      "A_E_3_2": true,
+      "A_I_3_1": true,
+      "A_I_3_2": true,
+      "A_E_4_2": true,
+      "A_E_4_3": true,
+      "A_I_4_2": true,
+      "A_I_4_3": true,
+      "A_E_5_2": true,
+      "A_E_5_3": true,
+      "A_E_5_4": true,
+      "A_E_2_1": false,
+      "A_E_3_1": true,
+      "A_E_4_1": true,
+      "A_E_5_1": true
+     },
+     "passes": false
+    },
+    "fixed": {
+     "A_E_3_2": "66505598970109423/40000000000000000",
+     "A_E_4_2": "75987191010592803/55000000000000000",
+     "A_E_4_3": "69702787140904859/55000000000000000",
+     "A_E_5_2": "568566173423540169/700000000000000000",
+     "A_E_5_3": "317255503612947569/350000000000000000",
+     "A_E_5_4": "32967946915985939/350000000000000000",
+     "b_E_2": "72692641526151547/100000000000000000",
+     "b_E_3": "940051714467159/1250000000000000",
+     "A_I_3_1": "187205388296322179/400000000000000000",
+     "A_I_3_2": "69079427380573569/80000000000000000",
+     "A_I_4_2": "22292353357163877/27500000000000000",
+     "A_I_4_3": "167850998581288981/275000000000000000"
+    },
+    "free": [
+     "b_E_1",
+     "b_E_4",
+     "γ",
+     "A_I_2_1",
+     "A_I_4_1"
+    ],
+    "box": {
+     "b_E_1": [
+      "175590679278153349/200000000000000000",
+      "175590679278153351/200000000000000000"
+     ],
+     "b_E_4": [
+      "1831842352033207/8000000000000000",
+      "45796058800830177/200000000000000000"
+     ],
+     "γ": [
+      "65182388260234493/200000000000000000",
+      "13036477652046899/40000000000000000"
+     ],
+     "A_I_2_1": [
+      "4456997063705081/20000000000000000",
+      "4456997063705083/20000000000000000"
+     ],
+     "A_I_4_1": [
+      "93019813303854841/200000000000000000",
+      "93019813303854843/200000000000000000"
+     ]
+    },
+    "mid": {
+     "b_E_1": "3511813585563067/4000000000000000",
+     "b_E_4": "1431126837525943/6250000000000000",
+     "γ": "32591194130117247/100000000000000000",
+     "A_I_2_1": "2228498531852541/10000000000000000",
+     "A_I_4_1": "46509906651927421/100000000000000000"
+    },
+    "fixed_point_complete": false,
+    "note": "a gap row has no mover: the fixed point above is partial (that row unmoved) and the pre-check on it is a diagnostic only; no Krawczyk step at L3",
+    "status": "UNKNOWN",
+    "reason": "no fixed variable to close the gap (row 2, gap 1/100000000000000000)"
+   },
+   "L4": {
+    "status": "READY",
+    "call": "identify.decide_imex_b(literals, A_E, b_E, A_I, b_I, p, tie='text', unnamed=<names flagged named: false>), stage 2 defaults; then identify_recheck.recheck(<tied view>, verdict)"
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#41",
+   "scheme": "SSP433",
+   "p": 3,
+   "tie": {
+    "tag": "[tie:text]",
+    "unnamed": [],
+    "classes": {}
+   },
+   "view": {
+    "literals": {
+     "α": "0.24169426078821",
+     "β": "0.06042356519705",
+     "η": "0.12915286960590"
+    },
+    "A_E": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/4",
+      "1/4",
+      "0"
+     ]
+    ],
+    "b_E": [
+     "0",
+     "1/6",
+     "1/6",
+     "2/3"
+    ],
+    "A_I": [
+     [
+      "α",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "-α",
+      "α",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "(1-α)",
+      "α",
+      "0"
+     ],
+     [
+      "β",
+      "η",
+      "(1/2-α-β-η)",
+      "α"
+     ]
+    ],
+    "b_I": [
+     "0",
+     "1/6",
+     "1/6",
+     "2/3"
+    ]
+   },
+   "view_sha256": "c3916a4423cbeeee21ffd58446e342c554a7cf59e703963173bfdc8d36c9f0fa",
+   "variables": [
+    {
+     "name": "α",
+     "printed": "0.24169426078821",
+     "named": true,
+     "half_width": "1/200000000000000",
+     "in": [
+      "A_I[1][1]",
+      "A_I[2][1]",
+      "A_I[2][2]",
+      "A_I[3][2]",
+      "A_I[3][3]",
+      "A_I[4][3]",
+      "A_I[4][4]"
+     ]
+    },
+    {
+     "name": "β",
+     "printed": "0.06042356519705",
+     "named": true,
+     "half_width": "1/200000000000000",
+     "in": [
+      "A_I[4][1]",
+      "A_I[4][3]"
+     ]
+    },
+    {
+     "name": "η",
+     "printed": "0.12915286960590",
+     "named": true,
+     "half_width": "1/200000000000000",
+     "in": [
+      "A_I[4][2]",
+      "A_I[4][3]"
+     ]
+    }
+   ],
+   "conditions": [
+    "E",
+    "I",
+    "E[E]",
+    "E[I]",
+    "I[E]",
+    "I[I]",
+    "E[E,E]",
+    "E[E,I]",
+    "E[E[E]]",
+    "E[E[I]]",
+    "E[I,I]",
+    "E[I[E]]",
+    "E[I[I]]",
+    "I[E,E]",
+    "I[E,I]",
+    "I[E[E]]",
+    "I[E[I]]",
+    "I[I,I]",
+    "I[I[E]]",
+    "I[I[I]]"
+   ],
+   "system_sha256": "8e53a2618b0a6d40e2aed89f0e1f97ec75a44e830f1ee686ab6404e5d59243c1",
+   "residuals_at_printed": {
+    "E": "0",
+    "I": "0",
+    "E[E]": "0",
+    "E[I]": "0",
+    "I[E]": "0",
+    "I[I]": "0",
+    "E[E,E]": "0",
+    "E[E,I]": "0",
+    "E[E[E]]": "0",
+    "E[E[I]]": "0",
+    "E[I,I]": "0",
+    "E[I[E]]": "-1/600000000000000",
+    "E[I[I]]": "-124169426078821/60000000000000000000000000000",
+    "I[E,E]": "0",
+    "I[E,I]": "0",
+    "I[E[E]]": "0",
+    "I[E[I]]": "0",
+    "I[I,I]": "0",
+    "I[I[E]]": "-1/600000000000000",
+    "I[I[I]]": "-124169426078821/60000000000000000000000000000"
+   },
+   "c_default": {
+    "source": "CliMA/ClimaTimeSteppers.jl::SSP433",
+    "call_lines": [
+     777,
+     792
+    ],
+    "c_exp_passed": false,
+    "c_imp_passed": false,
+    "constructor_defaults_are_row_sums": true,
+    "both_default": true
+   },
+   "u2": {
+    "n": 3,
+    "m": 4,
+    "m_prime": 2,
+    "kept": [
+     "E[I[E]]",
+     "E[I[I]]"
+    ],
+    "dependent": [
+     {
+      "condition": "E",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E,E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E[E]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E[I]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[I,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E,E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E[E]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E[I]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[I,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[I[E]]",
+      "coefficients": {
+       "E[I[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[I]]",
+      "coefficients": {
+       "E[I[I]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     }
+    ],
+    "monomials": 5,
+    "dependent_count": 18,
+    "kept_count": 2,
+    "non_identity": [],
+    "pivoting": {
+     "jacobian_rank_at_printed": 2,
+     "complete_pivoting_free_diagnostic": [
+      "β",
+      "η"
+     ],
+     "free_in_pivot_order": [
+      "β",
+      "η"
+     ],
+     "pivots": [
+      "-2/3",
+      "-8056475359607/50000000000000"
+     ],
+     "free": [
+      "β",
+      "η"
+     ],
+     "complete_pivoting_agrees": true
+    },
+    "status": "READY",
+    "reason": null,
+    "free": [
+     "β",
+     "η"
+    ],
+    "fixed": {
+     "α": "24169426078821/100000000000000"
+    },
+    "box": {
+     "β": [
+      "12084713039409/200000000000000",
+      "12084713039411/200000000000000"
+     ],
+     "η": [
+      "25830573921179/200000000000000",
+      "25830573921181/200000000000000"
+     ]
+    },
+    "mid": {
+     "β": "1208471303941/20000000000000",
+     "η": "1291528696059/10000000000000"
+    }
+   },
+   "L1": {
+    "status": "NOT RUN",
+    "reason": "conflict C1: the stage 2 routine is not the float64 interval Krawczyk of (u)(1)/(u)(2); reported, not resolved"
+   },
+   "L2": {
+    "status": "READY",
+    "reason": null
+   },
+   "L3": {
+    "row_gap_polynomials": {
+     "1": {
+      "α": "-1"
+     },
+     "2": {},
+     "3": {},
+     "4": {}
+    },
+    "eliminations": [
+     {
+      "row": 2,
+      "eliminated": null,
+      "note": "c_E = c_I holds identically in this row"
+     },
+     {
+      "row": 3,
+      "eliminated": null,
+      "note": "c_E = c_I holds identically in this row"
+     },
+     {
+      "row": 4,
+      "eliminated": null,
+      "note": "c_E = c_I holds identically in this row"
+     }
+    ],
+    "system_sha256": "8e53a2618b0a6d40e2aed89f0e1f97ec75a44e830f1ee686ab6404e5d59243c1",
+    "variables": [
+     "α",
+     "β",
+     "η"
+    ],
+    "m_prime": 2,
+    "kept": [
+     "E[I[E]]",
+     "E[I[I]]"
+    ],
+    "dependent": [
+     {
+      "condition": "E",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E,E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E[E]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E[I]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[I,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E,E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E[E]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E[I]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[I,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[I[E]]",
+      "coefficients": {
+       "E[I[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[I]]",
+      "coefficients": {
+       "E[I[I]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     }
+    ],
+    "monomials": 5,
+    "kept_count": 2,
+    "dependent_count": 18,
+    "non_identity": [],
+    "pivoting": {
+     "jacobian_rank_at_printed": 2,
+     "complete_pivoting_free_diagnostic": [
+      "β",
+      "η"
+     ],
+     "free_in_pivot_order": [
+      "β",
+      "η"
+     ],
+     "pivots": [
+      "-2/3",
+      "-8056475359607/50000000000000"
+     ],
+     "free": [
+      "β",
+      "η"
+     ],
+     "complete_pivoting_agrees": true
+    },
+    "rows": [
+     {
+      "row": 1,
+      "gap": "-24169426078821/100000000000000",
+      "private": [],
+      "movers": [],
+      "moves": {}
+     },
+     {
+      "row": 2,
+      "gap": "0",
+      "private": [],
+      "movers": [],
+      "moves": {}
+     },
+     {
+      "row": 3,
+      "gap": "0",
+      "private": [],
+      "movers": [],
+      "moves": {}
+     },
+     {
+      "row": 4,
+      "gap": "0",
+      "private": [],
+      "movers": [],
+      "moves": {}
+     }
+    ],
+    "eliminated_at_fixed_point": {},
+    "pre_check": {
+     "inside": {},
+     "passes": true
+    },
+    "fixed": {
+     "α": "24169426078821/100000000000000"
+    },
+    "free": [
+     "β",
+     "η"
+    ],
+    "box": {
+     "β": [
+      "12084713039409/200000000000000",
+      "12084713039411/200000000000000"
+     ],
+     "η": [
+      "25830573921179/200000000000000",
+      "25830573921181/200000000000000"
+     ]
+    },
+    "mid": {
+     "β": "1208471303941/20000000000000",
+     "η": "1291528696059/10000000000000"
+    },
+    "fixed_point_complete": false,
+    "note": "a gap row has no mover: the fixed point above is partial (that row unmoved) and the pre-check on it is a diagnostic only; no Krawczyk step at L3",
+    "status": "UNKNOWN",
+    "reason": "no fixed variable to close the gap (row 1, gap -24169426078821/100000000000000)"
+   },
+   "L4": {
+    "status": "READY",
+    "call": "identify.decide_imex_b(literals, A_E, b_E, A_I, b_I, p, tie='text', unnamed=<names flagged named: false>), stage 2 defaults; then identify_recheck.recheck(<tied view>, verdict)"
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#53",
+   "scheme": "ARS343",
+   "p": 3,
+   "tie": {
+    "tag": "[tie:text]",
+    "unnamed": [],
+    "classes": {}
+   },
+   "view": {
+    "literals": {
+     "γ": "0.4358665215084590",
+     "a42": "0.5529291480359398"
+    },
+    "A_E": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "γ",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "((1-9/2*γ+3/2*γ^2)*a42+(11/4-21/2*γ+15/4*γ^2)*(a42)-7/2+13*γ-9/2*γ^2)",
+      "((-1+9/2*γ-3/2*γ^2)*a42+(-11/4+21/2*γ-15/4*γ^2)*(a42)+4-25/2*γ+9/2*γ^2)",
+      "0",
+      "0"
+     ],
+     [
+      "(1-a42-(a42))",
+      "a42",
+      "(a42)",
+      "0"
+     ]
+    ],
+    "b_E": [
+     "0",
+     "(-3/2*γ^2+4*γ-1/4)",
+     "(3/2*γ^2-5*γ+5/4)",
+     "γ"
+    ],
+    "A_I": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "γ",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "(1-γ)/2",
+      "γ",
+      "0"
+     ],
+     [
+      "0",
+      "(-3/2*γ^2+4*γ-1/4)",
+      "(3/2*γ^2-5*γ+5/4)",
+      "γ"
+     ]
+    ],
+    "b_I": [
+     "0",
+     "(-3/2*γ^2+4*γ-1/4)",
+     "(3/2*γ^2-5*γ+5/4)",
+     "γ"
+    ]
+   },
+   "view_sha256": "6fa9471e7554b11eda022cff5642c4239ed9a6864617b701eaf823c7593d3a3d",
+   "variables": [
+    {
+     "name": "γ",
+     "printed": "0.4358665215084590",
+     "named": true,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_E[2][1]",
+      "A_E[3][1]",
+      "A_E[3][2]",
+      "b_E[2]",
+      "b_E[3]",
+      "b_E[4]",
+      "A_I[2][2]",
+      "A_I[3][2]",
+      "A_I[3][3]",
+      "A_I[4][2]",
+      "A_I[4][3]",
+      "A_I[4][4]",
+      "b_I[2]",
+      "b_I[3]",
+      "b_I[4]"
+     ]
+    },
+    {
+     "name": "a42",
+     "printed": "0.5529291480359398",
+     "named": true,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_E[3][1]",
+      "A_E[3][2]",
+      "A_E[4][1]",
+      "A_E[4][2]",
+      "A_E[4][3]"
+     ]
+    }
+   ],
+   "conditions": [
+    "E",
+    "I",
+    "E[E]",
+    "E[I]",
+    "I[E]",
+    "I[I]",
+    "E[E,E]",
+    "E[E,I]",
+    "E[E[E]]",
+    "E[E[I]]",
+    "E[I,I]",
+    "E[I[E]]",
+    "E[I[I]]",
+    "I[E,E]",
+    "I[E,I]",
+    "I[E[E]]",
+    "I[E[I]]",
+    "I[I,I]",
+    "I[I[E]]",
+    "I[I[I]]"
+   ],
+   "system_sha256": "0c0eab56a78f5195fe6347de0fa422172977cf69dd6d5d1ddcd58a38df9d2349",
+   "residuals_at_printed": {
+    "E": "0",
+    "I": "0",
+    "E[E]": "955264149458802824883360263/4000000000000000000000000000000000000000000000",
+    "E[I]": "955264149458802824883360263/4000000000000000000000000000000000000000000000",
+    "I[E]": "955264149458802824883360263/4000000000000000000000000000000000000000000000",
+    "I[I]": "955264149458802824883360263/4000000000000000000000000000000000000000000000",
+    "E[E,E]": "2792044808058302843605642784447411490682453/24000000000000000000000000000000000000000000000000000000000000",
+    "E[E,I]": "2792044808058302843605642784447411490682453/24000000000000000000000000000000000000000000000000000000000000",
+    "E[E[E]]": "62774533221285475831277878650111510450913888445570119188593693297534583811/120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "E[E[I]]": "62774533221285475831277878650111510450913888445570119188593693297534583811/120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "E[I,I]": "2792044808058302843605642784447411490682453/24000000000000000000000000000000000000000000000000000000000000",
+    "E[I[E]]": "-73747640318105631044438004552588509317547/12000000000000000000000000000000000000000000000000000000000000",
+    "E[I[I]]": "-73747640318105631044438004552588509317547/12000000000000000000000000000000000000000000000000000000000000",
+    "I[E,E]": "2792044808058302843605642784447411490682453/24000000000000000000000000000000000000000000000000000000000000",
+    "I[E,I]": "2792044808058302843605642784447411490682453/24000000000000000000000000000000000000000000000000000000000000",
+    "I[E[E]]": "62774533221285475831277878650111510450913888445570119188593693297534583811/120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "I[E[I]]": "62774533221285475831277878650111510450913888445570119188593693297534583811/120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "I[I,I]": "2792044808058302843605642784447411490682453/24000000000000000000000000000000000000000000000000000000000000",
+    "I[I[E]]": "-73747640318105631044438004552588509317547/12000000000000000000000000000000000000000000000000000000000000",
+    "I[I[I]]": "-73747640318105631044438004552588509317547/12000000000000000000000000000000000000000000000000000000000000"
+   },
+   "c_default": {
+    "source": "CliMA/ClimaTimeSteppers.jl::ARS343",
+    "call_lines": [
+     324,
+     338
+    ],
+    "c_exp_passed": false,
+    "c_imp_passed": false,
+    "constructor_defaults_are_row_sums": true,
+    "both_default": true
+   },
+   "u2": {
+    "n": 2,
+    "m": 18,
+    "m_prime": 3,
+    "kept": [
+     "E[E]",
+     "E[E,E]",
+     "E[E[E]]"
+    ],
+    "dependent": [
+     {
+      "condition": "E",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[I]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[E,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[E[I]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I[E]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I[I]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,E]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[E]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[I]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[E]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[I]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     }
+    ],
+    "monomials": 10,
+    "dependent_count": 17,
+    "kept_count": 3,
+    "non_identity": [],
+    "status": "UNKNOWN",
+    "reason": "overdetermined: m' = 3 > n = 2, no square subsystem",
+    "free": null,
+    "fixed": null
+   },
+   "L1": {
+    "status": "NOT RUN",
+    "reason": "conflict C1: the stage 2 routine is not the float64 interval Krawczyk of (u)(1)/(u)(2); reported, not resolved"
+   },
+   "L2": {
+    "status": "UNKNOWN",
+    "reason": "overdetermined: m' = 3 > n = 2, no square subsystem"
+   },
+   "L3": {
+    "row_gap_polynomials": {
+     "1": {},
+     "2": {},
+     "3": {},
+     "4": {}
+    },
+    "eliminations": [
+     {
+      "row": 2,
+      "eliminated": null,
+      "note": "c_E = c_I holds identically in this row"
+     },
+     {
+      "row": 3,
+      "eliminated": null,
+      "note": "c_E = c_I holds identically in this row"
+     },
+     {
+      "row": 4,
+      "eliminated": null,
+      "note": "c_E = c_I holds identically in this row"
+     }
+    ],
+    "system_sha256": "0c0eab56a78f5195fe6347de0fa422172977cf69dd6d5d1ddcd58a38df9d2349",
+    "variables": [
+     "γ",
+     "a42"
+    ],
+    "m_prime": 3,
+    "kept": [
+     "E[E]",
+     "E[E,E]",
+     "E[E[E]]"
+    ],
+    "dependent": [
+     {
+      "condition": "E",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[I]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[E,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[E[I]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I[E]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I[I]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,E]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[E]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[I]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[E]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[I]]",
+      "coefficients": {
+       "E[E]": "-1",
+       "E[E,E]": "2"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     }
+    ],
+    "monomials": 10,
+    "kept_count": 3,
+    "dependent_count": 17,
+    "non_identity": [],
+    "status": "UNKNOWN",
+    "reason": "overdetermined: m' = 3 > 2 variables"
+   },
+   "L4": {
+    "status": "READY",
+    "call": "identify.decide_imex_b(literals, A_E, b_E, A_I, b_I, p, tie='text', unnamed=<names flagged named: false>), stage 2 defaults; then identify_recheck.recheck(<tied view>, verdict)"
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#69",
+   "scheme": "DBM453",
+   "p": 3,
+   "tie": {
+    "tag": "[tie:text]",
+    "unnamed": [
+     "A_E_2_1",
+     "A_E_3_1",
+     "A_E_3_2",
+     "A_E_4_1",
+     "A_E_4_2",
+     "A_E_4_3",
+     "A_E_5_1",
+     "A_E_5_2",
+     "A_E_5_3",
+     "A_E_5_4",
+     "b_E_1",
+     "b_E_2",
+     "b_E_3",
+     "b_E_4",
+     "A_I_2_1",
+     "A_I_3_1",
+     "A_I_3_2",
+     "A_I_4_1",
+     "A_I_4_2",
+     "A_I_4_3",
+     "A_I_5_1",
+     "A_I_5_2",
+     "A_I_5_3",
+     "A_I_5_4"
+    ],
+    "classes": {
+     "A_E_2_1": [
+      [
+       "A_E[2][1]",
+       "+"
+      ]
+     ],
+     "A_E_3_1": [
+      [
+       "A_E[3][1]",
+       "-"
+      ]
+     ],
+     "A_E_3_2": [
+      [
+       "A_E[3][2]",
+       "+"
+      ]
+     ],
+     "A_E_4_1": [
+      [
+       "A_E[4][1]",
+       "-"
+      ]
+     ],
+     "A_E_4_2": [
+      [
+       "A_E[4][2]",
+       "+"
+      ]
+     ],
+     "A_E_4_3": [
+      [
+       "A_E[4][3]",
+       "+"
+      ]
+     ],
+     "A_E_5_1": [
+      [
+       "A_E[5][1]",
+       "-"
+      ]
+     ],
+     "A_E_5_2": [
+      [
+       "A_E[5][2]",
+       "+"
+      ]
+     ],
+     "A_E_5_3": [
+      [
+       "A_E[5][3]",
+       "+"
+      ]
+     ],
+     "A_E_5_4": [
+      [
+       "A_E[5][4]",
+       "+"
+      ]
+     ],
+     "b_E_1": [
+      [
+       "b_E[1]",
+       "+"
+      ],
+      [
+       "A_I[5][1]",
+       "+"
+      ],
+      [
+       "b_I[1]",
+       "+"
+      ]
+     ],
+     "b_E_2": [
+      [
+       "b_E[2]",
+       "-"
+      ],
+      [
+       "A_I[5][2]",
+       "-"
+      ],
+      [
+       "b_I[2]",
+       "-"
+      ]
+     ],
+     "b_E_3": [
+      [
+       "b_E[3]",
+       "+"
+      ],
+      [
+       "A_I[5][3]",
+       "+"
+      ],
+      [
+       "b_I[3]",
+       "+"
+      ]
+     ],
+     "b_E_4": [
+      [
+       "b_E[4]",
+       "-"
+      ],
+      [
+       "A_I[5][4]",
+       "-"
+      ],
+      [
+       "b_I[4]",
+       "-"
+      ]
+     ],
+     "A_I_2_1": [
+      [
+       "A_I[2][1]",
+       "-"
+      ]
+     ],
+     "A_I_3_1": [
+      [
+       "A_I[3][1]",
+       "-"
+      ]
+     ],
+     "A_I_3_2": [
+      [
+       "A_I[3][2]",
+       "+"
+      ]
+     ],
+     "A_I_4_1": [
+      [
+       "A_I[4][1]",
+       "-"
+      ]
+     ],
+     "A_I_4_2": [
+      [
+       "A_I[4][2]",
+       "+"
+      ]
+     ],
+     "A_I_4_3": [
+      [
+       "A_I[4][3]",
+       "+"
+      ]
+     ]
+    }
+   },
+   "view": {
+    "literals": {
+     "A_E_2_1": "0.10306208811591838",
+     "A_E_3_1": "0.94124866143519894",
+     "A_E_3_2": "1.6626399742527356",
+     "A_E_4_1": "1.3670975201437765",
+     "A_E_4_2": "1.3815852911016873",
+     "A_E_4_3": "1.2673234025619065",
+     "A_E_5_1": "0.81287582068772448",
+     "A_E_5_2": "0.81223739060505738",
+     "A_E_5_3": "0.90644429603699305",
+     "A_E_5_4": "0.094194134045674111",
+     "b_E_1": "0.87795339639076675",
+     "b_E_2": "0.72692641526151547",
+     "b_E_3": "0.7520413715737272",
+     "b_E_4": "0.22898029400415088",
+     "γ": "0.32591194130117247",
+     "A_I_2_1": "0.2228498531852541",
+     "A_I_3_1": "0.46801347074080545",
+     "A_I_3_2": "0.86349284225716961",
+     "A_I_4_1": "0.46509906651927421",
+     "A_I_4_2": "0.81063103116959553",
+     "A_I_4_3": "0.61036726756832357"
+    },
+    "A_E": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "A_E_2_1",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "-A_E_3_1",
+      "A_E_3_2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "-A_E_4_1",
+      "A_E_4_2",
+      "A_E_4_3",
+      "0",
+      "0"
+     ],
+     [
+      "-A_E_5_1",
+      "A_E_5_2",
+      "A_E_5_3",
+      "A_E_5_4",
+      "0"
+     ]
+    ],
+    "b_E": [
+     "b_E_1",
+     "-b_E_2",
+     "b_E_3",
+     "-b_E_4",
+     "γ"
+    ],
+    "A_I": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "-A_I_2_1",
+      "γ",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "-A_I_3_1",
+      "A_I_3_2",
+      "γ",
+      "0",
+      "0"
+     ],
+     [
+      "-A_I_4_1",
+      "A_I_4_2",
+      "A_I_4_3",
+      "γ",
+      "0"
+     ],
+     [
+      "b_E_1",
+      "(-b_E_2)",
+      "b_E_3",
+      "(-b_E_4)",
+      "γ"
+     ]
+    ],
+    "b_I": [
+     "b_E_1",
+     "(-b_E_2)",
+     "b_E_3",
+     "(-b_E_4)",
+     "γ"
+    ]
+   },
+   "view_sha256": "890f50668073bd81ea37dfe21abed6fc385a6cbe3d23814973188b6bee3cfbeb",
+   "variables": [
+    {
+     "name": "A_E_2_1",
+     "printed": "0.10306208811591838",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_E[2][1]"
+     ]
+    },
+    {
+     "name": "A_E_3_1",
+     "printed": "0.94124866143519894",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_E[3][1]"
+     ]
+    },
+    {
+     "name": "A_E_3_2",
+     "printed": "1.6626399742527356",
+     "named": false,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_E[3][2]"
+     ]
+    },
+    {
+     "name": "A_E_4_1",
+     "printed": "1.3670975201437765",
+     "named": false,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_E[4][1]"
+     ]
+    },
+    {
+     "name": "A_E_4_2",
+     "printed": "1.3815852911016873",
+     "named": false,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_E[4][2]"
+     ]
+    },
+    {
+     "name": "A_E_4_3",
+     "printed": "1.2673234025619065",
+     "named": false,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_E[4][3]"
+     ]
+    },
+    {
+     "name": "A_E_5_1",
+     "printed": "0.81287582068772448",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_E[5][1]"
+     ]
+    },
+    {
+     "name": "A_E_5_2",
+     "printed": "0.81223739060505738",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_E[5][2]"
+     ]
+    },
+    {
+     "name": "A_E_5_3",
+     "printed": "0.90644429603699305",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_E[5][3]"
+     ]
+    },
+    {
+     "name": "A_E_5_4",
+     "printed": "0.094194134045674111",
+     "named": false,
+     "half_width": "1/2000000000000000000",
+     "in": [
+      "A_E[5][4]"
+     ]
+    },
+    {
+     "name": "b_E_1",
+     "printed": "0.87795339639076675",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "b_E[1]",
+      "A_I[5][1]",
+      "b_I[1]"
+     ]
+    },
+    {
+     "name": "b_E_2",
+     "printed": "0.72692641526151547",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "b_E[2]",
+      "A_I[5][2]",
+      "b_I[2]"
+     ]
+    },
+    {
+     "name": "b_E_3",
+     "printed": "0.7520413715737272",
+     "named": false,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "b_E[3]",
+      "A_I[5][3]",
+      "b_I[3]"
+     ]
+    },
+    {
+     "name": "b_E_4",
+     "printed": "0.22898029400415088",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "b_E[4]",
+      "A_I[5][4]",
+      "b_I[4]"
+     ]
+    },
+    {
+     "name": "γ",
+     "printed": "0.32591194130117247",
+     "named": true,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "b_E[5]",
+      "A_I[2][2]",
+      "A_I[3][3]",
+      "A_I[4][4]",
+      "A_I[5][5]",
+      "b_I[5]"
+     ]
+    },
+    {
+     "name": "A_I_2_1",
+     "printed": "0.2228498531852541",
+     "named": false,
+     "half_width": "1/20000000000000000",
+     "in": [
+      "A_I[2][1]"
+     ]
+    },
+    {
+     "name": "A_I_3_1",
+     "printed": "0.46801347074080545",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_I[3][1]"
+     ]
+    },
+    {
+     "name": "A_I_3_2",
+     "printed": "0.86349284225716961",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_I[3][2]"
+     ]
+    },
+    {
+     "name": "A_I_4_1",
+     "printed": "0.46509906651927421",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_I[4][1]"
+     ]
+    },
+    {
+     "name": "A_I_4_2",
+     "printed": "0.81063103116959553",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_I[4][2]"
+     ]
+    },
+    {
+     "name": "A_I_4_3",
+     "printed": "0.61036726756832357",
+     "named": false,
+     "half_width": "1/200000000000000000",
+     "in": [
+      "A_I[4][3]"
+     ]
+    }
+   ],
+   "conditions": [
+    "E",
+    "I",
+    "E[E]",
+    "E[I]",
+    "I[E]",
+    "I[I]",
+    "E[E,E]",
+    "E[E,I]",
+    "E[E[E]]",
+    "E[E[I]]",
+    "E[I,I]",
+    "E[I[E]]",
+    "E[I[I]]",
+    "I[E,E]",
+    "I[E,I]",
+    "I[E[E]]",
+    "I[E[I]]",
+    "I[I,I]",
+    "I[I[E]]",
+    "I[I[I]]"
+   ],
+   "system_sha256": "59579638e4777b87e8c746bbc92add5296544f555d693fd924056f517b171dfa",
+   "residuals_at_printed": {
+    "E": "7/100000000000000000",
+    "I": "7/100000000000000000",
+    "E[E]": "4315386904934911007/100000000000000000000000000000000000",
+    "E[I]": "85281409431069741/5000000000000000000000000000000000",
+    "I[E]": "4315386904934911007/100000000000000000000000000000000000",
+    "I[I]": "85281409431069741/5000000000000000000000000000000000",
+    "E[E,E]": "29322174693147033697431969171042923861/300000000000000000000000000000000000000000000000000000",
+    "E[E,I]": "2026107659778984308104345341645964547/30000000000000000000000000000000000000000000000000000",
+    "E[E[E]]": "70650319693161611982944548419973597/3000000000000000000000000000000000000000000000000000",
+    "E[E[I]]": "198717255750861732992943681741199973/15000000000000000000000000000000000000000000000000000",
+    "E[I,I]": "27999946256081631016298145445181969/750000000000000000000000000000000000000000000000000",
+    "E[I[E]]": "848588193417546911767145868944951887/30000000000000000000000000000000000000000000000000000",
+    "E[I[I]]": "29623498130413355553851836575866527/3000000000000000000000000000000000000000000000000000",
+    "I[E,E]": "29322174693147033697431969171042923861/300000000000000000000000000000000000000000000000000000",
+    "I[E,I]": "2026107659778984308104345341645964547/30000000000000000000000000000000000000000000000000000",
+    "I[E[E]]": "70650319693161611982944548419973597/3000000000000000000000000000000000000000000000000000",
+    "I[E[I]]": "198717255750861732992943681741199973/15000000000000000000000000000000000000000000000000000",
+    "I[I,I]": "27999946256081631016298145445181969/750000000000000000000000000000000000000000000000000",
+    "I[I[E]]": "848588193417546911767145868944951887/30000000000000000000000000000000000000000000000000000",
+    "I[I[I]]": "29623498130413355553851836575866527/3000000000000000000000000000000000000000000000000000"
+   },
+   "c_default": {
+    "source": "CliMA/ClimaTimeSteppers.jl::DBM453",
+    "call_lines": [
+     808,
+     834
+    ],
+    "c_exp_passed": false,
+    "c_imp_passed": false,
+    "constructor_defaults_are_row_sums": true,
+    "both_default": true
+   },
+   "u2": {
+    "n": 21,
+    "m": 20,
+    "m_prime": 10,
+    "kept": [
+     "E",
+     "E[E]",
+     "E[I]",
+     "E[E,E]",
+     "E[E,I]",
+     "E[E[E]]",
+     "E[E[I]]",
+     "E[I,I]",
+     "E[I[E]]",
+     "E[I[I]]"
+    ],
+    "dependent": [
+     {
+      "condition": "I",
+      "coefficients": {
+       "E": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I]",
+      "coefficients": {
+       "E[I]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,E]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,I]",
+      "coefficients": {
+       "E[E,I]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[E]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[I]]",
+      "coefficients": {
+       "E[E[I]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I,I]",
+      "coefficients": {
+       "E[I,I]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[E]]",
+      "coefficients": {
+       "E[I[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[I]]",
+      "coefficients": {
+       "E[I[I]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     }
+    ],
+    "monomials": 145,
+    "dependent_count": 10,
+    "kept_count": 10,
+    "non_identity": [],
+    "pivoting": {
+     "jacobian_rank_at_printed": 10,
+     "complete_pivoting_free_diagnostic": [
+      "A_E_2_1",
+      "A_E_3_2",
+      "A_E_4_1",
+      "A_E_5_4",
+      "A_I_2_1",
+      "A_I_3_1",
+      "A_I_4_3",
+      "b_E_1",
+      "b_E_4",
+      "γ"
+     ],
+     "free_in_pivot_order": [
+      "b_E_1",
+      "b_E_4",
+      "A_E_3_1",
+      "A_E_2_1",
+      "A_I_2_1",
+      "A_I_3_1",
+      "γ",
+      "A_E_5_4",
+      "A_E_4_1",
+      "A_I_4_3"
+     ],
+     "pivots": [
+      "1",
+      "-12818111735198173/10000000000000000",
+      "15062109891130816853066242476003/20028299586247145312500000000000",
+      "1123699616909448696978613785636979/1250000000000000000000000000000000",
+      "-7746940298817827356583165534970943754526032041416035911018682985553/19814532728409504192007111050933520000000000000000000000000000000000",
+      "1383676166740217955328658130961391814231238924561109804205202566653858120025517059693296369885739913/1549388059763565471316633106994188750905206408283207182203736597110600000000000000000000000000000000",
+      "87843475989096861132938039507827846520889038776441439192745281376811501726676504363575196298139923427325185976071576499629483434730114583555037200802483323978975813591/233645201896913728952995260703546930437131977939004070552215185265623700521668559640279005062087796284037548498157156089040016327040000000000000000000000000000000000000",
+      "58722409950510170585596142985116139353985769275686104513621212843601092047746340570047651592001649386404484133775235771889316957219187811467789267220691389584765669162196844800587050763/56878650702940217583577380581318530622275652607745831877302569691485447368023036575414939603045600419193057919506345783510090523987749192851886587519607952276386839300172500000000000000000000000000000000",
+      "303491216233149246525922173285516416676157185155656328536882172687808872731772439538101635637164396321397848928924804482571422586599052964389905482691328683121762784480275254131435831994536898334187633/750744839695892066324600852748749249996009211222528310247197977544890338101309171434824746843689881103946925195093706328157776537069894507910656522501151599106053874928750000000000000000000000000000000",
+      "29010531413921301122952114145670228570363892856780479378688751866991311815171275730661186213773771098563393063257057601819904293262676457735073649700281107718235623590427987110426937607521928268122609120256167470444773907/47420502536429569769675339575861940105649560180571301333887839482470136364339443677828380568306936925218413895144500700401784779156102025685922731670520106737775435075043008458036848749146390364716817656250000000000000000000000000000000"
+     ],
+     "free": [
+      "A_E_2_1",
+      "A_E_3_1",
+      "A_E_4_1",
+      "A_E_5_4",
+      "b_E_1",
+      "b_E_4",
+      "γ",
+      "A_I_2_1",
+      "A_I_3_1",
+      "A_I_4_3"
+     ],
+     "complete_pivoting_agrees": false
+    },
+    "status": "READY",
+    "reason": null,
+    "free": [
+     "A_E_2_1",
+     "A_E_3_1",
+     "A_E_4_1",
+     "A_E_5_4",
+     "b_E_1",
+     "b_E_4",
+     "γ",
+     "A_I_2_1",
+     "A_I_3_1",
+     "A_I_4_3"
+    ],
+    "fixed": {
+     "A_E_3_2": "4156599935631839/2500000000000000",
+     "A_E_4_2": "13815852911016873/10000000000000000",
+     "A_E_4_3": "2534646805123813/2000000000000000",
+     "A_E_5_1": "2540236939649139/3125000000000000",
+     "A_E_5_2": "40611869530252869/50000000000000000",
+     "A_E_5_3": "18128885920739861/20000000000000000",
+     "b_E_2": "72692641526151547/100000000000000000",
+     "b_E_3": "940051714467159/1250000000000000",
+     "A_I_3_2": "86349284225716961/100000000000000000",
+     "A_I_4_1": "46509906651927421/100000000000000000",
+     "A_I_4_2": "81063103116959553/100000000000000000"
+    },
+    "box": {
+     "A_E_2_1": [
+      "824496704927347/8000000000000000",
+      "20612417623183677/200000000000000000"
+     ],
+     "A_E_3_1": [
+      "188249732287039787/200000000000000000",
+      "188249732287039789/200000000000000000"
+     ],
+     "A_E_4_1": [
+      "27341950402875529/20000000000000000",
+      "27341950402875531/20000000000000000"
+     ],
+     "A_E_5_4": [
+      "188388268091348221/2000000000000000000",
+      "188388268091348223/2000000000000000000"
+     ],
+     "b_E_1": [
+      "175590679278153349/200000000000000000",
+      "175590679278153351/200000000000000000"
+     ],
+     "b_E_4": [
+      "1831842352033207/8000000000000000",
+      "45796058800830177/200000000000000000"
+     ],
+     "γ": [
+      "65182388260234493/200000000000000000",
+      "13036477652046899/40000000000000000"
+     ],
+     "A_I_2_1": [
+      "4456997063705081/20000000000000000",
+      "4456997063705083/20000000000000000"
+     ],
+     "A_I_3_1": [
+      "93602694148161089/200000000000000000",
+      "93602694148161091/200000000000000000"
+     ],
+     "A_I_4_3": [
+      "122073453513664713/200000000000000000",
+      "24414690702732943/40000000000000000"
+     ]
+    },
+    "mid": {
+     "A_E_2_1": "5153104405795919/50000000000000000",
+     "A_E_3_1": "47062433071759947/50000000000000000",
+     "A_E_4_1": "2734195040287553/2000000000000000",
+     "A_E_5_4": "94194134045674111/1000000000000000000",
+     "b_E_1": "3511813585563067/4000000000000000",
+     "b_E_4": "1431126837525943/6250000000000000",
+     "γ": "32591194130117247/100000000000000000",
+     "A_I_2_1": "2228498531852541/10000000000000000",
+     "A_I_3_1": "9360269414816109/20000000000000000",
+     "A_I_4_3": "61036726756832357/100000000000000000"
+    }
+   },
+   "L1": {
+    "status": "NOT RUN",
+    "reason": "conflict C1: the stage 2 routine is not the float64 interval Krawczyk of (u)(1)/(u)(2); reported, not resolved"
+   },
+   "L2": {
+    "status": "READY",
+    "reason": null
+   },
+   "L3": {
+    "row_gap_polynomials": {
+     "1": {},
+     "2": {
+      "A_E_2_1": "1",
+      "γ": "-1",
+      "A_I_2_1": "1"
+     },
+     "3": {
+      "A_E_3_1": "-1",
+      "A_E_3_2": "1",
+      "γ": "-1",
+      "A_I_3_1": "1",
+      "A_I_3_2": "-1"
+     },
+     "4": {
+      "A_E_4_1": "-1",
+      "A_E_4_2": "1",
+      "A_E_4_3": "1",
+      "γ": "-1",
+      "A_I_4_1": "1",
+      "A_I_4_2": "-1",
+      "A_I_4_3": "-1"
+     },
+     "5": {
+      "A_E_5_1": "-1",
+      "A_E_5_2": "1",
+      "A_E_5_3": "1",
+      "A_E_5_4": "1",
+      "b_E_1": "-1",
+      "b_E_2": "1",
+      "b_E_3": "-1",
+      "b_E_4": "1",
+      "γ": "-1"
+     }
+    },
+    "eliminations": [
+     {
+      "row": 2,
+      "eliminated": "A_E_2_1",
+      "expression": {
+       "γ": "1",
+       "A_I_2_1": "-1"
+      }
+     },
+     {
+      "row": 3,
+      "eliminated": "A_E_3_1",
+      "expression": {
+       "A_E_3_2": "1",
+       "γ": "-1",
+       "A_I_3_1": "1",
+       "A_I_3_2": "-1"
+      }
+     },
+     {
+      "row": 4,
+      "eliminated": "A_E_4_1",
+      "expression": {
+       "A_E_4_2": "1",
+       "A_E_4_3": "1",
+       "γ": "-1",
+       "A_I_4_1": "1",
+       "A_I_4_2": "-1",
+       "A_I_4_3": "-1"
+      }
+     },
+     {
+      "row": 5,
+      "eliminated": "A_E_5_1",
+      "expression": {
+       "A_E_5_2": "1",
+       "A_E_5_3": "1",
+       "A_E_5_4": "1",
+       "b_E_1": "-1",
+       "b_E_2": "1",
+       "b_E_3": "-1",
+       "b_E_4": "1",
+       "γ": "-1"
+      }
+     }
+    ],
+    "system_sha256": "0a04cfebec244eb9d44174bd28ba67599352a4338f7651f2ad38ecea85f2d637",
+    "variables": [
+     "A_E_3_2",
+     "A_E_4_2",
+     "A_E_4_3",
+     "A_E_5_2",
+     "A_E_5_3",
+     "A_E_5_4",
+     "b_E_1",
+     "b_E_2",
+     "b_E_3",
+     "b_E_4",
+     "γ",
+     "A_I_2_1",
+     "A_I_3_1",
+     "A_I_3_2",
+     "A_I_4_1",
+     "A_I_4_2",
+     "A_I_4_3"
+    ],
+    "m_prime": 5,
+    "kept": [
+     "E",
+     "E[E]",
+     "E[E,E]",
+     "E[E[E]]",
+     "E[I[E]]"
+    ],
+    "dependent": [
+     {
+      "condition": "I",
+      "coefficients": {
+       "E": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I]",
+      "coefficients": {
+       "E[E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[E,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[E[I]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "E[I[I]]",
+      "coefficients": {
+       "E[I[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,E]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[E]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[E[I]]",
+      "coefficients": {
+       "E[E[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I,I]",
+      "coefficients": {
+       "E[E,E]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[E]]",
+      "coefficients": {
+       "E[I[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[I]]",
+      "coefficients": {
+       "E[I[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     }
+    ],
+    "monomials": 67,
+    "kept_count": 5,
+    "dependent_count": 15,
+    "non_identity": [],
+    "pivoting": {
+     "jacobian_rank_at_printed": 5,
+     "complete_pivoting_free_diagnostic": [
+      "A_I_2_1",
+      "A_I_3_1",
+      "b_E_1",
+      "b_E_4",
+      "γ"
+     ],
+     "free_in_pivot_order": [
+      "b_E_1",
+      "b_E_4",
+      "A_I_2_1",
+      "A_I_4_1",
+      "γ"
+     ],
+     "pivots": [
+      "1",
+      "-16022639668997717/12500000000000000",
+      "-3909726464409876326773661385950957/5000000000000000000000000000000000",
+      "-5602455834995234239690189284702909034469977419323115201692619427208815319746194947153/6264413834358387520322942595925729864776910696516900000000000000000000000000000000000",
+      "-29326636334629972749238968689625716073916695267192127655111799584633546853238702809160739983452980137549120838549531867/112049116699904684793803785694058180689399548386462304033852388544176306394923898943060000000000000000000000000000000000"
+     ],
+     "free": [
+      "b_E_1",
+      "b_E_4",
+      "γ",
+      "A_I_2_1",
+      "A_I_4_1"
+     ],
+     "complete_pivoting_agrees": false
+    },
+    "rows": [
+     {
+      "row": 1,
+      "gap": "0",
+      "private": [],
+      "movers": [],
+      "moves": {}
+     },
+     {
+      "row": 2,
+      "gap": "1/100000000000000000",
+      "private": [
+       "A_I_2_1"
+      ],
+      "movers": [],
+      "moves": {}
+     },
+     {
+      "row": 3,
+      "gap": "3/100000000000000000",
+      "private": [
+       "A_E_3_2",
+       "A_I_3_1",
+       "A_I_3_2"
+      ],
+      "movers": [
+       "A_E_3_2",
+       "A_I_3_1",
+       "A_I_3_2"
+      ],
+      "moves": {
+       "A_E_3_2": {
+        "coefficient": "1",
+        "delta": "-1/40000000000000000",
+        "value": "66505598970109423/40000000000000000",
+        "half_width": "1/20000000000000000",
+        "inside_box": true
+       },
+       "A_I_3_1": {
+        "coefficient": "1",
+        "delta": "-1/400000000000000000",
+        "value": "187205388296322179/400000000000000000",
+        "half_width": "1/200000000000000000",
+        "inside_box": true
+       },
+       "A_I_3_2": {
+        "coefficient": "-1",
+        "delta": "1/400000000000000000",
+        "value": "69079427380573569/80000000000000000",
+        "half_width": "1/200000000000000000",
+        "inside_box": true
+       }
+      },
+      "gap_after": "0"
+     },
+     {
+      "row": 4,
+      "gap": "-3/50000000000000000",
+      "private": [
+       "A_E_4_2",
+       "A_E_4_3",
+       "A_I_4_1",
+       "A_I_4_2",
+       "A_I_4_3"
+      ],
+      "movers": [
+       "A_E_4_2",
+       "A_E_4_3",
+       "A_I_4_2",
+       "A_I_4_3"
+      ],
+      "moves": {
+       "A_E_4_2": {
+        "coefficient": "1",
+        "delta": "3/110000000000000000",
+        "value": "75987191010592803/55000000000000000",
+        "half_width": "1/20000000000000000",
+        "inside_box": true
+       },
+       "A_E_4_3": {
+        "coefficient": "1",
+        "delta": "3/110000000000000000",
+        "value": "69702787140904859/55000000000000000",
+        "half_width": "1/20000000000000000",
+        "inside_box": true
+       },
+       "A_I_4_2": {
+        "coefficient": "-1",
+        "delta": "-3/1100000000000000000",
+        "value": "22292353357163877/27500000000000000",
+        "half_width": "1/200000000000000000",
+        "inside_box": true
+       },
+       "A_I_4_3": {
+        "coefficient": "-1",
+        "delta": "-3/1100000000000000000",
+        "value": "167850998581288981/275000000000000000",
+        "half_width": "1/200000000000000000",
+        "inside_box": true
+       }
+      },
+      "gap_after": "0"
+     },
+     {
+      "row": 5,
+      "gap": "-9/1000000000000000000",
+      "private": [
+       "A_E_5_2",
+       "A_E_5_3",
+       "A_E_5_4"
+      ],
+      "movers": [
+       "A_E_5_2",
+       "A_E_5_3",
+       "A_E_5_4"
+      ],
+      "moves": {
+       "A_E_5_2": {
+        "coefficient": "1",
+        "delta": "3/700000000000000000",
+        "value": "568566173423540169/700000000000000000",
+        "half_width": "1/200000000000000000",
+        "inside_box": true
+       },
+       "A_E_5_3": {
+        "coefficient": "1",
+        "delta": "3/700000000000000000",
+        "value": "317255503612947569/350000000000000000",
+        "half_width": "1/200000000000000000",
+        "inside_box": true
+       },
+       "A_E_5_4": {
+        "coefficient": "1",
+        "delta": "3/7000000000000000000",
+        "value": "32967946915985939/350000000000000000",
+        "half_width": "1/2000000000000000000",
+        "inside_box": true
+       }
+      },
+      "gap_after": "0"
+     }
+    ],
+    "eliminated_at_fixed_point": {
+     "A_E_2_1": {
+      "value": "10306208811591837/100000000000000000",
+      "printed": "5153104405795919/50000000000000000",
+      "half_width": "1/200000000000000000",
+      "inside_box": false
+     },
+     "A_E_3_1": {
+      "value": "47062433071759947/50000000000000000",
+      "printed": "47062433071759947/50000000000000000",
+      "half_width": "1/200000000000000000",
+      "inside_box": true
+     },
+     "A_E_4_1": {
+      "value": "2734195040287553/2000000000000000",
+      "printed": "2734195040287553/2000000000000000",
+      "half_width": "1/20000000000000000",
+      "inside_box": true
+     },
+     "A_E_5_1": {
+      "value": "2540236939649139/3125000000000000",
+      "printed": "2540236939649139/3125000000000000",
+      "half_width": "1/200000000000000000",
+      "inside_box": true
+     }
+    },
+    "pre_check": {
+     "inside": {
+      "A_E_3_2": true,
+      "A_I_3_1": true,
+      "A_I_3_2": true,
+      "A_E_4_2": true,
+      "A_E_4_3": true,
+      "A_I_4_2": true,
+      "A_I_4_3": true,
+      "A_E_5_2": true,
+      "A_E_5_3": true,
+      "A_E_5_4": true,
+      "A_E_2_1": false,
+      "A_E_3_1": true,
+      "A_E_4_1": true,
+      "A_E_5_1": true
+     },
+     "passes": false
+    },
+    "fixed": {
+     "A_E_3_2": "66505598970109423/40000000000000000",
+     "A_E_4_2": "75987191010592803/55000000000000000",
+     "A_E_4_3": "69702787140904859/55000000000000000",
+     "A_E_5_2": "568566173423540169/700000000000000000",
+     "A_E_5_3": "317255503612947569/350000000000000000",
+     "A_E_5_4": "32967946915985939/350000000000000000",
+     "b_E_2": "72692641526151547/100000000000000000",
+     "b_E_3": "940051714467159/1250000000000000",
+     "A_I_3_1": "187205388296322179/400000000000000000",
+     "A_I_3_2": "69079427380573569/80000000000000000",
+     "A_I_4_2": "22292353357163877/27500000000000000",
+     "A_I_4_3": "167850998581288981/275000000000000000"
+    },
+    "free": [
+     "b_E_1",
+     "b_E_4",
+     "γ",
+     "A_I_2_1",
+     "A_I_4_1"
+    ],
+    "box": {
+     "b_E_1": [
+      "175590679278153349/200000000000000000",
+      "175590679278153351/200000000000000000"
+     ],
+     "b_E_4": [
+      "1831842352033207/8000000000000000",
+      "45796058800830177/200000000000000000"
+     ],
+     "γ": [
+      "65182388260234493/200000000000000000",
+      "13036477652046899/40000000000000000"
+     ],
+     "A_I_2_1": [
+      "4456997063705081/20000000000000000",
+      "4456997063705083/20000000000000000"
+     ],
+     "A_I_4_1": [
+      "93019813303854841/200000000000000000",
+      "93019813303854843/200000000000000000"
+     ]
+    },
+    "mid": {
+     "b_E_1": "3511813585563067/4000000000000000",
+     "b_E_4": "1431126837525943/6250000000000000",
+     "γ": "32591194130117247/100000000000000000",
+     "A_I_2_1": "2228498531852541/10000000000000000",
+     "A_I_4_1": "46509906651927421/100000000000000000"
+    },
+    "fixed_point_complete": false,
+    "note": "a gap row has no mover: the fixed point above is partial (that row unmoved) and the pre-check on it is a diagnostic only; no Krawczyk step at L3",
+    "status": "UNKNOWN",
+    "reason": "no fixed variable to close the gap (row 2, gap 1/100000000000000000)"
+   },
+   "L4": {
+    "status": "READY",
+    "call": "identify.decide_imex_b(literals, A_E, b_E, A_I, b_I, p, tie='text', unnamed=<names flagged named: false>), stage 2 defaults; then identify_recheck.recheck(<tied view>, verdict)"
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#77",
+   "scheme": "SSP433",
+   "p": 3,
+   "tie": {
+    "tag": "[tie:text]",
+    "unnamed": [],
+    "classes": {}
+   },
+   "view": {
+    "literals": {
+     "α": "0.24169426078821",
+     "β": "0.06042356519705",
+     "η": "0.12915286960590"
+    },
+    "A_E": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/4",
+      "1/4",
+      "0"
+     ]
+    ],
+    "b_E": [
+     "0",
+     "1/6",
+     "1/6",
+     "2/3"
+    ],
+    "A_I": [
+     [
+      "α",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "-α",
+      "α",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "(1-α)",
+      "α",
+      "0"
+     ],
+     [
+      "β",
+      "η",
+      "(1/2-α-β-η)",
+      "α"
+     ]
+    ],
+    "b_I": [
+     "0",
+     "1/6",
+     "1/6",
+     "2/3"
+    ]
+   },
+   "view_sha256": "c3916a4423cbeeee21ffd58446e342c554a7cf59e703963173bfdc8d36c9f0fa",
+   "variables": [
+    {
+     "name": "α",
+     "printed": "0.24169426078821",
+     "named": true,
+     "half_width": "1/200000000000000",
+     "in": [
+      "A_I[1][1]",
+      "A_I[2][1]",
+      "A_I[2][2]",
+      "A_I[3][2]",
+      "A_I[3][3]",
+      "A_I[4][3]",
+      "A_I[4][4]"
+     ]
+    },
+    {
+     "name": "β",
+     "printed": "0.06042356519705",
+     "named": true,
+     "half_width": "1/200000000000000",
+     "in": [
+      "A_I[4][1]",
+      "A_I[4][3]"
+     ]
+    },
+    {
+     "name": "η",
+     "printed": "0.12915286960590",
+     "named": true,
+     "half_width": "1/200000000000000",
+     "in": [
+      "A_I[4][2]",
+      "A_I[4][3]"
+     ]
+    }
+   ],
+   "conditions": [
+    "E",
+    "I",
+    "E[E]",
+    "E[I]",
+    "I[E]",
+    "I[I]",
+    "E[E,E]",
+    "E[E,I]",
+    "E[E[E]]",
+    "E[E[I]]",
+    "E[I,I]",
+    "E[I[E]]",
+    "E[I[I]]",
+    "I[E,E]",
+    "I[E,I]",
+    "I[E[E]]",
+    "I[E[I]]",
+    "I[I,I]",
+    "I[I[E]]",
+    "I[I[I]]"
+   ],
+   "system_sha256": "8e53a2618b0a6d40e2aed89f0e1f97ec75a44e830f1ee686ab6404e5d59243c1",
+   "residuals_at_printed": {
+    "E": "0",
+    "I": "0",
+    "E[E]": "0",
+    "E[I]": "0",
+    "I[E]": "0",
+    "I[I]": "0",
+    "E[E,E]": "0",
+    "E[E,I]": "0",
+    "E[E[E]]": "0",
+    "E[E[I]]": "0",
+    "E[I,I]": "0",
+    "E[I[E]]": "-1/600000000000000",
+    "E[I[I]]": "-124169426078821/60000000000000000000000000000",
+    "I[E,E]": "0",
+    "I[E,I]": "0",
+    "I[E[E]]": "0",
+    "I[E[I]]": "0",
+    "I[I,I]": "0",
+    "I[I[E]]": "-1/600000000000000",
+    "I[I[I]]": "-124169426078821/60000000000000000000000000000"
+   },
+   "c_default": {
+    "source": "CliMA/ClimaTimeSteppers.jl::SSP433",
+    "call_lines": [
+     777,
+     792
+    ],
+    "c_exp_passed": false,
+    "c_imp_passed": false,
+    "constructor_defaults_are_row_sums": true,
+    "both_default": true
+   },
+   "u2": {
+    "n": 3,
+    "m": 4,
+    "m_prime": 2,
+    "kept": [
+     "E[I[E]]",
+     "E[I[I]]"
+    ],
+    "dependent": [
+     {
+      "condition": "E",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E,E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E[E]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E[I]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[I,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E,E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E[E]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E[I]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[I,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[I[E]]",
+      "coefficients": {
+       "E[I[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[I]]",
+      "coefficients": {
+       "E[I[I]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     }
+    ],
+    "monomials": 5,
+    "dependent_count": 18,
+    "kept_count": 2,
+    "non_identity": [],
+    "pivoting": {
+     "jacobian_rank_at_printed": 2,
+     "complete_pivoting_free_diagnostic": [
+      "β",
+      "η"
+     ],
+     "free_in_pivot_order": [
+      "β",
+      "η"
+     ],
+     "pivots": [
+      "-2/3",
+      "-8056475359607/50000000000000"
+     ],
+     "free": [
+      "β",
+      "η"
+     ],
+     "complete_pivoting_agrees": true
+    },
+    "status": "READY",
+    "reason": null,
+    "free": [
+     "β",
+     "η"
+    ],
+    "fixed": {
+     "α": "24169426078821/100000000000000"
+    },
+    "box": {
+     "β": [
+      "12084713039409/200000000000000",
+      "12084713039411/200000000000000"
+     ],
+     "η": [
+      "25830573921179/200000000000000",
+      "25830573921181/200000000000000"
+     ]
+    },
+    "mid": {
+     "β": "1208471303941/20000000000000",
+     "η": "1291528696059/10000000000000"
+    }
+   },
+   "L1": {
+    "status": "NOT RUN",
+    "reason": "conflict C1: the stage 2 routine is not the float64 interval Krawczyk of (u)(1)/(u)(2); reported, not resolved"
+   },
+   "L2": {
+    "status": "READY",
+    "reason": null
+   },
+   "L3": {
+    "row_gap_polynomials": {
+     "1": {
+      "α": "-1"
+     },
+     "2": {},
+     "3": {},
+     "4": {}
+    },
+    "eliminations": [
+     {
+      "row": 2,
+      "eliminated": null,
+      "note": "c_E = c_I holds identically in this row"
+     },
+     {
+      "row": 3,
+      "eliminated": null,
+      "note": "c_E = c_I holds identically in this row"
+     },
+     {
+      "row": 4,
+      "eliminated": null,
+      "note": "c_E = c_I holds identically in this row"
+     }
+    ],
+    "system_sha256": "8e53a2618b0a6d40e2aed89f0e1f97ec75a44e830f1ee686ab6404e5d59243c1",
+    "variables": [
+     "α",
+     "β",
+     "η"
+    ],
+    "m_prime": 2,
+    "kept": [
+     "E[I[E]]",
+     "E[I[I]]"
+    ],
+    "dependent": [
+     {
+      "condition": "E",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E,E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E[E]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[E[I]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "E[I,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E,E]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E[E]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[E[I]]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[I,I]",
+      "coefficients": {},
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": false
+     },
+     {
+      "condition": "I[I[E]]",
+      "coefficients": {
+       "E[I[E]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     },
+     {
+      "condition": "I[I[I]]",
+      "coefficients": {
+       "E[I[I]]": "1"
+      },
+      "constant_mismatch": "0",
+      "identity": true,
+      "has_variable": true
+     }
+    ],
+    "monomials": 5,
+    "kept_count": 2,
+    "dependent_count": 18,
+    "non_identity": [],
+    "pivoting": {
+     "jacobian_rank_at_printed": 2,
+     "complete_pivoting_free_diagnostic": [
+      "β",
+      "η"
+     ],
+     "free_in_pivot_order": [
+      "β",
+      "η"
+     ],
+     "pivots": [
+      "-2/3",
+      "-8056475359607/50000000000000"
+     ],
+     "free": [
+      "β",
+      "η"
+     ],
+     "complete_pivoting_agrees": true
+    },
+    "rows": [
+     {
+      "row": 1,
+      "gap": "-24169426078821/100000000000000",
+      "private": [],
+      "movers": [],
+      "moves": {}
+     },
+     {
+      "row": 2,
+      "gap": "0",
+      "private": [],
+      "movers": [],
+      "moves": {}
+     },
+     {
+      "row": 3,
+      "gap": "0",
+      "private": [],
+      "movers": [],
+      "moves": {}
+     },
+     {
+      "row": 4,
+      "gap": "0",
+      "private": [],
+      "movers": [],
+      "moves": {}
+     }
+    ],
+    "eliminated_at_fixed_point": {},
+    "pre_check": {
+     "inside": {},
+     "passes": true
+    },
+    "fixed": {
+     "α": "24169426078821/100000000000000"
+    },
+    "free": [
+     "β",
+     "η"
+    ],
+    "box": {
+     "β": [
+      "12084713039409/200000000000000",
+      "12084713039411/200000000000000"
+     ],
+     "η": [
+      "25830573921179/200000000000000",
+      "25830573921181/200000000000000"
+     ]
+    },
+    "mid": {
+     "β": "1208471303941/20000000000000",
+     "η": "1291528696059/10000000000000"
+    },
+    "fixed_point_complete": false,
+    "note": "a gap row has no mover: the fixed point above is partial (that row unmoved) and the pre-check on it is a diagnostic only; no Krawczyk step at L3",
+    "status": "UNKNOWN",
+    "reason": "no fixed variable to close the gap (row 1, gap -24169426078821/100000000000000)"
+   },
+   "L4": {
+    "status": "READY",
+    "call": "identify.decide_imex_b(literals, A_E, b_E, A_I, b_I, p, tie='text', unnamed=<names flagged named: false>), stage 2 defaults; then identify_recheck.recheck(<tied view>, verdict)"
+   }
+  }
+ ],
+ "duplicates": [
+  {
+   "scheme": "ARS343",
+   "keys": [
+    "CliMA/ClimaTimeSteppers.jl#16",
+    "CliMA/ClimaTimeSteppers.jl#53"
+   ],
+   "plans_agree": true
+  },
+  {
+   "scheme": "DBM453",
+   "keys": [
+    "CliMA/ClimaTimeSteppers.jl#21",
+    "CliMA/ClimaTimeSteppers.jl#69"
+   ],
+   "plans_agree": true
+  },
+  {
+   "scheme": "SSP433",
+   "keys": [
+    "CliMA/ClimaTimeSteppers.jl#41",
+    "CliMA/ClimaTimeSteppers.jl#77"
+   ],
+   "plans_agree": true
+  }
+ ],
+ "not_laddered": [
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#10",
+   "scheme": "ARS111",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#11",
+   "scheme": "ARS121",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#12",
+   "scheme": "ARS122",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#13",
+   "scheme": "ARS222",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#14",
+   "scheme": "ARS232",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#15",
+   "scheme": "ARS233",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#17",
+   "scheme": "ARS443",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#18",
+   "scheme": "ARK2GKC",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#22",
+   "scheme": "HOMMEM1",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#23",
+   "scheme": "IMKG232a",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#24",
+   "scheme": "IMKG232b",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#25",
+   "scheme": "IMKG242a",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#26",
+   "scheme": "IMKG242b",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#27",
+   "scheme": "IMKG243a",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#28",
+   "scheme": "IMKG252a",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#29",
+   "scheme": "IMKG252b",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#30",
+   "scheme": "IMKG253a",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#31",
+   "scheme": "IMKG253b",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#32",
+   "scheme": "IMKG254a",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#33",
+   "scheme": "IMKG254b",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#34",
+   "scheme": "IMKG254c",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#35",
+   "scheme": "IMKG342a",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#36",
+   "scheme": "IMKG343a",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#37",
+   "scheme": "SSP222",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#38",
+   "scheme": "SSP322",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#39",
+   "scheme": "SSP332",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#47",
+   "scheme": "ARS111",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#48",
+   "scheme": "ARS121",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#49",
+   "scheme": "ARS122",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#50",
+   "scheme": "ARS233",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#51",
+   "scheme": "ARS232",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#52",
+   "scheme": "ARS222",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#54",
+   "scheme": "ARS443",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#55",
+   "scheme": "IMKG232a",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#56",
+   "scheme": "IMKG232b",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#57",
+   "scheme": "IMKG242a",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#58",
+   "scheme": "IMKG242b",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#59",
+   "scheme": "IMKG243a",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#60",
+   "scheme": "IMKG252a",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#61",
+   "scheme": "IMKG252b",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#62",
+   "scheme": "IMKG253a",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#63",
+   "scheme": "IMKG253b",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#64",
+   "scheme": "IMKG254a",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#65",
+   "scheme": "IMKG254b",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#66",
+   "scheme": "IMKG254c",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#67",
+   "scheme": "IMKG342a",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#68",
+   "scheme": "IMKG343a",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#70",
+   "scheme": "HOMMEM1",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#73",
+   "scheme": "ARK2GKC",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#74",
+   "scheme": "SSP222",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#75",
+   "scheme": "SSP322",
+   "reading": "a",
+   "n": 0,
+   "route": "exact",
+   "verdict": "VERIFIED",
+   "why": "n = 0: exact route, not laddered"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#76",
+   "scheme": "SSP332",
+   "why": "exact reading only (no literal input): not laddered"
+  },
+  {
+   "key": "mberto79/XCALibre.jl#0",
+   "scheme": "Euler",
+   "why": "class X: no table, not read"
+  }
+ ]
+}
