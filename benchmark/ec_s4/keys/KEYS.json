@@ -1,0 +1,3245 @@
+{
+ "what": "Stage 4 M7 step 1: listing only; no body read; no verdict. One object per key (two-point flux method, equation system), with signature, system, direction, phrases and the docstring verbatim. Rules: module docstring of benchmark/ec_s4/keys/list_keys.py; prereg benchmark/prereg/20261210T024834Z-ec-s4-prereg-m-n.md section M.",
+ "prereg": "benchmark/prereg/20261210T024834Z-ec-s4-prereg-m-n.md",
+ "counts": {
+  "keys": 48,
+  "in": 13,
+  "out": 35,
+  "out_by_reason": {
+   "system undetermined": 4,
+   "MHD / nonconservative system": 20,
+   "nonconservative pair or bathymetry": 3,
+   "other system": 8,
+   "system dimension not stated": 0,
+   "ES only": 0,
+   "energy phrase unmapped": 0
+  },
+  "in_by_system": {
+   "euler1d": 3,
+   "euler2d": 4,
+   "euler3d": 4,
+   "swe1d": 0,
+   "swe2d": 0,
+   "burgers": 2,
+   "advection": 0
+  },
+  "swe_removed_bathymetry_or_nonconservative_pair": 2,
+  "attached_non_key_definitions": 49
+ },
+ "repos": {
+  "CliMA/ClimaTimeSteppers.jl": {
+   "record_commit": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "clone_head": "70702b2133e965d9c78f4d082e8b16a039b4efe1",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 28,
+   "files_lib": 33,
+   "files_prose": 111
+  },
+  "code-saturne/code_saturne": {
+   "record_commit": "70ed2f2418912c97fafdd633f78a7ee79e07c8f6",
+   "clone_head": "70ed2f2418912c97fafdd633f78a7ee79e07c8f6",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 681,
+   "files_prose": 220,
+   "files_lib": 1673
+  },
+  "conservation-laws/ryujin": {
+   "record_commit": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "clone_head": "56dcc48411bab4bf94d79dbec5307f090b4db9b8",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 574,
+   "files_prose": 145,
+   "files_lib": 318
+  },
+  "cselab/aphros": {
+   "record_commit": "d8d3976e2f48805097cab223bdb022eafa8c6534",
+   "clone_head": "d8d3976e2f48805097cab223bdb022eafa8c6534",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 1018,
+   "files_prose": 295,
+   "files_skipped": 6,
+   "files_lib": 258
+  },
+  "devsim/devsim": {
+   "record_commit": "438ccb280aec7308522cc0e4b01de3c3033bd78b",
+   "clone_head": "438ccb280aec7308522cc0e4b01de3c3033bd78b",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 128,
+   "files_prose": 116,
+   "files_lib": 399
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl": {
+   "record_commit": "47232945e569a440c14bc6dd7d169c1eaf47d0fc",
+   "clone_head": "47232945e569a440c14bc6dd7d169c1eaf47d0fc",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 15,
+   "files_prose": 14,
+   "files_lib": 16
+  },
+  "flexi-framework/flexi": {
+   "record_commit": "2e65f4a7e217ae852916396cbe8987e7074959fe",
+   "clone_head": "2e65f4a7e217ae852916396cbe8987e7074959fe",
+   "status": "SCANNED",
+   "keys": 4,
+   "files_excluded": 624,
+   "files_prose": 59,
+   "files_lib": 293
+  },
+  "fppimenta/rheoTool": {
+   "record_commit": "81f3e8cf6079e84afd04c5d847389c338404b268",
+   "clone_head": "81f3e8cf6079e84afd04c5d847389c338404b268",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 3136,
+   "files_prose": 1,
+   "files_lib": 964
+  },
+  "GeoscienceAustralia/anuga_core": {
+   "record_commit": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "clone_head": "2eb1c9b8731cb3a9999128c81de49762d22be3e0",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 746,
+   "files_lib": 675,
+   "files_prose": 650
+  },
+  "gimli-org/pyGIMLi": {
+   "record_commit": "70fbea8fa9422657524123203b232416d6af2627",
+   "clone_head": "70fbea8fa9422657524123203b232416d6af2627",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 256,
+   "files_prose": 182,
+   "files_lib": 265
+  },
+  "idaholab/moose": {
+   "record_commit": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "clone_head": "3ecc5d2d590b53bdb3087a2c599fed762e918e66",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_prose": 8109,
+   "files_excluded": 29224,
+   "files_skipped": 259,
+   "files_lib": 10961
+  },
+  "INSIGNEO/openBF": {
+   "record_commit": "fae58658e060640fb523141e47001e1522b88b0b",
+   "clone_head": "fae58658e060640fb523141e47001e1522b88b0b",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_prose": 21,
+   "files_excluded": 27,
+   "files_lib": 22
+  },
+  "ITHACA-FV/ITHACA-FV": {
+   "record_commit": "7b9017799d2a54c49e8845366683e91b5b6e04e8",
+   "clone_head": "7b9017799d2a54c49e8845366683e91b5b6e04e8",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 1411,
+   "files_prose": 188,
+   "files_lib": 470,
+   "files_skipped": 1
+  },
+  "jacobwilliams/Fortran-Astrodynamics-Toolkit": {
+   "record_commit": "a6da9b0d2f340fd17c45e3c2497152872c84f3a4",
+   "clone_head": "a6da9b0d2f340fd17c45e3c2497152872c84f3a4",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 18,
+   "files_prose": 22,
+   "files_lib": 43
+  },
+  "mberto79/XCALibre.jl": {
+   "record_commit": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "clone_head": "e22f1a32f6fcf8812041c7fd0b5d740a855e6c45",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 125,
+   "files_prose": 265,
+   "files_lib": 233
+  },
+  "mdolab/adflow": {
+   "record_commit": "ecc311b5b698833c2fe5b2a8de4a98bad271f35c",
+   "clone_head": "ecc311b5b698833c2fe5b2a8de4a98bad271f35c",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 77,
+   "files_prose": 54,
+   "files_lib": 211
+  },
+  "SciML/FiniteVolumeMethod.jl": {
+   "record_commit": "c763fd3f7d1ada547265ed1484e128c2537cd6de",
+   "clone_head": "c763fd3f7d1ada547265ed1484e128c2537cd6de",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 128,
+   "files_prose": 59,
+   "files_lib": 21
+  },
+  "SciML/RootedTrees.jl": {
+   "record_commit": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "clone_head": "0242c75c60cfa055015d81006060893b8a78bde9",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 21,
+   "files_prose": 19,
+   "files_lib": 8
+  },
+  "simpeg/discretize": {
+   "record_commit": "73504b213d47551c89d1b42e6feea37626fa9f2b",
+   "clone_head": "73504b213d47551c89d1b42e6feea37626fa9f2b",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 40,
+   "files_lib": 45,
+   "files_prose": 135
+  },
+  "simpeg/simpeg": {
+   "record_commit": "fcfe6c4d207416d6cb58ffa03825129a04a008fc",
+   "clone_head": "fcfe6c4d207416d6cb58ffa03825129a04a008fc",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 57,
+   "files_lib": 194,
+   "files_prose": 413
+  },
+  "sintefmath/Jutul.jl": {
+   "record_commit": "4bb89d804d4f4cde0bcef24edc603de455e00c11",
+   "clone_head": "4bb89d804d4f4cde0bcef24edc603de455e00c11",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 16,
+   "files_prose": 56,
+   "files_lib": 243
+  },
+  "stfc/PSyclone": {
+   "record_commit": "6fc6b04ab4cf0a369b549797c406b2debf94efa9",
+   "clone_head": "6fc6b04ab4cf0a369b549797c406b2debf94efa9",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 640,
+   "files_prose": 1657,
+   "files_lib": 330,
+   "files_skipped": 1
+  },
+  "trixi-framework/Trixi.jl": {
+   "record_commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+   "clone_head": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+   "status": "SCANNED",
+   "keys": 44,
+   "files_excluded": 46,
+   "files_prose": 778,
+   "files_lib": 350
+  },
+  "usnistgov/fipy": {
+   "record_commit": "5a5ac4b187c06173235ab15ead3c9440d6f20ee2",
+   "clone_head": "5a5ac4b187c06173235ab15ead3c9440d6f20ee2",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 254,
+   "files_prose": 235,
+   "files_lib": 274
+  },
+  "vavrines/Kinetic.jl": {
+   "record_commit": "b60b2ee05333409d0ec62c9d26d12ddcaa6ef1aa",
+   "clone_head": "b60b2ee05333409d0ec62c9d26d12ddcaa6ef1aa",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 33,
+   "files_prose": 81,
+   "files_lib": 4
+  },
+  "WIAS-PDELib/VoronoiFVM.jl": {
+   "record_commit": "d70822b02c9a66b37a8cd6551d7a95e79db3f71f",
+   "clone_head": "d70822b02c9a66b37a8cd6551d7a95e79db3f71f",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 22,
+   "files_prose": 84,
+   "files_lib": 41
+  }
+ },
+ "repos_skipped": [],
+ "prose_hits": {
+  "CliMA/ClimaTimeSteppers.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 1
+  },
+  "code-saturne/code_saturne": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 1,
+   "unmapped": 7
+  },
+  "conservation-laws/ryujin": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 1
+  },
+  "cselab/aphros": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "devsim/devsim": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "flexi-framework/flexi": {
+   "EC": 3,
+   "ES": 4,
+   "energy": 0,
+   "KEP": 2,
+   "PEP": 0,
+   "positivity": 8,
+   "unmapped": 5
+  },
+  "fppimenta/rheoTool": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "GeoscienceAustralia/anuga_core": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 1
+  },
+  "gimli-org/pyGIMLi": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "idaholab/moose": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 57
+  },
+  "INSIGNEO/openBF": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "ITHACA-FV/ITHACA-FV": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "jacobwilliams/Fortran-Astrodynamics-Toolkit": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "mberto79/XCALibre.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "mdolab/adflow": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "SciML/FiniteVolumeMethod.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "SciML/RootedTrees.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "simpeg/discretize": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "simpeg/simpeg": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "sintefmath/Jutul.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "stfc/PSyclone": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "trixi-framework/Trixi.jl": {
+   "EC": 34,
+   "ES": 81,
+   "energy": 0,
+   "KEP": 4,
+   "PEP": 1,
+   "positivity": 49,
+   "unmapped": 18
+  },
+  "usnistgov/fipy": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "vavrines/Kinetic.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "WIAS-PDELib/VoronoiFVM.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  }
+ },
+ "attached_non_key_hits": {
+  "CliMA/ClimaTimeSteppers.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "code-saturne/code_saturne": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "conservation-laws/ryujin": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "cselab/aphros": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "devsim/devsim": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "flexi-framework/flexi": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 1,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 1
+  },
+  "fppimenta/rheoTool": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "GeoscienceAustralia/anuga_core": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "gimli-org/pyGIMLi": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "idaholab/moose": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "INSIGNEO/openBF": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "ITHACA-FV/ITHACA-FV": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "jacobwilliams/Fortran-Astrodynamics-Toolkit": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "mberto79/XCALibre.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "mdolab/adflow": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "SciML/FiniteVolumeMethod.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "SciML/RootedTrees.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "simpeg/discretize": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "simpeg/simpeg": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "sintefmath/Jutul.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "stfc/PSyclone": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "trixi-framework/Trixi.jl": {
+   "EC": 14,
+   "ES": 30,
+   "energy": 0,
+   "KEP": 6,
+   "PEP": 3,
+   "positivity": 3,
+   "unmapped": 9
+  },
+  "usnistgov/fipy": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "vavrines/Kinetic.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "WIAS-PDELib/VoronoiFVM.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  }
+ },
+ "citation_hits": {
+  "CliMA/ClimaTimeSteppers.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "code-saturne/code_saturne": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "conservation-laws/ryujin": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "cselab/aphros": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "devsim/devsim": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "FiniteVolumeTransportPhenomena/JFVTool.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "flexi-framework/flexi": {
+   "EC": 0,
+   "ES": 1,
+   "energy": 0,
+   "KEP": 1,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "fppimenta/rheoTool": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "GeoscienceAustralia/anuga_core": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "gimli-org/pyGIMLi": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "idaholab/moose": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "INSIGNEO/openBF": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "ITHACA-FV/ITHACA-FV": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "jacobwilliams/Fortran-Astrodynamics-Toolkit": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "mberto79/XCALibre.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "mdolab/adflow": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "SciML/FiniteVolumeMethod.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "SciML/RootedTrees.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "simpeg/discretize": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "simpeg/simpeg": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "sintefmath/Jutul.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "stfc/PSyclone": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "trixi-framework/Trixi.jl": {
+   "EC": 17,
+   "ES": 65,
+   "energy": 0,
+   "KEP": 13,
+   "PEP": 3,
+   "positivity": 2,
+   "unmapped": 20
+  },
+  "usnistgov/fipy": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "vavrines/Kinetic.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "WIAS-PDELib/VoronoiFVM.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  }
+ },
+ "count_classes": [
+  "EC",
+  "ES",
+  "energy",
+  "KEP",
+  "PEP",
+  "positivity",
+  "unmapped"
+ ],
+ "keys": [
+  {
+   "key_id": "flexi-framework/flexi:src/equations/navierstokes/splitflux.f90:711",
+   "repo": "flexi-framework/flexi",
+   "path": "src/equations/navierstokes/splitflux.f90",
+   "line": 711,
+   "language": "fortran",
+   "name": "SplitVolumeFluxCH",
+   "signature": "PPURE SUBROUTINE SplitVolumeFluxCH(URef,UPrimRef,U,UPrim,MRef,M,Flux)",
+   "system_source": null,
+   "system": "undetermined",
+   "system_from": "none",
+   "direction": "none",
+   "phrases": [
+    "entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Kinetic energy preserving",
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "system undetermined",
+   "out_reasons": [
+    "system undetermined"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 703,
+   "doc_source": "own docstring",
+   "docstring": "==================================================================================================================================\nComputes the Split-Flux retaining the entropy conserving (and formally KEP) formulation of Chandrashekar\nAttention 1: Factor 2 from differentiation matrix is already been considered\nThe flux after Chanrashekar uses a special computation of the pressure, based on the averages of density and inverse\ntemperature, which correspondonds to using the harmonic average of the temperature when applying the ideal gas law.\nReference: Chandrashekar, Praveen. \"Kinetic energy preserving and entropy stable finite volume schemes for compressible Euler\nand Navier-Stokes equations.\" Communications in Computational Physics 14.5 (2013): 1252-1286.\n==================================================================================================================================",
+   "citation_text": "Reference: Chandrashekar, Praveen. \"Kinetic energy preserving and entropy stable finite volume schemes for compressible Euler\nand Navier-Stokes equations.\" Communications in Computational Physics 14.5 (2013): 1252-1286.\n==================================================================================================================================",
+   "notes": []
+  },
+  {
+   "key_id": "flexi-framework/flexi:src/equations/navierstokes/splitflux.f90:803",
+   "repo": "flexi-framework/flexi",
+   "path": "src/equations/navierstokes/splitflux.f90",
+   "line": 803,
+   "language": "fortran",
+   "name": "SplitSurfaceFluxCH",
+   "signature": "PPURE SUBROUTINE SplitSurfaceFluxCH(U_LL,U_RR,F)",
+   "system_source": null,
+   "system": "undetermined",
+   "system_from": "none",
+   "direction": "none",
+   "phrases": [
+    "entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "system undetermined",
+   "out_reasons": [
+    "system undetermined"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 798,
+   "doc_source": "own docstring",
+   "docstring": "==================================================================================================================================\nComputes the surface flux for the entropy conserving formulation of Chandrashekar.\nThe flux after Chanrashekar uses a special computation of the pressure, based on the averages of density and inverse\ntemperature, which correspondonds to using the harmonic average of the temperature when applying the ideal gas law.\n==================================================================================================================================",
+   "citation_text": null,
+   "notes": []
+  },
+  {
+   "key_id": "flexi-framework/flexi:src/equations/navierstokes/splitflux.f90:857",
+   "repo": "flexi-framework/flexi",
+   "path": "src/equations/navierstokes/splitflux.f90",
+   "line": 857,
+   "language": "fortran",
+   "name": "SplitVolumeFluxIR",
+   "signature": "PPURE SUBROUTINE SplitVolumeFluxIR(URef,UPrimRef,U,UPrim,MRef,M,Flux)",
+   "system_source": null,
+   "system": "undetermined",
+   "system_from": "none",
+   "direction": "none",
+   "phrases": [
+    "entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "system undetermined",
+   "out_reasons": [
+    "system undetermined"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 854,
+   "doc_source": "own docstring",
+   "docstring": "==================================================================================================================================\nComputes the Split-Flux retaining the entropy conserving formulation of Ismail and Roe\n==================================================================================================================================",
+   "citation_text": null,
+   "notes": []
+  },
+  {
+   "key_id": "flexi-framework/flexi:src/equations/navierstokes/splitflux.f90:932",
+   "repo": "flexi-framework/flexi",
+   "path": "src/equations/navierstokes/splitflux.f90",
+   "line": 932,
+   "language": "fortran",
+   "name": "SplitSurfaceFluxIR",
+   "signature": "PPURE SUBROUTINE SplitSurfaceFluxIR(U_LL,U_RR,F)",
+   "system_source": null,
+   "system": "undetermined",
+   "system_from": "none",
+   "direction": "none",
+   "phrases": [
+    "entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "system undetermined",
+   "out_reasons": [
+    "system undetermined"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 929,
+   "doc_source": "own docstring",
+   "docstring": "==================================================================================================================================\nComputes the surface flux for the entropy conserving formulation of Ismail and Roe\n==================================================================================================================================",
+   "citation_text": null,
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:379",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_1d.jl",
+   "line": 379,
+   "language": "julia",
+   "name": "flux_chandrashekar",
+   "signature": "@inline function flux_chandrashekar(u_ll, u_rr, orientation::Integer,\n                                    equations::CompressibleEulerEquations1D)",
+   "system_source": "CompressibleEulerEquations1D",
+   "system": "euler1d",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Kinetic Energy Preserving",
+    "Entropy Stable"
+   ],
+   "status": "in",
+   "out_reason": null,
+   "out_reasons": [],
+   "nonconservative_evidence": [],
+   "doc_line": 369,
+   "doc_source": "own docstring",
+   "docstring": "    flux_chandrashekar(u_ll, u_rr, orientation, equations::CompressibleEulerEquations1D)\n\nEntropy conserving two-point flux by\n- Chandrashekar (2013)\n  Kinetic Energy Preserving and Entropy Stable Finite Volume Schemes\n  for Compressible Euler and Navier-Stokes Equations\n  [arXiv: 1209.4994](https://arxiv.org/abs/1209.4994)\n  [DOI: 10.4208/cicp.170712.010313a](https://doi.org/10.4208/cicp.170712.010313a)",
+   "citation_text": "- Chandrashekar (2013)\n  Kinetic Energy Preserving and Entropy Stable Finite Volume Schemes\n  for Compressible Euler and Navier-Stokes Equations\n  [arXiv: 1209.4994](https://arxiv.org/abs/1209.4994)\n  [DOI: 10.4208/cicp.170712.010313a](https://doi.org/10.4208/cicp.170712.010313a)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:422",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_1d.jl",
+   "line": 422,
+   "language": "julia",
+   "name": "flux_ranocha",
+   "signature": "@inline function flux_ranocha(u_ll, u_rr, orientation::Integer,\n                              equations::CompressibleEulerEquations1D)",
+   "system_source": "CompressibleEulerEquations1D",
+   "system": "euler1d",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "in",
+   "out_reason": null,
+   "out_reasons": [],
+   "nonconservative_evidence": [],
+   "doc_line": 408,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ranocha(u_ll, u_rr, orientation_or_normal_direction, equations::CompressibleEulerEquations1D)\n\nEntropy conserving and kinetic energy preserving two-point flux by\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\nSee also\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:454",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_1d.jl",
+   "line": 454,
+   "language": "julia",
+   "name": "flux_ranocha",
+   "signature": "@inline function flux_ranocha(u_ll, u_rr, normal_direction::AbstractVector,\n                              equations::CompressibleEulerEquations1D)",
+   "system_source": "CompressibleEulerEquations1D",
+   "system": "euler1d",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "in",
+   "out_reason": null,
+   "out_reasons": [],
+   "nonconservative_evidence": [],
+   "doc_line": 408,
+   "doc_source": "names this method",
+   "docstring": "    flux_ranocha(u_ll, u_rr, orientation_or_normal_direction, equations::CompressibleEulerEquations1D)\n\nEntropy conserving and kinetic energy preserving two-point flux by\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\nSee also\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": [
+    "docstring is the one at line 408, which names this method in its signature line"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:608",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_2d.jl",
+   "line": 608,
+   "language": "julia",
+   "name": "flux_chandrashekar",
+   "signature": "@inline function flux_chandrashekar(u_ll, u_rr, orientation::Integer,\n                                    equations::CompressibleEulerEquations2D)",
+   "system_source": "CompressibleEulerEquations2D",
+   "system": "euler2d",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Kinetic Energy Preserving",
+    "Entropy Stable"
+   ],
+   "status": "in",
+   "out_reason": null,
+   "out_reasons": [],
+   "nonconservative_evidence": [],
+   "doc_line": 598,
+   "doc_source": "own docstring",
+   "docstring": "    flux_chandrashekar(u_ll, u_rr, orientation_or_normal_direction, equations::CompressibleEulerEquations2D)\n\nEntropy conserving two-point flux by\n- Chandrashekar (2013)\n  Kinetic Energy Preserving and Entropy Stable Finite Volume Schemes\n  for Compressible Euler and Navier-Stokes Equations\n  [arXiv: 1209.4994](https://arxiv.org/abs/1209.4994)\n  [DOI: 10.4208/cicp.170712.010313a](https://doi.org/10.4208/cicp.170712.010313a)",
+   "citation_text": "- Chandrashekar (2013)\n  Kinetic Energy Preserving and Entropy Stable Finite Volume Schemes\n  for Compressible Euler and Navier-Stokes Equations\n  [arXiv: 1209.4994](https://arxiv.org/abs/1209.4994)\n  [DOI: 10.4208/cicp.170712.010313a](https://doi.org/10.4208/cicp.170712.010313a)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:648",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_2d.jl",
+   "line": 648,
+   "language": "julia",
+   "name": "flux_chandrashekar",
+   "signature": "@inline function flux_chandrashekar(u_ll, u_rr, normal_direction::AbstractVector,\n                                    equations::CompressibleEulerEquations2D)",
+   "system_source": "CompressibleEulerEquations2D",
+   "system": "euler2d",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Kinetic Energy Preserving",
+    "Entropy Stable"
+   ],
+   "status": "in",
+   "out_reason": null,
+   "out_reasons": [],
+   "nonconservative_evidence": [],
+   "doc_line": 598,
+   "doc_source": "names this method",
+   "docstring": "    flux_chandrashekar(u_ll, u_rr, orientation_or_normal_direction, equations::CompressibleEulerEquations2D)\n\nEntropy conserving two-point flux by\n- Chandrashekar (2013)\n  Kinetic Energy Preserving and Entropy Stable Finite Volume Schemes\n  for Compressible Euler and Navier-Stokes Equations\n  [arXiv: 1209.4994](https://arxiv.org/abs/1209.4994)\n  [DOI: 10.4208/cicp.170712.010313a](https://doi.org/10.4208/cicp.170712.010313a)",
+   "citation_text": "- Chandrashekar (2013)\n  Kinetic Energy Preserving and Entropy Stable Finite Volume Schemes\n  for Compressible Euler and Navier-Stokes Equations\n  [arXiv: 1209.4994](https://arxiv.org/abs/1209.4994)\n  [DOI: 10.4208/cicp.170712.010313a](https://doi.org/10.4208/cicp.170712.010313a)",
+   "notes": [
+    "docstring is the one at line 598, which names this method in its signature line"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:695",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_2d.jl",
+   "line": 695,
+   "language": "julia",
+   "name": "flux_ranocha",
+   "signature": "@inline function flux_ranocha(u_ll, u_rr, orientation::Integer,\n                              equations::CompressibleEulerEquations2D)",
+   "system_source": "CompressibleEulerEquations2D",
+   "system": "euler2d",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "in",
+   "out_reason": null,
+   "out_reasons": [],
+   "nonconservative_evidence": [],
+   "doc_line": 680,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ranocha(u_ll, u_rr, orientation_or_normal_direction,\n                 equations::CompressibleEulerEquations2D)\n\nEntropy conserving and kinetic energy preserving two-point flux by\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\nSee also\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:733",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_2d.jl",
+   "line": 733,
+   "language": "julia",
+   "name": "flux_ranocha",
+   "signature": "@inline function flux_ranocha(u_ll, u_rr, normal_direction::AbstractVector,\n                              equations::CompressibleEulerEquations2D)",
+   "system_source": "CompressibleEulerEquations2D",
+   "system": "euler2d",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "in",
+   "out_reason": null,
+   "out_reasons": [],
+   "nonconservative_evidence": [],
+   "doc_line": 680,
+   "doc_source": "names this method",
+   "docstring": "    flux_ranocha(u_ll, u_rr, orientation_or_normal_direction,\n                 equations::CompressibleEulerEquations2D)\n\nEntropy conserving and kinetic energy preserving two-point flux by\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\nSee also\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": [
+    "docstring is the one at line 680, which names this method in its signature line"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:649",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_3d.jl",
+   "line": 649,
+   "language": "julia",
+   "name": "flux_chandrashekar",
+   "signature": "@inline function flux_chandrashekar(u_ll, u_rr, orientation::Integer,\n                                    equations::CompressibleEulerEquations3D)",
+   "system_source": "CompressibleEulerEquations3D",
+   "system": "euler3d",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Kinetic Energy Preserving",
+    "Entropy Stable"
+   ],
+   "status": "in",
+   "out_reason": null,
+   "out_reasons": [],
+   "nonconservative_evidence": [],
+   "doc_line": 639,
+   "doc_source": "own docstring",
+   "docstring": "    flux_chandrashekar(u_ll, u_rr, orientation_or_normal_direction, equations::CompressibleEulerEquations3D)\n\nEntropy conserving two-point flux by\n- Chandrashekar (2013)\n  Kinetic Energy Preserving and Entropy Stable Finite Volume Schemes\n  for Compressible Euler and Navier-Stokes Equations\n  [arXiv: 1209.4994](https://arxiv.org/abs/1209.4994)\n  [DOI: 10.4208/cicp.170712.010313a](https://doi.org/10.4208/cicp.170712.010313a)",
+   "citation_text": "- Chandrashekar (2013)\n  Kinetic Energy Preserving and Entropy Stable Finite Volume Schemes\n  for Compressible Euler and Navier-Stokes Equations\n  [arXiv: 1209.4994](https://arxiv.org/abs/1209.4994)\n  [DOI: 10.4208/cicp.170712.010313a](https://doi.org/10.4208/cicp.170712.010313a)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:701",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_3d.jl",
+   "line": 701,
+   "language": "julia",
+   "name": "flux_chandrashekar",
+   "signature": "@inline function flux_chandrashekar(u_ll, u_rr, normal_direction::AbstractVector,\n                                    equations::CompressibleEulerEquations3D)",
+   "system_source": "CompressibleEulerEquations3D",
+   "system": "euler3d",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Kinetic Energy Preserving",
+    "Entropy Stable"
+   ],
+   "status": "in",
+   "out_reason": null,
+   "out_reasons": [],
+   "nonconservative_evidence": [],
+   "doc_line": 639,
+   "doc_source": "names this method",
+   "docstring": "    flux_chandrashekar(u_ll, u_rr, orientation_or_normal_direction, equations::CompressibleEulerEquations3D)\n\nEntropy conserving two-point flux by\n- Chandrashekar (2013)\n  Kinetic Energy Preserving and Entropy Stable Finite Volume Schemes\n  for Compressible Euler and Navier-Stokes Equations\n  [arXiv: 1209.4994](https://arxiv.org/abs/1209.4994)\n  [DOI: 10.4208/cicp.170712.010313a](https://doi.org/10.4208/cicp.170712.010313a)",
+   "citation_text": "- Chandrashekar (2013)\n  Kinetic Energy Preserving and Entropy Stable Finite Volume Schemes\n  for Compressible Euler and Navier-Stokes Equations\n  [arXiv: 1209.4994](https://arxiv.org/abs/1209.4994)\n  [DOI: 10.4208/cicp.170712.010313a](https://doi.org/10.4208/cicp.170712.010313a)",
+   "notes": [
+    "docstring is the one at line 639, which names this method in its signature line"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:754",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_3d.jl",
+   "line": 754,
+   "language": "julia",
+   "name": "flux_ranocha",
+   "signature": "@inline function flux_ranocha(u_ll, u_rr, orientation::Integer,\n                              equations::CompressibleEulerEquations3D)",
+   "system_source": "CompressibleEulerEquations3D",
+   "system": "euler3d",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "in",
+   "out_reason": null,
+   "out_reasons": [],
+   "nonconservative_evidence": [],
+   "doc_line": 739,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ranocha(u_ll, u_rr, orientation_or_normal_direction,\n                 equations::CompressibleEulerEquations3D)\n\nEntropy conserving and kinetic energy preserving two-point flux by\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\nSee also\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:803",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_3d.jl",
+   "line": 803,
+   "language": "julia",
+   "name": "flux_ranocha",
+   "signature": "@inline function flux_ranocha(u_ll, u_rr, normal_direction::AbstractVector,\n                              equations::CompressibleEulerEquations3D)",
+   "system_source": "CompressibleEulerEquations3D",
+   "system": "euler3d",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "in",
+   "out_reason": null,
+   "out_reasons": [],
+   "nonconservative_evidence": [],
+   "doc_line": 739,
+   "doc_source": "names this method",
+   "docstring": "    flux_ranocha(u_ll, u_rr, orientation_or_normal_direction,\n                 equations::CompressibleEulerEquations3D)\n\nEntropy conserving and kinetic energy preserving two-point flux by\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\nSee also\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": [
+    "docstring is the one at line 739, which names this method in its signature line"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_multicomponent_1d.jl:274",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_multicomponent_1d.jl",
+   "line": 274,
+   "language": "julia",
+   "name": "flux_chandrashekar",
+   "signature": "@inline function flux_chandrashekar(u_ll, u_rr, orientation::Integer,\n                                    equations::CompressibleEulerMulticomponentEquations1D)",
+   "system_source": "CompressibleEulerMulticomponentEquations1D",
+   "system": "other:CompressibleEulerMulticomponentEquations1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 265,
+   "doc_source": "own docstring",
+   "docstring": "    flux_chandrashekar(u_ll, u_rr, orientation, equations::CompressibleEulerMulticomponentEquations1D)\n\nEntropy conserving two-point flux by\n- Ayoub Gouasmi, Karthik Duraisamy, Scott M. Murman (2020)\n  \"Formulation of Entropy-Stable schemes for the multicomponent compressible Euler equations\"\n  [arXiv: 1904.00972](https://arxiv.org/abs/1904.00972)\n  [DOI: 10.1016/j.cma.2020.112912](https://doi.org/10.1016/j.cma.2020.112912)",
+   "citation_text": "- Ayoub Gouasmi, Karthik Duraisamy, Scott M. Murman (2020)\n  \"Formulation of Entropy-Stable schemes for the multicomponent compressible Euler equations\"\n  [arXiv: 1904.00972](https://arxiv.org/abs/1904.00972)\n  [DOI: 10.1016/j.cma.2020.112912](https://doi.org/10.1016/j.cma.2020.112912)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_multicomponent_1d.jl:350",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_multicomponent_1d.jl",
+   "line": 350,
+   "language": "julia",
+   "name": "flux_ranocha",
+   "signature": "@inline function flux_ranocha(u_ll, u_rr, orientation::Integer,\n                              equations::CompressibleEulerMulticomponentEquations1D)",
+   "system_source": "CompressibleEulerMulticomponentEquations1D",
+   "system": "other:CompressibleEulerMulticomponentEquations1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 335,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ranocha(u_ll, u_rr, orientation_or_normal_direction,\n                 equations::CompressibleEulerMulticomponentEquations1D)\n\nAdaption of the entropy conserving and kinetic energy preserving two-point flux by\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\nSee also\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_multicomponent_2d.jl:438",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_multicomponent_2d.jl",
+   "line": 438,
+   "language": "julia",
+   "name": "flux_chandrashekar",
+   "signature": "@inline function flux_chandrashekar(u_ll, u_rr, orientation::Integer,\n                                    equations::CompressibleEulerMulticomponentEquations2D)",
+   "system_source": "CompressibleEulerMulticomponentEquations2D",
+   "system": "other:CompressibleEulerMulticomponentEquations2D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 429,
+   "doc_source": "own docstring",
+   "docstring": "    flux_chandrashekar(u_ll, u_rr, orientation, equations::CompressibleEulerMulticomponentEquations2D)\n\nAdaption of the entropy conserving two-point flux by\n- Ayoub Gouasmi, Karthik Duraisamy, Scott M. Murman (2020)\n  \"Formulation of Entropy-Stable schemes for the multicomponent compressible Euler equations\"\n  [arXiv: 1904.00972](https://arxiv.org/abs/1904.00972)\n  [DOI: 10.1016/j.cma.2020.112912](https://doi.org/10.1016/j.cma.2020.112912)",
+   "citation_text": "- Ayoub Gouasmi, Karthik Duraisamy, Scott M. Murman (2020)\n  \"Formulation of Entropy-Stable schemes for the multicomponent compressible Euler equations\"\n  [arXiv: 1904.00972](https://arxiv.org/abs/1904.00972)\n  [DOI: 10.1016/j.cma.2020.112912](https://doi.org/10.1016/j.cma.2020.112912)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_multicomponent_2d.jl:528",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_multicomponent_2d.jl",
+   "line": 528,
+   "language": "julia",
+   "name": "flux_ranocha",
+   "signature": "@inline function flux_ranocha(u_ll, u_rr, orientation::Integer,\n                              equations::CompressibleEulerMulticomponentEquations2D)",
+   "system_source": "CompressibleEulerMulticomponentEquations2D",
+   "system": "other:CompressibleEulerMulticomponentEquations2D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 513,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ranocha(u_ll, u_rr, orientation_or_normal_direction,\n                 equations::CompressibleEulerMulticomponentEquations2D)\n\nAdaption of the entropy conserving and kinetic energy preserving two-point flux by\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\nSee also\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_multicomponent_2d.jl:608",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_multicomponent_2d.jl",
+   "line": 608,
+   "language": "julia",
+   "name": "flux_ranocha",
+   "signature": "@inline function flux_ranocha(u_ll, u_rr, normal_direction::AbstractVector,\n                              equations::CompressibleEulerMulticomponentEquations2D)",
+   "system_source": "CompressibleEulerMulticomponentEquations2D",
+   "system": "other:CompressibleEulerMulticomponentEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 513,
+   "doc_source": "names this method",
+   "docstring": "    flux_ranocha(u_ll, u_rr, orientation_or_normal_direction,\n                 equations::CompressibleEulerMulticomponentEquations2D)\n\nAdaption of the entropy conserving and kinetic energy preserving two-point flux by\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\nSee also\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": [
+    "docstring is the one at line 513, which names this method in its signature line"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_quasi_1d.jl:244",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_quasi_1d.jl",
+   "line": 244,
+   "language": "julia",
+   "name": "flux_chan_etal",
+   "signature": "@inline function flux_chan_etal(u_ll, u_rr, orientation::Integer,\n                                equations::CompressibleEulerEquationsQuasi1D)",
+   "system_source": "CompressibleEulerEquationsQuasi1D",
+   "system": "other:CompressibleEulerEquationsQuasi1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "entropy conservative"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system"
+   ],
+   "nonconservative_evidence": [
+    "Conservative (symmetric) part"
+   ],
+   "doc_line": 231,
+   "doc_source": "own docstring",
+   "docstring": "@inline function flux_chan_etal(u_ll, u_rr, orientation::Integer,\n                                           equations::CompressibleEulerEquationsQuasi1D)\n\nConservative (symmetric) part of the entropy conservative flux for quasi 1D compressible Euler equations split form.\nThis flux is a generalization of [`flux_ranocha`](@ref) for [`CompressibleEulerEquations1D`](@ref).\nFurther details are available in the paper:\n- Jesse Chan, Khemraj Shukla, Xinhui Wu, Ruofeng Liu, Prani Nalluri (2024)\n  High order entropy stable schemes for the quasi-one-dimensional\n  shallow water and compressible Euler equations\n  [arXiv: 2307.12089](https://arxiv.org/abs/2307.12089)\n  [DOI: 10.1016/j.jcp.2024.112876](https://doi.org/10.1016/j.jcp.2024.112876)",
+   "citation_text": "- Jesse Chan, Khemraj Shukla, Xinhui Wu, Ruofeng Liu, Prani Nalluri (2024)\n  High order entropy stable schemes for the quasi-one-dimensional\n  shallow water and compressible Euler equations\n  [arXiv: 2307.12089](https://arxiv.org/abs/2307.12089)\n  [DOI: 10.1016/j.jcp.2024.112876](https://doi.org/10.1016/j.jcp.2024.112876)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_1d.jl:178",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_1d.jl",
+   "line": 178,
+   "language": "julia",
+   "name": "flux_derigs_etal",
+   "signature": "@inline function flux_derigs_etal(u_ll, u_rr, orientation::Integer,\n                                  equations::IdealGlmMhdEquations1D)",
+   "system_source": "IdealGlmMhdEquations1D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy consistent"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 168,
+   "doc_source": "own docstring",
+   "docstring": "    flux_derigs_etal(u_ll, u_rr, orientation, equations::IdealGlmMhdEquations1D)\n\nEntropy conserving two-point flux by\n- Derigs et al. (2018)\n  Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "citation_text": "- Derigs et al. (2018)\n  Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_1d.jl:260",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_1d.jl",
+   "line": 260,
+   "language": "julia",
+   "name": "flux_hindenlang_gassner",
+   "signature": "@inline function flux_hindenlang_gassner(u_ll, u_rr, orientation::Integer,\n                                         equations::IdealGlmMhdEquations1D)",
+   "system_source": "IdealGlmMhdEquations1D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy conservative",
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 238,
+   "doc_source": "own docstring",
+   "docstring": "    flux_hindenlang_gassner(u_ll, u_rr, orientation_or_normal_direction,\n                            equations::IdealGlmMhdEquations1D)\n\nEntropy conserving and kinetic energy preserving two-point flux of\nHindenlang and Gassner (2019), extending [`flux_ranocha`](@ref) to the MHD equations.\n\n## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_2d.jl:1018",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_2d.jl",
+   "line": 1018,
+   "language": "julia",
+   "name": "flux_derigs_etal",
+   "signature": "@inline function flux_derigs_etal(u_ll, u_rr, orientation::Integer,\n                                  equations::IdealGlmMhdEquations2D)",
+   "system_source": "IdealGlmMhdEquations2D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy consistent"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 1008,
+   "doc_source": "own docstring",
+   "docstring": "    flux_derigs_etal(u_ll, u_rr, orientation, equations::IdealGlmMhdEquations2D)\n\nEntropy conserving two-point flux by\n- Derigs et al. (2018)\n  Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "citation_text": "- Derigs et al. (2018)\n  Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_2d.jl:1125",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_2d.jl",
+   "line": 1125,
+   "language": "julia",
+   "name": "flux_hindenlang_gassner",
+   "signature": "@inline function flux_hindenlang_gassner(u_ll, u_rr, orientation::Integer,\n                                         equations::IdealGlmMhdEquations2D)",
+   "system_source": "IdealGlmMhdEquations2D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy conservative",
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 1103,
+   "doc_source": "own docstring",
+   "docstring": "    flux_hindenlang_gassner(u_ll, u_rr, orientation_or_normal_direction,\n                            equations::IdealGlmMhdEquations2D)\n\nEntropy conserving and kinetic energy preserving two-point flux of\nHindenlang and Gassner (2019), extending [`flux_ranocha`](@ref) to the MHD equations.\n\n## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_2d.jl:1202",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_2d.jl",
+   "line": 1202,
+   "language": "julia",
+   "name": "flux_hindenlang_gassner",
+   "signature": "@inline function flux_hindenlang_gassner(u_ll, u_rr, normal_direction::AbstractVector,\n                                         equations::IdealGlmMhdEquations2D)",
+   "system_source": "IdealGlmMhdEquations2D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy conservative",
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 1103,
+   "doc_source": "names this method",
+   "docstring": "    flux_hindenlang_gassner(u_ll, u_rr, orientation_or_normal_direction,\n                            equations::IdealGlmMhdEquations2D)\n\nEntropy conserving and kinetic energy preserving two-point flux of\nHindenlang and Gassner (2019), extending [`flux_ranocha`](@ref) to the MHD equations.\n\n## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": [
+    "docstring is the one at line 1103, which names this method in its signature line"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_3d.jl:571",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_3d.jl",
+   "line": 571,
+   "language": "julia",
+   "name": "flux_derigs_etal",
+   "signature": "@inline function flux_derigs_etal(u_ll, u_rr, orientation::Integer,\n                                  equations::IdealGlmMhdEquations3D)",
+   "system_source": "IdealGlmMhdEquations3D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy consistent"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 561,
+   "doc_source": "own docstring",
+   "docstring": "    flux_derigs_etal(u_ll, u_rr, orientation, equations::IdealGlmMhdEquations3D)\n\nEntropy conserving two-point flux by\n- Derigs et al. (2018)\n  Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "citation_text": "- Derigs et al. (2018)\n  Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_3d.jl:685",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_3d.jl",
+   "line": 685,
+   "language": "julia",
+   "name": "flux_hindenlang_gassner",
+   "signature": "@inline function flux_hindenlang_gassner(u_ll, u_rr, orientation::Integer,\n                                         equations::IdealGlmMhdEquations3D)",
+   "system_source": "IdealGlmMhdEquations3D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy conservative",
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 663,
+   "doc_source": "own docstring",
+   "docstring": "    flux_hindenlang_gassner(u_ll, u_rr, orientation_or_normal_direction,\n                            equations::IdealGlmMhdEquations3D)\n\nEntropy conserving and kinetic energy preserving two-point flux of\nHindenlang and Gassner (2019), extending [`flux_ranocha`](@ref) to the MHD equations.\n\n## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_3d.jl:786",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_3d.jl",
+   "line": 786,
+   "language": "julia",
+   "name": "flux_hindenlang_gassner",
+   "signature": "@inline function flux_hindenlang_gassner(u_ll, u_rr, normal_direction::AbstractVector,\n                                         equations::IdealGlmMhdEquations3D)",
+   "system_source": "IdealGlmMhdEquations3D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy conservative",
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 663,
+   "doc_source": "names this method",
+   "docstring": "    flux_hindenlang_gassner(u_ll, u_rr, orientation_or_normal_direction,\n                            equations::IdealGlmMhdEquations3D)\n\nEntropy conserving and kinetic energy preserving two-point flux of\nHindenlang and Gassner (2019), extending [`flux_ranocha`](@ref) to the MHD equations.\n\n## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": [
+    "docstring is the one at line 663, which names this method in its signature line"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_multicomponent_1d.jl:249",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_multicomponent_1d.jl",
+   "line": 249,
+   "language": "julia",
+   "name": "flux_derigs_etal",
+   "signature": "@inline function flux_derigs_etal(u_ll, u_rr, orientation::Integer,\n                                  equations::IdealGlmMhdMulticomponentEquations1D)",
+   "system_source": "IdealGlmMhdMulticomponentEquations1D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy consistent"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 239,
+   "doc_source": "own docstring",
+   "docstring": "    flux_derigs_etal(u_ll, u_rr, orientation, equations::IdealGlmMhdEquations1D)\n\nEntropy conserving two-point flux adapted by\n- Derigs et al. (2018)\n  Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations for multicomponent\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "citation_text": "- Derigs et al. (2018)\n  Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations for multicomponent\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_multicomponent_1d.jl:365",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_multicomponent_1d.jl",
+   "line": 365,
+   "language": "julia",
+   "name": "flux_hindenlang_gassner",
+   "signature": "@inline function flux_hindenlang_gassner(u_ll, u_rr, orientation::Integer,\n                                         equations::IdealGlmMhdMulticomponentEquations1D)",
+   "system_source": "IdealGlmMhdMulticomponentEquations1D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy conservative",
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 344,
+   "doc_source": "own docstring",
+   "docstring": "    flux_hindenlang_gassner(u_ll, u_rr, orientation_or_normal_direction,\n                            equations::IdealGlmMhdMulticomponentEquations1D)\n\nAdaption of the entropy conserving and kinetic energy preserving two-point flux of\nHindenlang (2019), extending [`flux_ranocha`](@ref) to the MHD equations.\n## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_multicomponent_2d.jl:361",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_multicomponent_2d.jl",
+   "line": 361,
+   "language": "julia",
+   "name": "flux_derigs_etal",
+   "signature": "@inline function flux_derigs_etal(u_ll, u_rr, orientation::Integer,\n                                  equations::IdealGlmMhdMulticomponentEquations2D)",
+   "system_source": "IdealGlmMhdMulticomponentEquations2D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy consistent"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 351,
+   "doc_source": "own docstring",
+   "docstring": "    flux_derigs_etal(u_ll, u_rr, orientation, equations::IdealGlmMhdMulticomponentEquations2D)\n\nEntropy conserving two-point flux adapted by\n- Derigs et al. (2018)\n  Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations for multicomponent\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "citation_text": "- Derigs et al. (2018)\n  Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations for multicomponent\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_multicomponent_2d.jl:513",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_multicomponent_2d.jl",
+   "line": 513,
+   "language": "julia",
+   "name": "flux_hindenlang_gassner",
+   "signature": "@inline function flux_hindenlang_gassner(u_ll, u_rr, orientation::Integer,\n                                         equations::IdealGlmMhdMulticomponentEquations2D)",
+   "system_source": "IdealGlmMhdMulticomponentEquations2D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy conservative",
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 492,
+   "doc_source": "own docstring",
+   "docstring": "    flux_hindenlang_gassner(u_ll, u_rr, orientation_or_normal_direction,\n                            equations::IdealGlmMhdMulticomponentEquations2D)\n\nAdaption of the entropy conserving and kinetic energy preserving two-point flux of\nHindenlang (2019), extending [`flux_ranocha`](@ref) to the MHD equations.\n## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "## References\n- Florian Hindenlang, Gregor Gassner (2019)\n  A new entropy conservative two-point flux for ideal MHD equations derived from\n  first principles.\n  Presented at HONOM 2019: European workshop on high order numerical methods\n  for evolutionary PDEs, theory and applications\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_multiion_2d.jl:422",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_multiion_2d.jl",
+   "line": 422,
+   "language": "julia",
+   "name": "flux_nonconservative_ruedaramirez_etal",
+   "signature": "@inline function flux_nonconservative_ruedaramirez_etal(u_ll, u_rr,\n                                                        orientation::Integer,\n                                                        equations::IdealGlmMhdMultiIonEquations2D)",
+   "system_source": "IdealGlmMhdMultiIonEquations2D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy-conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system",
+    "nonconservative pair or bathymetry"
+   ],
+   "nonconservative_evidence": [
+    "Non-Conservative",
+    "non-conservative",
+    "nonconservative"
+   ],
+   "doc_line": 396,
+   "doc_source": "own docstring",
+   "docstring": "    flux_nonconservative_ruedaramirez_etal(u_ll, u_rr,\n                                           orientation_or_normal_direction,\n                                           equations::IdealGlmMhdMultiIonEquations2D)\n\nEntropy-conserving non-conservative two-point \"flux\" as described in\n- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).\n\n!!! info \"Usage and Scaling of Non-Conservative Fluxes in Trixi.jl\"\n    The non-conservative fluxes derived in the reference above are written as the product\n    of local and symmetric parts and are meant to be used in the same way as the conservative\n    fluxes (i.e., flux + flux_noncons in both volume and surface integrals). In this routine,\n    the fluxes are multiplied by 2 because the non-conservative fluxes are always multiplied\n    by 0.5 whenever they are used in the Trixi code.\n\nThe term is composed of four individual non-conservative terms:\n1. The Godunov-Powell term, which arises for plasmas with non-vanishing magnetic field divergence, and\n   is evaluated as a function of the charge-averaged velocity.\n2. The Lorentz-force term, which becomes a conservative term in the limit of one ion species for vanishing\n   electron pressure gradients.\n3. The \"multi-ion\" term, which vanishes in the limit of one ion species.\n4. The GLM term, which is needed for Galilean invariance.",
+   "citation_text": "- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_multiion_2d.jl:563",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_multiion_2d.jl",
+   "line": 563,
+   "language": "julia",
+   "name": "flux_nonconservative_ruedaramirez_etal",
+   "signature": "@inline function flux_nonconservative_ruedaramirez_etal(u_ll, u_rr,\n                                                        normal_direction::AbstractVector,\n                                                        equations::IdealGlmMhdMultiIonEquations2D)",
+   "system_source": "IdealGlmMhdMultiIonEquations2D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy-conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system",
+    "nonconservative pair or bathymetry"
+   ],
+   "nonconservative_evidence": [
+    "Non-Conservative",
+    "non-conservative",
+    "nonconservative"
+   ],
+   "doc_line": 396,
+   "doc_source": "names this method",
+   "docstring": "    flux_nonconservative_ruedaramirez_etal(u_ll, u_rr,\n                                           orientation_or_normal_direction,\n                                           equations::IdealGlmMhdMultiIonEquations2D)\n\nEntropy-conserving non-conservative two-point \"flux\" as described in\n- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).\n\n!!! info \"Usage and Scaling of Non-Conservative Fluxes in Trixi.jl\"\n    The non-conservative fluxes derived in the reference above are written as the product\n    of local and symmetric parts and are meant to be used in the same way as the conservative\n    fluxes (i.e., flux + flux_noncons in both volume and surface integrals). In this routine,\n    the fluxes are multiplied by 2 because the non-conservative fluxes are always multiplied\n    by 0.5 whenever they are used in the Trixi code.\n\nThe term is composed of four individual non-conservative terms:\n1. The Godunov-Powell term, which arises for plasmas with non-vanishing magnetic field divergence, and\n   is evaluated as a function of the charge-averaged velocity.\n2. The Lorentz-force term, which becomes a conservative term in the limit of one ion species for vanishing\n   electron pressure gradients.\n3. The \"multi-ion\" term, which vanishes in the limit of one ion species.\n4. The GLM term, which is needed for Galilean invariance.",
+   "citation_text": "- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).",
+   "notes": [
+    "docstring is the one at line 396, which names this method in its signature line"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_multiion_2d.jl:940",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_multiion_2d.jl",
+   "line": 940,
+   "language": "julia",
+   "name": "flux_ruedaramirez_etal",
+   "signature": "@inline function flux_ruedaramirez_etal(u_ll, u_rr, orientation::Integer,\n                                        equations::IdealGlmMhdMultiIonEquations2D)",
+   "system_source": "IdealGlmMhdMultiIonEquations2D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-Stable",
+    "entropy consistent"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system",
+    "nonconservative pair or bathymetry"
+   ],
+   "nonconservative_evidence": [
+    "non-conservative"
+   ],
+   "doc_line": 925,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ruedaramirez_etal(u_ll, u_rr, orientation, equations::IdealGlmMhdMultiIonEquations2D)\n\nEntropy conserving two-point flux for the multi-ion GLM-MHD equations from\n- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).\n\nThis flux (together with the MHD non-conservative term) is consistent in the case of one ion species with the flux of:\n- Derigs et al. (2018). Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations for multi-ion\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "citation_text": "- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).\n- Derigs et al. (2018). Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations for multi-ion\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_multiion_2d.jl:1180",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_multiion_2d.jl",
+   "line": 1180,
+   "language": "julia",
+   "name": "flux_ruedaramirez_etal",
+   "signature": "@inline function flux_ruedaramirez_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                                        equations::IdealGlmMhdMultiIonEquations2D)",
+   "system_source": "IdealGlmMhdMultiIonEquations2D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-Stable",
+    "entropy consistent"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system",
+    "nonconservative pair or bathymetry"
+   ],
+   "nonconservative_evidence": [
+    "non-conservative"
+   ],
+   "doc_line": 925,
+   "doc_source": "names this method",
+   "docstring": "    flux_ruedaramirez_etal(u_ll, u_rr, orientation, equations::IdealGlmMhdMultiIonEquations2D)\n\nEntropy conserving two-point flux for the multi-ion GLM-MHD equations from\n- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).\n\nThis flux (together with the MHD non-conservative term) is consistent in the case of one ion species with the flux of:\n- Derigs et al. (2018). Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations for multi-ion\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "citation_text": "- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).\n- Derigs et al. (2018). Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations for multi-ion\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "notes": [
+    "docstring is the one at line 925, which names this method in its signature line"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_multiion_3d.jl:348",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_multiion_3d.jl",
+   "line": 348,
+   "language": "julia",
+   "name": "flux_nonconservative_ruedaramirez_etal",
+   "signature": "@inline function flux_nonconservative_ruedaramirez_etal(u_ll, u_rr,\n                                                        orientation::Integer,\n                                                        equations::IdealGlmMhdMultiIonEquations3D)",
+   "system_source": "IdealGlmMhdMultiIonEquations3D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy-conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system",
+    "nonconservative pair or bathymetry"
+   ],
+   "nonconservative_evidence": [
+    "Non-Conservative",
+    "non-conservative",
+    "nonconservative"
+   ],
+   "doc_line": 322,
+   "doc_source": "own docstring",
+   "docstring": "    flux_nonconservative_ruedaramirez_etal(u_ll, u_rr,\n                                           orientation_or_normal_direction,\n                                           equations::IdealGlmMhdMultiIonEquations3D)\n\nEntropy-conserving non-conservative two-point \"flux\" as described in\n- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).\n\n!!! info \"Usage and Scaling of Non-Conservative Fluxes in Trixi.jl\"\n    The non-conservative fluxes derived in the reference above are written as the product\n    of local and symmetric parts and are meant to be used in the same way as the conservative\n    fluxes (i.e., flux + flux_noncons in both volume and surface integrals). In this routine,\n    the fluxes are multiplied by 2 because the non-conservative fluxes are always multiplied\n    by 0.5 whenever they are used in the Trixi.jl code.\n\nThe term is composed of four individual non-conservative terms:\n1. The Godunov-Powell term, which arises for plasmas with non-vanishing magnetic field divergence, and\n   is evaluated as a function of the charge-averaged velocity.\n2. The Lorentz-force term, which becomes a conservative term in the limit of one ion species for vanishing\n   electron pressure gradients.\n3. The \"multi-ion\" term, which vanishes in the limit of one ion species.\n4. The GLM term, which is needed for Galilean invariance.",
+   "citation_text": "- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_multiion_3d.jl:533",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_multiion_3d.jl",
+   "line": 533,
+   "language": "julia",
+   "name": "flux_nonconservative_ruedaramirez_etal",
+   "signature": "@inline function flux_nonconservative_ruedaramirez_etal(u_ll, u_rr,\n                                                        normal_direction::AbstractVector,\n                                                        equations::IdealGlmMhdMultiIonEquations3D)",
+   "system_source": "IdealGlmMhdMultiIonEquations3D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy-conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system",
+    "nonconservative pair or bathymetry"
+   ],
+   "nonconservative_evidence": [
+    "Non-Conservative",
+    "non-conservative",
+    "nonconservative"
+   ],
+   "doc_line": 322,
+   "doc_source": "names this method",
+   "docstring": "    flux_nonconservative_ruedaramirez_etal(u_ll, u_rr,\n                                           orientation_or_normal_direction,\n                                           equations::IdealGlmMhdMultiIonEquations3D)\n\nEntropy-conserving non-conservative two-point \"flux\" as described in\n- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).\n\n!!! info \"Usage and Scaling of Non-Conservative Fluxes in Trixi.jl\"\n    The non-conservative fluxes derived in the reference above are written as the product\n    of local and symmetric parts and are meant to be used in the same way as the conservative\n    fluxes (i.e., flux + flux_noncons in both volume and surface integrals). In this routine,\n    the fluxes are multiplied by 2 because the non-conservative fluxes are always multiplied\n    by 0.5 whenever they are used in the Trixi.jl code.\n\nThe term is composed of four individual non-conservative terms:\n1. The Godunov-Powell term, which arises for plasmas with non-vanishing magnetic field divergence, and\n   is evaluated as a function of the charge-averaged velocity.\n2. The Lorentz-force term, which becomes a conservative term in the limit of one ion species for vanishing\n   electron pressure gradients.\n3. The \"multi-ion\" term, which vanishes in the limit of one ion species.\n4. The GLM term, which is needed for Galilean invariance.",
+   "citation_text": "- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).",
+   "notes": [
+    "docstring is the one at line 322, which names this method in its signature line"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_multiion_3d.jl:850",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_multiion_3d.jl",
+   "line": 850,
+   "language": "julia",
+   "name": "flux_ruedaramirez_etal",
+   "signature": "@inline function flux_ruedaramirez_etal(u_ll, u_rr, orientation::Integer,\n                                        equations::IdealGlmMhdMultiIonEquations3D)",
+   "system_source": "IdealGlmMhdMultiIonEquations3D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-Stable",
+    "entropy consistent"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system",
+    "nonconservative pair or bathymetry"
+   ],
+   "nonconservative_evidence": [
+    "non-conservative"
+   ],
+   "doc_line": 835,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ruedaramirez_etal(u_ll, u_rr, orientation, equations::IdealGlmMhdMultiIonEquations3D)\n\nEntropy conserving two-point flux for the multi-ion GLM-MHD equations from\n- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).\n\nThis flux (together with the MHD non-conservative term) is consistent in the case of one ion species with the flux of:\n- Derigs et al. (2018). Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations for multi-ion\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "citation_text": "- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).\n- Derigs et al. (2018). Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations for multi-ion\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/ideal_glm_mhd_multiion_3d.jl:1192",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/ideal_glm_mhd_multiion_3d.jl",
+   "line": 1192,
+   "language": "julia",
+   "name": "flux_ruedaramirez_etal",
+   "signature": "@inline function flux_ruedaramirez_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                                        equations::IdealGlmMhdMultiIonEquations3D)",
+   "system_source": "IdealGlmMhdMultiIonEquations3D",
+   "system": "mhd",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-Stable",
+    "entropy consistent"
+   ],
+   "status": "out",
+   "out_reason": "MHD / nonconservative system",
+   "out_reasons": [
+    "MHD / nonconservative system",
+    "nonconservative pair or bathymetry"
+   ],
+   "nonconservative_evidence": [
+    "non-conservative"
+   ],
+   "doc_line": 835,
+   "doc_source": "names this method",
+   "docstring": "    flux_ruedaramirez_etal(u_ll, u_rr, orientation, equations::IdealGlmMhdMultiIonEquations3D)\n\nEntropy conserving two-point flux for the multi-ion GLM-MHD equations from\n- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).\n\nThis flux (together with the MHD non-conservative term) is consistent in the case of one ion species with the flux of:\n- Derigs et al. (2018). Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations for multi-ion\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "citation_text": "- A. Rueda-Ramírez, A. Sikstel, G. Gassner, An Entropy-Stable Discontinuous Galerkin Discretization\n  of the Ideal Multi-Ion Magnetohydrodynamics System (2024). Journal of Computational Physics.\n  [arXiv: 2402.14615](https://arxiv.org/abs/2402.14615)\n  [DOI: 10.1016/j.jcp.2024.113655](https://doi.org/10.1016/j.jcp.2024.113655).\n- Derigs et al. (2018). Ideal GLM-MHD: About the entropy consistent nine-wave magnetic field\n  divergence diminishing ideal magnetohydrodynamics equations for multi-ion\n  [arXiv: 1711.06269](https://arxiv.org/abs/1711.06269)\n  [DOI: 10.1016/j.jcp.2018.03.002](https://doi.org/10.1016/j.jcp.2018.03.002)",
+   "notes": [
+    "docstring is the one at line 835, which names this method in its signature line"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:117",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/inviscid_burgers_1d.jl",
+   "line": 117,
+   "language": "julia",
+   "name": "flux_ec",
+   "signature": "@inline function flux_ec(u_ll, u_rr, orientation::Integer,\n                         equation::InviscidBurgersEquation1D)",
+   "system_source": "InviscidBurgersEquation1D",
+   "system": "burgers",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy-conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "in",
+   "out_reason": null,
+   "out_reasons": [],
+   "nonconservative_evidence": [],
+   "doc_line": 108,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ec(u_ll, u_rr, orientation_or_normal_direction,\n            equations::InviscidBurgersEquation1D)\n\nEntropy-conserving, symmetric flux for the inviscid Burgers' equation.\n```math\nF(u_L, u_R) = \\frac{u_L^2 + u_L u_R + u_R^2}{6}\n```",
+   "citation_text": null,
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:127",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/inviscid_burgers_1d.jl",
+   "line": 127,
+   "language": "julia",
+   "name": "flux_ec",
+   "signature": "@inline function flux_ec(u_ll, u_rr, normal_direction::AbstractVector,\n                         equations::InviscidBurgersEquation1D)",
+   "system_source": "InviscidBurgersEquation1D",
+   "system": "burgers",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy-conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "in",
+   "out_reason": null,
+   "out_reasons": [],
+   "nonconservative_evidence": [],
+   "doc_line": 108,
+   "doc_source": "names this method",
+   "docstring": "    flux_ec(u_ll, u_rr, orientation_or_normal_direction,\n            equations::InviscidBurgersEquation1D)\n\nEntropy-conserving, symmetric flux for the inviscid Burgers' equation.\n```math\nF(u_L, u_R) = \\frac{u_L^2 + u_L u_R + u_R^2}{6}\n```",
+   "citation_text": null,
+   "notes": [
+    "docstring is the one at line 108, which names this method in its signature line"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/numerical_fluxes.jl:601",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/numerical_fluxes.jl",
+   "line": 601,
+   "language": "julia",
+   "name": "flux_wintermeyer_etal",
+   "signature": "function flux_wintermeyer_etal end",
+   "system_source": "shallow water",
+   "system": "swe",
+   "system_from": "docstring",
+   "direction": "orientation or normal (untyped)",
+   "phrases": [
+    "energy conservative",
+    "entropy conservation"
+   ],
+   "phrase_classes": [
+    "energy",
+    "unmapped"
+   ],
+   "phrase_class": "energy->EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "system dimension not stated"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography"
+   ],
+   "doc_line": 588,
+   "doc_source": "own docstring",
+   "docstring": "    flux_wintermeyer_etal(u_ll, u_rr, orientation_or_normal_direction, equations)\n\nTotal energy conservative (mathematical entropy for shallow water equations) split form.\nWhen the bottom topography is nonzero this scheme will be well-balanced when used as a `volume_flux`.\nFor the `surface_flux` either [`flux_wintermeyer_etal`](@ref) or [`flux_fjordholm_etal`](@ref) can\nbe used to ensure well-balancedness and entropy conservation.\n\n!!! note\n    This function is defined in Trixi.jl to have a common interface for the\n    methods implemented in the subpackages [TrixiAtmo.jl](https://github.com/trixi-framework/TrixiAtmo.jl)\n    and [TrixiShallowWater.jl](https://github.com/trixi-framework/TrixiShallowWater.jl).",
+   "citation_text": null,
+   "notes": [
+    "generic function stub with no method in this repository at the recorded commit; two-point and system read from the docstring's signature line and text"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/numerical_fluxes.jl:631",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/numerical_fluxes.jl",
+   "line": 631,
+   "language": "julia",
+   "name": "flux_fjordholm_etal",
+   "signature": "function flux_fjordholm_etal end",
+   "system_source": "shallow water",
+   "system": "swe",
+   "system_from": "docstring",
+   "direction": "orientation or normal (untyped)",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy->EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "system dimension not stated"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography"
+   ],
+   "doc_line": 619,
+   "doc_source": "own docstring",
+   "docstring": "    flux_fjordholm_etal(u_ll, u_rr, orientation_or_normal_direction, equations)\n\nTotal energy conservative (mathematical entropy for shallow water equations). When the bottom topography\nis nonzero this should only be used as a surface flux otherwise the scheme will not be well-balanced.\nFor well-balancedness in the volume flux use [`flux_wintermeyer_etal`](@ref).\n\n!!! note\n    This function is defined in Trixi.jl to have a common interface for the\n    methods implemented in the subpackages [TrixiAtmo.jl](https://github.com/trixi-framework/TrixiAtmo.jl)\n    and [TrixiShallowWater.jl](https://github.com/trixi-framework/TrixiShallowWater.jl).",
+   "citation_text": null,
+   "notes": [
+    "generic function stub with no method in this repository at the recorded commit; two-point and system read from the docstring's signature line and text"
+   ]
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/passive_tracers.jl:262",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/passive_tracers.jl",
+   "line": 262,
+   "language": "julia",
+   "name": "(f::FluxTracerEquationsCentral)",
+   "signature": "@inline function (f::FluxTracerEquationsCentral)(u_ll, u_rr,\n                                                 orientation_or_normal_direction,\n                                                 tracer_equations::PassiveTracerEquations)",
+   "system_source": "PassiveTracerEquations",
+   "system": "other:PassiveTracerEquations",
+   "system_from": "signature",
+   "direction": "orientation or normal (untyped)",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 261,
+   "doc_source": "own docstring",
+   "docstring": "Entropy conserving (EC) flux for the tracer equations using EC `flow_flux` for the flow equations",
+   "citation_text": null,
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/polytropic_euler_2d.jl:195",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/polytropic_euler_2d.jl",
+   "line": 195,
+   "language": "julia",
+   "name": "flux_winters_etal",
+   "signature": "@inline function flux_winters_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                                   equations::PolytropicEulerEquations2D)",
+   "system_source": "PolytropicEulerEquations2D",
+   "system": "other:PolytropicEulerEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 179,
+   "doc_source": "own docstring",
+   "docstring": "    flux_winters_etal(u_ll, u_rr, orientation_or_normal_direction,\n                      equations::PolytropicEulerEquations2D)\n\nEntropy conserving two-point flux for isothermal or polytropic gases.\nRequires a special weighted Stolarsky mean for the evaluation of the density\ndenoted here as `stolarsky_mean`. Note, for isothermal gases where `gamma = 1`\nthis `stolarsky_mean` becomes the [`ln_mean`](@ref).\n\nFor details see Section 3.2 of the following reference\n- Andrew R. Winters, Christof Czernik, Moritz B. Schily & Gregor J. Gassner (2020)\n  Entropy stable numerical approximations for the isothermal and polytropic\n  Euler equations\n  [arXiv: 1907.03287](https://arxiv.org/abs/1907.03287)\n  [DOI: 10.1007/s10543-019-00789-w](https://doi.org/10.1007/s10543-019-00789-w)",
+   "citation_text": "- Andrew R. Winters, Christof Czernik, Moritz B. Schily & Gregor J. Gassner (2020)\n  Entropy stable numerical approximations for the isothermal and polytropic\n  Euler equations\n  [arXiv: 1907.03287](https://arxiv.org/abs/1907.03287)\n  [DOI: 10.1007/s10543-019-00789-w](https://doi.org/10.1007/s10543-019-00789-w)",
+   "notes": []
+  },
+  {
+   "key_id": "trixi-framework/Trixi.jl:src/equations/polytropic_euler_2d.jl:223",
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/polytropic_euler_2d.jl",
+   "line": 223,
+   "language": "julia",
+   "name": "flux_winters_etal",
+   "signature": "@inline function flux_winters_etal(u_ll, u_rr, orientation::Integer,\n                                   equations::PolytropicEulerEquations2D)",
+   "system_source": "PolytropicEulerEquations2D",
+   "system": "other:PolytropicEulerEquations2D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 179,
+   "doc_source": "names this method",
+   "docstring": "    flux_winters_etal(u_ll, u_rr, orientation_or_normal_direction,\n                      equations::PolytropicEulerEquations2D)\n\nEntropy conserving two-point flux for isothermal or polytropic gases.\nRequires a special weighted Stolarsky mean for the evaluation of the density\ndenoted here as `stolarsky_mean`. Note, for isothermal gases where `gamma = 1`\nthis `stolarsky_mean` becomes the [`ln_mean`](@ref).\n\nFor details see Section 3.2 of the following reference\n- Andrew R. Winters, Christof Czernik, Moritz B. Schily & Gregor J. Gassner (2020)\n  Entropy stable numerical approximations for the isothermal and polytropic\n  Euler equations\n  [arXiv: 1907.03287](https://arxiv.org/abs/1907.03287)\n  [DOI: 10.1007/s10543-019-00789-w](https://doi.org/10.1007/s10543-019-00789-w)",
+   "citation_text": "- Andrew R. Winters, Christof Czernik, Moritz B. Schily & Gregor J. Gassner (2020)\n  Entropy stable numerical approximations for the isothermal and polytropic\n  Euler equations\n  [arXiv: 1907.03287](https://arxiv.org/abs/1907.03287)\n  [DOI: 10.1007/s10543-019-00789-w](https://doi.org/10.1007/s10543-019-00789-w)",
+   "notes": [
+    "docstring is the one at line 179, which names this method in its signature line"
+   ]
+  }
+ ],
+ "attached_non_key_definitions": [
+  {
+   "repo": "flexi-framework/flexi",
+   "path": "src/equations/navierstokes/riemann.f90",
+   "line": 1261,
+   "name": "Riemann_CH",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only KEP, unmapped)",
+   "phrases": [
+    "kinetic energy preserving",
+    "entropy consistent"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/callbacks_stage/admissible_projection.jl",
+   "line": 10,
+   "name": "project_to_admissible_set",
+   "why_not_key": "not a two-point flux method; no EC/ES/energy phrase (only positivity)",
+   "phrases": [
+    "positivity-preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/callbacks_stage/entropy_bounded_limiter.jl",
+   "line": 42,
+   "name": "EntropyBoundedLimiter",
+   "why_not_key": "not a two-point flux method; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy stability",
+    "entropy stability"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/callbacks_stage/positivity_liu_zhang.jl",
+   "line": 50,
+   "name": "PositivityPreservingLimiterLiuZhang",
+   "why_not_key": "not a two-point flux method; no EC/ES/energy phrase (only positivity)",
+   "phrases": [
+    "Positivity-preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/callbacks_stage/positivity_zhang_shu.jl",
+   "line": 25,
+   "name": "PositivityPreservingLimiterZhangShu",
+   "why_not_key": "not a two-point flux method; no EC/ES/energy phrase (only positivity)",
+   "phrases": [
+    "positivity-preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_1d.jl",
+   "line": 251,
+   "name": "boundary_condition_slip_wall",
+   "why_not_key": "not a two-point flux method; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy stability"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_1d.jl",
+   "line": 316,
+   "name": "flux_shima_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only KEP)",
+   "phrases": [
+    "kinetic energy preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_1d.jl",
+   "line": 347,
+   "name": "flux_kennedy_gruber",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only KEP)",
+   "phrases": [
+    "Kinetic energy preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_2d.jl",
+   "line": 330,
+   "name": "boundary_condition_slip_wall",
+   "why_not_key": "not a two-point flux method; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy stability"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_2d.jl",
+   "line": 474,
+   "name": "flux_shima_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only KEP)",
+   "phrases": [
+    "kinetic energy preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_2d.jl",
+   "line": 542,
+   "name": "flux_kennedy_gruber",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only KEP)",
+   "phrases": [
+    "Kinetic energy preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_3d.jl",
+   "line": 322,
+   "name": "boundary_condition_slip_wall",
+   "why_not_key": "not a two-point flux method; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy stability"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_3d.jl",
+   "line": 488,
+   "name": "flux_shima_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only KEP)",
+   "phrases": [
+    "kinetic energy preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_euler_3d.jl",
+   "line": 570,
+   "name": "flux_kennedy_gruber",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only KEP)",
+   "phrases": [
+    "Kinetic energy preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_navier_stokes.jl",
+   "line": 126,
+   "name": "GradientVariablesEntropy",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_navier_stokes_1d.jl",
+   "line": 91,
+   "name": "CompressibleNavierStokesDiffusion1D",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_navier_stokes_1d.jl",
+   "line": 187,
+   "name": "flux",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "Entropy Stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_navier_stokes_1d.jl",
+   "line": 349,
+   "name": "convert_derivative_to_primitive",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_navier_stokes_1d.jl",
+   "line": 478,
+   "name": "(boundary_condition::BoundaryConditionNavierStokesWall{<:NoSlip, <:Adiabatic})",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "Entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_navier_stokes_2d.jl",
+   "line": 91,
+   "name": "CompressibleNavierStokesDiffusion2D",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_navier_stokes_2d.jl",
+   "line": 187,
+   "name": "flux",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "Entropy Stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_navier_stokes_2d.jl",
+   "line": 368,
+   "name": "convert_derivative_to_primitive",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_navier_stokes_2d.jl",
+   "line": 547,
+   "name": "(boundary_condition::BoundaryConditionNavierStokesWall{<:NoSlip, <:Adiabatic})",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "Entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_navier_stokes_3d.jl",
+   "line": 91,
+   "name": "CompressibleNavierStokesDiffusion3D",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_navier_stokes_3d.jl",
+   "line": 187,
+   "name": "flux",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "Entropy Stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_navier_stokes_3d.jl",
+   "line": 394,
+   "name": "convert_derivative_to_primitive",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/compressible_navier_stokes_3d.jl",
+   "line": 584,
+   "name": "(boundary_condition::BoundaryConditionNavierStokesWall{<:NoSlip, <:Adiabatic})",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "Entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/nonideal_compressible_euler_1d.jl",
+   "line": 126,
+   "name": "flux_terashima_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only PEP)",
+   "phrases": [
+    "pressure equilibrium preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/nonideal_compressible_euler_1d.jl",
+   "line": 180,
+   "name": "flux_central_terashima_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only PEP)",
+   "phrases": [
+    "pressure equilibrium preserving",
+    "pressure-equilibrium-preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/numerical_fluxes.jl",
+   "line": 388,
+   "name": "DissipationLaxFriedrichsEntropyVariables",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy stable",
+    "entropy-conservative",
+    "entropy-stable",
+    "entropy-conservative",
+    "entropy-stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/numerical_fluxes.jl",
+   "line": 417,
+   "name": "DissipationMatrixWintersEtal",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy-stable",
+    "entropy-conservative",
+    "entropy-stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/numerical_fluxes.jl",
+   "line": 617,
+   "name": "flux_nonconservative_wintermeyer_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy conservation"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/numerical_fluxes.jl",
+   "line": 647,
+   "name": "flux_nonconservative_fjordholm_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy conservation"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/passive_tracers.jl",
+   "line": 257,
+   "name": "FluxTracerEquationsCentral",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy conservative",
+    "entropy conservative",
+    "entropy-conservative",
+    "entropy-stable",
+    "entropy-stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/passive_tracers.jl",
+   "line": 306,
+   "name": "FluxTracerEquationsUpwind",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy stable",
+    "entropy stable",
+    "entropy-stable",
+    "entropy-conservative",
+    "entropy-conservative"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/equations/visco_resistive_mhd_2d.jl",
+   "line": 127,
+   "name": "flux",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "Entropy Stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/solvers/dg.jl",
+   "line": 587,
+   "name": "VolumeIntegralShockCapturingHGType",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy-conservative"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/solvers/dg.jl",
+   "line": 685,
+   "name": "VolumeIntegralAdaptive",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy-conservative"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/solvers/dgmulti/dg_parabolic.jl",
+   "line": 2,
+   "name": "create_cache_parabolic",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/solvers/dgmulti/flux_differencing.jl",
+   "line": 41,
+   "name": "get_normal_direction",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy-stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/solvers/dgmulti/flux_differencing.jl",
+   "line": 516,
+   "name": "rhs_hyperbolic!",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy conservative"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/solvers/dgmulti/flux_differencing.jl",
+   "line": 565,
+   "name": "rhs_hyperbolic!",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy conservative"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/solvers/dgmulti/shock_capturing.jl",
+   "line": 423,
+   "name": "get_low_order_geometric_matrix",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy-stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/solvers/dgsem/indicators.jl",
+   "line": 377,
+   "name": "IndicatorEntropyChange",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy-conservative"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/solvers/dgsem/indicators.jl",
+   "line": 433,
+   "name": "IndicatorEntropyCorrection",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy-conservative",
+    "entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/solvers/dgsem/indicators.jl",
+   "line": 496,
+   "name": "IndicatorEntropyCorrectionShockCapturingCombined",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/solvers/dgsem/special_volume_integrals.jl",
+   "line": 86,
+   "name": "VolumeIntegralEntropyCorrection",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy stable"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/time_integration/relaxation_methods/methods_subdiagonal.jl",
+   "line": 56,
+   "name": "SubDiagonalRelaxationAlgorithm",
+   "why_not_key": "not a two-point flux method; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy conservation"
+   ]
+  },
+  {
+   "repo": "trixi-framework/Trixi.jl",
+   "path": "src/time_integration/relaxation_methods/methods_vanderHouwen.jl",
+   "line": 58,
+   "name": "vanderHouwenRelaxationAlgorithm",
+   "why_not_key": "not a two-point flux method; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy-conservation"
+   ]
+  }
+ ]
+}
