@@ -32,6 +32,32 @@ translation from a theory file to the Lean expression. Both are listed on every 
 Interval certificates assume non-negative quantities under `*`, `/` and powers; theories that use `sin`, `exp`
 or non-integer powers are checked by the trajectory tool only.
 
+### The energy joint condition: analysed, not built (2026-12-10)
+
+A stronger orbit check was considered: with V' = f, energy at the two turning points (r' = 0) gives
+ℓ²/(2x²) + V(x) = ℓ²/(2y²) + V(y), so ℓ² = 2(V(y) − V(x)) / (1/x² − 1/y²), and a theory would be refuted if no x
+in the perihelion box and y in the aphelion box satisfy both this and h(x) ≤ ℓ² ≤ h(y), h(r) = r³ f(r). We built
+it only if it refutes something that neither `EccentricExcluded` nor the constant-h route refutes. It does not:
+
+- For x < y, put U(r) = ℓ²/(2r²) + V(r) with the ℓ² above, so U(x) = U(y). Rolle's theorem gives r* in (x, y)
+  with U'(r*) = (h(r*) − ℓ²)/r*³ = 0, so ℓ² = h(r*). If h is non-decreasing on [a₁, b₂], then h(x) ≤ ℓ² ≤ h(y):
+  the condition holds and refutes nothing. If h is non-increasing there, either h(b₁) > h(a₂), and then
+  `EccentricExcluded` already refutes (h(y) ≤ h(a₂) < h(b₁) ≤ h(x) for every x, y in the boxes), or h is constant
+  on [b₁, a₂], and x = b₁, y = a₂ satisfy the condition. So it can only add something when h is not monotone
+  between the boxes.
+- Power laws f = K rⁿ, K > 0, any real n: h = K r^(n+3) is monotone on r > 0 (V = K r^(n+1)/(n+1), or K ln r at
+  n = −1). n < −3 is refuted by `EccentricExcluded`, n = −3 by the constant-h route, n > −3 by neither, and not
+  by the joint condition either (the Rolle argument above).
+- The theories with a central force: newton-gravity (h = GM r) and power-law-2.1 (h ∝ r^0.9) have increasing h,
+  inverse-fourth-force (h = K/r) is refuted by `EccentricExcluded`, inverse-cube-force (h = K) by the constant-h
+  route. A numeric check at the box midpoints of all 9 orbit files (`tools/orbit_energy_gate.py`: mpmath,
+  60 digits, V checked against f) agrees: the condition holds for newton-gravity, power-law-2.1 and inverse-cube-force (ℓ² = K = h there) on
+  every file, and fails for inverse-fourth-force on every file.
+
+The list of theories it would add is empty, so the condition was not built: a refutation that refutes nothing new
+adds code to trust and no strength. It would matter for a force law whose h has a bump between the two boxes;
+there is none in theories/, and we did not add one to make the case.
+
 ## Outcomes
 
 `REFUTED` (proven, under the listed assumptions), `EXCLUDED` (statistical), `NOT_REFUTED`, `UNKNOWN`,
