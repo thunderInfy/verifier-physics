@@ -204,15 +204,16 @@ This is what would decide SSP433 at L2. We have not run it as a rung. (u) fixes 
 step ((u)(2), (u)(5)), and adding a method after seeing the result would not be preregistered. So the exploratory
 computation is evidence about the method, not a verdict on the claim.
 
-Exact linear solve: future work, not a test. The method: when the kept system, with the fixed variables at their
-printed values, is affine in the free variables, solve it exactly and test the root for membership in the closed box.
-Krawczyk cannot certify a root on the box boundary; this can. We propose the method but have no test of it: its only
-candidate in our population (SSP433, two printings) was seen before the method was written, so the exploratory result
-above is evidence that it works on that case, nothing more. By a structural count (no residual evaluated), of the 89
-IMEX keys, 83 are not laddered and none of them has a free variable left (20 have no variables after the tie rule, 33
-an exact reading only, 30 no committed table); among the 6 laddered keys only SSP433 (#41, #77) has an affine kept
-system (DBM453 has degree-2 and degree-3 terms; ARS343 has no free set). A preregistered addendum would have an empty
-test set, so we did not register one; a test needs a new population of printed tables.
+Exact linear solve: future work, not a test. The method: when the kept system, with the fixed variables at their printed
+values, is affine in the free variables, solve it exactly and test the root for membership in the closed box. The
+strict-inclusion Krawczyk test fixed in (u) cannot certify a root on the box boundary; this can. (A non-strict variant,
+K(X) ⊆ X, would give existence of a root in the closed box but not uniqueness.) We propose the method but have no test
+of it: its only candidate in our population (SSP433, two printings) was seen before the method was written, so the
+exploratory result above is evidence that it works on that case, nothing more. By a structural count (no residual
+evaluated), of the 89 IMEX keys, 83 are not laddered and none of them has a free variable left (20 have no variables
+after the tie rule, 33 an exact reading only, 30 no committed table); among the 6 laddered keys only SSP433 (#41, #77)
+has an affine kept system (DBM453 has degree-2 and degree-3 terms; ARS343 has no free set). A preregistered addendum
+would have an empty test set, so we did not register one; a test needs a new population of printed tables.
 
 ## 7. Disclosures
 
