@@ -12,7 +12,7 @@ from fractions import Fraction as Fr
 import numpy as np
 import pytest
 
-from physverify import irk, irk_imex, irk_recheck
+from physverify import irk, irk_imex, irk_recheck, recheck_algebra
 from physverify import rk_box as R
 from physverify import rk_round2 as K
 
@@ -147,7 +147,7 @@ def test_routh_hurwitz_hand_made():
     def ok(*cs):
         Q = qp(*cs)
         r = irk.routh(QQ, Q)[0]
-        assert r == irk_recheck._hurwitz_ok(QQ, Q)
+        assert r == irk_recheck._hurwitz_ok(recheck_algebra.QQ, Q)
         return r
 
     assert ok(1)                                                    # no roots
@@ -318,7 +318,16 @@ def test_cancelled_factor_reported_not_graded():
 def test_undecided_condition_is_unknown_never_a_pass(monkeypatch):
     def refuse(*_):
         raise irk.Refused("LIMIT", "test: not decided")
+
+    def refuse_ra(*_):
+        raise recheck_algebra.Undecided("LIMIT", "test: not decided")
+    # irk.py alone undecided on the axis: the re-check decides it (FAIL) on its own code, so the certificate's
+    # UNKNOWN does not match and the verdict fails safe to UNKNOWN
     monkeypatch.setattr(irk, "nonneg_halfline", refuse)
+    w = irk.l_stable(*ROT)
+    assert w["verdict"] == "UNKNOWN" and w["code"] == "RECHECK_FAILED"
+    # both undecided (the re-check's own test too): the naming rule on an UNKNOWN axis
+    monkeypatch.setattr(recheck_algebra, "nonneg_halfline", refuse_ra)
     v = irk.l_stable(*ROT)                    # pole decided FAIL, axis UNKNOWN: still REFUTED, named pole
     assert v["verdict"] == "REFUTED" and v["code"] == "POLE" and v["certificate"]["undecided_before"] == []
     assert v["certificate"]["conditions"]["axis"] == {"status": "UNKNOWN", "code": "LIMIT",
@@ -356,12 +365,13 @@ def test_bareiss_matches_evaluation():
     F = irk.make_field(S2["m"], S2["interval"])
     A, b, _ = TOYS["sqrt2"]
     AA, bb = irk._table(F, A, b)
-    assert irk._pq(F, AA, bb) == irk_recheck._pq(F, AA, bb)
+    K = recheck_algebra.field(S2["m"], S2["interval"])        # the re-check's own field: same coordinates
+    assert irk._pq(F, AA, bb) == irk_recheck._pq(K, AA, bb)
     AA, bb = irk._table(irk.QQ, *TOYS["three"][:2])
-    assert irk._pq(irk.QQ, AA, bb) == irk_recheck._pq(irk.QQ, AA, bb)
+    assert irk._pq(irk.QQ, AA, bb) == irk_recheck._pq(recheck_algebra.QQ, AA, bb)
     # a zero pivot forces a row swap
     AA, bb = irk._table(irk.QQ, [["0", "1"], ["1", "0"]], ["1/2", "1/2"])
-    assert irk._pq(irk.QQ, AA, bb) == irk_recheck._pq(irk.QQ, AA, bb)
+    assert irk._pq(irk.QQ, AA, bb) == irk_recheck._pq(recheck_algebra.QQ, AA, bb)
 
 
 # ---------------------------------------------------------------- IMEX
