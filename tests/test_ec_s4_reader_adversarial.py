@@ -327,7 +327,8 @@ CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, inv(ga
     ("v_int_dispatch", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(1 + 1)")
                                     + "\nscale(k::Integer) = 3\nscale(k::Real) = 6\n"), NOT_V, None),
     ("r_int_dispatch", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(2 * 1)")
-                                    + "\nscale(k::Integer) = 6\nscale(k::Real) = 3\n"), {V}, None),
+                                    + "\nscale(k::Integer) = 6\nscale(k::Real) = 3\n"), {U}, "type-specialised dispatch"),
+    # changed 2026-12-10 by ADDENDUM_READER_2 R2: scale has two 1-arg methods differing on a numeric type (Integer vs Real)
     # 2^64 is 0 in Int64 arithmetic: this flux is EC in Julia; it was REFUTED
     ("r_int64_overflow", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / (6 + 2^64)")), {U},
      "unparsed: Int64 overflow"),
@@ -368,9 +369,11 @@ CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, inv(ga
     ("v_where_bound_dispatch", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(1 + 1)")
      + "\nscale(k::T) where {T <: Integer} = 3\nscale(k::Real) = 6\n"), NOT_V, None),
     ("v_where_bound_dispatch_float", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(2.0)")
-     + "\nscale(k::T) where T <: AbstractFloat = 3\nscale(k::Real) = 6\n"), {R}, None),
+     + "\nscale(k::T) where T <: AbstractFloat = 3\nscale(k::Real) = 6\n"), {U}, "type-specialised dispatch"),
+    # changed 2026-12-10 by ADDENDUM_READER_2 R2: two 1-arg scale methods, T judged by its bound AbstractFloat vs Real
     ("r_where_bound_excludes", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(2.0)")
-     + "\nscale(k::T) where {T <: Integer} = 3\nscale(k::Real) = 6\n"), {V}, None),
+     + "\nscale(k::T) where {T <: Integer} = 3\nscale(k::Real) = 6\n"), {U}, "type-specialised dispatch"),
+    # changed 2026-12-10 by ADDENDUM_READER_2 R2: two 1-arg scale methods, T judged by its bound Integer vs Real
     ("r_where_bound_orientation", "burgers", b(sub(BURGERS, "orientation::Integer", "orientation::T")
                                                .replace("equations::InviscidBurgersEquation1D)",
                                                         "equations::InviscidBurgersEquation1D) where {T <: Integer}")),
@@ -378,9 +381,11 @@ CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, inv(ga
 
     # ---- exact identities the formal check does not see: no witness may be certified
     ("r_ln4_minus_2ln2", "burgers", b(sub(BURGERS, B_EXPR,
-     "(u_L^2 + u_L * u_R + u_R^2) / 6 * (log(4) - 2 * log(2) + 1)")), {U}, "non-identity, no witness"),
+     "(u_L^2 + u_L * u_R + u_R^2) / 6 * (log(4) - 2 * log(2) + 1)")), {U}, "float constant: log of a constant"),
+    # changed 2026-12-10 by ADDENDUM_READER_2 R1: log(4) of a literal is a rounded Float64 in Julia (table row 6, c != 1: refuse)
     ("r_sqrt8_minus_2sqrt2", "burgers", b(sub(BURGERS, B_EXPR,
-     "(u_L^2 + u_L * u_R + u_R^2) / 6 * (sqrt(8) - 2 * sqrt(2) + 1)")), {U}, "non-identity, no witness"),
+     "(u_L^2 + u_L * u_R + u_R^2) / 6 * (sqrt(8) - 2 * sqrt(2) + 1)")), {U}, "float constant: sqrt of a constant"),
+    # changed 2026-12-10 by ADDENDUM_READER_2 R1: sqrt(8) is irrational, a rounded Float64 in Julia (table row 5: refuse)
     ("r_log_identities", "euler1d", e1(sub(RANOCHA_1D, "return SVector(f1, f2, f3)",
      "f1 = f1 + (log(equations.gamma * rho_ll^2) - log(equations.gamma) - 2 * log(rho_ll)) * rho_rr\n"
      "    return SVector(f1, f2, f3)")), {V}, None),
