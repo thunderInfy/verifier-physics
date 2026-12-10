@@ -85,6 +85,38 @@ Entropy conserving and kinetic energy preserving two-point flux (toy, from the p
     return SVector(f1, f2, f3)
 end
 
+# Ismail-Roe type flux in the parameter vector z = sqrt(rho / p) (1, v1, p) (toy, from the published formula);
+# exercises the root atoms of N1
+@inline function flux_ismail_roe(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)
+    rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)
+    rho_rr, v1_rr, p_rr = cons2prim(u_rr, equations)
+    gamma = equations.gamma
+
+    z1_ll = sqrt(rho_ll / p_ll)
+    z1_rr = sqrt(rho_rr / p_rr)
+    z2_ll = z1_ll * v1_ll
+    z2_rr = z1_rr * v1_rr
+    z3_ll = sqrt(rho_ll * p_ll)
+    z3_rr = sqrt(rho_rr * p_rr)
+
+    z1_avg = 0.5 * (z1_ll + z1_rr)
+    z2_avg = 0.5 * (z2_ll + z2_rr)
+    z3_avg = 0.5 * (z3_ll + z3_rr)
+    z1_mean = ln_mean(z1_ll, z1_rr)
+    z3_mean = ln_mean(z3_ll, z3_rr)
+
+    rho_hat = z1_avg * z3_mean
+    v1_hat = z2_avg / z1_avg
+    p1_hat = z3_avg / z1_avg
+    p2_hat = (gamma + 1) / (2 * gamma) * z3_mean / z1_mean + (gamma - 1) / (2 * gamma) * z3_avg / z1_avg
+    h_hat = gamma * p2_hat / (rho_hat * (gamma - 1)) + 0.5 * v1_hat^2
+
+    f1 = rho_hat * v1_hat
+    f2 = rho_hat * v1_hat^2 + p1_hat
+    f3 = rho_hat * v1_hat * h_hat
+    return SVector(f1, f2, f3)
+end
+
 # DELIBERATELY WRONG: Chandrashekar's flux with the arithmetic mean pressure instead of 0.5 rho_avg / beta_avg
 @inline function flux_wrong_pressure(u_ll, u_rr, orientation::Integer,
                                      equations::CompressibleEulerEquations1D)

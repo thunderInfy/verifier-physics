@@ -657,9 +657,13 @@ class Trace:
 
 @dataclass
 class Sc:
+    """A scalar: exact value, trace node, and the syntactic-positivity flag (READER_RULES D3): True when built from
+    positive pieces by + * / and integer powers, or when the normal form is syntactically positive. `kids` keeps the
+    operands of + * / so the flag can be derived lazily."""
     rf: RF
     node: int
-    pos: bool = False
+    pos: bool | None = False
+    kids: tuple = ()
 
 
 @dataclass
@@ -708,7 +712,7 @@ class Alg:
         return self.add(self.atom("G"), self.const(1))
 
     def add(self, x, y):
-        return Sc(x.rf + y.rf, self.t.add("add", x.node, y.node), x.pos and y.pos)
+        return Sc(x.rf + y.rf, self.t.add("add", x.node, y.node), None, (x, y))
 
     def sub(self, x, y):
         return Sc(x.rf - y.rf, self.t.add("sub", x.node, y.node), False)
@@ -717,10 +721,19 @@ class Alg:
         return Sc(-x.rf, self.t.add("neg", x.node), False)
 
     def mul(self, x, y):
-        return Sc(x.rf * y.rf, self.t.add("mul", x.node, y.node), x.pos and y.pos)
+        return Sc(x.rf * y.rf, self.t.add("mul", x.node, y.node), None, (x, y))
 
     def positive(self, x: Sc) -> bool:
-        return x.pos or nf_positive(x.rf)
+        if x.pos is None:
+            x.pos = bool(x.kids) and all(self.positive(k) for k in x.kids)
+            x.kids = ()
+            if not x.pos:
+                x.pos = nf_positive(x.rf) or 0
+        elif x.pos is False:
+            x.pos = nf_positive(x.rf)
+            if not x.pos:
+                x.pos = 0          # computed: not positive (falsy, not False, so it is not recomputed)
+        return bool(x.pos)
 
     def div(self, x, y, loc):
         p = self.positive(y)
@@ -728,7 +741,7 @@ class Alg:
             self.sink("denominator sign", "denominator not syntactically positive", loc)
         if y.rf.is_zero():
             raise Stop("division by zero")
-        return Sc(x.rf / y.rf, self.t.add("div", x.node, y.node), x.pos and p)
+        return Sc(x.rf / y.rf, self.t.add("div", x.node, y.node), None, (x,) if p else ())
 
     def pow(self, x, k, loc):
         if k < 0:
@@ -736,7 +749,7 @@ class Alg:
                 self.sink("denominator sign", "negative power of a base not syntactically positive", loc)
             if x.rf.is_zero():
                 raise Stop("division by zero")
-        return Sc(x.rf ** k, self.t.add("pow", x.node, k), x.pos)
+        return Sc(x.rf ** k, self.t.add("pow", x.node, k), None, (x,))
 
     def opaque_value(self, why):
         self.opaque += 1
