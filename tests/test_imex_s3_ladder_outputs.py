@@ -1,0 +1,70 @@
+"""The committed IMEX stage 3 ladder outputs match a rerun: benchmark/imex_s3/out/LADDER_PLAN.json/.md (exact; the plan
+holds no float) and LADDER_run1.json/.md (timing fields removed; floats, if any, compared with same_up_to_float_noise,
+never exactly). The full ladder rerun takes about 35 s on the 2-CPU VM, so it runs here in full. Every L2/L3
+certificate is also re-checked by the independent ladder_recheck."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "benchmark" / "imex_s3"))
+sys.path.insert(0, str(ROOT / "benchmark" / "imex_s3" / "exploratory"))
+
+import ladder  # noqa: E402
+import ladder_plan  # noqa: E402
+import ladder_recheck  # noqa: E402
+from dbm453_identities import same_up_to_float_noise  # noqa: E402
+
+PLAN = json.loads(ladder_plan.PLAN_JSON.read_text(encoding="utf-8"))
+RUN = json.loads(ladder.RUN_JSON.read_text(encoding="utf-8"))
+
+
+def test_plan_matches_a_rerun_exactly():
+    assert ladder_plan.build() == PLAN
+    assert ladder_plan.PLAN_MD.read_text(encoding="utf-8") == ladder_plan.render(PLAN)
+
+
+def test_plan_dbm453_m_prime_is_10_and_no_stop():
+    assert PLAN["stop"] == []
+    for k in PLAN["keys"]:
+        if k["scheme"] == "DBM453":
+            assert k["u2"]["m_prime"] == 10 and k["L3"]["m_prime"] == 5
+            assert len(k["L3"]["free"]) == 5 and len(k["L3"]["fixed"]) == 12
+
+
+def test_plan_has_no_float():
+    def walk(v):
+        assert not isinstance(v, float)
+        if isinstance(v, dict):
+            for w in v.values():
+                walk(w)
+        elif isinstance(v, list):
+            for w in v:
+                walk(w)
+    walk(PLAN)
+
+
+def test_every_krawczyk_certificate_rechecks():
+    n = 0
+    for k in RUN["keys"]:
+        for r in ("L2", "L3"):
+            c = k["rungs"][r].get("certificate")
+            if c:
+                n += 1
+                assert ladder_recheck.recheck(c) == (True, ""), (k["key"], r)
+                assert k["rungs"][r]["cert_sha256"] == ladder.cert_sha(c)
+            if k["rungs"][r]["verdict"].endswith("VERIFIED"):
+                assert k["rungs"][r]["recheck"]["ok"]
+    assert n >= 1
+
+
+def test_run_md_renders_from_the_committed_json():
+    assert ladder.RUN_MD.read_text(encoding="utf-8") == ladder.render(RUN)
+
+
+def test_run_matches_a_rerun():
+    new = ladder.build()
+    for part in ("keys", "duplicates", "grades", "not_graded"):
+        same_up_to_float_noise(ladder.clean(RUN[part]), ladder.clean(new[part]), f"$.{part}")
