@@ -121,7 +121,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", required=True, help="the first run's working directory")
     ap.add_argument("--scratch", default=str(Path(tempfile.gettempdir()) / "ec-s4-attribution"))
-    ap.add_argument("--json", default=str(HERE / "ATTRIBUTION.json"))
+    ap.add_argument("--json", default=str(HERE / "ATTRIBUTION.jsonl"))
     ap.add_argument("--markdown", default=str(HERE / "ATTRIBUTION.md"))
     ap.add_argument("--from-json", action="store_true", help="only rewrite the markdown from --json")
     a = ap.parse_args()
