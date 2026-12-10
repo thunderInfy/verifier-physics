@@ -439,6 +439,13 @@ def _skip_nl(toks, j):
     return j
 
 
+def _skip_newlines(toks, j):
+    """Past newline tokens only (not `;`): the next token of an expression continued after a trailing operator."""
+    while toks[j].kind == "nl":
+        j += 1
+    return j
+
+
 def _close(toks, j):
     """toks[j] is an opening bracket: index just past its match."""
     pairs = {"(": ")", "[": "]", "{": "}"}
@@ -903,8 +910,12 @@ def index_file(path: str, src: str) -> FileIndex:
                 k = _close(toks, k)
             sup = None
             if toks[k].kind == "op" and toks[k].text == "<:":
-                sup = _type_name(toks[k + 1].text)
-                k += 2
+                # A3'-5b: a line that ends in `<:` continues on the next one (Julia reads on after a trailing binary
+                # operator), so the supertype may stand on the next line; it was read as the newline token and the
+                # supertype's own tokens as an unread struct-body line
+                k = _skip_newlines(toks, k + 1)
+                sup = _type_name(toks[k].text)
+                k += 1
                 if toks[k].kind == "op" and toks[k].text == "{":
                     k = _close(toks, k)
             fields, unread = [], []
@@ -943,7 +954,7 @@ def index_file(path: str, src: str) -> FileIndex:
             if toks[k].kind == "op" and toks[k].text == "{":
                 k = _close(toks, k)
             if toks[k].kind == "op" and toks[k].text == "<:":
-                sup = _type_name(toks[k + 1].text)
+                sup = _type_name(toks[_skip_newlines(toks, k + 1)].text)       # A3'-5b, as for struct
             fx.abstract[name] = sup
             return
         if t.kind == "id" and t.text == "include" and toks[j + 1].text == "(" and toks[j + 2].kind == "str":

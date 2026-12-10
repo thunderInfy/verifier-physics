@@ -95,7 +95,8 @@ S_FILE_MACROS = {"muladd", "fastmath"}
 ANNOT_MACROS = {"inline", "inbounds", "propagate_inbounds", "noinline", "boundscheck"}
 REGISTERED_HELPERS = {"ln_mean", "inv_ln_mean"}
 NONSMOOTH = {"exp", "abs", "min", "max", "sign"}
-BUILTINS = {"sqrt", "log", "inv", "muladd", "fma", "zero", "one", "oftype", "SVector", "tuple", "ifelse"}
+BUILTINS = {"sqrt", "log", "inv", "muladd", "fma", "zero", "one", "oftype", "SVector", "tuple", "ifelse",
+            "promote"}       # promote: A3'-5b (a Trixi-style inner constructor promotes gamma and inv(gamma - 1))
 # operators the evaluator gives their arithmetic meaning (Evaluator.arith, .power, .negate, .ev for `^` and `//`),
 # the unary operators it reads, and the comparisons it reads in orientation conditions (Evaluator.truth)
 ARITH_OPS = ("+", "-", "*", "/", "^", "//")
@@ -1661,6 +1662,19 @@ class Evaluator:
             return A.const(0 if name == "zero" else 1) if isinstance(v, Sc) else self.num(v, name, loc)
         if name == "oftype" and len(vals) == 2:
             return vals[1]
+        if name == "promote" and vals:
+            # A3'-5b: promote(x1, ..., xn) of scalars is the tuple of the values converted to one number type. All
+            # Int: unchanged Ints. Otherwise every value as a Float64 scalar: an Int converts exactly, except beyond
+            # 2^53, which R1 row 16 records and tags (r1_big_int). Anything else (a vector, the equations): not read.
+            if not all(isinstance(v, (Sc, IntV)) for v in vals):
+                self.sink("unparsed", "promote of a non-scalar", loc)
+                raise Stop("non-scalar argument")
+            if all(isinstance(v, IntV) for v in vals):
+                return Vec(list(vals))
+            for v in vals:
+                if isinstance(v, IntV):
+                    self.r1_big_int(v, A.const(0), env, nd)
+            return Vec([self.scalar(v) for v in vals])
         types = [self.value_type(v) for v in vals]
         fd, n = resolve(self.src, name, types)
         if fd is None:
