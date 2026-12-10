@@ -8,6 +8,7 @@
    that throws in Julia is a Julia error.
 """
 import json
+import shutil
 import subprocess
 import sys
 from fractions import Fraction
@@ -25,7 +26,7 @@ import diff_run as R  # noqa: E402
 import r2_seeds as S  # noqa: E402
 from r2_printer import print_case  # noqa: E402
 
-HAVE_JULIA = R.JULIA.exists()
+HAVE_JULIA = shutil.which(R.JULIA) is not None      # JULIA_BIN, or `julia` on PATH
 
 
 # ------------------------------------------------------------------------------------------------ pure
@@ -134,7 +135,7 @@ needs_julia = pytest.mark.skipif(not HAVE_JULIA, reason="Julia binary absent (CI
 
 def _run(tmp_path, recs, batch="T"):
     R.write_jobs(batch, recs, tmp_path / "jobs.txt")
-    subprocess.run([str(R.JULIA), "--startup-file=no", "--history-file=no", str(R.JULIA_SCRIPT),
+    subprocess.run([R.JULIA, "--startup-file=no", "--history-file=no", str(R.JULIA_SCRIPT),
                     str(tmp_path / "jobs.txt"), str(tmp_path / "out.txt")], check=True, capture_output=True,
                    timeout=600)
     jl = R.parse_julia(tmp_path / "out.txt")

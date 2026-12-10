@@ -3,6 +3,10 @@ round-2 toy against what Julia computes from the toy's text.
 
     uv run python benchmark/ec_s4/differential/diff_run.py all --batch A --work DIR [--limit N]
     uv run python benchmark/ec_s4/differential/diff_run.py counts --markdown benchmark/ec_s4/differential/COUNTS.md
+    uv run python benchmark/ec_s4/differential/diff_run.py crosscheck --batch A --work DIR --r2-out R2_A.jsonl
+
+Environment: JULIA_BIN (the Julia binary, default `julia` on PATH), EC_DIFF_WORK (the default --work; otherwise a
+directory under the system temp dir).
 
 Phases of `all` (each resumable; state in --work):
   prepare  regenerate the batch exactly as r2_run.py does, check its size against COUNTS.md, run the reader on every
@@ -11,6 +15,9 @@ Phases of `all` (each resumable; state in --work):
   julia    run diff_julia.jl on the jobs, MAX_TOYS per process, until every toy is done (julia_<B>.txt);
   compare  evaluate the readings at the points (mpmath 300 digits / exact), apply D5 / D6 / D7, write the per-toy
            JSONL (out/<B>.jsonl).
+`crosscheck` (refreeze rerun, ADDENDUM_READER_2.md B1): D2's verdict check made per toy against the A+B+C mutation
+rerun of the same reader (r2_run.py --out JSONL: id, reader verdict and reason per case) instead of the round-2
+COUNTS.md lines; writes freeze_check_<B>.json.
 Imports the reader and the round-2 generator; modifies neither.
 """
 from __future__ import annotations
@@ -18,9 +25,11 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from fractions import Fraction
 from pathlib import Path
@@ -37,7 +46,8 @@ sys.path.insert(0, str(READER))
 
 import diff_core as D  # noqa: E402
 
-JULIA = Path("/home/quetictech/office-persist/julia/bin/julia")
+JULIA = os.environ.get("JULIA_BIN", "julia")
+DEFAULT_WORK = os.environ.get("EC_DIFF_WORK", str(Path(tempfile.gettempdir()) / "ec-s4-differential"))
 JULIA_SCRIPT = HERE / "diff_julia.jl"
 EXPECTED = {"A": 3326, "B": 1975, "C": 1703}
 MAX_TOYS = 300
@@ -221,7 +231,26 @@ def check_freeze_lines(batch, cases, recs):
     return lines, missing
 
 
-def prepare(batch, work: Path, limit=None, stride=1):
+def crosscheck(batch, work: Path, r2_out: Path):
+    """The reader verdict and reason of every toy against the mutation rerun's record of the same case id."""
+    recs = load_jsonl(work / f"reader_{batch}.jsonl")
+    r2 = {c["id"]: c for c in load_jsonl(r2_out)}
+    missing = []
+    for r in recs:
+        c = r2.get(r["id"])
+        got = None if c is None else [c["reader"]["verdict"], c["reader"]["reason"]]
+        if got != [r["verdict"], r["reason"]]:
+            missing.append({"id": r["id"], "differential": [r["verdict"], r["reason"]], "mutation_rerun": got})
+    if len(r2) != len(recs):
+        missing.append({"id": None, "why": f"{len(r2)} cases in the mutation rerun, {len(recs)} toys here"})
+    line = (f"per-toy verdict and reason against {Path(r2_out).name}: {len(recs)} toys compared, "
+            f"{len(missing)} differ")
+    (work / f"freeze_check_{batch}.json").write_text(json.dumps({"lines": [line], "missing": missing,
+                                                                 "against": Path(r2_out).name}, indent=1))
+    log(f"batch {batch}: crosscheck: {line}")
+
+
+def prepare(batch, work: Path, limit=None, stride=1, skip_freeze_check=False):
     work.mkdir(parents=True, exist_ok=True)
     log(f"batch {batch}: regenerating")
     cases = regenerate(batch)
@@ -243,8 +272,10 @@ def prepare(batch, work: Path, limit=None, stride=1):
                 log(f"batch {batch}: reader {i}/{len(cases)}")
     recs = {r["id"]: r for r in load_jsonl(rp)}
     recs = [recs[c["id"]] for c in cases]
-    lines, missing = check_freeze_lines(batch, cases, recs) if limit is None else ([], [])
-    (work / f"freeze_check_{batch}.json").write_text(json.dumps({"lines": lines, "missing": missing}, indent=1))
+    missing = []
+    if not skip_freeze_check:
+        lines, missing = check_freeze_lines(batch, cases, recs) if limit is None else ([], [])
+        (work / f"freeze_check_{batch}.json").write_text(json.dumps({"lines": lines, "missing": missing}, indent=1))
     if missing:
         log(f"batch {batch}: WARNING freeze lines not in COUNTS.md: {missing}")
     write_jobs(batch, recs, work / f"jobs_{batch}.txt")
@@ -301,7 +332,7 @@ def julia_phase(batch, work: Path):
         if done >= n_toys:
             return
         with open(work / f"julia_{batch}.err", "a") as err:
-            p = subprocess.run([str(JULIA), "--startup-file=no", "--history-file=no", str(JULIA_SCRIPT), str(jobs),
+            p = subprocess.run([JULIA, "--startup-file=no", "--history-file=no", str(JULIA_SCRIPT), str(jobs),
                                 str(out), str(MAX_TOYS)], stdout=err, stderr=err)
         after = sum(1 for line in open(out) if line.startswith("D ")) if out.exists() else 0
         if after == done:
@@ -517,17 +548,17 @@ VGROUPS = ["VERIFIED", "REFUTED", "UNKNOWN (certificate reading)", "UNKNOWN (par
            "UNKNOWN (no reading)", "CRASH"]
 
 
-def counts_md(outdir: Path, work: Path | None):
+def counts_md(outdir: Path, work: Path | None, frozen=READER_TREE, title_extra=""):
     head = subprocess.run(["git", "-C", str(ROOT), "merge-base", "HEAD", "main"], capture_output=True,
                           text=True).stdout.strip()
     tree = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD:benchmark/ec_s4/reader"], capture_output=True,
                           text=True).stdout.strip()
-    L = ["# EC s4 Julia differential: counts (raw, before any interpretation)", "",
+    L = ["# EC s4 Julia differential: counts (raw, before any interpretation)" + title_extra, "",
          "Prereg: `benchmark/prereg/20261210T091839Z-prereg-ec-s4-julia-differential.md`. Generated by",
          "`uv run python benchmark/ec_s4/differential/diff_run.py counts --markdown ...` from `out/<batch>.jsonl`.",
          f"Run on a branch from main {head} (the harness of this directory, unchanged by later commits except "
          f"these COUNTS lines); reader tree `HEAD:benchmark/ec_s4/reader` = {tree} "
-         f"({'the frozen tree' if tree == READER_TREE else 'NOT the frozen tree ' + READER_TREE}). "
+         f"({'the frozen tree' if tree == frozen else 'NOT the frozen tree ' + frozen}). "
          "Julia 1.10.14 (Base only).", ""]
     f64_all = {}
     for batch in ("A", "B", "C"):
@@ -539,9 +570,13 @@ def counts_md(outdir: Path, work: Path | None):
         L += [f"## Batch {batch} ({len(rows)} toys)", ""]
         if work and (work / f"freeze_check_{batch}.json").exists():
             fc = json.loads((work / f"freeze_check_{batch}.json").read_text())
-            L.append("Reader verdicts against review_r2/COUNTS.md (D2): "
-                     + ("every freeze line reproduced." if not fc["missing"] else
-                        f"{len(fc['missing'])} freeze lines NOT reproduced: {fc['missing']}"))
+            if "against" in fc:
+                L.append("Reader verdicts against the mutation rerun of the same reader (D2, refreeze B1): "
+                         + fc["lines"][0] + ("." if not fc["missing"] else f": {fc['missing']}"))
+            else:
+                L.append("Reader verdicts against review_r2/COUNTS.md (D2): "
+                         + ("every freeze line reproduced." if not fc["missing"] else
+                            f"{len(fc['missing'])} freeze lines NOT reproduced: {fc['missing']}"))
             L.append("")
         tab = collections.defaultdict(collections.Counter)
         for r in rows:
@@ -613,9 +648,14 @@ def counts_md(outdir: Path, work: Path | None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("phase", choices=["prepare", "julia", "compare", "all", "counts"])
+    ap.add_argument("phase", choices=["prepare", "julia", "compare", "all", "counts", "crosscheck"])
     ap.add_argument("--batch", choices=["A", "B", "C"])
-    ap.add_argument("--work", default="/home/quetictech/office-persist/w1056-differential")
+    ap.add_argument("--work", default=DEFAULT_WORK)
+    ap.add_argument("--r2-out", help="crosscheck: the mutation rerun's r2_run.py --out JSONL of --batch")
+    ap.add_argument("--frozen-tree", default=READER_TREE, help="counts: the reader tree the run must use")
+    ap.add_argument("--title-extra", default="", help="counts: appended to the COUNTS.md title")
+    ap.add_argument("--skip-freeze-check", action="store_true",
+                    help="prepare: no check against review_r2/COUNTS.md (refreeze rerun: crosscheck instead)")
     ap.add_argument("--out", default=str(HERE / "out"))
     ap.add_argument("--limit", type=int, help="smoke test: only the first N toys (of every --stride-th)")
     ap.add_argument("--stride", type=int, default=1)
@@ -624,13 +664,16 @@ def main(argv=None):
     work, outdir = Path(a.work), Path(a.out)
     t0 = time.monotonic()
     if a.phase == "counts":
-        txt = counts_md(outdir, work)
+        txt = counts_md(outdir, work, a.frozen_tree, a.title_extra)
         if a.markdown:
             Path(a.markdown).write_text(txt)
         print(txt)
         return
+    if a.phase == "crosscheck":
+        crosscheck(a.batch, work, Path(a.r2_out))
+        return
     if a.phase in ("prepare", "all"):
-        prepare(a.batch, work, a.limit, a.stride)
+        prepare(a.batch, work, a.limit, a.stride, a.skip_freeze_check)
     if a.phase in ("julia", "all"):
         julia_phase(a.batch, work)
     if a.phase in ("compare", "all"):
