@@ -1,0 +1,9 @@
+{
+ "path": "src/equations/compressible_euler_2d.jl",
+ "system": "euler2d",
+ "reading": "S",
+ "function": "cons2entropy",
+ "reason": "external call: field equations.gamma (struct body not read: AbstractCompressibleEulerEquations (line 41))",
+ "wall_s": 13.012,
+ "harness_error": null
+}

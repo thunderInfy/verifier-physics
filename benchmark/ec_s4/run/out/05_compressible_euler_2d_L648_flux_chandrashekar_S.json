@@ -1,0 +1,478 @@
+{
+ "n": 5,
+ "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:648",
+ "reading": "S",
+ "wall_s": 16.988,
+ "harness_error": null,
+ "verdict": "UNKNOWN",
+ "reason": "operator overload: sqrt",
+ "reason_code": "operator overload",
+ "tags": [
+  "macro:muladd"
+ ],
+ "result": {
+  "verdict": "UNKNOWN",
+  "reason": "operator overload: sqrt",
+  "tags": [
+   "macro:muladd"
+  ],
+  "certificate": {
+   "schema": "ec_s4_reader_certificate/1",
+   "key": {
+    "id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:648",
+    "file": "src/equations/compressible_euler_2d.jl",
+    "line": 648,
+    "name": "flux_chandrashekar",
+    "system": "euler2d",
+    "method": {
+     "name": "flux_chandrashekar",
+     "loc": "src/equations/compressible_euler_2d.jl:648",
+     "params": [
+      [
+       "u_ll",
+       null
+      ],
+      [
+       "u_rr",
+       null
+      ],
+      [
+       "normal_direction",
+       "AbstractVector"
+      ],
+      [
+       "equations",
+       "CompressibleEulerEquations2D"
+      ]
+     ]
+    }
+   },
+   "reading": "S",
+   "r0_order": [
+    "R0.1: arithmetic macro (scope)",
+    "R0.2: unparsed (parse)",
+    "R0.3: arithmetic macro (expression)",
+    "R0.4: loop",
+    "R0.5: mutation",
+    "R0.6: operator overload",
+    "R0.7: external call",
+    "R0.8: non-smooth or exp",
+    "R0.9: unregistered helper",
+    "R0.10: data-dependent branch",
+    "R0.11: literal",
+    "R0.12: unparsed (surface)",
+    "R0.13: ln of non-monomial",
+    "R0.14: sqrt of non-monomial",
+    "R0.15: helper argument sign",
+    "R0.16: denominator sign",
+    "R0.17: type-specialised dispatch",
+    "R0.18: float constant"
+   ],
+   "atoms": {
+    "state": "rho_S, w<i>_S, p_S (Euler); h_S, w<i>_S (shallow water); u_S (Burgers, advection); S in L, R",
+    "parameters": "G = gamma - 1 > 0 (gamma = G + 1, READER_RULES P1), g > 0, a",
+    "normal": "n1..nd symbolic, not unit (M2)",
+    "logs": "lam(x) = ln x for positive atoms; lam(gamma); lam[c] = ln c, one atom per rational c != 1",
+    "roots": "positive atoms carry half-integer exponents (x^(1/2)^2 = x); c[q]^(1/2) = sqrt(q)"
+   },
+   "continuity_sentence": "(ii) holds as a formal identity on the open dense set where helper denominators are nonzero; both sides are continuous on the domain under N4, so it holds on the whole domain.",
+   "direction": "normal",
+   "static": {
+    "macros": [
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/equations/compressible_euler_2d.jl:5",
+      "function": "flux_chandrashekar src/equations/compressible_euler_2d.jl:648"
+     },
+     {
+      "name": "inline",
+      "scope": "function",
+      "loc": "src/equations/compressible_euler_2d.jl:648",
+      "function": "flux_chandrashekar src/equations/compressible_euler_2d.jl:648"
+     },
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/auxiliary/math.jl:5",
+      "function": "ln_mean src/auxiliary/math.jl:196"
+     },
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/auxiliary/math.jl:5",
+      "function": "ln_mean src/auxiliary/math.jl:198"
+     },
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/auxiliary/math.jl:5",
+      "function": "ln_mean src/auxiliary/math.jl:213"
+     }
+    ],
+    "annotations_counted": {
+     "inline": 1
+    },
+    "helpers": [
+     {
+      "name": "ln_mean",
+      "rule": "N4 [helper:math]",
+      "source": [
+       {
+        "loc": "src/auxiliary/math.jl:196",
+        "branch": [],
+        "literals": [],
+        "macros": [
+         [
+          "muladd",
+          "file",
+          5
+         ],
+         [
+          "inline",
+          "function",
+          196
+         ]
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:198",
+        "branch": [
+         "f2 < epsilon_f2"
+        ],
+        "literals": [
+         "1.0e-4",
+         "2",
+         "2",
+         "2",
+         "2",
+         "3",
+         "2",
+         "5",
+         "2",
+         "7"
+        ],
+        "macros": [
+         [
+          "muladd",
+          "file",
+          5
+         ],
+         [
+          "inline",
+          "function",
+          198
+         ]
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:213",
+        "branch": [],
+        "literals": [
+         "1.0e-4",
+         "2",
+         "2",
+         "2",
+         "2",
+         "3",
+         "2",
+         "5",
+         "2",
+         "7"
+        ],
+        "macros": [
+         [
+          "muladd",
+          "file",
+          5
+         ],
+         [
+          "inline",
+          "function",
+          213
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "reachable": [
+     {
+      "name": "flux_chandrashekar",
+      "loc": "src/equations/compressible_euler_2d.jl:648"
+     }
+    ],
+    "constructors": {},
+    "file_tags": [
+     "macro:muladd"
+    ],
+    "files_read": [
+     "src/equations/compressible_euler_2d.jl",
+     "src/auxiliary/math.jl"
+    ],
+    "operator_overloads": [
+     {
+      "name": "sqrt",
+      "loc": "src/auxiliary/math.jl:89",
+      "form": "unqualified"
+     },
+     {
+      "name": "sqrt",
+      "loc": "src/auxiliary/math.jl:95",
+      "form": "unqualified"
+     },
+     {
+      "name": "sqrt",
+      "loc": "src/auxiliary/math.jl:96",
+      "form": "unqualified"
+     },
+     {
+      "name": "sqrt",
+      "loc": "src/auxiliary/math.jl:97",
+      "form": "unqualified"
+     },
+     {
+      "name": "log",
+      "loc": "src/auxiliary/math.jl:137",
+      "form": "unqualified"
+     },
+     {
+      "name": "log",
+      "loc": "src/auxiliary/math.jl:138",
+      "form": "unqualified"
+     },
+     {
+      "name": "log",
+      "loc": "src/auxiliary/math.jl:139",
+      "form": "unqualified"
+     },
+     {
+      "name": "log",
+      "loc": "src/auxiliary/math.jl:140",
+      "form": "unqualified"
+     },
+     {
+      "name": "log",
+      "loc": "src/auxiliary/math.jl:145",
+      "form": "unqualified"
+     },
+     {
+      "name": "max",
+      "loc": "src/auxiliary/math.jl:359",
+      "form": "unqualified"
+     },
+     {
+      "name": "min",
+      "loc": "src/auxiliary/math.jl:378",
+      "form": "unqualified"
+     }
+    ]
+   },
+   "reasons_all": [
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "sqrt",
+     "loc": "src/auxiliary/math.jl:89"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "sqrt",
+     "loc": "src/auxiliary/math.jl:95"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "sqrt",
+     "loc": "src/auxiliary/math.jl:96"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "sqrt",
+     "loc": "src/auxiliary/math.jl:97"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "log",
+     "loc": "src/auxiliary/math.jl:137"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "log",
+     "loc": "src/auxiliary/math.jl:138"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "log",
+     "loc": "src/auxiliary/math.jl:139"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "log",
+     "loc": "src/auxiliary/math.jl:140"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "log",
+     "loc": "src/auxiliary/math.jl:145"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "max",
+     "loc": "src/auxiliary/math.jl:359"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "min",
+     "loc": "src/auxiliary/math.jl:378"
+    },
+    {
+     "rank": "R0.7",
+     "code": "external call",
+     "detail": "cons2prim (a definition the reader did not index: src/equations/equations.jl)",
+     "loc": "src/equations/compressible_euler_2d.jl:651"
+    },
+    {
+     "rank": "R0.7",
+     "code": "external call",
+     "detail": "cons2prim (a definition the reader did not index: src/equations/equations.jl)",
+     "loc": "src/equations/compressible_euler_2d.jl:652"
+    },
+    {
+     "rank": "R0.7",
+     "code": "external call",
+     "detail": "field equations.gamma (struct body not read: AbstractCompressibleEulerEquations (line 41))",
+     "loc": "src/equations/compressible_euler_2d.jl:674"
+    }
+   ],
+   "literals": [],
+   "literal_counts": {
+    "read": 0,
+    "inexact_binary": 0,
+    "float32": 0
+   },
+   "inlined": [],
+   "tags": [
+    "macro:muladd"
+   ],
+   "reader_verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload"
+  },
+  "sha256": "82f20d600614e56fa663881bab0f8bd0f613d62e43b38f37914034c3846fd1ee",
+  "timing": {
+   "identity_s": 0.182
+  },
+  "recheck": null,
+  "harness": {
+   "files_given": 316,
+   "load_s": 0.049
+  }
+ },
+ "tripwire": {
+  "verdict": "UNKNOWN",
+  "reason": "package-level overload",
+  "hits": [
+   {
+    "name": "sqrt",
+    "where": "src/auxiliary/math.jl:89",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Real)"
+   },
+   {
+    "name": "sqrt",
+    "where": "src/auxiliary/math.jl:95",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float64)"
+   },
+   {
+    "name": "sqrt",
+    "where": "src/auxiliary/math.jl:96",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "log",
+    "where": "src/auxiliary/math.jl:137",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Real)"
+   },
+   {
+    "name": "log",
+    "where": "src/auxiliary/math.jl:138",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float64)"
+   },
+   {
+    "name": "log",
+    "where": "src/auxiliary/math.jl:139",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiAMDGPUExt.jl:22",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float64)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiAMDGPUExt.jl:25",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiCUDACoreExt.jl:21",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float64)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiCUDACoreExt.jl:23",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiMetalExt.jl:21",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "inv_ln_mean",
+    "where": "src/auxiliary/math.jl:236",
+    "form": "unqualified",
+    "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean"
+   },
+   {
+    "name": "inv_ln_mean",
+    "where": "src/auxiliary/math.jl:238",
+    "form": "unqualified",
+    "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean"
+   },
+   {
+    "name": "ln_mean",
+    "where": "src/auxiliary/math.jl:196",
+    "form": "unqualified",
+    "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+   },
+   {
+    "name": "ln_mean",
+    "where": "src/auxiliary/math.jl:198",
+    "form": "unqualified",
+    "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+   }
+  ],
+  "counted": false
+ }
+}

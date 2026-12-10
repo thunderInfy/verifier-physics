@@ -1,0 +1,21 @@
+{
+ "path": "src/equations/inviscid_burgers_1d.jl",
+ "system": "burgers",
+ "reading": "S",
+ "function": "cons2entropy",
+ "reason": null,
+ "comparison": {
+  "equivalent": true,
+  "a": {
+   "G^0": "1"
+  },
+  "l": [
+   {}
+  ]
+ },
+ "v_source": [
+  "RF({(('u_L', Fraction(1, 1)),): Fraction(1, 1)} / {})"
+ ],
+ "wall_s": 15.892,
+ "harness_error": null
+}

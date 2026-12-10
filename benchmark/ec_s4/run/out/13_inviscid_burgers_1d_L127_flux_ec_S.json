@@ -1,0 +1,528 @@
+{
+ "n": 13,
+ "key_id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:127",
+ "reading": "S",
+ "wall_s": 11.691,
+ "harness_error": null,
+ "verdict": "VERIFIED",
+ "reason": null,
+ "reason_code": null,
+ "tags": [
+  "macro:muladd"
+ ],
+ "result": {
+  "verdict": "VERIFIED",
+  "reason": null,
+  "tags": [
+   "macro:muladd"
+  ],
+  "certificate": {
+   "schema": "ec_s4_reader_certificate/1",
+   "key": {
+    "id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:127",
+    "file": "src/equations/inviscid_burgers_1d.jl",
+    "line": 127,
+    "name": "flux_ec",
+    "system": "burgers",
+    "method": {
+     "name": "flux_ec",
+     "loc": "src/equations/inviscid_burgers_1d.jl:127",
+     "params": [
+      [
+       "u_ll",
+       null
+      ],
+      [
+       "u_rr",
+       null
+      ],
+      [
+       "normal_direction",
+       "AbstractVector"
+      ],
+      [
+       "equations",
+       "InviscidBurgersEquation1D"
+      ]
+     ]
+    }
+   },
+   "reading": "S",
+   "r0_order": [
+    "R0.1: arithmetic macro (scope)",
+    "R0.2: unparsed (parse)",
+    "R0.3: arithmetic macro (expression)",
+    "R0.4: loop",
+    "R0.5: mutation",
+    "R0.6: operator overload",
+    "R0.7: external call",
+    "R0.8: non-smooth or exp",
+    "R0.9: unregistered helper",
+    "R0.10: data-dependent branch",
+    "R0.11: literal",
+    "R0.12: unparsed (surface)",
+    "R0.13: ln of non-monomial",
+    "R0.14: sqrt of non-monomial",
+    "R0.15: helper argument sign",
+    "R0.16: denominator sign",
+    "R0.17: type-specialised dispatch",
+    "R0.18: float constant"
+   ],
+   "atoms": {
+    "state": "rho_S, w<i>_S, p_S (Euler); h_S, w<i>_S (shallow water); u_S (Burgers, advection); S in L, R",
+    "parameters": "G = gamma - 1 > 0 (gamma = G + 1, READER_RULES P1), g > 0, a",
+    "normal": "n1..nd symbolic, not unit (M2)",
+    "logs": "lam(x) = ln x for positive atoms; lam(gamma); lam[c] = ln c, one atom per rational c != 1",
+    "roots": "positive atoms carry half-integer exponents (x^(1/2)^2 = x); c[q]^(1/2) = sqrt(q)"
+   },
+   "continuity_sentence": "(ii) holds as a formal identity on the open dense set where helper denominators are nonzero; both sides are continuous on the domain under N4, so it holds on the whole domain.",
+   "direction": "normal",
+   "static": {
+    "macros": [
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/equations/inviscid_burgers_1d.jl:5",
+      "function": "flux_ec src/equations/inviscid_burgers_1d.jl:127"
+     },
+     {
+      "name": "inline",
+      "scope": "function",
+      "loc": "src/equations/inviscid_burgers_1d.jl:127",
+      "function": "flux_ec src/equations/inviscid_burgers_1d.jl:127"
+     },
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/equations/inviscid_burgers_1d.jl:5",
+      "function": "flux_ec src/equations/inviscid_burgers_1d.jl:117"
+     },
+     {
+      "name": "inline",
+      "scope": "function",
+      "loc": "src/equations/inviscid_burgers_1d.jl:117",
+      "function": "flux_ec src/equations/inviscid_burgers_1d.jl:117"
+     }
+    ],
+    "annotations_counted": {
+     "inline": 2
+    },
+    "helpers": [],
+    "reachable": [
+     {
+      "name": "flux_ec",
+      "loc": "src/equations/inviscid_burgers_1d.jl:127"
+     },
+     {
+      "name": "flux_ec",
+      "loc": "src/equations/inviscid_burgers_1d.jl:117"
+     }
+    ],
+    "constructors": {},
+    "file_tags": [
+     "macro:muladd"
+    ],
+    "files_read": [
+     "src/equations/inviscid_burgers_1d.jl"
+    ],
+    "operator_overloads": []
+   },
+   "reasons_all": [],
+   "literals": [
+    {
+     "text": "1",
+     "value": "1",
+     "kind": "int",
+     "inexact_binary": false,
+     "loc": "src/equations/inviscid_burgers_1d.jl:129"
+    },
+    {
+     "text": "6",
+     "value": "6",
+     "kind": "int",
+     "inexact_binary": false,
+     "loc": "src/equations/inviscid_burgers_1d.jl:122"
+    }
+   ],
+   "literal_counts": {
+    "read": 2,
+    "inexact_binary": 0,
+    "float32": 0
+   },
+   "inlined": [
+    {
+     "name": "flux_ec",
+     "loc": "src/equations/inviscid_burgers_1d.jl:127"
+    },
+    {
+     "name": "flux_ec",
+     "loc": "src/equations/inviscid_burgers_1d.jl:117"
+    }
+   ],
+   "tags": [
+    "macro:muladd"
+   ],
+   "trace": [
+    [
+     "atom",
+     "n1"
+    ],
+    [
+     "atom",
+     "u_L"
+    ],
+    [
+     "atom",
+     "u_R"
+    ],
+    [
+     "pow",
+     1,
+     2
+    ],
+    [
+     "mul",
+     1,
+     1
+    ],
+    [
+     "add",
+     3,
+     4
+    ],
+    [
+     "add",
+     5,
+     3
+    ],
+    [
+     "const",
+     "6"
+    ],
+    [
+     "div",
+     6,
+     7
+    ],
+    [
+     "mul",
+     0,
+     8
+    ],
+    [
+     "const",
+     "1/2"
+    ],
+    [
+     "mul",
+     10,
+     4
+    ],
+    [
+     "mul",
+     0,
+     11
+    ],
+    [
+     "sub",
+     9,
+     12
+    ],
+    [
+     "mul",
+     1,
+     2
+    ],
+    [
+     "add",
+     3,
+     14
+    ],
+    [
+     "pow",
+     2,
+     2
+    ],
+    [
+     "add",
+     15,
+     16
+    ],
+    [
+     "div",
+     17,
+     7
+    ],
+    [
+     "mul",
+     0,
+     18
+    ],
+    [
+     "sub",
+     2,
+     1
+    ],
+    [
+     "mul",
+     20,
+     19
+    ],
+    [
+     "const",
+     "1/6"
+    ],
+    [
+     "mul",
+     2,
+     2
+    ],
+    [
+     "mul",
+     2,
+     23
+    ],
+    [
+     "mul",
+     22,
+     24
+    ],
+    [
+     "mul",
+     0,
+     25
+    ],
+    [
+     "mul",
+     1,
+     4
+    ],
+    [
+     "mul",
+     22,
+     27
+    ],
+    [
+     "mul",
+     0,
+     28
+    ],
+    [
+     "sub",
+     26,
+     29
+    ],
+    [
+     "sub",
+     21,
+     30
+    ],
+    [
+     "mul",
+     2,
+     1
+    ],
+    [
+     "add",
+     16,
+     32
+    ],
+    [
+     "add",
+     33,
+     3
+    ],
+    [
+     "div",
+     34,
+     7
+    ],
+    [
+     "mul",
+     0,
+     35
+    ],
+    [
+     "sub",
+     19,
+     36
+    ]
+   ],
+   "readings": [
+    {
+     "check": "consistency",
+     "direction": "n",
+     "inputs": {
+      "u_ll": [
+       1
+      ],
+      "u_rr": [
+       1
+      ],
+      "normal": [
+       0
+      ]
+     },
+     "outputs": [
+      9
+     ]
+    },
+    {
+     "check": "tadmor",
+     "direction": "n",
+     "inputs": {
+      "u_ll": [
+       1
+      ],
+      "u_rr": [
+       2
+      ],
+      "normal": [
+       0
+      ]
+     },
+     "outputs": [
+      19
+     ]
+    }
+   ],
+   "residuals": [
+    {
+     "check": "consistency",
+     "direction": "n",
+     "component": 1,
+     "zero": true,
+     "node": 13
+    },
+    {
+     "check": "tadmor",
+     "direction": "n",
+     "component": null,
+     "zero": true,
+     "node": 31
+    }
+   ],
+   "symmetry": [
+    {
+     "direction": "n",
+     "symmetric": true
+    }
+   ],
+   "helper_sentence": null,
+   "lit_sentence": null,
+   "reader_verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null
+  },
+  "sha256": "b7a20ea7923dde93b1d081262aba2a815ce7837db633d6bd1cc3406dbdeef009",
+  "timing": {
+   "identity_s": 0.009,
+   "recheck_s": 0.001
+  },
+  "recheck": {
+   "ok": true,
+   "why": "every residual expands to the zero numerator (re-check)"
+  },
+  "harness": {
+   "files_given": 316,
+   "load_s": 0.049
+  }
+ },
+ "tripwire": {
+  "verdict": "UNKNOWN",
+  "reason": "package-level overload",
+  "hits": [
+   {
+    "name": "sqrt",
+    "where": "src/auxiliary/math.jl:89",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Real)"
+   },
+   {
+    "name": "sqrt",
+    "where": "src/auxiliary/math.jl:95",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float64)"
+   },
+   {
+    "name": "sqrt",
+    "where": "src/auxiliary/math.jl:96",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "log",
+    "where": "src/auxiliary/math.jl:137",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Real)"
+   },
+   {
+    "name": "log",
+    "where": "src/auxiliary/math.jl:138",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float64)"
+   },
+   {
+    "name": "log",
+    "where": "src/auxiliary/math.jl:139",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiAMDGPUExt.jl:22",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float64)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiAMDGPUExt.jl:25",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiCUDACoreExt.jl:21",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float64)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiCUDACoreExt.jl:23",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiMetalExt.jl:21",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "inv_ln_mean",
+    "where": "src/auxiliary/math.jl:236",
+    "form": "unqualified",
+    "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean"
+   },
+   {
+    "name": "inv_ln_mean",
+    "where": "src/auxiliary/math.jl:238",
+    "form": "unqualified",
+    "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean"
+   },
+   {
+    "name": "ln_mean",
+    "where": "src/auxiliary/math.jl:196",
+    "form": "unqualified",
+    "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+   },
+   {
+    "name": "ln_mean",
+    "where": "src/auxiliary/math.jl:198",
+    "form": "unqualified",
+    "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+   }
+  ],
+  "counted": false
+ }
+}

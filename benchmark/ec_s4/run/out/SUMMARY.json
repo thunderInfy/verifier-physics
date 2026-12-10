@@ -1,0 +1,491 @@
+{
+ "main_commit": "bfe75bdacdd23057e55b5673953485fc31ce5553",
+ "main_commit_note": "HEAD of the worktree branch when the run started (branched from main)",
+ "reader_tree": "ad8d00613b9ec0cf799cd4788fedfffb4334794b",
+ "guard_pin": "reader tree guard: enforced pin 20261210T120157Z-ec-s4-addendum-reader-2.md -> benchmark/ec_s4/ADDENDUM_READER_2.md sha256 4e04f241bd8295d2970e913f05f99d97b20a598560051900110752a343883910; Freeze: reader tree ad8d00613b9ec0cf799cd4788fedfffb4334794b",
+ "clone": "/home/quetictech/office-persist/structure_grep_clones/trixi-framework__Trixi.jl",
+ "clone_commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+ "clone_clean": true,
+ "python": "3.12.15",
+ "python_impl": "CPython",
+ "timeout_s": 1200,
+ "reader_limit_s": "600 per check (ec_check.LIMIT_SECONDS, N6)",
+ "file_set": "every *.jl under the clone's src/, keyed by repo-relative path",
+ "tripwire": {
+  "count": 325,
+  "fired": true,
+  "hits": [
+   {
+    "name": "sqrt",
+    "where": "src/auxiliary/math.jl:89",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Real)"
+   },
+   {
+    "name": "sqrt",
+    "where": "src/auxiliary/math.jl:95",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float64)"
+   },
+   {
+    "name": "sqrt",
+    "where": "src/auxiliary/math.jl:96",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "log",
+    "where": "src/auxiliary/math.jl:137",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Real)"
+   },
+   {
+    "name": "log",
+    "where": "src/auxiliary/math.jl:138",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float64)"
+   },
+   {
+    "name": "log",
+    "where": "src/auxiliary/math.jl:139",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiAMDGPUExt.jl:22",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float64)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiAMDGPUExt.jl:25",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiCUDACoreExt.jl:21",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float64)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiCUDACoreExt.jl:23",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiMetalExt.jl:21",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float32)"
+   },
+   {
+    "name": "inv_ln_mean",
+    "where": "src/auxiliary/math.jl:236",
+    "form": "unqualified",
+    "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean"
+   },
+   {
+    "name": "inv_ln_mean",
+    "where": "src/auxiliary/math.jl:238",
+    "form": "unqualified",
+    "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean"
+   },
+   {
+    "name": "ln_mean",
+    "where": "src/auxiliary/math.jl:196",
+    "form": "unqualified",
+    "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+   },
+   {
+    "name": "ln_mean",
+    "where": "src/auxiliary/math.jl:198",
+    "form": "unqualified",
+    "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+   }
+  ],
+  "wall_s": 21.973
+ },
+ "runs": [
+  {
+   "n": 1,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:379",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [],
+   "wall_s": 12.453,
+   "harness_error": null
+  },
+  {
+   "n": 1,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:379",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "macro:muladd"
+   ],
+   "wall_s": 15.434,
+   "harness_error": null
+  },
+  {
+   "n": 2,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:422",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [],
+   "wall_s": 11.74,
+   "harness_error": null
+  },
+  {
+   "n": 2,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:422",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "macro:muladd"
+   ],
+   "wall_s": 11.538,
+   "harness_error": null
+  },
+  {
+   "n": 3,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:454",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [],
+   "wall_s": 11.708,
+   "harness_error": null
+  },
+  {
+   "n": 3,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:454",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "macro:muladd"
+   ],
+   "wall_s": 11.394,
+   "harness_error": null
+  },
+  {
+   "n": 4,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:608",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [],
+   "wall_s": 11.801,
+   "harness_error": null
+  },
+  {
+   "n": 4,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:608",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "macro:muladd"
+   ],
+   "wall_s": 11.394,
+   "harness_error": null
+  },
+  {
+   "n": 5,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:648",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [],
+   "wall_s": 11.61,
+   "harness_error": null
+  },
+  {
+   "n": 5,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:648",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "macro:muladd"
+   ],
+   "wall_s": 16.988,
+   "harness_error": null
+  },
+  {
+   "n": 6,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:695",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [],
+   "wall_s": 13.166,
+   "harness_error": null
+  },
+  {
+   "n": 6,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:695",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "macro:muladd"
+   ],
+   "wall_s": 14.241,
+   "harness_error": null
+  },
+  {
+   "n": 7,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:733",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [],
+   "wall_s": 11.899,
+   "harness_error": null
+  },
+  {
+   "n": 7,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:733",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "macro:muladd"
+   ],
+   "wall_s": 11.717,
+   "harness_error": null
+  },
+  {
+   "n": 8,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:649",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [],
+   "wall_s": 12.701,
+   "harness_error": null
+  },
+  {
+   "n": 8,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:649",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "macro:muladd"
+   ],
+   "wall_s": 12.095,
+   "harness_error": null
+  },
+  {
+   "n": 9,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:701",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [],
+   "wall_s": 11.405,
+   "harness_error": null
+  },
+  {
+   "n": 9,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:701",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "macro:muladd"
+   ],
+   "wall_s": 11.37,
+   "harness_error": null
+  },
+  {
+   "n": 10,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:754",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [],
+   "wall_s": 12.111,
+   "harness_error": null
+  },
+  {
+   "n": 10,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:754",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "macro:muladd"
+   ],
+   "wall_s": 11.458,
+   "harness_error": null
+  },
+  {
+   "n": 11,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:803",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [],
+   "wall_s": 11.578,
+   "harness_error": null
+  },
+  {
+   "n": 11,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:803",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "macro:muladd"
+   ],
+   "wall_s": 11.237,
+   "harness_error": null
+  },
+  {
+   "n": 12,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:117",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [],
+   "wall_s": 11.82,
+   "harness_error": null
+  },
+  {
+   "n": 12,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:117",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "macro:muladd"
+   ],
+   "wall_s": 12.91,
+   "harness_error": null
+  },
+  {
+   "n": 13,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:127",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [],
+   "wall_s": 14.01,
+   "harness_error": null
+  },
+  {
+   "n": 13,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:127",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "macro:muladd"
+   ],
+   "wall_s": 11.691,
+   "harness_error": null
+  }
+ ],
+ "m4": [
+  {
+   "path": "src/equations/compressible_euler_1d.jl",
+   "reading": "PRIMARY",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "wall_s": 11.496,
+   "harness_error": null,
+   "equivalent": null
+  },
+  {
+   "path": "src/equations/compressible_euler_1d.jl",
+   "reading": "S",
+   "reason": "external call: field equations.gamma (struct body not read: AbstractCompressibleEulerEquations (line 35))",
+   "wall_s": 12.448,
+   "harness_error": null,
+   "equivalent": null
+  },
+  {
+   "path": "src/equations/compressible_euler_2d.jl",
+   "reading": "PRIMARY",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "wall_s": 11.772,
+   "harness_error": null,
+   "equivalent": null
+  },
+  {
+   "path": "src/equations/compressible_euler_2d.jl",
+   "reading": "S",
+   "reason": "external call: field equations.gamma (struct body not read: AbstractCompressibleEulerEquations (line 41))",
+   "wall_s": 13.012,
+   "harness_error": null,
+   "equivalent": null
+  },
+  {
+   "path": "src/equations/compressible_euler_3d.jl",
+   "reading": "PRIMARY",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "wall_s": 18.09,
+   "harness_error": null,
+   "equivalent": null
+  },
+  {
+   "path": "src/equations/compressible_euler_3d.jl",
+   "reading": "S",
+   "reason": "external call: field equations.gamma (struct body not read: AbstractCompressibleEulerEquations (line 46))",
+   "wall_s": 14.329,
+   "harness_error": null,
+   "equivalent": null
+  },
+  {
+   "path": "src/equations/inviscid_burgers_1d.jl",
+   "reading": "PRIMARY",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "wall_s": 21.088,
+   "harness_error": null,
+   "equivalent": null
+  },
+  {
+   "path": "src/equations/inviscid_burgers_1d.jl",
+   "reading": "S",
+   "reason": null,
+   "wall_s": 15.892,
+   "harness_error": null,
+   "equivalent": true
+  }
+ ]
+}
