@@ -179,5 +179,14 @@ def combine(tw: dict, r: dict) -> dict:
     text = verdict + (f" [{', '.join(tags)}]" if tags else "") + (f": {reason}" if reason else "")
     if tw["scope_line"]:
         text += f"; {tw['scope_line']}"
+    # C2: the assumptions that limit what the verdict covers go in the verdict text, like the ext/ scope line: the
+    # judgments the tripwire's discharges and the reader relied on, and the preference defaults either one used
+    cert = r.get("certificate") or {}
+    judgments = [d["judgment"] for d in tw.get("discharged") or [] if d.get("judgment")]
+    judgments += list((cert.get("static") or {}).get("package_math") or [])
+    settings = list(tw.get("preference_settings") or []) + list(cert.get("preference_settings") or [])
+    assumptions = PM.scope_lines(judgments, settings)
+    for line in assumptions:
+        text += f"; {line}"
     return {"verdict": verdict, "reason": reason, "reason_code": code, "tags": tags,
-            "scope_line": tw["scope_line"], "verdict_text": text}
+            "scope_line": tw["scope_line"], "scope_assumptions": assumptions, "verdict_text": text}

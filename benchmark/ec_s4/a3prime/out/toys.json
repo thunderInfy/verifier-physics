@@ -11,7 +11,12 @@
     "overload:package-math",
     "helper:math"
    ],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+    "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+   ]
   },
   "counted": {
    "verdict": "VERIFIED",
@@ -22,7 +27,12 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "VERIFIED [helper:math, overload:package-math]"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+    "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
   },
   "reader": {
    "verdict": "VERIFIED",
@@ -44,17 +54,32 @@
       {
        "loc": "src/math.jl:10",
        "signature": "sqrt(Real)",
-       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+       "assumes": []
       },
       {
        "loc": "src/math.jl:11",
        "signature": "sqrt(Float64)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f64",
+         "function": "sqrt"
+        }
+       ]
       },
       {
        "loc": "src/math.jl:12",
        "signature": "sqrt(Float32)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f32",
+         "function": "sqrt"
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -69,7 +94,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -97,17 +131,32 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Real)",
-        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+        "assumes": []
        },
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f64",
+          "function": "sqrt"
+         }
+        ]
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f32",
+          "function": "sqrt"
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -129,17 +178,32 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Real)",
-        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+        "assumes": []
        },
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f64",
+          "function": "sqrt"
+         }
+        ]
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f32",
+          "function": "sqrt"
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -161,17 +225,32 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Real)",
-        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+        "assumes": []
        },
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f64",
+          "function": "sqrt"
+         }
+        ]
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f32",
+          "function": "sqrt"
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -188,7 +267,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -204,7 +284,10 @@
     "overload:package-math",
     "helper:math"
    ],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ]
   },
   "counted": {
    "verdict": "VERIFIED",
@@ -215,7 +298,10 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "VERIFIED [helper:math, overload:package-math]"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "VERIFIED",
@@ -237,7 +323,8 @@
       {
        "loc": "src/math.jl:10",
        "signature": "sqrt(Real)",
-       "how": "M3 `x < 0` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+       "how": "M3 `x < 0` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+       "assumes": []
       }
      ],
      "excluded": [],
@@ -252,7 +339,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -280,7 +376,8 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Real)",
-        "how": "M3 `x < 0` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+        "how": "M3 `x < 0` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+        "assumes": []
        }
       ],
       "excluded": [],
@@ -297,7 +394,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -310,7 +408,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -318,7 +417,10 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (1.01 * Base.sqrt(x)) is none of the A3' reductions)))"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (1.01 * Base.sqrt(x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -339,7 +441,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -369,7 +480,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -382,7 +494,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -390,7 +503,10 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + 1.0e-14) is none of the A3' reductions)))"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + 1.0e-14) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -411,7 +527,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -441,7 +566,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -454,7 +580,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -462,7 +589,10 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > zero(x)` is not decided on x >= 0 (sqrt's domain))))"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > zero(x)` is not decided on x >= 0 (sqrt's domain)))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -483,7 +613,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -513,7 +652,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -526,7 +666,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "type-specialised dispatch",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -534,7 +675,10 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -555,7 +699,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -592,7 +745,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -605,7 +759,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -613,7 +768,10 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 returns Float32; the ccall's return type is Float64)))"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 returns Float32; the ccall's return type is Float64))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -634,7 +792,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -664,7 +831,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -677,7 +845,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -685,7 +854,10 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the ccall's return type is Float32)))"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the ccall's return type is Float32))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -706,7 +878,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -736,7 +917,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -749,7 +931,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -757,7 +940,10 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are (tuple))))"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are (tuple)))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -778,7 +964,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -808,7 +1003,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -821,7 +1017,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -829,7 +1026,10 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float32) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Float32)))"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float32) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Float32))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -850,7 +1050,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -880,7 +1089,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -896,7 +1106,12 @@
     "overload:package-math",
     "helper:math"
    ],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+    "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+   ]
   },
   "counted": {
    "verdict": "VERIFIED",
@@ -907,7 +1122,12 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "VERIFIED [helper:math, overload:package-math]"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+    "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
   },
   "reader": {
    "verdict": "VERIFIED",
@@ -929,12 +1149,26 @@
       {
        "loc": "src/math.jl:10",
        "signature": "sqrt(Float64)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f64",
+         "function": "sqrt"
+        }
+       ]
       },
       {
        "loc": "src/math.jl:11",
        "signature": "sqrt(Float32)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f32",
+         "function": "sqrt"
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -949,7 +1183,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -977,12 +1220,26 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f64",
+          "function": "sqrt"
+         }
+        ]
        },
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f32",
+          "function": "sqrt"
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -1004,12 +1261,26 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f64",
+          "function": "sqrt"
+         }
+        ]
        },
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f32",
+          "function": "sqrt"
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -1026,7 +1297,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -1039,7 +1311,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -1047,7 +1320,10 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the method's return type is Float32)))"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the method's return type is Float32))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -1068,7 +1344,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -1098,7 +1383,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -1111,7 +1397,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -1119,6 +1406,7 @@
    "reason_code": "operator overload",
    "tags": [],
    "scope_line": null,
+   "scope_assumptions": [],
    "verdict_text": "UNKNOWN: operator overload: ln_mean"
   },
   "reader": {
@@ -1144,7 +1432,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -1157,7 +1446,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -1165,6 +1455,7 @@
    "reason_code": "operator overload",
    "tags": [],
    "scope_line": null,
+   "scope_assumptions": [],
    "verdict_text": "UNKNOWN: operator overload: ln_mean"
   },
   "reader": {
@@ -1190,7 +1481,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -1203,7 +1495,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -1211,6 +1504,7 @@
    "reason_code": "operator overload",
    "tags": [],
    "scope_line": null,
+   "scope_assumptions": [],
    "verdict_text": "UNKNOWN: operator overload: ln_mean"
   },
   "reader": {
@@ -1236,7 +1530,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -1249,7 +1544,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -1257,6 +1553,7 @@
    "reason_code": "operator overload",
    "tags": [],
    "scope_line": null,
+   "scope_assumptions": [],
    "verdict_text": "UNKNOWN: operator overload: ln_mean"
   },
   "reader": {
@@ -1282,7 +1579,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -1297,7 +1595,8 @@
    "tags": [
     "helper:math"
    ],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": []
   },
   "counted": {
    "verdict": "VERIFIED",
@@ -1308,6 +1607,7 @@
     "overload:package-math"
    ],
    "scope_line": null,
+   "scope_assumptions": [],
    "verdict_text": "VERIFIED [helper:math, overload:package-math]"
   },
   "reader": {
@@ -1330,7 +1630,8 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 exact: `x == y` gives the extension at x = y, the exact formula elsewhere"
+       "how": "M5 exact: `x == y` gives the extension at x = y, the exact formula elsewhere",
+       "assumes": []
       }
      ],
      "excluded": [],
@@ -1352,7 +1653,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -1368,7 +1670,11 @@
     "helper:math",
     "overload:package-math"
    ],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": [
+    "inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative)",
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)"
+   ]
   },
   "counted": {
    "verdict": "VERIFIED",
@@ -1379,7 +1685,11 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "VERIFIED [helper:math, overload:package-math]"
+   "scope_assumptions": [
+    "inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative)",
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)"
   },
   "reader": {
    "verdict": "VERIFIED",
@@ -1401,12 +1711,22 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(Real, Real)",
-       "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself"
+       "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+       "assumes": []
       },
       {
        "loc": "src/math.jl:3",
        "signature": "ln_mean(RealT, RealT)",
-       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 4,
+         "K": "1/10000",
+         "bound": 1.1112222333344485e-17
+        }
+       ]
       }
      ],
      "excluded": [
@@ -1440,12 +1760,22 @@
        {
         "loc": "src/math.jl:22",
         "signature": "inv_ln_mean(Real, Real)",
-        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself"
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
        },
        {
         "loc": "src/math.jl:24",
         "signature": "inv_ln_mean(RealT, RealT)",
-        "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+        "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/10000",
+          "bound": 1.1112222333344485e-17
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -1467,12 +1797,22 @@
        {
         "loc": "src/math.jl:22",
         "signature": "inv_ln_mean(Real, Real)",
-        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself"
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
        },
        {
         "loc": "src/math.jl:24",
         "signature": "inv_ln_mean(RealT, RealT)",
-        "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+        "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/10000",
+          "bound": 1.1112222333344485e-17
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -1494,12 +1834,22 @@
        {
         "loc": "src/math.jl:1",
         "signature": "ln_mean(Real, Real)",
-        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself"
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
        },
        {
         "loc": "src/math.jl:3",
         "signature": "ln_mean(RealT, RealT)",
-        "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+        "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/10000",
+          "bound": 1.1112222333344485e-17
+         }
+        ]
        }
       ],
       "excluded": [
@@ -1527,12 +1877,22 @@
        {
         "loc": "src/math.jl:1",
         "signature": "ln_mean(Real, Real)",
-        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself"
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
        },
        {
         "loc": "src/math.jl:3",
         "signature": "ln_mean(RealT, RealT)",
-        "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+        "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/10000",
+          "bound": 1.1112222333344485e-17
+         }
+        ]
        }
       ],
       "excluded": [
@@ -1555,7 +1915,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -1571,7 +1932,10 @@
     "helper:math",
     "overload:package-math"
    ],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ]
   },
   "counted": {
    "verdict": "VERIFIED",
@@ -1582,7 +1946,10 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "VERIFIED [helper:math, overload:package-math]"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "VERIFIED",
@@ -1604,7 +1971,8 @@
       {
        "loc": "src/math.jl:10",
        "signature": "log(Real)",
-       "how": "M1 forwards to Base.log(x)"
+       "how": "M1 forwards to Base.log(x)",
+       "assumes": []
       }
      ],
      "excluded": [],
@@ -1619,7 +1987,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -1647,7 +2024,8 @@
        {
         "loc": "src/math.jl:10",
         "signature": "log(Real)",
-        "how": "M1 forwards to Base.log(x)"
+        "how": "M1 forwards to Base.log(x)",
+        "assumes": []
        }
       ],
       "excluded": [],
@@ -1664,7 +2042,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -1677,7 +2056,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -1685,6 +2065,7 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
+   "scope_assumptions": [],
    "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: (2 * Base.log(x)) is none of the A3' reductions)))"
   },
   "reader": {
@@ -1718,7 +2099,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -1734,7 +2116,11 @@
     "overload:package-math",
     "helper:math"
    ],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "under the package default preferences: sqrt=sqrt_NaN"
+   ]
   },
   "counted": {
    "verdict": "VERIFIED",
@@ -1745,7 +2131,11 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "VERIFIED [helper:math, overload:package-math]"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "under the package default preferences: sqrt=sqrt_NaN"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: sqrt=sqrt_NaN"
   },
   "reader": {
    "verdict": "VERIFIED",
@@ -1774,7 +2164,8 @@
       {
        "loc": "src/math.jl:11",
        "signature": "sqrt(Real)",
-       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+       "assumes": []
       }
      ],
      "excluded": [],
@@ -1789,7 +2180,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -1817,7 +2217,8 @@
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Real)",
-        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+        "assumes": []
        }
       ],
       "excluded": [],
@@ -1848,7 +2249,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -1861,7 +2263,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -1869,7 +2272,11 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:13 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "under the package default preferences: sqrt=sqrt_fast"
+   ],
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:13 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: sqrt=sqrt_fast"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -1897,7 +2304,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -1942,7 +2358,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -1955,7 +2372,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -1963,7 +2381,10 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_PREFERENCE_SQRT is not a preference constant with a static default))"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_PREFERENCE_SQRT is not a preference constant with a static default)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -1984,7 +2405,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -2021,7 +2451,299 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
+  },
+  "pass": true
+ },
+ {
+  "id": "c2_pref_bool_default",
+  "rule": "A3'-2 (C2)",
+  "expected": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "reader": "VERIFIED",
+   "reader_reason_code": null,
+   "tags": [
+    "overload:package-math",
+    "helper:math"
+   ],
+   "scope_line": false,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "under the package default preferences: fast_sqrt=false"
+   ]
+  },
+  "counted": {
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "scope_line": null,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "under the package default preferences: fast_sqrt=false"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: fast_sqrt=false"
+  },
+  "reader": {
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "recheck_ok": true,
+   "preference_settings": [
+    {
+     "setting": "fast_sqrt",
+     "value": false,
+     "constant": "_PREFERENCE_FAST",
+     "where": "src/Toy.jl:1"
+    }
+   ],
+   "package_math": [
+    {
+     "name": "sqrt",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/math.jl:13",
+       "signature": "sqrt(Real)",
+       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+       "assumes": []
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    },
+    {
+     "name": "ln_mean",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/math.jl:1",
+       "signature": "ln_mean(unannotated, unannotated)",
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    }
+   ]
+  },
+  "tripwire": {
+   "a2_fired": true,
+   "fired": false,
+   "remaining": [],
+   "discharged": [
+    {
+     "name": "sqrt",
+     "where": "src/math.jl:11",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)",
+     "a3": "A3'-2: in the branch `_PREFERENCE_FAST` of the @static if at src/math.jl:10, not selected under the default preferences [{'constant': '_PREFERENCE_FAST', 'setting': 'fast_sqrt', 'value': False, 'where': 'src/Toy.jl:1'}]"
+    },
+    {
+     "name": "sqrt",
+     "where": "src/math.jl:13",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "sqrt",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:13",
+        "signature": "sqrt(Real)",
+        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "scope_line": null,
+   "preference_settings": [
+    {
+     "setting": "fast_sqrt",
+     "value": false,
+     "constant": "_PREFERENCE_FAST",
+     "where": "src/Toy.jl:1"
+    }
+   ]
+  },
+  "checks": {
+   "counted": true,
+   "counted_reason_code": true,
+   "reader": true,
+   "reader_reason_code": true,
+   "tags": true,
+   "scope_line": true,
+   "scope_assumptions": true
+  },
+  "pass": true
+ },
+ {
+  "id": "c2_log_intrinsic_in_helper",
+  "rule": "A3'-1 M2 (C2)",
+  "expected": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "reader": "VERIFIED",
+   "reader_reason_code": null,
+   "tags": [
+    "overload:package-math",
+    "helper:math"
+   ],
+   "scope_line": false,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "trusts LLVM intrinsic llvm.log.f64 = IEEE log"
+   ]
+  },
+  "counted": {
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "scope_line": null,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "trusts LLVM intrinsic llvm.log.f64 = IEEE log"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.log.f64 = IEEE log"
+  },
+  "reader": {
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "recheck_ok": true,
+   "preference_settings": [],
+   "package_math": [
+    {
+     "name": "log",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/math.jl:10",
+       "signature": "log(Float64)",
+       "how": "M2 LLVM intrinsic llvm.log.f64 = log on Float64 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.log.f64",
+         "function": "log"
+        }
+       ]
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    },
+    {
+     "name": "ln_mean",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/math.jl:1",
+       "signature": "ln_mean(unannotated, unannotated)",
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    }
+   ]
+  },
+  "tripwire": {
+   "a2_fired": true,
+   "fired": false,
+   "remaining": [],
+   "discharged": [
+    {
+     "name": "log",
+     "where": "src/math.jl:10",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Float64)",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "log",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:10",
+        "signature": "log(Float64)",
+        "how": "M2 LLVM intrinsic llvm.log.f64 = log on Float64 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.log.f64",
+          "function": "log"
+         }
+        ]
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "scope_line": null,
+   "preference_settings": []
+  },
+  "checks": {
+   "counted": true,
+   "counted_reason_code": true,
+   "reader": true,
+   "reader_reason_code": true,
+   "tags": true,
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -2034,7 +2756,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "type-specialised dispatch",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -2042,7 +2765,10 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10))"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -2063,7 +2789,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -2100,7 +2835,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -2116,7 +2852,11 @@
     "overload:package-math",
     "helper:math"
    ],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+   ]
   },
   "counted": {
    "verdict": "VERIFIED",
@@ -2127,7 +2867,11 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "VERIFIED [helper:math, overload:package-math]"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
   },
   "reader": {
    "verdict": "VERIFIED",
@@ -2149,7 +2893,14 @@
       {
        "loc": "src/math.jl:10",
        "signature": "sqrt(Float64)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f64",
+         "function": "sqrt"
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -2164,7 +2915,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -2192,7 +2952,14 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f64",
+          "function": "sqrt"
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -2209,7 +2976,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -2225,7 +2993,12 @@
     "overload:package-math",
     "helper:math"
    ],
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+    "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+   ]
   },
   "counted": {
    "verdict": "VERIFIED",
@@ -2236,7 +3009,12 @@
     "overload:package-math"
    ],
    "scope_line": "covers CPU dispatch; extension overrides in ext/ToyGPUExt.jl are not read",
-   "verdict_text": "VERIFIED [helper:math, overload:package-math]; covers CPU dispatch; extension overrides in ext/ToyGPUExt.jl are not read"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+    "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; covers CPU dispatch; extension overrides in ext/ToyGPUExt.jl are not read; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
   },
   "reader": {
    "verdict": "VERIFIED",
@@ -2258,17 +3036,32 @@
       {
        "loc": "src/math.jl:10",
        "signature": "sqrt(Real)",
-       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+       "assumes": []
       },
       {
        "loc": "src/math.jl:11",
        "signature": "sqrt(Float64)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f64",
+         "function": "sqrt"
+        }
+       ]
       },
       {
        "loc": "src/math.jl:12",
        "signature": "sqrt(Float32)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f32",
+         "function": "sqrt"
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -2283,7 +3076,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -2318,17 +3120,32 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Real)",
-        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+        "assumes": []
        },
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f64",
+          "function": "sqrt"
+         }
+        ]
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f32",
+          "function": "sqrt"
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -2350,17 +3167,32 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Real)",
-        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+        "assumes": []
        },
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f64",
+          "function": "sqrt"
+         }
+        ]
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f32",
+          "function": "sqrt"
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -2382,17 +3214,32 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Real)",
-        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+        "assumes": []
        },
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f64",
+          "function": "sqrt"
+         }
+        ]
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f32",
+          "function": "sqrt"
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -2409,7 +3256,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -2422,7 +3270,8 @@
    "reader": "VERIFIED",
    "reader_reason_code": null,
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -2430,7 +3279,12 @@
    "reason_code": "package-level overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt ((2.0 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10; sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Float32) at src/math.jl:12))"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+    "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+   ],
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt ((2.0 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10; sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Float32) at src/math.jl:12)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
   },
   "reader": {
    "verdict": "VERIFIED",
@@ -2452,17 +3306,32 @@
       {
        "loc": "src/math.jl:10",
        "signature": "sqrt(Real)",
-       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+       "assumes": []
       },
       {
        "loc": "src/math.jl:11",
        "signature": "sqrt(Float64)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f64",
+         "function": "sqrt"
+        }
+       ]
       },
       {
        "loc": "src/math.jl:12",
        "signature": "sqrt(Float32)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f32",
+         "function": "sqrt"
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -2477,7 +3346,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -2513,17 +3391,32 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Real)",
-        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+        "assumes": []
        },
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f64",
+          "function": "sqrt"
+         }
+        ]
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f32",
+          "function": "sqrt"
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -2545,17 +3438,32 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Real)",
-        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+        "assumes": []
        },
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f64",
+          "function": "sqrt"
+         }
+        ]
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f32",
+          "function": "sqrt"
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -2577,17 +3485,32 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Real)",
-        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+        "assumes": []
        },
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f64",
+          "function": "sqrt"
+         }
+        ]
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+        "assumes": [
+         {
+          "kind": "intrinsic",
+          "intrinsic": "llvm.sqrt.f32",
+          "function": "sqrt"
+         }
+        ]
        }
       ],
       "excluded": [],
@@ -2604,7 +3527,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -2619,7 +3543,10 @@
    "tags": [
     "helper:math"
    ],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ]
   },
   "counted": {
    "verdict": "VERIFIED",
@@ -2630,7 +3557,10 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "VERIFIED [helper:math, overload:package-math]"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "VERIFIED",
@@ -2652,7 +3582,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -2674,7 +3613,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -2687,7 +3627,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "external call",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -2697,7 +3638,10 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "UNKNOWN [overload:package-math]: external call: cons2prim"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: external call: cons2prim; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -2718,7 +3662,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -2740,7 +3693,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -2755,7 +3709,10 @@
    "tags": [
     "helper:math"
    ],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ]
   },
   "counted": {
    "verdict": "VERIFIED",
@@ -2766,7 +3723,10 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "VERIFIED [helper:math, overload:package-math]"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "VERIFIED",
@@ -2788,7 +3748,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -2810,7 +3779,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -2825,7 +3795,10 @@
    "tags": [
     "helper:math"
    ],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ]
   },
   "counted": {
    "verdict": "REFUTED",
@@ -2836,7 +3809,10 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "REFUTED [helper:math, overload:package-math]"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "REFUTED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "REFUTED",
@@ -2858,7 +3834,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -2880,7 +3865,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -2895,7 +3881,10 @@
    "tags": [
     "helper:math"
    ],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ]
   },
   "counted": {
    "verdict": "VERIFIED",
@@ -2906,7 +3895,10 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "VERIFIED [helper:math, overload:package-math]"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "VERIFIED",
@@ -2928,7 +3920,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -2950,7 +3951,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -2965,7 +3967,10 @@
    "tags": [
     "helper:math"
    ],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ]
   },
   "counted": {
    "verdict": "VERIFIED",
@@ -2976,7 +3981,10 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "VERIFIED [helper:math, overload:package-math]"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "VERIFIED",
@@ -2998,7 +4006,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -3020,7 +4037,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -3033,7 +4051,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -3043,7 +4062,10 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -3064,7 +4086,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -3086,7 +4117,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  },
@@ -3099,7 +4131,8 @@
    "reader": "UNKNOWN",
    "reader_reason_code": "operator overload",
    "tags": [],
-   "scope_line": false
+   "scope_line": false,
+   "scope_assumptions": null
   },
   "counted": {
    "verdict": "UNKNOWN",
@@ -3109,7 +4142,10 @@
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max"
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
   },
   "reader": {
    "verdict": "UNKNOWN",
@@ -3130,7 +4166,16 @@
       {
        "loc": "src/math.jl:1",
        "signature": "ln_mean(unannotated, unannotated)",
-       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 3,
+         "K": "1/1000000",
+         "bound": 1.4285728571442895e-19
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -3152,7 +4197,8 @@
    "reader": true,
    "reader_reason_code": true,
    "tags": true,
-   "scope_line": true
+   "scope_line": true,
+   "scope_assumptions": true
   },
   "pass": true
  }

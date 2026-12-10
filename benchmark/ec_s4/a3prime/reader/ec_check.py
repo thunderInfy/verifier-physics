@@ -24,6 +24,7 @@ import time
 from fractions import Fraction
 
 import ec_interval as I
+import ec_pm as PM
 from ec_poly import set_deadline, Deadline
 from ec_reader import Source, KeyReader, Stop, Reason, R0_ORDER, SYSTEMS, rank_of
 
@@ -275,6 +276,9 @@ def check_key(files: dict, path: str, system: str, line=None, name=None, reading
             if s not in settings:
                 settings.append(s)
     cert["preference_settings"] = settings
+    # C2: what the reading assumed (M5 series read as the exact helper, M2 intrinsics, preference defaults); the
+    # counted verdict text (tripwire_a3.combine) carries these lines
+    cert["scope_assumptions"] = PM.scope_lines(kr.static.package_math if kr.static else [], settings)
     reasons = kr.reasons()
     if stop_msg is not None and not reasons:
         reasons = [Reason(rank_of("unparsed"), "unparsed", stop_msg, fd.loc)]

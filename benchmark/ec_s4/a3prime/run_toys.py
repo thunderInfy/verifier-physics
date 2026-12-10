@@ -77,7 +77,8 @@ def main(out: Path, only=()):
         L.append(f"| {x['id']} | {x['rule']} | {ec} | {gc} | {er} | {gr} | {tags} | "
                  f"{'yes' if x['pass'] else 'NO: ' + ', '.join(k for k, v in x['checks'].items() if not v)} |")
     n = sum(x["pass"] for x in rows)
-    L += ["", f"{n} / {len(rows)} toys as expected."]
+    L += ["", f"{n} / {len(rows)} toys as expected.", "", "## Counted verdict texts (C2: scope lines included)", ""]
+    L += [f"- {x['id']}: `{x['counted']['verdict_text']}`" for x in rows]
     (out / "TOYS.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return 0 if n == len(rows) else 1

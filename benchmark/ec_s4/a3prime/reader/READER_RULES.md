@@ -424,4 +424,7 @@ the guard. In short:
   preference is read under the package default (A3'-2; `preference_settings` in the certificate).
 - **F4**: a struct / abstract-type header ending in `<:` continues on the next line (A3'-5b); `promote` of scalars
   is read.
+- **Scope (C2)**: `scope_assumptions` in the certificate, and the same lines in the counted verdict text
+  (tripwire_a3.combine): an M5 series helper read as the exact one (bound printed), each M2 intrinsic trusted, the
+  preference defaults that decided a `@static if`.
 - The R0 order is unchanged.

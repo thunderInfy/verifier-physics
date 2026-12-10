@@ -66,7 +66,8 @@ class Judgment:
     ok: bool
     code: str | None = None          # 'operator overload' | 'type-specialised dispatch' | 'external call'
     detail: str = ""
-    methods: list = field(default_factory=list)      # accepted number methods: {"loc", "signature", "how"}
+    methods: list = field(default_factory=list)      # accepted number methods: {"loc", "signature", "how",
+    #                                                  "assumes": [C2 records: M2 intrinsic, M5 series bound]}
     excluded: list = field(default_factory=list)     # methods taking no number: {"loc", "signature", "why"}
     failed: list = field(default_factory=list)       # {"loc", "signature", "why"}
 
@@ -135,13 +136,14 @@ def _judge(src, name) -> Judgment:
         return j                                # only methods for other types: Base's own methods answer numbers
     forwards = 0
     for fd in number:
+        acc = []                                # C2: what the acceptance of this method assumes (M2, M5 series)
         try:
             if name in HELPERS:
-                how = _helper_method(src, fd, name)
+                how = _helper_method(src, fd, name, acc)
                 forwards += how.startswith("M4")
             else:
-                how = _reduce_method(src, fd, name)
-            j.methods.append({"loc": fd.loc, "signature": signature(fd), "how": how})
+                how = _reduce_method(src, fd, name, acc)
+            j.methods.append({"loc": fd.loc, "signature": signature(fd), "how": how, "assumes": acc})
         except NotReduced as e:
             j.failed.append({"loc": fd.loc, "signature": signature(fd), "why": str(e)})
     if not j.failed and name in HELPERS and forwards == len(number):
@@ -191,13 +193,13 @@ def _single_expr(fd):
     raise NotReduced("body is not one expression")
 
 
-def _reduce_method(src, fd, name):
+def _reduce_method(src, fd, name, acc=None):
     if any(p.vararg or p.default is not None for p in fd.params) or fd.kwparams:
         raise NotReduced("varargs, defaults or keywords")
     params = [p.name for p in fd.params]
     if None in params:
         raise NotReduced("an unnamed argument")
-    return _reduce(_single_expr(fd), name, params, fd, src)
+    return _reduce(_single_expr(fd), name, params, fd, src, acc)
 
 
 def _is_param(nd, params):
@@ -230,10 +232,10 @@ def _require_trusted(src, names, what):
                          f"for numbers")
 
 
-def _reduce(e, name, params, fd, src=None):
+def _reduce(e, name, params, fd, src=None, acc=None):
     e = _unparen(e)
     if e.kind == "block" and len(e.args[0]) == 1:
-        return _reduce(e.args[0][0], name, params, fd, src)
+        return _reduce(e.args[0][0], name, params, fd, src, acc)
     if e.kind == "call" and not e.args[2]:
         f, args = e.args[0], e.args[1]
         # M1: Base.f(x...) with the parameters in order, in a method of a MODULE-LOCAL f (in a method added to
@@ -255,6 +257,8 @@ def _reduce(e, name, params, fd, src=None):
             if len(params) != 1 or not _is_param(args[4], params):
                 raise NotReduced("intrinsic not applied to the parameter")
             _check_intrinsic_types(intr, args[2], args[3], fd)
+            if acc is not None:
+                acc.append({"kind": "intrinsic", "intrinsic": intr, "function": name})
             return f"M2 LLVM intrinsic {intr} = {name} on {SUFFIX_TYPES[intr.rsplit('.', 1)[1]]} (A3' trusted base)"
     if e.kind == "if" and not e.args[2] and e.args[3] is not None:
         taken, why = _decide_guard(e.args[0], name, params)
@@ -262,7 +266,7 @@ def _reduce(e, name, params, fd, src=None):
             c = _unparen(e.args[0])
             _require_trusted(src, set(c.args[0]) | {"zero"} if c.kind == "compare" else {"zero"}, "the guard")
         branch = e.args[1] if taken else e.args[3]
-        inner = _reduce(branch, name, params, fd, src)
+        inner = _reduce(branch, name, params, fd, src, acc)
         return f"M3 {why}, so the value is the other side: {inner}" if not taken else f"M3 {why}: {inner}"
     raise NotReduced(f"{_txt(e)} is none of the A3' reductions")
 
@@ -334,7 +338,7 @@ def _txt(nd):
 
 # ------------------------------------------------------------------------------------------ M4, M5: helpers
 
-def _helper_method(src, fd, name):
+def _helper_method(src, fd, name, acc=None):
     if len(fd.params) != 2 or any(p.vararg or p.default is not None or p.name is None for p in fd.params) \
             or fd.kwparams:
         raise NotReduced("not two plain positional arguments")
@@ -356,7 +360,7 @@ def _helper_method(src, fd, name):
                 _require_trusted(src, {"promote", "convert"}, "the promote forward")
                 return f"M4 forwards to {name}(promote({x}, {y})...): another method of {name}, judged itself"
     _require_trusted(src, TRUSTED, "the log-mean body")
-    return _log_mean_body(src, fd, name, stmts, x, y)
+    return _log_mean_body(src, fd, name, stmts, x, y, acc)
 
 
 class _Cond:
@@ -364,7 +368,7 @@ class _Cond:
         self.op, self.left, self.right, self.text = op, left, right, text
 
 
-def _log_mean_body(src, fd, name, stmts, x, y):
+def _log_mean_body(src, fd, name, stmts, x, y, acc=None):
     paths = _paths(src, stmts, {x: RF.atom(X), y: RF.atom(Y)}, [], set(fd.where))
     ax, ay = RF.atom(X), RF.atom(Y)
     lx, ly = RF.atom(f"lam({X})"), RF.atom(f"lam({Y})")
@@ -412,6 +416,9 @@ def _log_mean_body(src, fd, name, stmts, x, y):
             if bound > SERIES_TOL:
                 raise NotReduced(f"series with {n + 1} terms for f^2 < {k}: truncation bound {float(bound):.3g} "
                                  f"> 2^-52")
+            if acc is not None:
+                acc.append({"kind": "series", "helper": name, "terms": n + 1, "K": str(k),
+                            "bound": float(bound)})
             return (f"M5 series: exact formula where `{cond.text}` is false; the {n + 1}-term series of the log "
                     f"mean in f^2 = ((x - y)/(x + y))^2 for f^2 < {k} (relative truncation <= {float(bound):.3g} "
                     f"<= 2^-52, [helper:math] M5)")
@@ -550,6 +557,44 @@ def _log_rf(v: RF):
     for a, e in mono:
         r = r + RF.const(e) * RF.atom(f"lam({a})")
     return r
+
+
+# ------------------------------------------------------------------------------------- C2: scope in the verdict
+
+_HELPER_VALUE = {"ln_mean": "the exact log mean", "inv_ln_mean": "the exact reciprocal log mean"}
+
+
+def scope_lines(judgments, settings) -> list:
+    """Condition C2: the assumptions that limit what a verdict covers, as lines for the verdict text.
+
+    judgments: accepted ec_pm judgments (as_json) the verdict relied on; settings: preference settings
+    ({"setting", "value", ...}) that decided a `@static if`. Lines, in this order:
+      - per helper read with an M5 series branch: '<helper> read as the exact log mean; the source's series differs
+        by <= <bound> (relative)', the bound K'^(n+1)/((2n+3)(1-K')) (the largest over its methods). A helper whose
+        branch is x == y gets no line: it is exact off the diagonal and equal on it.
+      - per M2 intrinsic used: 'trusts LLVM intrinsic <name> = IEEE <f>';
+      - once, if a preference decided a @static if: 'under the package default preferences: <setting=value, ...>'.
+    """
+    series, intr = {}, {}
+    for j in judgments or []:
+        for m in j.get("methods") or []:
+            for a in m.get("assumes") or []:
+                if a["kind"] == "series":
+                    series[a["helper"]] = max(series.get(a["helper"], 0.0), a["bound"])
+                elif a["kind"] == "intrinsic":
+                    intr[a["intrinsic"]] = a["function"]
+    out = [f"{h} read as {_HELPER_VALUE[h]}; the source's series differs by <= {b:.3g} (relative)"
+           for h, b in sorted(series.items())]
+    out += [f"trusts LLVM intrinsic {i} = IEEE {f}" for i, f in sorted(intr.items())]
+    pairs = []
+    for s in settings or []:
+        v = s["value"]
+        p = f"{s['setting']}={str(v).lower() if isinstance(v, bool) else v}"
+        if p not in pairs:
+            pairs.append(p)
+    if pairs:
+        out.append("under the package default preferences: " + ", ".join(sorted(pairs)))
+    return out
 
 
 # ------------------------------------------------------------------------------------------ imports, shadowing
