@@ -351,8 +351,12 @@ class Scanner:
             self.extra = []
         return self.st
 
-    def scope_macros(self, fd):
+    def scope_macros(self, fd, arith_only=False):
+        """The enclosing-scope check (R0.1, S4, S5) for one function. `arith_only` for a registered helper's
+        definition (S3: its file is judged too; its body is not read, so only arithmetic macros matter)."""
         for name, scope, line in fd.macros:
+            if arith_only and name not in ARITH_MACROS:
+                continue
             loc = f"{fd.file}:{line}"
             rec = {"name": name, "scope": scope, "loc": loc, "function": f"{fd.name} {fd.loc}"}
             if rec not in self.st.macros:
@@ -667,7 +671,10 @@ class Scanner:
                             rec["branch"].append(_node_text(nd.args[0]))
                         if nd.kind == "num":
                             rec["literals"].append(nd.args[0])
+                rec["macros"] = [[m, sc, ln] for m, sc, ln in fd.macros]
                 out.append(rec)
+                if len(fd.params) == 2:
+                    self.scope_macros(fd, arith_only=True)    # S3 (changed in review: was not checked)
             desc["source"] = out
         self.st.helpers[name] = desc
 

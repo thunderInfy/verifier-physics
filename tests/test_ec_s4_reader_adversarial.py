@@ -390,3 +390,142 @@ def test_tokenizer_bracket_markers_do_not_fail_the_whole_file():
     fx = J.index_file("t.jl", src)
     assert {f.name for f in fx.functions} == {"flux", "other"}
     assert check(src, "burgers")["verdict"] == V
+
+
+# ------------------------------------------------------------------------------------------------ team rulings
+
+CHANDRASHEKAR_P = """
+@inline function cons2prim_p(u, equations::CompressibleEulerEquations1D)
+    rho, rho_v1, rho_e = u
+    p = (equations.gamma - 1) * (rho_e - (rho_v1^2) / (2 * rho))
+    return SVector(rho, rho_v1 / rho, p)
+end
+@inline function flux(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)
+    rho_ll, v1_ll, p_ll = cons2prim_p(u_ll, equations)
+    rho_rr, v1_rr, p_rr = cons2prim_p(u_rr, equations)
+    beta_ll = rho_ll / (2 * p_ll)
+    beta_rr = rho_rr / (2 * p_rr)
+    rho_mean = ln_mean(rho_ll, rho_rr)
+    beta_mean = ln_mean(beta_ll, beta_rr)
+    rho_avg = 0.5 * (rho_ll + rho_rr)
+    beta_avg = 0.5 * (beta_ll + beta_rr)
+    v1_avg = 0.5 * (v1_ll + v1_rr)
+    p_mean = 0.5 * rho_avg / beta_avg
+    velocity_square_avg = 0.5 * v1_ll^2 + 0.5 * v1_rr^2
+    f1 = rho_mean * v1_avg
+    f2 = f1 * v1_avg + p_mean
+    f3 = f1 * 0.5 * (1 / (equations.gamma - 1) / beta_mean - velocity_square_avg) + f2 * v1_avg
+    return SVector(f1, f2, f3)
+end
+"""
+
+
+def test_ruling_d3b_cons2prim_pressure_is_the_atom_p():
+    # p = (gamma - 1) * (rho_e - rho_v1^2 / (2 rho)) normalises to the atom p, so dividing by it passes D3(b)
+    r = check(e1(CHANDRASHEKAR_P), "euler1d")
+    assert r["verdict"] == V and r["recheck"]["ok"]
+    # gamma + (-1) has the same normal form G (P1), so it is the positive atom too
+    r2 = check(e1(sub(CHANDRASHEKAR_P, "1 / (equations.gamma - 1)", "1 / (equations.gamma + (-1))")), "euler1d")
+    assert r2["verdict"] == V
+
+
+@pytest.mark.parametrize("den", ["(equations.gamma - 2)", "(p_ll - rho_ll)", "(equations.gamma - 1 - p_ll)"])
+def test_ruling_d3b_non_positive_denominators_refuse(den):
+    src = e1(sub(CHANDRASHEKAR_P, "f2 = f1 * v1_avg + p_mean", f"f2 = f1 * v1_avg + p_mean * {den} / {den}"))
+    r = check(src, "euler1d")
+    assert r["verdict"] == U and r["reason"].startswith("denominator sign")
+
+
+def test_ruling_d3_positive_atoms_are_the_declared_ones():
+    import ec_poly as P
+    assert all(P.is_positive_atom(a) for a in ("rho_L", "p_R", "h_L", "G", "g"))
+    assert not any(P.is_positive_atom(a) for a in ("w1_L", "u_L", "n1", "a", "gamma", "lam(rho_L)", "opq#1"))
+    G = P.RF.atom("G")
+    assert P.nf_positive(G) and P.nf_positive(G + P.RF.const(1))                      # gamma - 1, gamma
+    assert not P.nf_positive(G - P.RF.const(1))                                       # gamma - 2
+
+
+def module_block(extra, body):
+    return "module M\n" + extra + "@muladd begin\n" + body + "\nend\nend\n"
+
+
+@pytest.mark.parametrize("extra,file_level", [("", True), ("export flux\n", False), ("using StaticArrays\n", False),
+                                              ("# a comment\n", True)])
+def test_ruling_s1_module_counts_only_if_its_body_is_exactly_the_block(extra, file_level):
+    src = module_block(extra, b())
+    fx = J.index_file("t.jl", src)
+    assert (fx.wrapper is not None) == file_level
+    r = check(src, "burgers", reading="S")
+    if file_level:
+        assert r["verdict"] == V and "macro:muladd" in r["tags"]
+    else:
+        assert r["verdict"] == U and r["reason"] == "arithmetic macro: @muladd (block level)"
+    p = check(src, "burgers", reading="PRIMARY")
+    assert p["verdict"] == U and p["reason"].startswith("arithmetic macro: @muladd")
+
+
+def test_ruling_s1_statement_after_the_block_is_not_file_level():
+    src = "@muladd begin\n" + b() + "\nend\nconst X = 1\n"
+    assert J.index_file("t.jl", src).wrapper is None
+    assert check(src, "burgers", reading="S")["reason"] == "arithmetic macro: @muladd (block level)"
+
+
+def test_ruling_c9_muladd_and_fma_functions_are_tagged():
+    r = check(b(sub(BURGERS, B_EXPR, "fma(u_L, u_L, muladd(u_L, u_R, u_R * u_R)) / 6")), "burgers")
+    assert r["verdict"] == V and {"fn:muladd", "fn:fma"} <= set(r["tags"])
+    r2 = check(b(sub(BURGERS, B_EXPR, "muladd(u_L, u_L, u_L * u_R + u_R^2) / 6")), "burgers")
+    assert r2["verdict"] == V and "fn:muladd" in r2["tags"] and "fn:fma" not in r2["tags"]
+    # a wrong muladd (a*b + c with the wrong c) is still refuted
+    r3 = check(b(sub(BURGERS, B_EXPR, "muladd(u_L, u_L, u_L * u_R) / 6")), "burgers")
+    assert r3["verdict"] == R
+
+
+@pytest.mark.parametrize("macro", ["turbo", "simd"])
+def test_ruling_s1_closed_list_file_level(macro):
+    # under S only @muladd / @fastmath wrapping the whole file are read; a file-level @turbo still refuses (S-6)
+    r = check("@" + macro + " begin\n" + b() + "\nend\n", "burgers", reading="S")
+    assert r["verdict"] == U and r["reason"] == "arithmetic macro: @" + macro + " (file level)"
+
+
+def test_ruling_s1_expression_macro_inside_a_wrapped_file_refuses_under_s():
+    src = "@muladd begin\n" + b(sub(BURGERS, B_EXPR, "@fastmath((u_L^2 + u_L * u_R + u_R^2) / 6)")) + "\nend\n"
+    r = check(src, "burgers", reading="S")
+    assert r["reason"] == "arithmetic macro: @fastmath (expression level)" and "macro:muladd" in r["tags"]
+
+
+def test_ruling_s1_separate_tags():
+    r = check("@fastmath begin\n" + b() + "\nend\n", "burgers", reading="S")
+    assert r["verdict"] == V and r["tags"] == ["macro:fastmath"]
+
+
+def test_ruling_s3_s4_per_file_tags_and_enclosing_record():
+    # the flux's file is plain; the callee it reads lives in a @fastmath-wrapped file: under S that file is judged by
+    # its own top level (tag fastmath only); under the primary it refuses; the record names the callee's file
+    callee = "@fastmath begin\nsixth(x) = x / 6\nend\n"
+    flux = b(sub(BURGERS, B_EXPR, "sixth(u_L^2 + u_L * u_R + u_R^2)"))
+    s = check(flux, "burgers", reading="S", files={"c.jl": callee})
+    assert s["verdict"] == V and s["tags"] == ["macro:fastmath"]
+    macros = s["certificate"]["static"]["macros"]
+    assert {"name": "fastmath", "scope": "file", "loc": "c.jl:1", "function": "sixth c.jl:2"} in macros
+    p = check(flux, "burgers", reading="PRIMARY", files={"c.jl": callee})
+    assert p["reason"] == "arithmetic macro: @fastmath (file level)"
+
+
+@pytest.mark.parametrize("helper_file,primary,s_reading", [
+    ("@muladd begin\n" + HELPERS + "\nend\n", "arithmetic macro: @muladd (file level)", (V, "macro:muladd")),
+    ("using X\n@muladd begin\n" + HELPERS + "\nend\n", "arithmetic macro: @muladd (block level)",
+     (U, "arithmetic macro: @muladd (block level)")),
+    (HELPERS.replace("@inline function ln_mean", "@fastmath function ln_mean"),
+     "arithmetic macro: @fastmath (function level)", (U, "arithmetic macro: @fastmath (function level)")),
+])
+def test_ruling_s3_the_helper_file_is_judged(helper_file, primary, s_reading):
+    # S3: "the flux's file and any helper's file, for example wherever ln_mean lives" (changed in review: the
+    # helpers' definitions were not checked)
+    files = {"h.jl": helper_file}
+    p = check(e1(helpers=""), "euler1d", files=files)
+    assert p["verdict"] == U and p["reason"] == primary
+    s = check(e1(helpers=""), "euler1d", reading="S", files=files)
+    if s_reading[0] == V:
+        assert s["verdict"] == V and s_reading[1] in s["tags"] and s["recheck"]["ok"]
+    else:
+        assert s["verdict"] == U and s["reason"] == s_reading[1]

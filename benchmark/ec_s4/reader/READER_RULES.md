@@ -48,7 +48,11 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **S-1 file-level wrapper.** A macro block `@m begin ... end` is file level iff it is the only top-level statement
   of the file (comments and blank lines aside), or the only statement of a module that is itself the file's only
   statement. Reason: S1 says "wrapping the whole file"; a module wrapper does not change what the code computes.
-  (`index_file`, scope 'file')
+  (`index_file`, scope 'file'). *Team ruling (accepted narrowly):* a module counts only if its body is exactly the
+  macro block, comments aside; one more statement in the module (an `export`, a `using`), or any statement before
+  or after the block in the file, makes the block 'block' level. A string directly before a statement is a
+  docstring in Julia and is not counted as a statement (our reading of "comments aside"). Tested in
+  `tests/test_ec_s4_reader_adversarial.py` (test_ruling_s1_*).
 - **S-2 other wrappers.** A macro block that is not the whole file has scope 'block' and an arithmetic one refuses
   under both readings. Reason: S1 covers exactly the whole-file form; anything else is a different choice.
 - **S-3 definition macros.** A macro written on a definition (`@fastmath function ...`, `@inline @fastmath f(x) =
@@ -60,7 +64,11 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **S-5 who is checked.** The enclosing-scope check (R0.1) covers the key method and every function the reading
   enters (inlined callees, the constructor read for a field). Under S each function is judged by its own file's
   wrapper, and the tags are the union: [macro:muladd], [macro:fastmath]. Reason: S1 is per file, and an inlined
-  callee's arithmetic is part of the formula read.
+  callee's arithmetic is part of the formula read. *Changed in review:* also every same-source definition (two
+  positional parameters) of a registered helper, because S3 names "any helper's file, for example wherever ln_mean
+  lives"; only arithmetic macros are checked there (the helper's body is not read for the value, N4), and they are
+  recorded in `static.helpers[].source[].macros`. Before, a helper in a block-wrapped or @fastmath-defined file was
+  not judged at all.
 - **S-6 S only for @muladd/@fastmath.** Under S a file-level @turbo (or any other arithmetic macro) still refuses.
 
 ## Resolution and the same source (D)
@@ -83,7 +91,13 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
   form (after exact cancellation, `ec_poly.cancel`) is a sum with positive coefficients of monomials in positive
   atoms over denominator factors of the same kind. Positive atoms: rho_S, p_S, h_S, G = gamma - 1, g. Reason: N2
   states the rule for expressions in atoms, and the source's cons2prim gives p as `(gamma - 1) * (rho_e - ...)`,
-  which is the atom p only after simplification (N1 requires that it simplify back exactly).
+  which is the atom p only after simplification (N1 requires that it simplify back exactly). *Team ruling:* (b) is
+  accepted as a widening of N2. "Positive atoms" are the declared atoms only, with gamma - 1 as its own atom G (P1:
+  gamma is read as G + 1 everywhere, so gamma itself is the sum G + 1, never an atom, and gamma - 1 is never the sum
+  gamma + (-1)); a written `gamma + (-1)` has the normal form G and passes by (b). Every denominator met is checked
+  when it is met, so a value whose normal form cancels a factor (e.g. `(x^2 - y^2) / (x - y)`) has already had that
+  factor refused. Tested: a cons2prim `p = (gamma - 1) * (rho_e - rho_v1^2 / (2 rho))` followed by `/ p` passes;
+  `/ (gamma - 2)`, `/ (p - rho)` refuse 'denominator sign' (test_ruling_d3b_*).
 - **D4 helper values are positive.** ln_mean / inv_ln_mean of syntactically positive arguments are syntactically
   positive. Reason: the logarithmic mean of two positive numbers is positive (elementary, proven).
 - **D6 same-source methods before builtins.** *Changed in review (new rule): the reader used to read `sqrt`, `log`,
@@ -176,7 +190,8 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **C8** A comparison or boolean used as a value (not as a condition) is 'unparsed'.
 - **C9 muladd / fma as functions.** `muladd(a, b, c)` and `fma(a, b, c)` are read as a*b + c, tagged [fn:muladd] /
   [fn:fma]. Reason: N3 refuses the *macro*; the function's documented value is a*b + c and only its rounding
-  differs, the same status as [lit:text]. (Proposal; the alternative is 'external call'.)
+  differs, the same status as [lit:text]. *Accepted by the team* (was a proposal; the alternative was 'external
+  call'). Tested: test_ruling_c9_muladd_and_fma_functions_are_tagged.
 - **C10** `zero(x)` -> 0, `one(x)` -> 1, `oftype(x, y)` -> y. *Changed in review:* `zero` of a vector is the zero
   vector; `one` of a vector (a Julia error) and any scalar builtin (`sqrt`, `log`, `inv`, `muladd`, `fma`, the
   helpers) applied to a non-scalar is 'unparsed' (`one(u_ll)` was read as 1: a false VERIFIED on a toy; the others
