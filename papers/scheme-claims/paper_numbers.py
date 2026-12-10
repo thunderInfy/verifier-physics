@@ -2337,8 +2337,11 @@ def _lw_tv_tex(t: dict | None = None) -> str:
 # that was rebased onto main before the merge, so d8689dd is in no public ref (tests: OFF_HISTORY); its twin is the
 # commit where the key begins on the rebased history (measure_lean.commit_with_key on the store's key). If the merge
 # rebases again, set this to commit_with_key's answer then and regenerate numbers.tex. Earlier: 41167ab was its own
-# twin (the run before it, at 991f974, was made on a work branch; its twin is 0830584: docs/lean-certificates.md)
-MAIN_MEASURED_TWIN = "b609dd974496369f8fccc2a9496668938082314d"
+# twin (the run before it, at 991f974, was made on a work branch; its twin is 0830584: docs/lean-certificates.md).
+# 2026-12-10: the run at 91f73b8 (the orbit check's degenerate route) was also made on a work branch, whose key began
+# at b609dd9; the branch was rebased onto main at its merge (91f73b8 -> dc03332, b609dd9 -> 293a71d, same key), so
+# the twin is 293a71d
+MAIN_MEASURED_TWIN = "293a71d5e0f025b064bb146422adff2957e68ab0"
 
 
 def _measured_twin(ml) -> str:
