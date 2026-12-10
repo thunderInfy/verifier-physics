@@ -1,5 +1,6 @@
 import PhysVerify.Expr
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Tactic.Linarith
@@ -102,5 +103,49 @@ theorem EccentricExcluded.refutes {e : Expr} {k : ℕ} {env : ℕ → ℝ} {a₁
   have := hx _ hr₁ _ hr₂
   rw [hExpr_eval, hExpr_eval] at this
   linarith
+
+/-- The degenerate case `EccentricExcluded` cannot reach: `h(r) = r³ f(r)` takes the same value at
+every radius `r > 0` (not only in the boxes: the orbit may leave them). A 1/r³ force is the example. -/
+def HConstant (e : Expr) (k : ℕ) (env : ℕ → ℝ) : Prop :=
+  ∀ x y : ℝ, 0 < x → 0 < y →
+    (hExpr e k).eval (Function.update env k x) = (hExpr e k).eval (Function.update env k y)
+
+/-- **Refutation of the degenerate case.** If `h` is constant on `r > 0`, turning points force
+`ℓ² = h`, so `r'' = 0` everywhere; `r'` vanishes at the perihelion, so `r` is constant, and it cannot
+be in a perihelion box and in a disjoint aphelion box (`b₁ < a₂`). -/
+theorem HConstant.refutes {e : Expr} {k : ℕ} {env : ℕ → ℝ} {a₁ b₁ a₂ b₂ : ℝ}
+    (hc : HConstant e k env) (hsep : b₁ < a₂) {r v : ℝ → ℝ} {ℓ t₁ t₂ : ℝ}
+    (hr : ∀ t, HasDerivAt r (v t) t)
+    (hv : ∀ t, HasDerivAt v (ℓ ^ 2 / r t ^ 3 - e.eval (Function.update env k (r t))) t)
+    (hpos : ∀ t, 0 < r t) (h₁ : IsLocalMin r t₁) (h₂ : IsLocalMax r t₂)
+    (hr₁ : r t₁ ∈ Icc a₁ b₁) (hr₂ : r t₂ ∈ Icc a₂ b₂) : False := by
+  obtain ⟨tp₁, tp₂⟩ := turning_points (f := fun x => e.eval (Function.update env k x)) hr hv hpos h₁ h₂
+  beta_reduce at tp₁ tp₂
+  -- ℓ² = h(r t) at every t
+  have hh : ∀ t, r t ^ 3 * e.eval (Function.update env k (r t)) = ℓ ^ 2 := by
+    intro t
+    have e₁ := hc (r t) (r t₁) (hpos t) (hpos t₁)
+    have e₂ := hc (r t₂) (r t₁) (hpos t₂) (hpos t₁)
+    rw [hExpr_eval, hExpr_eval] at e₁ e₂
+    linarith
+  -- so r'' = 0, r' is constant, and r'(t₁) = 0
+  have hv0 : ∀ t, HasDerivAt v 0 t := by
+    intro t
+    have hacc : ℓ ^ 2 / r t ^ 3 - e.eval (Function.update env k (r t)) = 0 := by
+      rw [sub_eq_zero, div_eq_iff (pow_pos (hpos t) 3).ne', ← hh t]
+      ring
+    have := hv t
+    rwa [hacc] at this
+  have hvc : ∀ t, v t = v t₁ := fun t =>
+    is_const_of_deriv_eq_zero (fun s => (hv0 s).differentiableAt) (fun s => (hv0 s).deriv) t t₁
+  have hv₁ : v t₁ = 0 := h₁.hasDerivAt_eq_zero (hr t₁)
+  -- so r is constant
+  have hr0 : ∀ t, HasDerivAt r 0 t := by
+    intro t
+    have := hr t
+    rwa [hvc t, hv₁] at this
+  have hconst := is_const_of_deriv_eq_zero (fun s => (hr0 s).differentiableAt) (fun s => (hr0 s).deriv) t₁ t₂
+  simp only [Set.mem_Icc] at hr₁ hr₂
+  linarith [hr₁.2, hr₂.1]
 
 end PhysVerify
