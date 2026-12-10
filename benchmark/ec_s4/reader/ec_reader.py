@@ -1,0 +1,1305 @@
+"""The stage 4 flux reader (prereg EC s4, sections N1-N4, N3 surface; amendment S1-S5 secondary reading).
+
+Given a source (one or more Julia files: "the same source", READER_RULES D1), a key (file, line or name, system)
+and a reading ('PRIMARY' or 'S'), it
+
+1. finds the key's method in the file index (ec_jl.index_file) and runs the STATIC phase: the enclosing-scope macro
+   check first (S5), then a syntactic scan of the key's body and of every same-source function it reaches (call
+   graph by name, arity and declared types: READER_RULES D2), collecting every refusal reason with its R0 rank;
+2. if no static reason fired, runs the SEMANTIC phase: evaluates the body per direction with inputs bound to
+   conserved expressions in primitive atoms (N1), producing for every scalar both its exact value (ec_poly.RF) and
+   a node of a hash-consed straight-line trace (the recorded reading the re-check and the witness search use).
+   Semantic reasons (ln / sqrt of non-monomial, helper argument sign, denominator sign) do not stop evaluation;
+   they are collected, so the recorded reason is the first in R0's order, not the first met.
+
+The reason recorded is min(rank) over all collected reasons, ties broken by the order they were found (static:
+key body first, then callees in call-graph order, each in source order; semantic: evaluation order). R0 is in
+READER_RULES.md and in R0_ORDER below; they must agree (a test checks).
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from fractions import Fraction
+
+import ec_jl as J
+from ec_poly import (RF, ONE, is_positive_atom, rf_equal, nf_positive, as_monomial, is_square_rational,
+                     root_atom, Deadline)
+
+# ------------------------------------------------------------------------------------------------ R0
+
+R0_ORDER = [
+    ("R0.1", "arithmetic macro", "scope"),          # file / block / function-level macro enclosing a read method
+    ("R0.2", "unparsed", "parse"),                  # the file or a read body does not parse
+    ("R0.3", "arithmetic macro", "expression"),
+    ("R0.4", "loop", ""),
+    ("R0.5", "mutation", ""),
+    ("R0.6", "external call", ""),
+    ("R0.7", "non-smooth or exp", ""),
+    ("R0.8", "unregistered helper", ""),
+    ("R0.9", "data-dependent branch", ""),
+    ("R0.10", "literal", ""),
+    ("R0.11", "unparsed", "surface"),               # parsed, but a construct outside the N3 surface
+    ("R0.12", "ln of non-monomial", ""),
+    ("R0.13", "sqrt of non-monomial", ""),
+    ("R0.14", "helper argument sign", ""),
+    ("R0.15", "denominator sign", ""),
+]
+RANK = {(c, s): i + 1 for i, (_, c, s) in enumerate(R0_ORDER)}
+DEFAULT_SUB = {"unparsed": "surface", "arithmetic macro": "expression"}
+
+
+def rank_of(code, sub=""):
+    return RANK[(code, sub or DEFAULT_SUB.get(code, ""))]
+
+
+@dataclass
+class Reason:
+    rank: int
+    code: str
+    detail: str
+    loc: str
+    seq: int = 0
+
+    def text(self):
+        return f"{self.code}: {self.detail}" if self.detail else self.code
+
+    def as_json(self):
+        return {"rank": f"R0.{self.rank}", "code": self.code, "detail": self.detail, "loc": self.loc}
+
+
+class Stop(Exception):
+    """Evaluation cannot continue (a reason that leaves no value to carry on with)."""
+
+
+# ------------------------------------------------------------------------------------------------ systems
+
+SYSTEMS = {
+    "euler1d": ("euler", 1), "euler2d": ("euler", 2), "euler3d": ("euler", 3),
+    "swe1d": ("swe", 1), "swe2d": ("swe", 2),
+    "burgers": ("burgers", 1), "advection": ("advection", 1),
+}
+# struct field names mapped to the parameter atoms (READER_RULES F2)
+PARAM_FIELDS = {
+    "euler": {"gamma": "gamma"},
+    "swe": {"gravity": "g", "gravitational_acceleration": "g", "g": "g"},
+    "advection": {"advection_velocity": "a", "a": "a"},
+    "burgers": {},
+}
+
+ARITH_MACROS = {"fastmath", "muladd", "turbo", "tturbo", "avx", "avxt", "simd", "evalpoly", "."}
+S_FILE_MACROS = {"muladd", "fastmath"}
+ANNOT_MACROS = {"inline", "inbounds", "propagate_inbounds", "noinline", "boundscheck"}
+REGISTERED_HELPERS = {"ln_mean", "inv_ln_mean"}
+NONSMOOTH = {"exp", "abs", "min", "max", "sign"}
+BUILTINS = {"sqrt", "log", "inv", "muladd", "fma", "zero", "one", "oftype", "SVector", "tuple", "ifelse"}
+NOT_LITERAL_NAMES = {"pi", "π", "ℯ", "Inf", "NaN", "Inf32", "NaN32", "Inf64", "NaN64", "eps", "floatmin",
+                     "floatmax", "typemax", "typemin"}
+
+# builtin supertypes for dispatch (D2)
+BUILTIN_SUPERS = {
+    "Int": ["Integer", "Real", "Number", "Any"], "Int64": ["Integer", "Real", "Number", "Any"],
+    "Integer": ["Real", "Number", "Any"],
+    "SVector": ["StaticVector", "StaticArray", "AbstractVector", "AbstractArray", "Any"],
+    "AbstractVector": ["AbstractArray", "Any"],
+    "Float64": ["AbstractFloat", "Real", "Number", "Any"],
+    "Real": ["Number", "Any"],
+}
+
+
+# ------------------------------------------------------------------------------------------------ literals
+
+_DEC = re.compile(r"^([+-]?)(\d[\d_]*)?(?:\.([\d_]*))?(?:([eEf])([+-]?\d+))?$")
+
+
+def read_literal(text: str):
+    """(value, info) for a numeric literal's printed text, or raises ValueError('literal: ...')."""
+    t = text
+    if t.lower().startswith(("0x", "-0x")):
+        if "p" in t.lower() or "." in t:
+            raise ValueError("hex float")
+        return Fraction(int(t.replace("_", ""), 16)), {"kind": "int"}
+    if t.lower().startswith(("0b", "0o", "-0b", "-0o")):
+        return Fraction(int(t.replace("_", ""), 0)), {"kind": "int"}
+    m = _DEC.match(t)
+    if not m:
+        raise ValueError("unreadable literal")
+    sign, ip, fp, ek, ev = m.groups()
+    ip = (ip or "").replace("_", "")
+    fp = (fp or "").replace("_", "") if fp is not None else None
+    if not ip and not fp:
+        raise ValueError("unreadable literal")
+    digits = ip + (fp or "")
+    v = Fraction(int(digits or "0"), 10 ** len(fp or ""))
+    if ev is not None:
+        v *= Fraction(10) ** int(ev)
+    if sign == "-":
+        v = -v
+    is_float = fp is not None or ek is not None
+    kind = "float32" if ek == "f" else ("float64" if is_float else "int")
+    return v, {"kind": kind}
+
+
+def inexact_in_binary(v: Fraction, bits=53) -> bool:
+    d = v.denominator
+    if d & (d - 1):
+        return True
+    n = abs(v.numerator)
+    while n and n % 2 == 0:
+        n //= 2
+    return n.bit_length() > bits
+
+
+# ------------------------------------------------------------------------------------------------ source
+
+class Source:
+    """The same source (D1): a set of files at one commit, indexed; functions by name; structs; abstract types."""
+
+    def __init__(self, files: dict[str, str]):
+        self.files = {}
+        self.errors = {}
+        self.funcs: dict[str, list] = {}
+        self.structs: dict[str, J.StructDef] = {}
+        self.abstract: dict[str, str | None] = {}
+        for path in sorted(files):
+            try:
+                fx = J.index_file(path, files[path])
+            except J.JuliaParseError as e:
+                self.errors[path] = str(e)
+                continue
+            self.files[path] = fx
+            for fd in fx.functions:
+                self.funcs.setdefault(fd.name, []).append(fd)
+            for sd in fx.structs:
+                self.structs[sd.name] = sd
+            self.abstract.update(fx.abstract)
+
+    def supertypes(self, t):
+        out, seen = [t], {t}
+        cur = t
+        while True:
+            nxt = None
+            if cur in self.structs:
+                nxt = self.structs[cur].supertype
+            elif cur in self.abstract:
+                nxt = self.abstract[cur]
+            if nxt is None or nxt in seen:
+                break
+            out.append(nxt)
+            seen.add(nxt)
+            cur = nxt
+        extra = []
+        for x in out:
+            extra += BUILTIN_SUPERS.get(x, [])
+        return out + extra + ["Any"]
+
+    def find_key(self, path, line=None, name=None, direction=None):
+        fx = self.files.get(path)
+        if fx is None:
+            return None
+        cands = [fd for fd in fx.functions if (line is None or line in (fd.line, fd.def_line))
+                 and (name is None or fd.name == name)]
+        if direction is not None and len(cands) > 1:
+            want = "Integer" if direction == "orientation" else "AbstractVector"
+            cands = [fd for fd in cands if len(fd.params) >= 3 and fd.params[2].type == want]
+        return cands[0] if len(cands) == 1 else None
+
+
+def type_matches(src: Source, arg_type, param_type):
+    if param_type is None or param_type == "Any" or arg_type is None:
+        return True
+    return param_type in src.supertypes(arg_type)
+
+
+def more_specific(src, a: J.FuncDef, b: J.FuncDef):
+    for pa, pb in zip(a.params, b.params):
+        if pa.type is None and pb.type is not None:
+            return False
+        if pa.type is not None and pb.type is not None and pb.type not in src.supertypes(pa.type):
+            return False
+    return True
+
+
+def resolve(src: Source, name, arg_types, where_vars=()):
+    """Same-source methods for a call (D2): by name, positional arity, declared types; the unique most specific.
+    Returns (fd or None, number of candidates)."""
+    cands = []
+    for fd in src.funcs.get(name, []):
+        if fd.owner_struct is not None:
+            continue
+        if len(fd.params) != len(arg_types) or fd.kwparams or any(p.vararg or p.default for p in fd.params):
+            continue
+        ok = True
+        for p, t in zip(fd.params, arg_types):
+            pt = None if (p.type in fd.where) else p.type
+            if not type_matches(src, t, pt):
+                ok = False
+                break
+        if ok:
+            cands.append(fd)
+    if len(cands) == 1:
+        return cands[0], 1
+    if len(cands) > 1:
+        best = [a for a in cands if all(a is b or more_specific(src, a, b) for b in cands)]
+        if len(best) == 1:
+            return best[0], len(cands)
+    return None, len(cands)
+
+
+def callee_name(f: J.Node):
+    """Name of a called function node: id, qualified (Base.sqrt -> sqrt), curly (SVector{3} -> SVector)."""
+    if f.kind == "id":
+        return f.args[0]
+    if f.kind == "field" and f.args[0].kind in ("id", "field"):
+        return f.args[1]
+    if f.kind == "curly":
+        return callee_name(f.args[0])
+    return None
+
+
+# ------------------------------------------------------------------------------------------------ static phase
+
+@dataclass
+class Static:
+    reasons: list = field(default_factory=list)
+    reachable: list = field(default_factory=list)      # FuncDefs in call-graph order (key first)
+    macros: list = field(default_factory=list)         # [{name, scope, loc, function}]
+    annotations: dict = field(default_factory=dict)    # macro name -> count
+    helpers: dict = field(default_factory=dict)        # registered helper name -> description
+    file_tags: list = field(default_factory=list)      # ['macro:muladd', ...] (S reading)
+    ctor: dict = field(default_factory=dict)           # struct name -> constructor FuncDef (fields read)
+
+
+class Scanner:
+    def __init__(self, src: Source, key: J.FuncDef, system: str, reading: str):
+        self.src, self.key, self.system, self.reading = src, key, system, reading
+        self.kind, self.d = SYSTEMS[system]
+        self.st = Static()
+        self.seq = 0
+        self.bodies = {}
+
+    def add(self, code, detail, loc, sub=""):
+        self.seq += 1
+        self.st.reasons.append(Reason(rank_of(code, sub), code, detail, loc, self.seq))
+
+    def body(self, fd):
+        k = id(fd)
+        if k not in self.bodies:
+            try:
+                self.bodies[k] = J.parse_body(fd)
+            except J.JuliaParseError as e:
+                self.bodies[k] = e
+        return self.bodies[k]
+
+    def run(self):
+        todo = [self.key]
+        seen = set()
+        while todo:
+            fd = todo.pop(0)
+            if id(fd) in seen:
+                continue
+            seen.add(id(fd))
+            self.st.reachable.append(fd)
+            self.scope_macros(fd)
+            todo += self.scan(fd, fd is self.key)
+        return self.st
+
+    def scope_macros(self, fd):
+        for name, scope, line in fd.macros:
+            loc = f"{fd.file}:{line}"
+            rec = {"name": name, "scope": scope, "loc": loc, "function": f"{fd.name} {fd.loc}"}
+            if rec not in self.st.macros:
+                self.st.macros.append(rec)
+            if name in ARITH_MACROS:
+                if scope == "file" and self.reading == "S" and name in S_FILE_MACROS:
+                    tag = f"macro:{name}"
+                    if tag not in self.st.file_tags:
+                        self.st.file_tags.append(tag)
+                    continue
+                self.add("arithmetic macro", f"@{name} ({scope} level)", loc, "scope")
+            elif name in ANNOT_MACROS:
+                self.st.annotations[name] = self.st.annotations.get(name, 0) + 1
+            else:
+                self.add("unparsed", f"macro @{name} on a definition", loc)
+
+    def scan(self, fd, is_key):
+        b = self.body(fd)
+        if isinstance(b, J.JuliaParseError):
+            self.add("unparsed", f"{fd.name}: {b}", fd.loc, "parse")
+            return []
+        for p in fd.params:
+            if p.vararg or p.default is not None:
+                self.add("unparsed", f"{fd.name}: vararg or default parameter", fd.loc)
+        if fd.kwparams:
+            self.add("unparsed", f"{fd.name}: keyword parameters", fd.loc)
+        ptypes = {p.name: (None if p.type in fd.where else p.type) for p in fd.params if p.name}
+        int_params = {n for n, t in ptypes.items() if t is not None and "Integer" in self.src.supertypes(t)}
+        assigned = set(ptypes)
+        for nd in J.walk_nodes(b):
+            if nd.kind in ("assign", "opassign"):
+                lhs = nd.args[0] if nd.kind == "assign" else nd.args[1]
+                for x in (lhs.args[0] if lhs.kind == "tuple" else [lhs]):
+                    if x.kind == "id":
+                        assigned.add(x.args[0])
+                    elif x.kind == "typeassert" and x.args[0].kind == "id":
+                        assigned.add(x.args[0].args[0])
+            elif nd.kind in ("local",) and nd.args[0].kind == "id":
+                assigned.add(nd.args[0].args[0])
+        # subtrees not read as values: type annotations, type parameters, loop heads (the loop itself refuses)
+        skip = set()
+        for nd in J.walk_nodes(b):
+            sub = []
+            if nd.kind == "typeassert":
+                sub = [nd.args[1]]
+            elif nd.kind == "curly":
+                sub = nd.args[1]
+            elif nd.kind in ("for", "while", "comprehension"):
+                sub = [nd.args[0]] if nd.kind != "comprehension" else [nd.args[1]]
+            for x in sub:
+                for y in J.walk_nodes(x):
+                    skip.add(id(y))
+        callees = []
+        cond_nodes = set()
+        called_fn_nodes = set()
+        power_exps = set()
+        for nd in J.walk_nodes(b):
+            if id(nd) in skip:
+                continue
+            loc = f"{fd.file}:{nd.line}"
+            k = nd.kind
+            if k == "if":
+                cond_nodes.add(id(nd.args[0]))
+                for c, _ in nd.args[2]:
+                    cond_nodes.add(id(c))
+                self.check_cond(fd, nd.args[0], int_params, is_key, loc)
+                for c, _ in nd.args[2]:
+                    self.check_cond(fd, c, int_params, is_key, loc)
+            elif k == "macrocall":
+                name = nd.args[0]
+                if name in ARITH_MACROS:
+                    self.add("arithmetic macro", f"@{name} (expression level)", loc, "expression")
+                elif name in ANNOT_MACROS:
+                    self.st.annotations[name] = self.st.annotations.get(name, 0) + 1
+                else:
+                    self.add("unparsed", f"macro @{name}", loc)
+            elif k in ("for", "while", "comprehension", "break", "continue"):
+                self.add("loop", k, loc)
+            elif k in ("assign", "opassign"):
+                lhs = nd.args[0] if k == "assign" else nd.args[1]
+                for x in (lhs.args[0] if lhs.kind == "tuple" else [lhs]):
+                    if x.kind in ("index", "field"):
+                        self.add("mutation", "assignment into " + ("an index" if x.kind == "index" else "a field"),
+                                 loc)
+                    elif x.kind not in ("id", "typeassert"):
+                        self.add("unparsed", f"assignment target {x.kind}", loc)
+                if k == "opassign" and nd.args[0].startswith("."):
+                    self.add("unparsed", "broadcast assignment", loc)
+            elif k == "call":
+                f = nd.args[0]
+                called_fn_nodes.add(id(f))
+                if f.kind == "curly":
+                    called_fn_nodes.add(id(f.args[0]))
+                if f.kind == "field":
+                    called_fn_nodes.add(id(f.args[0]))
+                if nd.args[2]:
+                    self.add("unparsed", "keyword arguments in a call", loc)
+                name = callee_name(f)
+                if name is None:
+                    self.add("unparsed", "call of a computed function", loc)
+                    continue
+                if name.endswith("!"):
+                    self.add("mutation", f"call {name}", loc)
+                    continue
+                if name == "ifelse":
+                    if len(nd.args[1]) == 3:
+                        cond_nodes.add(id(nd.args[1][0]))
+                        self.check_cond(fd, nd.args[1][0], int_params, is_key, loc)
+                    continue
+                if name in REGISTERED_HELPERS:
+                    self.describe_helper(name)
+                    continue
+                if name in NONSMOOTH:
+                    self.add("non-smooth or exp", name, loc)
+                    continue
+                if name == "new" and fd.owner_struct is not None:
+                    continue
+                if name in BUILTINS:
+                    continue
+                if name in self.src.structs and (fd.owner_struct == name or
+                                                 len(nd.args[1]) == len(self.src.structs[name].fields)):
+                    continue   # default constructor with every field (F1)
+                types = [self.static_type(a, ptypes) for a in nd.args[1]]
+                tgt, ncand = resolve(self.src, name, types)
+                if tgt is None:
+                    self.add("external call", name + (f" (dispatch: {ncand} methods match)" if ncand else ""), loc)
+                    continue
+                bt = self.body(tgt)
+                if not isinstance(bt, J.JuliaParseError) and self.has_data_branch(tgt, bt):
+                    # a same-source helper with a data-dependent branch (N4/M5): refused by name; its body is not
+                    # scanned further, so what its branch uses (abs, a comparison) is not reported separately
+                    self.add("unregistered helper", name, f"{tgt.loc}")
+                    continue
+                callees.append(tgt)
+            elif k == "bcall":
+                self.add("unparsed", "broadcast call", loc)
+            elif k == "binop":
+                op = nd.args[0]
+                if op.startswith(".") or op in ("\\", "%", "&", "|", "÷", "<<", ">>", ">>>", "⊻", "±", "∓"):
+                    self.add("unparsed", f"operator {op}", loc)
+                elif op in ("⋅", "×"):
+                    self.add("external call", f"operator {op}", loc)
+                elif op == "//":
+                    if not all(self.int_literal(x) is not None for x in nd.args[1:]):
+                        self.add("unparsed", "// of non-literals", loc)
+                elif op in ("^",):
+                    power_exps.add(id(nd.args[2]))
+                    if self.int_literal(nd.args[2]) is None:
+                        self.add("unparsed", "power with a non-integer-literal exponent", loc)
+            elif k == "unop":
+                if nd.args[0] not in ("-", "+"):
+                    self.add("unparsed" if nd.args[0] != "√" else "external call", f"unary {nd.args[0]}", loc)
+            elif k == "num":
+                if id(nd) in power_exps:
+                    continue
+                try:
+                    v, info = read_literal(nd.args[0])
+                except ValueError as e:
+                    self.add("literal", f"{nd.args[0]} ({e})", loc)
+            elif k == "id":
+                pass
+            elif k == "field":
+                if id(nd) in called_fn_nodes:
+                    continue
+                self.check_field(fd, nd, ptypes, loc)
+            elif k == "index":
+                for ix in nd.args[1]:
+                    if self.int_literal(ix) is None and not (ix.kind == "id" and ix.args[0] in int_params):
+                        self.add("unparsed", "index that is not a literal or the orientation", loc)
+            elif k in ("splat", "lambda", "innerfunction", "try", "range", "symbol", "str", "adjoint", "const",
+                       "global", "curly"):
+                if k == "curly" and id(nd) in called_fn_nodes:
+                    continue
+                self.add("unparsed", k, loc)
+            elif k in ("compare", "and", "or", "bool"):
+                if id(nd) not in cond_nodes and not self.inside_cond(nd, cond_nodes, b):
+                    self.add("unparsed", f"{k} used as a value", loc)
+        # free names
+        for nd in J.walk_nodes(b):
+            if nd.kind == "id" and id(nd) not in called_fn_nodes and id(nd) not in skip:
+                nm = nd.args[0]
+                if nm in assigned or nm in ("nothing",):
+                    continue
+                loc = f"{fd.file}:{nd.line}"
+                if nm in NOT_LITERAL_NAMES:
+                    self.add("literal", nm, loc)
+                else:
+                    self.add("external call", f"global {nm}", loc)
+        return callees
+
+    def inside_cond(self, nd, cond_nodes, body):
+        # compare/and/or nested inside a condition node
+        for c in J.walk_nodes(body):
+            if id(c) in cond_nodes:
+                for x in J.walk_nodes(c):
+                    if x is nd:
+                        return True
+        return False
+
+    @staticmethod
+    def int_literal(nd):
+        if nd.kind == "num":
+            try:
+                v, info = read_literal(nd.args[0])
+            except ValueError:
+                return None
+            if info["kind"] == "int":
+                return int(v)
+        if nd.kind == "paren":
+            return Scanner.int_literal(nd.args[0])
+        if nd.kind == "unop" and nd.args[0] == "-":
+            v = Scanner.int_literal(nd.args[1])
+            return None if v is None else -v
+        return None
+
+    def static_type(self, a, ptypes):
+        if a.kind == "id" and a.args[0] in ptypes:
+            return ptypes[a.args[0]]
+        if self.int_literal(a) is not None:
+            return "Int"
+        return None
+
+    def cond_is_static(self, node, int_params):
+        """A branch condition read per orientation: every name in it an Integer-typed parameter, else literals."""
+        for x in J.walk_nodes(node):
+            if x.kind == "id" and x.args[0] not in int_params:
+                return False
+            if x.kind in ("call", "field", "index", "bcall", "macrocall"):
+                return False
+        return True
+
+    def check_cond(self, fd, cond, int_params, is_key, loc):
+        if not self.cond_is_static(cond, int_params):
+            if is_key:
+                self.add("data-dependent branch", _node_text(cond), loc)
+            # in a callee it is reported as 'unregistered helper: name' at the call site
+
+    def has_data_branch(self, fd, body):
+        ptypes = {p.name: p.type for p in fd.params if p.name}
+        int_params = {n for n, t in ptypes.items() if t is not None and "Integer" in self.src.supertypes(t)}
+        for nd in J.walk_nodes(body):
+            if nd.kind == "if":
+                conds = [nd.args[0]] + [c for c, _ in nd.args[2]]
+                if any(not self.cond_is_static(c, int_params) for c in conds):
+                    return True
+            if nd.kind == "call" and callee_name(nd.args[0]) == "ifelse" and nd.args[1]:
+                if not self.cond_is_static(nd.args[1][0], int_params):
+                    return True
+        return False
+
+    def check_field(self, fd, nd, ptypes, loc):
+        obj, fname = nd.args
+        if obj.kind == "id" and obj.args[0] in ptypes and ptypes[obj.args[0]] in self.src.structs:
+            T = ptypes[obj.args[0]]
+            if fname in PARAM_FIELDS[self.kind]:
+                return
+            ctor, why = find_constructor(self.src, T)
+            if ctor is None:
+                self.add("external call", f"field {obj.args[0]}.{fname} ({why})", loc)
+                return
+            sd = self.src.structs[T]
+            if fname not in [f for f, _ in sd.fields]:
+                self.add("external call", f"field {obj.args[0]}.{fname} (not a field of {T})", loc)
+                return
+            if T not in self.st.ctor:
+                self.st.ctor[T] = ctor
+                self.scope_macros(ctor)
+                self.scan(ctor, False)
+            return
+        if obj.kind == "id" and obj.args[0] in ptypes:
+            self.add("external call", f"field {obj.args[0]}.{fname} (argument type {ptypes[obj.args[0]]})", loc)
+            return
+        self.add("unparsed", f"field access .{fname}", loc)
+
+    def describe_helper(self, name):
+        if name in self.st.helpers:
+            return
+        desc = {"name": name, "rule": "N4 [helper:math]", "source": None}
+        fds = [fd for fd in self.src.funcs.get(name, []) if fd.owner_struct is None]
+        if fds:
+            out = []
+            for fd in fds:
+                b = self.body(fd)
+                rec = {"loc": fd.loc, "branch": [], "literals": []}
+                if isinstance(b, J.JuliaParseError):
+                    rec["parse_error"] = str(b)
+                else:
+                    for nd in J.walk_nodes(b):
+                        if nd.kind == "if":
+                            rec["branch"].append(_node_text(nd.args[0]))
+                        if nd.kind == "num":
+                            rec["literals"].append(nd.args[0])
+                out.append(rec)
+            desc["source"] = out
+        self.st.helpers[name] = desc
+
+
+def _node_text(nd):
+    k = nd.kind
+    a = nd.args
+    if k == "num" or k == "id":
+        return a[0]
+    if k == "binop":
+        return f"({_node_text(a[1])} {a[0]} {_node_text(a[2])})"
+    if k == "compare":
+        s = _node_text(a[1][0])
+        for op, x in zip(a[0], a[1][1:]):
+            s += f" {op} {_node_text(x)}"
+        return s
+    if k == "unop":
+        return f"{a[0]}{_node_text(a[1])}"
+    if k == "call":
+        return f"{_node_text(a[0])}({', '.join(_node_text(x) for x in a[1])})"
+    if k == "paren":
+        return f"({_node_text(a[0])})"
+    if k == "field":
+        return f"{_node_text(a[0])}.{a[1]}"
+    if k == "index":
+        return f"{_node_text(a[0])}[{', '.join(_node_text(x) for x in a[1])}]"
+    return k
+
+
+def find_constructor(src: Source, T):
+    """The one-argument constructor of struct T (F1): inner (calls new) or outer (calls T with all fields)."""
+    sd = src.structs.get(T)
+    if sd is None:
+        return None, "no struct definition in the source"
+    cands = [fd for fd in src.funcs.get(T, []) if len(fd.params) == 1 and not fd.kwparams]
+    if len(cands) != 1:
+        return None, f"{len(cands)} one-argument constructors"
+    return cands[0], ""
+
+
+# ------------------------------------------------------------------------------------------------ values, trace
+
+class Trace:
+    def __init__(self):
+        self.nodes = []
+        self.ix = {}
+
+    def add(self, *node):
+        k = node
+        if k in self.ix:
+            return self.ix[k]
+        self.nodes.append(list(node))
+        self.ix[k] = len(self.nodes) - 1
+        return self.ix[k]
+
+
+@dataclass
+class Sc:
+    rf: RF
+    node: int
+    pos: bool = False
+
+
+@dataclass
+class Vec:
+    items: list
+
+
+@dataclass
+class IntV:
+    k: int
+
+
+@dataclass
+class BoolV:
+    b: bool
+
+
+@dataclass
+class EqV:
+    type: str
+
+
+@dataclass
+class StructV:
+    type: str
+    fields: dict
+
+
+class Alg:
+    """Scalar operations producing (exact value, trace node, positivity flag). Semantic reasons go to `sink`."""
+
+    def __init__(self, trace: Trace, sink):
+        self.t = trace
+        self.sink = sink
+        self.helpers_used = set()
+        self.opaque = 0
+
+    def const(self, q):
+        q = Fraction(q)
+        return Sc(RF.const(q), self.t.add("const", str(q)), q > 0)
+
+    def atom(self, a):
+        return Sc(RF.atom(a), self.t.add("atom", a), is_positive_atom(a))
+
+    def gamma(self):
+        return self.add(self.atom("G"), self.const(1))
+
+    def add(self, x, y):
+        return Sc(x.rf + y.rf, self.t.add("add", x.node, y.node), x.pos and y.pos)
+
+    def sub(self, x, y):
+        return Sc(x.rf - y.rf, self.t.add("sub", x.node, y.node), False)
+
+    def neg(self, x):
+        return Sc(-x.rf, self.t.add("neg", x.node), False)
+
+    def mul(self, x, y):
+        return Sc(x.rf * y.rf, self.t.add("mul", x.node, y.node), x.pos and y.pos)
+
+    def positive(self, x: Sc) -> bool:
+        return x.pos or nf_positive(x.rf)
+
+    def div(self, x, y, loc):
+        p = self.positive(y)
+        if not p:
+            self.sink("denominator sign", "denominator not syntactically positive", loc)
+        if y.rf.is_zero():
+            raise Stop("division by zero")
+        return Sc(x.rf / y.rf, self.t.add("div", x.node, y.node), x.pos and p)
+
+    def pow(self, x, k, loc):
+        if k < 0:
+            if not self.positive(x):
+                self.sink("denominator sign", "negative power of a base not syntactically positive", loc)
+            if x.rf.is_zero():
+                raise Stop("division by zero")
+        return Sc(x.rf ** k, self.t.add("pow", x.node, k), x.pos)
+
+    def opaque_value(self, why):
+        self.opaque += 1
+        a = f"opq#{self.opaque}"
+        return Sc(RF.atom(a), self.t.add("opaque", why, self.opaque), False)
+
+    def log_rf(self, x: Sc):
+        m = as_monomial(x.rf)
+        if m is None:
+            return None
+        c, mono, j = m
+        r = RF.const(0)
+        if c != 1:
+            r = r + RF.atom(f"lam[{c}]")
+        for a, e in mono:
+            if a.startswith("c["):
+                r = r + RF.const(e) * RF.atom(f"lam[{a[2:-1]}]")
+            else:
+                r = r + RF.const(e) * RF.atom(f"lam({a})")
+        if j:
+            r = r + RF.const(j) * RF.atom("lam(gamma)")
+        return r
+
+    def ln(self, x, loc):
+        r = self.log_rf(x)
+        if r is None:
+            self.sink("ln of non-monomial", "", loc)
+            return self.opaque_value("ln")
+        return Sc(r, self.t.add("ln", x.node), False)
+
+    def sqrt(self, x, loc):
+        m = as_monomial(x.rf)
+        if m is None or m[2] % 2:
+            self.sink("sqrt of non-monomial", "", loc)
+            return self.opaque_value("sqrt")
+        c, mono, j = m
+        if any((e / 2).denominator > 2 for _, e in mono):
+            self.sink("sqrt of non-monomial", "quarter power", loc)
+            return self.opaque_value("sqrt")
+        r = RF.const(1)
+        s = is_square_rational(c)
+        if s is not None:
+            r = RF.const(s)
+        else:
+            r = RF({((root_atom(c), Fraction(1, 2)),): ONE})
+        for a, e in mono:
+            r = r * RF({((a, e / 2),): ONE}) if not a.startswith("c[") else r * RF({((a, e / 2),): ONE})
+        if j:
+            r = r * RF({(("G", ONE),): ONE, (): ONE}) ** (j // 2)
+        return Sc(r, self.t.add("sqrt", x.node), True)
+
+    def helper(self, name, x, y, loc):
+        self.helpers_used.add(name)
+        if not (self.positive(x) and self.positive(y)):
+            self.sink("helper argument sign", name, loc)
+        node = self.t.add(name, x.node, y.node)
+        if rf_equal(x.rf, y.rf):
+            v = x.rf if name == "ln_mean" else RF.const(1) / x.rf
+            return Sc(v, node, True)
+        lx, ly = self.log_rf(x), self.log_rf(y)
+        if lx is None or ly is None:
+            self.sink("ln of non-monomial", f"argument of {name}", loc)
+            return self.opaque_value(name)
+        num, den = x.rf - y.rf, lx - ly
+        if den.is_zero():
+            raise Stop("log difference formally zero with arguments formally different")
+        v = num / den if name == "ln_mean" else den / num
+        return Sc(v, node, True)
+
+
+# ------------------------------------------------------------------------------------------------ evaluator
+
+class Ret(Exception):
+    def __init__(self, v):
+        self.v = v
+
+
+class Env:
+    def __init__(self, parent=None):
+        self.vars = {}
+        self.parent = parent
+
+    def lookup(self, k):
+        e = self
+        while e is not None:
+            if k in e.vars:
+                return e.vars[k]
+            e = e.parent
+        raise KeyError(k)
+
+    def set(self, k, v):
+        e = self
+        while e is not None:
+            if k in e.vars:
+                e.vars[k] = v
+                return
+            e = e.parent
+        self.vars[k] = v
+
+
+class Evaluator:
+    def __init__(self, src: Source, static: Static, scanner: Scanner, alg: Alg, sink):
+        self.src, self.static, self.scanner, self.alg, self.sink = src, static, scanner, alg, sink
+        self.inlined = []          # [(name, loc)]
+        self.literals = []         # literal records
+        self.tags = set()
+        self.depth = 0
+        self.fields_cache = {}
+
+    # -- functions
+    def call_function(self, fd: J.FuncDef, args: list):
+        if fd not in self.static.reachable and fd not in self.static.ctor.values():
+            n_before = len(self.static.reasons)
+            self.static.reachable.append(fd)
+            self.scanner.scope_macros(fd)
+            self.scanner.scan(fd, False)
+            if len(self.static.reasons) > n_before:
+                raise Stop("late static reason")
+        rec = (fd.name, fd.loc)
+        if rec not in self.inlined:
+            self.inlined.append(rec)
+        self.depth += 1
+        if self.depth > 64:
+            self.sink("unparsed", "recursion depth", fd.loc)
+            raise Stop("recursion")
+        body = self.scanner.body(fd)
+        env = Env()
+        for p, a in zip(fd.params, args):
+            if p.name:
+                env.vars[p.name] = a
+        env.vars["__fd__"] = fd
+        try:
+            v = self.block(body, env)
+        except Ret as r:
+            v = r.v
+        self.depth -= 1
+        return v
+
+    def loc(self, env, nd):
+        fd = env.lookup("__fd__")
+        return f"{fd.file}:{nd.line}"
+
+    # -- statements
+    def block(self, b: J.Node, env):
+        v = None
+        for s in b.args[0]:
+            v = self.stmt(s, env)
+        return v
+
+    def stmt(self, s, env):
+        k = s.kind
+        if k == "return":
+            raise Ret(None if s.args[0] is None else self.ev(s.args[0], env))
+        if k == "assign":
+            v = self.ev(s.args[1], env)
+            self.bind(s.args[0], v, env)
+            return v
+        if k == "opassign":
+            op, lhs, rhs = s.args
+            if lhs.kind != "id":
+                raise Stop("unparsed opassign")
+            cur = env.lookup(lhs.args[0])
+            v = self.arith(op[:-1], cur, self.ev(rhs, env), env, s)
+            env.set(lhs.args[0], v)
+            return v
+        if k == "local":
+            inner = s.args[0]
+            if inner.kind == "assign":
+                v = self.ev(inner.args[1], env)
+                env.vars[inner.args[0].args[0]] = v
+                return v
+            return None
+        return self.ev(s, env)
+
+    def bind(self, lhs, v, env):
+        if lhs.kind == "typeassert":
+            lhs = lhs.args[0]
+        if lhs.kind == "id":
+            env.set(lhs.args[0], v)
+            return
+        if lhs.kind == "tuple":
+            if not isinstance(v, Vec) or len(v.items) < len(lhs.args[0]):
+                self.sink("unparsed", "destructuring of a non-tuple", self.loc(env, lhs))
+                raise Stop("destructure")
+            for x, item in zip(lhs.args[0], v.items):
+                self.bind(x, item, env)
+            return
+        raise Stop("assignment target")
+
+    # -- expressions
+    def ev(self, nd, env):
+        k = nd.kind
+        a = nd.args
+        if k == "num":
+            v, info = read_literal(a[0])
+            rec = {"text": a[0], "value": str(v), "kind": info["kind"],
+                   "inexact_binary": inexact_in_binary(v, 24 if info["kind"] == "float32" else 53),
+                   "loc": self.loc(env, nd)}
+            self.literals.append(rec)
+            if info["kind"] == "int":
+                return IntV(int(v))      # an Int: dispatches as Int (D2); arithmetic converts it exactly
+            return self.alg.const(v)
+        if k == "id":
+            try:
+                return env.lookup(a[0])
+            except KeyError:
+                self.sink("external call", f"global {a[0]}", self.loc(env, nd))
+                raise Stop("free name")
+        if k == "paren":
+            return self.ev(a[0], env)
+        if k == "typeassert":
+            return self.ev(a[0], env)
+        if k == "block":
+            return self.block(nd, env)
+        if k == "tuple" or k == "vect":
+            return Vec([self.ev(x, env) for x in a[0]])
+        if k == "macrocall":
+            name, args = a
+            if name in ANNOT_MACROS and len(args) == 1:
+                return self.stmt(args[0], env)
+            raise Stop("macro")
+        if k == "unop":
+            x = self.ev(a[1], env)
+            if a[0] == "+":
+                return x
+            return self.negate(x, env, nd)
+        if k == "binop":
+            op = a[0]
+            if op == "^":
+                x = self.ev(a[1], env)
+                e = Scanner.int_literal(a[2])
+                return self.power(x, e, env, nd)
+            if op == "//":
+                p, q = Scanner.int_literal(a[1]), Scanner.int_literal(a[2])
+                v = Fraction(p, q)
+                self.literals.append({"text": f"{p}//{q}", "value": str(v), "kind": "rational",
+                                      "inexact_binary": False, "loc": self.loc(env, nd)})
+                return self.alg.const(v)
+            x = self.ev(a[1], env)
+            y = self.ev(a[2], env)
+            if op == "/" and Scanner.int_literal(a[1]) is not None and Scanner.int_literal(a[2]) is not None:
+                q = Fraction(Scanner.int_literal(a[1]), Scanner.int_literal(a[2]))
+                if inexact_in_binary(q):
+                    self.tags.add("lit:text")
+                    self.literals.append({"text": f"{a[1].args[0]}/{a[2].args[0]}", "value": str(q),
+                                          "kind": "integer division", "inexact_binary": True,
+                                          "loc": self.loc(env, nd)})
+            return self.arith(op, x, y, env, nd)
+        if k == "call":
+            return self.call(nd, env)
+        if k == "index":
+            obj = self.ev(a[0], env)
+            if len(a[1]) != 1:
+                raise Stop("multi-index")
+            ix = self.as_int(self.ev(a[1][0], env) if Scanner.int_literal(a[1][0]) is None
+                             else IntV(Scanner.int_literal(a[1][0])))
+            if not isinstance(obj, Vec) or ix is None or not 1 <= ix <= len(obj.items):
+                self.sink("unparsed", "index out of range or not a vector", self.loc(env, nd))
+                raise Stop("index")
+            return obj.items[ix - 1]
+        if k == "field":
+            return self.field(nd, env)
+        if k == "if":
+            cond, then, elifs, els = a
+            for c, blk in [(cond, then)] + list(elifs):
+                b = self.truth(c, env)
+                if b:
+                    return self.block(blk, env)
+            if els is not None:
+                return self.block(els, env)
+            return None
+        if k == "let":
+            binds, body = a
+            inner = Env(env)
+            for bnd in binds:
+                if bnd.kind == "assign" and bnd.args[0].kind == "id":
+                    inner.vars[bnd.args[0].args[0]] = self.ev(bnd.args[1], env)
+                elif bnd.kind == "id":
+                    inner.vars[bnd.args[0]] = env.lookup(bnd.args[0])
+                else:
+                    raise Stop("let binding")
+            return self.block(body, inner)
+        if k in ("compare", "and", "or", "bool"):
+            return BoolV(self.truth(nd, env))
+        self.sink("unparsed", k, self.loc(env, nd))
+        raise Stop(k)
+
+    def as_int(self, v):
+        if isinstance(v, IntV):
+            return v.k
+        if isinstance(v, Sc):
+            c = v.rf.const_value()
+            if c is not None and c.denominator == 1:
+                return int(c)
+        return None
+
+    def truth(self, c, env):
+        k = c.kind
+        if k == "bool":
+            return c.args[0]
+        if k == "paren":
+            return self.truth(c.args[0], env)
+        if k == "and":
+            return self.truth(c.args[0], env) and self.truth(c.args[1], env)
+        if k == "or":
+            return self.truth(c.args[0], env) or self.truth(c.args[1], env)
+        if k == "unop" and c.args[0] == "!":
+            return not self.truth(c.args[1], env)
+        if k == "compare":
+            ops, items = c.args
+            vals = [self.as_int(self.ev(x, env)) if Scanner.int_literal(x) is None
+                    else Scanner.int_literal(x) for x in items]
+            if any(v is None for v in vals):
+                self.sink("data-dependent branch", "", self.loc(env, c))
+                raise Stop("branch")
+            res = True
+            for op, x, y in zip(ops, vals, vals[1:]):
+                res = res and {"==": x == y, "===": x == y, "!=": x != y, "!==": x != y, "<": x < y, ">": x > y,
+                               "<=": x <= y, ">=": x >= y, "≤": x <= y, "≥": x >= y, "≠": x != y}.get(op, None)
+                if res is None:
+                    raise Stop("comparison operator")
+            return res
+        self.sink("data-dependent branch", "", self.loc(env, c))
+        raise Stop("branch")
+
+    def negate(self, x, env, nd):
+        if isinstance(x, Sc):
+            return self.alg.neg(x)
+        if isinstance(x, Vec):
+            return Vec([self.negate(i, env, nd) for i in x.items])
+        if isinstance(x, IntV):
+            return IntV(-x.k)
+        raise Stop("negate")
+
+    def power(self, x, e, env, nd):
+        if isinstance(x, IntV):
+            x = self.alg.const(x.k)
+        if not isinstance(x, Sc):
+            raise Stop("power of non-scalar")
+        return self.alg.pow(x, e, self.loc(env, nd))
+
+    def scalar(self, v):
+        if isinstance(v, IntV):
+            return self.alg.const(v.k)
+        return v
+
+    def arith(self, op, x, y, env, nd):
+        x, y = self.scalar(x), self.scalar(y)
+        A = self.alg
+        loc = self.loc(env, nd)
+        if isinstance(x, Sc) and isinstance(y, Sc):
+            if op == "+":
+                return A.add(x, y)
+            if op == "-":
+                return A.sub(x, y)
+            if op == "*":
+                return A.mul(x, y)
+            if op == "/":
+                return A.div(x, y, loc)
+            if op == "^":
+                raise Stop("power")
+        if isinstance(x, Vec) and isinstance(y, Vec) and op in ("+", "-") and len(x.items) == len(y.items):
+            return Vec([self.arith(op, p, q, env, nd) for p, q in zip(x.items, y.items)])
+        if isinstance(x, Sc) and isinstance(y, Vec) and op == "*":
+            return Vec([self.arith("*", x, q, env, nd) for q in y.items])
+        if isinstance(x, Vec) and isinstance(y, Sc) and op in ("*", "/"):
+            return Vec([self.arith(op, p, y, env, nd) for p in x.items])
+        self.sink("unparsed", f"operator {op} on these operands", loc)
+        raise Stop("arith")
+
+    def field(self, nd, env):
+        obj, fname = nd.args
+        o = self.ev(obj, env)
+        loc = self.loc(env, nd)
+        if isinstance(o, StructV):
+            if fname in o.fields:
+                return o.fields[fname]
+            raise Stop("struct field")
+        if not isinstance(o, EqV):
+            self.sink("unparsed", f"field .{fname}", loc)
+            raise Stop("field")
+        kind = self.scanner.kind
+        pf = PARAM_FIELDS[kind]
+        if fname in pf:
+            return self.param_value(pf[fname])
+        key = (o.type, fname)
+        if key not in self.fields_cache:
+            ctor = self.static.ctor.get(o.type)
+            if ctor is None:
+                self.sink("external call", f"field .{fname}", loc)
+                raise Stop("field")
+            param = self.param_value(next(iter(set(pf.values()))) if pf else None)
+            sv = self.call_constructor(ctor, param, o.type)
+            for f, v in sv.fields.items():
+                self.fields_cache[(o.type, f)] = v
+            # the parameter field of the constructed struct must be the parameter itself (F1)
+            for f, atom in pf.items():
+                if f in sv.fields and not (isinstance(sv.fields[f], Sc)
+                                           and rf_equal(sv.fields[f].rf, self.param_value(atom).rf)):
+                    self.sink("external call", f"constructor of {o.type} does not store the parameter in .{f}",
+                              ctor.loc)
+                    raise Stop("ctor")
+        if key not in self.fields_cache:
+            raise Stop("field")
+        return self.fields_cache[key]
+
+    def param_value(self, atom):
+        if atom == "gamma":
+            return self.alg.gamma()
+        if atom is None:
+            raise Stop("no parameter")
+        return self.alg.atom(atom)
+
+    def call_constructor(self, ctor, param, T):
+        sd = self.src.structs[T]
+        self.ctor_target = (T, [f for f, _ in sd.fields])
+        v = self.call_function(ctor, [param])
+        if not isinstance(v, StructV):
+            self.sink("external call", f"constructor of {T} not read", ctor.loc)
+            raise Stop("ctor")
+        return v
+
+    def call(self, nd, env):
+        f, args, kws = nd.args
+        name = callee_name(f)
+        loc = self.loc(env, nd)
+        A = self.alg
+        if name == "new" or (name in self.src.structs and getattr(self, "ctor_target", (None,))[0] == name):
+            T, fields = self.ctor_target
+            vals = [self.ev(x, env) for x in args]
+            if len(vals) != len(fields):
+                self.sink("external call", f"{name}(...) with {len(vals)} arguments", loc)
+                raise Stop("new")
+            return StructV(T, dict(zip(fields, vals)))
+        if name in ("SVector", "tuple"):
+            return Vec([self.ev(x, env) for x in args])
+        if name == "ifelse":
+            b = self.truth(args[0], env)
+            return self.ev(args[1] if b else args[2], env)
+        vals = [self.ev(x, env) for x in args]
+        if name in REGISTERED_HELPERS and len(vals) == 2:
+            x, y = map(self.scalar, vals)
+            return A.helper(name, x, y, loc)
+        if name == "sqrt" and len(vals) == 1:
+            return A.sqrt(self.scalar(vals[0]), loc)
+        if name == "log" and len(vals) == 1:
+            return A.ln(self.scalar(vals[0]), loc)
+        if name == "inv" and len(vals) == 1:
+            return A.div(A.const(1), self.scalar(vals[0]), loc)
+        if name in ("muladd", "fma") and len(vals) == 3:
+            self.tags.add(f"fn:{name}")
+            x, y, z = map(self.scalar, vals)
+            return A.add(A.mul(x, y), z)
+        if name in ("zero", "one") and len(vals) == 1:
+            return A.const(0 if name == "zero" else 1)
+        if name == "oftype" and len(vals) == 2:
+            return vals[1]
+        types = [self.value_type(v) for v in vals]
+        fd, n = resolve(self.src, name, types)
+        if fd is None:
+            self.sink("external call", name, loc)
+            raise Stop("external")
+        return self.call_function(fd, vals)
+
+    def value_type(self, v):
+        if isinstance(v, EqV):
+            return v.type
+        if isinstance(v, IntV):
+            return "Int"
+        if isinstance(v, Vec):
+            return "SVector"
+        if isinstance(v, Sc):
+            return "Float64"
+        return None
+
+
+# ------------------------------------------------------------------------------------------------ the reading API
+
+@dataclass
+class Reading:
+    """One evaluation of the key's method: the flux vector (Sc values) and what was read."""
+    outputs: list
+    inputs: dict
+
+
+class KeyReader:
+    def __init__(self, src: Source, key: J.FuncDef, system: str, reading: str = "PRIMARY"):
+        assert reading in ("PRIMARY", "S")
+        self.src, self.key, self.system, self.reading = src, key, system, reading
+        self.kind, self.d = SYSTEMS[system]
+        self.scanner = Scanner(src, key, system, reading)
+        self.static = None
+        self.trace = Trace()
+        self.semantic: list = []
+        self.seq = 10 ** 6
+        self.alg = Alg(self.trace, self.sink)
+        self.ev = None
+
+    def sink(self, code, detail, loc):
+        self.seq += 1
+        r = Reason(rank_of(code), code, detail, loc, self.seq)
+        if all((x.code, x.detail, x.loc) != (code, detail, loc) for x in self.semantic):
+            self.semantic.append(r)
+
+    def run_static(self):
+        self.static = self.scanner.run()
+        self.ev = Evaluator(self.src, self.static, self.scanner, self.alg, self.sink)
+        return self.static
+
+    def direction_kind(self):
+        p = self.key.params
+        if len(p) < 4:
+            return None
+        t = p[2].type
+        if t is not None and "Integer" in self.src.supertypes(t):
+            return "orientation"
+        if t is not None and "AbstractVector" in self.src.supertypes(t):
+            return "normal"
+        return None
+
+    def state(self, side):
+        A = self.alg
+        if self.kind == "euler":
+            return {"rho": A.atom(f"rho_{side}"), "w": [A.atom(f"w{i}_{side}") for i in range(1, self.d + 1)],
+                    "p": A.atom(f"p_{side}")}
+        if self.kind == "swe":
+            return {"h": A.atom(f"h_{side}"), "w": [A.atom(f"w{i}_{side}") for i in range(1, self.d + 1)]}
+        return {"u": A.atom(f"u_{side}")}
+
+    def conserved(self, st):
+        A = self.alg
+        if self.kind == "euler":
+            rho, w, p = st["rho"], st["w"], st["p"]
+            mom = [A.mul(rho, wi) for wi in w]
+            ke = A.const(0)
+            for wi in w:
+                ke = A.add(ke, A.mul(wi, wi))
+            E = A.add(A.div(p, A.atom("G"), "input"), A.mul(A.const(Fraction(1, 2)), A.mul(rho, ke)))
+            return [rho] + mom + [E]
+        if self.kind == "swe":
+            h, w = st["h"], st["w"]
+            return [h] + [A.mul(h, wi) for wi in w]
+        return [st["u"]]
+
+    def normal(self):
+        return [self.alg.atom(f"n{i}") for i in range(1, self.d + 1)]
+
+    def evaluate(self, uL, uR, direction):
+        """Flux values for the given conserved input lists and direction (int orientation or list of Sc)."""
+        A = self.alg
+        p = self.key.params
+        args = [Vec(uL), Vec(uR), IntV(direction) if isinstance(direction, int) else Vec(direction),
+                EqV(p[3].type)]
+        v = self.ev.call_function(self.key, args)
+        if isinstance(v, (Sc, IntV)) and self.kind in ("burgers", "advection"):
+            v = Vec([v])
+        if isinstance(v, Vec):
+            v = Vec([self.ev.scalar(x) for x in v.items])
+        if not isinstance(v, Vec) or not all(isinstance(x, Sc) for x in v.items):
+            self.sink("unparsed", "the method does not return a vector of scalars", self.key.loc)
+            raise Stop("result")
+        return v.items
+
+    def reasons(self):
+        allr = list(self.static.reasons if self.static else []) + list(self.semantic)
+        return sorted(allr, key=lambda r: (r.rank, r.seq))
