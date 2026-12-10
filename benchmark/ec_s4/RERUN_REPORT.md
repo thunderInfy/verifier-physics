@@ -90,6 +90,12 @@ loosened rule.
 
 The rerun is NOT blind on the toys. Its pass shows the two fixes work, not that the reader is right in general. The mutation rerun and the 13 unread keys are what's still blind.
 
+Correction (2026-12-10): the mutation rerun is NOT blind either. It uses the same seeds and toys as review round 2,
+and R1/R2 were written after we saw those results; only its ground truth is independent of the reader. Also,
+R1 and R2 only add refusals (a verdict can move to UNKNOWN, never to VERIFIED or REFUTED), so 'false VERIFIED /
+false REFUTED stays 0' after the refreeze is close to guaranteed by construction and is weak evidence. The same
+sentence in ADDENDUM_READER_2.md line 121 is left byte-identical (the addendum is pinned); this note supersedes it.
+
 - Shown, on the 7004 round-2 toys: after the refreeze no VERIFIED / REFUTED reading differs from what Julia 1.10.14
   computes from the text at the registered points and thresholds, and false VERIFIED stays 0 against the
   independent ground truth.
