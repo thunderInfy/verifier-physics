@@ -55,6 +55,10 @@ OFF_HISTORY = {
                 "branch commit, rebased to fee9d14 on main"),
     "9ad4a54": ("benchmark/imex_s2/out/B_RECHECK_run1.md and .json head_sha: the work-branch HEAD recorded when the "
                 "reading (b) re-check ran, rebased to ef4797e on main"),
+    "bfe75bd": ("benchmark/ec_s4/run/REPORT.md and out/SUMMARY.*: the run13.py commit and worktree HEAD at the start "
+                "of run 13, on the work branch; rebased to 0ad68102 on main"),
+    "d50f8fb": ("benchmark/ec_s4/run/REPORT.md: the raw run outputs commit of run 13 on the work branch; rebased to "
+                "3ae5619b on main"),
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a
