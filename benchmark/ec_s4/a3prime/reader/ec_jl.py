@@ -587,9 +587,14 @@ def _sig_name(toks, j):
 
 
 def _parse_signature(toks, j, e):
-    """toks[j] is the function name (or a callable-object form); returns (name, params, kwparams, where, k, rettype)
-    with k the index just past the signature (past `where ...` and a return type) and rettype the text of a
-    return-type annotation (None without one)."""
+    """toks[j] is the function name (or a callable-object form); returns (name, params, kwparams, where, k) with k
+    the index just past the signature (past `where ...` and a return type). Its shape is kept as it was: the frozen
+    A2 tripwire (benchmark/ec_s4/run/tripwire.py) unpacks these five values."""
+    return _parse_signature_rt(toks, j, e)[:5]
+
+
+def _parse_signature_rt(toks, j, e):
+    """_parse_signature plus a sixth value (A3'-1 M2, C1): the text of a return-type annotation (None without one)."""
     name, k = _sig_name(toks, j)
     if toks[k].kind == "op" and toks[k].text == "{":
         k = _close(toks, k)
@@ -646,7 +651,7 @@ def _oneline_def(toks, s, e):
     if not (toks[s].kind == "id" or (toks[s].kind == "op" and (toks[s].text == "(" or toks[s].text in DEF_OPS))):
         return None
     try:
-        name, params, kwp, where, k, rt = _parse_signature(toks, s, e)
+        name, params, kwp, where, k, rt = _parse_signature_rt(toks, s, e)
     except JuliaParseError:
         return None
     if k < e and toks[k].kind == "op" and toks[k].text == "=":
@@ -1051,7 +1056,7 @@ def index_file(path: str, src: str, prefs: dict | None = None) -> FileIndex:
                 # `function f end`: a function with no method (R0.6 refuses it for an interpreted name)
                 fx.other.append((t.line, "function"))
                 return
-            name, params, kwp, where, k, rt = _parse_signature(toks, j + 1, end)
+            name, params, kwp, where, k, rt = _parse_signature_rt(toks, j + 1, end)
             fx.functions.append(FuncDef(name, params, kwp, where, path, toks[s].line, toks[j + 1].line,
                                         (k, end - 1), False, macros + lead, doc, None, toks, rt))
             return
@@ -1083,7 +1088,7 @@ def index_file(path: str, src: str, prefs: dict | None = None) -> FileIndex:
                     _ = sub
                     if ft.kind == "kw" and ft.text == "function":
                         fe = match_end(toks, m)
-                        name, params, kwp, where, kk, rt = _parse_signature(toks, m + 1, fe)
+                        name, params, kwp, where, kk, rt = _parse_signature_rt(toks, m + 1, fe)
                         fx.functions.append(FuncDef(name, params, kwp, where, path, ft.line, toks[m + 1].line,
                                                     (kk, fe - 1), False, macros, None, sname, toks, rt))
                         se = fe
