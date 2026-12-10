@@ -543,6 +543,41 @@ def test_well_typed_theory_is_judged_as_before(monkeypatch):
     assert r.not_evaluated == 0 and "not evaluated" not in J.render(r)
 
 
+def _judge_recording_builds(monkeypatch, th):
+    """Judge `th` on the dimension tool's own candidates with Lean stubbed out; return (candidates, built)."""
+    from physverify import judge as J
+    from physverify.tools import dimension
+    monkeypatch.setattr(J.lean_backend, "check", lambda s, p: J.lean_backend.LeanResult(False, set(), "no Lean here"))
+    real, built = J.obligations.build, []
+    monkeypatch.setattr(J.obligations, "build", lambda kind, args, *a: built.append((kind, args, real(kind, args, *a))) or built[-1][2])
+    cands = dimension.propose(th)
+    J.judge(th, [], cands)
+    return cands, built
+
+
+def test_dim_mismatch_well_dimensioned_sides_build_the_obligation(monkeypatch):
+    """The README's dim_mismatch row, one side of the boundary: both sides of a law well-dimensioned but of
+    different dimensions -> a dim_mismatch candidate, and the judge builds its Lean obligation."""
+    cands, built = _judge_recording_builds(monkeypatch, load_theory(T / "kepler-wrong-dimension.json"))
+    assert [c.kind for c in cands] == ["dim_mismatch"]
+    assert [(k, a) for k, a, _ in built] == [("dim_mismatch", cands[0].args)]
+    assert built[0][2].statement and not built[0][2].skip
+
+
+def test_dim_mismatch_type_error_inside_a_side_is_malformed_first(monkeypatch):
+    """The other side of the boundary: a type error inside one side (length + time) yields no dim_mismatch
+    candidate, and the judge returns MALFORMED without building any obligation."""
+    from physverify.core import MALFORMED
+    from physverify.tools import dimension
+    th = load_theory(T / "ill-dimensioned-example.json")
+    assert dimension.well_typed_errors(th)
+    cands, built = _judge_recording_builds(monkeypatch, th)
+    assert cands == [] and built == []
+    from physverify import judge as J
+    forced = [Candidate("dimension", "dim_mismatch", {"law": "position"}, "decide")]
+    assert J.judge(th, [], forced).verdict == MALFORMED and built == []
+
+
 def test_cli_on_an_ill_dimensioned_theory_prints_the_contract_finding_only(tmp_path, capsys, monkeypatch):
     from physverify import judge as J
     from physverify.__main__ import main

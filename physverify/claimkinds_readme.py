@@ -48,6 +48,11 @@ DECIDED_BY = {
     "dim_mismatch": LEAN, "law_vs_evidence": LEAN, "orbit_excluded": LEAN,
     "trajectory_vs_evidence": f"{INTERVAL} (not Lean)",
 }
+# appended to the "Decided by" cell: where a kind's reach ends (tests/test_fast.py pins the dim_mismatch boundary)
+NOTES = {
+    "dim_mismatch": "only for a law whose two sides are each well-dimensioned; a type error inside a side is "
+                    "MALFORMED first",
+}
 
 
 def decided_by(name: str) -> str:
@@ -67,7 +72,8 @@ def table() -> str:
     rows = ["| Claim kind | Layer | Decided by | Lean meaning theorem |", "|---|---|---|---|"]
     for name, k in KINDS.items():
         meaning = f"`{k['meaning']}`" if k["meaning"] else "none (gloss only)"
-        rows.append(f"| `{name}` | {', '.join(k['layers'])} | {decided_by(name)} | {meaning} |")
+        decided = decided_by(name) + (f"; {NOTES[name]}" if name in NOTES else "")
+        rows.append(f"| `{name}` | {', '.join(k['layers'])} | {decided} | {meaning} |")
     return "\n".join(rows)
 
 

@@ -129,7 +129,7 @@ quantifier, parameters) is [docs/claim-kinds.md](docs/claim-kinds.md); this one 
 | `limiter_accuracy` | reconstruction | exact Python | none (gloss only) |
 | `conserved` | conserved | Lean | `conserved_meaning` |
 | `el_equations` | derivation | Lean | `verified_meaning_at` |
-| `dim_mismatch` | theory | Lean | `Law.dimMismatch_refutes` |
+| `dim_mismatch` | theory | Lean; only for a law whose two sides are each well-dimensioned; a type error inside a side is MALFORMED first | `Law.dimMismatch_refutes` |
 | `law_vs_evidence` | theory | Lean | none (gloss only) |
 | `orbit_excluded` | theory | Lean | `EccentricExcluded.refutes` |
 | `trajectory_vs_evidence` | theory | interval arithmetic (not Lean) | none (gloss only) |
