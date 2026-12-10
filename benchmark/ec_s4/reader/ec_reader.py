@@ -164,11 +164,27 @@ class Source:
         self.structs: dict[str, J.StructDef] = {}
         self.abstract: dict[str, str | None] = {}
         self.struct_dups: set = set()
+        self.hidden: dict[str, list] = {}           # D7: name -> files with a definition index_file did not read
+        self.hidden_structs: dict[str, list] = {}
         for path in sorted(files):
+            fnames, snames = J.definition_names(files[path])
             try:
                 fx = J.index_file(path, files[path])
             except J.JuliaParseError as e:
                 self.errors[path] = str(e)
+                fx = None
+            got_f, got_s = {}, {}
+            for fd in (fx.functions if fx else []):
+                got_f[fd.name] = got_f.get(fd.name, 0) + 1
+            for sd in (fx.structs if fx else []):
+                got_s[sd.name] = got_s.get(sd.name, 0) + 1
+            for nm, c in fnames.items():
+                if c > got_f.get(nm, 0):
+                    self.hidden.setdefault(nm, []).append(path)
+            for nm, c in snames.items():
+                if c > got_s.get(nm, 0):
+                    self.hidden_structs.setdefault(nm, []).append(path)
+            if fx is None:
                 continue
             self.files[path] = fx
             for fd in fx.functions:
@@ -178,6 +194,12 @@ class Source:
                     self.struct_dups.add(sd.name)
                 self.structs[sd.name] = sd
             self.abstract.update(fx.abstract)
+
+    def hidden_why(self, name):
+        """D7: why a call of `name` cannot be resolved because part of the source defining it was not indexed."""
+        if name in REGISTERED_HELPERS or name not in self.hidden:
+            return None
+        return f"{name} (a definition the reader did not index: {', '.join(sorted(set(self.hidden[name])))})"
 
     def defines(self, name, nargs):
         """True if the same source has a (non-constructor) method `name` that may take `nargs` positional
@@ -238,6 +260,9 @@ def struct_unreadable(src: Source, T):
         return "no struct definition in the source"
     if T in src.struct_dups:
         return "several struct definitions"
+    if T in src.hidden_structs or T in src.hidden:
+        return "a definition the reader did not index: " + ", ".join(
+            sorted(set(src.hidden_structs.get(T, []) + src.hidden.get(T, []))))
     if src.structs[T].unread:
         return "struct body not read: " + ", ".join(src.structs[T].unread)
     return None
@@ -477,6 +502,10 @@ class Scanner:
                     self.add("non-smooth or exp", name, loc)
                     continue
                 if name == "new" and fd.owner_struct is not None:
+                    continue
+                hw = self.src.hidden_why(name)
+                if hw:
+                    self.add("external call", hw, loc)     # D7
                     continue
                 if name in BUILTINS and not shadowed:
                     continue
@@ -1291,6 +1320,10 @@ class Evaluator:
         name = callee_name(f)
         loc = self.loc(env, nd)
         A = self.alg
+        hw = self.src.hidden_why(name) if name not in ("new", "SVector", "tuple", "ifelse") else None
+        if hw:
+            self.sink("external call", hw, loc)        # D7
+            raise Stop("hidden definition")
         if name == "new" or name in self.src.structs:
             # F4: `new(...)` in an inner constructor stores the fields of its own struct; `T(...)` is Julia's
             # default constructor only when T has no inner constructor, else a constructor method (D2)

@@ -376,6 +376,33 @@ def test_parenthesised_destructuring_is_read():
     assert r["verdict"] == V and r["recheck"]["ok"]
 
 
+SCALE_FLUX = b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(2.0)")) + "\nscale(k::Real) = 6\n"
+
+
+@pytest.mark.parametrize("other", [
+    # a more specific method after a stray top-level `end`, where the index stops reading (Julia calls it: 3, not EC)
+    "end\nscale(k::Float64) = 3.0\n",
+    # a file that does not index (a block that is never closed)
+    "scale(k::Float64) = 3.0\nfunction g(x)\n",
+    # a file that does not tokenize (an unterminated string)
+    "scale(k::Float64) = 3.0\nx = \"oops\n",
+    # a definition inside a top-level `if` block, which the index does not read
+    "if true\n    scale(k::Float64) = 3.0\nend\n",
+    "if true\n    function scale(k::Float64)\n        return 3.0\n    end\nend\n",
+])
+def test_d7_definitions_the_index_did_not_read_are_refused(other):
+    r = check(SCALE_FLUX, "burgers", files={"o.jl": other})
+    assert r["verdict"] == U and r["reason"].startswith("external call: scale (a definition the reader did not index")
+
+
+def test_d7_unrelated_unindexed_definitions_do_not_matter():
+    r = check(SCALE_FLUX, "burgers", files={"o.jl": "if true\n    other(k) = 3.0\nend\nend\n"})
+    assert r["verdict"] == V
+    # a struct the index did not read: its fields are not read either
+    r2 = check(e1(), "euler1d", files={"o.jl": "if true\nstruct CompressibleEulerEquations1D end\nend\n"})
+    assert r2["verdict"] == U and "did not index" in r2["reason"]
+
+
 def test_computed_integer_division_is_tagged():
     r = check(b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) * (1 / (2 * 3))")), "burgers")
     assert r["verdict"] == V and "lit:text" in r["tags"]

@@ -108,6 +108,14 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
   its refusals apply), several matching methods give 'external call: f (dispatch: ...)', and only when none matches
   is the builtin read. `ifelse`, `SVector`, `tuple` with a same-source method: 'external call: f (a same-source
   method shadows the builtin)'. Registered helpers stay resolved by name (H1). (`Source.defines`, `Evaluator.call`)
+- **D7 definitions the index did not read.** *New in review.* D2 resolves among indexed methods only, but the index
+  skips a file that does not parse, the statements after a stray top-level `end`, and definitions inside top-level
+  `if` / `let` / non-`begin` macro blocks. A more specific method there is what Julia calls (a toy came out VERIFIED
+  while Julia would call a `scale(::Float64)` in a file the index could not read). Every file's text is also scanned
+  for definitions (`function name`, `name(...) = ...` at a line start, `struct Name`; from the tokens, or by a regex
+  when the text does not tokenize: over-counting is safe), and a name defined more often than indexed is 'hidden':
+  a call of it is 'external call: f (a definition the reader did not index: files)', and a hidden struct is not
+  read (F4). Registered helpers stay resolved by name (H1). (`ec_jl.definition_names`, `Source.hidden`)
 - **D5 inlining.** A resolved same-source call is inlined (its parameters bound to the argument values) and recorded
   by name and `file:line`. Depth above 64: 'unparsed'.
 

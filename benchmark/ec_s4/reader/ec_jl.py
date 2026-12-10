@@ -571,6 +571,43 @@ def _oneline_def(toks, s, e):
     return None
 
 
+_RE_LONG_DEF = re.compile(r"\bfunction\s+(?:[A-Za-z_][\w.]*\.)?([^\W\d][\w!]*)")
+_RE_SHORT_DEF = re.compile(r"^[ \t]*(?:@[\w.]+[ \t]+)*(?:[A-Za-z_][\w.]*\.)?([^\W\d][\w!]*)[ \t]*(?:\{[^}\n]*\})?"
+                           r"\([^\n]*\)[^\n=]*=(?![=>])", re.M)
+_RE_STRUCT = re.compile(r"\bstruct\s+([^\W\d]\w*)")
+
+
+def definition_names(src: str):
+    """Every name the text defines as a function or struct, counted by occurrence, from the tokens (or, if the text
+    does not tokenize, by a regex over the raw text). Over-counting is safe: it is compared with what index_file
+    read, and a name defined more often than indexed is refused (READER_RULES D7)."""
+    funcs, structs = {}, {}
+    try:
+        toks = tokenize(src)
+    except JuliaParseError:
+        for m in _RE_LONG_DEF.finditer(src):
+            funcs[m.group(1)] = funcs.get(m.group(1), 0) + 1
+        for m in _RE_SHORT_DEF.finditer(src):
+            funcs[m.group(1)] = funcs.get(m.group(1), 0) + 1
+        for m in _RE_STRUCT.finditer(src):
+            structs[m.group(1)] = structs.get(m.group(1), 0) + 1
+        return funcs, structs
+    for j, t in enumerate(toks):
+        if t.kind == "kw" and t.text == "function" and toks[j + 1].kind == "id":
+            k = j + 1
+            while toks[k + 1].kind == "op" and toks[k + 1].text == "." and toks[k + 2].kind == "id":
+                k += 2
+            funcs[toks[k].text] = funcs.get(toks[k].text, 0) + 1
+        elif t.kind == "kw" and t.text == "struct" and toks[j + 1].kind == "id":
+            structs[toks[j + 1].text] = structs.get(toks[j + 1].text, 0) + 1
+        elif t.kind == "id" and (j == 0 or toks[j - 1].kind in ("nl", "macro")
+                                 or (toks[j - 1].kind == "op" and toks[j - 1].text == ";")):
+            one = _oneline_def(toks, j, stmt_end(toks, j))
+            if one and not one[0].startswith("("):
+                funcs[one[0]] = funcs.get(one[0], 0) + 1
+    return funcs, structs
+
+
 def index_file(path: str, src: str) -> FileIndex:
     toks = tokenize(src)
     fx = FileIndex(path, toks, [], [], {}, None, [], [], [])
