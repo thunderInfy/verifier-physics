@@ -48,7 +48,11 @@ def test_recheck_uses_extension_for_formally_equal_lnmean_arguments():
     f2 = f1 * v1_avg + p_avg
     f3 = f1 * v1_avg
     return SVector(f1, f2, f3)"""
-    r = run(EULER1D, body, "euler1d")
+    # changed 2026-12-10 by ADDENDUM_READER_3 (A3'-1, no name trust for helpers): with no ln_mean in the source the
+    # call is 'external call' (pinned below); the re-check case now defines the helper (x == y branch, A3' M5)
+    assert run(EULER1D, body, "euler1d")["certificate"]["reason_code"] == "external call"
+    src = EULER1D.replace("BODY", body) + "\n@inline ln_mean(x, y) = x == y ? x : (x - y) / log(x / y)\n"
+    r = C.check_key({"t.jl": src}, "t.jl", "euler1d", name="flux_case")
     assert r["verdict"] == "REFUTED" and r["recheck"]["ok"]
     w = r["certificate"]["witness"]
     assert w["residual"]["check"] == "consistency"

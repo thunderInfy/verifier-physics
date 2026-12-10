@@ -294,6 +294,16 @@ def match_end(toks, k):
         j += 1
 
 
+def _bare_declaration(toks, j, k):
+    """A3'-5a: toks[j] is `function` and k is just past its name: True for a declaration with no method,
+    `function f end` (also with the `end` on a later line). False if the block cannot be matched."""
+    try:
+        end = match_end(toks, j)
+    except JuliaParseError:
+        return False
+    return all(t.kind == "nl" or (t.kind == "op" and t.text == ";") for t in toks[k:end - 1])
+
+
 def stmt_end(toks, k):
     """Index of the token that ends the statement starting at k (a nl/; at depth 0, or eof/end), exclusive."""
     stack = []
@@ -371,6 +381,7 @@ class FuncDef:
     doc: str | None = None
     owner_struct: str | None = None   # inner constructor of this struct
     toks: list = field(default=None, repr=False)
+    rettype: str | None = None        # A3'-1 M2 (C1): return-type annotation text, `f(x)::T`
 
     @property
     def loc(self):
@@ -399,6 +410,7 @@ class FileIndex:
     block_macros: list        # [(macro, line)] macro-wrapped blocks that are not the whole file
     includes: list
     other: list               # [(line, first word)] other top-level statements
+    static_ifs: list = field(default_factory=list)   # A3'-2: `@static if` blocks (static_if records)
 
 
 def _type_name(text):
@@ -425,6 +437,13 @@ def _text(toks, a, b):
 
 def _skip_nl(toks, j):
     while toks[j].kind == "nl" or (toks[j].kind == "op" and toks[j].text == ";"):
+        j += 1
+    return j
+
+
+def _skip_newlines(toks, j):
+    """Past newline tokens only (not `;`): the next token of an expression continued after a trailing operator."""
+    while toks[j].kind == "nl":
         j += 1
     return j
 
@@ -569,7 +588,13 @@ def _sig_name(toks, j):
 
 def _parse_signature(toks, j, e):
     """toks[j] is the function name (or a callable-object form); returns (name, params, kwparams, where, k) with k
-    the index just past the signature (past `where ...` and a return type)."""
+    the index just past the signature (past `where ...` and a return type). Its shape is kept as it was: the frozen
+    A2 tripwire (benchmark/ec_s4/run/tripwire.py) unpacks these five values."""
+    return _parse_signature_rt(toks, j, e)[:5]
+
+
+def _parse_signature_rt(toks, j, e):
+    """_parse_signature plus a sixth value (A3'-1 M2, C1): the text of a return-type annotation (None without one)."""
     name, k = _sig_name(toks, j)
     if toks[k].kind == "op" and toks[k].text == "{":
         k = _close(toks, k)
@@ -580,14 +605,17 @@ def _parse_signature(toks, j, e):
     k = c
     where = []
     bounds = {}       # type variable -> bare name of its upper bound (None: no upper bound)
+    rettype = []      # A3'-1 M2 (C1): the text of a return-type annotation `f(x)::T`
     while k < e:
         t = toks[k]
         if t.kind == "op" and t.text == "::":
+            k0 = k + 1
             k += 1
             if toks[k].kind == "id":
                 k += 1
                 if toks[k].kind == "op" and toks[k].text == "{":
                     k = _close(toks, k)
+            rettype.append(_text(toks, k0, k) if k > k0 else "?")
             continue
         if t.kind == "kw" and t.text == "where":
             k += 1
@@ -615,19 +643,19 @@ def _parse_signature(toks, j, e):
     for p in params:
         if p.type in bounds:
             p.type = bounds[p.type]
-    return name, params, kwparams, where, k
+    return name, params, kwparams, where, k, (" ".join(rettype) if rettype else None)
 
 
 def _oneline_def(toks, s, e):
-    """If [s, e) is `name(args) [where ..] [::T] = expr`, return (name, params, kw, where, eq index)."""
+    """If [s, e) is `name(args) [where ..] [::T] = expr`, return (name, params, kw, where, eq index, rettype)."""
     if not (toks[s].kind == "id" or (toks[s].kind == "op" and (toks[s].text == "(" or toks[s].text in DEF_OPS))):
         return None
     try:
-        name, params, kwp, where, k = _parse_signature(toks, s, e)
+        name, params, kwp, where, k, rt = _parse_signature_rt(toks, s, e)
     except JuliaParseError:
         return None
     if k < e and toks[k].kind == "op" and toks[k].text == "=":
-        return name, params, kwp, where, k
+        return name, params, kwp, where, k, rt
     return None
 
 
@@ -637,10 +665,30 @@ _RE_SHORT_DEF = re.compile(r"^[ \t]*(?:@[\w.]+[ \t]+)*(?:[A-Za-z_][\w.]*\.)?([^\
 _RE_STRUCT = re.compile(r"\bstruct\s+([^\W\d]\w*)")
 
 
-def definition_names(src: str):
+def bare_declaration_lines(src: str, name: str) -> set:
+    """A3'-1: lines of `function name end` declarations (no method) in the text."""
+    try:
+        toks = tokenize(src)
+    except JuliaParseError:
+        return set()
+    out = set()
+    for j, t in enumerate(toks):
+        if t.kind == "kw" and t.text == "function" and toks[j + 1].kind in ("id", "op"):
+            try:
+                nm, k = _sig_name(toks, j + 1)
+            except JuliaParseError:
+                continue
+            if nm == name and _bare_declaration(toks, j, k):
+                out.add(toks[j + 1].line)
+    return out
+
+
+def definition_names(src: str, skip_lines=()):
     """Every name the text defines as a function or struct, counted by occurrence, from the tokens (or, if the text
     does not tokenize, by a regex over the raw text). Over-counting is safe: it is compared with what index_file
-    read, and a name defined more often than indexed is refused (READER_RULES D7)."""
+    read, and a name defined more often than indexed is refused (READER_RULES D7). `skip_lines` (A3'-2): line
+    ranges (first, last) of `@static if` branches not selected under the default preferences; definitions there
+    are not counted (index_file did not index them on purpose)."""
     funcs, structs = {}, {}
     try:
         toks = tokenize(src)
@@ -652,11 +700,22 @@ def definition_names(src: str):
         for m in _RE_STRUCT.finditer(src):
             structs[m.group(1)] = structs.get(m.group(1), 0) + 1
         return funcs, structs
+
+    def skip(j):
+        return any(a <= toks[j].line <= b for a, b in skip_lines)
+
     for j, t in enumerate(toks):
+        if skip_lines and skip(j):
+            continue
         if t.kind == "kw" and t.text == "function" and toks[j + 1].kind in ("id", "op"):
             try:
-                nm = _sig_name(toks, j + 1)[0]
+                nm, k = _sig_name(toks, j + 1)
             except JuliaParseError:
+                continue
+            if _bare_declaration(toks, j, k):
+                # A3'-5a: `function f end` declares a function with no method; it is not a definition the index
+                # could have missed (index_file records it in `other`), so it does not make f hidden (D7). A call of
+                # f resolves among f's methods elsewhere in the source (D2), and with none it is 'external call'.
                 continue
             if not nm.startswith("("):
                 funcs[nm] = funcs.get(nm, 0) + 1
@@ -805,7 +864,116 @@ def overload_definitions(src: str, names) -> list:
     return out
 
 
-def index_file(path: str, src: str) -> FileIndex:
+_PREF_RE = re.compile(r'^[ \t]*const[ \t]+([^\W\d]\w*)[ \t]*=[ \t]*@load_preference\([ \t]*"([^"\\\n]*)"[ \t]*,[ \t]*'
+                      r'("[^"\\\n]*"|true|false)[ \t]*\)[ \t]*(?:#[^\n]*)?$', re.M)
+_ANY_CONST_RE = re.compile(r'^[ \t]*const[ \t]+([^\W\d]\w*)[ \t]*=', re.M)
+
+
+def preference_settings(files: dict) -> dict:
+    """A3'-2: the package's preference constants with a static default, from every file of the source:
+    `const NAME = @load_preference("key", <default>)` with a string or Bool literal default. Returns
+    {NAME: {"setting": key, "value": default (str, or bool), "where": "file:line"}}. A name assigned as a const more
+    than once anywhere in the source is left out (its value is not determined statically)."""
+    found, count = {}, {}
+    for path in sorted(files):
+        text = files[path]
+        for m in _ANY_CONST_RE.finditer(text):
+            count[m.group(1)] = count.get(m.group(1), 0) + 1
+        for m in _PREF_RE.finditer(text):
+            v = m.group(3)
+            value = v[1:-1] if v.startswith('"') else (v == "true")
+            line = text.count("\n", 0, m.start()) + 1
+            found[m.group(1)] = {"setting": m.group(2), "value": value, "where": f"{path}:{line}"}
+    return {k: v for k, v in found.items() if count.get(k) == 1}
+
+
+def _decide(toks, a, b, prefs):
+    """A3'-2: the truth of a `@static if` condition toks[a:b] under the default preferences, with the setting used,
+    or (None, why). Read: `C == "v"`, `C != "v"`, `C` and `!C` for a Bool C, C a preference constant, also
+    qualified (`Pkg.C`). Anything else is not decided."""
+    t = [x for x in toks[a:b] if x.kind != "nl"]
+    neg = False
+    if t and t[0].kind == "op" and t[0].text == "!":
+        neg, t = True, t[1:]
+    i = 0
+    while i + 2 < len(t) and t[i].kind == "id" and t[i + 1].kind == "op" and t[i + 1].text == "." \
+            and t[i + 2].kind == "id":
+        i += 2                                           # Pkg._PREFERENCE_X -> _PREFERENCE_X
+    if not t or t[i].kind != "id":
+        return None, "condition not read"
+    name, rest = t[i].text, t[i + 1:]
+    if name not in prefs:
+        return None, f"{name} is not a preference constant with a static default"
+    p = prefs[name]
+    used = {"constant": name, "setting": p["setting"], "value": p["value"], "where": p["where"]}
+    if not rest:
+        if not isinstance(p["value"], bool):
+            return None, f"{name} is not a Bool"
+        return (p["value"] != neg), used
+    if (len(rest) == 2 and rest[0].kind == "op" and rest[0].text in ("==", "!=") and rest[1].kind == "str"
+            and not neg and rest[1].text.startswith('"') and not rest[1].text.startswith('"""')):
+        lit = rest[1].text[1:-1]
+        if "\\" in lit or "$" in lit:
+            return None, "string literal not read"
+        eq = isinstance(p["value"], str) and p["value"] == lit
+        return (eq if rest[0].text == "==" else not eq), used
+    return None, "condition not read"
+
+
+def static_if(toks, j, prefs):
+    """A3'-2: toks[j] is the `if` of `@static if`. Returns {"line", "conds": [text per branch, None for else],
+    "ranges": [(a, b) token range of each branch body], "selected": index of the branch Julia takes under the
+    default preferences, -1 if none is taken, None if a condition is not decided, "why", "settings": [...],
+    "lines": [(first, last) line of each branch]}."""
+    end = match_end(toks, j)
+    branches = []                   # (cond range or None, body start)
+    k = j + 1
+    ce = stmt_end(toks, k)
+    branches.append(((k, ce), ce))
+    k = ce
+    while k < end - 1:
+        t = toks[k]
+        if t.kind == "op" and t.text in ("(", "[", "{"):
+            k = _close(toks, k)
+            continue
+        if t.kind == "kw" and t.text in ("elseif", "else"):
+            if t.text == "elseif":
+                ce = stmt_end(toks, k + 1)
+                branches.append(((k + 1, ce), ce))
+                k = ce
+            else:
+                branches.append((None, k + 1))
+                k += 1
+            continue
+        if _is_opener(toks, k, []):
+            k = match_end(toks, k)
+            continue
+        k += 1
+    ranges = []
+    for i, (cond, body) in enumerate(branches):
+        stop = (branches[i + 1][0][0] - 1 if branches[i + 1][0] is not None else branches[i + 1][1] - 1) \
+            if i + 1 < len(branches) else end - 1
+        ranges.append((body, stop))
+    rec = {"line": toks[j].line, "conds": [None if c is None else _text(toks, *c) for c, _ in branches],
+           "ranges": ranges, "selected": None, "why": None, "settings": [],
+           "lines": [(toks[a].line, toks[max(a, b - 1)].line) for a, b in ranges]}
+    for i, (cond, _) in enumerate(branches):
+        if cond is None:
+            rec["selected"] = i
+            return rec
+        v, used = _decide(toks, cond[0], cond[1], prefs)
+        if v is None:
+            rec["why"] = used
+            return rec
+        rec["settings"].append(used)
+        if v:
+            rec["selected"] = i
+            return rec
+    rec["selected"] = -1
+    return rec
+
+
+def index_file(path: str, src: str, prefs: dict | None = None) -> FileIndex:
     toks = tokenize(src)
     fx = FileIndex(path, toks, [], [], {}, None, [], [], [])
 
@@ -854,6 +1022,19 @@ def index_file(path: str, src: str) -> FileIndex:
                     fx.block_macros.append((name, toks[j].line))
                 walk(j + 2, end - 1, macros + [(name, scope, toks[j].line)], whole and end >= e)
                 return
+            if name == "static" and nxt.kind == "kw" and nxt.text == "if":
+                # A3'-2: `@static if <preference> == "v" ... [elseif/else ...] end` is read under the package's
+                # default preference: the selected branch is indexed like top-level code, the others are recorded
+                # as not selected; a condition the preferences cannot decide leaves every branch unindexed (D7)
+                rec = static_if(toks, j + 1, prefs or {})
+                rec["file"] = path
+                fx.static_ifs.append(rec)
+                if rec["selected"] is not None and rec["selected"] >= 0:
+                    a, b = rec["ranges"][rec["selected"]]
+                    walk(a, b, macros, False)
+                elif rec["selected"] is None:
+                    fx.other.append((toks[j].line, "@static if"))
+                return
             if name == "doc" and nxt.kind == "str":
                 doc = nxt.text
                 j += 2
@@ -868,16 +1049,16 @@ def index_file(path: str, src: str) -> FileIndex:
         if t.kind == "kw" and t.text == "function":
             end = match_end(toks, j)
             try:
-                bare = _sig_name(toks, j + 1)[1] == end - 1
+                bare = _bare_declaration(toks, j, _sig_name(toks, j + 1)[1])
             except JuliaParseError:
                 bare = False
             if bare:
                 # `function f end`: a function with no method (R0.6 refuses it for an interpreted name)
                 fx.other.append((t.line, "function"))
                 return
-            name, params, kwp, where, k = _parse_signature(toks, j + 1, end)
+            name, params, kwp, where, k, rt = _parse_signature_rt(toks, j + 1, end)
             fx.functions.append(FuncDef(name, params, kwp, where, path, toks[s].line, toks[j + 1].line,
-                                        (k, end - 1), False, macros + lead, doc, None, toks))
+                                        (k, end - 1), False, macros + lead, doc, None, toks, rt))
             return
         if t.kind == "kw" and t.text in ("struct", "mutable"):
             k = j + 1 if t.text == "struct" else j + 2
@@ -888,8 +1069,12 @@ def index_file(path: str, src: str) -> FileIndex:
                 k = _close(toks, k)
             sup = None
             if toks[k].kind == "op" and toks[k].text == "<:":
-                sup = _type_name(toks[k + 1].text)
-                k += 2
+                # A3'-5b: a line that ends in `<:` continues on the next one (Julia reads on after a trailing binary
+                # operator), so the supertype may stand on the next line; it was read as the newline token and the
+                # supertype's own tokens as an unread struct-body line
+                k = _skip_newlines(toks, k + 1)
+                sup = _type_name(toks[k].text)
+                k += 1
                 if toks[k].kind == "op" and toks[k].text == "{":
                     k = _close(toks, k)
             fields, unread = [], []
@@ -903,14 +1088,14 @@ def index_file(path: str, src: str) -> FileIndex:
                     _ = sub
                     if ft.kind == "kw" and ft.text == "function":
                         fe = match_end(toks, m)
-                        name, params, kwp, where, kk = _parse_signature(toks, m + 1, fe)
+                        name, params, kwp, where, kk, rt = _parse_signature_rt(toks, m + 1, fe)
                         fx.functions.append(FuncDef(name, params, kwp, where, path, ft.line, toks[m + 1].line,
-                                                    (kk, fe - 1), False, macros, None, sname, toks))
+                                                    (kk, fe - 1), False, macros, None, sname, toks, rt))
                         se = fe
                     else:
-                        name, params, kwp, where, eq = _oneline_def(toks, m, se)
+                        name, params, kwp, where, eq, rt = _oneline_def(toks, m, se)
                         fx.functions.append(FuncDef(name, params, kwp, where, path, ft.line, ft.line,
-                                                    (eq + 1, se), True, macros, None, sname, toks))
+                                                    (eq + 1, se), True, macros, None, sname, toks, rt))
                 elif ft.kind == "id" and (se == m + 1 or toks[m + 1].text in ("::", "=")):
                     ttext = _text(toks, m + 2, se) if se > m + 1 and toks[m + 1].text == "::" else None
                     fields.append((ft.text, ttext))
@@ -928,7 +1113,7 @@ def index_file(path: str, src: str) -> FileIndex:
             if toks[k].kind == "op" and toks[k].text == "{":
                 k = _close(toks, k)
             if toks[k].kind == "op" and toks[k].text == "<:":
-                sup = _type_name(toks[k + 1].text)
+                sup = _type_name(toks[_skip_newlines(toks, k + 1)].text)       # A3'-5b, as for struct
             fx.abstract[name] = sup
             return
         if t.kind == "id" and t.text == "include" and toks[j + 1].text == "(" and toks[j + 2].kind == "str":
@@ -936,9 +1121,9 @@ def index_file(path: str, src: str) -> FileIndex:
             return
         one = _oneline_def(toks, j, e)
         if one:
-            name, params, kwp, where, eq = one
+            name, params, kwp, where, eq, rt = one
             fx.functions.append(FuncDef(name, params, kwp, where, path, toks[s].line, t.line, (eq + 1, e), True,
-                                        macros + lead, doc, None, toks))
+                                        macros + lead, doc, None, toks, rt))
             return
         fx.other.append((t.line, t.text))
 

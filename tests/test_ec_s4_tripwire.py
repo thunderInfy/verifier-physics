@@ -191,7 +191,10 @@ def test_unparseable_signature_fires(src):
 
 def test_tree_hash_guard_passes_on_head():
     want = T.frozen_reader_tree()
-    assert want == "ad8d00613b9ec0cf799cd4788fedfffb4334794b"      # ADDENDUM_READER_2.md B2 (supersedes 8363900...)
+    # ADDENDUM_READER_3.md B2 (A3', 2026-12-10; supersedes ad8d006 of ADDENDUM_READER_2.md, which superseded 8363900)
+    assert want == "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"
+    assert T.enforced_pin().addendum == "benchmark/ec_s4/ADDENDUM_READER_3.md"
+    assert [p.tree for p in T.addendum_pins()][-2:] == ["ad8d00613b9ec0cf799cd4788fedfffb4334794b", want]
     assert T.check_reader_tree() == want
     head = T.git_head_tree()
     if head is not None:

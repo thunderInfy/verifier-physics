@@ -18,12 +18,14 @@ sys.path.insert(0, str(READER))
 import ec_check as C  # noqa: E402
 import ec_jl as J  # noqa: E402
 
+# changed 2026-12-10 by ADDENDUM_READER_3 (A3' M5, the reader refrozen): a helper body is read and must be the log
+# mean at x = y too; the exact formula alone is 0/0 there and is refused, so the shared helpers get the x == y branch
 HELPERS = """
 @inline function ln_mean(x, y)
-    return (x - y) / log(x / y)
+    return x == y ? x : (x - y) / log(x / y)
 end
 @inline function inv_ln_mean(x, y)
-    return log(x / y) / (x - y)
+    return x == y ? 1 / x : log(x / y) / (x - y)
 end
 """
 

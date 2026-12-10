@@ -1,4 +1,4 @@
-"""EC s4 amendment A3' (DRAFT, not frozen): benchmark/ec_s4/ADDENDUM_READER_3.md, the draft reader in
+"""EC s4 amendment A3' (frozen 2026-12-10): benchmark/ec_s4/ADDENDUM_READER_3.md, the draft reader in
 benchmark/ec_s4/a3prime/reader and the A3' tripwire (a3prime/tripwire_a3.py). Toys only; no Julia; no key.
 
 The draft reader has the frozen reader's module names, so every test here gets it from the `draft` fixture, which
@@ -528,17 +528,23 @@ def test_promote_is_read(draft):
     assert r["verdict"] == "UNKNOWN" and r["reason"] == "unparsed: promote of a non-scalar"
 
 
-# ------------------------------------------------------------------------------------- not frozen, history kept
+# ------------------------------------------------------------------------------------- the freeze, history kept
 
-def test_frozen_reader_and_its_pin_are_untouched(draft):
+A3_TREE = "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"     # ADDENDUM_READER_3.md B2 Freeze line
+
+
+def test_a3prime_is_frozen_and_pinned(draft):
+    # changed 2026-12-10 at the A3' freeze (was: the frozen reader and its pin untouched, A3' not pinned)
     TW = draft.TW
-    assert TW.A2.files_tree_hash(FROZEN) == "ad8d00613b9ec0cf799cd4788fedfffb4334794b"
+    assert TW.A2.files_tree_hash(FROZEN) == A3_TREE                    # the frozen reader is the reviewed draft
+    assert TW.A2.files_tree_hash(A3 / "reader") == A3_TREE             # and the draft copy is the same tree
     pin = TW.A2.enforced_pin()
-    assert pin.addendum == "benchmark/ec_s4/ADDENDUM_READER_2.md"
-    assert TW.A2.check_reader_tree(quiet=True) == "ad8d00613b9ec0cf799cd4788fedfffb4334794b"
+    assert (pin.addendum, pin.tree) == ("benchmark/ec_s4/ADDENDUM_READER_3.md", A3_TREE)
+    # the earlier pins are still checked (sha256 + one Freeze line each); the run-13 reader stays in git history
+    trees = [p.tree for p in TW.A2.addendum_pins()]
+    assert "ad8d00613b9ec0cf799cd4788fedfffb4334794b" in trees and trees[-1] == A3_TREE
+    assert TW.A2.check_reader_tree(quiet=True) == A3_TREE
     assert Path(TW.A2.J.__file__).resolve().parent == FROZEN          # A2 scans with the frozen ec_jl
-    prereg = "\n".join(p.read_text() for p in (ROOT / "benchmark" / "prereg").glob("*.md"))
-    assert "ADDENDUM_READER_3" not in prereg                           # A3' is not pinned: the freeze is later
 
 
 def test_draft_keeps_r0(draft):

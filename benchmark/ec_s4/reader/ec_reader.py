@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 
 import ec_jl as J
+import ec_pm as PM
 from ec_poly import (RF, ONE, is_positive_atom, rf_equal, nf_positive, as_monomial, is_square_rational,
                      root_atom, Deadline)
 
@@ -95,7 +96,8 @@ S_FILE_MACROS = {"muladd", "fastmath"}
 ANNOT_MACROS = {"inline", "inbounds", "propagate_inbounds", "noinline", "boundscheck"}
 REGISTERED_HELPERS = {"ln_mean", "inv_ln_mean"}
 NONSMOOTH = {"exp", "abs", "min", "max", "sign"}
-BUILTINS = {"sqrt", "log", "inv", "muladd", "fma", "zero", "one", "oftype", "SVector", "tuple", "ifelse"}
+BUILTINS = {"sqrt", "log", "inv", "muladd", "fma", "zero", "one", "oftype", "SVector", "tuple", "ifelse",
+            "promote"}       # promote: A3'-5b (a Trixi-style inner constructor promotes gamma and inv(gamma - 1))
 # operators the evaluator gives their arithmetic meaning (Evaluator.arith, .power, .negate, .ev for `^` and `//`),
 # the unary operators it reads, and the comparisons it reads in orientation conditions (Evaluator.truth)
 ARITH_OPS = ("+", "-", "*", "/", "^", "//")
@@ -116,6 +118,8 @@ LOWERED_NAMES = {"!", "getindex", "getproperty", "indexed_iterate", "iterate", "
 # same-source ln_mean / inv_ln_mean is expected (H1).
 OVERLOAD_NAMES = (set(ARITH_OPS) | set(UNARY_OPS) | set(COMPARE_OPS) | BUILTINS | NONSMOOTH | LOWERED_NAMES
                   | {chr(92)})
+# A3': every name the package-math machinery asks the token scan about (one scan per file, ec_pm)
+PM_SCAN_NAMES = frozenset(PM.PM_NAMES | PM.HELPERS | PM.TRUSTED)
 NOT_LITERAL_NAMES = {"pi", "π", "ℯ", "Inf", "NaN", "Inf32", "NaN32", "Inf64", "NaN64", "eps", "floatmin",
                      "floatmax", "typemax", "typemin"}
 
@@ -195,13 +199,30 @@ class Source:
         self.struct_dups: set = set()
         self.hidden: dict[str, list] = {}           # D7: name -> files with a definition index_file did not read
         self.hidden_structs: dict[str, list] = {}
+        # A3'-2: preference constants with a static default, and per file the `@static if` blocks read under them:
+        # line ranges of branches not selected (dead) and of blocks whose condition is not decided
+        self.prefs = J.preference_settings(files)
+        self.base_imports = PM.base_imports(files)
+        self.static_ifs: dict[str, list] = {}
+        self.dead: dict[str, list] = {}             # path -> [(first line, last line, record, branch index)]
+        self.undecided: dict[str, list] = {}        # path -> [(first line, last line, record)]
+        self.dead_overloads: list = []              # overload definitions in branches not selected
+        self._records: dict = {}
         for path in sorted(files):
-            fnames, snames = J.definition_names(files[path])
             try:
-                fx = J.index_file(path, files[path])
+                fx = J.index_file(path, files[path], self.prefs)
             except J.JuliaParseError as e:
                 self.errors[path] = str(e)
                 fx = None
+            for rec in (fx.static_ifs if fx else []):
+                self.static_ifs.setdefault(path, []).append(rec)
+                if rec["selected"] is None:
+                    self.undecided.setdefault(path, []).append((rec["lines"][0][0], rec["lines"][-1][1], rec))
+                else:
+                    for i, (a, b) in enumerate(rec["lines"]):
+                        if i != rec["selected"]:
+                            self.dead.setdefault(path, []).append((a, b, rec, i))
+            fnames, snames = J.definition_names(files[path], [(a, b) for a, b, _, _ in self.dead.get(path, [])])
             got_f, got_s = {}, {}
             for fd in (fx.functions if fx else []):
                 got_f[fd.name] = got_f.get(fd.name, 0) + 1
@@ -224,15 +245,96 @@ class Source:
                 self.structs[sd.name] = sd
             self.abstract.update(fx.abstract)
 
+    def _in(self, ranges, path, line):
+        return next((r for r in ranges.get(path, []) if r[0] <= line <= r[1]), None)
+
+    def records(self, path, names):
+        """Definitions of `names` in the file (ec_jl.overload_definitions), split by A3'-2: [(name, line, form)]
+        outside dead branches (a record inside an undecided `@static if` gets the form 'inside @static if not
+        decided: ...'), and the dead ones as a list of dicts."""
+        key = (path, frozenset(names))
+        if key not in self._records:
+            live, dead = [], []
+            for name, line, form in J.overload_definitions(self.texts.get(path, ""), names):
+                d = self._in(self.dead, path, line) if line else None
+                if d is not None:
+                    rec = d[2]
+                    dead.append({"name": name, "loc": f"{path}:{line}", "form": form,
+                                 "branch": rec["conds"][d[3]] or "else", "static_if": f"{path}:{rec['line']}",
+                                 "settings": rec["settings"]})
+                    continue
+                u = self._in(self.undecided, path, line) if line else None
+                if u is not None:
+                    form = f"inside @static if not decided: {u[2]['why']} ({path}:{u[2]['line']})"
+                live.append((name, line, form))
+            self._records[key] = (live, dead)
+        return self._records[key]
+
+    def pm_records(self, path, name):
+        """records(path, {name}) for the A3' machinery, from one token scan per file over every name it asks about
+        (the R0.6 path, overloads(), keeps its own exact name set)."""
+        if name not in PM_SCAN_NAMES:
+            return self.records(path, {name})
+        live, dead = self.records(path, PM_SCAN_NAMES)
+        return [r for r in live if r[0] == name], [d for d in dead if d["name"] == name]
+
     def overloads(self, path):
-        """R0.6: definitions in the file `path` of a method of a name the reader interprets (OVERLOAD_NAMES)."""
+        """R0.6: definitions in the file `path` of a method of a name the reader interprets (OVERLOAD_NAMES), except
+        in `@static if` branches not selected under the default preferences (A3'-2; listed in dead_overloads)."""
         if path not in self._overloads:
-            self._overloads[path] = J.overload_definitions(self.texts.get(path, ""), OVERLOAD_NAMES)
+            live, dead = self.records(path, OVERLOAD_NAMES)
+            self._overloads[path] = live
+            self.dead_overloads += dead
         return self._overloads[path]
 
-    def hidden_why(self, name):
-        """D7: why a call of `name` cannot be resolved because part of the source defining it was not indexed."""
-        if name in REGISTERED_HELPERS or name not in self.hidden:
+    def unindexed_definitions(self, name):
+        """A3'-1: definitions of `name` the token scan finds (outside dead branches) that index_file did not index as
+        a method (bare `function name end` declarations aside): [loc]. Empty when the judgment sees every method."""
+        out = []
+        for path in sorted(self.texts):
+            live, _ = self.pm_records(path, name)
+            if not live:
+                continue
+            bare = J.bare_declaration_lines(self.texts[path], name)
+            indexed = {fd.def_line for fd in self.funcs.get(name, []) if fd.file == path and fd.owner_struct is None}
+            for _, line, form in live:
+                if line in bare and form in ("qualified", "unqualified", "parenthesised"):
+                    continue
+                if line not in indexed or form.startswith("inside @static if"):
+                    out.append(f"{path}:{line} ({form})")
+        return out
+
+    def def_form(self, fd):
+        """A3'-1: the definition form of a FuncDef as R0.6 records it ('qualified', 'unqualified', ...)."""
+        live, _ = self.pm_records(fd.file, fd.name)
+        return next((form for _, line, form in live if line == fd.def_line), "not recorded")
+
+    def module_local(self, fd):
+        """A3'-1: the FuncDef adds a method to the package's OWN function of its name (not to Base's): an unqualified
+        definition with no `import Base: name`, or one qualified by a module other than Base / Core (`Pkg.sqrt`
+        in an extension) when the package defines its own `name` (an unqualified definition somewhere)."""
+        form = self.def_form(fd)
+        if form == "unqualified":
+            return fd.name not in self.base_imports
+        if form != "qualified":
+            return False
+        lines = self.texts.get(fd.file, "").splitlines()
+        line = lines[fd.def_line - 1] if 0 < fd.def_line <= len(lines) else ""
+        m = re.search(r"([A-Za-z_][\w.]*)\.:?\(?" + re.escape(fd.name) + r"\b", line)
+        if not m or m.group(1).split(".")[0] in ("Base", "Core"):
+            return False
+        return self.shadows(fd.name)
+
+    def shadows(self, name):
+        """A3'-1: the source defines a module-local `name` (an unqualified definition, no `import Base: name`)."""
+        if name in self.base_imports:
+            return False
+        return any(form == "unqualified" for path in self.texts for _, _, form in self.pm_records(path, name)[0])
+
+    def hidden_why(self, name, helpers_too=False):
+        """D7: why a call of `name` cannot be resolved because part of the source defining it was not indexed.
+        `helpers_too` (A3'-1): also for the registered helpers, whose bodies are now read."""
+        if (name in REGISTERED_HELPERS and not helpers_too) or name not in self.hidden:
             return None
         return f"{name} (a definition the reader did not index: {', '.join(sorted(set(self.hidden[name])))})"
 
@@ -419,6 +521,11 @@ class Static:
     ctor: dict = field(default_factory=dict)           # struct name -> constructor FuncDef (fields read)
     files_read: list = field(default_factory=list)     # every file a function the reading reads is defined in
     overloads: list = field(default_factory=list)      # R0.6: [{name, loc, form}] in those files
+    package_math: list = field(default_factory=list)   # A3'-1: accepted judgments (ec_pm.Judgment.as_json)
+    package_math_refused: list = field(default_factory=list)   # A3'-1: judgments that did not accept, with loc
+    preferences: list = field(default_factory=list)    # A3'-2: settings used to read `@static if` in read files
+    preference_dead: list = field(default_factory=list)  # A3'-2: overload definitions in branches not selected
+    overloads_unused: list = field(default_factory=list)  # A3'-1: module-local R0.8 names the reading never names
 
 
 class Scanner:
@@ -429,6 +536,8 @@ class Scanner:
         self.seq = 0
         self.bodies = {}
         self.extra = []
+        self.named = set()            # A3'-1: every name a read body calls or mentions
+        self.pending_unused = {}      # A3'-1: (name, loc) -> Judgment, module-local R0.8 names not yet named
 
     def add(self, code, detail, loc, sub=""):
         self.seq += 1
@@ -465,19 +574,65 @@ class Scanner:
             todo += self.scan(fd, fd is self.key)
             todo += self.extra
             self.extra = []
+        self.check_unused()
         return self.st
+
+    def accept_pm(self, j):
+        """A3'-1: record an accepted judgment once (certificate static.package_math; tag [overload:package-math])."""
+        if all(x["name"] != j.name for x in self.st.package_math):
+            self.st.package_math.append(j.as_json())
+
+    def refuse_pm(self, j, loc):
+        """A3'-1: a judgment that does not accept. The reason keeps R0.6's text ('operator overload: sqrt'); R2's
+        reason carries the methods, as R2 does; the judgment's full detail is in static.package_math_refused."""
+        rec = j.as_json() | {"loc": loc}
+        if rec not in self.st.package_math_refused:
+            self.st.package_math_refused.append(rec)
+        self.add(j.code, j.name if j.code == "operator overload" else j.detail, loc)
+
+    def check_unused(self):
+        """A3'-1 (unused): a module-local definition of a name the reader refuses whenever it is called (R0.8) is
+        harmless while no read body names it; once one does, its judgment's reason is recorded."""
+        for (name, loc), j in list(self.pending_unused.items()):
+            if name in self.named:
+                del self.pending_unused[(name, loc)]
+                self.refuse_pm(j, loc)
 
     def check_file(self, path):
         """R0.6 (new in review, follow-up): the file `path` is read for this key; a method it defines on an operator
-        or a builtin the reader interprets is refused, always (no attempt to show it cannot apply)."""
+        or a builtin the reader interprets is refused. Changed by A3' (draft): a definition of a math name
+        (ec_pm.PM_NAMES) is judged by reading every same-source method of the name (ec_pm.judge): accepted if
+        each number method reduces to the math function, else refused with the judgment's reason ('operator
+        overload', or R2's 'type-specialised dispatch'); a module-local definition of a name whose call refuses
+        anyway (R0.8) is refused only if a read body names it; a definition in a `@static if` branch not selected
+        under the default preferences is not part of the source read (listed, A3'-2); any other definition refuses
+        as before."""
         if path in self.st.files_read:
             return
         self.st.files_read.append(path)
+        for rec in self.src.static_ifs.get(path, []):
+            entry = {"static_if": f"{path}:{rec['line']}", "conds": rec["conds"], "selected": rec["selected"],
+                     "settings": rec["settings"], "why": rec["why"]}
+            if entry not in self.st.preferences:
+                self.st.preferences.append(entry)
         for name, line, form in self.src.overloads(path):
             loc = f"{path}:{line}" if line else path
             self.st.overloads.append({"name": name, "loc": loc, "form": form})
+            if name in PM.PM_NAMES and form in ("qualified", "unqualified", "parenthesised"):
+                j = PM.judge(self.src, name)
+                if j.ok:
+                    self.accept_pm(j)
+                    continue
+                if name in PM.UNUSED_OK and form == "unqualified" and name not in self.src.base_imports:
+                    self.pending_unused[(name, loc)] = j
+                    continue
+                self.refuse_pm(j, loc)
+                continue
             detail = name if form in ("qualified", "unqualified", "parenthesised") else f"{name} ({form})"
             self.add("operator overload", detail, loc)
+        for d in self.src.dead_overloads:
+            if d["loc"].startswith(path + ":") and d not in self.st.preference_dead:
+                self.st.preference_dead.append(d)
 
     def scope_macros(self, fd, arith_only=False):
         """The enclosing-scope check (R0.1, S4, S5) for one function. `arith_only` for a registered helper's
@@ -544,6 +699,13 @@ class Scanner:
         called_fn_nodes = set()
         power_exps = set()
         for nd in J.walk_nodes(b):
+            # A3'-1 (unused): every name the body calls or mentions, type subtrees included (over-counting only
+            # makes a definition count as used)
+            if nd.kind == "id":
+                self.named.add(nd.args[0])
+            elif nd.kind == "field" and isinstance(nd.args[1], str):
+                self.named.add(nd.args[1])
+        for nd in J.walk_nodes(b):
             if id(nd) in skip:
                 continue
             loc = f"{fd.file}:{nd.line}"
@@ -597,6 +759,20 @@ class Scanner:
                     self.add("unparsed", f"call of the local value {name}", loc)
                     continue
                 shadowed =name in BUILTINS and self.src.defines(name, len(nd.args[1]))
+                if shadowed and name in PM.PM_NAMES:
+                    # A3'-1: every same-source method of the name is read; if each number method is the math
+                    # function, the call is read as the builtin (no D6 inlining, no R2 on the builtin), and the
+                    # files of those methods are read (R0.6 judges the other definitions there)
+                    j = PM.judge(self.src, name)
+                    for m in self.src.funcs.get(name, []):
+                        self.check_file(m.file)
+                    if j.ok:
+                        self.accept_pm(j)
+                    else:
+                        # not the math function: the judgment's reason, and the method is not inlined (its body
+                        # was read by the judgment; D6 inlining could only add reasons, never a verdict)
+                        self.refuse_pm(j, loc)
+                    continue
                 if shadowed and name in ("ifelse", "SVector", "tuple"):
                     self.add("external call", f"{name} (a same-source method shadows the builtin)", loc)
                     continue
@@ -824,6 +1000,19 @@ class Scanner:
                 if len(fd.params) == 2:
                     self.scope_macros(fd, arith_only=True)    # S3 (changed in review: was not checked)
             desc["source"] = out
+        # A3'-1 (draft): no name trust. The helper's same-source methods are read (ec_pm M4, M5) and each number
+        # method must be the log mean (resp. its reciprocal); a package log the body calls is judged too. The value
+        # is still read by N4 (the exact function, [helper:math]); the series branch is what M5 measures.
+        j = PM.judge(self.src, name)
+        desc["rule"] = "N4 [helper:math], body read (A3' M4/M5)"
+        desc["a3"] = j.as_json()
+        if j.ok:
+            self.accept_pm(j)
+            if self.src.funcs.get("log") and PM.judge(self.src, "log").ok:
+                self.accept_pm(PM.judge(self.src, "log"))
+        else:
+            fds = [fd for fd in self.src.funcs.get(name, []) if fd.owner_struct is None]
+            self.refuse_pm(j, fds[0].loc if fds else self.key.loc)
         self.st.helpers[name] = desc
 
 
@@ -1196,6 +1385,7 @@ class Evaluator:
             self.static.reachable.append(fd)
             self.scanner.scope_macros(fd)
             self.scanner.scan(fd, False)
+            self.scanner.check_unused()          # A3'-1: a late body may name a module-local R0.8 name
             if len(self.static.reasons) > n_before:
                 raise Stop("late static reason")
         rec = (fd.name, fd.loc)
@@ -1603,8 +1793,10 @@ class Evaluator:
                 self.sink("external call", f"{name}(...) with {len(vals)} arguments", loc)
                 raise Stop("new")
             return StructV(T, dict(zip(fields, vals)))
-        if name in BUILTINS and self.src.defines(name, len(args)):
-            # D6: a same-source method that matches the call answers it, not the builtin
+        if (name in BUILTINS and self.src.defines(name, len(args))
+                and not (name in PM.PM_NAMES and PM.judge(self.src, name).ok)):
+            # D6: a same-source method that matches the call answers it, not the builtin (A3'-1: unless every
+            # number method of the name was read and is the math function, which the builtin reading computes)
             if name in ("SVector", "tuple", "ifelse"):
                 self.sink("external call", f"{name} (a same-source method shadows the builtin)", loc)
                 raise Stop("shadowed builtin")
@@ -1661,6 +1853,19 @@ class Evaluator:
             return A.const(0 if name == "zero" else 1) if isinstance(v, Sc) else self.num(v, name, loc)
         if name == "oftype" and len(vals) == 2:
             return vals[1]
+        if name == "promote" and vals:
+            # A3'-5b: promote(x1, ..., xn) of scalars is the tuple of the values converted to one number type. All
+            # Int: unchanged Ints. Otherwise every value as a Float64 scalar: an Int converts exactly, except beyond
+            # 2^53, which R1 row 16 records and tags (r1_big_int). Anything else (a vector, the equations): not read.
+            if not all(isinstance(v, (Sc, IntV)) for v in vals):
+                self.sink("unparsed", "promote of a non-scalar", loc)
+                raise Stop("non-scalar argument")
+            if all(isinstance(v, IntV) for v in vals):
+                return Vec(list(vals))
+            for v in vals:
+                if isinstance(v, IntV):
+                    self.r1_big_int(v, A.const(0), env, nd)
+            return Vec([self.scalar(v) for v in vals])
         types = [self.value_type(v) for v in vals]
         fd, n = resolve(self.src, name, types)
         if fd is None:

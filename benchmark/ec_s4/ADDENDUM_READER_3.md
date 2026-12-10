@@ -1,9 +1,12 @@
 # EC s4 addendum 3 (A3'): package-level math overloads judged by what they compute; preferences; parser fixes
 
-**Status: DRAFT for the team's review. NOT frozen, NOT pinned.** No prereg entry pins this file and the enforced
-reader pin is unchanged (ADDENDUM_READER_2.md B2, reader tree ad8d00613b9ec0cf799cd4788fedfffb4334794b); the
-run-13 reader in `benchmark/ec_s4/reader` is untouched and `check_reader_tree()` still passes on it. The freeze is
-a separate later commit (B2 below says what it would do). Dated 2026-12-10.
+**Status: FROZEN 2026-12-10** (B2 below), after the team's review approved the rules with conditions C1-C5 (C1
+M2 suffix = type; C2 scope assumptions in the verdict text; C3 a targeted mutation round with 0 false VERIFIED;
+C4 the evidence rerun on the final tree; C5 this freeze). It supersedes the reader-freeze part of
+ADDENDUM_READER_2.md (whose pin, reader tree ad8d00613b9ec0cf799cd4788fedfffb4334794b, stays checked as history).
+The paragraphs below were written as the review draft and keep its wording ("draft") where they describe how A3'
+was built; the draft reader in `benchmark/ec_s4/a3prime/reader` and the frozen `benchmark/ec_s4/reader` hold the
+same files.
 
 Where the draft is: the reader `benchmark/ec_s4/a3prime/reader` (a verbatim copy of the frozen tree, then one
 commit per rule), the package tripwire `benchmark/ec_s4/a3prime/tripwire_a3.py`, the toys
@@ -208,9 +211,16 @@ construction).
 
 ## B2. Freeze
 
-Not in this draft. After review, a separate commit would (1) make `benchmark/ec_s4/reader` hold the reviewed draft
-tree (the files of `benchmark/ec_s4/a3prime/reader`; a git tree hash depends only on the files, so it is the
-draft's hash), (2) add the freeze line to this addendum, and (3) pin this addendum in a dated prereg entry, so that
-`check_reader_tree()` enforces it as the latest pin while still checking the earlier pins; the run-14 script would
-replace run13.py's A2 step by tripwire_a3. The run-13 reader stays checkable as history through git (its tree is
-ad8d00613b9ec0cf799cd4788fedfffb4334794b at the commits before the freeze).
+Done in one commit after C1-C4 (2026-12-10): (1) `benchmark/ec_s4/reader` holds the reviewed draft tree (the files
+of `benchmark/ec_s4/a3prime/reader`, copied; a git tree hash depends only on the files, so it is the draft's hash);
+(2) the Freeze line below; (3) a dated prereg entry pins this addendum, so `check_reader_tree()` enforces this Freeze
+line as the latest pin while still checking every earlier pinned addendum against its sha256. The run-14 script (not
+part of this freeze) would replace run13.py's A2 step by tripwire_a3. The run-13 reader stays checkable as history
+through git: its tree is ad8d00613b9ec0cf799cd4788fedfffb4334794b at every commit before the freeze.
+
+The frozen A2 scan (`benchmark/ec_s4/run/tripwire.py`, unchanged) now imports this tree's ec_jl; its hits were
+checked identical to those with the run-13 ec_jl (B1). The tests of the earlier readers that read A3' differently
+were changed at the freeze, each with a dated comment: the adversarial suite's shared helpers get the x == y branch
+(M5), and one round-2 test defines its ln_mean (no name trust); the guard tests name this pin.
+
+Freeze: reader = git tree of benchmark/ec_s4/reader 9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad.

@@ -1,6 +1,7 @@
 # EC s4 A3' draft: report (toys, reruns, the 13 keys post hoc)
 
-DRAFT for the team's review, NOT frozen. Rules: `benchmark/ec_s4/ADDENDUM_READER_3.md`. Every result on the 13
+Written as the draft for the team's review; FROZEN 2026-12-10 after the conditions C1-C4 (sections 8, 9): reader
+tree 9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad, pinned by benchmark/prereg/20261210T224000Z-ec-s4-addendum-reader-3.md. Rules: `benchmark/ec_s4/ADDENDUM_READER_3.md`. Every result on the 13
 keys below is **post hoc, not a prediction**: A3' was written after the keys, their tripwire hits and the run-13
 report had been read. Batch D was not read, searched for or requested.
 
