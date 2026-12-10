@@ -23,6 +23,10 @@ converted exactly to BigFloat; Julia tag 200r). Secondary (the pre-amendment rea
 Same metric (vector-relative), threshold 2^-30 and non-finite clause for both. Residuals and the check label always
 come from the exact-input BigFloat run. Every row carries both readings; the primary one decides "truth".
 
+Minimum points as amended by A-D4b (prereg entry 20261210T192242Z-ec-s4-batch-d-d4-usable-points.md): besides "fewer
+than 12 points after skips" (24 minus near-diagonal skips), a key is excluded with "too few defined points" when it
+has fewer than 12 USABLE points, usable = 24 - skipped - undefined. Both readings of the Float64 rule apply it.
+
 Written and tested on toy keys only (benchmark/ec_s4/batch_d/toys/); not run on batch D before its unseal step.
 """
 from __future__ import annotations
@@ -57,14 +61,16 @@ F64_REL = mpmath.mpf(2) ** -30        # Float64 vs BigFloat relative tolerance
 # D4's exclusion reasons, worded as D4 lists them
 R_UNDECIDED = "undecided"
 R_FEW = "fewer than 12 points after skips"
+R_FEW_DEFINED = "too few defined points"            # amendment A-D4b: fewer than 12 usable (skipped or undefined)
 R_THROWS = "Julia throws at load or at a point"
 R_ALL_UNDEF = "every point undefined"
 R_F64 = "Float64 vs BigFloat differ > relative 2^-30"
 R_DISAGREE = "check disagrees with intended"
-REASONS = [R_UNDECIDED, R_FEW, R_THROWS, R_ALL_UNDEF, R_F64, R_DISAGREE]
+REASONS = [R_UNDECIDED, R_FEW, R_FEW_DEFINED, R_THROWS, R_ALL_UNDEF, R_F64, R_DISAGREE]
 
 # the follow-up's (a) reporting buckets; "other" = undecided, every point undefined, anything not listed
 BUCKETS = {"label/check disagreement": [R_DISAGREE], "fewer than 12 points after skip": [R_FEW],
+           "too few defined points": [R_FEW_DEFINED],
            "Float64 vs BigFloat mismatch": [R_F64], "invalid Julia or error at load or at a point": [R_THROWS],
            "other": [R_UNDECIDED, R_ALL_UNDEF]}
 
@@ -99,14 +105,17 @@ def f64_rel_diff(big: list, f64: list):
     return diff / scale
 
 
-def reasons_for(check: str, intended: str, n_after_skip: int, threw: bool, all_undefined: bool,
+def reasons_for(check: str, intended: str, n_after_skip: int, n_usable: int, threw: bool, all_undefined: bool,
                 f64_mismatch: bool) -> list[str]:
-    """Every D4 exclusion reason that applies (empty list = the key is counted)."""
+    """Every D4 exclusion reason that applies (empty list = the key is counted). n_usable = points after skips minus
+    undefined points (A-D4b)."""
     out = []
     if check == "undecided":
         out.append(R_UNDECIDED)
     if n_after_skip < MIN_POINTS:
         out.append(R_FEW)
+    if n_usable < MIN_POINTS:
+        out.append(R_FEW_DEFINED)
     if threw:
         out.append(R_THROWS)
     if all_undefined:
@@ -363,8 +372,11 @@ def evaluate_key(key: dict, files: dict, julia: Path = JULIA, timeout: float = T
             check = "undecided"
         else:
             check = label_of(max(mx_c, mx_t))
-        reasons = reasons_for(check, key["intended"], after_skip, threw, all_undefined, f64_mismatch["200r"])
-        reasons_old = reasons_for(check, key["intended"], after_skip, threw, all_undefined, f64_mismatch["200"])
+        # usable = 24 - skipped - undefined (A-D4b); after a throw, "undefined" counts only the points read before it
+        usable = after_skip - len(undefined_points)
+        reasons = reasons_for(check, key["intended"], after_skip, usable, threw, all_undefined, f64_mismatch["200r"])
+        reasons_old = reasons_for(check, key["intended"], after_skip, usable, threw, all_undefined,
+                                  f64_mismatch["200"])
         no_numbers = threw or not used_points
         row = {
             "key": f"{key['pkg']}:{key['name']}",
@@ -374,7 +386,7 @@ def evaluate_key(key: dict, files: dict, julia: Path = JULIA, timeout: float = T
             "truth": "excluded" if reasons else check,
             "reasons": reasons,
             "points": n_points, "skipped": skipped, "after_skip": after_skip,
-            "undefined": len(undefined_points), "used": len(used_points),
+            "undefined": len(undefined_points), "usable": usable, "used": len(used_points),
             "max_consistency": None if no_numbers else mpmath.nstr(mx_c, 5),
             "max_tadmor": None if no_numbers else mpmath.nstr(mx_t, 5),
             "max_f64_rel": None if no_numbers else mpmath.nstr(f64_worst["200r"], 5),
@@ -400,7 +412,9 @@ def run(data: dict, julia: Path = JULIA, timeout: float = TIMEOUT_S) -> dict:
     rows = [evaluate_key(k, data["packages"][k["pkg"]], julia, timeout) for k in data["keys"]]
     versions = sorted({r["julia_version"] for r in rows if r["julia_version"]})
     return {"rule": "D4 of benchmark/prereg/20261210T153143Z-ec-s4-batch-d-decision.md, its Float64 rule as amended by "
-                    "A-D4 (benchmark/prereg/20261210T185724Z-ec-s4-batch-d-d4-amendment.md); reporting per "
+                    "A-D4 (benchmark/prereg/20261210T185724Z-ec-s4-batch-d-d4-amendment.md), its minimum points as "
+                    "amended by A-D4b (benchmark/prereg/20261210T192242Z-ec-s4-batch-d-d4-usable-points.md); "
+                    "reporting per "
                     "benchmark/prereg/20261210T164559Z-ec-s4-batch-d-followup.md (a)",
             "julia_version": versions, "seed": r2_truth.SEED, "points_per_key": r2_truth.N_POINTS,
             "dps": DPS, "bigfloat_bits": BIG_BITS, "rows": rows, "summary": summary(rows),
@@ -408,17 +422,18 @@ def run(data: dict, julia: Path = JULIA, timeout: float = TIMEOUT_S) -> dict:
 
 
 def markdown(result: dict) -> str:
-    out = ["# Batch D truth check (rule D4, Float64 rule as amended by A-D4)", "",
+    out = ["# Batch D truth check (rule D4, Float64 rule as amended by A-D4, minimum points by A-D4b)", "",
            f"Julia {', '.join(result['julia_version']) or '(none ran)'}; r2_truth points, seed {result['seed']}, "
            f"{result['points_per_key']} per key; residuals at {result['dps']} digits; BigFloat {result['bigfloat_bits']} bits.",
            "", "## Primary: A-D4 (Float64 vs BigFloat at the same Float64-rounded inputs)", "",
-           "| key | system | direction | own idiom | check | intended | truth | reasons | skipped | undefined "
-           "| max consistency | max Tadmor | max F64 rel |",
-           "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+           "| key | system | direction | own idiom | check | intended | truth | reasons | usable | skipped "
+           "| undefined | max consistency | max Tadmor | max F64 rel |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in result["rows"]:
         out.append(f"| {r['key']} | {r['system']} | {r['direction']} | {'yes' if r['own_idiom'] else 'no'} "
                    f"| {r['check']} | {r['intended']} | {r['truth']} | {'; '.join(r['reasons']) or '-'} "
-                   f"| {r['skipped']} | {r['undefined']} | {r['max_consistency'] or '-'} | {r['max_tadmor'] or '-'} "
+                   f"| {r['usable']} | {r['skipped']} | {r['undefined']} | {r['max_consistency'] or '-'} "
+                   f"| {r['max_tadmor'] or '-'} "
                    f"| {r['max_f64_rel'] or '-'} |")
     out += [""] + _summary_md(result["summary"])
     out += ["", "## Secondary: the pre-amendment reading (Float64 vs BigFloat at the exact inputs)", "",

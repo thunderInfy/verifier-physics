@@ -106,16 +106,37 @@ def test_old_rows_use_the_secondary_reading():
 
 
 def test_reasons_multi_and_exact_wording():
-    assert T.REASONS == ["undecided", "fewer than 12 points after skips", "Julia throws at load or at a point",
-                         "every point undefined", "Float64 vs BigFloat differ > relative 2^-30",
-                         "check disagrees with intended"]
-    assert T.reasons_for("EC", "EC", 24, False, False, False) == []
-    assert T.reasons_for("not EC", "EC", 24, False, False, False) == [T.R_DISAGREE]
-    assert T.reasons_for("EC", "not EC", 11, False, False, True) == [T.R_FEW, T.R_F64, T.R_DISAGREE]
-    assert T.reasons_for("EC", "EC", 12, False, False, False) == []               # 12 remaining is enough
-    assert T.reasons_for("undecided", "EC", 24, False, True, False) == [T.R_UNDECIDED, T.R_ALL_UNDEF]
+    assert T.REASONS == ["undecided", "fewer than 12 points after skips", "too few defined points",
+                         "Julia throws at load or at a point", "every point undefined",
+                         "Float64 vs BigFloat differ > relative 2^-30", "check disagrees with intended"]
+    assert T.reasons_for("EC", "EC", 24, 24, False, False, False) == []
+    assert T.reasons_for("not EC", "EC", 24, 24, False, False, False) == [T.R_DISAGREE]
+    # skips alone leave 11: both minimum-points reasons fire (usable <= after skips)
+    assert T.reasons_for("EC", "not EC", 11, 11, False, False, True) == [T.R_FEW, T.R_FEW_DEFINED, T.R_F64,
+                                                                          T.R_DISAGREE]
+    assert T.reasons_for("EC", "EC", 12, 12, False, False, False) == []           # 12 remaining is enough
+    # every point undefined: also too few defined points (A-D4b)
+    assert T.reasons_for("undecided", "EC", 24, 0, False, True, False) == [T.R_UNDECIDED, T.R_FEW_DEFINED,
+                                                                           T.R_ALL_UNDEF]
     # a throw gives no check label, so it is not also a disagreement
-    assert T.reasons_for("error", "not EC", 24, True, False, False) == [T.R_THROWS]
+    assert T.reasons_for("error", "not EC", 24, 24, True, False, False) == [T.R_THROWS]
+
+
+def test_usable_points_rule_a_d4b():
+    """A-D4b: fewer than 12 USABLE points (24 - skipped - undefined) excludes with 'too few defined points', on its
+    own when the skips alone leave 12 or more."""
+    assert T.R_FEW_DEFINED == "too few defined points"
+    assert T.reasons_for("EC", "EC", 24, 4, False, False, False) == [T.R_FEW_DEFINED]      # 20 of 24 undefined
+    assert T.reasons_for("EC", "EC", 24, 11, False, False, False) == [T.R_FEW_DEFINED]
+    assert T.reasons_for("EC", "EC", 24, 12, False, False, False) == []                     # 12 usable: enough
+    assert T.reasons_for("EC", "EC", 22, 12, False, False, False) == []                     # 2 skipped, 10 undefined
+    assert T.reasons_for("EC", "EC", 22, 11, False, False, False) == [T.R_FEW_DEFINED]      # 2 skipped, 11 undefined
+    assert T.reasons_for("not EC", "not EC", 23, 1, False, False, False) == [T.R_FEW_DEFINED]
+    # its own bucket in the follow-up's (a) table, not "other"
+    s = T.summary([_row("g", "EC", "excluded", [T.R_FEW_DEFINED])])
+    bb = s["excluded_by_intended_and_bucket"]["EC"]
+    assert bb["too few defined points"] == 1 and bb["other"] == 0 and bb["fewer than 12 points after skip"] == 0
+    assert s["excluded_by_intended_and_reason"]["EC"][T.R_FEW_DEFINED] == 1
 
 
 def _row(key, intended, truth, reasons, own=False):
@@ -132,9 +153,11 @@ def test_summary_counts():
     assert s["keys"] == 6 and s["distinct_excluded"] == 4
     bb = s["excluded_by_intended_and_bucket"]
     assert bb["EC"] == {"label/check disagreement": 1, "fewer than 12 points after skip": 0,
+                        "too few defined points": 0,
                         "Float64 vs BigFloat mismatch": 0, "invalid Julia or error at load or at a point": 1,
                         "other": 1}
     assert bb["not EC"] == {"label/check disagreement": 1, "fewer than 12 points after skip": 1,
+                            "too few defined points": 0,
                             "Float64 vs BigFloat mismatch": 1, "invalid Julia or error at load or at a point": 0,
                             "other": 0}
     assert s["excluded_by_intended_and_reason"]["EC"][T.R_ALL_UNDEF] == 1
@@ -195,6 +218,10 @@ def test_each_toy_outcome(toy_result):
     got_old = {r["key"]: outcome(r["old_reading"]["truth"], r["old_reading"]["reasons"]) for r in result["rows"]}
     assert got == want                     # primary: A-D4
     assert got_old == want_old             # secondary: the pre-amendment reading (5)
+    want_undef = {f"{k['pkg']}:{k['name']}": k["expect_undefined"] for k in keys}
+    assert {r["key"]: r["undefined"] for r in result["rows"]} == want_undef
+    for r in result["rows"]:               # usable = 24 - skipped - undefined (A-D4b)
+        assert r["usable"] == r["points"] - r["skipped"] - r["undefined"]
 
 
 @needs_julia
@@ -203,7 +230,10 @@ def test_toy_details(toy_result):
     rows = {r["pkg"]: r for r in result["rows"]}
     assert rows["BurgersMislabelC"]["check"] == "EC"
     assert rows["EulerThrowsG"]["check"] == "error" and "inv_gamma_minus_1" in rows["EulerThrowsG"]["errors"][0]
-    assert rows["EulerBareLnMeanJ"]["undefined"] == 24
+    assert rows["EulerBareLnMeanJ"]["undefined"] == 24 and rows["EulerBareLnMeanJ"]["usable"] == 0
+    go = rows["BurgersGeoMeanO"]           # A-D4b: 23 of 24 undefined; the check is EC from the one usable point
+    assert (go["undefined"], go["skipped"], go["usable"], go["used"]) == (23, 0, 1, 1)
+    assert go["check"] == "EC" and go["reasons"] == go["old_reading"]["reasons"] == [T.R_FEW_DEFINED]
     assert rows["EulerTypeSplitH"]["check"] == "EC"                     # BigFloat path is exact; Float64 is not
     assert rows["EulerSeriesSwitchI"]["skipped"] == 1
     for r in result["rows"]:                                            # the key method is found at its line
@@ -213,12 +243,14 @@ def test_toy_details(toy_result):
                 == r["key_method"]
     s = result["summary"]
     assert rows["BurgersBadSyntaxL"]["errors"][0].startswith("load: ")
-    assert s["distinct_excluded"] == 7
+    assert s["distinct_excluded"] == 8
     assert s["disagreements"]["total"] == 1 and s["disagreements"]["intended_not_EC_check_EC"] == 1
-    assert "Label/check disagreements: 1 of 18 keys" in md
+    assert "Label/check disagreements: 1 of 19 keys" in md
+    assert s["excluded_by_intended_and_bucket"]["EC"]["too few defined points"] == 2
+    assert s["excluded_by_intended_and_reason"]["EC"][T.R_FEW_DEFINED] == 2
     # A-D4 vs the old reading: IsmailRoeC moves from excluded to counted; the in-code cancellation toy is excluded
     # under both; the Float64-only log is excluded under both
-    assert result["summary_old_reading"]["distinct_excluded"] == 8
+    assert result["summary_old_reading"]["distinct_excluded"] == 9
     ir = rows["EulerIsmailRoeC"]
     assert mpmath.mpf(ir["max_f64_rel"]) < T.F64_REL < mpmath.mpf(ir["old_reading"]["max_f64_rel"])
     for pkg in ("EulerTypeSplitH", "BurgersShiftedM"):

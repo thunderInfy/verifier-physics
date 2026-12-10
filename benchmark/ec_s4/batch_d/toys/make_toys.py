@@ -4,8 +4,9 @@
     uv run python benchmark/ec_s4/batch_d/toys/make_toys.py --check  # exit 1 if toys.json is stale
 
 Each toy's "expect" field is what truth_d.py must say about it under the Float64 rule as amended by A-D4, and
-"expect_old_reading" what the pre-amendment reading (5) says (both asserted by tests/test_ec_s4_truth_d.py). The key's
-"line" is computed: the line of the first `function <name>(` in its file.
+"expect_old_reading" what the pre-amendment reading (5) says (both asserted by tests/test_ec_s4_truth_d.py), each with
+the minimum-points rule as amended by A-D4b. "expect_undefined" is the number of undefined points we expect (also
+asserted). The key's "line" is computed: the line of the first `function <name>(` in its file.
 """
 from __future__ import annotations
 
@@ -124,6 +125,19 @@ BURGERS_SHIFTED = BURGERS_STRUCT + doc("flux_ec") + '''@inline function flux_ec(
     wl = u_ll[1] + U0
     wr = u_rr[1] + U0
     return ((wl^2 + wl * wr + wr^2) / 6 - U0 * (wl + wr) / 2 + U0^2 / 2,)
+end
+'''
+
+# the EC flux of FORMULAS 4.4 with the cross term ul ur written as the square of a geometric mean computed through a
+# package log that returns NaN (instead of throwing, as Base.log does) for x <= 0: exact where ul > 0 and ur > 0,
+# NaN wherever either is <= 0 (the L-L consistency call at ul <= 0 too)
+BURGERS_GEOMEAN = BURGERS_STRUCT + '''@inline safe_log(x) = x > 0 ? log(x) : oftype(x, NaN)
+@inline geo_mean(x, y) = exp(0.5 * (safe_log(x) + safe_log(y)))
+
+''' + doc("flux_ec") + '''@inline function flux_ec(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)
+    ul = u_ll[1]
+    ur = u_rr[1]
+    return ((ul^2 + geo_mean(ul, ur)^2 + ur^2) / 6,)
 end
 '''
 
@@ -323,7 +337,8 @@ TOYS = [
      "FORMULAS 4.4 with a syntax error: the package does not load."),
     ("EulerBareLnMeanJ", {"src/EulerBareLnMeanJ.jl": module("EulerBareLnMeanJ", euler_struct(2) + "\n" + LN_MEAN_BARE
                                                            + "\n" + ranocha(2, "flux_ranocha", normal=True))},
-     "flux_ranocha", "euler2d", "normal", "EC", "excluded:" + "undecided" + "|" + "every point undefined",
+     "flux_ranocha", "euler2d", "normal", "EC",
+     "excluded:" + "undecided" + "|" + "too few defined points" + "|" + "every point undefined",
      "FORMULAS 4.2 with a log mean that has no near-equal branch: NaN at u_ll == u_rr, so the consistency call "
      "is non-finite at every point."),
     # added with amendment A-D4: cancellation inside the key's own code (expected results written before the run)
@@ -339,7 +354,19 @@ TOYS = [
      "FORMULAS 4.2 with 0.5 v_ll . v_rr written as (|v_ll + v_rr|^2 - |v_ll - v_rr|^2)/8: a realistic, mild "
      "cancellation (amplification (|v_ll|^2 + |v_rr|^2) / (2 |v_ll . v_rr|), large only for nearly orthogonal "
      "velocities). Expected well below 2^-30 at these points, so neither reading flags it."),
+    # added with amendment A-D4b: most points undefined, not all (expected result written before the run)
+    ("BurgersGeoMeanO", {"src/BurgersGeoMeanO.jl": module("BurgersGeoMeanO", BURGERS_GEOMEAN)},
+     "flux_ec", "burgers", "orientation", "EC", "excluded:" + "too few defined points",
+     "FORMULAS 4.4 with ul ur computed as geo_mean(ul, ur)^2, geo_mean = exp of the mean of a package log that "
+     "returns NaN for x <= 0. EC wherever both states are positive, NaN wherever either is <= 0. On the 24 "
+     "r2_truth Burgers points (read, not run) min(u_L, u_R) <= 0 at 23 of them; only point 3 (179/41, 9/26) has "
+     "both positive. Expected: 23 undefined, 0 skipped, 1 usable; check EC from that one point; excluded with "
+     "'too few defined points' only, under both Float64 readings. Before A-D4b the script would have counted it "
+     "as EC from one point."),
 ]
+
+# undefined points we expect per toy (0 where not listed)
+EXPECT_UNDEFINED = {"EulerBareLnMeanJ": 24, "BurgersGeoMeanO": 23}
 
 # expected result under the pre-amendment reading (5) (Float64 vs BigFloat at the exact inputs), where it differs
 EXPECT_OLD = {"EulerIsmailRoeC": "excluded:" + "Float64 vs BigFloat differ > relative 2^-30"}
@@ -359,7 +386,8 @@ def build() -> dict:
         mod = f"src/{pkg}.jl"
         keys.append({"pkg": pkg, "file": mod, "line": key_line(files[mod], name), "name": name, "system": system,
                      "direction": direction, "intended": intended, "why": why, "own_idiom": False, "idioms": [],
-                     "expect": expect, "expect_old_reading": EXPECT_OLD.get(pkg, expect)})
+                     "expect": expect, "expect_old_reading": EXPECT_OLD.get(pkg, expect),
+                     "expect_undefined": EXPECT_UNDEFINED.get(pkg, 0)})
     return {"packages": packages, "keys": keys}
 
 
