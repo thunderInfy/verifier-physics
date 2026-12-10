@@ -414,22 +414,48 @@ def imex_order_box(AE, bE, AI, bI, p: int, *, free_sets: list | None = None, sec
 
 
 def imex_order_box_lit(literals: dict, AE, bE, AI, bI, p: int, *, free_sets: list | None = None,
-                       seconds: float | None = None, witness: bool = True) -> dict:
+                       seconds: float | None = None, witness: bool = True, tie: str | None = None,
+                       unnamed=()) -> dict:
     """imex_order_box with the box variables the source's decimal literals (module docstring, LITERAL VARIABLES):
     `literals` = an ordered {name: decimal literal text}; each entry an expression (text) over those names,
     unnamed decimal literals, integers and exact rationals ("11/18" is exact), with + - * / ^ ** and parentheses,
     a polynomial in the literal variables (a divisor or exponent must be constant). The same keys as
     imex_order_box plus "n_in_conditions" (literal variables in some expanded condition) and "n_named" (every
     literal listed); n counts all literal variables, the box variables searched over. Free-set names are
-    variable names ("γ", or "A_E[2][1]" for an unnamed literal)."""
-    out = _run("imex_order_box_lit", lambda: LitProblem(literals, AE, bE, AI, bI, p),
-               {"literals": literals, "A_E": AE, "b_E": bE, "A_I": AI, "b_I": bI}, p, free_sets, seconds, witness)
+    variable names ("γ", or "A_E[2][1]" for an unnamed literal).
+
+    tie="text" (stage 3, prereg addendum (t)(1); literal_expr docstring, TIE MODE): the input is first rewritten by
+    literal_expr.tie_text (`unnamed`: the listed names that stand for unnamed source literals) and the view is read
+    as above: the certificate's "input" is the view (so imex_box_recheck re-checks the tied reading as it is), and
+    its "tie" holds the tag, the tie classes and the source input. "tie" is also a key of the result; the text ends
+    with the tag. tie=None (the default) is stage 2's reading, unchanged."""
+    inp = {"literals": literals, "A_E": AE, "b_E": bE, "A_I": AI, "b_I": bI}
+    build = lambda: LitProblem(literals, AE, bE, AI, bI, p)   # noqa: E731
+    tied = None
+    if tie is not None:
+        try:
+            tv = literal_expr.tie_text(literals, AE, bE, AI, bI, unnamed=unnamed, mode=tie)
+        except Unsupported as e:
+            tied = {"mode": tie, "tag": literal_expr.TIE_TAG, "refused": str(e)}
+
+            def build(e=e):
+                raise e
+        else:
+            tied = {"mode": tv["mode"], "tag": tv["tag"], "rule": "prereg addendum (t)(1)", "unnamed": tv["unnamed"],
+                    "classes": tv["classes"], "source_input": inp}
+            inp = {k: tv[k] for k in ("literals", "A_E", "b_E", "A_I", "b_I")}
+            build = lambda: LitProblem(inp["literals"], inp["A_E"], inp["b_E"], inp["A_I"], inp["b_I"], p)  # noqa
+    out = _run("imex_order_box_lit", build, inp, p, free_sets, seconds, witness,
+               extra=None if tied is None else {"tie": tied})
     out["n_in_conditions"] = (out["certificate"] or {}).get("n_in_conditions")
-    out["n_named"] = len(literals) if isinstance(literals, dict) else None
+    out["n_named"] = len(inp["literals"]) if isinstance(inp["literals"], dict) else None
+    if tied is not None:
+        out["tie"] = tied
+        out["text"] = f"{out['text']} {literal_expr.TIE_TAG}"
     return out
 
 
-def _run(kind, build, inp, p, free_sets, seconds, witness) -> dict:
+def _run(kind, build, inp, p, free_sets, seconds, witness, extra=None) -> dict:
     from . import imex_box_recheck
     t0 = time.monotonic()
     limit = IMEX_MAX_SECONDS if seconds is None else seconds
@@ -461,6 +487,8 @@ def _run(kind, build, inp, p, free_sets, seconds, witness) -> dict:
                 printed_box={nm: _ivstr(iv) for nm, iv in zip(prob.names, prob.box())})
     if lit:
         cert.update(n_in_conditions=k, n_named=len(prob.literals), variables=prob.variables)
+    if extra:
+        cert.update(extra)
     nk = f"n = {n}, n_in_conditions = {k}" if lit else f"n = {n}"
     if prob.conditions is None:
         return done(UNKNOWN, reason=f"refused: order {p!r}: IMEX order is decided for 1..{IMEX_MAX_ORDER} (the "

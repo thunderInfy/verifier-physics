@@ -347,16 +347,18 @@ def _from_tree(t):
     return (_OPS[k], _from_tree(t[1]), _from_tree(t[2]))
 
 
-def _tables(literals, AE, bE, AI, bI) -> literal_expr.Tables:
+def _tables(literals, AE, bE, AI, bI, tie=None, unnamed=()) -> literal_expr.Tables:
     try:
-        return literal_expr.Tables(literals, AE, bE, AI, bI, always_index=_ALWAYS_INDEX, named_zero=_NAMED_ZERO)
+        return literal_expr.Tables(literals, AE, bE, AI, bI, always_index=_ALWAYS_INDEX, named_zero=_NAMED_ZERO,
+                                   tie=tie, unnamed=unnamed)
     except literal_expr.Refused as e:
         raise NotLiteral(str(e)) from None
 
 
-def variable_list(literals, AE, bE, AI, bI) -> list[list[str]]:
-    """[name, printed literal] of reading (b)'s variables in decide_imex_b's order. Raises NotLiteral."""
-    return [[n, d["literal"]] for n, d in _tables(literals, AE, bE, AI, bI).variables.items()]
+def variable_list(literals, AE, bE, AI, bI, *, tie=None, unnamed=()) -> list[list[str]]:
+    """[name, printed literal] of reading (b)'s variables in decide_imex_b's order (tie: decide_imex_b's).
+    Raises NotLiteral."""
+    return [[n, d["literal"]] for n, d in _tables(literals, AE, bE, AI, bI, tie, unnamed).variables.items()]
 
 
 class _Parser:
@@ -453,17 +455,39 @@ def _in_field(F, g, beta) -> tuple | None:
     return None
 
 
-def decide_imex_b(literals: dict, AE, bE, AI, bI, p: int) -> dict:
-    """Reading (b) of one IMEX pair in the literal-variable form; see the module docstring."""
+def decide_imex_b(literals: dict, AE, bE, AI, bI, p: int, *, tie: str | None = None, unnamed=()) -> dict:
+    """Reading (b) of one IMEX pair in the literal-variable form; see the module docstring.
+
+    tie="text" (stage 3, prereg addendum (t)(1); literal_expr docstring, TIE MODE): the input is first rewritten by
+    literal_expr.tie_text (`unnamed`: the listed names that stand for unnamed source literals) and the view is read
+    as above. The result and its certificate carry "tie" (tag, tie classes, the view and the source input) and the
+    text ends with the tag. The compatibility switches _ALWAYS_INDEX and _NAMED_ZERO apply to the view unchanged (a
+    NAMED literal printed 0 stays a variable; named literals are outside the tie). tie=None: stage 2, unchanged."""
     t0 = time.perf_counter()
     base = {"reading": "b", "conditional": True, "assumption": ASSUMPTION, "p": p}
+    tied = None
 
     def done(verdict, reason=None, **extra):
         text = (f"{verdict} (reading (b), conditional on the assumption: {ASSUMPTION})"
                 if verdict in (VERIFIED, REFUTED) else f"UNKNOWN for (b): {reason}")
+        if tied is not None:
+            text = f"{text} {literal_expr.TIE_TAG}"
+            if extra.get("certificate") is not None:
+                extra["certificate"] = {**extra["certificate"], "tie": tied}
         return {**base, "verdict": verdict, "reason": reason, "text": text, **extra,
-                "seconds": round(time.perf_counter() - t0, 3)}
+                **({"tie": tied} if tied is not None else {}), "seconds": round(time.perf_counter() - t0, 3)}
 
+    if tie is not None:
+        src = {"literals": literals, "A_E": AE, "b_E": bE, "A_I": AI, "b_I": bI}
+        try:
+            tv = literal_expr.tie_text(literals, AE, bE, AI, bI, unnamed=unnamed, mode=tie)
+        except literal_expr.Refused as e:
+            tied = {"mode": tie, "tag": literal_expr.TIE_TAG, "refused": str(e)}
+            return done(UNKNOWN, f"input: {e}")
+        literals, AE, bE, AI, bI = (tv[k] for k in ("literals", "A_E", "b_E", "A_I", "b_I"))
+        tied = {"mode": tv["mode"], "tag": tv["tag"], "rule": "prereg addendum (t)(1)", "unnamed": tv["unnamed"],
+                "classes": tv["classes"], "source_input": src,
+                "input": {"literals": literals, "A_E": AE, "b_E": bE, "A_I": AI, "b_I": bI}}
     try:
         s = len(bE)
         for side, A, b in (("E", AE, bE), ("I", AI, bI)):

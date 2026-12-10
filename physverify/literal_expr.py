@@ -56,6 +56,45 @@ here, per difference; "conservative" = refuse when in doubt):
       decimal literals d.ddd (text; surrounding spaces are stripped and the stripped text is the printed literal).
 Also refused: function calls (sqrt and every other: closed-form irrationals are class S and take the exact field
 path), implicit multiplication ("2x", "2 x", "0.5 0.5"), names not listed, binary floats and bools as entries.
+
+TIE MODE (stage 3 only; benchmark/prereg/*-imex-s3-addendum-t.md item (1)). Off by default: with tie=None nothing
+above changes. tie_text(literals, A_E, b_E, A_I, b_I, unnamed=...) (or Tables(..., tie="text", unnamed=...)) applies
+the tie rule by REWRITING the input into a stage 2 input (the "view") in which each tie class is one listed name;
+the readers, unchanged, then read the view, and so does the unchanged re-check of reading (a), which reads the
+certificate's input. The decisions:
+  T1 occurrences. The unnamed decimal literals of a key are (i) every unnamed literal leaf of a non-structural cell
+     (D4; a leaf's structural status does not depend on the named_zero switch), and (ii) every occurrence of a
+     listed name in `unnamed`: names the caller says stand for an UNNAMED literal of the source (the stage 2 inputs
+     bind each unnamed source literal to a listed name and flag it named: false). Every other listed name is a
+     named literal: outside the tie, as in addendum (c) item 3. Ties never cross keys (one call = one key).
+  T2 the text. normalised_text(): the literal string with a leading '+' or '-' removed (the sign is kept apart),
+     digit-group underscores stripped, an exponent written out (Decimal, fixed notation) and trailing zeros after the
+     point removed (a point left bare is dropped): "0.50" and "0.5" are equal, "0.5" and "0.49999999999999999" are
+     not. Nothing else is normalised ("00.5" and "0.5" differ: the rule names no leading-zero clause). Text alone;
+     no value is computed. A Float32 literal ("1f0", "0.5f0") is refused. The entry language still refuses exponent
+     and underscore forms (D9, D12), in tie mode too: normalised_text implements their clause, but no such literal
+     reaches it through tie_text (the stage 2 inputs hold none). Reading them would need a printed box for "5.0e-1"
+     (its half-ulp), which no prereg entry fixes.
+  T3 sign. The tie is on UNSIGNED text. A leaf "-0.5" (D2) becomes MINUS the variable of "0.5"; a listed literal
+     whose text is "-0.5" likewise (every use of its name becomes the negated variable). So "-0.5" and "0.5" in one
+     key are ONE variable, read as v and -v: one variable, not two plus an equality. The sign recorded for an
+     occurrence (the tie classes) is the literal's own sign: a leaf's text sign; for a listed name, its text sign
+     times a unary minus written directly before the name and not followed by a power (the D2 rule, which is how
+     the stage 2 inputs write a negative unnamed source literal: "-A_E_3_1").
+  T4 naming and order. One variable per class, named after its first occurrence in the D3 order (listed names in
+     listed order, each in table order; then leaves in table order): a listed name keeps its name; a class whose
+     first occurrence is a leaf gets the identifier spelled from the leaf's D1 position ("A_E[3][1]" -> "A_E_3_1",
+     "A_E[3][1]#2" -> "A_E_3_1_k2"; "_t" appended while it collides with a listed name). In the view, classes headed
+     by a listed name stay in its place; every non-structural leaf (tied or not) becomes a listed literal appended
+     after the listed ones, in D3 order, so the variable order of the view is the D3 order of the original.
+  T5 the printed text of a class: the member with the most digits after the point (the intersection of the members'
+     half-ulp boxes, which share a centre), the first such in D3 order. Only differs from the first member when the
+     members print the same number with different trailing zeros (none in the stage 2 inputs).
+  T6 cells. A cell holding no rewritten name and no non-structural leaf keeps its original text; any other is
+     printed from its rewritten tree (fully parenthesised; same value and polynomial). A structural leaf cell
+     ("0.0" on the diagonal) stays as written, so both readers still see a structural zero.
+  T7 record. tie_text returns the view and "classes": {variable: [{"position", "literal", "text", "sign"}]} for
+     every class (singletons included; "literal" is the listed name or None for a leaf), plus the tag TIE_TAG.
 """
 
 from __future__ import annotations
@@ -63,6 +102,7 @@ from __future__ import annotations
 import keyword
 import re
 import unicodedata
+from decimal import Decimal
 from fractions import Fraction
 
 from .rk_box import Unsupported
@@ -295,7 +335,12 @@ class Tables:
     variables  {name: {"literal", "named", "in"}} in the D3 order ("in": the non-structural entries using it);
     trees      {where: tree with every literal a ("var", name)} for the non-structural cells."""
 
-    def __init__(self, literals, AE, bE, AI, bI, *, always_index: bool = False, named_zero: bool = True):
+    def __init__(self, literals, AE, bE, AI, bI, *, always_index: bool = False, named_zero: bool = True,
+                 tie: str | None = None, unnamed=()):
+        self.tie = None
+        if tie is not None:              # TIE MODE: read the view (module docstring); self.tie = tie_text's record
+            self.tie = tie_text(literals, AE, bE, AI, bI, unnamed=unnamed, mode=tie)
+            literals, AE, bE, AI, bI = (self.tie[k] for k in ("literals", "A_E", "b_E", "A_I", "b_I"))
         self.literals = check_literals(literals)
         s = len(bE)
         parsed = {}
@@ -330,3 +375,171 @@ class Tables:
         named = {name: {"literal": self.literals[name], "named": True, "in": used[name]}
                  for name in self.literals if name in used}
         self.variables = {**named, **unnamed}
+
+
+# ---------------------------------------------------------------- the tie rule (stage 3; module docstring, TIE MODE)
+
+TIE_MODES = ("text",)
+TIE_TAG = "[tie:text]"
+_TIE_NUMBER = re.compile(r"[0-9]+(?:_[0-9]+)*(?:\.[0-9]+(?:_[0-9]+)*)?(?:[eE][+-]?[0-9]+)?")
+_FLOAT32 = re.compile(r"[0-9.]f[+-]?[0-9]", re.IGNORECASE)
+
+
+def normalised_text(text: str) -> tuple[int, str]:
+    """T2: (sign, normalised unsigned text) of a decimal literal; raises Refused (a Float32 literal, an integer, or
+    anything else that is not a decimal literal). From the text alone: no value is computed."""
+    s = text.strip() if isinstance(text, str) else None
+    if not s:
+        raise Refused(f"{text!r}: not a decimal literal")
+    if _FLOAT32.search(s):
+        raise Refused(f"{text!r}: a Float32 literal (its value is a binary32 number): refused, never tied")
+    sign = -1 if s[0] == "-" else 1
+    if s[0] in "+-":
+        s = s[1:]
+    if not _TIE_NUMBER.fullmatch(s) or ("." not in s and "e" not in s.lower()):
+        raise Refused(f"{text!r}: not a decimal literal")
+    s = s.replace("_", "")
+    if "e" in s.lower():
+        s = format(Decimal(s), "f")      # the exponent written out (exact: Decimal keeps every digit)
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    return sign, s
+
+
+def _alias(position: str) -> str:
+    """T4: the identifier spelled from a leaf's D1 position: "A_E[3][1]" -> "A_E_3_1", "A_E[3][1]#2" ->
+    "A_E_3_1_k2"."""
+    base, _, k = position.partition("#")
+    out = base.replace("][", "_").replace("[", "_").replace("]", "")
+    return out + (f"_k{k}" if k else "")
+
+
+def _signs_of(t, name, parent=None) -> list[int]:
+    """T3: per occurrence of ("var", name) in t, left to right, -1 if a unary minus is written directly before it
+    (its parent is a "neg": the D2 rule; "-x^2" is a power under the minus), else 1."""
+    if t[0] == "var":
+        return [-1 if parent == "neg" else 1] if t[1] == name else []
+    return [x for c in t[1:] if isinstance(c, tuple) for x in _signs_of(c, name, t[0])]
+
+
+def _print(t) -> str:
+    """T6: a tree as entry-language text, fully parenthesised (read back to the same values and polynomial)."""
+    op = t[0]
+    if op == "num":
+        q = t[1]
+        s = str(abs(q.numerator)) if q.denominator == 1 else f"({abs(q.numerator)}/{q.denominator})"
+        return f"(-{s})" if q < 0 else s
+    if op == "var":
+        return t[1]
+    if op == "lit":
+        return t[1] if t[1][0] != "-" else f"({t[1]})"
+    if op == "neg":
+        return f"(-{_print(t[1])})"
+    if op == "pow":
+        return f"({_print(t[1])})^{t[2][1]}"
+    sym = {"add": "+", "sub": "-", "mul": "*", "div": "/"}[op]
+    return f"({_print(t[1])} {sym} {_print(t[2])})"
+
+
+def _frac_digits(unsigned: str) -> int:
+    return len(unsigned.partition(".")[2])
+
+
+def _check_shapes(AE, bE, AI, bI) -> int:
+    """imex_box.ImexProblem's shape checks and messages (tie_text runs before any reader)."""
+    if not all(isinstance(x, list) for x in (AE, bE, AI, bI)):
+        raise Refused("an IMEX pair: A_E, A_I (s rows of s) and b_E, b_I (s entries) as lists")
+    s = len(bE)
+    if s < 1 or len(bI) != s:
+        raise Refused(f"b_E has {s} entries and b_I {len(bI)}: both need the same s >= 1")
+    for nm, A in (("A_E", AE), ("A_I", AI)):
+        if len(A) != s or any(not isinstance(r, list) or len(r) != s for r in A):
+            raise Refused(f"{nm} must be {s} x {s}")
+    return s
+
+
+def tie_text(literals, AE, bE, AI, bI, *, unnamed=(), mode: str = "text") -> dict:
+    """The tie rule of stage 3 (module docstring, TIE MODE, T1-T7). Returns the view {"literals", "A_E", "b_E",
+    "A_I", "b_I"} (a stage 2 input) and {"mode", "tag", "unnamed", "classes"}. Raises Refused."""
+    if mode not in TIE_MODES:
+        raise Refused(f"tie mode {mode!r}: the modes are {TIE_MODES}")
+    lits = check_literals(literals)
+    if isinstance(unnamed, (str, bytes)) or not all(isinstance(x, str) for x in unnamed):
+        raise Refused("unnamed: a list of listed literal names")
+    unnamed = list(unnamed)
+    for nm in unnamed:
+        if nm not in lits:
+            raise Refused(f"unnamed literal {nm!r} is not a listed literal")
+    s = _check_shapes(AE, bE, AI, bI)
+    parsed = {}
+    for nm, A in (("A_E", AE), ("A_I", AI)):                # Tables' refusal order
+        for i in range(s):
+            for j in range(s):
+                w = f"{nm}[{i + 1}][{j + 1}]"
+                parsed[w] = (nm, i, j, read_entry(A[i][j], lits, w))
+    for nm, b in (("b_E", bE), ("b_I", bI)):
+        for i in range(s):
+            w = f"{nm}[{i + 1}]"
+            parsed[w] = (nm, i, None, read_entry(b[i], lits, w))
+    order = {"A_E": 0, "b_E": 1, "A_I": 2, "b_I": 3}
+    cells = [(w, *v) for w, v in sorted(parsed.items(), key=lambda kv: order[kv[1][0]])]
+    # T1, T3: the occurrences in the D3 order: (normalised text, position, listed name or None, printed, sign, leaf)
+    occ = []
+    for nm in lits:
+        if nm in unnamed:
+            tsign, key = normalised_text(lits[nm])
+            occ += [(key, w, nm, lits[nm], tsign * u, None) for w, _tab, _i, _j, t in cells
+                    for u in _signs_of(t, nm)]
+    for w, _tab, i, j, t in cells:
+        if j is not None and j >= i and structural_zero(t, lits, named_zero=True):
+            continue                                           # a structural cell's literal is no variable (D4)
+        ls = leaves(t)
+        for pos, leaf in zip(unnamed_names(w, len(ls)), ls):
+            tsign, key = normalised_text(leaf[1])
+            occ.append((key, pos, None, leaf[1], tsign, leaf))
+    # T4: one variable per class, named after its first occurrence
+    classes, var_of = {}, {}
+    taken = set(lits)
+    for key, pos, nm, printed_text, sign, _leaf in occ:
+        if key not in var_of:
+            var = nm
+            if var is None:
+                var = _alias(pos)
+                while var in taken:
+                    var += "_t"
+            taken.add(var)
+            var_of[key], classes[var] = var, []
+        classes[var_of[key]].append({"position": pos, "literal": nm, "text": printed_text,
+                                     "sign": "-" if sign < 0 else "+"})
+    # T5: the printed text of each class (max keeps the first of the longest)
+    text_of = {var: max((m["text"].lstrip("+-") for m in ms), key=_frac_digits) for var, ms in classes.items()}
+    # the rewrite: each listed member and each non-structural leaf -> its class variable, negated if printed '-'
+    name_map = {nm: (var_of[key], txt.startswith("-")) for key, _p, nm, txt, _s, _l in occ if nm is not None}
+    leaf_map = {id(lf): (var_of[key], txt.startswith("-")) for key, _p, _n, txt, _s, lf in occ if lf is not None}
+
+    def sub(t):
+        hit = leaf_map.get(id(t)) if t[0] == "lit" else name_map.get(t[1]) if t[0] == "var" else None
+        if hit is not None:
+            return ("neg", ("var", hit[0])) if hit[1] else ("var", hit[0])
+        if t[0] in ("num", "var", "lit"):
+            return t
+        return (t[0],) + tuple(sub(c) for c in t[1:])
+
+    view = {"A_E": [list(r) for r in AE], "b_E": list(bE), "A_I": [list(r) for r in AI], "b_I": list(bI)}
+    for w, tab, i, j, t in cells:                              # T6
+        if any(id(lf) in leaf_map for lf in leaves(t)) or \
+                any(name_map.get(n, (n, False)) != (n, False) for n in names_in(t)):
+            if j is None:
+                view[tab][i] = _print(sub(t))
+            else:
+                view[tab][i][j] = _print(sub(t))
+    vlits = {}
+    for nm, txt in lits.items():
+        if nm not in name_map:
+            vlits[nm] = txt                                    # a named literal, or an unnamed one never used
+        elif name_map[nm][0] == nm:
+            vlits[nm] = text_of[nm]                            # the variable of its class (members dropped)
+    for var in classes:
+        if var not in vlits and var not in name_map:
+            vlits[var] = text_of[var]                          # a class headed by a leaf, appended in D3 order
+    return {**view, "literals": vlits, "mode": mode, "tag": TIE_TAG, "unnamed": unnamed, "classes": classes}
