@@ -625,7 +625,9 @@ def _witness(cert):
     if not all(_same(sym[i], c) for i, c in zip(rd["inputs"]["u_ll"], cL)):
         raise _Fail("witness reading: u_ll is not the conserved variables")
     F = [vals[i] for i in rd["outputs"]]
-    if any(f is None for f in F):
+    # a consistency witness names one component: only that one must be evaluable here; Tadmor needs them all
+    used = [F[res["component"] - 1]] if res["check"] == "consistency" else F
+    if any(f is None for f in used):
         raise _Fail("flux not evaluable at the witness (re-check)")
     sub = {k: v for k, v in pt.items()}
 

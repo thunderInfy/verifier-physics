@@ -141,6 +141,32 @@ BURGERS = """
     return SVector((u_L^2 + u_L * u_R + u_R^2) / 6)
 end
 """
+RANOCHA_ODD = """
+@inline function flux(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)
+    (rho_ll, v1_ll, p_ll) = cons2prim(u_ll, equations)
+    rho_rr, v1_rr, p_rr = prims_again(u_rr, equations)
+    rho_mean = let a = rho_ll
+        ln_mean(a, rho_rr)
+    end
+    inv_rho_p_mean = (p_ll * p_rr) * inv_ln_mean(p_rr * rho_ll, rho_rr * p_ll)
+    v1_avg = (v1_ll + v1_rr) / 2
+    p_avg = muladd(p_ll, 0.5, p_rr * inv(2))
+    velocity_square_avg = v1_rr * v1_ll * 2^-1
+    f1 = v1_avg * rho_mean
+    f2 = muladd(f1, v1_avg, p_avg)
+    gm1 = equations.gamma - 1
+    f3 = f1 * (velocity_square_avg + inv_rho_p_mean * gm1^-1) + (p_ll * v1_rr + p_rr * v1_ll) * 0.5
+    return SVector{3}(f1, f2, f3)
+end
+@inline prims_again(u, equations::CompressibleEulerEquations1D) = inner_prims(u, equations)
+@inline function inner_prims(u, equations::CompressibleEulerEquations1D)
+    rho = u[1]
+    v1 = u[2] * inv(rho)
+    p = (equations.gamma - 1) * (u[3] - (u[2]^2) / (2 * rho))
+    return (rho, v1, p)
+end
+"""
+
 B_EXPR = "(u_L^2 + u_L * u_R + u_R^2) / 6"
 B_RET = "return SVector((u_L^2 + u_L * u_R + u_R^2) / 6)"
 
@@ -357,6 +383,9 @@ CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, inv(ga
      None),
 
     # ---- false REFUTED hunt: correct fluxes in unusual but legal forms
+    ("r_odd_but_legal_forms", "euler1d", e1(RANOCHA_ODD), {V}, None),
+    ("r_odd_forms_one_sign_flipped", "euler1d", e1(sub(RANOCHA_ODD, "f2 = muladd(f1, v1_avg, p_avg)",
+     "f2 = muladd(f1, v1_avg, -p_avg)")), {R}, None),
     ("r_fma_muladd_negative_power", "burgers", b(sub(BURGERS, B_EXPR,
      "fma(u_L, u_L, muladd(u_L, u_R, u_R * u_R)) * 6^-1")), {V}, None),
     ("r_association_inv", "burgers", b(sub(BURGERS, B_EXPR,
