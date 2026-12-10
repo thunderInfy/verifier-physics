@@ -1,0 +1,9 @@
+% generated from the spec and the benchmark's item by `paper_numbers.py --write-table`; do not edit
+\begin{verbatim}
+spec     "pde": {"flux": "u^2/2"},
+         "scheme": {"numerical_flux": "(uL^2 + uR^2)/4 - (sqrt(uL^2) + sqrt(uR^2)
+             + sqrt((sqrt(uL^2) - sqrt(uR^2))^2))/4*(uR - uL)"},
+         "claims": {"monotone_cfl": "1"}
+reading  "spec": "../../schemes/broken-burgers-rusanov-wide-cfl.json",
+         "claim": "monotone_under_cfl", "relation": "same", "expected": false
+\end{verbatim}

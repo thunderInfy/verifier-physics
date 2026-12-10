@@ -1,0 +1,7 @@
+# build outputs of build.sh (the website builds main.pdf itself)
+main.pdf
+main.log
+main.aux
+main.bbl
+main.blg
+main.out
