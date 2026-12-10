@@ -324,6 +324,26 @@ CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, inv(ga
                                            "        (a^2 + a * b + b^2) / 6\n    end\n    return SVector(f)")),
      {V}, None),
 
+    # ---- calling a local value is a Julia error (C13, fixed in review: it called the builtin / function)
+    ("v_call_local_named_like_builtin", "burgers", b(sub(BURGERS, B_RET,
+     "sqrt = 6.0\n    return SVector((u_L^2 + u_L * u_R + u_R^2) / sqrt(36))")), {U}, "unparsed: call of the local"),
+    ("v_call_local_named_like_function", "burgers", b(sub(BURGERS, B_RET,
+     "half = 6.0\n    return SVector((u_L^2 + u_L * u_R + u_R^2) / half(2))") + "\nhalf(x) = 3x\n"), {U},
+     "unparsed: call of the local"),
+
+    # ---- exact identities the formal check does not see: no witness may be certified
+    ("r_ln4_minus_2ln2", "burgers", b(sub(BURGERS, B_EXPR,
+     "(u_L^2 + u_L * u_R + u_R^2) / 6 * (log(4) - 2 * log(2) + 1)")), {U}, "non-identity, no witness"),
+    ("r_sqrt8_minus_2sqrt2", "burgers", b(sub(BURGERS, B_EXPR,
+     "(u_L^2 + u_L * u_R + u_R^2) / 6 * (sqrt(8) - 2 * sqrt(2) + 1)")), {U}, "non-identity, no witness"),
+    ("r_log_identities", "euler1d", e1(sub(RANOCHA_1D, "return SVector(f1, f2, f3)",
+     "f1 = f1 + (log(equations.gamma * rho_ll^2) - log(equations.gamma) - 2 * log(rho_ll)) * rho_rr\n"
+     "    return SVector(f1, f2, f3)")), {V}, None),
+    # a normal that must be unit: wrong for the symbolic, non-unit normal of M2
+    ("v_unit_normal_assumed", "euler2d", e2(sub(RANOCHA_2D_N, "f2 = f1 * v1_avg + p_avg * normal_direction[1]",
+     "f2 = f1 * v1_avg + p_avg * normal_direction[1] * (normal_direction[1]^2 + normal_direction[2]^2)")), {R},
+     None),
+
     # ---- false REFUTED hunt: correct fluxes in unusual but legal forms
     ("r_fma_muladd_negative_power", "burgers", b(sub(BURGERS, B_EXPR,
      "fma(u_L, u_L, muladd(u_L, u_R, u_R * u_R)) * 6^-1")), {V}, None),

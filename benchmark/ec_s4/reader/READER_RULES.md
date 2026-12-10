@@ -210,6 +210,11 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
   adjoint `'`, `global`, local `const` -> 'unparsed' (R0.11). Top-level `const` names used in a body: 'external
   call: global X'.
 
+- **C13 calling a local value.** *New in review.* A call `f(...)` where `f` is a local variable or a parameter of
+  the function being read is 'unparsed: call of the local value f'. In Julia a local of that name shadows every
+  function of the name, so `sqrt = 6.0; sqrt(36)` is an error; the reader called the builtin (or a same-source
+  function of that name) instead: a false VERIFIED on two toys.
+
 ## Helpers (H)
 
 - **H1** `ln_mean` and `inv_ln_mean` are resolved by name to the N4 rule wherever they are defined (same source or a

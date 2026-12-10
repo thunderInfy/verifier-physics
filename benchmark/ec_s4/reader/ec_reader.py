@@ -486,7 +486,12 @@ class Scanner:
                 if name.endswith("!"):
                     self.add("mutation", f"call {name}", loc)
                     continue
-                shadowed = name in BUILTINS and self.src.defines(name, len(nd.args[1]))
+                if f.kind == "id" and name in assigned:
+                    # a local (or parameter) of that name shadows every function of the name in Julia: calling it
+                    # calls the value (C13, changed in review)
+                    self.add("unparsed", f"call of the local value {name}", loc)
+                    continue
+                shadowed =name in BUILTINS and self.src.defines(name, len(nd.args[1]))
                 if shadowed and name in ("ifelse", "SVector", "tuple"):
                     self.add("external call", f"{name} (a same-source method shadows the builtin)", loc)
                     continue
@@ -1320,7 +1325,14 @@ class Evaluator:
         name = callee_name(f)
         loc = self.loc(env, nd)
         A = self.alg
-        hw = self.src.hidden_why(name) if name not in ("new", "SVector", "tuple", "ifelse") else None
+        if f.kind == "id":
+            try:
+                env.lookup(name)
+                self.sink("unparsed", f"call of the local value {name}", loc)     # C13
+                raise Stop("call of a local value")
+            except KeyError:
+                pass
+        hw =self.src.hidden_why(name) if name not in ("new", "SVector", "tuple", "ifelse") else None
         if hw:
             self.sink("external call", hw, loc)        # D7
             raise Stop("hidden definition")
