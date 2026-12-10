@@ -943,8 +943,8 @@ new claims to be drawn from the round~6 sample; until both hold, none is drawn. 
 with no margin.
 
 \textbf{The gate, read two ways}\gP. Both lines are in the report and carry equal weight. In plain terms:
-the \hn{rSixLsrkKeys} adapters for the low-storage Runge--Kutta (LSRK) methods of ClimaTimeSteppers.jl do a little
-arithmetic of their own before handing the right-hand side to the package. Our rules forbid that, apart from one
+the \hn{rSixLsrkKeys} adapters for the low-storage Runge--Kutta (LSRK) methods of ClimaTimeSteppers.jl wrap the
+right-hand side they hand to the package in a little arithmetic of their own. Our rules forbid that, apart from one
 exact form we allowed after the adapters were written. Count their \hn{rSixLsrkClaims} claims and the gate passes;
 leave them out and it fails.
 \begin{description}[style=nextline,leftmargin=2.2em,font=\normalfont\itshape]
