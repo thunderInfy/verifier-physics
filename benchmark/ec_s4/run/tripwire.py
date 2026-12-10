@@ -1,0 +1,200 @@
+"""EC stage 4, addendum A2: the package-level overload tripwire, and the reader tree-hash guard (A4, A5).
+
+Both live outside the frozen reader tree (benchmark/ec_s4/reader). The tripwire imports the reader's tokenizer and
+definition scanner (ec_jl) read-only; it never changes them.
+
+A2, as benchmark/ec_s4/ADDENDUM_READER.md words it (tokens only; no body is read or evaluated):
+- operator bullet: a method definition of `+ - * / ^ sqrt log exp inv muladd fma`, in any form that
+  ec_jl.overload_definitions recognises, fires if EVERY argument is unannotated or annotated with one of Float64,
+  Float32, Real, Number, AbstractFloat, Integer, Rational (with or without `{...}`). An argument `::T` with
+  `where {T<:B}` is judged by B; a bare `T` or `T<:Any` counts as unannotated.
+- ln_mean bullet: more than one definition of `ln_mean` (separately: `inv_ln_mean`) applicable to Float64 arguments
+  fires: each argument unannotated, or Float64 / AbstractFloat / Real / Number, or `T<:` one of those, or a bare T. A
+  bound that is not a supertype of Float64 (Integer, Float32, MyType) is not applicable.
+- A definition whose argument list cannot be parsed fires with form 'unparsed signature' (refuse, never skip).
+
+Reading choices (not spelled out in the addendum; each can only make the tripwire fire more, never less, except the
+last two, which follow the addendum's closed lists):
+- Only positional arguments count: keyword arguments take no part in dispatch.
+- `::Any` is read like an unannotated argument (Any is the bound of a bare T).
+- A definition with no positional argument (`sqrt() = ...`, or `function sqrt end`, which declares a new function
+  that shadows the builtin in its module) fires the operator bullet: "every argument" holds vacuously. For the
+  ln_mean bullet `function ln_mean end` defines no method and is not counted.
+- Records ec_jl cannot attach to a name (an interpolated name `@eval Base.$op(...) = ...`, a file that does not
+  tokenize, a definition it could not parse) fire as 'unparsed signature'.
+- Arity is not compared: two applicable ln_mean methods of different arity both count (more firing, safe).
+- A `Union{...}` annotation (or a bound that is a Union) is not in either list, so it does not fire / is not
+  applicable, as worded.
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+READER_DIR = ROOT / "benchmark" / "ec_s4" / "reader"
+ADDENDUM = ROOT / "benchmark" / "ec_s4" / "ADDENDUM_READER.md"
+PREREG_DIR = ROOT / "benchmark" / "prereg"
+READER_REL = "benchmark/ec_s4/reader"
+
+if str(READER_DIR) not in sys.path:
+    sys.path.insert(0, str(READER_DIR))
+import ec_jl as J  # noqa: E402  (frozen reader, read-only)
+
+OPERATORS = frozenset({"+", "-", "*", "/", "^", "sqrt", "log", "exp", "inv", "muladd", "fma"})
+OPERATOR_TYPES = frozenset({"Float64", "Float32", "Real", "Number", "AbstractFloat", "Integer", "Rational"})
+LN_MEAN_NAMES = frozenset({"ln_mean", "inv_ln_mean"})
+FLOAT64_SUPERTYPES = frozenset({"Float64", "AbstractFloat", "Real", "Number"})
+UNANNOTATED = frozenset({None, "Any"})
+UNPARSED = "unparsed signature"
+
+
+@dataclass(frozen=True)
+class Hit:
+    name: str
+    where: str        # file:line
+    form: str         # ec_jl's form ('qualified', 'unqualified', 'parenthesised', 'alias g', ...) or UNPARSED
+    why: str
+
+
+@dataclass
+class _Def:
+    name: str
+    line: int
+    form: str
+    params: list | None       # positional ec_jl.Param list; None: no argument list (`function f end`)
+    error: str | None = None  # set when the record cannot be read: fires as UNPARSED
+
+
+# ------------------------------------------------------------------------------------- definitions with signatures
+
+def _definitions(src: str, names) -> list[_Def]:
+    """Every definition of a function in `names`, as ec_jl.overload_definitions finds it, with its positional
+    parameters. The token walk below repeats overload_definitions' loop to learn where each definition starts; its
+    (name, line, form) list must equal overload_definitions' own, else every record is returned unparsed."""
+    records = J.overload_definitions(src, names)
+    try:
+        toks = J.tokenize(src)
+    except J.JuliaParseError:
+        toks = None
+    if toks is None:
+        return [_Def(n, ln, f, None, f"ec_jl: {f}") for n, ln, f in records]
+    names = set(names)
+    alias = J._aliases(toks, names)
+    found = []                                   # (name, line, form, head index, is_fn)
+    for j, t in enumerate(toks):
+        if not J._is_head(toks, j) or t.kind not in ("id", "op"):
+            continue
+        is_fn = j > 0 and toks[j - 1].kind == "kw" and toks[j - 1].text == "function"
+        if J._interpolated_head(toks, j):
+            e = J.stmt_end(toks, j)
+            if is_fn or any(x.kind == "op" and x.text == "=" for x in toks[j:e]):
+                found.append(("$", t.line, "interpolated", None, is_fn))
+            continue
+        try:
+            name, k = J._sig_name(toks, j)
+        except J.JuliaParseError:
+            continue
+        form = ("parenthesised" if t.kind == "op" and t.text == "(" else
+                "qualified" if t.kind == "id" and J._tk(toks, j + 1).kind == "op" and J._tk(toks, j + 1).text == "."
+                else "unqualified")
+        if name in alias:
+            name, form = alias[name], f"alias {name}"
+        elif name not in names:
+            continue
+        if is_fn:
+            found.append((name, t.line, form, j, True))
+            continue
+        try:
+            if J._tk(toks, k).kind == "op" and J._tk(toks, k).text == "{":
+                k = J._close(toks, k)
+            if not (J._tk(toks, k).kind == "op" and J._tk(toks, k).text == "("):
+                continue
+            after = J._close(toks, k)
+        except J.JuliaParseError:
+            found.append((name, t.line, "definition not parsed", None, False))
+            continue
+        e = J.stmt_end(toks, j)
+        depth = 0
+        for x in toks[after:e]:
+            if x.kind == "op" and x.text in ("(", "[", "{"):
+                depth += 1
+            elif x.kind == "op" and x.text in (")", "]", "}"):
+                depth -= 1
+            elif depth == 0 and x.kind == "op" and x.text == "=":
+                found.append((name, t.line, form, j, False))
+                break
+    if [(n, ln, f) for n, ln, f, _, _ in found] != [tuple(r) for r in records]:
+        return [_Def(n, ln, f, None, "definition list differs from ec_jl.overload_definitions") for n, ln, f in records]
+    out = []
+    for name, line, form, j, is_fn in found:
+        if j is None:                            # '$' (interpolated) or 'definition not parsed'
+            out.append(_Def(name, line, form, None, f"ec_jl: {form}"))
+            continue
+        nxt = J._tk(toks, J._sig_name(toks, j)[1])
+        if is_fn and not (nxt.kind == "op" and nxt.text in ("(", "{")):
+            out.append(_Def(name, line, form, None))          # `function sqrt end`: no argument list
+            continue
+        try:
+            _n, params, _kw, _where, _k = J._parse_signature(toks, j, J.stmt_end(toks, j))
+        except (J.JuliaParseError, IndexError) as exc:
+            out.append(_Def(name, line, form, None, f"argument list not parsed ({exc})"))
+            continue
+        out.append(_Def(name, line, form, params))
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------- the rules
+
+def _operator_hit(d: _Def, path: str) -> Hit | None:
+    where = f"{path}:{d.line}"
+    if d.error is not None:
+        return Hit(d.name, where, UNPARSED, d.error)
+    if d.params is None:
+        return Hit(d.name, where, d.form, "declared without an argument list (shadows the builtin)")
+    other = [p for p in d.params if p.type not in UNANNOTATED and p.type not in OPERATOR_TYPES]
+    if other:
+        return None
+    types = ", ".join(p.type or "unannotated" for p in d.params) or "no arguments"
+    return Hit(d.name, where, d.form, f"every argument builtin numeric or unannotated ({types})")
+
+
+def _ln_mean_applicable(d: _Def) -> bool:
+    return d.params is not None and all(p.type in UNANNOTATED or p.type in FLOAT64_SUPERTYPES for p in d.params)
+
+
+def scan_package(files) -> list[Hit]:
+    """A2 over one package. `files`: {path: source text} or an iterable of (path, source text); every source file of
+    the package. Returns the hits (empty: the tripwire does not fire)."""
+    items = files.items() if isinstance(files, dict) else files
+    hits, applicable = [], {n: [] for n in sorted(LN_MEAN_NAMES)}
+    for path, src in items:
+        for d in _definitions(src, OPERATORS):
+            h = _operator_hit(d, path)
+            if h is not None:
+                hits.append(h)
+        for d in _definitions(src, LN_MEAN_NAMES):
+            where = f"{path}:{d.line}"
+            if d.error is not None:
+                hits.append(Hit(d.name, where, UNPARSED, d.error))
+            elif _ln_mean_applicable(d):
+                types = ", ".join(p.type or "unannotated" for p in d.params)
+                applicable[d.name].append(Hit(d.name, where, d.form, f"applicable to Float64 ({types})"))
+    for name, defs in applicable.items():
+        if len(defs) > 1:
+            hits.extend(Hit(h.name, h.where, h.form, f"{h.why}; {len(defs)} applicable definitions of {name}")
+                        for h in defs)
+    return list(dict.fromkeys(hits))     # a '$' or '?' record turns up in both scans: list it once
+
+
+def scan_package_dir(root) -> list[Hit]:
+    """scan_package over every *.jl file under `root` (paths relative to it, sorted)."""
+    root = Path(root)
+    return scan_package((str(p.relative_to(root)), p.read_text(encoding="utf-8", errors="replace"))
+                        for p in sorted(root.rglob("*.jl")))
+
