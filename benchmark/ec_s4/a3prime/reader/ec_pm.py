@@ -44,6 +44,10 @@ INTRINSICS = {"llvm.sqrt.f64": "sqrt", "llvm.sqrt.f32": "sqrt", "llvm.sqrt.f16":
 # M3: where the reader evaluates the function (N1/D3: a positive monomial, or a non-negative literal-only value for
 # sqrt and the literal 1 for log): (lower bound, bound included)
 DOMAINS = {"sqrt": (Fraction(0), True), "log": (Fraction(0), False)}
+# M3-M5 read comparisons, zero, arithmetic, promote, convert, ... with Base's meaning: if the source defines a method
+# of one of these names that a number can select, those reductions are not made
+TRUSTED = frozenset({"<", "<=", ">", ">=", "==", "isless", "zero", "one", "oftype", "convert", "promote", "+", "-",
+                     "*", "/", "^", "muladd", "fma"})
 SERIES_TOL = Fraction(1, 2 ** 52)
 SERIES_MAX_TERMS = 12
 X, Y = "rho_L", "rho_R"          # positive atoms standing for a helper's two arguments (M5)
@@ -107,7 +111,7 @@ def _judge(src, name) -> Judgment:
         types[id(fd)] = ts
         if all(_r2_numeric_or_wider(src, t) for t in ts):
             number.append(fd)
-        elif src.def_form(fd) != "unqualified" or name in src.base_imports:
+        elif not src.module_local(fd):
             # a method added to Base's own function (qualified, or after `import Base: f`) for another type: D8's
             # refusal stands (A3' reads number methods; it does not argue that Base's other callers are unaffected)
             return Judgment(name, False, "operator overload",
@@ -190,7 +194,7 @@ def _reduce_method(src, fd, name):
     params = [p.name for p in fd.params]
     if None in params:
         raise NotReduced("an unnamed argument")
-    return _reduce(_single_expr(fd), name, params, fd)
+    return _reduce(_single_expr(fd), name, params, fd, src)
 
 
 def _is_param(nd, params):
@@ -203,15 +207,38 @@ def _unparen(nd):
     return nd
 
 
-def _reduce(e, name, params, fd):
+def _untrusted(src, names):
+    """M3-M5: the names in `names` of which the source defines a method a number can select (or a definition the
+    index did not read)."""
+    from ec_reader import _r2_type, _r2_numeric_or_wider     # noqa: PLC0415
+    out = []
+    for n in sorted(names & TRUSTED):
+        fds = [fd for fd in src.funcs.get(n, []) if fd.owner_struct is None]
+        if any(all(_r2_numeric_or_wider(src, _r2_type(fd, p)) for p in fd.params) for fd in fds) \
+                or src.unindexed_definitions(n):
+            out.append(n)
+    return out
+
+
+def _require_trusted(src, names, what):
+    bad = _untrusted(src, set(names))
+    if bad:
+        raise NotReduced(f"{what} reads {', '.join(bad)} with Base's meaning, and the source defines a method of it "
+                         f"for numbers")
+
+
+def _reduce(e, name, params, fd, src=None):
     e = _unparen(e)
     if e.kind == "block" and len(e.args[0]) == 1:
-        return _reduce(e.args[0][0], name, params, fd)
+        return _reduce(e.args[0][0], name, params, fd, src)
     if e.kind == "call" and not e.args[2]:
         f, args = e.args[0], e.args[1]
-        # M1: Base.f(x...) with the parameters in order
+        # M1: Base.f(x...) with the parameters in order, in a method of a MODULE-LOCAL f (in a method added to
+        # Base.f itself, Base.f(x) is a call of that very function: not a reduction)
         if (f.kind == "field" and f.args[0].kind == "id" and f.args[0].args[0] == "Base" and f.args[1] == name
                 and len(args) == len(params) and all(_is_param(a, [p]) for a, p in zip(args, params))):
+            if src is not None and not src.module_local(fd):
+                raise NotReduced(f"Base.{name}(...) inside a method added to Base.{name} itself")
             return f"M1 forwards to Base.{name}({', '.join(params)})"
         # M2: ccall("llvm....", llvmcall, T, (T,), x)
         if f.kind == "id" and f.args[0] == "ccall" and len(args) == 5 and args[0].kind == "str":
@@ -225,8 +252,11 @@ def _reduce(e, name, params, fd):
             return f"M2 LLVM intrinsic {intr} = {name} (A3' trusted base)"
     if e.kind == "if" and not e.args[2] and e.args[3] is not None:
         taken, why = _decide_guard(e.args[0], name, params)
+        if src is not None:
+            c = _unparen(e.args[0])
+            _require_trusted(src, set(c.args[0]) | {"zero"} if c.kind == "compare" else {"zero"}, "the guard")
         branch = e.args[1] if taken else e.args[3]
-        inner = _reduce(branch, name, params, fd)
+        inner = _reduce(branch, name, params, fd, src)
         return f"M3 {why}, so the value is the other side: {inner}" if not taken else f"M3 {why}: {inner}"
     raise NotReduced(f"{_txt(e)} is none of the A3' reductions")
 
@@ -298,7 +328,9 @@ def _helper_method(src, fd, name):
             if (inner.kind == "call" and inner.args[0].kind == "id" and inner.args[0].args[0] == "promote"
                     and not inner.args[2] and len(inner.args[1]) == 2
                     and _is_param(inner.args[1][0], [x]) and _is_param(inner.args[1][1], [y])):
+                _require_trusted(src, {"promote", "convert"}, "the promote forward")
                 return f"M4 forwards to {name}(promote({x}, {y})...): another method of {name}, judged itself"
+    _require_trusted(src, TRUSTED, "the log-mean body")
     return _log_mean_body(src, fd, name, stmts, x, y)
 
 

@@ -118,6 +118,8 @@ LOWERED_NAMES = {"!", "getindex", "getproperty", "indexed_iterate", "iterate", "
 # same-source ln_mean / inv_ln_mean is expected (H1).
 OVERLOAD_NAMES = (set(ARITH_OPS) | set(UNARY_OPS) | set(COMPARE_OPS) | BUILTINS | NONSMOOTH | LOWERED_NAMES
                   | {chr(92)})
+# A3': every name the package-math machinery asks the token scan about (one scan per file, ec_pm)
+PM_SCAN_NAMES = frozenset(PM.PM_NAMES | PM.HELPERS | PM.TRUSTED)
 NOT_LITERAL_NAMES = {"pi", "π", "ℯ", "Inf", "NaN", "Inf32", "NaN32", "Inf64", "NaN64", "eps", "floatmin",
                      "floatmax", "typemax", "typemin"}
 
@@ -268,6 +270,14 @@ class Source:
             self._records[key] = (live, dead)
         return self._records[key]
 
+    def pm_records(self, path, name):
+        """records(path, {name}) for the A3' machinery, from one token scan per file over every name it asks about
+        (the R0.6 path, overloads(), keeps its own exact name set)."""
+        if name not in PM_SCAN_NAMES:
+            return self.records(path, {name})
+        live, dead = self.records(path, PM_SCAN_NAMES)
+        return [r for r in live if r[0] == name], [d for d in dead if d["name"] == name]
+
     def overloads(self, path):
         """R0.6: definitions in the file `path` of a method of a name the reader interprets (OVERLOAD_NAMES), except
         in `@static if` branches not selected under the default preferences (A3'-2; listed in dead_overloads)."""
@@ -282,7 +292,9 @@ class Source:
         a method (bare `function name end` declarations aside): [loc]. Empty when the judgment sees every method."""
         out = []
         for path in sorted(self.texts):
-            live, _ = self.records(path, {name})
+            live, _ = self.pm_records(path, name)
+            if not live:
+                continue
             bare = J.bare_declaration_lines(self.texts[path], name)
             indexed = {fd.def_line for fd in self.funcs.get(name, []) if fd.file == path and fd.owner_struct is None}
             for _, line, form in live:
@@ -294,14 +306,30 @@ class Source:
 
     def def_form(self, fd):
         """A3'-1: the definition form of a FuncDef as R0.6 records it ('qualified', 'unqualified', ...)."""
-        live, _ = self.records(fd.file, {fd.name})
+        live, _ = self.pm_records(fd.file, fd.name)
         return next((form for _, line, form in live if line == fd.def_line), "not recorded")
+
+    def module_local(self, fd):
+        """A3'-1: the FuncDef adds a method to the package's OWN function of its name (not to Base's): an unqualified
+        definition with no `import Base: name`, or one qualified by a module other than Base / Core (`Pkg.sqrt`
+        in an extension) when the package defines its own `name` (an unqualified definition somewhere)."""
+        form = self.def_form(fd)
+        if form == "unqualified":
+            return fd.name not in self.base_imports
+        if form != "qualified":
+            return False
+        lines = self.texts.get(fd.file, "").splitlines()
+        line = lines[fd.def_line - 1] if 0 < fd.def_line <= len(lines) else ""
+        m = re.search(r"([A-Za-z_][\w.]*)\.:?\(?" + re.escape(fd.name) + r"\b", line)
+        if not m or m.group(1).split(".")[0] in ("Base", "Core"):
+            return False
+        return self.shadows(fd.name)
 
     def shadows(self, name):
         """A3'-1: the source defines a module-local `name` (an unqualified definition, no `import Base: name`)."""
         if name in self.base_imports:
             return False
-        return any(form == "unqualified" for path in self.texts for _, _, form in self.records(path, {name})[0])
+        return any(form == "unqualified" for path in self.texts for _, _, form in self.pm_records(path, name)[0])
 
     def hidden_why(self, name, helpers_too=False):
         """D7: why a call of `name` cannot be resolved because part of the source defining it was not indexed.

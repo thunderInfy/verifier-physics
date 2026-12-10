@@ -185,6 +185,39 @@ def test_methods_taking_no_number(draft):
     assert not j.ok
 
 
+def test_base_forward_only_in_a_module_local_method(draft):
+    # in a method added to Base.sqrt itself, Base.sqrt(x) calls that very method (Julia: stack overflow)
+    assert not judge(draft, "sqrt", "Base.sqrt(x::Float64) = Base.sqrt(x)\n").ok
+    assert not judge(draft, "sqrt", "import Base: sqrt\nsqrt(x::Float64) = Base.sqrt(x)\n").ok
+    assert not judge(draft, "sqrt", "Base.sqrt(x::Float64) = x < 0 ? NaN : Base.sqrt(x)\n").ok
+    assert judge(draft, "sqrt", 'Base.sqrt(x::Float64) = ccall("llvm.sqrt.f64", llvmcall, Float64, (Float64,), x)\n').ok
+
+
+@pytest.mark.parametrize("extra,ok", [
+    ("", True),
+    ("Base.:<(a::Float64, b::Int) = true\n", False),           # the guard's comparison, for numbers
+    ("zero(x::Real) = one(x)\n", False),                        # the guard's zero
+    ("struct Foo end\nBase.zero(::Foo) = Foo()\n", True),       # a zero for another type does not matter
+    ("Base.:<(a::Foo, b::Foo) = true\nstruct Foo end\n", True),
+])
+def test_guard_needs_base_comparison_and_zero(draft, extra, ok):
+    j = judge(draft, "sqrt", "sqrt(x::Real) = x < zero(x) ? NaN : Base.sqrt(x)\n" + extra)
+    assert j.ok is ok, (extra, j.detail, j.failed)
+
+
+@pytest.mark.parametrize("extra,ok", [
+    ("", True),
+    ("Base.:*(a::Float64, b::Float64) = a\n", False),
+    ("Base.convert(::Type{Float64}, x::Real) = 1.0\n", True),   # Type{Float64} is no number argument
+    ("Base.convert(T, x::Real) = 1.0\n", False),
+    ("Base.isless(a::Real, b::Real) = true\n", False),
+])
+def test_log_mean_body_needs_base_arithmetic(draft, extra, ok):
+    j = judge(draft, "ln_mean", SERIES.replace("EPS", "1.0e-6").replace("POLY", "2 + 2 * u / 3 + 2 * u * u / 5")
+              + extra)
+    assert j.ok is ok, (extra, j.detail, j.failed)
+
+
 def test_a_definition_the_index_cannot_read_is_not_judged(draft):
     j = judge(draft, "sqrt", "let\n    global sqrt(x::Real) = 2 * Base.sqrt(x)\nend\nsqrt(x::Float64) = Base.sqrt(x)\n")
     assert not j.ok
@@ -368,6 +401,8 @@ def test_tripwire_ext_device_override_and_cpu_override(draft):
     assert t["fired"] and t["remaining"][0]["where"] == "ext/G.jl:3" and t["scope_line"] is None
     ok_cpu = {"ext/G.jl": "module G\nimport T\nT.sqrt(x::Float64) = Base.sqrt(x)\nend\n"}
     assert not TW.judge_package(src, ok_cpu)["fired"]
+    # with no module-local sqrt in the package, T.sqrt IS Base.sqrt: the forward calls itself
+    assert TW.judge_package({"src/m.jl": "f(x) = x\n"}, ok_cpu)["fired"]
 
 
 def test_tripwire_never_discharges_operators_or_unparsed(draft):
