@@ -1,5 +1,5 @@
 {
- "rule": "D4 of benchmark/prereg/20261210T153143Z-ec-s4-batch-d-decision.md, its Float64 rule as amended by A-D4 (benchmark/prereg/20261210T185724Z-ec-s4-batch-d-d4-amendment.md); reporting per benchmark/prereg/20261210T164559Z-ec-s4-batch-d-followup.md (a)",
+ "rule": "D4 of benchmark/prereg/20261210T153143Z-ec-s4-batch-d-decision.md, its Float64 rule as amended by A-D4 (benchmark/prereg/20261210T185724Z-ec-s4-batch-d-d4-amendment.md), its minimum points as amended by A-D4b (benchmark/prereg/20261210T192242Z-ec-s4-batch-d-d4-usable-points.md); reporting per benchmark/prereg/20261210T164559Z-ec-s4-batch-d-followup.md (a)",
  "julia_version": [
   "1.10.14"
  ],
@@ -25,6 +25,7 @@
    "skipped": 0,
    "after_skip": 24,
    "undefined": 0,
+   "usable": 24,
    "used": 24,
    "max_consistency": "9.459e-59",
    "max_tadmor": "4.0783e-56",
@@ -62,6 +63,7 @@
    "skipped": 0,
    "after_skip": 24,
    "undefined": 0,
+   "usable": 24,
    "used": 24,
    "max_consistency": "2.5489e-56",
    "max_tadmor": "2.8499e+6",
@@ -101,6 +103,7 @@
    "skipped": 0,
    "after_skip": 24,
    "undefined": 0,
+   "usable": 24,
    "used": 24,
    "max_consistency": "2.5489e-56",
    "max_tadmor": "1.6313e-55",
@@ -142,6 +145,7 @@
    "skipped": 0,
    "after_skip": 24,
    "undefined": 0,
+   "usable": 24,
    "used": 24,
    "max_consistency": "1.0e-35",
    "max_tadmor": "1.568e-33",
@@ -181,6 +185,7 @@
    "skipped": 0,
    "after_skip": 24,
    "undefined": 0,
+   "usable": 24,
    "used": 24,
    "max_consistency": "6.6884e-54",
    "max_tadmor": "1.8231e-53",
@@ -218,6 +223,7 @@
    "skipped": 1,
    "after_skip": 23,
    "undefined": 0,
+   "usable": 23,
    "used": 23,
    "max_consistency": "1.3573e-52",
    "max_tadmor": "1.3438e-52",
@@ -255,6 +261,7 @@
    "skipped": 2,
    "after_skip": 22,
    "undefined": 0,
+   "usable": 22,
    "used": 22,
    "max_consistency": "9.1876e-52",
    "max_tadmor": "1.3394e-45",
@@ -294,6 +301,7 @@
    "skipped": 2,
    "after_skip": 22,
    "undefined": 0,
+   "usable": 22,
    "used": 22,
    "max_consistency": "1.0023e-51",
    "max_tadmor": "1.5577e-50",
@@ -331,6 +339,7 @@
    "skipped": 0,
    "after_skip": 24,
    "undefined": 0,
+   "usable": 24,
    "used": 24,
    "max_consistency": "3.5237e-53",
    "max_tadmor": "29636.0",
@@ -368,6 +377,7 @@
    "skipped": 2,
    "after_skip": 22,
    "undefined": 0,
+   "usable": 22,
    "used": 22,
    "max_consistency": "1.587e-51",
    "max_tadmor": "7750.9",
@@ -405,6 +415,7 @@
    "skipped": 1,
    "after_skip": 23,
    "undefined": 0,
+   "usable": 23,
    "used": 23,
    "max_consistency": "1.6313e-54",
    "max_tadmor": "5.1209e+6",
@@ -444,6 +455,7 @@
    "skipped": 1,
    "after_skip": 23,
    "undefined": 0,
+   "usable": 23,
    "used": 0,
    "max_consistency": null,
    "max_tadmor": null,
@@ -487,6 +499,7 @@
    "skipped": 1,
    "after_skip": 23,
    "undefined": 0,
+   "usable": 23,
    "used": 23,
    "max_consistency": "6.5253e-54",
    "max_tadmor": "7.3583e-54",
@@ -526,6 +539,7 @@
    "skipped": 1,
    "after_skip": 23,
    "undefined": 0,
+   "usable": 23,
    "used": 23,
    "max_consistency": "6.5253e-54",
    "max_tadmor": "2.2876e-50",
@@ -565,6 +579,7 @@
    "skipped": 0,
    "after_skip": 24,
    "undefined": 0,
+   "usable": 24,
    "used": 0,
    "max_consistency": null,
    "max_tadmor": null,
@@ -599,12 +614,14 @@
    "truth": "excluded",
    "reasons": [
     "undecided",
+    "too few defined points",
     "every point undefined"
    ],
    "points": 24,
    "skipped": 0,
    "after_skip": 24,
    "undefined": 24,
+   "usable": 0,
    "used": 0,
    "max_consistency": null,
    "max_tadmor": null,
@@ -614,6 +631,7 @@
     "truth": "excluded",
     "reasons": [
      "undecided",
+     "too few defined points",
      "every point undefined"
     ],
     "max_f64_rel": null
@@ -647,6 +665,7 @@
    "skipped": 0,
    "after_skip": 24,
    "undefined": 0,
+   "usable": 24,
    "used": 24,
    "max_consistency": "7.8877e-49",
    "max_tadmor": "4.363e-47",
@@ -686,6 +705,7 @@
    "skipped": 0,
    "after_skip": 24,
    "undefined": 0,
+   "usable": 24,
    "used": 24,
    "max_consistency": "1.9576e-54",
    "max_tadmor": "1.6482e-53",
@@ -705,15 +725,58 @@
     "64": "EulerPolarizeN.jl:46",
     "200r": "EulerPolarizeN.jl:46"
    }
+  },
+  {
+   "key": "BurgersGeoMeanO:flux_ec",
+   "pkg": "BurgersGeoMeanO",
+   "name": "flux_ec",
+   "file": "src/BurgersGeoMeanO.jl",
+   "line": 13,
+   "system": "burgers",
+   "direction": "orientation",
+   "own_idiom": false,
+   "intended": "EC",
+   "check": "EC",
+   "truth": "excluded",
+   "reasons": [
+    "too few defined points"
+   ],
+   "points": 24,
+   "skipped": 0,
+   "after_skip": 24,
+   "undefined": 23,
+   "usable": 1,
+   "used": 1,
+   "max_consistency": "7.4676e-60",
+   "max_tadmor": "1.4935e-59",
+   "max_f64_rel": "1.7509e-16",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "excluded",
+    "reasons": [
+     "too few defined points"
+    ],
+    "max_f64_rel": "3.1557e-16"
+   },
+   "errors": [],
+   "julia_version": "1.10.14",
+   "key_method": "BurgersGeoMeanO.jl:13",
+   "struct": "Main.TruthDSandbox.BurgersGeoMeanO.InviscidBurgersEquation1D",
+   "dispatched_to": {
+    "200": "BurgersGeoMeanO.jl:13",
+    "64": "BurgersGeoMeanO.jl:13",
+    "200r": "BurgersGeoMeanO.jl:13"
+   }
   }
  ],
  "summary": {
-  "keys": 18,
-  "distinct_excluded": 7,
+  "keys": 19,
+  "distinct_excluded": 8,
   "excluded_by_intended_and_bucket": {
    "EC": {
     "label/check disagreement": 0,
     "fewer than 12 points after skip": 0,
+    "too few defined points": 2,
     "Float64 vs BigFloat mismatch": 2,
     "invalid Julia or error at load or at a point": 2,
     "other": 2
@@ -721,6 +784,7 @@
    "not EC": {
     "label/check disagreement": 1,
     "fewer than 12 points after skip": 0,
+    "too few defined points": 0,
     "Float64 vs BigFloat mismatch": 0,
     "invalid Julia or error at load or at a point": 0,
     "other": 0
@@ -730,6 +794,7 @@
    "EC": {
     "undecided": 2,
     "fewer than 12 points after skips": 0,
+    "too few defined points": 2,
     "Julia throws at load or at a point": 2,
     "every point undefined": 1,
     "Float64 vs BigFloat differ > relative 2^-30": 2,
@@ -738,6 +803,7 @@
    "not EC": {
     "undecided": 0,
     "fewer than 12 points after skips": 0,
+    "too few defined points": 0,
     "Julia throws at load or at a point": 0,
     "every point undefined": 0,
     "Float64 vs BigFloat differ > relative 2^-30": 0,
@@ -753,8 +819,8 @@
    ]
   },
   "power_all": {
-   "keys": 18,
-   "excluded": 7,
+   "keys": 19,
+   "excluded": 8,
    "counted_EC": 7,
    "counted_not_EC": 4,
    "underpowered": true
@@ -768,12 +834,13 @@
   }
  },
  "summary_old_reading": {
-  "keys": 18,
-  "distinct_excluded": 8,
+  "keys": 19,
+  "distinct_excluded": 9,
   "excluded_by_intended_and_bucket": {
    "EC": {
     "label/check disagreement": 0,
     "fewer than 12 points after skip": 0,
+    "too few defined points": 2,
     "Float64 vs BigFloat mismatch": 3,
     "invalid Julia or error at load or at a point": 2,
     "other": 2
@@ -781,6 +848,7 @@
    "not EC": {
     "label/check disagreement": 1,
     "fewer than 12 points after skip": 0,
+    "too few defined points": 0,
     "Float64 vs BigFloat mismatch": 0,
     "invalid Julia or error at load or at a point": 0,
     "other": 0
@@ -790,6 +858,7 @@
    "EC": {
     "undecided": 2,
     "fewer than 12 points after skips": 0,
+    "too few defined points": 2,
     "Julia throws at load or at a point": 2,
     "every point undefined": 1,
     "Float64 vs BigFloat differ > relative 2^-30": 3,
@@ -798,6 +867,7 @@
    "not EC": {
     "undecided": 0,
     "fewer than 12 points after skips": 0,
+    "too few defined points": 0,
     "Julia throws at load or at a point": 0,
     "every point undefined": 0,
     "Float64 vs BigFloat differ > relative 2^-30": 0,
@@ -813,8 +883,8 @@
    ]
   },
   "power_all": {
-   "keys": 18,
-   "excluded": 8,
+   "keys": 19,
+   "excluded": 9,
    "counted_EC": 6,
    "counted_not_EC": 4,
    "underpowered": true
