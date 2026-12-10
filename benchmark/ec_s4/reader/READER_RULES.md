@@ -219,6 +219,13 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **W5** An interval operation that fails (division by an interval containing 0, ln of a non-positive interval)
   makes that residual inconclusive at that candidate.
 - **W6** ln_mean at a candidate uses its extension value x only when both arguments are the same exact point.
+- **W7 parameter not read.** *New in review.* For Euler, shallow water and advection, if no reading takes the
+  system parameter (gamma, g, a) from the equations (a parameter field, or a constructor argument for a derived
+  field), no witness is searched and the result is UNKNOWN 'non-identity, no witness: <p> is never read from the
+  equations (W7)'. Reason: N1 keeps a parameter symbolic "unless the method's signature or body fixes a value" and N5
+  says "a parameter fixed by the source keeps its value"; the reader does not determine such a value, and a witness
+  at gamma = 5/3 tested another statement (a toy EC for gamma = 1.4 fixed in the source came out REFUTED). The
+  certificate records `parameters_read`. Formal identity (VERIFIED) is unaffected.
 
 ## Time, verdicts, findings (T, V, M)
 

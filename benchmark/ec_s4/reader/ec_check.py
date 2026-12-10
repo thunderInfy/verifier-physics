@@ -286,6 +286,17 @@ def check_key(files: dict, path: str, system: str, line=None, name=None, reading
         cert["helper_sentence"] = HELPER_SENTENCE if "helper:math" in tags else None
         cert["lit_sentence"] = LIT_SENTENCE if "lit:text" in tags else None
         return _finish(cert, "VERIFIED", None, [], timing, recheck)
+    # W7: a system parameter the reading never takes from the equations may be fixed by the source (N1: "symbolic
+    # unless the method's signature or body fixes a value"; N5: "a parameter fixed by the source keeps its value"),
+    # at a value the reader does not determine; a witness at gamma = 7/5 or 5/3 (g = 1, a = 1) would then test a
+    # different statement. No witness is searched.
+    needed = {"euler": "gamma", "swe": "g", "advection": "a"}.get(kind)
+    cert["parameters_read"] = sorted(kr.ev.params_read)
+    if needed is not None and needed not in kr.ev.params_read:
+        cert["witness"] = None
+        return _finish(cert, "UNKNOWN", Reason(0, "non-identity, no witness",
+                                               f"{needed} is never read from the equations (W7)", fd.loc),
+                       [], timing, recheck)
     # witness search (N5)
     t1 = time.monotonic()
     set_deadline(t1 + limit)

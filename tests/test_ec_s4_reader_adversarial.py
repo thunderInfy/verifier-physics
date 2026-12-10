@@ -121,6 +121,16 @@ RANOCHA_2D_O = """
 end
 """
 
+E1_FIXED = """
+struct CompressibleEulerEquations1D end
+@inline function cons2prim(u, equations::CompressibleEulerEquations1D)
+    rho, rho_v1, rho_e = u
+    v1 = rho_v1 / rho
+    p = 0.4 * (rho_e - 0.5 * rho_v1 * v1)
+    return SVector(rho, v1, p)
+end
+"""
+
 BURGERS_HEAD = """
 struct InviscidBurgersEquation1D end
 """
@@ -295,6 +305,11 @@ CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, inv(ga
     # 0x06 + 0xff + 0x01 wraps to 0x06 (UInt8): EC in Julia; it was REFUTED
     ("r_unsigned_literal", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / (0x06 + 0xff + 0x01)")),
      {U}, "literal"),
+
+    # ---- a parameter fixed by the source (N1, N5; rule W7, fixed in review): gamma = 1.4 throughout, no gamma field.
+    # EC for gamma = 7/5; the witness at gamma = 5/3 tested another statement and gave REFUTED
+    ("r_gamma_fixed_by_source", "euler1d", e1(head=E1_FIXED, flux_text=sub(RANOCHA_1D,
+     "equations.inv_gamma_minus_one", "2.5")), {U}, "non-identity, no witness"),
 
     # ---- false REFUTED hunt: correct fluxes in unusual but legal forms
     ("r_fma_muladd_negative_power", "burgers", b(sub(BURGERS, B_EXPR,

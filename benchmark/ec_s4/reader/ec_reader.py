@@ -927,6 +927,7 @@ class Evaluator:
         self.tags = set()
         self.depth = 0
         self.fields_cache = {}
+        self.params_read = set()   # parameter atoms the reading took from the equations (W7)
 
     # -- functions
     def call_function(self, fd: J.FuncDef, args: list):
@@ -1250,6 +1251,10 @@ class Evaluator:
         return self.fields_cache[key]
 
     def param_value(self, atom):
+        """The parameter atom, read from the equations (a parameter field, or a constructor's argument for a
+        derived field); recorded for W7."""
+        if atom is not None:
+            self.params_read.add(atom)
         if atom == "gamma":
             return self.alg.gamma()
         if atom is None:
