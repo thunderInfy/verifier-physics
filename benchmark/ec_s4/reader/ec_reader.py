@@ -34,16 +34,17 @@ R0_ORDER = [
     ("R0.3", "arithmetic macro", "expression"),
     ("R0.4", "loop", ""),
     ("R0.5", "mutation", ""),
-    ("R0.6", "external call", ""),
-    ("R0.7", "non-smooth or exp", ""),
-    ("R0.8", "unregistered helper", ""),
-    ("R0.9", "data-dependent branch", ""),
-    ("R0.10", "literal", ""),
-    ("R0.11", "unparsed", "surface"),               # parsed, but a construct outside the N3 surface
-    ("R0.12", "ln of non-monomial", ""),
-    ("R0.13", "sqrt of non-monomial", ""),
-    ("R0.14", "helper argument sign", ""),
-    ("R0.15", "denominator sign", ""),
+    ("R0.6", "operator overload", ""),              # a read file defines a method of an interpreted name
+    ("R0.7", "external call", ""),
+    ("R0.8", "non-smooth or exp", ""),
+    ("R0.9", "unregistered helper", ""),
+    ("R0.10", "data-dependent branch", ""),
+    ("R0.11", "literal", ""),
+    ("R0.12", "unparsed", "surface"),               # parsed, but a construct outside the N3 surface
+    ("R0.13", "ln of non-monomial", ""),
+    ("R0.14", "sqrt of non-monomial", ""),
+    ("R0.15", "helper argument sign", ""),
+    ("R0.16", "denominator sign", ""),
 ]
 RANK = {(c, s): i + 1 for i, (_, c, s) in enumerate(R0_ORDER)}
 DEFAULT_SUB = {"unparsed": "surface", "arithmetic macro": "expression"}
@@ -93,6 +94,26 @@ ANNOT_MACROS = {"inline", "inbounds", "propagate_inbounds", "noinline", "boundsc
 REGISTERED_HELPERS = {"ln_mean", "inv_ln_mean"}
 NONSMOOTH = {"exp", "abs", "min", "max", "sign"}
 BUILTINS = {"sqrt", "log", "inv", "muladd", "fma", "zero", "one", "oftype", "SVector", "tuple", "ifelse"}
+# operators the evaluator gives their arithmetic meaning (Evaluator.arith, .power, .negate, .ev for `^` and `//`),
+# the unary operators it reads, and the comparisons it reads in orientation conditions (Evaluator.truth)
+ARITH_OPS = ("+", "-", "*", "/", "^", "//")
+UNARY_OPS = ("-", "+", "√")
+COMPARE_OPS = {"==": lambda x, y: x == y, "===": lambda x, y: x == y, "!=": lambda x, y: x != y,
+               "!==": lambda x, y: x != y, "<": lambda x, y: x < y, ">": lambda x, y: x > y,
+               "<=": lambda x, y: x <= y, ">=": lambda x, y: x >= y, "≤": lambda x, y: x <= y,
+               "≥": lambda x, y: x >= y, "≠": lambda x, y: x != y}
+# functions Julia's lowering calls for syntax the reader reads with a fixed meaning: `!c` (truth), `a[i]`
+# (getindex), `a.f` (getproperty: the equations' fields), `a, b = t` (indexed_iterate, iterate), `x^2` with a
+# literal exponent (literal_pow), `[a, b]` (vect), Int-Float64 mixed arithmetic read as exact (convert, promote,
+# promote_rule; also behind `oftype`)
+LOWERED_NAMES = {"!", "getindex", "getproperty", "indexed_iterate", "iterate", "literal_pow", "vect", "convert",
+                 "promote", "promote_rule"}
+# R0.6 (new in review, follow-up): a method of any of these names defined in a file the reading reads is refused.
+# Derived from the constants above (what the evaluator reads with a built-in meaning), plus left division, which
+# the scanner refuses as 'unparsed' anyway but which the review named. The registered helpers are not in it: a
+# same-source ln_mean / inv_ln_mean is expected (H1).
+OVERLOAD_NAMES = (set(ARITH_OPS) | set(UNARY_OPS) | set(COMPARE_OPS) | BUILTINS | NONSMOOTH | LOWERED_NAMES
+                  | {chr(92)})
 NOT_LITERAL_NAMES = {"pi", "π", "ℯ", "Inf", "NaN", "Inf32", "NaN32", "Inf64", "NaN64", "eps", "floatmin",
                      "floatmax", "typemax", "typemin"}
 
@@ -162,6 +183,8 @@ class Source:
     """The same source (D1): a set of files at one commit, indexed; functions by name; structs; abstract types."""
 
     def __init__(self, files: dict[str, str]):
+        self.texts = dict(files)
+        self._overloads: dict[str, list] = {}
         self.files = {}
         self.errors = {}
         self.funcs: dict[str, list] = {}
@@ -198,6 +221,12 @@ class Source:
                     self.struct_dups.add(sd.name)
                 self.structs[sd.name] = sd
             self.abstract.update(fx.abstract)
+
+    def overloads(self, path):
+        """R0.6: definitions in the file `path` of a method of a name the reader interprets (OVERLOAD_NAMES)."""
+        if path not in self._overloads:
+            self._overloads[path] = J.overload_definitions(self.texts.get(path, ""), OVERLOAD_NAMES)
+        return self._overloads[path]
 
     def hidden_why(self, name):
         """D7: why a call of `name` cannot be resolved because part of the source defining it was not indexed."""
@@ -341,6 +370,8 @@ class Static:
     helpers: dict = field(default_factory=dict)        # registered helper name -> description
     file_tags: list = field(default_factory=list)      # ['macro:muladd', ...] (S reading)
     ctor: dict = field(default_factory=dict)           # struct name -> constructor FuncDef (fields read)
+    files_read: list = field(default_factory=list)     # every file a function the reading reads is defined in
+    overloads: list = field(default_factory=list)      # R0.6: [{name, loc, form}] in those files
 
 
 class Scanner:
@@ -380,9 +411,23 @@ class Scanner:
             self.extra = []
         return self.st
 
+    def check_file(self, path):
+        """R0.6 (new in review, follow-up): the file `path` is read for this key; a method it defines on an operator
+        or a builtin the reader interprets is refused, always (no attempt to show it cannot apply)."""
+        if path in self.st.files_read:
+            return
+        self.st.files_read.append(path)
+        for name, line, form in self.src.overloads(path):
+            loc = f"{path}:{line}" if line else path
+            self.st.overloads.append({"name": name, "loc": loc, "form": form})
+            detail = name if form in ("qualified", "unqualified", "parenthesised") else f"{name} ({form})"
+            self.add("operator overload", detail, loc)
+
     def scope_macros(self, fd, arith_only=False):
         """The enclosing-scope check (R0.1, S4, S5) for one function. `arith_only` for a registered helper's
-        definition (S3: its file is judged too; its body is not read, so only arithmetic macros matter)."""
+        definition (S3: its file is judged too; its body is not read, so only arithmetic macros matter). Also the
+        R0.6 check of the function's file: every function the reading reads passes through here."""
+        self.check_file(fd.file)
         for name, scope, line in fd.macros:
             if arith_only and name not in ARITH_MACROS:
                 continue
@@ -557,7 +602,7 @@ class Scanner:
                     if self.int_literal(nd.args[2]) is None:
                         self.add("unparsed", "power with a non-integer-literal exponent", loc)
             elif k == "unop":
-                if nd.args[0] not in ("-", "+", "√"):
+                if nd.args[0] not in UNARY_OPS:
                     self.add("unparsed", f"unary {nd.args[0]}", loc)
             elif k == "num":
                 if id(nd) in power_exps:
@@ -701,6 +746,7 @@ class Scanner:
         if fds:
             out = []
             for fd in fds:
+                self.check_file(fd.file)        # R0.6: a helper's file is read for the key too
                 b = self.body(fd)
                 rec = {"loc": fd.loc, "branch": [], "literals": []}
                 if isinstance(b, J.JuliaParseError):
@@ -1195,10 +1241,9 @@ class Evaluator:
                 raise Stop("branch")
             res = True
             for op, x, y in zip(ops, vals, vals[1:]):
-                res = res and {"==": x == y, "===": x == y, "!=": x != y, "!==": x != y, "<": x < y, ">": x > y,
-                               "<=": x <= y, ">=": x >= y, "≤": x <= y, "≥": x >= y, "≠": x != y}.get(op, None)
-                if res is None:
+                if op not in COMPARE_OPS:
                     raise Stop("comparison operator")
+                res = res and COMPARE_OPS[op](x, y)
             return res
         self.sink("data-dependent branch", "", self.loc(env, c))
         raise Stop("branch")

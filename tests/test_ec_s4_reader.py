@@ -140,7 +140,7 @@ def test_r0_static_two_reasons_records_first_in_order():
     r = run("euler_1d.jl", "flux_two_reasons")
     codes = [x["code"] for x in r["certificate"]["reasons_all"]]
     assert "non-smooth or exp" in codes and "loop" in codes
-    assert r["reason"] == "loop: while"           # R0.4 before R0.7, although exp comes first in the source
+    assert r["reason"] == "loop: while"           # R0.4 before R0.8, although exp comes first in the source
 
 
 def test_r0_semantic_reasons_do_not_stop_and_order_decides():
@@ -154,7 +154,7 @@ end
 end # module""")
     r = run("sem.jl", "flux_sem_two", extra=src)
     ranks = [x["rank"] for x in r["certificate"]["reasons_all"]]
-    assert ranks == ["R0.12", "R0.15"]             # both found; ln (R0.12) recorded although met second
+    assert ranks == ["R0.13", "R0.16"]             # both found; ln (R0.13) recorded although met second
     assert r["reason"] == "ln of non-monomial"
 
 

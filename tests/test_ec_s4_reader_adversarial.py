@@ -314,10 +314,13 @@ CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, inv(ga
                                     + "\ninv(x::Real) = 1 / (x + 1)\n"), NOT_V, None),
     ("v_shadowed_sqrt", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / sqrt(36)")
                                      + "\nsqrt(x) = x / 2\n"), NOT_V, None),
+    # was {V} (D6: no same-source sqrt matches an Int). Changed with R0.6 (follow-up): any method of an interpreted
+    # name in a read file refuses. In Julia this unqualified definition either extends Base.sqrt (after an import)
+    # or makes a new `sqrt` that shadows it, and then sqrt(36) is a MethodError: VERIFIED was not safe either way
     ("r_builtin_other_type_method", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / sqrt(36)")
-     + "\nsqrt(x::InviscidBurgersEquation1D) = 0.0\n"), {V}, None),
+     + "\nsqrt(x::InviscidBurgersEquation1D) = 0.0\n"), {U}, "operator overload: sqrt"),
     ("v_shadowed_ifelse", "burgers", b(sub(BURGERS, B_EXPR, "ifelse(true, (u_L^2 + u_L * u_R + u_R^2) / 6, 0.0)")
-                                       + "\nifelse(c, a, b) = b\n"), {U}, "external call"),
+                                       + "\nifelse(c, a, b) = b\n"), {U}, "operator overload: ifelse"),
 
     # ---- Int semantics (L5, L6, fixed in review)
     # 1 + 1 is an Int in Julia and dispatches to the Integer method (3: wrong flux); it was read as a Float64
@@ -660,3 +663,168 @@ def test_ruling_s3_the_helper_file_is_judged(helper_file, primary, s_reading):
         assert s["verdict"] == V and s_reading[1] in s["tags"] and s["recheck"]["ok"]
     else:
         assert s["verdict"] == U and s["reason"] == s_reading[1]
+
+
+# ------------------------------------------------------------------------------------------------ R0.6 / D8
+
+FOO = "\nstruct Foo end\n"
+# (definition text added to the key's file, the reason's detail): every definition form of D8. Each toy is VERIFIED
+# without the definition (checked in the test); with it, Julia may dispatch the key's operator to the overload
+OVERLOAD_FORMS = [
+    ("Base.:*(a::Foo, b) = a", "*"),
+    ("Base.:+(a::Foo, b::Foo) = a", "+"),
+    ("Base.:-(a::Foo) = a", "-"),
+    ("Base.:/(a::Foo, b) = a", "/"),
+    ("Base.:^(a::Foo, k::Integer) = a", "^"),
+    ("Base.://(a::Foo, b) = a", "//"),
+    ("Base.:\\(a::Foo, b) = a", "\\"),
+    ("Base.inv(a::Foo) = a", "inv"),
+    ("Base.sqrt(a::Foo) = a", "sqrt"),
+    ("Base.log(a::Foo) = a", "log"),
+    ("Base.exp(a::Foo) = a", "exp"),
+    ("Base.abs(a::Foo) = a", "abs"),
+    ("Base.muladd(a::Foo, b, c) = a", "muladd"),
+    ("Base.fma(a::Foo, b, c) = a", "fma"),
+    ("Base.zero(::Type{Foo}) = Foo()", "zero"),
+    ("Base.one(a::Foo) = a", "one"),
+    ("Base.min(a::Foo, b) = a", "min"),
+    ("Base.max(a::Foo, b) = a", "max"),
+    ("Base.getproperty(a::Foo, s::Symbol) = 1.0", "getproperty"),
+    ("Base.:(==)(a::Foo, b::Foo) = true", "=="),
+    ("Base.:sqrt(a::Foo) = a", "sqrt"),
+    ("import Base: *\n*(a::Foo, b) = a", "*"),
+    ("import Base.*\n*(a::Foo, b) = a", "*"),
+    ("import Base: inv\ninv(a::Foo) = a", "inv"),
+    ("function Base.:*(a::Foo, b)\n    return a\nend", "*"),
+    ("function Base.:*(a::T, b) where {T <: Foo}\n    return a\nend", "*"),
+    ("function *(a::Foo, b)\n    return a\nend", "*"),
+    ("function (*)(a::Foo, b)\n    return a\nend", "*"),
+    ("function sqrt end", "sqrt"),
+    ("Base.:*(a::T, b) where T <: Foo = a", "*"),
+    ("Base.:*(a::Foo, b)::Foo = a", "*"),
+    ("@inline Base.:*(a::Foo, b) = a", "*"),
+    ("@doc \"times\" Base.:*(a::Foo, b) = a", "*"),
+    ("(*)(a::Foo, b) = a", "*"),
+    ("(Base.:*)(a::Foo, b) = a", "*"),
+    ("(::typeof(*))(a::Foo, b) = a", "*"),
+    ("if true\n    Base.:*(a::Foo, b) = a\nend", "*"),
+    ("x0 = 1; Base.:*(a::Foo, b) = a", "*"),
+    ("import Base: * as times\ntimes(a::Foo, b) = a", "* (alias times)"),
+    ("const times = Base.:*\ntimes(a::Foo, b) = a", "* (alias times)"),
+    ("for op in (:+, :*)\n    @eval Base.$op(a::Foo, b) = a\nend", "$ (interpolated)"),
+]
+
+
+@pytest.mark.parametrize("defn,name", OVERLOAD_FORMS, ids=[f[0].split("\n")[-1][:40] for f in OVERLOAD_FORMS])
+def test_r0_6_operator_overload_in_the_key_file_refuses(defn, name):
+    assert check(b(head=BURGERS_HEAD + FOO), "burgers")["verdict"] == V      # the toy without the definition
+    r = check(b(head=BURGERS_HEAD + FOO) + "\n" + defn + "\n", "burgers")
+    assert r["verdict"] == U and r["reason"] == "operator overload: " + name, r["reason"]
+    assert r["certificate"]["reason_code"] == "operator overload"
+    assert r["certificate"]["reasons_all"][0]["rank"] == "R0.6"
+    rec = r["certificate"]["static"]["operator_overloads"]
+    assert rec and rec[0]["name"] == name.split(" ")[0] and rec[0]["loc"].startswith("t.jl:")
+
+
+def test_r0_6_refuses_a_flux_that_would_be_refuted():
+    src = e1(sub(RANOCHA_1D, "f1 * v1_avg + p_avg", "f1 * v1_avg - p_avg"))
+    assert check(src, "euler1d")["verdict"] == R
+    r = check(src + FOO + "Base.:*(a::Foo, b) = a\n", "euler1d")
+    assert r["verdict"] == U and r["reason"] == "operator overload: *"
+
+
+@pytest.mark.parametrize("other", [
+    "Base.show(io::IO, a::Foo) = print(io, \"Foo\")",
+    "function Base.show(io::IO, a::Foo)\n    print(io, \"Foo\")\nend",
+    "Base.length(a::Foo) = 1",
+    "times(a, b) = a * b",
+    "scaled(x) = sqrt(x) * inv(2)",
+])
+def test_r0_6_unrelated_methods_do_not_refuse(other):
+    r = check(b(head=BURGERS_HEAD + FOO) + "\n" + other + "\n", "burgers")
+    assert r["verdict"] == V and r["certificate"]["static"]["operator_overloads"] == []
+
+
+def test_r0_6_a_file_not_read_for_the_key_does_not_refuse():
+    r = check(b(), "burgers", files={"o.jl": FOO + "Base.:*(a::Foo, b) = a\nBase.sqrt(a::Foo) = a\n"})
+    assert r["verdict"] == V
+    assert r["certificate"]["static"]["files_read"] == ["t.jl"]
+
+
+def test_r0_6_a_callee_file_is_read():
+    callee = FOO + "sixth(x) = x / 6\nBase.:/(a::Foo, b) = a\n"
+    r = check(b(sub(BURGERS, B_EXPR, "sixth(u_L^2 + u_L * u_R + u_R^2)")), "burgers", files={"c.jl": callee})
+    assert r["verdict"] == U and r["reason"] == "operator overload: /"
+    assert {"name": "/", "loc": "c.jl:4", "form": "qualified"} in r["certificate"]["static"]["operator_overloads"]
+    assert r["certificate"]["static"]["files_read"] == ["t.jl", "c.jl"]
+
+
+def test_r0_6_a_helper_file_is_read():
+    assert check(e1(helpers=""), "euler1d", files={"h.jl": HELPERS})["verdict"] == V
+    r = check(e1(helpers=""), "euler1d", files={"h.jl": HELPERS + FOO + "Base.log(a::Foo) = a\n"})
+    assert r["verdict"] == U and r["reason"] == "operator overload: log"
+
+
+def test_r0_6_a_constructor_file_is_read():
+    # the struct and its constructor in s.jl (read for equations.inv_gamma_minus_one, F1); the rest in t.jl
+    struct, rest = E1_HEAD.split("@inline function cons2prim", 1)
+    src = "@inline function cons2prim" + rest + HELPERS + RANOCHA_1D
+    assert check(src, "euler1d", files={"s.jl": struct})["verdict"] == V
+    r = check(src, "euler1d", files={"s.jl": struct + FOO + "Base.inv(a::Foo) = a\n"})
+    assert r["verdict"] == U and r["reason"] == "operator overload: inv"
+
+
+def test_r0_6_a_builtin_resolved_to_another_file_reads_it():
+    # D6 resolves sqrt(36) to the same-source method in o.jl; reading it reads o.jl, which then refuses (R0.6)
+    r = check(b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / sqrt(36)")), "burgers",
+              files={"o.jl": "sqrt(x::Integer) = 6.0\n"})
+    assert r["verdict"] == U and r["reason"] == "operator overload: sqrt"
+
+
+def test_r0_6_rank_between_mutation_and_external_call():
+    over = FOO + "Base.:*(a::Foo, b) = a\n"
+    r = check(b(sub(BURGERS, B_EXPR, "some_package_fn(u_L) * (u_L^2 + u_L * u_R + u_R^2) / 6")) + over, "burgers")
+    assert r["reason"] == "operator overload: *"
+    assert [x["code"] for x in r["certificate"]["reasons_all"]][:2] == ["operator overload", "external call"]
+    r2 = check(b(sub(BURGERS, B_RET, "s = 0.0\n    while s < 1\n        s += 1\n    end\n    " + B_RET)) + over,
+               "burgers")
+    assert r2["reason"] == "loop: while"
+
+
+def test_r0_6_names_cover_what_the_evaluator_interprets():
+    """OVERLOAD_NAMES must contain every operator and function name the evaluator compares against (the list is
+    derived from the code: a name added to the evaluator without adding it to the list fails here)."""
+    import ast
+    import ec_reader as R
+    tree = ast.parse((READER / "ec_reader.py").read_text())
+    ev = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "Evaluator")
+
+    def is_subject(x):
+        if isinstance(x, ast.Name):
+            return x.id in ("op", "name")
+        # a[0] (the operator of a unop / binop node), c.args[0]
+        return (isinstance(x, ast.Subscript) and isinstance(x.slice, ast.Constant) and x.slice.value == 0
+                and (isinstance(x.value, ast.Name) and x.value.id == "a"
+                     or isinstance(x.value, ast.Attribute) and x.value.attr == "args"))
+
+    used = set()
+    for n in ast.walk(ev):
+        if isinstance(n, ast.Compare) and is_subject(n.left):
+            for c in n.comparators:
+                for k in ast.walk(c):
+                    if isinstance(k, ast.Constant) and isinstance(k.value, str):
+                        used.add(k.value)
+    assert {"+", "-", "*", "/", "^", "//", "sqrt", "inv", "!"} <= used      # the scan sees the evaluator
+    # `new` is syntax inside a constructor, not a function a method can be added to
+    missing = used - R.OVERLOAD_NAMES - {"new"}
+    assert not missing, missing
+    assert R.BUILTINS | R.NONSMOOTH | set(R.COMPARE_OPS) | set(R.UNARY_OPS) | set(R.ARITH_OPS) <= R.OVERLOAD_NAMES
+    assert not R.REGISTERED_HELPERS & R.OVERLOAD_NAMES
+
+
+def test_r0_6_parser_does_not_take_calls_for_definitions():
+    names = {"sqrt", "inv", "*", "zero"}
+    text = ("function g(x)\n    sqrt(x)\n    y = inv(x)\n    z = x * (y)\n    zero(x) == y && return y\n"
+            "    return Base.:*(x, y)\nend\nh(x) = sqrt(x) * inv(x)\n")
+    assert J.overload_definitions(text, names) == []
+    assert J.overload_definitions("x = \"oops\n", names)[0][0] == "?"

@@ -24,22 +24,27 @@ before any evaluation; semantic reasons only during evaluation, which runs only 
 | R0.3 | arithmetic macro | static | an arithmetic macro inside a body (expression level) |
 | R0.4 | loop | static | for, while, a comprehension or generator (a generator was a parse failure, R0.2, until the review), break/continue |
 | R0.5 | mutation | static | assignment into an index or a field; a call of a function whose name ends in `!` |
-| R0.6 | external call | static | a call no same-source method answers (or not uniquely: dispatch), a global name, a struct field not resolved by F1, the operators `⋅` `×` |
-| R0.7 | non-smooth or exp | static | exp, abs, min, max, sign (exactly the N3 list) |
-| R0.8 | unregistered helper | static | a same-source callee (not ln_mean / inv_ln_mean) whose body has a data-dependent branch (C7) |
-| R0.9 | data-dependent branch | static | an if / elseif / ternary / ifelse condition in the key method that is not on the orientation (C6) |
-| R0.10 | literal | static | a literal not read exactly from its text: hex floats, pi, π, ℯ, Inf, NaN, eps, ... |
-| R0.11 | unparsed | static or evaluation | a construct that parses but is outside the N3 surface: broadcast, splat, lambdas, nested functions, try, strings, keyword arguments, an unknown non-arithmetic macro, a non-literal index, a non-integer power, a comparison used as a value, a method that does not return a vector of scalars |
-| R0.12 | ln of non-monomial | evaluation | ln (or a helper's argument) not a positive rational times a monomial in positive atoms (N1) |
-| R0.13 | sqrt of non-monomial | evaluation | the same for sqrt; also a quarter power |
-| R0.14 | helper argument sign | evaluation | an argument of ln_mean / inv_ln_mean not syntactically positive (D3) |
-| R0.15 | denominator sign | evaluation | a denominator (or the base of a negative power) not syntactically positive (D3) |
+| R0.6 | operator overload | static | a file the reading reads (the key's, a callee's, a constructor's, a registered helper's) defines a method of an operator or builtin the reader interprets: `+ - * / ^ //` and `\`, unary `- + √`, the comparisons of C6, `!`, sqrt, log, inv, muladd, fma, zero, one, oftype, SVector, tuple, ifelse, exp, abs, min, max, sign, and the functions lowering calls for syntax we read (getindex, getproperty, iterate, indexed_iterate, literal_pow, vect, convert, promote, promote_rule); new in review (follow-up), see D8 |
+| R0.7 | external call | static | a call no same-source method answers (or not uniquely: dispatch), a global name, a struct field not resolved by F1, the operators `⋅` `×` |
+| R0.8 | non-smooth or exp | static | exp, abs, min, max, sign (exactly the N3 list) |
+| R0.9 | unregistered helper | static | a same-source callee (not ln_mean / inv_ln_mean) whose body has a data-dependent branch (C7) |
+| R0.10 | data-dependent branch | static | an if / elseif / ternary / ifelse condition in the key method that is not on the orientation (C6) |
+| R0.11 | literal | static | a literal not read exactly from its text: hex floats, pi, π, ℯ, Inf, NaN, eps, ... |
+| R0.12 | unparsed | static or evaluation | a construct that parses but is outside the N3 surface: broadcast, splat, lambdas, nested functions, try, strings, keyword arguments, an unknown non-arithmetic macro, a non-literal index, a non-integer power, a comparison used as a value, a method that does not return a vector of scalars |
+| R0.13 | ln of non-monomial | evaluation | ln (or a helper's argument) not a positive rational times a monomial in positive atoms (N1) |
+| R0.14 | sqrt of non-monomial | evaluation | the same for sqrt; also a quarter power |
+| R0.15 | helper argument sign | evaluation | an argument of ln_mean / inv_ln_mean not syntactically positive (D3) |
+| R0.16 | denominator sign | evaluation | a denominator (or the base of a negative power) not syntactically positive (D3) |
 
 Why this order. R0.1 first because S5 fixes it. Then "we cannot read the text" (R0.2) before anything that needs
 the text read, so a recorded reason never depends on how far a broken parse got. Then refusals meaning the code is
-not one straight-line formula (R0.3 to R0.5), then refusals about what is called (R0.6 to R0.8), then control flow
-on data (R0.9), then values (R0.10), then constructs outside the surface (R0.11), which come after the named ones
-so that, say, a loop is recorded as 'loop' and not as the loop index it needs (R0.11). The semantic checks come last
+not one straight-line formula (R0.3 to R0.5), then refusals about what is called (R0.6 to R0.9), then control flow
+on data (R0.10), then values (R0.11), then constructs outside the surface (R0.12), which come after the named ones
+so that, say, a loop is recorded as 'loop' and not as the loop index it needs (R0.12). *Changed in review
+(follow-up):* 'operator overload' was inserted as R0.6 and every later rank moved down by one. It opens the "what is
+called" group, before 'external call', because an overload changes what every operator of the reading calls, not
+one call: when both fire, the wider reason is the one recorded. It comes after loop and mutation, which say the code
+is not one formula whatever its operators mean. The semantic checks come last
 because they need a complete evaluation; they do not stop the evaluation (an opaque atom stands in for an unread ln
 or sqrt), so among them too the recorded one is the first in this order, not the first met. Two other outcomes are
 not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5).
@@ -60,7 +65,7 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
   ...`) has scope 'function'; an arithmetic one refuses under both readings (S3).
 - **S-4 macro classes.** Arithmetic: @fastmath, @muladd, @turbo, @tturbo, @avx, @avxt, @simd, @evalpoly, @. .
   Annotation (ignored, counted): @inline, @inbounds, @propagate_inbounds, @noinline, @boundscheck. Any other macro:
-  'unparsed' (R0.11), e.g. @SVector, @assert, @unpack; on a definition (e.g. @generated) also 'unparsed'. Reason: N3
+  'unparsed' (R0.12), e.g. @SVector, @assert, @unpack; on a definition (e.g. @generated) also 'unparsed'. Reason: N3
   ignores only macros that annotate; a macro we have not classified might rewrite code.
 - **S-5 who is checked.** The enclosing-scope check (R0.1) covers the key method and every function the reading
   enters (inlined callees, the constructor read for a field). Under S each function is judged by its own file's
@@ -122,6 +127,40 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
   when the text does not tokenize: over-counting is safe), and a name defined more often than indexed is 'hidden':
   a call of it is 'external call: f (a definition the reader did not index: files)', and a hidden struct is not
   read (F4). Registered helpers stay resolved by name (H1). (`ec_jl.definition_names`, `Source.hidden`)
+- **D8 operator and builtin overloads (R0.6).** *New in review (follow-up): a same-source method on an operator or
+  an arithmetic builtin (`Base.:*(a::Foo, b) = ...`) was not detected, and the reader read `*` as multiplication
+  where Julia may dispatch to the overload: a possible false VERIFIED or REFUTED.* If a file the reading reads
+  defines a method of a name in `OVERLOAD_NAMES` (`ec_reader.py`), the key is UNKNOWN 'operator overload: <name>'.
+  The files read are the key's file and the file of every function the reading reads: callees (static scan and late
+  inlining), the struct constructor read for a derived field (F1), and every same-source definition of a registered
+  helper (H1). The name list is derived from the code: the binary operators the evaluator computes (`ARITH_OPS`),
+  the unary ones (`UNARY_OPS`), the comparisons it reads in orientation conditions (`COMPARE_OPS`), the builtins it
+  reads or refuses by name (`BUILTINS`, `NONSMOOTH`), and the functions Julia's lowering calls for the syntax it
+  reads with a fixed meaning (`LOWERED_NAMES`: `!`, getindex, getproperty, iterate, indexed_iterate, literal_pow,
+  vect, convert, promote, promote_rule), plus `\` (refused anyway, named by the review). A test checks that every
+  operator and builtin name the evaluator compares against is in the list. The registered helpers are not in it (a
+  same-source ln_mean is expected, H1). **The refusal is unconditional:** we do not try to show that an overload
+  cannot apply to the values read (for example that it is defined only for a struct the reading never builds),
+  because that would need Julia's full dispatch and promotion rules. Definition forms recognised
+  (`ec_jl.overload_definitions`, on the tokens of the whole file, so also inside `if` / `let` / `begin` / module
+  blocks the index does not read): qualified with any module (`Base.:*`, `Base.:(==)`, `Base.inv`,
+  `Base.:sqrt`), unqualified (`*(a, b) = ...`, `inv(x) = ...`; in Julia that either extends the imported function,
+  after `import Base: *` or `import Base.*`, or makes a new function that shadows it: both change the meaning),
+  parenthesised (`(*)(a, b)`, `(Base.:*)(a, b)`, `(::typeof(*))(a, b)`), the `function` form (also a bodiless
+  `function sqrt end`), one-line forms with leading macros (`@inline`, `@eval`, `@doc "..."`), `where` clauses and a
+  return type, and through an alias (`import Base: * as mul`, `using M: f as g`, `const mul = Base.:*`, then a
+  definition of `mul`). A definition whose name is interpolated (`@eval Base.$op(a, b) = ...`) cannot be read and is
+  refused as 'operator overload: $ (interpolated)'; a file that does not tokenize is refused as '?'. A one-line form
+  is any statement whose head is such a name followed by an argument list and a `=` at bracket depth 0 later in the
+  statement, so a parse the scan is unsure of refuses rather than skips (a bracket it cannot match:
+  'operator overload: <name> (definition not parsed)'). The certificate records the definitions
+  found (`static.operator_overloads`: name, `file:line`, form) and the files checked (`static.files_read`).
+  Consequence for D6: a same-source method of a builtin's name in a file the reading reads now refuses, before D6
+  would resolve it; D6 still decides which method answers when the definition is in a file not yet read (resolving
+  to it reads that file, which then refuses). Not covered: a definition generated from a string (`eval(Meta.parse(
+  ...))`), a method added by a package the source loads, and an overload in a file the reading does not read (Julia's
+  method tables are global, so a pirating `Base.:*(::Float64, ::Float64)` anywhere in the package would apply; the
+  rule follows the brief's scope: the files read for the key).
 - **D5 inlining.** A resolved same-source call is inlined (its parameters bound to the argument values) and recorded
   by name and `file:line`. Depth above 64: 'unparsed'.
 
@@ -216,7 +255,7 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **C11** `sqrt(x)` and `√x` -> N1 root rule; `log(x)` -> N1 log rule; `log(b, x)`, `log2`, `log10`, `exp2`,
   `cbrt`, trigonometric and any other unknown function -> 'external call'.
 - **C12** broadcast (`.+`, `f.(x)`, `.=`), splat, lambdas, nested functions, try, strings, keyword arguments, the
-  adjoint `'`, `global`, local `const` -> 'unparsed' (R0.11). Top-level `const` names used in a body: 'external
+  adjoint `'`, `global`, local `const` -> 'unparsed' (R0.12). Top-level `const` names used in a body: 'external
   call: global X'.
 
 - **C13 calling a local value.** *New in review.* A call `f(...)` where `f` is a local variable or a parameter of
@@ -293,7 +332,8 @@ Open items, not fixed:
 - H1 by design (M5/N4): a same-source `ln_mean` / `inv_ln_mean` is read as the exact log mean whatever its body;
   a wrongly implemented helper of that name would not be noticed (its branches and literals are recorded).
 - Float32 values dispatch as Float64 (a method for `::Float32` only would be missed or mis-chosen).
-- Operator methods defined in the source (`Base.:*(...) = ...`) are neither read nor detected by D7.
+- Operator methods defined in the source (`Base.:*(...) = ...`) were neither read nor detected by D7. *Closed in a
+  follow-up:* D8 / R0.6 refuses them in every file the reading reads (not in other files: see D8).
 - `sqrt(gamma)` (odd powers of G + 1) is refused 'sqrt of non-monomial' (needless).
 - The re-check confirms the arithmetic of the recorded reading, not that the reading is Julia's meaning; a reader
   semantics bug passes it. The adversarial toys are the guard for that.

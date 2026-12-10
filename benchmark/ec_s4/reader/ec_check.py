@@ -25,7 +25,9 @@ from fractions import Fraction
 
 import ec_interval as I
 from ec_poly import set_deadline, Deadline
-from ec_reader import Source, KeyReader, Stop, Reason, R0_ORDER, SYSTEMS
+from ec_reader import Source, KeyReader, Stop, Reason, R0_ORDER, SYSTEMS, rank_of
+
+R_PARSE = rank_of("unparsed", "parse")
 
 LIMIT_SECONDS = 600            # N6, per key per check
 SEED = 20261210
@@ -189,11 +191,11 @@ def check_key(files: dict, path: str, system: str, line=None, name=None, reading
     }
     src = Source(files)
     if path in src.errors:
-        return _finish(cert, "UNKNOWN", Reason(2, "unparsed", f"file: {src.errors[path]}", path), [], timing,
+        return _finish(cert, "UNKNOWN", Reason(R_PARSE, "unparsed", f"file: {src.errors[path]}", path), [], timing,
                        recheck)
     fd = src.find_key(path, line, name, direction)
     if fd is None:
-        return _finish(cert, "UNKNOWN", Reason(2, "unparsed", "key method not found uniquely", path), [], timing,
+        return _finish(cert, "UNKNOWN", Reason(R_PARSE, "unparsed", "key method not found uniquely", path), [], timing,
                        recheck)
     cert["key"]["method"] = {"name": fd.name, "loc": fd.loc,
                              "params": [[p.name, p.type_text] for p in fd.params]}
@@ -263,7 +265,7 @@ def check_key(files: dict, path: str, system: str, line=None, name=None, reading
     cert["static"] = _static_json(kr)
     reasons = kr.reasons()
     if stop_msg is not None and not reasons:
-        reasons = [Reason(11, "unparsed", stop_msg, fd.loc)]
+        reasons = [Reason(rank_of("unparsed"), "unparsed", stop_msg, fd.loc)]
     cert["reasons_all"] = [r.as_json() for r in reasons]
     tags = sorted(set(kr.static.file_tags if kr.static else []))
     if kr.ev is not None:
@@ -339,6 +341,8 @@ def _static_json(kr):
         "reachable": [{"name": f.name, "loc": f.loc} for f in st.reachable],
         "constructors": {k: v.loc for k, v in sorted(st.ctor.items())},
         "file_tags": st.file_tags,
+        "files_read": st.files_read,
+        "operator_overloads": st.overloads,      # R0.6
     }
 
 

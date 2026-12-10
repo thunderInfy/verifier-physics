@@ -507,21 +507,70 @@ def _parse_params(toks, a, b):
     return [one(r) for r in pos], [one(r) for r in kws]
 
 
+# operator tokens that can name a function in a definition: `*(a, b) = ...`, `Base.:*(a, b) = ...`, `(*)(a, b) = ...`
+DEF_OPS = {"+", "-", "*", "/", "\\", "^", "//", "==", "!=", "<", ">", "<=", ">=", "===", "!==", "!", "%", "&", "|",
+           "~", "<<", ">>", ">>>"} | UNI_OPS
+
+
+def _tk(toks, i):
+    """toks[i], or the final eof token past the end."""
+    return toks[i] if i < len(toks) else toks[-1]
+
+
+def _qualified_name(toks, j):
+    """A possibly qualified function name at toks[j]: `f`, `Base.f`, `Base.:f`, `Base.:*`, `Base.:(==)`, or an
+    unqualified operator `*`. Returns (name, k) with k just past it, or None."""
+    t = _tk(toks, j)
+    if t.kind == "op" and t.text in DEF_OPS:
+        return t.text, j + 1
+    if t.kind != "id":
+        return None
+    name, k = t.text, j + 1
+    while _tk(toks, k).kind == "op" and _tk(toks, k).text == ".":
+        nx = _tk(toks, k + 1)
+        if nx.kind == "id":
+            name, k = nx.text, k + 2        # Base.foo -> foo
+            continue
+        if nx.kind == "op" and nx.text == ":":
+            q = _tk(toks, k + 2)
+            if q.kind == "id" or (q.kind == "op" and q.text in DEF_OPS):
+                return q.text, k + 3        # Base.:foo, Base.:*
+            o, c = _tk(toks, k + 3), _tk(toks, k + 4)
+            if (q.kind == "op" and q.text == "(" and o.kind == "op" and o.text in DEF_OPS
+                    and c.kind == "op" and c.text == ")"):
+                return o.text, k + 5     # Base.:(==)
+        return None
+    return name, k
+
+
+def _sig_name(toks, j):
+    """The name a definition starting at toks[j] adds a method to, and the index just past the name. A parenthesised
+    head names the function inside it (`(*)`, `(Base.:*)`, `(::typeof(*))`, `(f::typeof(*))`); any other
+    parenthesised head is a callable object `(f::T)(args)`, recorded under the name '(f::T)'."""
+    if _tk(toks, j).kind == "op" and _tk(toks, j).text == "(":
+        k = _close(toks, j)
+        q = _qualified_name(toks, j + 1)
+        if q is not None and q[1] == k - 1:
+            return q[0], k
+        m = j + 1
+        if _tk(toks, m).kind == "id":
+            m += 1
+        if ([(x.kind, x.text) for x in (_tk(toks, m), _tk(toks, m + 1), _tk(toks, m + 2))]
+                == [("op", "::"), ("id", "typeof"), ("op", "(")]):
+            q = _qualified_name(toks, m + 3)
+            if q is not None and _tk(toks, q[1]).kind == "op" and _tk(toks, q[1]).text == ")" and q[1] + 2 == k:
+                return q[0], k         # (::typeof(*))(a, b) adds a method to *
+        return "(" + _text(toks, j + 1, k - 1) + ")", k
+    q = _qualified_name(toks, j)
+    if q is None:
+        raise JuliaParseError("unread function name", _tk(toks, j).line)
+    return q
+
+
 def _parse_signature(toks, j, e):
     """toks[j] is the function name (or a callable-object form); returns (name, params, kwparams, where, k) with k
     the index just past the signature (past `where ...` and a return type)."""
-    if toks[j].kind == "op" and toks[j].text == "(":
-        # callable object `(f::T)(args)`: recorded under the name '(T)'
-        k = _close(toks, j)
-        name = "(" + _text(toks, j + 1, k - 1) + ")"
-    elif toks[j].kind == "id":
-        k = j + 1
-        name = toks[j].text
-        while toks[k].kind == "op" and toks[k].text == "." and toks[k + 1].kind == "id":
-            name = toks[k + 1].text      # Base.foo -> foo (recorded; the reader treats it as a same-source method)
-            k += 2
-    else:
-        raise JuliaParseError("unread function name", toks[j].line)
+    name, k = _sig_name(toks, j)
     if toks[k].kind == "op" and toks[k].text == "{":
         k = _close(toks, k)
     if not (toks[k].kind == "op" and toks[k].text == "("):
@@ -571,7 +620,7 @@ def _parse_signature(toks, j, e):
 
 def _oneline_def(toks, s, e):
     """If [s, e) is `name(args) [where ..] [::T] = expr`, return (name, params, kw, where, eq index)."""
-    if not (toks[s].kind == "id" or (toks[s].kind == "op" and toks[s].text == "(")):
+    if not (toks[s].kind == "id" or (toks[s].kind == "op" and (toks[s].text == "(" or toks[s].text in DEF_OPS))):
         return None
     try:
         name, params, kwp, where, k = _parse_signature(toks, s, e)
@@ -604,19 +653,156 @@ def definition_names(src: str):
             structs[m.group(1)] = structs.get(m.group(1), 0) + 1
         return funcs, structs
     for j, t in enumerate(toks):
-        if t.kind == "kw" and t.text == "function" and toks[j + 1].kind == "id":
-            k = j + 1
-            while toks[k + 1].kind == "op" and toks[k + 1].text == "." and toks[k + 2].kind == "id":
-                k += 2
-            funcs[toks[k].text] = funcs.get(toks[k].text, 0) + 1
+        if t.kind == "kw" and t.text == "function" and toks[j + 1].kind in ("id", "op"):
+            try:
+                nm = _sig_name(toks, j + 1)[0]
+            except JuliaParseError:
+                continue
+            if not nm.startswith("("):
+                funcs[nm] = funcs.get(nm, 0) + 1
         elif t.kind == "kw" and t.text == "struct" and toks[j + 1].kind == "id":
             structs[toks[j + 1].text] = structs.get(toks[j + 1].text, 0) + 1
-        elif t.kind == "id" and (j == 0 or toks[j - 1].kind in ("nl", "macro")
-                                 or (toks[j - 1].kind == "op" and toks[j - 1].text == ";")):
+        elif (t.kind == "id" or (t.kind == "op" and (t.text == "(" or t.text in DEF_OPS))) and (
+                j == 0 or toks[j - 1].kind in ("nl", "macro")
+                or (toks[j - 1].kind == "op" and toks[j - 1].text == ";")):
             one = _oneline_def(toks, j, stmt_end(toks, j))
             if one and not one[0].startswith("("):
                 funcs[one[0]] = funcs.get(one[0], 0) + 1
     return funcs, structs
+
+
+# a token after which a definition may start (besides the start of the file)
+_HEAD_AFTER_KW = {"function", "begin", "quote", "else", "try", "finally", "global", "local", "let"}
+
+
+def _is_head(toks, j):
+    if j == 0:
+        return True
+    p = toks[j - 1]
+    return (p.kind in ("nl", "macro") or (p.kind == "op" and p.text == ";")
+            or (p.kind == "kw" and p.text in _HEAD_AFTER_KW)
+            or (p.kind == "str" and j >= 2 and toks[j - 2].kind == "macro"))     # @doc "..." f(x) = ...
+
+
+def _aliases(toks, names):
+    """Other names bound to a function of `names` (READER_RULES R0.6): `import M: f as g`, `using M: f as g`,
+    `const g = f` / `g = Base.:f` / `g = (f)` as a whole statement. Returns {alias: original}, closed under
+    chains (`const h = g`)."""
+    pairs = []
+    for j, t in enumerate(toks):
+        if t.kind == "kw" and t.text in ("import", "using"):
+            e = stmt_end(toks, j)
+            for m in range(j + 1, e - 2):
+                if toks[m + 1].kind == "id" and toks[m + 1].text == "as" and toks[m + 2].kind == "id":
+                    src = toks[m].text
+                    if toks[m].kind == "op" and src == ")" and m >= 1:
+                        src = toks[m - 1].text          # import Base: (*) as mul
+                    pairs.append((toks[m + 2].text, src))
+        elif t.kind == "id" and _is_head(toks, j) or (t.kind == "kw" and t.text == "const"):
+            a = j + 1 if t.kind == "kw" else j
+            if not (_tk(toks, a).kind == "id" and _tk(toks, a + 1).kind == "op" and _tk(toks, a + 1).text == "="):
+                continue
+            e = stmt_end(toks, a)
+            m, paren = a + 2, False
+            if _tk(toks, m).kind == "op" and _tk(toks, m).text == "(":
+                m, paren = m + 1, True
+            q = _qualified_name(toks, m)
+            if q is None:
+                continue
+            k = q[1] + (1 if paren and _tk(toks, q[1]).text == ")" else 0)
+            # the statement ends there (a trailing operator makes stmt_end read on: `const mul = *` + newline)
+            if k == e or _tk(toks, k).kind in ("nl", "eof") or _tk(toks, k).text == ";":
+                pairs.append((toks[a].text, q[0]))
+    out = {}
+    changed = True
+    while changed:
+        changed = False
+        for alias, src in pairs:
+            orig = out.get(src, src if src in names else None)
+            if orig is not None and alias not in out and alias not in names:
+                out[alias] = orig
+                changed = True
+    return out
+
+
+def _interpolated_head(toks, j):
+    def op(i, text):
+        return _tk(toks, i).kind == "op" and _tk(toks, i).text == text
+    if op(j, "$") or (op(j, "(") and op(j + 1, "$")):
+        return True
+    if _tk(toks, j).kind != "id":
+        return False
+    m = j + 1
+    while op(m, ".") and _tk(toks, m + 1).kind == "id":
+        m += 2
+    return op(m, ".") and (op(m + 1, "$") or (op(m + 1, ":") and (op(m + 2, "$") or (op(m + 2, "(")
+                                                                                      and op(m + 3, "$")))))
+
+
+def overload_definitions(src: str, names) -> list:
+    """Every place where the text defines a method of a function in `names` (READER_RULES R0.6, new in review):
+    qualified (`Base.:*(a, b) = ...`, `Base.inv(x) = ...`, `Base.:(==)`, any module), unqualified (`*(a, b) = ...`,
+    `inv(x) = ...`, which in Julia either extends the imported function or makes a new one that shadows it),
+    parenthesised (`(*)(a, b) = ...`, `(::typeof(*))(a, b) = ...`), the `function` form (also `function sqrt end`),
+    with macros, `where` clauses and return types, anywhere in the file (inside blocks too), and through an alias
+    (`import Base: * as mul` then `mul(a, b) = ...`; `const mul = *`). A name interpolated into a definition
+    (`@eval Base.$op(a, b) = ...`) cannot be read: it is recorded as '$' and refused. A text that does not tokenize
+    is recorded as '?' and refused. Over-counting is safe: each record refuses.
+    Returns [(name, line, form)], form being 'qualified', 'unqualified', 'parenthesised', 'alias g',
+    'interpolated' or 'file does not tokenize'."""
+    try:
+        toks = tokenize(src)
+    except JuliaParseError as e:
+        return [("?", e.line, "file does not tokenize")]
+    names = set(names)
+    alias = _aliases(toks, names)
+    out = []
+    for j, t in enumerate(toks):
+        if not _is_head(toks, j) or t.kind not in ("id", "op"):
+            continue
+        is_fn = j > 0 and toks[j - 1].kind == "kw" and toks[j - 1].text == "function"
+        # an interpolated name: `$op(...) =`, `($op)(...) =`, `Base.$op(...) =`, `Base.:$op`, `Base.:($op)(...) =`
+        if _interpolated_head(toks, j):
+            e = stmt_end(toks, j)
+            if is_fn or any(x.kind == "op" and x.text == "=" for x in toks[j:e]):
+                out.append(("$", t.line, "interpolated"))
+            continue
+        try:
+            name, k = _sig_name(toks, j)
+        except JuliaParseError:
+            continue
+        form = ("parenthesised" if t.kind == "op" and t.text == "(" else
+                "qualified" if t.kind == "id" and _tk(toks, j + 1).kind == "op" and _tk(toks, j + 1).text == "."
+                else "unqualified")
+        if name in alias:
+            name, form = alias[name], f"alias {name}"
+        elif name not in names:
+            continue
+        if is_fn:
+            out.append((name, t.line, form))
+            continue
+        try:
+            if _tk(toks, k).kind == "op" and _tk(toks, k).text == "{":
+                k = _close(toks, k)
+            if not (_tk(toks, k).kind == "op" and _tk(toks, k).text == "("):
+                continue
+            after = _close(toks, k)
+        except JuliaParseError:
+            out.append((name, t.line, "definition not parsed"))     # unsure: refuse rather than skip
+            continue
+        # a one-line definition: a `=` at depth 0 after the argument list (where-clauses and a return type allowed;
+        # any `=` counts: a call statement followed by an assignment is refused too, which is safe)
+        e = stmt_end(toks, j)
+        depth = 0
+        for x in toks[after:e]:
+            if x.kind == "op" and x.text in ("(", "[", "{"):
+                depth += 1
+            elif x.kind == "op" and x.text in (")", "]", "}"):
+                depth -= 1
+            elif depth == 0 and x.kind == "op" and x.text == "=":
+                out.append((name, t.line, form))
+                break
+    return out
 
 
 def index_file(path: str, src: str) -> FileIndex:
@@ -681,6 +867,14 @@ def index_file(path: str, src: str) -> FileIndex:
             return
         if t.kind == "kw" and t.text == "function":
             end = match_end(toks, j)
+            try:
+                bare = _sig_name(toks, j + 1)[1] == end - 1
+            except JuliaParseError:
+                bare = False
+            if bare:
+                # `function f end`: a function with no method (R0.6 refuses it for an interpreted name)
+                fx.other.append((t.line, "function"))
+                return
             name, params, kwp, where, k = _parse_signature(toks, j + 1, end)
             fx.functions.append(FuncDef(name, params, kwp, where, path, toks[s].line, toks[j + 1].line,
                                         (k, end - 1), False, macros + lead, doc, None, toks))

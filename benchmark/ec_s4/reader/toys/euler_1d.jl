@@ -191,8 +191,8 @@ end
     return SVector(f1, f1, f1)
 end
 
-# two refusal reasons: an exp (R0.7) after a loop (R0.4) in source order; and a non-syntactic denominator
-# (R0.14) before an external call (R0.6) in source order
+# two refusal reasons: an exp (R0.8) after a loop (R0.4) in source order; and a non-syntactic denominator
+# (R0.16) before an external call (R0.7) in source order
 @inline function flux_two_reasons(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)
     rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)
     f0 = exp(v1_ll)
