@@ -34,10 +34,20 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(HERE))
 
-import run_ladder  # noqa: E402
 from physverify import irk, irk_recheck  # noqa: E402
+
+
+def _load(name, path):
+    """A script by path under its own module name (benchmark/ikraw has a run_ladder.py too)."""
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+run_ladder = _load("imex_s1_run_ladder", HERE / "run_ladder.py")
 
 OLD_FILE = HERE / "irk_recheck_main_f0dd9557.py"
 OLD_SHA256 = "2280572a1bdda445d469e8897a12a20daa4187aedee295837703ee4266805d0d"
