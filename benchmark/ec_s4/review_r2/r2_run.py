@@ -317,6 +317,9 @@ def freeze_md(cases):
             L.append(f"- 0 false VERIFIED of {n_non} non-EC cases: rule-of-three 95% upper bound on the false-VERIFIED "
                      f"rate about 3/{n_non} = {3 / n_non:.2g}, for THIS mutant distribution only; it says nothing "
                      "directly about real source keys.")
+            n_not = sum(c["truth"]["label"] == "not EC" for c in cases)
+            L.append(f"- on the 'not EC' cases alone: 0 false VERIFIED of {n_not}, bound about 3/{n_not} = "
+                     f"{3 / n_not:.2g} (same caveat).")
         else:
             L.append(f"- {fv} false VERIFIED of {n_non} non-EC cases (no rule-of-three bound).")
     return "\n".join(L) + "\n"
