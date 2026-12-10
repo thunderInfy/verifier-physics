@@ -261,3 +261,163 @@ Bad outcomes (false verdicts, crashes, re-check failures):
 
 Undecided (excluded from the counts):
 
+
+## After the fixes (batches A and B together, counted 2026-12-10)
+
+    uv run python benchmark/ec_s4/review_r2/run.py --batch AB --out /tmp/w1052-after.jsonl
+
+The AB run draws its sites from one RNG stream over both variant lists, so its cases are a different sample from
+the A and B runs above (same seeds, operators and variants). Fixes (each with a regression test in
+`tests/test_ec_s4_reader_r2.py`): e0409a6 (re-check: ln_mean extension for formally equal arguments; the 19
+'re-check failed'), e9c4d39 (`//` precedence; 15 needless UNKNOWNs), 82fbe3e (1-tuple `(x,)`; 4 needless). No false
+VERIFIED or false REFUTED was found in either batch, so none needed fixing. Remaining UNKNOWNs on EC cases are
+required by the rules, except the 3 short-circuit returns (C6 surface; listed, not fixed).
+
+- total cases: 3567 (ground truth: EC 762, error 79, not EC 2724, undecided 2)
+- false VERIFIED: 0
+- false REFUTED: 0
+- REFUTED/VERIFIED without a re-checked certificate (reported as UNKNOWN 're-check failed'): 0
+- crashes: 0
+- UNKNOWN on an EC case: 78; UNKNOWN on a not-EC / Julia-error case: 853; correct VERIFIED / REFUTED: 2634; undecided: 2
+
+| group | cases | ok | false V | false R | re-check failed | UNKNOWN (EC) | UNKNOWN (not EC) | undecided |
+|---|---|---|---|---|---|---|---|---|
+| equiv | 299 | 299 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mutant | 639 | 499 | 0 | 0 | 0 | 22 | 118 | 0 |
+| mutant2 | 275 | 191 | 0 | 0 | 0 | 1 | 83 | 0 |
+| seed | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
+| surface | 617 | 514 | 0 | 0 | 0 | 55 | 48 | 0 |
+| surface_mutant | 1726 | 1120 | 0 | 0 | 0 | 0 | 604 | 2 |
+
+| seed | cases | ok | false V | false R | re-check failed | UNKNOWN (EC) | UNKNOWN (not EC) | undecided |
+|---|---|---|---|---|---|---|---|---|
+| burgers_n | 163 | 117 | 0 | 0 | 0 | 7 | 39 | 0 |
+| burgers_o | 165 | 115 | 0 | 0 | 0 | 5 | 43 | 2 |
+| chandrashekar1d_o | 352 | 257 | 0 | 0 | 0 | 7 | 88 | 0 |
+| chandrashekar2d_n | 416 | 314 | 0 | 0 | 0 | 10 | 92 | 0 |
+| chandrashekar2d_o | 424 | 316 | 0 | 0 | 0 | 9 | 99 | 0 |
+| ranocha1d_o | 335 | 239 | 0 | 0 | 0 | 7 | 89 | 0 |
+| ranocha2d_n | 396 | 294 | 0 | 0 | 0 | 5 | 97 | 0 |
+| ranocha2d_o | 413 | 285 | 0 | 0 | 0 | 5 | 123 | 0 |
+| swe1d_o | 239 | 178 | 0 | 0 | 0 | 8 | 53 | 0 |
+| swe2d_n | 327 | 259 | 0 | 0 | 0 | 8 | 60 | 0 |
+| swe2d_o | 337 | 260 | 0 | 0 | 0 | 7 | 70 | 0 |
+
+Per operator (mutants, two-edit mutants and equivalences; a two-edit mutant counts under both of its operators): ground truth / reader verdict.
+
+| operator | cases | truth / verdict |
+|---|---|---|
+| commute | 43 | EC / VERIFIED: 43 |
+| const_change | 75 | not EC / REFUTED: 57, not EC / UNKNOWN: 18 |
+| drop_term | 110 | EC / VERIFIED: 1, not EC / REFUTED: 97, not EC / UNKNOWN: 12 |
+| dup_term | 93 | EC / VERIFIED: 1, not EC / REFUTED: 76, not EC / UNKNOWN: 16 |
+| gamma_change | 44 | not EC / REFUTED: 26, not EC / UNKNOWN: 18 |
+| half_forms | 33 | EC / VERIFIED: 33 |
+| lnmean_inv | 31 | not EC / REFUTED: 24, not EC / UNKNOWN: 7 |
+| mean_arg_swap | 35 | EC / VERIFIED: 35 |
+| mean_replace | 138 | EC / VERIFIED: 2, not EC / REFUTED: 89, not EC / UNKNOWN: 47 |
+| muladd_fma | 34 | EC / VERIFIED: 34 |
+| reassociate | 11 | EC / VERIFIED: 11 |
+| sign_flip | 154 | EC / UNKNOWN: 1, EC / VERIFIED: 10, not EC / REFUTED: 130, not EC / UNKNOWN: 13 |
+| split_division | 3 | EC / VERIFIED: 3 |
+| sqrt_of_square | 156 | EC / UNKNOWN: 23, EC / VERIFIED: 18, not EC / REFUTED: 15, not EC / UNKNOWN: 100 |
+| sqrt_sq_positive | 36 | EC / VERIFIED: 36 |
+| style_bare_tuple | 9 | EC / VERIFIED: 9 |
+| style_cons2prim_fn | 9 | EC / VERIFIED: 9 |
+| style_destructure | 11 | EC / VERIFIED: 11 |
+| style_helper_avg | 11 | EC / VERIFIED: 11 |
+| style_if_assign | 3 | EC / VERIFIED: 3 |
+| style_ifelse | 3 | EC / VERIFIED: 3 |
+| style_intdiv | 11 | EC / VERIFIED: 11 |
+| style_let | 11 | EC / VERIFIED: 11 |
+| style_over2 | 11 | EC / VERIFIED: 11 |
+| style_rational | 11 | EC / VERIFIED: 11 |
+| style_ternary | 3 | EC / VERIFIED: 3 |
+| style_tuple | 11 | EC / VERIFIED: 11 |
+| swap_lr | 136 | EC / VERIFIED: 1, not EC / REFUTED: 125, not EC / UNKNOWN: 10 |
+| swap_n12 | 24 | not EC / REFUTED: 22, not EC / UNKNOWN: 2 |
+| swap_v12 | 82 | not EC / REFUTED: 78, not EC / UNKNOWN: 4 |
+| vanishing_term | 114 | EC / VERIFIED: 1, not EC / REFUTED: 79, not EC / UNKNOWN: 34 |
+| wrong_component | 32 | not EC / REFUTED: 29, not EC / UNKNOWN: 3 |
+
+Surface variants (on seeds and on not-EC mutants): accepted = read to a VERIFIED / REFUTED or a no-witness UNKNOWN; refused = a refusal reason.
+
+| variant | kind | accepted | refused (reason: count) |
+|---|---|---|---|
+| abcd_pres | preserving | 57 | denominator sign: 1, sqrt of non-monomial: 6 |
+| abcd_trap | trap | 40 | denominator sign: 1, ln of non-monomial: 1, sqrt of non-monomial: 3 |
+| abs2 | preserving | 0 | external call: 35 |
+| avg_juxt | preserving | 45 | denominator sign: 1, sqrt of non-monomial: 4 |
+| bare_tuple_return | preserving | 38 | denominator sign: 2, sqrt of non-monomial: 2 |
+| begin_block | preserving | 57 | sqrt of non-monomial: 9 |
+| blockcomment_pres | preserving | 37 | denominator sign: 1, ln of non-monomial: 3, sqrt of non-monomial: 2 |
+| blockcomment_trap | trap | 40 | denominator sign: 1, ln of non-monomial: 1, sqrt of non-monomial: 8 |
+| broadcast_dot | preserving | 0 | unparsed: 57 |
+| comment_pres | preserving | 32 | denominator sign: 1, ln of non-monomial: 1, sqrt of non-monomial: 4 |
+| comment_trap | trap | 48 | denominator sign: 1, ln of non-monomial: 4, sqrt of non-monomial: 1 |
+| consts_dotlead | preserving | 38 | denominator sign: 1, sqrt of non-monomial: 7 |
+| consts_f32 | preserving | 36 | denominator sign: 8, ln of non-monomial: 1, sqrt of non-monomial: 4 |
+| consts_sci | preserving | 51 | denominator sign: 1, ln of non-monomial: 2, sqrt of non-monomial: 10 |
+| consts_trailing0 | preserving | 50 | denominator sign: 4, sqrt of non-monomial: 8 |
+| dead_return | preserving | 11 | sqrt of non-monomial: 2 |
+| dead_vector_trap | trap | 36 | denominator sign: 1, sqrt of non-monomial: 3 |
+| dispatch_arity_pres | preserving | 39 | denominator sign: 5, sqrt of non-monomial: 5 |
+| dispatch_float_trap | trap | 27 | denominator sign: 3, ln of non-monomial: 4, sqrt of non-monomial: 4 |
+| dispatch_real_trap | trap | 32 | denominator sign: 5, ln of non-monomial: 4, sqrt of non-monomial: 2 |
+| dispatch_type_pres | preserving | 36 | denominator sign: 2, sqrt of non-monomial: 2 |
+| early_return_trap | trap | 13 | sqrt of non-monomial: 1 |
+| float32_literal_trap | trap | 39 | denominator sign: 5, ln of non-monomial: 1, sqrt of non-monomial: 2 |
+| if_default_override | preserving | 9 | denominator sign: 2, sqrt of non-monomial: 1 |
+| if_noelse | preserving | 12 | denominator sign: 2, sqrt of non-monomial: 2 |
+| ifelse | preserving | 15 | sqrt of non-monomial: 1 |
+| ilog_as_recip | preserving | 15 |  |
+| implicit_return | preserving | 31 | denominator sign: 1, ln of non-monomial: 1, sqrt of non-monomial: 3 |
+| intdiv_coef | preserving | 39 | denominator sign: 3, ln of non-monomial: 2, sqrt of non-monomial: 5 |
+| intdiv_juxt_trap | trap | 49 | ln of non-monomial: 2, sqrt of non-monomial: 6 |
+| inv | preserving | 36 | denominator sign: 3, sqrt of non-monomial: 6 |
+| juxt_pair | preserving | 55 | ln of non-monomial: 1, sqrt of non-monomial: 6 |
+| juxt_recip_trap | trap | 45 | denominator sign: 4, sqrt of non-monomial: 4 |
+| juxt_sq_over | preserving | 44 | denominator sign: 1, sqrt of non-monomial: 5 |
+| ldiv | preserving | 0 | unparsed: 48 |
+| ldiv_trap | trap | 0 | unparsed: 50 |
+| local_helper_pres | preserving | 0 | external call: 44 |
+| local_helper_trap | trap | 0 | external call: 46 |
+| local_value_call | trap | 0 | unparsed: 28 |
+| negneg_pow | preserving | 40 | ln of non-monomial: 1, sqrt of non-monomial: 3 |
+| negpow_trap | trap | 39 | sqrt of non-monomial: 5 |
+| opassign | preserving | 50 | denominator sign: 3, ln of non-monomial: 1, sqrt of non-monomial: 4 |
+| pow_as_mul | preserving | 43 | sqrt of non-monomial: 7 |
+| pow_m1 | preserving | 13 | denominator sign: 1, ln of non-monomial: 1 |
+| rat_coef | preserving | 44 | denominator sign: 4, ln of non-monomial: 2, sqrt of non-monomial: 2 |
+| rat_slash | preserving | 39 | denominator sign: 2, ln of non-monomial: 1, sqrt of non-monomial: 3 |
+| scope_leak_error | trap | 0 | external call: 51 |
+| semicolon_trap | trap | 42 | denominator sign: 3, ln of non-monomial: 1, sqrt of non-monomial: 6 |
+| shadow_before_def | preserving | 32 | denominator sign: 1, sqrt of non-monomial: 3 |
+| shadow_between_uses_trap | trap | 7 | sqrt of non-monomial: 2 |
+| shortcircuit_return | preserving | 0 | unparsed: 15 |
+| split_continued | preserving | 43 | denominator sign: 1, ln of non-monomial: 1, sqrt of non-monomial: 3 |
+| split_statement_trap | trap | 46 | denominator sign: 3, ln of non-monomial: 2, sqrt of non-monomial: 6 |
+| ternary | preserving | 10 | denominator sign: 1, sqrt of non-monomial: 1 |
+| ternary_ne | preserving | 9 | ln of non-monomial: 1 |
+| ternary_trap | trap | 20 | ln of non-monomial: 2 |
+| tuple_return | preserving | 42 | ln of non-monomial: 1, sqrt of non-monomial: 4 |
+
+UNKNOWN on EC cases, by last operator and reason:
+
+| operator / variant | reason | cases |
+|---|---|---|
+| abs2 | external call: abs2 | 13 |
+| broadcast_dot | unparsed: operator .* | 20 |
+| ldiv | unparsed: operator \ | 10 |
+| local_helper_pres | external call: avg (a definition the reader did not index: case.jl) | 9 |
+| shortcircuit_return | unparsed: and used as a value | 3 |
+| sign_flip | sqrt of non-monomial | 1 |
+| sqrt_of_square | sqrt of non-monomial | 22 |
+
+Bad outcomes (false verdicts, crashes, re-check failures):
+
+
+Undecided (excluded from the counts):
+
+- 01898 burgers_o: ue_ll -> sqrt(ue_ll^2) at ('out', 1, 0)[1, 1, 2, 1]; ue_rr -> ue_ll at ('out', 1, 0)[1, 1, 2, 2]; negpow_trap (max residual None)
+- 01926 burgers_o: negate ue_rr at ('out', 1, 0)[1, 2, 1]; ue_rr -> sqrt(ue_rr^2) at ('out', 1, 0)[1, 1, 2, 2]; negpow_trap (max residual None)

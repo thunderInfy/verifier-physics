@@ -348,6 +348,16 @@ Open items, not fixed:
 - The re-check confirms the arithmetic of the recorded reading, not that the reading is Julia's meaning; a reader
   semantics bug passes it. The adversarial toys are the guard for that.
 
+## Review round 2 (2026-12-10, blind, toys only): mutation testing
+
+A generator of our own (`benchmark/ec_s4/review_r2/`) printed 11 seed fluxes, their mutants, equivalence rewrites
+and Julia surface variants as Julia text, with ground truth computed from its own trees (Tadmor and consistency
+residuals at random states, exact rationals / mpmath). Counts in `review_r2/COUNTS.md`: before any fix, 3326 + 1975
+cases, 0 false VERIFIED, 0 false REFUTED, 0 crashes. Changed (marked *changed in review round 2* above): W6
+(re-check only), L4 (`//` precedence), C2 (1-tuples). Open, not fixed: `orientation == k && return ...` is refused
+(C6 reads if / ternary / ifelse only); a newline inside parentheses is read as whitespace, which we believe is
+Julia's rule but did not confirm (not used in the counts; see `review_r2/SEMANTICS.md`).
+
 ## Not implemented / deviations from N (stated plainly)
 
 - No Julia is run; the parser is a subset (no `[if ... end]` inside brackets, no whitespace-sensitive matrix
