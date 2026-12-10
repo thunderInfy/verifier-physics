@@ -138,10 +138,6 @@ def tokenize(src: str) -> list[Tok]:
                     i += 1
             ws = True
             continue
-        if c == "\\" and i + 1 < n and src[i + 1] == "\n":   # not Julia, but harmless
-            i += 2
-            line += 1
-            continue
         start_line = line
         if c == '"':
             j = skip_string(i, src.startswith('"""', i))
