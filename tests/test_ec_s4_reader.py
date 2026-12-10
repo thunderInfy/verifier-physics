@@ -430,3 +430,12 @@ def test_helper_float_measurement_on_a_toy_series():
         return (x + y) / 2
 
     assert M.helper_float_error(crude, n=300)["max_rel_diff"] > 1e-6
+
+
+@pytest.mark.parametrize("name,system,verdict", [("flux_fjordholm_toy", "swe1d", "VERIFIED"),
+                                                 ("flux_swe_wrong", "swe1d", "REFUTED"),
+                                                 ("flux_central_adv", "advection", "VERIFIED")])
+def test_shallow_water_and_advection_pairs(name, system, verdict):
+    r = run("swe_advection_1d.jl", name, system=system)
+    assert r["verdict"] == verdict, (r["reason"], r["certificate"].get("witness"))
+    assert r["recheck"]["ok"]

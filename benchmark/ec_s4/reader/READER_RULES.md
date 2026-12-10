@@ -208,7 +208,8 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 
 - No Julia is run; the parser is a subset (no `[if ... end]` inside brackets, no whitespace-sensitive matrix
   literals, no `macro` definitions read, no string macros other than raw/r/b/s/L/html/doc/md).
-- Shallow water and advection pairs are implemented and only lightly tested (no toy flux for shallow water).
+- Shallow water (flat bottom) and advection pairs are tested on one EC toy flux each and one wrong shallow-water
+  flux; 2D shallow water only through the same code path (no 2D toy).
 - The float64 helper measurement needs a float implementation supplied by the run (H2).
 - N1 lists gamma itself as a log atom; we reach lam(gamma) only through the G + 1 division (P2), which covers ln of
   any monomial times powers of gamma.
