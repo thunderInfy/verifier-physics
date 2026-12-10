@@ -1,0 +1,5445 @@
+{
+ "old": "benchmark/imex_s1/irk_recheck_main_f0dd9557.py (sha256 2280572a1bdda445d469e8897a12a20daa4187aedee295837703ee4266805d0d)",
+ "new": "physverify/irk_recheck.py",
+ "per_source": {
+  "benchmark/imex_s1/results.json": {
+   "rows": 48,
+   "via_irk_recheck": 48,
+   "agree": 48,
+   "differ": 0
+  },
+  "benchmark/imex_s1/results_run2.json": {
+   "rows": 48,
+   "via_irk_recheck": 48,
+   "agree": 48,
+   "differ": 0
+  },
+  "benchmark/ikraw/out/run_1.json": {
+   "rows": 15,
+   "via_irk_recheck": 8,
+   "agree": 8,
+   "differ": 0
+  }
+ },
+ "no_stability_verdicts": [
+  "benchmark/imex_s2",
+  "benchmark/imex_s3"
+ ],
+ "totals": {
+  "rows": 111,
+  "via_irk_recheck": 104,
+  "agree": 104,
+  "differ": 0
+ },
+ "planted": [
+  {
+   "tableau": {
+    "A": [
+     [
+      "3",
+      "-1/2"
+     ],
+     [
+      "4/3",
+      "2"
+     ]
+    ],
+    "b": [
+     "5",
+     "-4"
+    ]
+   },
+   "claim": "a_stable",
+   "bug": "irk.p_count returns 0",
+   "correct_verdict": "REFUTED (AXIS)",
+   "irk_verdict": "VERIFIED",
+   "old_recheck": "failed (Refused: FIELD_INTERVAL: (-1, 1] holds 0 real roots of m, not 1)",
+   "new_recheck": "failed (root count / samples)",
+   "old_verdict": "UNKNOWN",
+   "new_verdict": "UNKNOWN",
+   "old_caught": true,
+   "new_caught": true
+  },
+  {
+   "tableau": {
+    "A": [
+     [
+      "3",
+      "-1/2"
+     ],
+     [
+      "4/3",
+      "2"
+     ]
+    ],
+    "b": [
+     "5",
+     "-4"
+    ]
+   },
+   "claim": "a_stable",
+   "bug": "irk.p_count returns 0 on Sturm sequences of degree >= 2 (degree 1, used to build the field Q, unchanged)",
+   "correct_verdict": "REFUTED (AXIS)",
+   "irk_verdict": "VERIFIED",
+   "old_recheck": "passed",
+   "new_recheck": "failed (root count / samples)",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "UNKNOWN",
+   "old_caught": false,
+   "new_caught": true
+  }
+ ],
+ "rows": [
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "N1 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "b": [
+     "1/6",
+     "1/3",
+     "1/3",
+     "1/6"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "8b46d6b695911c75d6167b2a7ade918b799b6d19a14c91e90afbfbdd5a31b2ed",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "N1 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "b": [
+     "1/6",
+     "1/3",
+     "1/3",
+     "1/6"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "8b46d6b695911c75d6167b2a7ade918b799b6d19a14c91e90afbfbdd5a31b2ed",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "N2 TR L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "84cf0f39cbf267b92eab8d207c67b0d0909692bf408ce43072764b0b02d228c8",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "N3 IM L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1/2"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "a68006f318a12bff92a1f5a23096ff5bd3e17a8ee96d1ddd9f28cecf62749adf",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "N3 G2 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1/4",
+      [
+       "1/4",
+       "-1/6"
+      ]
+     ],
+     [
+      [
+       "1/4",
+       "1/6"
+      ],
+      "1/4"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": {
+     "m": [
+      "-3",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "17/10",
+      "9/5"
+     ]
+    }
+   },
+   "tableau_sha256": "a8ec30c8d911b7f9f60b900286a1b27d3d8bccde3cd51e1df96607a26b2195a2",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "N3 G3 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/36",
+      [
+       "2/9",
+       "-1/15"
+      ],
+      [
+       "5/36",
+       "-1/30"
+      ]
+     ],
+     [
+      [
+       "5/36",
+       "1/24"
+      ],
+      "2/9",
+      [
+       "5/36",
+       "-1/24"
+      ]
+     ],
+     [
+      [
+       "5/36",
+       "1/30"
+      ],
+      [
+       "2/9",
+       "1/15"
+      ],
+      "5/36"
+     ]
+    ],
+    "b": [
+     "5/18",
+     "4/9",
+     "5/18"
+    ],
+    "field": {
+     "m": [
+      "-15",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "387/100",
+      "97/25"
+     ]
+    }
+   },
+   "tableau_sha256": "e39460ad18eb2c376624925c0f13391c6a8546c17287fce6bcab251b557b50b6",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M1 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "103/600",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "1b6ce50876280f89ef429ff499303dee8b11f5119b185ed9b36e92c5101b0b3c",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M1 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "103/600",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "1b6ce50876280f89ef429ff499303dee8b11f5119b185ed9b36e92c5101b0b3c",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M2 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/12",
+      "-1/12"
+     ],
+     [
+      "19/25",
+      "1/4"
+     ]
+    ],
+    "b": [
+     "3/4",
+     "1/4"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "9c563149e065e82e50a2799a9ae6a396162798d221c78184ab5b4de8706dbf34",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M2 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/12",
+      "-1/12"
+     ],
+     [
+      "19/25",
+      "1/4"
+     ]
+    ],
+    "b": [
+     "3/4",
+     "1/4"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "9c563149e065e82e50a2799a9ae6a396162798d221c78184ab5b4de8706dbf34",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M3 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "151/100",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "a2c4813ad2e98297676c168173daaf473914149664b2705e755372c00cd9c6f1",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M3 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "151/100",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "a2c4813ad2e98297676c168173daaf473914149664b2705e755372c00cd9c6f1",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M4 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "-1/4"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "c6775d0908d48a104380ee51aefafd056118553b28d8a1ae6fb46ff408cad5d2",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M4 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "-1/4"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "c6775d0908d48a104380ee51aefafd056118553b28d8a1ae6fb46ff408cad5d2",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M4b A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "-1/100"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "66c9ac1cbedc6cde0845ee86a247532ff2bdc50031f349203dba6b5d23ff72f9",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M4b L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "-1/100"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "66c9ac1cbedc6cde0845ee86a247532ff2bdc50031f349203dba6b5d23ff72f9",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M5 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "49/100"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "d05bc6c15b3946bcd3cb00f077a5566342e1a05b622118e8d70ae183dfd6be0c",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M5 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "49/100"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "d05bc6c15b3946bcd3cb00f077a5566342e1a05b622118e8d70ae183dfd6be0c",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M6 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "6/25",
+      [
+       "1/4",
+       "-1/6"
+      ]
+     ],
+     [
+      [
+       "1/4",
+       "1/6"
+      ],
+      "1/4"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": {
+     "m": [
+      "-3",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "17/10",
+      "9/5"
+     ]
+    }
+   },
+   "tableau_sha256": "864f587e8950a4785a470804c6829c69409cbc2f5ce0e9fddecbea1b9683724a",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M7 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0",
+      "0"
+     ],
+     [
+      [
+       "51/100",
+       "-1/2",
+       "0"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0"
+     ],
+     [
+      [
+       "-1/4",
+       "4",
+       "-3/2"
+      ],
+      [
+       "5/4",
+       "-5",
+       "3/2"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "-1/4",
+      "4",
+      "-3/2"
+     ],
+     [
+      "5/4",
+      "-5",
+      "3/2"
+     ],
+     [
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "field": {
+     "m": [
+      "-1/6",
+      "3/2",
+      "-3",
+      "1"
+     ],
+     "interval": [
+      "43/100",
+      "11/25"
+     ]
+    }
+   },
+   "tableau_sha256": "c01603c5559fe7d1f7313023f9d87abf3ca9e930dc16cfd24c35f73674f57d1a",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M7 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0",
+      "0"
+     ],
+     [
+      [
+       "51/100",
+       "-1/2",
+       "0"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0"
+     ],
+     [
+      [
+       "-1/4",
+       "4",
+       "-3/2"
+      ],
+      [
+       "5/4",
+       "-5",
+       "3/2"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "-1/4",
+      "4",
+      "-3/2"
+     ],
+     [
+      "5/4",
+      "-5",
+      "3/2"
+     ],
+     [
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "field": {
+     "m": [
+      "-1/6",
+      "3/2",
+      "-3",
+      "1"
+     ],
+     "interval": [
+      "43/100",
+      "11/25"
+     ]
+    }
+   },
+   "tableau_sha256": "c01603c5559fe7d1f7313023f9d87abf3ca9e930dc16cfd24c35f73674f57d1a",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M11 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/12",
+      "-1/12"
+     ],
+     [
+      "864691128455135233/1152921504606846976",
+      "1/4"
+     ]
+    ],
+    "b": [
+     "3/4",
+     "1/4"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "e002b82e65e962969d2225076a086aebb3d621f988f53b3e089fcd45a3a1f6f4",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "M11 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/12",
+      "-1/12"
+     ],
+     [
+      "864691128455135233/1152921504606846976",
+      "1/4"
+     ]
+    ],
+    "b": [
+     "3/4",
+     "1/4"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "e002b82e65e962969d2225076a086aebb3d621f988f53b3e089fcd45a3a1f6f4",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "C1 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "51/100"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "b20724435d2e77e198d51499414a69808314db4422e3975f63c2839d15f43178",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "C1 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "51/100"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "b20724435d2e77e198d51499414a69808314db4422e3975f63c2839d15f43178",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "C2 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "13/50",
+      [
+       "1/4",
+       "-1/6"
+      ]
+     ],
+     [
+      [
+       "1/4",
+       "1/6"
+      ],
+      "1/4"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": {
+     "m": [
+      "-3",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "17/10",
+      "9/5"
+     ]
+    }
+   },
+   "tableau_sha256": "e0cd413dca68e6c65080fe2816f8dda5e5a421456d07b1abef6e6090c45fb759",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "C2 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "13/50",
+      [
+       "1/4",
+       "-1/6"
+      ]
+     ],
+     [
+      [
+       "1/4",
+       "1/6"
+      ],
+      "1/4"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": {
+     "m": [
+      "-3",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "17/10",
+      "9/5"
+     ]
+    }
+   },
+   "tableau_sha256": "e0cd413dca68e6c65080fe2816f8dda5e5a421456d07b1abef6e6090c45fb759",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "C3 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "1",
+      "-1/2"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "a975c9ecc55753b90a18ad71ffde48ac4becf67393ab94a19f2662b558214e93",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "C4 A-stable (+ cancelled gcd 1 + z/100)",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "-1/100",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "e426dd17f806ac217c319cbb8fe4fb5af1be2d473458ede69654af58c48d341b",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "C4 L-stable (+ cancelled gcd 1 + z/100)",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "-1/100",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "e426dd17f806ac217c319cbb8fe4fb5af1be2d473458ede69654af58c48d341b",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "BE A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "869038a29b7094ccf0f4d6915e686895e57ac9e847bfa205c5d219fec7f24f20",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "BE L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "869038a29b7094ccf0f4d6915e686895e57ac9e847bfa205c5d219fec7f24f20",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "IM A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1/2"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "a68006f318a12bff92a1f5a23096ff5bd3e17a8ee96d1ddd9f28cecf62749adf",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "TR A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "84cf0f39cbf267b92eab8d207c67b0d0909692bf408ce43072764b0b02d228c8",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "G2 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1/4",
+      [
+       "1/4",
+       "-1/6"
+      ]
+     ],
+     [
+      [
+       "1/4",
+       "1/6"
+      ],
+      "1/4"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": {
+     "m": [
+      "-3",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "17/10",
+      "9/5"
+     ]
+    }
+   },
+   "tableau_sha256": "a8ec30c8d911b7f9f60b900286a1b27d3d8bccde3cd51e1df96607a26b2195a2",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "R2 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/12",
+      "-1/12"
+     ],
+     [
+      "3/4",
+      "1/4"
+     ]
+    ],
+    "b": [
+     "3/4",
+     "1/4"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "de9598fb931061eb80a9176d57b0ebe8e768b7f74032a33e7ef84be5bc901912",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "R2 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/12",
+      "-1/12"
+     ],
+     [
+      "3/4",
+      "1/4"
+     ]
+    ],
+    "b": [
+     "3/4",
+     "1/4"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "de9598fb931061eb80a9176d57b0ebe8e768b7f74032a33e7ef84be5bc901912",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "SD2 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "0",
+       "1"
+      ],
+      "0"
+     ],
+     [
+      [
+       "1",
+       "-1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "1",
+      "-1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "field": {
+     "m": [
+      "1/2",
+      "-2",
+      "1"
+     ],
+     "interval": [
+      "29/100",
+      "3/10"
+     ]
+    }
+   },
+   "tableau_sha256": "342cc85e486e78a08abd059ea0050067648acc235782fde731d80522137c5016",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "SD2 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "0",
+       "1"
+      ],
+      "0"
+     ],
+     [
+      [
+       "1",
+       "-1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "1",
+      "-1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "field": {
+     "m": [
+      "1/2",
+      "-2",
+      "1"
+     ],
+     "interval": [
+      "29/100",
+      "3/10"
+     ]
+    }
+   },
+   "tableau_sha256": "342cc85e486e78a08abd059ea0050067648acc235782fde731d80522137c5016",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "SD3 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0",
+      "0"
+     ],
+     [
+      [
+       "1/2",
+       "-1/2",
+       "0"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0"
+     ],
+     [
+      [
+       "-1/4",
+       "4",
+       "-3/2"
+      ],
+      [
+       "5/4",
+       "-5",
+       "3/2"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "-1/4",
+      "4",
+      "-3/2"
+     ],
+     [
+      "5/4",
+      "-5",
+      "3/2"
+     ],
+     [
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "field": {
+     "m": [
+      "-1/6",
+      "3/2",
+      "-3",
+      "1"
+     ],
+     "interval": [
+      "43/100",
+      "11/25"
+     ]
+    }
+   },
+   "tableau_sha256": "19d1c6e03b710f18e7324b845793fa8856b271a8c4c32d77f05726b7f4a4fb32",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "SD3 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0",
+      "0"
+     ],
+     [
+      [
+       "1/2",
+       "-1/2",
+       "0"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0"
+     ],
+     [
+      [
+       "-1/4",
+       "4",
+       "-3/2"
+      ],
+      [
+       "5/4",
+       "-5",
+       "3/2"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "-1/4",
+      "4",
+      "-3/2"
+     ],
+     [
+      "5/4",
+      "-5",
+      "3/2"
+     ],
+     [
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "field": {
+     "m": [
+      "-1/6",
+      "3/2",
+      "-3",
+      "1"
+     ],
+     "interval": [
+      "43/100",
+      "11/25"
+     ]
+    }
+   },
+   "tableau_sha256": "19d1c6e03b710f18e7324b845793fa8856b271a8c4c32d77f05726b7f4a4fb32",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "G3 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/36",
+      [
+       "2/9",
+       "-1/15"
+      ],
+      [
+       "5/36",
+       "-1/30"
+      ]
+     ],
+     [
+      [
+       "5/36",
+       "1/24"
+      ],
+      "2/9",
+      [
+       "5/36",
+       "-1/24"
+      ]
+     ],
+     [
+      [
+       "5/36",
+       "1/30"
+      ],
+      [
+       "2/9",
+       "1/15"
+      ],
+      "5/36"
+     ]
+    ],
+    "b": [
+     "5/18",
+     "4/9",
+     "5/18"
+    ],
+    "field": {
+     "m": [
+      "-15",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "387/100",
+      "97/25"
+     ]
+    }
+   },
+   "tableau_sha256": "e39460ad18eb2c376624925c0f13391c6a8546c17287fce6bcab251b557b50b6",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "R3 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "11/45",
+       "-7/360"
+      ],
+      [
+       "37/225",
+       "-169/1800"
+      ],
+      [
+       "-2/225",
+       "1/75"
+      ]
+     ],
+     [
+      [
+       "37/225",
+       "169/1800"
+      ],
+      [
+       "11/45",
+       "7/360"
+      ],
+      [
+       "-2/225",
+       "-1/75"
+      ]
+     ],
+     [
+      [
+       "4/9",
+       "-1/36"
+      ],
+      [
+       "4/9",
+       "1/36"
+      ],
+      "1/9"
+     ]
+    ],
+    "b": [
+     [
+      "4/9",
+      "-1/36"
+     ],
+     [
+      "4/9",
+      "1/36"
+     ],
+     "1/9"
+    ],
+    "field": {
+     "m": [
+      "-6",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "61/25",
+      "49/20"
+     ]
+    }
+   },
+   "tableau_sha256": "cd8f4965a4e8324951c6a8d855c922153730cddc49e470dd693d8eab4aa633ee",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "R3 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "11/45",
+       "-7/360"
+      ],
+      [
+       "37/225",
+       "-169/1800"
+      ],
+      [
+       "-2/225",
+       "1/75"
+      ]
+     ],
+     [
+      [
+       "37/225",
+       "169/1800"
+      ],
+      [
+       "11/45",
+       "7/360"
+      ],
+      [
+       "-2/225",
+       "-1/75"
+      ]
+     ],
+     [
+      [
+       "4/9",
+       "-1/36"
+      ],
+      [
+       "4/9",
+       "1/36"
+      ],
+      "1/9"
+     ]
+    ],
+    "b": [
+     [
+      "4/9",
+      "-1/36"
+     ],
+     [
+      "4/9",
+      "1/36"
+     ],
+     "1/9"
+    ],
+    "field": {
+     "m": [
+      "-6",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "61/25",
+      "49/20"
+     ]
+    }
+   },
+   "tableau_sha256": "cd8f4965a4e8324951c6a8d855c922153730cddc49e470dd693d8eab4aa633ee",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "ARS222 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      [
+       "0",
+       "1"
+      ],
+      "0"
+     ],
+     [
+      "0",
+      [
+       "1",
+       "-1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "b": [
+     "0",
+     [
+      "1",
+      "-1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "field": {
+     "m": [
+      "1/2",
+      "-2",
+      "1"
+     ],
+     "interval": [
+      "29/100",
+      "3/10"
+     ]
+    }
+   },
+   "tableau_sha256": "e3f0489055652608f92b6b5fd6c97e900d24d207cf75cd653d7adc5632675d2a",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "ARS222 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      [
+       "0",
+       "1"
+      ],
+      "0"
+     ],
+     [
+      "0",
+      [
+       "1",
+       "-1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "b": [
+     "0",
+     [
+      "1",
+      "-1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "field": {
+     "m": [
+      "1/2",
+      "-2",
+      "1"
+     ],
+     "interval": [
+      "29/100",
+      "3/10"
+     ]
+    }
+   },
+   "tableau_sha256": "e3f0489055652608f92b6b5fd6c97e900d24d207cf75cd653d7adc5632675d2a",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "ARS443 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "b4edd34eda52497f58f2a9b5deddc9be83e9516911e79b5da402fcca96a6b823",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results.json",
+   "row": "ARS443 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "b4edd34eda52497f58f2a9b5deddc9be83e9516911e79b5da402fcca96a6b823",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "N1 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "b": [
+     "1/6",
+     "1/3",
+     "1/3",
+     "1/6"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "8b46d6b695911c75d6167b2a7ade918b799b6d19a14c91e90afbfbdd5a31b2ed",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "N1 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "b": [
+     "1/6",
+     "1/3",
+     "1/3",
+     "1/6"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "8b46d6b695911c75d6167b2a7ade918b799b6d19a14c91e90afbfbdd5a31b2ed",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "N2 TR L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "84cf0f39cbf267b92eab8d207c67b0d0909692bf408ce43072764b0b02d228c8",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "N3 IM L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1/2"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "a68006f318a12bff92a1f5a23096ff5bd3e17a8ee96d1ddd9f28cecf62749adf",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "N3 G2 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1/4",
+      [
+       "1/4",
+       "-1/6"
+      ]
+     ],
+     [
+      [
+       "1/4",
+       "1/6"
+      ],
+      "1/4"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": {
+     "m": [
+      "-3",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "17/10",
+      "9/5"
+     ]
+    }
+   },
+   "tableau_sha256": "a8ec30c8d911b7f9f60b900286a1b27d3d8bccde3cd51e1df96607a26b2195a2",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "N3 G3 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/36",
+      [
+       "2/9",
+       "-1/15"
+      ],
+      [
+       "5/36",
+       "-1/30"
+      ]
+     ],
+     [
+      [
+       "5/36",
+       "1/24"
+      ],
+      "2/9",
+      [
+       "5/36",
+       "-1/24"
+      ]
+     ],
+     [
+      [
+       "5/36",
+       "1/30"
+      ],
+      [
+       "2/9",
+       "1/15"
+      ],
+      "5/36"
+     ]
+    ],
+    "b": [
+     "5/18",
+     "4/9",
+     "5/18"
+    ],
+    "field": {
+     "m": [
+      "-15",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "387/100",
+      "97/25"
+     ]
+    }
+   },
+   "tableau_sha256": "e39460ad18eb2c376624925c0f13391c6a8546c17287fce6bcab251b557b50b6",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M1 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "103/600",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "1b6ce50876280f89ef429ff499303dee8b11f5119b185ed9b36e92c5101b0b3c",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M1 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "103/600",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "1b6ce50876280f89ef429ff499303dee8b11f5119b185ed9b36e92c5101b0b3c",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M2 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/12",
+      "-1/12"
+     ],
+     [
+      "19/25",
+      "1/4"
+     ]
+    ],
+    "b": [
+     "3/4",
+     "1/4"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "9c563149e065e82e50a2799a9ae6a396162798d221c78184ab5b4de8706dbf34",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M2 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/12",
+      "-1/12"
+     ],
+     [
+      "19/25",
+      "1/4"
+     ]
+    ],
+    "b": [
+     "3/4",
+     "1/4"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "9c563149e065e82e50a2799a9ae6a396162798d221c78184ab5b4de8706dbf34",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M3 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "151/100",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "a2c4813ad2e98297676c168173daaf473914149664b2705e755372c00cd9c6f1",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M3 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "151/100",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "a2c4813ad2e98297676c168173daaf473914149664b2705e755372c00cd9c6f1",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M4 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "-1/4"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "c6775d0908d48a104380ee51aefafd056118553b28d8a1ae6fb46ff408cad5d2",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M4 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "-1/4"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "c6775d0908d48a104380ee51aefafd056118553b28d8a1ae6fb46ff408cad5d2",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M4b A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "-1/100"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "66c9ac1cbedc6cde0845ee86a247532ff2bdc50031f349203dba6b5d23ff72f9",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M4b L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "-1/100"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "66c9ac1cbedc6cde0845ee86a247532ff2bdc50031f349203dba6b5d23ff72f9",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M5 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "49/100"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "d05bc6c15b3946bcd3cb00f077a5566342e1a05b622118e8d70ae183dfd6be0c",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M5 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "49/100"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "d05bc6c15b3946bcd3cb00f077a5566342e1a05b622118e8d70ae183dfd6be0c",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M6 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "6/25",
+      [
+       "1/4",
+       "-1/6"
+      ]
+     ],
+     [
+      [
+       "1/4",
+       "1/6"
+      ],
+      "1/4"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": {
+     "m": [
+      "-3",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "17/10",
+      "9/5"
+     ]
+    }
+   },
+   "tableau_sha256": "864f587e8950a4785a470804c6829c69409cbc2f5ce0e9fddecbea1b9683724a",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M7 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0",
+      "0"
+     ],
+     [
+      [
+       "51/100",
+       "-1/2",
+       "0"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0"
+     ],
+     [
+      [
+       "-1/4",
+       "4",
+       "-3/2"
+      ],
+      [
+       "5/4",
+       "-5",
+       "3/2"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "-1/4",
+      "4",
+      "-3/2"
+     ],
+     [
+      "5/4",
+      "-5",
+      "3/2"
+     ],
+     [
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "field": {
+     "m": [
+      "-1/6",
+      "3/2",
+      "-3",
+      "1"
+     ],
+     "interval": [
+      "43/100",
+      "11/25"
+     ]
+    }
+   },
+   "tableau_sha256": "c01603c5559fe7d1f7313023f9d87abf3ca9e930dc16cfd24c35f73674f57d1a",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M7 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0",
+      "0"
+     ],
+     [
+      [
+       "51/100",
+       "-1/2",
+       "0"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0"
+     ],
+     [
+      [
+       "-1/4",
+       "4",
+       "-3/2"
+      ],
+      [
+       "5/4",
+       "-5",
+       "3/2"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "-1/4",
+      "4",
+      "-3/2"
+     ],
+     [
+      "5/4",
+      "-5",
+      "3/2"
+     ],
+     [
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "field": {
+     "m": [
+      "-1/6",
+      "3/2",
+      "-3",
+      "1"
+     ],
+     "interval": [
+      "43/100",
+      "11/25"
+     ]
+    }
+   },
+   "tableau_sha256": "c01603c5559fe7d1f7313023f9d87abf3ca9e930dc16cfd24c35f73674f57d1a",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M11 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/12",
+      "-1/12"
+     ],
+     [
+      "864691128455135233/1152921504606846976",
+      "1/4"
+     ]
+    ],
+    "b": [
+     "3/4",
+     "1/4"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "e002b82e65e962969d2225076a086aebb3d621f988f53b3e089fcd45a3a1f6f4",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "M11 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/12",
+      "-1/12"
+     ],
+     [
+      "864691128455135233/1152921504606846976",
+      "1/4"
+     ]
+    ],
+    "b": [
+     "3/4",
+     "1/4"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "e002b82e65e962969d2225076a086aebb3d621f988f53b3e089fcd45a3a1f6f4",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "C1 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "51/100"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "b20724435d2e77e198d51499414a69808314db4422e3975f63c2839d15f43178",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "C1 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "51/100"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "b20724435d2e77e198d51499414a69808314db4422e3975f63c2839d15f43178",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "C2 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "13/50",
+      [
+       "1/4",
+       "-1/6"
+      ]
+     ],
+     [
+      [
+       "1/4",
+       "1/6"
+      ],
+      "1/4"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": {
+     "m": [
+      "-3",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "17/10",
+      "9/5"
+     ]
+    }
+   },
+   "tableau_sha256": "e0cd413dca68e6c65080fe2816f8dda5e5a421456d07b1abef6e6090c45fb759",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "C2 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "13/50",
+      [
+       "1/4",
+       "-1/6"
+      ]
+     ],
+     [
+      [
+       "1/4",
+       "1/6"
+      ],
+      "1/4"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": {
+     "m": [
+      "-3",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "17/10",
+      "9/5"
+     ]
+    }
+   },
+   "tableau_sha256": "e0cd413dca68e6c65080fe2816f8dda5e5a421456d07b1abef6e6090c45fb759",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "C3 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1/2",
+      "-1/2"
+     ],
+     [
+      "1",
+      "-1/2"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "a975c9ecc55753b90a18ad71ffde48ac4becf67393ab94a19f2662b558214e93",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "REFUTED",
+   "new_verdict": "REFUTED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "C4 A-stable (+ cancelled gcd 1 + z/100)",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "-1/100",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "e426dd17f806ac217c319cbb8fe4fb5af1be2d473458ede69654af58c48d341b",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "C4 L-stable (+ cancelled gcd 1 + z/100)",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "-1/100",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "e426dd17f806ac217c319cbb8fe4fb5af1be2d473458ede69654af58c48d341b",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "BE A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "869038a29b7094ccf0f4d6915e686895e57ac9e847bfa205c5d219fec7f24f20",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "BE L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "869038a29b7094ccf0f4d6915e686895e57ac9e847bfa205c5d219fec7f24f20",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "IM A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1/2"
+     ]
+    ],
+    "b": [
+     "1"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "a68006f318a12bff92a1f5a23096ff5bd3e17a8ee96d1ddd9f28cecf62749adf",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "TR A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "84cf0f39cbf267b92eab8d207c67b0d0909692bf408ce43072764b0b02d228c8",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "G2 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "1/4",
+      [
+       "1/4",
+       "-1/6"
+      ]
+     ],
+     [
+      [
+       "1/4",
+       "1/6"
+      ],
+      "1/4"
+     ]
+    ],
+    "b": [
+     "1/2",
+     "1/2"
+    ],
+    "field": {
+     "m": [
+      "-3",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "17/10",
+      "9/5"
+     ]
+    }
+   },
+   "tableau_sha256": "a8ec30c8d911b7f9f60b900286a1b27d3d8bccde3cd51e1df96607a26b2195a2",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "R2 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/12",
+      "-1/12"
+     ],
+     [
+      "3/4",
+      "1/4"
+     ]
+    ],
+    "b": [
+     "3/4",
+     "1/4"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "de9598fb931061eb80a9176d57b0ebe8e768b7f74032a33e7ef84be5bc901912",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "R2 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/12",
+      "-1/12"
+     ],
+     [
+      "3/4",
+      "1/4"
+     ]
+    ],
+    "b": [
+     "3/4",
+     "1/4"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "de9598fb931061eb80a9176d57b0ebe8e768b7f74032a33e7ef84be5bc901912",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "SD2 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "0",
+       "1"
+      ],
+      "0"
+     ],
+     [
+      [
+       "1",
+       "-1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "1",
+      "-1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "field": {
+     "m": [
+      "1/2",
+      "-2",
+      "1"
+     ],
+     "interval": [
+      "29/100",
+      "3/10"
+     ]
+    }
+   },
+   "tableau_sha256": "342cc85e486e78a08abd059ea0050067648acc235782fde731d80522137c5016",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "SD2 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "0",
+       "1"
+      ],
+      "0"
+     ],
+     [
+      [
+       "1",
+       "-1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "1",
+      "-1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "field": {
+     "m": [
+      "1/2",
+      "-2",
+      "1"
+     ],
+     "interval": [
+      "29/100",
+      "3/10"
+     ]
+    }
+   },
+   "tableau_sha256": "342cc85e486e78a08abd059ea0050067648acc235782fde731d80522137c5016",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "SD3 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0",
+      "0"
+     ],
+     [
+      [
+       "1/2",
+       "-1/2",
+       "0"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0"
+     ],
+     [
+      [
+       "-1/4",
+       "4",
+       "-3/2"
+      ],
+      [
+       "5/4",
+       "-5",
+       "3/2"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "-1/4",
+      "4",
+      "-3/2"
+     ],
+     [
+      "5/4",
+      "-5",
+      "3/2"
+     ],
+     [
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "field": {
+     "m": [
+      "-1/6",
+      "3/2",
+      "-3",
+      "1"
+     ],
+     "interval": [
+      "43/100",
+      "11/25"
+     ]
+    }
+   },
+   "tableau_sha256": "19d1c6e03b710f18e7324b845793fa8856b271a8c4c32d77f05726b7f4a4fb32",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "SD3 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0",
+      "0"
+     ],
+     [
+      [
+       "1/2",
+       "-1/2",
+       "0"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      "0"
+     ],
+     [
+      [
+       "-1/4",
+       "4",
+       "-3/2"
+      ],
+      [
+       "5/4",
+       "-5",
+       "3/2"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "-1/4",
+      "4",
+      "-3/2"
+     ],
+     [
+      "5/4",
+      "-5",
+      "3/2"
+     ],
+     [
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "field": {
+     "m": [
+      "-1/6",
+      "3/2",
+      "-3",
+      "1"
+     ],
+     "interval": [
+      "43/100",
+      "11/25"
+     ]
+    }
+   },
+   "tableau_sha256": "19d1c6e03b710f18e7324b845793fa8856b271a8c4c32d77f05726b7f4a4fb32",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "G3 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "5/36",
+      [
+       "2/9",
+       "-1/15"
+      ],
+      [
+       "5/36",
+       "-1/30"
+      ]
+     ],
+     [
+      [
+       "5/36",
+       "1/24"
+      ],
+      "2/9",
+      [
+       "5/36",
+       "-1/24"
+      ]
+     ],
+     [
+      [
+       "5/36",
+       "1/30"
+      ],
+      [
+       "2/9",
+       "1/15"
+      ],
+      "5/36"
+     ]
+    ],
+    "b": [
+     "5/18",
+     "4/9",
+     "5/18"
+    ],
+    "field": {
+     "m": [
+      "-15",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "387/100",
+      "97/25"
+     ]
+    }
+   },
+   "tableau_sha256": "e39460ad18eb2c376624925c0f13391c6a8546c17287fce6bcab251b557b50b6",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "R3 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "11/45",
+       "-7/360"
+      ],
+      [
+       "37/225",
+       "-169/1800"
+      ],
+      [
+       "-2/225",
+       "1/75"
+      ]
+     ],
+     [
+      [
+       "37/225",
+       "169/1800"
+      ],
+      [
+       "11/45",
+       "7/360"
+      ],
+      [
+       "-2/225",
+       "-1/75"
+      ]
+     ],
+     [
+      [
+       "4/9",
+       "-1/36"
+      ],
+      [
+       "4/9",
+       "1/36"
+      ],
+      "1/9"
+     ]
+    ],
+    "b": [
+     [
+      "4/9",
+      "-1/36"
+     ],
+     [
+      "4/9",
+      "1/36"
+     ],
+     "1/9"
+    ],
+    "field": {
+     "m": [
+      "-6",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "61/25",
+      "49/20"
+     ]
+    }
+   },
+   "tableau_sha256": "cd8f4965a4e8324951c6a8d855c922153730cddc49e470dd693d8eab4aa633ee",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "R3 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "11/45",
+       "-7/360"
+      ],
+      [
+       "37/225",
+       "-169/1800"
+      ],
+      [
+       "-2/225",
+       "1/75"
+      ]
+     ],
+     [
+      [
+       "37/225",
+       "169/1800"
+      ],
+      [
+       "11/45",
+       "7/360"
+      ],
+      [
+       "-2/225",
+       "-1/75"
+      ]
+     ],
+     [
+      [
+       "4/9",
+       "-1/36"
+      ],
+      [
+       "4/9",
+       "1/36"
+      ],
+      "1/9"
+     ]
+    ],
+    "b": [
+     [
+      "4/9",
+      "-1/36"
+     ],
+     [
+      "4/9",
+      "1/36"
+     ],
+     "1/9"
+    ],
+    "field": {
+     "m": [
+      "-6",
+      "0",
+      "1"
+     ],
+     "interval": [
+      "61/25",
+      "49/20"
+     ]
+    }
+   },
+   "tableau_sha256": "cd8f4965a4e8324951c6a8d855c922153730cddc49e470dd693d8eab4aa633ee",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "ARS222 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      [
+       "0",
+       "1"
+      ],
+      "0"
+     ],
+     [
+      "0",
+      [
+       "1",
+       "-1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "b": [
+     "0",
+     [
+      "1",
+      "-1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "field": {
+     "m": [
+      "1/2",
+      "-2",
+      "1"
+     ],
+     "interval": [
+      "29/100",
+      "3/10"
+     ]
+    }
+   },
+   "tableau_sha256": "e3f0489055652608f92b6b5fd6c97e900d24d207cf75cd653d7adc5632675d2a",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "ARS222 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      [
+       "0",
+       "1"
+      ],
+      "0"
+     ],
+     [
+      "0",
+      [
+       "1",
+       "-1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "b": [
+     "0",
+     [
+      "1",
+      "-1"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "field": {
+     "m": [
+      "1/2",
+      "-2",
+      "1"
+     ],
+     "interval": [
+      "29/100",
+      "3/10"
+     ]
+    }
+   },
+   "tableau_sha256": "e3f0489055652608f92b6b5fd6c97e900d24d207cf75cd653d7adc5632675d2a",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "ARS443 A-stable",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "b4edd34eda52497f58f2a9b5deddc9be83e9516911e79b5da402fcca96a6b823",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/imex_s1/results_run2.json",
+   "row": "ARS443 L-stable",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/2",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1/6",
+      "1/2",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "-1/2",
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "0",
+      "3/2",
+      "-3/2",
+      "1/2",
+      "1/2"
+     ]
+    ],
+    "b": [
+     "0",
+     "3/2",
+     "-3/2",
+     "1/2",
+     "1/2"
+    ],
+    "field": null
+   },
+   "tableau_sha256": "b4edd34eda52497f58f2a9b5deddc9be83e9516911e79b5da402fcca96a6b823",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "N4.L3",
+   "claim": "l_stable",
+   "via_irk_recheck": false,
+   "tableau": {
+    "input": {
+     "A": [
+      [
+       "0.7886751345948129",
+       "0"
+      ],
+      [
+       "-0.5773502691896258",
+       "0.7886751345948129"
+      ]
+     ],
+     "b": [
+      "0.5000000000000000",
+      "0.5000000000000000"
+     ]
+    },
+    "route": "box_wide",
+    "box": "printed"
+   },
+   "tableau_sha256": "b9f45b2d473968af9bb7867c881dd876e4d6617fde9eb1f542a48dda13f5a692",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": null,
+   "new_recheck": null,
+   "old_verdict": null,
+   "new_verdict": null,
+   "agree": null,
+   "note": "route box_wide: re-checked by irk_box_recheck"
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "N5.L",
+   "claim": "l_stable",
+   "via_irk_recheck": false,
+   "tableau": {
+    "input": {
+     "A": [
+      [
+       "0.2500000000000000",
+       "-0.0386751345948129"
+      ],
+      [
+       "0.5386751345948129",
+       "0.2500000000000000"
+      ]
+     ],
+     "b": [
+      "0.5000000000000000",
+      "0.5000000000000000"
+     ]
+    },
+    "route": "box_wide",
+    "box": "printed"
+   },
+   "tableau_sha256": "b3dda49d122cf9cce0c25fb98b62f4cf957c1cdce5a33385a959646debfa4556",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": null,
+   "new_recheck": null,
+   "old_verdict": null,
+   "new_verdict": null,
+   "agree": null,
+   "note": "route box_wide: re-checked by irk_box_recheck"
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "N6.A3",
+   "claim": "a_stable",
+   "via_irk_recheck": false,
+   "tableau": {
+    "input": {
+     "A": [
+      [
+       "0.2113248654051871",
+       "0"
+      ],
+      [
+       "0.5773502691896258",
+       "0.2113248654051871"
+      ]
+     ],
+     "b": [
+      "0.5000000000000000",
+      "0.5000000000000000"
+     ]
+    },
+    "route": "box_wide",
+    "box": "printed"
+   },
+   "tableau_sha256": "a5154493ec983d370ecaf4bf9ac353a2b84e90e8285de285dbeda9802ea10f38",
+   "recorded_verdict": "REFUTED",
+   "recorded_recheck": "passed",
+   "old_recheck": null,
+   "new_recheck": null,
+   "old_verdict": null,
+   "new_verdict": null,
+   "agree": null,
+   "note": "route box_wide: re-checked by irk_box_recheck"
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "C1.A2",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "7/24"
+      ],
+      [
+       "0"
+      ]
+     ],
+     [
+      [
+       "5/7"
+      ],
+      [
+       "2/7"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "12/17"
+     ],
+     [
+      "5/17"
+     ]
+    ],
+    "field": {
+     "m": [
+      "0",
+      "1"
+     ],
+     "interval": [
+      "-1",
+      "1"
+     ]
+    }
+   },
+   "tableau_sha256": "ca0167d275024012bc58c7c109508ffa2e6af6b87205ccd8cadfaafaba124c80",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "C1.L2",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "7/24"
+      ],
+      [
+       "0"
+      ]
+     ],
+     [
+      [
+       "12/17"
+      ],
+      [
+       "5/17"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "12/17"
+     ],
+     [
+      "5/17"
+     ]
+    ],
+    "field": {
+     "m": [
+      "0",
+      "1"
+     ],
+     "interval": [
+      "-1",
+      "1"
+     ]
+    }
+   },
+   "tableau_sha256": "2cb90e77426e6344428edf86ffb36cf475864a896b72a30370eb6c90d9f093b0",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "C2.A2",
+   "claim": "a_stable",
+   "via_irk_recheck": false,
+   "tableau": {
+    "input": {
+     "A": [
+      [
+       "0.2928932188134525",
+       "0"
+      ],
+      [
+       "0.7071067811865475",
+       "0.2928932188134525"
+      ]
+     ],
+     "b": [
+      "0.7071067811865475",
+      "0.2928932188134525"
+     ]
+    },
+    "route": "krawczyk",
+    "box": "krawczyk_X"
+   },
+   "tableau_sha256": "29e99692c68e9475e712f7fa6df21f88e7ee84d412e807af7fbe043076f93f8b",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": null,
+   "new_recheck": null,
+   "old_verdict": null,
+   "new_verdict": null,
+   "agree": null,
+   "note": "route krawczyk: re-checked by irk_box_recheck"
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "C2.L2",
+   "claim": "l_stable",
+   "via_irk_recheck": false,
+   "tableau": {
+    "input": {
+     "A": [
+      [
+       "0.2928932188134525",
+       "0"
+      ],
+      [
+       "0.7071067811865475",
+       "0.2928932188134525"
+      ]
+     ],
+     "b": [
+      "0.7071067811865475",
+      "0.2928932188134525"
+     ]
+    },
+    "route": "krawczyk",
+    "box": "krawczyk_X"
+   },
+   "tableau_sha256": "29e99692c68e9475e712f7fa6df21f88e7ee84d412e807af7fbe043076f93f8b",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": null,
+   "new_recheck": null,
+   "old_verdict": null,
+   "new_verdict": null,
+   "agree": null,
+   "note": "route krawczyk: re-checked by irk_box_recheck"
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "C5.A2",
+   "claim": "a_stable",
+   "via_irk_recheck": false,
+   "tableau": {
+    "input": {
+     "A": [
+      [
+       "0.5000000000000000"
+      ]
+     ],
+     "b": [
+      "1.0000000000000000"
+     ]
+    },
+    "route": "krawczyk",
+    "box": "krawczyk_X"
+   },
+   "tableau_sha256": "aebcb3a656e500d9077f804a457f99b20b84b1d9521d7be4df71cb15e0173e4d",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": null,
+   "new_recheck": null,
+   "old_verdict": null,
+   "new_verdict": null,
+   "agree": null,
+   "note": "route krawczyk: re-checked by irk_box_recheck"
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "P1.A3",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "5/12"
+      ],
+      [
+       "-1/12"
+      ]
+     ],
+     [
+      [
+       "3/4"
+      ],
+      [
+       "1/4"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "3/4"
+     ],
+     [
+      "1/4"
+     ]
+    ],
+    "field": {
+     "m": [
+      "0",
+      "1"
+     ],
+     "interval": [
+      "-1",
+      "1"
+     ]
+    }
+   },
+   "tableau_sha256": "c82c795817f44c5fbf33ffbc772d253b9fa49a30aca02b0d6215fa8d77887b7d",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "P1.L3",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "5/12"
+      ],
+      [
+       "-1/12"
+      ]
+     ],
+     [
+      [
+       "3/4"
+      ],
+      [
+       "1/4"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "3/4"
+     ],
+     [
+      "1/4"
+     ]
+    ],
+    "field": {
+     "m": [
+      "0",
+      "1"
+     ],
+     "interval": [
+      "-1",
+      "1"
+     ]
+    }
+   },
+   "tableau_sha256": "c82c795817f44c5fbf33ffbc772d253b9fa49a30aca02b0d6215fa8d77887b7d",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "P2.A3",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "5/12"
+      ],
+      [
+       "-1/12"
+      ]
+     ],
+     [
+      [
+       "3/4"
+      ],
+      [
+       "1/4"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "3/4"
+     ],
+     [
+      "1/4"
+     ]
+    ],
+    "field": {
+     "m": [
+      "0",
+      "1"
+     ],
+     "interval": [
+      "-1",
+      "1"
+     ]
+    }
+   },
+   "tableau_sha256": "c82c795817f44c5fbf33ffbc772d253b9fa49a30aca02b0d6215fa8d77887b7d",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "P2.L3",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "5/12"
+      ],
+      [
+       "-1/12"
+      ]
+     ],
+     [
+      [
+       "3/4"
+      ],
+      [
+       "1/4"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "3/4"
+     ],
+     [
+      "1/4"
+     ]
+    ],
+    "field": {
+     "m": [
+      "0",
+      "1"
+     ],
+     "interval": [
+      "-1",
+      "1"
+     ]
+    }
+   },
+   "tableau_sha256": "c82c795817f44c5fbf33ffbc772d253b9fa49a30aca02b0d6215fa8d77887b7d",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "P3.A2",
+   "claim": "a_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "54608393/186444716"
+      ],
+      [
+       "0"
+      ]
+     ],
+     [
+      [
+       "93222358/131836323"
+      ],
+      [
+       "38613965/131836323"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "93222358/131836323"
+     ],
+     [
+      "38613965/131836323"
+     ]
+    ],
+    "field": {
+     "m": [
+      "0",
+      "1"
+     ],
+     "interval": [
+      "-1",
+      "1"
+     ]
+    }
+   },
+   "tableau_sha256": "ada5b9b9392a6cc22f73d6e95d556027038f0063e6e57e3d543f547c2a238f8e",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "P3.L2",
+   "claim": "l_stable",
+   "via_irk_recheck": true,
+   "tableau": {
+    "A": [
+     [
+      [
+       "54608393/186444716"
+      ],
+      [
+       "0"
+      ]
+     ],
+     [
+      [
+       "93222358/131836323"
+      ],
+      [
+       "38613965/131836323"
+      ]
+     ]
+    ],
+    "b": [
+     [
+      "93222358/131836323"
+     ],
+     [
+      "38613965/131836323"
+     ]
+    ],
+    "field": {
+     "m": [
+      "0",
+      "1"
+     ],
+     "interval": [
+      "-1",
+      "1"
+     ]
+    }
+   },
+   "tableau_sha256": "ada5b9b9392a6cc22f73d6e95d556027038f0063e6e57e3d543f547c2a238f8e",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": "passed",
+   "new_recheck": "passed",
+   "old_verdict": "VERIFIED",
+   "new_verdict": "VERIFIED",
+   "agree": true
+  },
+  {
+   "source": "benchmark/ikraw/out/run_1.json",
+   "row": "P5.A3",
+   "claim": "a_stable",
+   "via_irk_recheck": false,
+   "tableau": {
+    "input": {
+     "A": [
+      [
+       "0.7886751345948129",
+       "0"
+      ],
+      [
+       "-0.5773502691896258",
+       "0.7886751345948129"
+      ]
+     ],
+     "b": [
+      "0.5000000000000000",
+      "0.5000000000000000"
+     ]
+    },
+    "route": "krawczyk",
+    "box": "krawczyk_X"
+   },
+   "tableau_sha256": "feaba810e0be0b8c6ce69d4f8a09bcbfba39f8e5825b8c592aec066639da5198",
+   "recorded_verdict": "VERIFIED",
+   "recorded_recheck": "passed",
+   "old_recheck": null,
+   "new_recheck": null,
+   "old_verdict": null,
+   "new_verdict": null,
+   "agree": null,
+   "note": "route krawczyk: re-checked by irk_box_recheck"
+  }
+ ]
+}
