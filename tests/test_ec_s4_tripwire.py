@@ -84,12 +84,75 @@ def test_other_forms_fire(src):
 @pytest.mark.parametrize("src", [
     "Base.:*(a::Float64, b::MyVec) = b\n",
     "Base.sqrt(x::MyNum) = x\n",
-    "Base.:+(a::Union{Float64, MyNum}, b::MyNum) = a\n",
     "Base.:(==)(a::Float64, b::Float64) = true\n",       # not in the operator list
     "flux(a::Float64, b::Float64) = a * b\n",
 ])
 def test_these_do_not_fire(src):
     assert scan(src) == [], src
+
+
+# ---- amendment A2.1: Union members, Union bounds, Vararg (benchmark/prereg/20261210T093128Z-ec-s4-amendment-a2-1.md)
+
+@pytest.mark.parametrize("src", [
+    "Base.:+(a::Union{Float64, MyT}, b::Float64) = a\n",
+    "Base.:+(a::Union{Float64, MyT}, b::Union{MyB, Real}) = a\n",
+    "Base.:+(a::Union{Union{MyA, Real}, MyB}, b::Real) = a\n",       # nested Unions are flattened
+    "Base.:+(a::Base.Union{MyA, Integer{T}} , b) = a\n",
+    "Base.:*(a::T, b::T) where {T<:Union{Float64, MyT}} = a\n",
+    "Base.:*(a::T, b::T) where T<:Union{Float64, MyT} = a\n",
+    "Base.:*(a::Union{T, MyB}, b::Real) where {T<:Real} = a\n",      # a type variable member: its bound
+    "Base.:+(xs::Float64...) = xs\n",
+    "Base.:+(xs::Vararg{Real}) = xs\n",
+    "Base.:+(xs::Vararg{Real, 3}) = xs\n",
+    "Base.:+(xs::Vararg{T, N}) where {T<:AbstractFloat, N} = xs\n",
+    "Base.:+(xs::Union{Float64, MyT}...) = xs\n",
+    "Base.:+(xs::Vararg) = xs\n",
+    "Base.:+(a::Union{MyA, typeof(f)}, b::Float64) = a\n",          # unreadable Union: counts as builtin
+    "Base.:+(a::Union{MyA,, MyB}, b::Float64) = a\n",
+    "Base.:+(xs::Vararg{}) = xs\n",
+])
+def test_a21_operator_fires(src):
+    hits = scan(src)
+    assert hits and hits[0].name in ("+", "*") and hits[0].where == "toy.jl:1", (src, hits)
+
+
+@pytest.mark.parametrize("src", [
+    # A2 asserted this did not fire because a Union was in neither list. Under A2.1 `a` now counts as builtin,
+    # but `b::MyT` does not, and the operator bullet needs EVERY argument builtin: still no fire.
+    "Base.:+(a::Union{Float64, MyT}, b::MyT) = a\n",
+    "Base.:+(a::Union{MyA, MyB}, b::Float64) = a\n",
+    "Base.:*(a::T, b::T) where {T<:Union{MyA, MyB}} = a\n",
+    "Base.:*(a::T, b::T) where T<:Union{MyA, MyB} = a\n",
+    "Base.:+(a::MyT, xs::Float64...) = a\n",
+    "Base.:+(xs::Vararg{MyT}) = xs\n",
+    "Base.:+(xs::Union{MyA, MyB}...) = xs\n",
+    "Base.:+(a::Union{}, b::Float64) = b\n",
+    "Base.:+(a::Union{Float64, MyT}, b::Union{MyA, MyB}) = a\n",
+])
+def test_a21_operator_does_not_fire(src):
+    assert scan(src) == [], src
+
+
+@pytest.mark.parametrize("first,fires", [
+    ("ln_mean(x::Union{Float64, MyT}, y::Union{Float64, MyT}) = x\n", True),
+    ("ln_mean(x::Union{Float32, MyT}, y::Union{Float32, MyT}) = x\n", False),
+    ("ln_mean(x::T, y::T) where {T<:Union{AbstractFloat, MyT}} = x\n", True),
+    ("ln_mean(x::T, y::T) where {T<:Union{Float32, Integer}} = x\n", False),
+    ("ln_mean(xs::Real...) = xs\n", True),
+    ("ln_mean(xs::Vararg{Union{MyT, Number}}) = xs\n", True),
+    ("ln_mean(xs::Vararg{Float32}) = xs\n", False),
+    ("ln_mean(x::Union{Any, MyT}, y::Real) = x\n", True),
+])
+def test_a21_ln_mean_beside_real(first, fires):
+    hits = scan(first + "ln_mean(x::Real, y::Real) = y\n")
+    assert bool(hits) is fires, (first, hits)
+    if fires:
+        assert {h.where for h in hits} == {"toy.jl:1", "toy.jl:2"}
+
+
+def test_a21_wording_parametric_table_unchanged():
+    # A2.1(a): Integer bound fires the operator bullet and is not applicable for ln_mean (the PARAMETRIC table).
+    assert dict((c, (a, f)) for c, a, f in PARAMETRIC)["where {T<:Integer}"] == (False, True)
 
 
 def test_float32_ln_mean_beside_real_does_not_fire():

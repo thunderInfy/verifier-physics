@@ -23,8 +23,19 @@ last two, which follow the addendum's closed lists):
 - Records ec_jl cannot attach to a name (an interpolated name `@eval Base.$op(...) = ...`, a file that does not
   tokenize, a definition it could not parse) fire as 'unparsed signature'.
 - Arity is not compared: two applicable ln_mean methods of different arity both count (more firing, safe).
-- A `Union{...}` annotation (or a bound that is a Union) is not in either list, so it does not fire / is not
-  applicable, as worded.
+
+Amendment A2.1 (benchmark/prereg/20261210T093128Z-ec-s4-amendment-a2-1.md), which only adds firing:
+- A `Union{...}` annotation, or `::T` with a bound that is a Union, is judged member by member: builtin
+  (operator) / applicable (ln_mean) if ANY member is. Nested Unions are flattened. A Union that cannot be parsed
+  counts as builtin / applicable.
+- `Vararg{X}`, `Vararg{X,N}` and `x::X...` count as X (a Union member by member, a type variable by its bound).
+Implementation: ec_jl's Param.type is a bare name (`Union`, `Vararg`) and so are its where bounds, so the full
+annotation is Param.type_text and the bound texts are re-read here from the same tokens of the where clause that
+ec_jl reads. An argument's names are ec_jl's Param.type PLUS the members found this way, so an argument that
+counted under A2 still counts. If our list of where variables differs from ec_jl's, the definition fires as
+'unparsed signature'. Reading choices (each only adds firing): a type variable that is a Union member or a Vararg
+element is judged by its bound; bare `Vararg` is `Vararg{Any}` (unannotated). `Union{}` has no member (it has no
+value), so no member is builtin.
 """
 from __future__ import annotations
 
@@ -69,6 +80,7 @@ class _Def:
     form: str
     params: list | None       # positional ec_jl.Param list; None: no argument list (`function f end`)
     error: str | None = None  # set when the record cannot be read: fires as UNPARSED
+    bounds: dict | None = None    # A2.1: type variable -> full text of its upper bound (None: no upper bound)
 
 
 # ------------------------------------------------------------------------------------- definitions with signatures
@@ -141,12 +153,137 @@ def _definitions(src: str, names) -> list[_Def]:
             out.append(_Def(name, line, form, None))          # `function sqrt end`: no argument list
             continue
         try:
-            _n, params, _kw, _where, _k = J._parse_signature(toks, j, J.stmt_end(toks, j))
+            e = J.stmt_end(toks, j)
+            _n, params, _kw, where, _k = J._parse_signature(toks, j, e)
+            bounds = _where_bounds(toks, j, e)
         except (J.JuliaParseError, IndexError) as exc:
             out.append(_Def(name, line, form, None, f"argument list not parsed ({exc})"))
             continue
-        out.append(_Def(name, line, form, params))
+        if list(bounds) != list(dict.fromkeys(where)):
+            out.append(_Def(name, line, form, None, "where clause read differently from ec_jl"))
+            continue
+        out.append(_Def(name, line, form, params, bounds=bounds))
     return out
+
+
+def _where_bounds(toks, j, e) -> dict:
+    """ec_jl._parse_signature's walk past the argument list, keeping the full text of each upper bound (ec_jl keeps
+    only its bare name). Same tokens, same order: type variable -> bound text, or None without an upper bound."""
+    _name, k = J._sig_name(toks, j)
+    if toks[k].kind == "op" and toks[k].text == "{":
+        k = J._close(toks, k)
+    k = J._close(toks, k)
+    bounds = {}
+    while k < e:
+        t = toks[k]
+        if t.kind == "op" and t.text == "::":
+            k += 1
+            if toks[k].kind == "id":
+                k += 1
+                if toks[k].kind == "op" and toks[k].text == "{":
+                    k = J._close(toks, k)
+            continue
+        if t.kind == "kw" and t.text == "where":
+            k += 1
+            if toks[k].kind == "op" and toks[k].text == "{":
+                c = J._close(toks, k)
+                for s, ee in J._split_commas(toks, k + 1, c - 1)[0]:
+                    up = s + 1 < ee and toks[s + 1].kind == "op" and toks[s + 1].text == "<:"
+                    bounds[toks[s].text] = J._text(toks, s + 2, ee) if up else None
+                k = c
+            else:
+                var = toks[k].text
+                bounds[var] = None
+                k += 1
+                while toks[k].kind == "op" and toks[k].text in ("<:", ">:"):
+                    is_up, a = toks[k].text == "<:", k + 1
+                    k += 2
+                    if toks[k].kind == "op" and toks[k].text == "{":
+                        k = J._close(toks, k)
+                    if is_up:
+                        bounds[var] = J._text(toks, a, k)
+            continue
+        break
+    return bounds
+
+
+# ----------------------------------------------------------------------------------- A2.1: Union and Vararg members
+
+class _UnparsedUnion(Exception):
+    """A Union or Vararg whose members cannot be read: the argument counts as builtin / applicable (A2.1(b))."""
+
+
+_TYPE = re.compile(r"([A-Za-z_][A-Za-z0-9_.]*)\s*(?:\{(.*)\})?", re.S)
+
+
+def _split_top(text: str) -> list[str]:
+    """The comma-separated parts of a `{...}` parameter list, at bracket depth 0."""
+    parts, depth, cur = [], 0, []
+    for ch in text:
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+            if depth < 0:
+                raise _UnparsedUnion(text)
+        if ch == "," and depth == 0:
+            parts.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    if depth != 0:
+        raise _UnparsedUnion(text)
+    parts = [x.strip() for x in parts + ["".join(cur)]]
+    if parts == [""]:
+        return []
+    if not all(parts):
+        raise _UnparsedUnion(text)
+    return parts
+
+
+def _members(text, bounds: dict, strict: bool, seen=frozenset()) -> set:
+    """The bare type names a type text stands for under A2.1: a Union's members (flattened), a Vararg's element, a
+    type variable's bound; None for unannotated / Any. `strict` (inside a Union or Vararg): an unreadable text raises
+    _UnparsedUnion. Outside one an unreadable text adds nothing: ec_jl's Param.type judges it, as under A2."""
+    if text is None:
+        return {None}
+    t = text.strip()
+    if t.startswith("<:"):
+        t = t[2:].strip()
+    m = _TYPE.fullmatch(t)
+    if not m:
+        if strict:
+            raise _UnparsedUnion(text)
+        return set()
+    name, args = m.group(1).split(".")[-1], m.group(2)
+    if name == "Any" and args is None:
+        return {None}
+    if name == "Union" and args is not None:
+        return set().union(*(_members(x, bounds, True, seen) for x in _split_top(args)))
+    if name == "Vararg":
+        if args is None:
+            return {None}
+        parts = _split_top(args)
+        if not parts:
+            raise _UnparsedUnion(text)
+        return _members(parts[0], bounds, True, seen)
+    if args is None and name in bounds and name not in seen:
+        return _members(bounds[name], bounds, strict, seen | {name})
+    return {name}
+
+
+def _arg_in(p, bounds: dict | None, allowed: frozenset) -> bool:
+    """Whether a positional argument counts under `allowed` (the operator or the ln_mean list): ec_jl's Param.type
+    (A2) or any of its A2.1 members is unannotated or in `allowed`; an unreadable Union counts."""
+    try:
+        names = {p.type} | _members(p.type_text, bounds or {}, False)
+    except _UnparsedUnion:
+        return True
+    return any(n in UNANNOTATED or n in allowed for n in names)
+
+
+def _describe(params) -> str:
+    return ", ".join(p.type_text if p.type_text is not None else "unannotated" for p in params)
 
 
 # ---------------------------------------------------------------------------------------------------- the rules
@@ -157,15 +294,14 @@ def _operator_hit(d: _Def, path: str) -> Hit | None:
         return Hit(d.name, where, UNPARSED, d.error)
     if d.params is None:
         return Hit(d.name, where, d.form, "declared without an argument list (shadows the builtin)")
-    other = [p for p in d.params if p.type not in UNANNOTATED and p.type not in OPERATOR_TYPES]
-    if other:
+    if not all(_arg_in(p, d.bounds, OPERATOR_TYPES) for p in d.params):
         return None
-    types = ", ".join(p.type or "unannotated" for p in d.params) or "no arguments"
+    types = _describe(d.params) or "no arguments"
     return Hit(d.name, where, d.form, f"every argument builtin numeric or unannotated ({types})")
 
 
 def _ln_mean_applicable(d: _Def) -> bool:
-    return d.params is not None and all(p.type in UNANNOTATED or p.type in FLOAT64_SUPERTYPES for p in d.params)
+    return d.params is not None and all(_arg_in(p, d.bounds, FLOAT64_SUPERTYPES) for p in d.params)
 
 
 def scan_package(files) -> list[Hit]:
@@ -183,7 +319,7 @@ def scan_package(files) -> list[Hit]:
             if d.error is not None:
                 hits.append(Hit(d.name, where, UNPARSED, d.error))
             elif _ln_mean_applicable(d):
-                types = ", ".join(p.type or "unannotated" for p in d.params)
+                types = _describe(d.params)
                 applicable[d.name].append(Hit(d.name, where, d.form, f"applicable to Float64 ({types})"))
     for name, defs in applicable.items():
         if len(defs) > 1:
