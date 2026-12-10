@@ -1761,8 +1761,6 @@ def test_trust_section_says_which_searches_are_replayed_today():
 
 
 OFF_HISTORY = {"0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down",
-               "d8689dd": "the commit of an earlier Lean run on main's store chain: a work branch rebased before its "
-                          "merge",
                "91f73b8": "the commit of the Lean run that the store on main is carried from: a work branch, rebased "
                           "at its merge (its twin on main: paper_numbers.MAIN_MEASURED_TWIN)"}
 
@@ -2806,7 +2804,10 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     st = json.loads(pn.MAIN_MEASURED_STORE.read_text())
     used = {h for s in st["specs"].values() for _, h in s["theorems"]}
     acc = sum(st["theorems"][h]["status"] == "accepted" for h in used)
-    assert "\\pnset{lean.main.measured.commit}{%s}" % st["commit"][:7] in nums
+    # the measured commit is the store's file_commit, where collect wrote the jobs Lean ran; `commit` is the HEAD of
+    # the last collect, which may be a later commit with the same key (2026-12-10: the run at 91f73b8 recorded its
+    # specs at the next commit, after ingest; the key check is below)
+    assert "\\pnset{lean.main.measured.commit}{%s}" % st["file_commit"][:7] in nums
     assert "\\pnset{lean.main.twin}{%s}" % pn.MAIN_MEASURED_TWIN[:7] in nums
     assert (acc, len(used)) == (686, 686) and "\\pnset{lean.main.accepted}{686}" in nums
     assert {"tvd_incremental_form", "max_principle_incremental_form", "tvd_under_cfl_all_n"} <= set(
@@ -2818,7 +2819,8 @@ def test_the_measured_lean_run_has_a_twin_on_main():
         pytest.skip(f"commit {pn.MAIN_MEASURED_TWIN[:7]} is not in this checkout (shallow, or no git): its key cannot be computed")
     ml = _measure_lean()
     store = json.loads(pn.MAIN_MEASURED_STORE.read_text())
-    assert store["commit"].startswith(out["main: measured commit"])
+    assert store["file_commit"].startswith(out["main: measured commit"])
+    assert ml.lean_key(store["commit"]) == ml.lean_key(store["file_commit"]) == store["key"]
     assert ml.lean_key(pn.MAIN_MEASURED_TWIN) == store["key"]
     assert ml.commit_with_key(store["key"], pn.MAIN_MEASURED_TWIN) == pn.MAIN_MEASURED_TWIN    # where the key begins
     assert _git("merge-base", "--is-ancestor", pn.MAIN_MEASURED_TWIN, "HEAD").returncode == 0
@@ -2863,8 +2865,8 @@ def test_the_v4_pin_lean_run_keeps_its_row():
             "theorems accepted")
     row4 = "\\code{\\rn{lean.main.measured.commit}} & \\rn{lean.main.date} & measured at this commit, of a work branch"
     assert row3 in tex and row4 in tex and tex.index(row3) < tex.index(row4)
-    assert "\\pnset{lean.main.measured.commit}{%s}" % json.loads(pn.MAIN_MEASURED_STORE.read_text())["commit"][:7] in nums
-    assert st["commit"][:7] != json.loads(pn.MAIN_MEASURED_STORE.read_text())["commit"][:7]
+    assert "\\pnset{lean.main.measured.commit}{%s}" % json.loads(pn.MAIN_MEASURED_STORE.read_text())["file_commit"][:7] in nums
+    assert st["commit"][:7] != json.loads(pn.MAIN_MEASURED_STORE.read_text())["file_commit"][:7]
     # where set 4's Lean labels come from, and the references the extra row shifted
     for said in ("the fourth set's pin reads the third. The last row is not a run: its file holds the records of the "
                  "fourth row for the code at hand",
