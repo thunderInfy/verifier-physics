@@ -59,6 +59,8 @@ OFF_HISTORY = {
                 "of run 13, on the work branch; rebased to 0ad68102 on main"),
     "d50f8fb": ("benchmark/ec_s4/run/REPORT.md: the raw run outputs commit of run 13 on the work branch; rebased to "
                 "3ae5619b on main"),
+    "f4c17c2": ("benchmark/ec_s4/run/REPORT.md provenance note: the run 13 report commit on the work branch; rebased "
+                "to 271dc2de on main"),
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a
