@@ -292,6 +292,11 @@ class Source:
                     out.append(f"{path}:{line} ({form})")
         return out
 
+    def def_form(self, fd):
+        """A3'-1: the definition form of a FuncDef as R0.6 records it ('qualified', 'unqualified', ...)."""
+        live, _ = self.records(fd.file, {fd.name})
+        return next((form for _, line, form in live if line == fd.def_line), "not recorded")
+
     def shadows(self, name):
         """A3'-1: the source defines a module-local `name` (an unqualified definition, no `import Base: name`)."""
         if name in self.base_imports:
@@ -489,6 +494,7 @@ class Static:
     files_read: list = field(default_factory=list)     # every file a function the reading reads is defined in
     overloads: list = field(default_factory=list)      # R0.6: [{name, loc, form}] in those files
     package_math: list = field(default_factory=list)   # A3'-1: accepted judgments (ec_pm.Judgment.as_json)
+    package_math_refused: list = field(default_factory=list)   # A3'-1: judgments that did not accept, with loc
     preferences: list = field(default_factory=list)    # A3'-2: settings used to read `@static if` in read files
     preference_dead: list = field(default_factory=list)  # A3'-2: overload definitions in branches not selected
     overloads_unused: list = field(default_factory=list)  # A3'-1: module-local R0.8 names the reading never names
@@ -548,13 +554,21 @@ class Scanner:
         if all(x["name"] != j.name for x in self.st.package_math):
             self.st.package_math.append(j.as_json())
 
+    def refuse_pm(self, j, loc):
+        """A3'-1: a judgment that does not accept. The reason keeps R0.6's text ('operator overload: sqrt'); R2's
+        reason carries the methods, as R2 does; the judgment's full detail is in static.package_math_refused."""
+        rec = j.as_json() | {"loc": loc}
+        if rec not in self.st.package_math_refused:
+            self.st.package_math_refused.append(rec)
+        self.add(j.code, j.name if j.code == "operator overload" else j.detail, loc)
+
     def check_unused(self):
         """A3'-1 (unused): a module-local definition of a name the reader refuses whenever it is called (R0.8) is
         harmless while no read body names it; once one does, its judgment's reason is recorded."""
         for (name, loc), j in list(self.pending_unused.items()):
             if name in self.named:
                 del self.pending_unused[(name, loc)]
-                self.add(j.code, j.detail, loc)
+                self.refuse_pm(j, loc)
 
     def check_file(self, path):
         """R0.6 (new in review, follow-up): the file `path` is read for this key; a method it defines on an operator
@@ -584,7 +598,7 @@ class Scanner:
                 if name in PM.UNUSED_OK and form == "unqualified" and name not in self.src.base_imports:
                     self.pending_unused[(name, loc)] = j
                     continue
-                self.add(j.code, j.detail, loc)
+                self.refuse_pm(j, loc)
                 continue
             detail = name if form in ("qualified", "unqualified", "parenthesised") else f"{name} ({form})"
             self.add("operator overload", detail, loc)
@@ -729,7 +743,7 @@ class Scanner:
                     else:
                         # not the math function: the judgment's reason, and the method is not inlined (its body
                         # was read by the judgment; D6 inlining could only add reasons, never a verdict)
-                        self.add(j.code, j.detail, loc)
+                        self.refuse_pm(j, loc)
                     continue
                 if shadowed and name in ("ifelse", "SVector", "tuple"):
                     self.add("external call", f"{name} (a same-source method shadows the builtin)", loc)
@@ -970,7 +984,7 @@ class Scanner:
                 self.accept_pm(PM.judge(self.src, "log"))
         else:
             fds = [fd for fd in self.src.funcs.get(name, []) if fd.owner_struct is None]
-            self.add(j.code, j.detail, fds[0].loc if fds else self.key.loc)
+            self.refuse_pm(j, fds[0].loc if fds else self.key.loc)
         self.st.helpers[name] = desc
 
 

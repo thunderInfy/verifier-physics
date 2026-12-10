@@ -322,7 +322,7 @@
   },
   "reader": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (1.01 * Base.sqrt(x)) is none of the A3' reductions)",
+   "reason": "operator overload: sqrt",
    "reason_code": "operator overload",
    "tags": [
     "overload:package-math"
@@ -394,7 +394,7 @@
   },
   "reader": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + 1.0e-14) is none of the A3' reductions)",
+   "reason": "operator overload: sqrt",
    "reason_code": "operator overload",
    "tags": [
     "overload:package-math"
@@ -466,7 +466,7 @@
   },
   "reader": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > zero(x)` is not decided on x >= 0 (sqrt's domain))",
+   "reason": "operator overload: sqrt",
    "reason_code": "operator overload",
    "tags": [
     "overload:package-math"
@@ -609,15 +609,15 @@
   },
   "counted": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:1 not reduced: not the log mean (one path, not the formula))",
+   "reason": "operator overload: ln_mean",
    "reason_code": "operator overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: operator overload: ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:1 not reduced: not the log mean (one path, not the formula))"
+   "verdict_text": "UNKNOWN: operator overload: ln_mean"
   },
   "reader": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:1 not reduced: not the log mean (one path, not the formula))",
+   "reason": "operator overload: ln_mean",
    "reason_code": "operator overload",
    "tags": [],
    "recheck_ok": null,
@@ -655,15 +655,15 @@
   },
   "counted": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:1 not reduced: the branch where `u < 1.0e-6` is true is not a truncated series of the log mean)",
+   "reason": "operator overload: ln_mean",
    "reason_code": "operator overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: operator overload: ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:1 not reduced: the branch where `u < 1.0e-6` is true is not a truncated series of the log mean)"
+   "verdict_text": "UNKNOWN: operator overload: ln_mean"
   },
   "reader": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:1 not reduced: the branch where `u < 1.0e-6` is true is not a truncated series of the log mean)",
+   "reason": "operator overload: ln_mean",
    "reason_code": "operator overload",
    "tags": [],
    "recheck_ok": null,
@@ -701,15 +701,15 @@
   },
   "counted": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:1 not reduced: series with 3 terms for f^2 < 1/4: truncation bound 0.00298 > 2^-52)",
+   "reason": "operator overload: ln_mean",
    "reason_code": "operator overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: operator overload: ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:1 not reduced: series with 3 terms for f^2 < 1/4: truncation bound 0.00298 > 2^-52)"
+   "verdict_text": "UNKNOWN: operator overload: ln_mean"
   },
   "reader": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:1 not reduced: series with 3 terms for f^2 < 1/4: truncation bound 0.00298 > 2^-52)",
+   "reason": "operator overload: ln_mean",
    "reason_code": "operator overload",
    "tags": [],
    "recheck_ok": null,
@@ -747,15 +747,15 @@
   },
   "counted": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:1 not reduced: the exact formula with no branch at x = y: 0/0 there, not the log mean)",
+   "reason": "operator overload: ln_mean",
    "reason_code": "operator overload",
    "tags": [],
    "scope_line": null,
-   "verdict_text": "UNKNOWN: operator overload: ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:1 not reduced: the exact formula with no branch at x = y: 0/0 there, not the log mean)"
+   "verdict_text": "UNKNOWN: operator overload: ln_mean"
   },
   "reader": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:1 not reduced: the exact formula with no branch at x = y: 0/0 there, not the log mean)",
+   "reason": "operator overload: ln_mean",
    "reason_code": "operator overload",
    "tags": [],
    "recheck_ok": null,
@@ -907,7 +907,7 @@
       {
        "loc": "src/math.jl:18",
        "signature": "ln_mean(MyVec, MyVec)",
-       "why": "takes no number (argument type MyVec, MyVec)"
+       "why": "takes no number (argument type MyVec, MyVec; R2's classification)"
       }
      ],
      "failed": []
@@ -1000,7 +1000,7 @@
        {
         "loc": "src/math.jl:18",
         "signature": "ln_mean(MyVec, MyVec)",
-        "why": "takes no number (argument type MyVec, MyVec)"
+        "why": "takes no number (argument type MyVec, MyVec; R2's classification)"
        }
       ],
       "failed": []
@@ -1033,7 +1033,7 @@
        {
         "loc": "src/math.jl:18",
         "signature": "ln_mean(MyVec, MyVec)",
-        "why": "takes no number (argument type MyVec, MyVec)"
+        "why": "takes no number (argument type MyVec, MyVec; R2's classification)"
        }
       ],
       "failed": []
@@ -1183,7 +1183,7 @@
   },
   "reader": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: log (log(Real) at src/math.jl:10 not reduced: (2 * Base.log(x)) is none of the A3' reductions)",
+   "reason": "operator overload: log",
    "reason_code": "operator overload",
    "tags": [],
    "recheck_ok": null,
@@ -1367,7 +1367,7 @@
   },
   "reader": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)",
+   "reason": "operator overload: sqrt",
    "reason_code": "operator overload",
    "tags": [
     "overload:package-math"
@@ -2531,17 +2531,17 @@
   },
   "counted": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: max (max(unannotated...) at src/math.jl:10 not reduced: varargs, defaults or keywords)",
+   "reason": "operator overload: max",
    "reason_code": "operator overload",
    "tags": [
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max (max(unannotated...) at src/math.jl:10 not reduced: varargs, defaults or keywords)"
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max"
   },
   "reader": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: max (max(unannotated...) at src/math.jl:10 not reduced: varargs, defaults or keywords)",
+   "reason": "operator overload: max",
    "reason_code": "operator overload",
    "tags": [
     "overload:package-math"
@@ -2597,17 +2597,17 @@
   },
   "counted": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: max (max(Float64, Float64) at src/math.jl:10 not reduced: a is none of the A3' reductions)",
+   "reason": "operator overload: max",
    "reason_code": "operator overload",
    "tags": [
     "overload:package-math"
    ],
    "scope_line": null,
-   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max (max(Float64, Float64) at src/math.jl:10 not reduced: a is none of the A3' reductions)"
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max"
   },
   "reader": {
    "verdict": "UNKNOWN",
-   "reason": "operator overload: max (max(Float64, Float64) at src/math.jl:10 not reduced: a is none of the A3' reductions)",
+   "reason": "operator overload: max",
    "reason_code": "operator overload",
    "tags": [
     "overload:package-math"

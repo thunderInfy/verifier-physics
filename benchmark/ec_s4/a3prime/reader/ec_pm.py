@@ -107,15 +107,21 @@ def _judge(src, name) -> Judgment:
         types[id(fd)] = ts
         if all(_r2_numeric_or_wider(src, t) for t in ts):
             number.append(fd)
+        elif src.def_form(fd) != "unqualified" or name in src.base_imports:
+            # a method added to Base's own function (qualified, or after `import Base: f`) for another type: D8's
+            # refusal stands (A3' reads number methods; it does not argue that Base's other callers are unaffected)
+            return Judgment(name, False, "operator overload",
+                            f"{name} ({signature(fd)} at {fd.loc} extends Base.{name} for a type that is not a "
+                            f"number: refused as under D8)")
         else:
             bad = [t for t in ts if not _r2_numeric_or_wider(src, t)]
             j.excluded.append({"loc": fd.loc, "signature": signature(fd),
-                               "why": f"takes no number (argument type {', '.join(bad)})"})
+                               "why": f"takes no number (argument type {', '.join(bad)}; R2's classification)"})
     if name in HELPERS and not fds:
         return Judgment(name, False, "external call",
                         f"{name} (no same-source definition: A3' reads the helper's body, there is none to read)")
     if not number:
-        if fds and src.shadows(name):
+        if src.shadows(name):        # also `function sqrt end`: a module-local sqrt with no method at all
             return Judgment(name, False, "operator overload",
                             f"{name} (a module-local {name} with no method for numbers: a call is a MethodError)",
                             excluded=j.excluded)
@@ -366,7 +372,14 @@ def _paths(src, stmts, env, conds, tvars):
         if k == "return":
             if s.args[0] is None:
                 raise NotReduced("bare return")
-            return out + [(conds, _ev(src, s.args[0], env, tvars))]
+            e = _unparen(s.args[0])
+            if e.kind == "if":                   # `return c ? a : b`: each branch returns
+                br = lambda blk: [J.N("return", x) for x in blk.args[0][-1:]] if blk is not None else []  # noqa
+                s = J.N("if", e.args[0], J.N("block", br(e.args[1])), e.args[2],
+                        J.N("block", br(e.args[3])) if e.args[3] is not None else None)
+                k = "if"
+            else:
+                return out + [(conds, _ev(src, e, env, tvars))]
         if k == "assign":
             lhs = _unparen(s.args[0])
             if lhs.kind != "id":

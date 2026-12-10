@@ -359,6 +359,7 @@ def _static_json(kr):
         "files_read": st.files_read,
         "operator_overloads": st.overloads,      # R0.6
         "package_math": st.package_math,         # A3'-1, -3: accepted judgments
+        "package_math_refused": st.package_math_refused,   # A3'-1, -3: judgments that did not accept
         "preferences": st.preferences,           # A3'-2: `@static if` blocks in read files, settings used
         "preference_dead": st.preference_dead,   # A3'-2: definitions in branches not selected
         "overloads_unused": [{"name": n, "loc": l, "judgment": j.detail}
