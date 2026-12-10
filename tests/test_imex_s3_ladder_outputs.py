@@ -28,13 +28,24 @@ ladder = _load("imex_s3_ladder", ROOT / "benchmark" / "imex_s3" / "ladder.py")  
 import ladder_plan  # noqa: E402
 import ladder_recheck  # noqa: E402
 from dbm453_identities import same_up_to_float_noise  # noqa: E402
+from order_output_before_failing_all import older_form  # noqa: E402  (tests/ helper)
 
 PLAN = json.loads(ladder_plan.PLAN_JSON.read_text(encoding="utf-8"))
 RUN = json.loads(ladder.RUN_JSON.read_text(encoding="utf-8"))
 
 
+# physverify/irk_imex.py as the plan was made with it. On 2026-12-10 imex_order started listing every failing tree
+# (certificate field failing_all, a count and the list appended to the reason; no verdict, first failing tree or
+# residual moved), so that file's sha256 at HEAD is no longer the recorded one. The record keeps the plan-time sha;
+# every other field of a rebuilt plan must still equal the stored one.
+PLAN_IRK_IMEX_SHA256 = "aead0517cd8ee1c6723d60e03a00f9c03f0582189d2b21242dcf1a93ad3c2f66"
+
+
 def test_plan_matches_a_rerun_exactly():
-    assert ladder_plan.build() == PLAN
+    new = ladder_plan.build()
+    assert PLAN["record"]["modules_sha256"]["irk_imex.py"] == PLAN_IRK_IMEX_SHA256
+    new["record"]["modules_sha256"]["irk_imex.py"] = PLAN_IRK_IMEX_SHA256
+    assert new == PLAN
     assert ladder_plan.PLAN_MD.read_text(encoding="utf-8") == ladder_plan.render(PLAN)
 
 
@@ -76,7 +87,8 @@ def test_run_md_renders_from_the_committed_json():
     assert ladder.RUN_MD.read_text(encoding="utf-8") == ladder.render(RUN)
 
 
-def test_run_matches_a_rerun():
+def test_run_matches_a_rerun(monkeypatch):
+    older_form(monkeypatch)       # the 2026-12-10 failing-tree list, checked and removed (run 1 predates it)
     new = ladder.build()
     for part in ("keys", "duplicates", "grades", "not_graded"):
         same_up_to_float_noise(ladder.clean(RUN[part]), ladder.clean(new[part]), f"$.{part}")

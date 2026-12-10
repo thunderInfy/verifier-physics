@@ -18,6 +18,8 @@ from pathlib import Path
 
 import pytest
 
+from order_output_before_failing_all import older_form  # tests/ helper
+
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "benchmark" / "imex_s1"
 ENTRY = ROOT / "benchmark" / "prereg" / "20261209T084957Z-prereg-imex-s1-ladder.md"
@@ -82,8 +84,10 @@ def test_first_run_is_never_rewritten():
         assert hashlib.sha256((DIR / name).read_bytes()).hexdigest() == h, name
 
 
-def test_results_reproduce():
-    """Run 1 rerun with today's checker: every row as recorded except the one the cap changed."""
+def test_results_reproduce(monkeypatch):
+    """Run 1 rerun with today's checker: every row as recorded except the one the cap changed. The failing-tree
+    list added to order / imex_order on 2026-12-10 is checked and removed first (order_output_before_failing_all)."""
+    older_form(monkeypatch)
     rl = _load()
     recorded = _json("results.json")
     fresh = json.loads(json.dumps(rl.run(write=False)))
@@ -98,8 +102,10 @@ def test_results_reproduce():
     assert set(fresh) == set(recorded)        # the default run carries no run-2 label
 
 
-def test_second_run_reproduces():
-    """Run 2 (a second run after a fix) reproduces row by row; nothing here asserts zero misses."""
+def test_second_run_reproduces(monkeypatch):
+    """Run 2 (a second run after a fix) reproduces row by row; nothing here asserts zero misses. As in
+    test_results_reproduce, the 2026-12-10 failing-tree list is checked and removed first."""
+    older_form(monkeypatch)
     rl = _load()
     recorded = _json("results_run2.json")
     fresh = json.loads(json.dumps(rl.run(write=False, label=2)))

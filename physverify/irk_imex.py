@@ -115,13 +115,14 @@ def imex_order(AE, bE, AI, bI, p: int, *, field=None, check_c=False) -> dict:
         tabs = _imex_tables(F, AE, bE, AI, bI)
         counts = _counts_ok(p)
         res = _coloured_residuals(F, tabs, p)
-        bad = next((r for r in res if not F.is_zero(r[3])), None)
+        fails = [r for r in res if not F.is_zero(r[3])]
+        bad = fails[0] if fails else None
         cert = {"kind": "imex_order", "field": F.describe(), "p": p,
                 "A_E": _show_matrix(F, tabs["E"][0]), "b_E": [F.show(x) for x in tabs["E"][1]],
                 "A_I": _show_matrix(F, tabs["I"][0]), "b_I": [F.show(x) for x in tabs["I"][1]],
                 "counts": {str(n): k for n, k in counts.items()},
                 "residuals": [[lab, g, F.show(r)] for lab, _, g, r in res],
-                "failing": None if bad is None else bad[0]}
+                "failing": None if bad is None else bad[0], "failing_all": [r[0] for r in fails]}
         if check_c:
             cE = [_rowdot(F, r, [F.one()] * len(r)) for r in tabs["E"][0]]
             cI = [_rowdot(F, r, [F.one()] * len(r)) for r in tabs["I"][0]]
@@ -130,7 +131,8 @@ def imex_order(AE, bE, AI, bI, p: int, *, field=None, check_c=False) -> dict:
         if bad is None:
             return _verdict("imex_order", VERIFIED, cert)
         return _verdict("imex_order", REFUTED, cert,
-                        reason=f"coloured tree {bad[0]} (order {bad[1]}): residual {F.show(bad[3])} != 0")
+                        reason=f"coloured tree {bad[0]} (order {bad[1]}): residual {F.show(bad[3])} != 0; "
+                               f"{len(fails)} of {len(res)} conditions fail: {', '.join(r[0] for r in fails)}")
     return _guard("imex_order", run)
 
 

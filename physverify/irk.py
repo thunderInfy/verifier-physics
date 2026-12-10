@@ -519,14 +519,16 @@ def order(A, b, p: int, *, field=None) -> dict:
             raise Refused("LIMIT", f"order {p!r}: decided for 1..{MAX_ORDER}")
         AA, bb = _table(F, A, b)
         res = _residuals(F, AA, bb, p)
-        bad = next((r for r in res if not F.is_zero(r[3])), None)
+        fails = [r for r in res if not F.is_zero(r[3])]
+        bad = fails[0] if fails else None
         cert = {"kind": "order", "field": F.describe(), "A": _show_matrix(F, AA), "b": [F.show(x) for x in bb],
                 "p": p, "residuals": [[lab, g, F.show(r)] for lab, _, g, r in res],
-                "failing": None if bad is None else bad[0]}
+                "failing": None if bad is None else bad[0], "failing_all": [r[0] for r in fails]}
         if bad is None:
             return _verdict("order", VERIFIED, cert)
         return _verdict("order", REFUTED, cert, reason=f"tree {bad[0]} (order {bad[1]}): residual "
-                                                       f"{F.show(bad[3])} != 0")
+                                                       f"{F.show(bad[3])} != 0; {len(fails)} of {len(res)} "
+                                                       f"conditions fail: {', '.join(r[0] for r in fails)}")
     return _guard("order", run)
 
 

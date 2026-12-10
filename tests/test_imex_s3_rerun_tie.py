@@ -9,6 +9,8 @@ import json
 import sys
 from pathlib import Path
 
+from order_output_before_failing_all import older_form  # tests/ helper
+
 ROOT = Path(__file__).resolve().parents[1]
 S3 = ROOT / "benchmark" / "imex_s3"
 
@@ -31,7 +33,8 @@ def test_recorded_inputs_are_the_files():
         assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == sha, rel
 
 
-def test_committed_json_matches_a_rerun():
+def test_committed_json_matches_a_rerun(monkeypatch):
+    older_form(monkeypatch)       # the 2026-12-10 failing-tree list, checked and removed (the record predates it)
     new = rerun_tie.build()
     for k in ("keys", "limit", "summary", "forms_in_inputs", "timing_fields_removed", "tie_mode", "tag"):
         same_up_to_float_noise(OLD[k], new[k], f"$.{k}")
