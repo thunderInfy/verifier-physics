@@ -386,7 +386,8 @@ def test_read_literal_forms():
     assert R.read_literal("1e-3")[0] == Fraction(1, 1000)
     assert R.read_literal("0.5f0") == (Fraction(1, 2), {"kind": "float32"})
     assert R.read_literal("2.5e2")[0] == 250 and R.read_literal("1_000")[0] == 1000
-    assert R.read_literal("0x10") == (Fraction(16), {"kind": "int"})
+    with pytest.raises(ValueError):          # L5 (changed in review): unsigned integer literals are refused
+        R.read_literal("0x10")
     with pytest.raises(ValueError):
         R.read_literal("0x1p-1")
     assert R.inexact_in_binary(Fraction(1, 10)) and not R.inexact_in_binary(Fraction(3, 4))

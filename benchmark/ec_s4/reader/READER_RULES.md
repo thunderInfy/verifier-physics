@@ -123,13 +123,21 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **L1** A decimal, integer or exponent literal is read exactly from its printed text (`0.5` -> 1/2, `1e-3` ->
   1/1000, `2.5e2` -> 250) and recorded with its kind (int, float64, float32) and whether it is inexact in binary
   (denominator not a power of 2, or an odd mantissa longer than 53 bits, 24 for float32).
-- **L2 [lit:text].** Tagged when any literal read is inexact in binary, or a division of two integer literals
-  (`1/3`) is not dyadic (N3: read as the exact rational, tagged).
+- **L2 [lit:text].** Tagged when any literal read is inexact in binary, or a division of two Int values (`1/3`, and,
+  *changed in review*, also computed Ints such as `1/(2*3)`, which were not tagged) is not dyadic (N3: read as the
+  exact rational, tagged).
 - **L3 Float32** literals (`0.5f0`) are read exactly and counted separately (`literal_counts.float32`); no tag of
   their own.
 - **L4 Rational** `a//b` of integer literals is read exactly (kind 'rational'); `//` of anything else is 'unparsed'.
 - **L5** hex floats, `pi`, `π`, `ℯ`, `Inf`, `NaN`, `eps`, `floatmin`/`floatmax`, `typemin`/`typemax` -> 'literal'.
+  *Changed in review:* hex, binary and octal integer literals (`0x06`, `0b1`, `0o7`) too: Julia makes them unsigned
+  (UInt8 ...) and their arithmetic wraps around (`0x06 + 0xff + 0x01 == 0x06`); they were read as exact integers,
+  and a toy that is EC in Julia came out REFUTED.
 - **L6** An integer literal is an Int value: it dispatches as Int (D2) and converts exactly in arithmetic.
+  *Changed in review:* Int `+ - *` Int and Int `^` (non-negative literal) stay Int, as in Julia, so a computed Int
+  (`1 + 1`) dispatches as Int (it was read as a Float64 and picked the `Real` method over the `Integer` one: a false
+  VERIFIED on a toy); a result outside the Int64 range is 'unparsed' (Julia wraps around: `2^64 == 0`); Int / Int is
+  a Float64 (L2).
 - **L7 powers.** `x^k` only with an integer-literal exponent (also `x^-1`); `x^0.5`, `x^(1/2)`, `x^n` -> 'unparsed'.
   `inv(x)` is `1/x` (the denominator rule applies). `0.5 * x` and `x / 2` read the same value.
 

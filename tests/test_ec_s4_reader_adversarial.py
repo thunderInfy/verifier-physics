@@ -246,6 +246,19 @@ CASES = [
     ("v_shadowed_ifelse", "burgers", b(sub(BURGERS, B_EXPR, "ifelse(true, (u_L^2 + u_L * u_R + u_R^2) / 6, 0.0)")
                                        + "\nifelse(c, a, b) = b\n"), {U}, "external call"),
 
+    # ---- Int semantics (L5, L6, fixed in review)
+    # 1 + 1 is an Int in Julia and dispatches to the Integer method (3: wrong flux); it was read as a Float64
+    ("v_int_dispatch", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(1 + 1)")
+                                    + "\nscale(k::Integer) = 3\nscale(k::Real) = 6\n"), NOT_V, None),
+    ("r_int_dispatch", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(2 * 1)")
+                                    + "\nscale(k::Integer) = 6\nscale(k::Real) = 3\n"), {V}, None),
+    # 2^64 is 0 in Int64 arithmetic: this flux is EC in Julia; it was REFUTED
+    ("r_int64_overflow", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / (6 + 2^64)")), {U},
+     "unparsed: Int64 overflow"),
+    # 0x06 + 0xff + 0x01 wraps to 0x06 (UInt8): EC in Julia; it was REFUTED
+    ("r_unsigned_literal", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / (0x06 + 0xff + 0x01)")),
+     {U}, "literal"),
+
     # ---- false REFUTED hunt: correct fluxes in unusual but legal forms
     ("r_fma_muladd_negative_power", "burgers", b(sub(BURGERS, B_EXPR,
      "fma(u_L, u_L, muladd(u_L, u_R, u_R * u_R)) * 6^-1")), {V}, None),
@@ -272,6 +285,14 @@ def test_parser_literal_coefficient_precedence():
     assert lhs.args[0] == "-" and lhs.args[1].args[0] == "*" and lhs.args[1].args[2].args[0] == "^"
     assert lhs.args[2].args[0] == "*" and lhs.args[2].args[2].args[0] == "^"
     assert rhs.args[0] == "/" and rhs.args[2].args[0] == "*"
+
+
+def test_computed_integer_division_is_tagged():
+    r = check(b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) * (1 / (2 * 3))")), "burgers")
+    assert r["verdict"] == V and "lit:text" in r["tags"]
+    assert any(x["text"] == "1/6" and x["inexact_binary"] for x in r["certificate"]["literals"])
+    r2 = check(b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) * (3 / (2 * 9))")), "burgers")
+    assert r2["verdict"] == V and "lit:text" in r2["tags"]     # 3/18 = 1/6 is not dyadic
 
 
 def test_tokenizer_bracket_markers_do_not_fail_the_whole_file():

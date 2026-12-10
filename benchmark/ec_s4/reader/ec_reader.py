@@ -118,9 +118,11 @@ def read_literal(text: str):
     if t.lower().startswith(("0x", "-0x")):
         if "p" in t.lower() or "." in t:
             raise ValueError("hex float")
-        return Fraction(int(t.replace("_", ""), 16)), {"kind": "int"}
+        # L5 (changed in review): 0x.. / 0b.. / 0o.. are unsigned integers in Julia (UInt8 ...), whose
+        # arithmetic wraps around; not read
+        raise ValueError("unsigned integer literal")
     if t.lower().startswith(("0b", "0o", "-0b", "-0o")):
-        return Fraction(int(t.replace("_", ""), 0)), {"kind": "int"}
+        raise ValueError("unsigned integer literal")
     m = _DEC.match(t)
     if not m:
         raise ValueError("unreadable literal")
@@ -1005,13 +1007,6 @@ class Evaluator:
                 return self.alg.const(v)
             x = self.ev(a[1], env)
             y = self.ev(a[2], env)
-            if op == "/" and Scanner.int_literal(a[1]) is not None and Scanner.int_literal(a[2]) is not None:
-                q = Fraction(Scanner.int_literal(a[1]), Scanner.int_literal(a[2]))
-                if inexact_in_binary(q):
-                    self.tags.add("lit:text")
-                    self.literals.append({"text": f"{a[1].args[0]}/{a[2].args[0]}", "value": str(q),
-                                          "kind": "integer division", "inexact_binary": True,
-                                          "loc": self.loc(env, nd)})
             return self.arith(op, x, y, env, nd)
         if k == "call":
             return self.call(nd, env)
@@ -1096,10 +1091,20 @@ class Evaluator:
         if isinstance(x, Vec):
             return Vec([self.negate(i, env, nd) for i in x.items])
         if isinstance(x, IntV):
-            return IntV(-x.k)
+            return self.int_value(-x.k, env, nd)
         raise Stop("negate")
 
+    def int_value(self, k, env, nd):
+        """An Int result of Int arithmetic (L6, changed in review: Int op Int stays an Int, as in Julia, so it
+        dispatches as Int); outside the Int64 range Julia wraps around: 'unparsed'."""
+        if not -2 ** 63 <= k < 2 ** 63:
+            self.sink("unparsed", "Int64 overflow in integer arithmetic", self.loc(env, nd))
+            raise Stop("Int64 overflow")
+        return IntV(k)
+
     def power(self, x, e, env, nd):
+        if isinstance(x, IntV) and e is not None and e >= 0:
+            return self.int_value(x.k ** e, env, nd)
         if isinstance(x, IntV):
             x = self.alg.const(x.k)
         if not isinstance(x, Sc):
@@ -1112,6 +1117,25 @@ class Evaluator:
         return v
 
     def arith(self, op, x, y, env, nd):
+        if isinstance(x, IntV) and isinstance(y, IntV):
+            if op == "+":
+                return self.int_value(x.k + y.k, env, nd)
+            if op == "-":
+                return self.int_value(x.k - y.k, env, nd)
+            if op == "*":
+                return self.int_value(x.k * y.k, env, nd)
+            if op == "/":
+                # Int / Int is a Float64 division: read as the exact rational, tagged [lit:text] if it is not
+                # exact in binary (N3; any Int operands, not only two literals: changed in review)
+                if y.k == 0:
+                    self.sink("unparsed", "integer division by zero", self.loc(env, nd))
+                    raise Stop("division by zero")
+                q = Fraction(x.k, y.k)
+                if inexact_in_binary(q):
+                    self.tags.add("lit:text")
+                    self.literals.append({"text": f"{x.k}/{y.k}", "value": str(q), "kind": "integer division",
+                                          "inexact_binary": True, "loc": self.loc(env, nd)})
+                return self.alg.const(q)
         x, y = self.scalar(x), self.scalar(y)
         A = self.alg
         loc = self.loc(env, nd)
