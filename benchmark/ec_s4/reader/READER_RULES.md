@@ -105,6 +105,18 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
   the field's expression is read like any code. The constructed struct's parameter field must then equal the
   parameter, else 'external call'. No such constructor, or more than one: 'external call: field ...'. Reason: a
   stored field is data; it is the formula only when the source itself says how it is computed from the parameter.
+  *Changed in review:* the struct must declare a parameter field (F2) for a derived field to be read (without one the
+  check above was vacuous and the constructor's argument was assumed to be the parameter), and `equations.gamma` on
+  a struct without a `gamma` field is 'external call: field ... (not a field of T)' (it was read as gamma).
+- **F4 constructors.** *New in review.* `new(...)` in an inner constructor stores its arguments in the fields of
+  that constructor's struct, in order (fewer arguments than fields: 'external call'). A call `T(...)` of a
+  same-source struct is Julia's default constructor (one argument per field, stored as given) only when T has no
+  inner constructor and no constructor method of that arity; otherwise it is resolved among T's constructor methods
+  (inner and outer) by D2 and inlined. Reason: an inner constructor removes the default one; the reader used to
+  treat `T(gamma, x)` as the default constructor even when an inner `T(g, c)` transformed `c` (false VERIFIED on a
+  toy). A struct whose body has a line that is neither a field nor a constructor (e.g. a Julia 1.8 `const` field),
+  or that is defined twice in the source, is not read: 'external call: field ... (struct body not read / several
+  struct definitions)'. (`resolve_ctor`, `struct_unreadable`, `StructDef.unread`)
 - **F2 parameter names.** Euler: `gamma` -> gamma. Shallow water: `gravity`, `gravitational_acceleration`, `g` -> g.
   Advection: `advection_velocity`, `a` -> a. Any other field name is a derived field (F1).
 - **F3 types are not read.** Type parameters in braces (`new{typeof(g)}(...)`, `SVector{3, T}`) and type

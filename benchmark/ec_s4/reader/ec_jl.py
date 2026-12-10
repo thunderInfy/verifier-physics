@@ -385,6 +385,7 @@ class StructDef:
     file: str
     line: int
     macros: list
+    unread: list = field(default_factory=list)   # struct-body lines that are neither a field nor a constructor
 
 
 @dataclass
@@ -649,7 +650,7 @@ def index_file(path: str, src: str) -> FileIndex:
                 k += 2
                 if toks[k].kind == "op" and toks[k].text == "{":
                     k = _close(toks, k)
-            fields = []
+            fields, unread = [], []
             m = _skip_nl(toks, k)
             while m < end - 1:
                 se = stmt_end(toks, m)
@@ -668,11 +669,14 @@ def index_file(path: str, src: str) -> FileIndex:
                         name, params, kwp, where, eq = _oneline_def(toks, m, se)
                         fx.functions.append(FuncDef(name, params, kwp, where, path, ft.line, ft.line,
                                                     (eq + 1, se), True, macros, None, sname, toks))
-                elif ft.kind == "id":
+                elif ft.kind == "id" and (se == m + 1 or toks[m + 1].text in ("::", "=")):
                     ttext = _text(toks, m + 2, se) if se > m + 1 and toks[m + 1].text == "::" else None
                     fields.append((ft.text, ttext))
+                elif not (ft.kind == "str" and se == m + 1):
+                    # e.g. a `const` field (Julia 1.8): skipping it would shift every later field by one
+                    unread.append(f"{ft.text} (line {ft.line})")
                 m = _skip_nl(toks, se)
-            fx.structs.append(StructDef(sname, sup, fields, path, toks[s].line, macros + lead))
+            fx.structs.append(StructDef(sname, sup, fields, path, toks[s].line, macros + lead, unread))
             return
         if t.kind == "kw" and t.text in ("abstract", "primitive"):
             k = j + 2

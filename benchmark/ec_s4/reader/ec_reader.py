@@ -163,6 +163,7 @@ class Source:
         self.funcs: dict[str, list] = {}
         self.structs: dict[str, J.StructDef] = {}
         self.abstract: dict[str, str | None] = {}
+        self.struct_dups: set = set()
         for path in sorted(files):
             try:
                 fx = J.index_file(path, files[path])
@@ -173,6 +174,8 @@ class Source:
             for fd in fx.functions:
                 self.funcs.setdefault(fd.name, []).append(fd)
             for sd in fx.structs:
+                if sd.name in self.structs:
+                    self.struct_dups.add(sd.name)
                 self.structs[sd.name] = sd
             self.abstract.update(fx.abstract)
 
@@ -229,12 +232,44 @@ def more_specific(src, a: J.FuncDef, b: J.FuncDef):
     return True
 
 
-def resolve(src: Source, name, arg_types, where_vars=()):
+def struct_unreadable(src: Source, T):
+    """Why the struct T cannot be read (F1, F4), or None."""
+    if T not in src.structs:
+        return "no struct definition in the source"
+    if T in src.struct_dups:
+        return "several struct definitions"
+    if src.structs[T].unread:
+        return "struct body not read: " + ", ".join(src.structs[T].unread)
+    return None
+
+
+def resolve_ctor(src: Source, T, arg_types):
+    """A call T(args...) of a same-source struct T (F4, changed in review): ('default', None) for Julia's default
+    constructor, ('method', fd) for a constructor method, or (None, why). Julia defines the default constructor
+    (one argument per field, stored as given) only when the struct has no inner constructor; then a call with
+    another arity, or any call when there are inner constructors, goes to a constructor method by D2."""
+    why = struct_unreadable(src, T)
+    if why:
+        return None, why
+    fields = src.structs[T].fields
+    inner = [fd for fd in src.funcs.get(T, []) if fd.owner_struct == T]
+    outer_same = [fd for fd in src.funcs.get(T, []) if fd.owner_struct is None and len(fd.params) == len(arg_types)]
+    if not inner and len(arg_types) == len(fields):
+        if outer_same:
+            return None, "default constructor and a constructor method of the same arity"
+        return "default", None
+    fd, n = resolve(src, T, arg_types, constructors=True)
+    if fd is None:
+        return None, f"constructor dispatch: {n} methods match"
+    return "method", fd
+
+
+def resolve(src: Source, name, arg_types, constructors=False):
     """Same-source methods for a call (D2): by name, positional arity, declared types; the unique most specific.
-    Returns (fd or None, number of candidates)."""
+    Returns (fd or None, number of candidates). Inner constructors are candidates only for `constructors`."""
     cands = []
     for fd in src.funcs.get(name, []):
-        if fd.owner_struct is not None:
+        if fd.owner_struct is not None and not constructors:
             continue
         if len(fd.params) != len(arg_types) or fd.kwparams or any(p.vararg or p.default for p in fd.params):
             continue
@@ -286,6 +321,7 @@ class Scanner:
         self.st = Static()
         self.seq = 0
         self.bodies = {}
+        self.extra = []
 
     def add(self, code, detail, loc, sub=""):
         self.seq += 1
@@ -311,6 +347,8 @@ class Scanner:
             self.st.reachable.append(fd)
             self.scope_macros(fd)
             todo += self.scan(fd, fd is self.key)
+            todo += self.extra
+            self.extra = []
         return self.st
 
     def scope_macros(self, fd):
@@ -438,11 +476,17 @@ class Scanner:
                     continue
                 if name in BUILTINS and not shadowed:
                     continue
-                if name in self.src.structs and (fd.owner_struct == name or
-                                                 len(nd.args[1]) == len(self.src.structs[name].fields)):
-                    continue   # default constructor with every field (F1)
                 types = [self.static_type(a, ptypes) for a in nd.args[1]]
-                tgt, ncand = resolve(self.src, name, types)
+                if name in self.src.structs:
+                    how, tgt = resolve_ctor(self.src, name, types)
+                    if how == "default":
+                        continue   # Julia's default constructor: the fields as given (F4)
+                    if how is None:
+                        self.add("external call", f"{name} ({tgt})", loc)
+                        continue
+                    ncand = 1
+                else:
+                    tgt, ncand = resolve(self.src, name, types)
                 if tgt is None and ncand == 0 and shadowed:
                     continue      # D6: no same-source method of the builtin's name can match: the builtin
                 if tgt is None:
@@ -575,20 +619,30 @@ class Scanner:
         obj, fname = nd.args
         if obj.kind == "id" and obj.args[0] in ptypes and ptypes[obj.args[0]] in self.src.structs:
             T = ptypes[obj.args[0]]
+            sd = self.src.structs[T]
+            names = [f for f, _ in sd.fields]
+            why = struct_unreadable(self.src, T)
+            if why:
+                self.add("external call", f"field {obj.args[0]}.{fname} ({why})", loc)
+                return
+            if fname not in names:
+                self.add("external call", f"field {obj.args[0]}.{fname} (not a field of {T})", loc)
+                return
             if fname in PARAM_FIELDS[self.kind]:
+                return
+            if not any(f in PARAM_FIELDS[self.kind] for f in names):
+                # F1 anchors a derived field to the parameter through the parameter field; without one, nothing
+                # shows that the constructor's argument is the parameter (changed in review)
+                self.add("external call", f"field {obj.args[0]}.{fname} ({T} has no parameter field)", loc)
                 return
             ctor, why = find_constructor(self.src, T)
             if ctor is None:
                 self.add("external call", f"field {obj.args[0]}.{fname} ({why})", loc)
                 return
-            sd = self.src.structs[T]
-            if fname not in [f for f, _ in sd.fields]:
-                self.add("external call", f"field {obj.args[0]}.{fname} (not a field of {T})", loc)
-                return
             if T not in self.st.ctor:
                 self.st.ctor[T] = ctor
                 self.scope_macros(ctor)
-                self.scan(ctor, False)
+                self.extra += self.scan(ctor, False)     # the constructor's own callees are scanned too
             return
         if obj.kind == "id" and obj.args[0] in ptypes:
             self.add("external call", f"field {obj.args[0]}.{fname} (argument type {ptypes[obj.args[0]]})", loc)
@@ -645,10 +699,10 @@ def _node_text(nd):
 
 def find_constructor(src: Source, T):
     """The one-argument constructor of struct T (F1): inner (calls new) or outer (calls T with all fields)."""
-    sd = src.structs.get(T)
-    if sd is None:
-        return None, "no struct definition in the source"
-    cands = [fd for fd in src.funcs.get(T, []) if len(fd.params) == 1 and not fd.kwparams]
+    why = struct_unreadable(src, T)
+    if why:
+        return None, why
+    cands =[fd for fd in src.funcs.get(T, []) if len(fd.params) == 1 and not fd.kwparams]
     if len(cands) != 1:
         return None, f"{len(cands)} one-argument constructors"
     return cands[0], ""
@@ -1203,10 +1257,8 @@ class Evaluator:
         return self.alg.atom(atom)
 
     def call_constructor(self, ctor, param, T):
-        sd = self.src.structs[T]
-        self.ctor_target = (T, [f for f, _ in sd.fields])
         v = self.call_function(ctor, [param])
-        if not isinstance(v, StructV):
+        if not isinstance(v, StructV) or v.type != T:
             self.sink("external call", f"constructor of {T} not read", ctor.loc)
             raise Stop("ctor")
         return v
@@ -1216,9 +1268,23 @@ class Evaluator:
         name = callee_name(f)
         loc = self.loc(env, nd)
         A = self.alg
-        if name == "new" or (name in self.src.structs and getattr(self, "ctor_target", (None,))[0] == name):
-            T, fields = self.ctor_target
+        if name == "new" or name in self.src.structs:
+            # F4: `new(...)` in an inner constructor stores the fields of its own struct; `T(...)` is Julia's
+            # default constructor only when T has no inner constructor, else a constructor method (D2)
             vals = [self.ev(x, env) for x in args]
+            if name == "new":
+                T = env.lookup("__fd__").owner_struct
+                how = "default" if T is not None else None
+                why = "new outside an inner constructor"
+            else:
+                T = name
+                how, why = resolve_ctor(self.src, T, [self.value_type(v) for v in vals])
+                if how == "method":
+                    return self.call_function(why, vals)
+            if how is None or struct_unreadable(self.src, T):
+                self.sink("external call", f"{name} ({why or struct_unreadable(self.src, T)})", loc)
+                raise Stop("constructor")
+            fields = [f for f, _ in self.src.structs[T].fields]
             if len(vals) != len(fields):
                 self.sink("external call", f"{name}(...) with {len(vals)} arguments", loc)
                 raise Stop("new")

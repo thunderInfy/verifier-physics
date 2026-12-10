@@ -214,6 +214,43 @@ CASES = [
     # the field is named inv_gamma_minus_one but the constructor stores 1 / (gamma + 1)
     ("v_field_name_lies", "euler1d", e1(head=sub(E1_HEAD, "inv(gamma - 1)", "inv(gamma + 1)")), {R}, None),
 
+    # ---- constructors (rule F4, fixed in review). With an inner constructor Julia has no default constructor, so
+    # the outer T(gamma) = T(gamma, inv(gamma - 1)) goes through the inner one, which stores 2c: not EC
+    ("v_inner_ctor_transforms", "euler1d", e1(head=sub(E1_HEAD, """    function CompressibleEulerEquations1D(gamma)
+        return new{typeof(gamma)}(gamma, inv(gamma - 1))
+    end
+end""", """    function CompressibleEulerEquations1D(gamma, c)
+        return new{typeof(gamma)}(gamma, 2 * c)
+    end
+end
+CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, inv(gamma - 1))""")), NOT_V, None),
+    # the same shape, EC in Julia (the inner constructor inverts): must not be REFUTED
+    ("r_inner_ctor_transforms", "euler1d", e1(head=sub(E1_HEAD, """    function CompressibleEulerEquations1D(gamma)
+        return new{typeof(gamma)}(gamma, inv(gamma - 1))
+    end
+end""", """    function CompressibleEulerEquations1D(gamma, c)
+        return new{typeof(gamma)}(gamma, inv(c))
+    end
+end
+CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, gamma - 1)""")), {V}, None),
+    # no inner constructor: the outer one-argument method uses the default constructor
+    ("r_outer_ctor_default", "euler1d", e1(head=sub(E1_HEAD, """    function CompressibleEulerEquations1D(gamma)
+        return new{typeof(gamma)}(gamma, inv(gamma - 1))
+    end
+end""", """end
+CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, inv(gamma - 1))""")), {V}, None),
+    # a `const` field line (Julia 1.8) was skipped, shifting the field order; `new` may leave fields undefined
+    ("v_const_field_shift", "euler1d", e1(head=sub(sub(E1_HEAD,
+     "struct CompressibleEulerEquations1D{RealT <: Real}\n    gamma::RealT",
+     "mutable struct CompressibleEulerEquations1D{RealT <: Real}\n    const gm1::RealT\n    gamma::RealT"),
+     "new{typeof(gamma)}(gamma, inv(gamma - 1))", "new{typeof(gamma)}(gamma, gamma)")), {U}, "external call"),
+    # no `gamma` field: nothing shows the constructor's argument is gamma
+    ("v_no_parameter_field", "euler1d", e1(head=E1_HEAD.replace("gamma::RealT", "kappa::RealT").replace(
+     "equations.gamma", "equations.kappa")), {U}, "external call"),
+    # equations.gamma on a struct without that field is a Julia error, not the parameter
+    ("v_parameter_field_missing", "euler1d", e1(head=sub(E1_HEAD, "    gamma::RealT\n", "    kappa::RealT\n")),
+     {U}, "external call"),
+
     # ---- parser: Julia precedence the reader must follow (fixed in review)
     # 0.5u^2 is 0.5 * (u^2) in Julia; it was read as (0.5u)^2
     ("v_literal_coefficient_power", "burgers", b(sub(BURGERS, B_EXPR, "(4 * 0.5u_L^2 + u_L * u_R + u_R^2) / 6")),
