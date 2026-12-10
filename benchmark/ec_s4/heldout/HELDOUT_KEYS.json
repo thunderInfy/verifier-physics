@@ -1,0 +1,3091 @@
+{
+ "what": "EC s4 held-out key set (rule H2): list_keys.py's M1-M3, unchanged, on the registry dependents of Trixi.jl (REGISTRY.json, rule H1). Listing only; no body read; no verdict; no prediction. Rules: module docstrings of benchmark/ec_s4/keys/list_keys.py and benchmark/ec_s4/heldout/list_heldout.py; prereg benchmark/prereg/20261210T024834Z-ec-s4-prereg-m-n.md section M.",
+ "prereg": "benchmark/prereg/20261210T024834Z-ec-s4-prereg-m-n.md",
+ "registry_commit": "7f3419e2678c18d47b5c008074c18f533b2a21b0",
+ "h3_fewer_than_5_in": true,
+ "counts": {
+  "keys": 58,
+  "in": 0,
+  "out": 58,
+  "out_by_reason": {
+   "system undetermined": 0,
+   "MHD / nonconservative system": 0,
+   "nonconservative pair or bathymetry": 36,
+   "other system": 22,
+   "system dimension not stated": 0,
+   "ES only": 0,
+   "energy phrase unmapped": 0
+  },
+  "in_by_system": {
+   "euler1d": 0,
+   "euler2d": 0,
+   "euler3d": 0,
+   "swe1d": 0,
+   "swe2d": 0,
+   "burgers": 0,
+   "advection": 0
+  },
+  "swe_removed_bathymetry_or_nonconservative_pair": 5,
+  "attached_non_key_definitions": 25
+ },
+ "repos": {
+  "ACoM-RWTH/AeroTrixi.jl": {
+   "package": "AeroTrixi",
+   "version": "0.6.1",
+   "git_tree_sha1": "8639ced9f9c46dbb5675730bb653641eb74817d6",
+   "subdir": null,
+   "record_commit": "8ff2905fad671e5d659c62ebc711e5a7abc44a1f",
+   "clone_head": "8ff2905fad671e5d659c62ebc711e5a7abc44a1f",
+   "trixi_resolved": "0.18.9",
+   "status": "SCANNED",
+   "keys": 4,
+   "files_excluded": 20,
+   "files_prose": 37,
+   "files_lib": 29
+  },
+  "JuliaHealth/BloodFlowTrixi.jl": {
+   "package": "BloodFlowTrixi",
+   "version": "0.2.0",
+   "git_tree_sha1": "ca0073d900fb44104989bf9eaf79131d9954d5a6",
+   "subdir": null,
+   "record_commit": "15849aa313fa18c5f90931d17d775c53c3b2af13",
+   "clone_head": "15849aa313fa18c5f90931d17d775c53c3b2af13",
+   "trixi_resolved": "0.17.24",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 17,
+   "files_prose": 12,
+   "files_lib": 19
+  },
+  "jackhfarrell/FermiSea.jl": {
+   "package": "FermiSea",
+   "version": "0.2.0",
+   "git_tree_sha1": "4df4cadba84d0d95d8276c4c2d861e099e7afe03",
+   "subdir": null,
+   "record_commit": "2962d49263b8d57597192b72bc26002e887bcb1d",
+   "clone_head": "2962d49263b8d57597192b72bc26002e887bcb1d",
+   "trixi_resolved": "0.15.10",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 12,
+   "files_prose": 24,
+   "files_lib": 17
+  },
+  "uofs-simlab/HydroTrixi.jl": {
+   "package": "HydroTrixi",
+   "version": "0.1.4",
+   "git_tree_sha1": "dcdefee2bb75b1aa5949fd85a67b5af8e37cb3d2",
+   "subdir": null,
+   "record_commit": "12e635f47cb078dbb654f23c3d88a96ccd6be84d",
+   "clone_head": "12e635f47cb078dbb654f23c3d88a96ccd6be84d",
+   "trixi_resolved": "0.17.24",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 18,
+   "files_prose": 20,
+   "files_lib": 39
+  },
+  "trixi-framework/libtrixi": {
+   "package": "LibTrixi",
+   "version": "0.2.0",
+   "git_tree_sha1": "bdccb67b769e4a05296f3bc4fc1f2ece88225a1c",
+   "subdir": "LibTrixi.jl",
+   "record_commit": "bfe8c6625f823706de3b7f8cde539c07582391c1",
+   "clone_head": "bfe8c6625f823706de3b7f8cde539c07582391c1",
+   "trixi_resolved": "0.17.24",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 6,
+   "files_prose": 13,
+   "files_lib": 6
+  },
+  "Arpit-Babbar/Tenkai.jl": {
+   "package": "Tenkai",
+   "version": "0.1.0",
+   "git_tree_sha1": "695dbe17402e0b192def8043d9e7b20ff9446962",
+   "subdir": null,
+   "record_commit": "f4ada1f082787a101ccb74d1a3078fef8cf084e0",
+   "clone_head": "f4ada1f082787a101ccb74d1a3078fef8cf084e0",
+   "trixi_resolved": "0.14.3",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 133,
+   "files_prose": 146,
+   "files_lib": 138
+  },
+  "oliver-mx/TermiteMoundInducedAirflowTrixi.jl": {
+   "package": "TermiteMoundInducedAirflowTrixi",
+   "version": "2.0.0",
+   "git_tree_sha1": "d3838351444e6faecb8338980422449b9d563e42",
+   "subdir": null,
+   "record_commit": "610e1081718923cc4529063b473d6da871532489",
+   "clone_head": "610e1081718923cc4529063b473d6da871532489",
+   "trixi_resolved": "0.16.27",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 19,
+   "files_prose": 26,
+   "files_lib": 11
+  },
+  "trixi-framework/Trixi2Vtk.jl": {
+   "package": "Trixi2Vtk",
+   "version": "0.3.34",
+   "git_tree_sha1": "3be4f002f650ece42b473518cf7acd640e9ba579",
+   "subdir": null,
+   "record_commit": "97a4bf39d9e4884d5337caec6f2981da0bac34c7",
+   "clone_head": "97a4bf39d9e4884d5337caec6f2981da0bac34c7",
+   "trixi_resolved": "0.18.9",
+   "status": "SCANNED",
+   "keys": 0,
+   "files_excluded": 13,
+   "files_prose": 9,
+   "files_lib": 6
+  },
+  "trixi-framework/TrixiAtmo.jl": {
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "git_tree_sha1": "8a21d0a4db844a73d82cfafd8ef53cc3c19d9739",
+   "subdir": null,
+   "record_commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "clone_head": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9",
+   "status": "SCANNED",
+   "keys": 31,
+   "files_excluded": 14,
+   "files_prose": 82,
+   "files_lib": 61
+  },
+  "trixi-framework/TrixiShallowWater.jl": {
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "git_tree_sha1": "5a9451dbeb01f15f242725b118456ba889283a88",
+   "subdir": null,
+   "record_commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "clone_head": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9",
+   "status": "SCANNED",
+   "keys": 23,
+   "files_excluded": 16,
+   "files_prose": 136,
+   "files_lib": 31
+  }
+ },
+ "repos_skipped": [],
+ "prose_hits": {
+  "ACoM-RWTH/AeroTrixi.jl": {
+   "EC": 20,
+   "ES": 4,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 2,
+   "unmapped": 7
+  },
+  "JuliaHealth/BloodFlowTrixi.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "jackhfarrell/FermiSea.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "uofs-simlab/HydroTrixi.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "trixi-framework/libtrixi": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "Arpit-Babbar/Tenkai.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "oliver-mx/TermiteMoundInducedAirflowTrixi.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "trixi-framework/Trixi2Vtk.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "trixi-framework/TrixiAtmo.jl": {
+   "EC": 11,
+   "ES": 16,
+   "energy": 1,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 3
+  },
+  "trixi-framework/TrixiShallowWater.jl": {
+   "EC": 8,
+   "ES": 13,
+   "energy": 2,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 7,
+   "unmapped": 20
+  }
+ },
+ "attached_non_key_hits": {
+  "ACoM-RWTH/AeroTrixi.jl": {
+   "EC": 1,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 1
+  },
+  "JuliaHealth/BloodFlowTrixi.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "jackhfarrell/FermiSea.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "uofs-simlab/HydroTrixi.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "trixi-framework/libtrixi": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "Arpit-Babbar/Tenkai.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "oliver-mx/TermiteMoundInducedAirflowTrixi.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "trixi-framework/Trixi2Vtk.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "trixi-framework/TrixiAtmo.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 6,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 2
+  },
+  "trixi-framework/TrixiShallowWater.jl": {
+   "EC": 2,
+   "ES": 0,
+   "energy": 2,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 1,
+   "unmapped": 10
+  }
+ },
+ "citation_hits": {
+  "ACoM-RWTH/AeroTrixi.jl": {
+   "EC": 2,
+   "ES": 2,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "JuliaHealth/BloodFlowTrixi.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "jackhfarrell/FermiSea.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "uofs-simlab/HydroTrixi.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "trixi-framework/libtrixi": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "Arpit-Babbar/Tenkai.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 1,
+   "unmapped": 0
+  },
+  "oliver-mx/TermiteMoundInducedAirflowTrixi.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "trixi-framework/Trixi2Vtk.jl": {
+   "EC": 0,
+   "ES": 0,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 0
+  },
+  "trixi-framework/TrixiAtmo.jl": {
+   "EC": 7,
+   "ES": 14,
+   "energy": 0,
+   "KEP": 3,
+   "PEP": 0,
+   "positivity": 0,
+   "unmapped": 4
+  },
+  "trixi-framework/TrixiShallowWater.jl": {
+   "EC": 2,
+   "ES": 33,
+   "energy": 0,
+   "KEP": 0,
+   "PEP": 0,
+   "positivity": 4,
+   "unmapped": 4
+  }
+ },
+ "count_classes": [
+  "EC",
+  "ES",
+  "energy",
+  "KEP",
+  "PEP",
+  "positivity",
+  "unmapped"
+ ],
+ "keys": [
+  {
+   "key_id": "ACoM-RWTH/AeroTrixi.jl:src/equations/compressible_euler_ms1T_2D.jl:404",
+   "repo": "ACoM-RWTH/AeroTrixi.jl",
+   "path": "src/equations/compressible_euler_ms1T_2D.jl",
+   "line": 404,
+   "language": "julia",
+   "name": "flux_oblapenko_etal",
+   "signature": "@inline function flux_oblapenko_etal(u_ll, u_rr, orientation::Integer,\n                                     equations::CompressibleEulerEquationsMs1T2D)",
+   "system_source": "CompressibleEulerEquationsMs1T2D",
+   "system": "other:CompressibleEulerEquationsMs1T2D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "entropy-conservative"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-conservative",
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 390,
+   "doc_source": "own docstring",
+   "docstring": "    flux_oblapenko_etal(u_ll, u_rr, orientation_or_normal_direction,\n                        equations::CompressibleEulerEquationsMs1T2D)\n\nThis flux is the multi-species entropy-conservative flux described in\n- Georgii Oblapenko, Manuel Torrilhon (2025)\n  Entropy-conservative high-order methods for high-enthalpy gas flows\n  [DOI: 10.1016/j.compfluid.2025.106640](https://doi.org/10.1016/j.compfluid.2025.106640)\n\nThe multi-species version is also described in\n- Georgii Oblapenko, Arseniy Tarnovskiy, Moritz Ertl, Manuel Torrilhon (2026)\n  Entropy-Stable Fluxes for High-Order Discontinuous Galerkin Simulations of High-Enthalpy Flows\n  [DOI: 10.1007/978-3-032-11115-9_36](https://doi.org/10.1007/978-3-032-11115-9_36)",
+   "citation_text": "- Georgii Oblapenko, Manuel Torrilhon (2025)\n  Entropy-conservative high-order methods for high-enthalpy gas flows\n  [DOI: 10.1016/j.compfluid.2025.106640](https://doi.org/10.1016/j.compfluid.2025.106640)\n- Georgii Oblapenko, Arseniy Tarnovskiy, Moritz Ertl, Manuel Torrilhon (2026)\n  Entropy-Stable Fluxes for High-Order Discontinuous Galerkin Simulations of High-Enthalpy Flows\n  [DOI: 10.1007/978-3-032-11115-9_36](https://doi.org/10.1007/978-3-032-11115-9_36)",
+   "notes": [],
+   "package": "AeroTrixi",
+   "version": "0.6.1",
+   "commit": "8ff2905fad671e5d659c62ebc711e5a7abc44a1f",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "ACoM-RWTH/AeroTrixi.jl:src/equations/compressible_euler_ms1T_2D.jl:519",
+   "repo": "ACoM-RWTH/AeroTrixi.jl",
+   "path": "src/equations/compressible_euler_ms1T_2D.jl",
+   "line": 519,
+   "language": "julia",
+   "name": "flux_oblapenko_etal",
+   "signature": "@inline function flux_oblapenko_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                                     equations::CompressibleEulerEquationsMs1T2D)",
+   "system_source": "CompressibleEulerEquationsMs1T2D",
+   "system": "other:CompressibleEulerEquationsMs1T2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "entropy-conservative"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-conservative",
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 390,
+   "doc_source": "names this method",
+   "docstring": "    flux_oblapenko_etal(u_ll, u_rr, orientation_or_normal_direction,\n                        equations::CompressibleEulerEquationsMs1T2D)\n\nThis flux is the multi-species entropy-conservative flux described in\n- Georgii Oblapenko, Manuel Torrilhon (2025)\n  Entropy-conservative high-order methods for high-enthalpy gas flows\n  [DOI: 10.1016/j.compfluid.2025.106640](https://doi.org/10.1016/j.compfluid.2025.106640)\n\nThe multi-species version is also described in\n- Georgii Oblapenko, Arseniy Tarnovskiy, Moritz Ertl, Manuel Torrilhon (2026)\n  Entropy-Stable Fluxes for High-Order Discontinuous Galerkin Simulations of High-Enthalpy Flows\n  [DOI: 10.1007/978-3-032-11115-9_36](https://doi.org/10.1007/978-3-032-11115-9_36)",
+   "citation_text": "- Georgii Oblapenko, Manuel Torrilhon (2025)\n  Entropy-conservative high-order methods for high-enthalpy gas flows\n  [DOI: 10.1016/j.compfluid.2025.106640](https://doi.org/10.1016/j.compfluid.2025.106640)\n- Georgii Oblapenko, Arseniy Tarnovskiy, Moritz Ertl, Manuel Torrilhon (2026)\n  Entropy-Stable Fluxes for High-Order Discontinuous Galerkin Simulations of High-Enthalpy Flows\n  [DOI: 10.1007/978-3-032-11115-9_36](https://doi.org/10.1007/978-3-032-11115-9_36)",
+   "notes": [
+    "docstring is the one at line 390, which names this method in its signature line"
+   ],
+   "package": "AeroTrixi",
+   "version": "0.6.1",
+   "commit": "8ff2905fad671e5d659c62ebc711e5a7abc44a1f",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "ACoM-RWTH/AeroTrixi.jl:src/equations/compressible_euler_ms1T_2D.jl:615",
+   "repo": "ACoM-RWTH/AeroTrixi.jl",
+   "path": "src/equations/compressible_euler_ms1T_2D.jl",
+   "line": 615,
+   "language": "julia",
+   "name": "flux_oblapenko_etal_taylor",
+   "signature": "@inline function flux_oblapenko_etal_taylor(u_ll, u_rr, orientation::Integer,\n                                            equations::CompressibleEulerEquationsMs1T2D)",
+   "system_source": "CompressibleEulerEquationsMs1T2D",
+   "system": "other:CompressibleEulerEquationsMs1T2D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "entropy-conservative"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-conservative",
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 596,
+   "doc_source": "own docstring",
+   "docstring": "    flux_oblapenko_etal_taylor(u_ll, u_rr, orientation_or_normal_direction,\n                        equations::CompressibleEulerEquationsMs1T2D)\n\nThis flux is a faster approximate version of the multi-species entropy-conservative flux described in\n- Georgii Oblapenko, Manuel Torrilhon (2025)\n  Entropy-conservative high-order methods for high-enthalpy gas flows\n  [DOI: 10.1016/j.compfluid.2025.106640](https://doi.org/10.1016/j.compfluid.2025.106640)\n\nThe approximation is described in\n- Beatriz Fagá, Georgii Oblapenko, Yiyang Zhu, Daniel Doehring, Manuel Torrilhon (2026)\n  Efficient high-order Discontinuous Galerkin simulations of multi-species high-enthalpy flows\n  [DOI: 10.48550/arXiv.2611.12511](https://doi.org/10.48550/arXiv.2611.12511)\n\nThe multi-species version is also described in\n- Georgii Oblapenko, Arseniy Tarnovskiy, Moritz Ertl, Manuel Torrilhon (2026)\n  Entropy-Stable Fluxes for High-Order Discontinuous Galerkin Simulations of High-Enthalpy Flows\n  [DOI: 10.1007/978-3-032-11115-9_36](https://doi.org/10.1007/978-3-032-11115-9_36)",
+   "citation_text": "- Georgii Oblapenko, Manuel Torrilhon (2025)\n  Entropy-conservative high-order methods for high-enthalpy gas flows\n  [DOI: 10.1016/j.compfluid.2025.106640](https://doi.org/10.1016/j.compfluid.2025.106640)\n- Beatriz Fagá, Georgii Oblapenko, Yiyang Zhu, Daniel Doehring, Manuel Torrilhon (2026)\n  Efficient high-order Discontinuous Galerkin simulations of multi-species high-enthalpy flows\n  [DOI: 10.48550/arXiv.2611.12511](https://doi.org/10.48550/arXiv.2611.12511)\n- Georgii Oblapenko, Arseniy Tarnovskiy, Moritz Ertl, Manuel Torrilhon (2026)\n  Entropy-Stable Fluxes for High-Order Discontinuous Galerkin Simulations of High-Enthalpy Flows\n  [DOI: 10.1007/978-3-032-11115-9_36](https://doi.org/10.1007/978-3-032-11115-9_36)",
+   "notes": [],
+   "package": "AeroTrixi",
+   "version": "0.6.1",
+   "commit": "8ff2905fad671e5d659c62ebc711e5a7abc44a1f",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "ACoM-RWTH/AeroTrixi.jl:src/equations/compressible_euler_ms1T_2D.jl:733",
+   "repo": "ACoM-RWTH/AeroTrixi.jl",
+   "path": "src/equations/compressible_euler_ms1T_2D.jl",
+   "line": 733,
+   "language": "julia",
+   "name": "flux_oblapenko_etal_taylor",
+   "signature": "@inline function flux_oblapenko_etal_taylor(u_ll, u_rr,\n                                            normal_direction::AbstractVector,\n                                            equations::CompressibleEulerEquationsMs1T2D)",
+   "system_source": "CompressibleEulerEquationsMs1T2D",
+   "system": "other:CompressibleEulerEquationsMs1T2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "entropy-conservative"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-conservative",
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 596,
+   "doc_source": "names this method",
+   "docstring": "    flux_oblapenko_etal_taylor(u_ll, u_rr, orientation_or_normal_direction,\n                        equations::CompressibleEulerEquationsMs1T2D)\n\nThis flux is a faster approximate version of the multi-species entropy-conservative flux described in\n- Georgii Oblapenko, Manuel Torrilhon (2025)\n  Entropy-conservative high-order methods for high-enthalpy gas flows\n  [DOI: 10.1016/j.compfluid.2025.106640](https://doi.org/10.1016/j.compfluid.2025.106640)\n\nThe approximation is described in\n- Beatriz Fagá, Georgii Oblapenko, Yiyang Zhu, Daniel Doehring, Manuel Torrilhon (2026)\n  Efficient high-order Discontinuous Galerkin simulations of multi-species high-enthalpy flows\n  [DOI: 10.48550/arXiv.2611.12511](https://doi.org/10.48550/arXiv.2611.12511)\n\nThe multi-species version is also described in\n- Georgii Oblapenko, Arseniy Tarnovskiy, Moritz Ertl, Manuel Torrilhon (2026)\n  Entropy-Stable Fluxes for High-Order Discontinuous Galerkin Simulations of High-Enthalpy Flows\n  [DOI: 10.1007/978-3-032-11115-9_36](https://doi.org/10.1007/978-3-032-11115-9_36)",
+   "citation_text": "- Georgii Oblapenko, Manuel Torrilhon (2025)\n  Entropy-conservative high-order methods for high-enthalpy gas flows\n  [DOI: 10.1016/j.compfluid.2025.106640](https://doi.org/10.1016/j.compfluid.2025.106640)\n- Beatriz Fagá, Georgii Oblapenko, Yiyang Zhu, Daniel Doehring, Manuel Torrilhon (2026)\n  Efficient high-order Discontinuous Galerkin simulations of multi-species high-enthalpy flows\n  [DOI: 10.48550/arXiv.2611.12511](https://doi.org/10.48550/arXiv.2611.12511)\n- Georgii Oblapenko, Arseniy Tarnovskiy, Moritz Ertl, Manuel Torrilhon (2026)\n  Entropy-Stable Fluxes for High-Order Discontinuous Galerkin Simulations of High-Enthalpy Flows\n  [DOI: 10.1007/978-3-032-11115-9_36](https://doi.org/10.1007/978-3-032-11115-9_36)",
+   "notes": [
+    "docstring is the one at line 596, which names this method in its signature line"
+   ],
+   "package": "AeroTrixi",
+   "version": "0.6.1",
+   "commit": "8ff2905fad671e5d659c62ebc711e5a7abc44a1f",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_energy_2d.jl:288",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_energy_2d.jl",
+   "line": 288,
+   "language": "julia",
+   "name": "flux_nonconservative_souza_etal",
+   "signature": "@inline function flux_nonconservative_souza_etal(u_ll, u_rr, aux_ll, aux_rr,\n                                                 normal_direction::AbstractVector,\n                                                 equations::CompressibleEulerEnergyEquations2D)",
+   "system_source": "CompressibleEulerEnergyEquations2D",
+   "system": "other:CompressibleEulerEnergyEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "energy preserving"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy-unmapped",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "energy phrase unmapped"
+   ],
+   "nonconservative_evidence": [
+    "nonconservative"
+   ],
+   "doc_line": 274,
+   "doc_source": "own docstring",
+   "docstring": "    flux_nonconservative_souza_etal(u_ll, u_rr, aux_ll, aux_rr,\n                                    normal_direction::AbstractVector,\n                                    equations::CompressibleEulerEnergyEquations2D)\n\nKinetic and potential energy preserving (KPEP) gravity term\nfor the [`CompressibleEulerEnergyEquations2D`](@ref)\ndeveloped by\n\n-  Souza et al.\n   The Flux-Differencing Discontinuous {G}alerkin Method Applied to\n   an Idealized Fully Compressible Nonhydrostatic Dry Atmosphere\n   [DOI: 10.1029/2022MS003527] (https://doi.org/10.1029/2022MS003527)",
+   "citation_text": "-  Souza et al.\n   The Flux-Differencing Discontinuous {G}alerkin Method Applied to\n   an Idealized Fully Compressible Nonhydrostatic Dry Atmosphere\n   [DOI: 10.1029/2022MS003527] (https://doi.org/10.1029/2022MS003527)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_energy_2d.jl:405",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_energy_2d.jl",
+   "line": 405,
+   "language": "julia",
+   "name": "flux_ranocha",
+   "signature": "@inline function flux_ranocha(u_ll, u_rr, aux_ll, aux_rr,\n                              normal_direction::AbstractVector,\n                              equations::CompressibleEulerEnergyEquations2D)",
+   "system_source": "CompressibleEulerEnergyEquations2D",
+   "system": "other:CompressibleEulerEnergyEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 390,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ranocha(u_ll, u_rr, aux_ll, aux_rr, normal_direction::AbstractVector,\n                 equations::CompressibleEulerEnergyEquations2D)\n\nEntropy conserving and kinetic energy preserving two-point flux by\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\nSee also\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_energy_3d.jl:397",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_energy_3d.jl",
+   "line": 397,
+   "language": "julia",
+   "name": "flux_chandrashekar",
+   "signature": "@inline function flux_chandrashekar(u_ll, u_rr, aux_ll, aux_rr,\n                                    normal_direction::AbstractVector,\n                                    equations::CompressibleEulerEnergyEquations3D)",
+   "system_source": "CompressibleEulerEnergyEquations3D",
+   "system": "other:CompressibleEulerEnergyEquations3D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Kinetic Energy Preserving",
+    "Entropy Stable"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 388,
+   "doc_source": "own docstring",
+   "docstring": "    flux_chandrashekar(u_ll, u_rr, aux_ll, aux_rr, normal_direction::AbstractVector, equations::CompressibleEulerEnergyEquations3D)\n\nEntropy conserving two-point flux by\n- Chandrashekar (2013)\n  Kinetic Energy Preserving and Entropy Stable Finite Volume Schemes\n  for Compressible Euler and Navier-Stokes Equations\n  [DOI: 10.4208/cicp.170712.010313a](https://doi.org/10.4208/cicp.170712.010313a)",
+   "citation_text": "- Chandrashekar (2013)\n  Kinetic Energy Preserving and Entropy Stable Finite Volume Schemes\n  for Compressible Euler and Navier-Stokes Equations\n  [DOI: 10.4208/cicp.170712.010313a](https://doi.org/10.4208/cicp.170712.010313a)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_energy_3d.jl:451",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_energy_3d.jl",
+   "line": 451,
+   "language": "julia",
+   "name": "flux_ranocha",
+   "signature": "@inline function flux_ranocha(u_ll, u_rr, aux_ll, aux_rr,\n                              normal_direction::AbstractVector,\n                              equations::CompressibleEulerEnergyEquations3D)",
+   "system_source": "CompressibleEulerEnergyEquations3D",
+   "system": "other:CompressibleEulerEnergyEquations3D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy Stability",
+    "Entropy Conserving",
+    "Kinetic Energy Preserving"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 436,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ranocha(u_ll, u_rr, aux_ll, aux_rr, normal_direction::AbstractVector,\n                 equations::CompressibleEulerEnergyEquations3D)\n\nEntropy conserving and kinetic energy preserving two-point flux by\n- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\nSee also\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "citation_text": "- Hendrik Ranocha (2018)\n  Generalised Summation-by-Parts Operators and Entropy Stability of Numerical Methods\n  for Hyperbolic Balance Laws\n  [PhD thesis, TU Braunschweig](https://cuvillier.de/en/shop/publications/7743)\n- Hendrik Ranocha (2020)\n  Entropy Conserving and Kinetic Energy Preserving Numerical Methods for\n  the Euler Equations Using Summation-by-Parts Operators\n  [Proceedings of ICOSAHOM 2018](https://doi.org/10.1007/978-3-030-39647-3_42)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_internal_energy_2d.jl:124",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_internal_energy_2d.jl",
+   "line": 124,
+   "language": "julia",
+   "name": "flux_conservative_etec",
+   "signature": "@inline function flux_conservative_etec(u_ll, u_rr, aux_ll, aux_rr,\n                                        normal_direction::AbstractVector,\n                                        equations::CompressibleEulerInternalEnergyEquations2D)",
+   "system_source": "CompressibleEulerInternalEnergyEquations2D",
+   "system": "other:CompressibleEulerInternalEnergyEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conserving",
+    "energy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "energy",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-Conservative"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 114,
+   "doc_source": "own docstring",
+   "docstring": "    flux_conservative_etec(u_ll, u_rr, aux_ll, aux_rr, normal_direction::AbstractVector,\n                           equations::CompressibleEulerInternalEnergyEquations2D)\n\nEntropy conserving, total energy conserving and kinetic energy preserving two-point flux by\n-  Marco Artiano, Hendrik Ranocha (2026)\n   On Affordable High-Order Entropy-Conservative/Stable and\n   Well-Balanced Methods for Nonconservative Hyperbolic Systems\n   [DOI: 10.48550/arXiv.2603.18978](https://arxiv.org/abs/2603.18978)",
+   "citation_text": "-  Marco Artiano, Hendrik Ranocha (2026)\n   On Affordable High-Order Entropy-Conservative/Stable and\n   Well-Balanced Methods for Nonconservative Hyperbolic Systems\n   [DOI: 10.48550/arXiv.2603.18978](https://arxiv.org/abs/2603.18978)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_internal_energy_2d.jl:159",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_internal_energy_2d.jl",
+   "line": 159,
+   "language": "julia",
+   "name": "flux_nonconservative_etec",
+   "signature": "@inline function flux_nonconservative_etec(u_ll, u_rr, aux_ll, aux_rr,\n                                           normal_direction::AbstractVector,\n                                           equations::CompressibleEulerInternalEnergyEquations2D)",
+   "system_source": "CompressibleEulerInternalEnergyEquations2D",
+   "system": "other:CompressibleEulerInternalEnergyEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "entropy conserving",
+    "energy conserving",
+    "kinetic energy preserving"
+   ],
+   "phrase_classes": [
+    "EC",
+    "energy",
+    "KEP"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "Entropy-Conservative"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system"
+   ],
+   "nonconservative_evidence": [
+    "Nonconservative",
+    "nonconservative"
+   ],
+   "doc_line": 149,
+   "doc_source": "own docstring",
+   "docstring": "    flux_nonconservative_etec(u_ll, u_rr, aux_ll, aux_rr, normal_direction::AbstractVector,\n                              equations::CompressibleEulerInternalEnergyEquations2D)\n\nNonconservative part of the entropy conserving, total energy conserving and kinetic energy preserving two-point flux by\n-  Marco Artiano, Hendrik Ranocha (2026)\n   On Affordable High-Order Entropy-Conservative/Stable and\n   Well-Balanced Methods for Nonconservative Hyperbolic Systems\n  [DOI: 10.48550/arXiv.2603.18978](https://arxiv.org/abs/2603.18978)",
+   "citation_text": "-  Marco Artiano, Hendrik Ranocha (2026)\n   On Affordable High-Order Entropy-Conservative/Stable and\n   Well-Balanced Methods for Nonconservative Hyperbolic Systems\n  [DOI: 10.48550/arXiv.2603.18978](https://arxiv.org/abs/2603.18978)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_internal_energy_2d.jl:190",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_internal_energy_2d.jl",
+   "line": 190,
+   "language": "julia",
+   "name": "flux_conservative_es",
+   "signature": "@inline function flux_conservative_es(u_ll, u_rr, aux_ll, aux_rr,\n                                      normal_direction::AbstractVector,\n                                      equations::CompressibleEulerInternalEnergyEquations2D)",
+   "system_source": "CompressibleEulerInternalEnergyEquations2D",
+   "system": "other:CompressibleEulerInternalEnergyEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy stable"
+   ],
+   "phrase_classes": [
+    "ES"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [
+    "Entropy-Conservative"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 180,
+   "doc_source": "own docstring",
+   "docstring": "    flux_conservative_es(u_ll, u_rr, aux_ll, aux_rr, normal_direction::AbstractVector,\n                         equations::CompressibleEulerInternalEnergyEquations2D)\n\nEntropy stable two-point flux by\n-  Marco Artiano, Hendrik Ranocha (2026)\n   On Affordable High-Order Entropy-Conservative/Stable and\n   Well-Balanced Methods for Nonconservative Hyperbolic Systems\n   [DOI: 10.48550/arXiv.2603.18978](https://arxiv.org/abs/2603.18978)",
+   "citation_text": "-  Marco Artiano, Hendrik Ranocha (2026)\n   On Affordable High-Order Entropy-Conservative/Stable and\n   Well-Balanced Methods for Nonconservative Hyperbolic Systems\n   [DOI: 10.48550/arXiv.2603.18978](https://arxiv.org/abs/2603.18978)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_internal_energy_2d.jl:242",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_internal_energy_2d.jl",
+   "line": 242,
+   "language": "julia",
+   "name": "flux_nonconservative_es",
+   "signature": "@inline function flux_nonconservative_es(u_ll, u_rr, aux_ll, aux_rr,\n                                         normal_direction::AbstractVector,\n                                         equations::CompressibleEulerInternalEnergyEquations2D)",
+   "system_source": "CompressibleEulerInternalEnergyEquations2D",
+   "system": "other:CompressibleEulerInternalEnergyEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "entropy stable"
+   ],
+   "phrase_classes": [
+    "ES"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [
+    "Entropy-Conservative"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "Nonconservative",
+    "nonconservative"
+   ],
+   "doc_line": 232,
+   "doc_source": "own docstring",
+   "docstring": "    flux_nonconservative_es(u_ll, u_rr, aux_ll, aux_rr, normal_direction::AbstractVector,\n                            equations::CompressibleEulerInternalEnergyEquations2D)\n\nNonconservative part of the entropy stable two-point flux by\n-  Marco Artiano, Hendrik Ranocha (2026)\n   On Affordable High-Order Entropy-Conservative/Stable and\n   Well-Balanced Methods for Nonconservative Hyperbolic Systems\n   [DOI: 10.48550/arXiv.2603.18978](https://arxiv.org/abs/2603.18978)",
+   "citation_text": "-  Marco Artiano, Hendrik Ranocha (2026)\n   On Affordable High-Order Entropy-Conservative/Stable and\n   Well-Balanced Methods for Nonconservative Hyperbolic Systems\n   [DOI: 10.48550/arXiv.2603.18978](https://arxiv.org/abs/2603.18978)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_potential_temperature_1d.jl:187",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_potential_temperature_1d.jl",
+   "line": 187,
+   "language": "julia",
+   "name": "flux_tec",
+   "signature": "@inline function flux_tec(u_ll, u_rr, orientation::Integer,\n                          equations::CompressibleEulerPotentialTemperatureEquations1D)",
+   "system_source": "CompressibleEulerPotentialTemperatureEquations1D",
+   "system": "other:CompressibleEulerPotentialTemperatureEquations1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy-unmapped",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system",
+    "energy phrase unmapped"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 178,
+   "doc_source": "own docstring",
+   "docstring": "    flux_tec(u_ll, u_rr, orientation_or_normal_direction, equations::CompressibleEulerPotentialTemperatureEquations1D)\n\nTotal energy conservative two-point flux by\n-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "citation_text": "-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_potential_temperature_1d.jl:217",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_potential_temperature_1d.jl",
+   "line": 217,
+   "language": "julia",
+   "name": "flux_ec",
+   "signature": "@inline function flux_ec(u_ll, u_rr, orientation::Integer,\n                         equations::CompressibleEulerPotentialTemperatureEquations1D)",
+   "system_source": "CompressibleEulerPotentialTemperatureEquations1D",
+   "system": "other:CompressibleEulerPotentialTemperatureEquations1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conservative"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 208,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ec(u_ll, u_rr, orientation_or_normal_direction, equations::CompressibleEulerPotentialTemperatureEquations1D)\n\nEntropy conservative two-point flux by\n-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "citation_text": "-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_potential_temperature_1d.jl:246",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_potential_temperature_1d.jl",
+   "line": 246,
+   "language": "julia",
+   "name": "flux_etec",
+   "signature": "@inline function flux_etec(u_ll, u_rr, orientation::Integer,\n                           equations::CompressibleEulerPotentialTemperatureEquations1D)",
+   "system_source": "CompressibleEulerPotentialTemperatureEquations1D",
+   "system": "other:CompressibleEulerPotentialTemperatureEquations1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy-unmapped",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system",
+    "energy phrase unmapped"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 237,
+   "doc_source": "own docstring",
+   "docstring": "    flux_etec(u_ll, u_rr, orientation_or_normal_direction, equations::CompressibleEulerPotentialTemperatureEquations1D)\n\nEntropy and total energy conservative two-point flux by\n-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "citation_text": "-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_potential_temperature_2d.jl:257",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_potential_temperature_2d.jl",
+   "line": 257,
+   "language": "julia",
+   "name": "flux_lmars_es",
+   "signature": "@inline function flux_lmars_es(u_ll, u_rr, aux_ll, aux_rr,\n                               normal_direction::AbstractVector,\n                               equations::CompressibleEulerPotentialTemperatureEquations2D)",
+   "system_source": "CompressibleEulerPotentialTemperatureEquations2D",
+   "system": "other:CompressibleEulerPotentialTemperatureEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy-stable"
+   ],
+   "phrase_classes": [
+    "ES"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "nonconservative"
+   ],
+   "doc_line": 243,
+   "doc_source": "own docstring",
+   "docstring": "    flux_lmars_es(u_ll, u_rr, aux_ll, aux_rr, normal_direction,\n                  equations::CompressibleEulerPotentialTemperatureEquations2D)\n\nEntropy-stable and well-balanced version of the low Mach number approximate Riemann solver\n[`FluxLMARS`](@ref) by\n- Marco Artiano, Kieran Ricardo, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2026)\n  Entropy-Stable and Well-Balanced Discontinuous Galerkin Methods for the Compressible\n  Euler Equations in Vector-Invariant Form\n  [arXiv: 2610.05820](https://arxiv.org/abs/2610.05820)\n\nIt returns the conservative and the nonconservative contribution of the surface flux as a\ntuple, see [`Trixi.combine_conservative_and_nonconservative_fluxes`](@ref).",
+   "citation_text": "- Marco Artiano, Kieran Ricardo, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2026)\n  Entropy-Stable and Well-Balanced Discontinuous Galerkin Methods for the Compressible\n  Euler Equations in Vector-Invariant Form\n  [arXiv: 2610.05820](https://arxiv.org/abs/2610.05820)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_potential_temperature_2d.jl:352",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_potential_temperature_2d.jl",
+   "line": 352,
+   "language": "julia",
+   "name": "flux_ec",
+   "signature": "@inline function flux_ec(u_ll, u_rr, aux_ll, aux_rr,\n                         normal_direction::AbstractVector,\n                         equations::CompressibleEulerPotentialTemperatureEquations2D)",
+   "system_source": "CompressibleEulerPotentialTemperatureEquations2D",
+   "system": "other:CompressibleEulerPotentialTemperatureEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conservative"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 342,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ec(u_ll, u_rr, aux_ll, aux_rr, normal_direction::AbstractVector,\n            equations::CompressibleEulerPotentialTemperatureEquations2D)\n\nEntropy conservative two-point flux by\n-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "citation_text": "-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_potential_temperature_2d.jl:387",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_potential_temperature_2d.jl",
+   "line": 387,
+   "language": "julia",
+   "name": "flux_tec",
+   "signature": "@inline function flux_tec(u_ll, u_rr, aux_ll, aux_rr,\n                          normal_direction::AbstractVector,\n                          equations::CompressibleEulerPotentialTemperatureEquations2D)",
+   "system_source": "CompressibleEulerPotentialTemperatureEquations2D",
+   "system": "other:CompressibleEulerPotentialTemperatureEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy-unmapped",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system",
+    "energy phrase unmapped"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 377,
+   "doc_source": "own docstring",
+   "docstring": "    flux_tec(u_ll, u_rr, aux_ll, aux_rr, normal_direction::AbstractVector,\n             equations::CompressibleEulerPotentialTemperatureEquations2D)\n\nTotal energy conservative two-point flux by\n-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "citation_text": "-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_potential_temperature_2d.jl:424",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_potential_temperature_2d.jl",
+   "line": 424,
+   "language": "julia",
+   "name": "flux_etec",
+   "signature": "@inline function flux_etec(u_ll, u_rr, aux_ll, aux_rr,\n                           normal_direction::AbstractVector,\n                           equations::CompressibleEulerPotentialTemperatureEquations2D)",
+   "system_source": "CompressibleEulerPotentialTemperatureEquations2D",
+   "system": "other:CompressibleEulerPotentialTemperatureEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy-unmapped",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system",
+    "energy phrase unmapped"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 414,
+   "doc_source": "own docstring",
+   "docstring": "    flux_etec(u_ll, u_rr, aux_ll, aux_rr, normal_direction::AbstractVector,\n              equations::CompressibleEulerPotentialTemperatureEquations2D)\n\nEntropy and total energy conservative two-point flux by\n-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "citation_text": "-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_potential_temperature_3d.jl:341",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_potential_temperature_3d.jl",
+   "line": 341,
+   "language": "julia",
+   "name": "flux_lmars_es",
+   "signature": "@inline function flux_lmars_es(u_ll, u_rr, aux_ll, aux_rr,\n                               normal_direction::AbstractVector,\n                               equations::CompressibleEulerPotentialTemperatureEquations3D)",
+   "system_source": "CompressibleEulerPotentialTemperatureEquations3D",
+   "system": "other:CompressibleEulerPotentialTemperatureEquations3D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy-stable"
+   ],
+   "phrase_classes": [
+    "ES"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "nonconservative"
+   ],
+   "doc_line": 326,
+   "doc_source": "own docstring",
+   "docstring": "    flux_lmars_es(u_ll, u_rr, aux_ll, aux_rr, normal_direction,\n                  equations::CompressibleEulerPotentialTemperatureEquations3D)\n\nEntropy-stable and well-balanced version of the low Mach number approximate Riemann solver\n[`FluxLMARS`](@ref) by\n- Marco Artiano, Kieran Ricardo, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2026)\n  Entropy-Stable and Well-Balanced Discontinuous Galerkin Methods for the Compressible\n  Euler Equations in Vector-Invariant Form\n  [arXiv: 2610.05820](https://arxiv.org/abs/2610.05820)\n\nLike [`flux_lmars_combined`](@ref), it returns the conservative and the nonconservative\ncontribution of the surface flux as a tuple, see\n[`Trixi.combine_conservative_and_nonconservative_fluxes`](@ref).",
+   "citation_text": "- Marco Artiano, Kieran Ricardo, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2026)\n  Entropy-Stable and Well-Balanced Discontinuous Galerkin Methods for the Compressible\n  Euler Equations in Vector-Invariant Form\n  [arXiv: 2610.05820](https://arxiv.org/abs/2610.05820)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_potential_temperature_3d.jl:540",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_potential_temperature_3d.jl",
+   "line": 540,
+   "language": "julia",
+   "name": "flux_tec",
+   "signature": "@inline function flux_tec(u_ll, u_rr, aux_ll, aux_rr,\n                          normal_direction::AbstractVector,\n                          equations::CompressibleEulerPotentialTemperatureEquations3D)",
+   "system_source": "CompressibleEulerPotentialTemperatureEquations3D",
+   "system": "other:CompressibleEulerPotentialTemperatureEquations3D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy-unmapped",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system",
+    "energy phrase unmapped"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 530,
+   "doc_source": "own docstring",
+   "docstring": "    flux_tec(u_ll, u_rr, aux_ll, aux_rr, normal_direction::AbstractVector,\n             equations::CompressibleEulerPotentialTemperatureEquations3D)\n\nTotal energy conservative two-point flux by\n-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "citation_text": "-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_potential_temperature_3d.jl:582",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_potential_temperature_3d.jl",
+   "line": 582,
+   "language": "julia",
+   "name": "flux_ec",
+   "signature": "@inline function flux_ec(u_ll, u_rr, aux_ll, aux_rr,\n                         normal_direction::AbstractVector,\n                         equations::CompressibleEulerPotentialTemperatureEquations3D)",
+   "system_source": "CompressibleEulerPotentialTemperatureEquations3D",
+   "system": "other:CompressibleEulerPotentialTemperatureEquations3D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conservative"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 572,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ec(u_ll, u_rr, aux_ll, aux_rr, normal_direction::AbstractVector,\n            equations::CompressibleEulerPotentialTemperatureEquations3D)\n\nEntropy conservative two-point flux by\n-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "citation_text": "-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_potential_temperature_3d.jl:621",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_potential_temperature_3d.jl",
+   "line": 621,
+   "language": "julia",
+   "name": "flux_etec",
+   "signature": "@inline function flux_etec(u_ll, u_rr, aux_ll, aux_rr,\n                           normal_direction::AbstractVector,\n                           equations::CompressibleEulerPotentialTemperatureEquations3D)",
+   "system_source": "CompressibleEulerPotentialTemperatureEquations3D",
+   "system": "other:CompressibleEulerPotentialTemperatureEquations3D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy-unmapped",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system",
+    "energy phrase unmapped"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 611,
+   "doc_source": "own docstring",
+   "docstring": "    flux_etec(u_ll, u_rr, aux_ll, aux_rr, normal_direction::AbstractVector,\n              equations::CompressibleEulerPotentialTemperatureEquations3D)\n\nEntropy and total energy conservative two-point flux by\n-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "citation_text": "-  Marco Artiano, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2025)\n   Structure-Preserving High-Order Methods for the Compressible Euler Equations\n   in Potential Temperature Formulation for Atmospheric Flows\n   (https://arxiv.org/abs/2509.10311)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_vector_invariant_3d.jl:119",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_vector_invariant_3d.jl",
+   "line": 119,
+   "language": "julia",
+   "name": "flux_etec",
+   "signature": "@inline function flux_etec(u_ll, u_rr, aux_ll, aux_rr,\n                           normal_direction::AbstractVector,\n                           equations::CompressibleEulerVectorInvariantEquations3D)",
+   "system_source": "CompressibleEulerVectorInvariantEquations3D",
+   "system": "other:CompressibleEulerVectorInvariantEquations3D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy-unmapped",
+   "citation_phrases": [
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "energy phrase unmapped"
+   ],
+   "nonconservative_evidence": [
+    "nonconservative"
+   ],
+   "doc_line": 106,
+   "doc_source": "own docstring",
+   "docstring": "    flux_etec(u_ll, u_rr, aux_ll, aux_rr, normal_direction,\n              equations::CompressibleEulerVectorInvariantEquations3D)\n\nEntropy and total energy conservative two-point flux by\n- Marco Artiano, Kieran Ricardo, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2026)\n  Entropy-Stable and Well-Balanced Discontinuous Galerkin Methods for the Compressible\n  Euler Equations in Vector-Invariant Form\n  [arXiv: 2610.05820](https://arxiv.org/abs/2610.05820)\n\nIt returns the conservative and the nonconservative contribution of the flux as a tuple,\nsee [`Trixi.combine_conservative_and_nonconservative_fluxes`](@ref).",
+   "citation_text": "- Marco Artiano, Kieran Ricardo, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2026)\n  Entropy-Stable and Well-Balanced Discontinuous Galerkin Methods for the Compressible\n  Euler Equations in Vector-Invariant Form\n  [arXiv: 2610.05820](https://arxiv.org/abs/2610.05820)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_euler_vector_invariant_3d.jl:199",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_vector_invariant_3d.jl",
+   "line": 199,
+   "language": "julia",
+   "name": "flux_lmars_es",
+   "signature": "@inline function flux_lmars_es(u_ll, u_rr, aux_ll, aux_rr,\n                               normal_direction::AbstractVector,\n                               equations::CompressibleEulerVectorInvariantEquations3D)",
+   "system_source": "CompressibleEulerVectorInvariantEquations3D",
+   "system": "other:CompressibleEulerVectorInvariantEquations3D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy-stable"
+   ],
+   "phrase_classes": [
+    "ES"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [
+    "Entropy-Stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "nonconservative"
+   ],
+   "doc_line": 180,
+   "doc_source": "own docstring",
+   "docstring": "    flux_lmars_es(u_ll, u_rr, aux_ll, aux_rr, normal_direction,\n                  equations::CompressibleEulerVectorInvariantEquations3D)\n\nEntropy-stable and well-balanced version of the low Mach number approximate Riemann solver\n[`FluxLMARS`](@ref) by\n- Marco Artiano, Kieran Ricardo, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2026)\n  Entropy-Stable and Well-Balanced Discontinuous Galerkin Methods for the Compressible\n  Euler Equations in Vector-Invariant Form\n  [arXiv: 2610.05820](https://arxiv.org/abs/2610.05820)\n\nLike [`flux_etec`](@ref), it returns the conservative and the nonconservative contribution\nof the surface flux as a tuple, see\n[`Trixi.combine_conservative_and_nonconservative_fluxes`](@ref).\n\nThe geopotential is continuous across interfaces, so the nonconservative gravity term, which\nis proportional to the jump of the geopotential, vanishes on the surface and is not computed\nhere.",
+   "citation_text": "- Marco Artiano, Kieran Ricardo, Oswald Knoth, Peter Spichtinger, Hendrik Ranocha (2026)\n  Entropy-Stable and Well-Balanced Discontinuous Galerkin Methods for the Compressible\n  Euler Equations in Vector-Invariant Form\n  [arXiv: 2610.05820](https://arxiv.org/abs/2610.05820)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_moist_euler_2d.jl:894",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_moist_euler_2d.jl",
+   "line": 894,
+   "language": "julia",
+   "name": "flux_chandrashekar",
+   "signature": "@inline function flux_chandrashekar(u_ll, u_rr, normal_direction::AbstractVector,\n                                    equations::CompressibleMoistEulerEquations2D)",
+   "system_source": "CompressibleMoistEulerEquations2D",
+   "system": "other:CompressibleMoistEulerEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy-Stable"
+   ],
+   "phrase_classes": [
+    "ES"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 890,
+   "doc_source": "own docstring",
+   "docstring": "Adjusted EC flux in a normal direction with R_q=0. This is based on\nA. Gouasmi, K. Duraisamy, S. M. Murman, Formulation of Entropy-Stable schemes for the\nmulticomponent compressible Euler equations, 4 Feb 2020, doi:10.1016/j.cma.2020.112912,\nhttps://arxiv.org/abs/1904.00972 [math.NA].",
+   "citation_text": null,
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/compressible_rainy_euler_2d.jl:854",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_rainy_euler_2d.jl",
+   "line": 854,
+   "language": "julia",
+   "name": "flux_ec_rain",
+   "signature": "@inline function flux_ec_rain(u_ll, u_rr, normal_direction::AbstractVector,\n                              equations::CompressibleRainyEulerEquations2D)",
+   "system_source": "CompressibleRainyEulerEquations2D",
+   "system": "other:CompressibleRainyEulerEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy-conserving"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 845,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ec_rain(u_ll, u_rr, normal_direction::AbstractVector,\n                 equations::CompressibleRainyEulerEquations2D)\n\nEntropy-conserving flux including rain, derived in:\nFabian Höck\nA Discontinuous Galerkin Method for Moist Atmospheric Dynamics with Rain\nMaster's thesis, University of Cologne, 2025",
+   "citation_text": null,
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/covariant_shallow_water_split.jl:100",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/covariant_shallow_water_split.jl",
+   "line": 100,
+   "language": "julia",
+   "name": "flux_ec",
+   "signature": "@inline function flux_ec(u_ll, u_rr, aux_vars_ll, aux_vars_rr,\n                         orientation::Integer,\n                         equations::SplitCovariantShallowWaterEquations2D)",
+   "system_source": "SplitCovariantShallowWaterEquations2D",
+   "system": "other:SplitCovariantShallowWaterEquations2D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "entropy-conservative",
+    "entropy-stable"
+   ],
+   "phrase_classes": [
+    "EC",
+    "ES"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system"
+   ],
+   "nonconservative_evidence": [
+    "nonconservative"
+   ],
+   "doc_line": 82,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ec(u_ll, u_rr, aux_vars_ll, aux_vars_rr,\n                               orientation::Integer,\n                               equations::SplitCovariantShallowWaterEquations2D)\n\nSymmetric part of an entropy-conservative flux for the shallow water equations in covariant\nform. Note that this does not include the pressure term or the non-symmetric curvature\ncorrection term. When used with [`flux_nonconservative_ec`](@ref) for the nonconservative volume and surface terms, this flux recovers the formulation described in the following\npaper for the special case of the Euclidean metric $G_{ab} = \\delta_{ab}$:\n- N. Wintermeyer, A. R. Winters, G. J. Gassner, and D. A. Kopriva (2017). An entropy stable\n  nodal discontinuous Galerkin method for the two dimensional shallow water equations on\n  unstructured curvilinear meshes with discontinuous bathymetry. Journal of Computational\n  Physics 300:240-242.\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)\n!!! warning \"Experimental implementation\"\n    The use of entropy-stable split-form/flux-differencing formulations for covariant\n    equations is an experimental feature and may change in future releases.",
+   "citation_text": "- N. Wintermeyer, A. R. Winters, G. J. Gassner, and D. A. Kopriva (2017). An entropy stable\n  nodal discontinuous Galerkin method for the two dimensional shallow water equations on\n  unstructured curvilinear meshes with discontinuous bathymetry. Journal of Computational\n  Physics 300:240-242.\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/covariant_shallow_water_split.jl:122",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/covariant_shallow_water_split.jl",
+   "line": 122,
+   "language": "julia",
+   "name": "flux_ec",
+   "signature": "@inline function flux_ec(u_ll, u_rr, aux_vars_ll, aux_vars_rr,\n                         normal_direction::AbstractArray,\n                         equations::SplitCovariantShallowWaterEquations2D)",
+   "system_source": "SplitCovariantShallowWaterEquations2D",
+   "system": "other:SplitCovariantShallowWaterEquations2D",
+   "system_from": "signature",
+   "direction": "none",
+   "phrases": [
+    "entropy-conservative",
+    "entropy-stable"
+   ],
+   "phrase_classes": [
+    "EC",
+    "ES"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system"
+   ],
+   "nonconservative_evidence": [
+    "nonconservative"
+   ],
+   "doc_line": 82,
+   "doc_source": "names this method",
+   "docstring": "    flux_ec(u_ll, u_rr, aux_vars_ll, aux_vars_rr,\n                               orientation::Integer,\n                               equations::SplitCovariantShallowWaterEquations2D)\n\nSymmetric part of an entropy-conservative flux for the shallow water equations in covariant\nform. Note that this does not include the pressure term or the non-symmetric curvature\ncorrection term. When used with [`flux_nonconservative_ec`](@ref) for the nonconservative volume and surface terms, this flux recovers the formulation described in the following\npaper for the special case of the Euclidean metric $G_{ab} = \\delta_{ab}$:\n- N. Wintermeyer, A. R. Winters, G. J. Gassner, and D. A. Kopriva (2017). An entropy stable\n  nodal discontinuous Galerkin method for the two dimensional shallow water equations on\n  unstructured curvilinear meshes with discontinuous bathymetry. Journal of Computational\n  Physics 300:240-242.\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)\n!!! warning \"Experimental implementation\"\n    The use of entropy-stable split-form/flux-differencing formulations for covariant\n    equations is an experimental feature and may change in future releases.",
+   "citation_text": "- N. Wintermeyer, A. R. Winters, G. J. Gassner, and D. A. Kopriva (2017). An entropy stable\n  nodal discontinuous Galerkin method for the two dimensional shallow water equations on\n  unstructured curvilinear meshes with discontinuous bathymetry. Journal of Computational\n  Physics 300:240-242.\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)",
+   "notes": [
+    "docstring is the one at line 82, which names this method in its signature line"
+   ],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/covariant_shallow_water_split.jl:157",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/covariant_shallow_water_split.jl",
+   "line": 157,
+   "language": "julia",
+   "name": "flux_nonconservative_ec",
+   "signature": "@inline function flux_nonconservative_ec(u_ll, u_rr, aux_vars_ll,\n                                         aux_vars_rr,\n                                         orientation::Integer,\n                                         equations::SplitCovariantShallowWaterEquations2D)",
+   "system_source": "SplitCovariantShallowWaterEquations2D",
+   "system": "other:SplitCovariantShallowWaterEquations2D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "entropy-conservative",
+    "entropy-stable"
+   ],
+   "phrase_classes": [
+    "EC",
+    "ES"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography",
+    "nonconservative"
+   ],
+   "doc_line": 145,
+   "doc_source": "own docstring",
+   "docstring": "    flux_nonconservative_ec(u_ll, u_rr, aux_vars_ll, aux_vars_rr,\n                            orientation::Integer,\n                            equations::SplitCovariantShallowWaterEquations2D)\n\n  Non-symmetric part of an entropy-conservative flux for the shallow water equations in\n  covariant form, consisting of pressure and bottom topography terms, as well as a\n  curvature correction term. This can be used for both the volume and surface terms.\n!!! warning \"Experimental implementation\"\n    The use of entropy-stable split-form/flux-differencing formulations for covariant\n    equations is an experimental feature and may change in future releases.",
+   "citation_text": null,
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/covariant_shallow_water_split.jl:186",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/covariant_shallow_water_split.jl",
+   "line": 186,
+   "language": "julia",
+   "name": "flux_nonconservative_ec",
+   "signature": "@inline function flux_nonconservative_ec(u_ll, u_rr, aux_vars_ll,\n                                         aux_vars_rr,\n                                         normal_direction::AbstractArray,\n                                         equations::SplitCovariantShallowWaterEquations2D)",
+   "system_source": "SplitCovariantShallowWaterEquations2D",
+   "system": "other:SplitCovariantShallowWaterEquations2D",
+   "system_from": "signature",
+   "direction": "none",
+   "phrases": [
+    "entropy-conservative",
+    "entropy-stable"
+   ],
+   "phrase_classes": [
+    "EC",
+    "ES"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography",
+    "nonconservative"
+   ],
+   "doc_line": 145,
+   "doc_source": "names this method",
+   "docstring": "    flux_nonconservative_ec(u_ll, u_rr, aux_vars_ll, aux_vars_rr,\n                            orientation::Integer,\n                            equations::SplitCovariantShallowWaterEquations2D)\n\n  Non-symmetric part of an entropy-conservative flux for the shallow water equations in\n  covariant form, consisting of pressure and bottom topography terms, as well as a\n  curvature correction term. This can be used for both the volume and surface terms.\n!!! warning \"Experimental implementation\"\n    The use of entropy-stable split-form/flux-differencing formulations for covariant\n    equations is an experimental feature and may change in future releases.",
+   "citation_text": null,
+   "notes": [
+    "docstring is the one at line 145, which names this method in its signature line"
+   ],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/covariant_shallow_water_split.jl:229",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/covariant_shallow_water_split.jl",
+   "line": 229,
+   "language": "julia",
+   "name": "flux_nonconservative_surface_simplified",
+   "signature": "@inline function flux_nonconservative_surface_simplified(u_ll, u_rr, aux_vars_ll,\n                                                         aux_vars_rr,\n                                                         orientation::Integer,\n                                                         equations::SplitCovariantShallowWaterEquations2D)",
+   "system_source": "SplitCovariantShallowWaterEquations2D",
+   "system": "other:SplitCovariantShallowWaterEquations2D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "entropy-stable"
+   ],
+   "phrase_classes": [
+    "ES"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography",
+    "nonconservative"
+   ],
+   "doc_line": 217,
+   "doc_source": "own docstring",
+   "docstring": "    flux_nonconservative_surface_simplified(u_ll, u_rr, aux_vars_ll, aux_vars_rr,\n                                            orientation::Integer,\n                                            equations::SplitCovariantShallowWaterEquations2D)\n\n  For bottom topography which is continuous across element interfaces, we can significantly\n  simplify the nonconservative surface terms, such that only the pressure contribution\n  remains. In such cases, this flux is equivalent to [`flux_nonconservative_ec`](@ref) when used as a surface flux, but should not be used as a volume flux.\n!!! warning \"Experimental implementation\"\n    The use of entropy-stable split-form/flux-differencing formulations for covariant\n    equations is an experimental feature and may change in future releases.",
+   "citation_text": null,
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/covariant_shallow_water_split.jl:250",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/covariant_shallow_water_split.jl",
+   "line": 250,
+   "language": "julia",
+   "name": "flux_nonconservative_surface_simplified",
+   "signature": "@inline function flux_nonconservative_surface_simplified(u_ll, u_rr, aux_vars_ll,\n                                                         aux_vars_rr,\n                                                         normal_direction::AbstractArray,\n                                                         equations::SplitCovariantShallowWaterEquations2D)",
+   "system_source": "SplitCovariantShallowWaterEquations2D",
+   "system": "other:SplitCovariantShallowWaterEquations2D",
+   "system_from": "signature",
+   "direction": "none",
+   "phrases": [
+    "entropy-stable"
+   ],
+   "phrase_classes": [
+    "ES"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography",
+    "nonconservative"
+   ],
+   "doc_line": 217,
+   "doc_source": "names this method",
+   "docstring": "    flux_nonconservative_surface_simplified(u_ll, u_rr, aux_vars_ll, aux_vars_rr,\n                                            orientation::Integer,\n                                            equations::SplitCovariantShallowWaterEquations2D)\n\n  For bottom topography which is continuous across element interfaces, we can significantly\n  simplify the nonconservative surface terms, such that only the pressure contribution\n  remains. In such cases, this flux is equivalent to [`flux_nonconservative_ec`](@ref) when used as a surface flux, but should not be used as a volume flux.\n!!! warning \"Experimental implementation\"\n    The use of entropy-stable split-form/flux-differencing formulations for covariant\n    equations is an experimental feature and may change in future releases.",
+   "citation_text": null,
+   "notes": [
+    "docstring is the one at line 217, which names this method in its signature line"
+   ],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/shallow_water_3d.jl:134",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/shallow_water_3d.jl",
+   "line": 134,
+   "language": "julia",
+   "name": "flux_wintermeyer_etal",
+   "signature": "@inline function flux_wintermeyer_etal(u_ll, u_rr,\n                                       normal_direction::AbstractVector,\n                                       equations::ShallowWaterEquations3D)",
+   "system_source": "ShallowWaterEquations3D",
+   "system": "other:ShallowWaterEquations3D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "energy conservative",
+    "entropy conservation"
+   ],
+   "phrase_classes": [
+    "energy",
+    "unmapped"
+   ],
+   "phrase_class": "energy-unmapped",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "energy phrase unmapped"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography"
+   ],
+   "doc_line": 118,
+   "doc_source": "own docstring",
+   "docstring": "    flux_wintermeyer_etal(u_ll, u_rr,\n                          normal_direction::AbstractVector,\n                          equations::ShallowWaterEquations3D)\n\nTotal energy conservative (mathematical entropy for shallow water equations) split form.\nWhen the bottom topography is nonzero this scheme will be well-balanced when used as a `volume_flux`.\nFor the `surface_flux` either [`flux_wintermeyer_etal`](@ref) or [`flux_fjordholm_etal`](@ref) can\nbe used to ensure well-balancedness and entropy conservation.\n\nFurther details are available in Theorem 1 of the paper:\n- Niklas Wintermeyer, Andrew R. Winters, Gregor J. Gassner and David A. Kopriva (2017)\n  An entropy stable nodal discontinuous Galerkin method for the two dimensional\n  shallow water equations on unstructured curvilinear meshes with discontinuous bathymetry\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)",
+   "citation_text": "- Niklas Wintermeyer, Andrew R. Winters, Gregor J. Gassner and David A. Kopriva (2017)\n  An entropy stable nodal discontinuous Galerkin method for the two dimensional\n  shallow water equations on unstructured curvilinear meshes with discontinuous bathymetry\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiAtmo.jl:src/equations/shallow_water_3d.jl:178",
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/shallow_water_3d.jl",
+   "line": 178,
+   "language": "julia",
+   "name": "flux_fjordholm_etal",
+   "signature": "@inline function flux_fjordholm_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                                     equations::ShallowWaterEquations3D)",
+   "system_source": "ShallowWaterEquations3D",
+   "system": "other:ShallowWaterEquations3D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy-unmapped",
+   "citation_phrases": [
+    "energy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "energy phrase unmapped"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography"
+   ],
+   "doc_line": 164,
+   "doc_source": "own docstring",
+   "docstring": "    flux_fjordholm_etal(u_ll, u_rr,\n                        normal_direction::AbstractVector,\n                        equations::ShallowWaterEquations3D)\n\nTotal energy conservative (mathematical entropy for shallow water equations). When the bottom topography\nis nonzero this should only be used as a surface flux otherwise the scheme will not be well-balanced.\nFor well-balancedness in the volume flux use [`flux_wintermeyer_etal`](@ref).\n\nDetails are available in Eq. (4.1) in the paper:\n- Ulrik S. Fjordholm, Siddhartha Mishra and Eitan Tadmor (2011)\n  Well-balanced and energy stable schemes for the shallow water equations with discontinuous topography\n  [DOI: 10.1016/j.jcp.2011.03.042](https://doi.org/10.1016/j.jcp.2011.03.042)",
+   "citation_text": "- Ulrik S. Fjordholm, Siddhartha Mishra and Eitan Tadmor (2011)\n  Well-balanced and energy stable schemes for the shallow water equations with discontinuous topography\n  [DOI: 10.1016/j.jcp.2011.03.042](https://doi.org/10.1016/j.jcp.2011.03.042)",
+   "notes": [],
+   "package": "TrixiAtmo",
+   "version": "0.2.0",
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_1d.jl:625",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_1d.jl",
+   "line": 625,
+   "language": "julia",
+   "name": "Trixi.flux_fjordholm_etal",
+   "signature": "@inline function Trixi.flux_fjordholm_etal(u_ll, u_rr, orientation::Integer,\n                                           equations::ShallowWaterEquations1D)",
+   "system_source": "ShallowWaterEquations1D",
+   "system": "swe1d",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy->EC",
+   "citation_phrases": [
+    "energy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography"
+   ],
+   "doc_line": 610,
+   "doc_source": "own docstring",
+   "docstring": "    flux_fjordholm_etal(u_ll, u_rr, orientation::Integer,\n                        equations::ShallowWaterEquations1D)\n    flux_fjordholm_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                        equations::ShallowWaterEquations1D)\n\nTotal energy conservative (mathematical entropy for shallow water equations). When the bottom topography\nis nonzero this should only be used as a surface flux otherwise the scheme will not be well-balanced.\nFor well-balancedness in the volume flux use [`flux_wintermeyer_etal`](@ref).\n\nDetails are available in Eq. (4.1) in the paper:\n- Ulrik S. Fjordholm, Siddhartha Mishr and Eitan Tadmor (2011)\n  Well-balanced and energy stable schemes for the shallow water equations with discontinuous topography\n  [DOI: 10.1016/j.jcp.2011.03.042](https://doi.org/10.1016/j.jcp.2011.03.042)",
+   "citation_text": "- Ulrik S. Fjordholm, Siddhartha Mishr and Eitan Tadmor (2011)\n  Well-balanced and energy stable schemes for the shallow water equations with discontinuous topography\n  [DOI: 10.1016/j.jcp.2011.03.042](https://doi.org/10.1016/j.jcp.2011.03.042)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_1d.jl:672",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_1d.jl",
+   "line": 672,
+   "language": "julia",
+   "name": "Trixi.flux_wintermeyer_etal",
+   "signature": "@inline function Trixi.flux_wintermeyer_etal(u_ll, u_rr, orientation::Integer,\n                                             equations::ShallowWaterEquations1D)",
+   "system_source": "ShallowWaterEquations1D",
+   "system": "swe1d",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "energy conservative",
+    "entropy conservation"
+   ],
+   "phrase_classes": [
+    "energy",
+    "unmapped"
+   ],
+   "phrase_class": "energy->EC",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography"
+   ],
+   "doc_line": 655,
+   "doc_source": "own docstring",
+   "docstring": "    flux_wintermeyer_etal(u_ll, u_rr, orientation::Integer,\n                          equations::ShallowWaterEquations1D)\n    flux_wintermeyer_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                          equations::ShallowWaterEquations1D)\n\nTotal energy conservative (mathematical entropy for shallow water equations) split form.\nWhen the bottom topography is nonzero this scheme will be well-balanced when used as a `volume_flux`.\nFor the `surface_flux` either [`flux_wintermeyer_etal`](@ref) or [`flux_fjordholm_etal`](@ref) can\nbe used to ensure well-balancedness and entropy conservation.\n\nFurther details are available in Theorem 1 of the paper:\n- Niklas Wintermeyer, Andrew R. Winters, Gregor J. Gassner and David A. Kopriva (2017)\n  An entropy stable nodal discontinuous Galerkin method for the two dimensional\n  shallow water equations on unstructured curvilinear meshes with discontinuous bathymetry\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)",
+   "citation_text": "- Niklas Wintermeyer, Andrew R. Winters, Gregor J. Gassner and David A. Kopriva (2017)\n  An entropy stable nodal discontinuous Galerkin method for the two dimensional\n  shallow water equations on unstructured curvilinear meshes with discontinuous bathymetry\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_2d.jl:1021",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_2d.jl",
+   "line": 1021,
+   "language": "julia",
+   "name": "Trixi.flux_fjordholm_etal",
+   "signature": "@inline function Trixi.flux_fjordholm_etal(u_ll, u_rr, orientation::Integer,\n                                           equations::ShallowWaterEquations2D)",
+   "system_source": "ShallowWaterEquations2D",
+   "system": "swe2d",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy->EC",
+   "citation_phrases": [
+    "energy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography"
+   ],
+   "doc_line": 1008,
+   "doc_source": "own docstring",
+   "docstring": "    flux_fjordholm_etal(u_ll, u_rr, orientation_or_normal_direction,\n                        equations::ShallowWaterEquations2D)\n\nTotal energy conservative (mathematical entropy for shallow water equations). When the bottom topography\nis nonzero this should only be used as a surface flux otherwise the scheme will not be well-balanced.\nFor well-balancedness in the volume flux use [`flux_wintermeyer_etal`](@ref).\n\nDetails are available in Eq. (4.1) in the paper:\n- Ulrik S. Fjordholm, Siddhartha Mishr and Eitan Tadmor (2011)\n  Well-balanced and energy stable schemes for the shallow water equations with discontinuous topography\n  [DOI: 10.1016/j.jcp.2011.03.042](https://doi.org/10.1016/j.jcp.2011.03.042)",
+   "citation_text": "- Ulrik S. Fjordholm, Siddhartha Mishr and Eitan Tadmor (2011)\n  Well-balanced and energy stable schemes for the shallow water equations with discontinuous topography\n  [DOI: 10.1016/j.jcp.2011.03.042](https://doi.org/10.1016/j.jcp.2011.03.042)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_2d.jl:1091",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_2d.jl",
+   "line": 1091,
+   "language": "julia",
+   "name": "Trixi.flux_wintermeyer_etal",
+   "signature": "@inline function Trixi.flux_wintermeyer_etal(u_ll, u_rr, orientation::Integer,\n                                             equations::ShallowWaterEquations2D)",
+   "system_source": "ShallowWaterEquations2D",
+   "system": "swe2d",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "energy conservative",
+    "entropy conservation"
+   ],
+   "phrase_classes": [
+    "energy",
+    "unmapped"
+   ],
+   "phrase_class": "energy->EC",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography"
+   ],
+   "doc_line": 1076,
+   "doc_source": "own docstring",
+   "docstring": "    flux_wintermeyer_etal(u_ll, u_rr, orientation_or_normal_direction,\n                          equations::ShallowWaterEquations2D)\n\nTotal energy conservative (mathematical entropy for shallow water equations) split form.\nWhen the bottom topography is nonzero this scheme will be well-balanced when used as a `volume_flux`.\nFor the `surface_flux` either [`flux_wintermeyer_etal`](@ref) or [`flux_fjordholm_etal`](@ref) can\nbe used to ensure well-balancedness and entropy conservation.\n\nFurther details are available in Theorem 1 of the paper:\n- Niklas Wintermeyer, Andrew R. Winters, Gregor J. Gassner and David A. Kopriva (2017)\n  An entropy stable nodal discontinuous Galerkin method for the two dimensional\n  shallow water equations on unstructured curvilinear meshes with discontinuous bathymetry\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)",
+   "citation_text": "- Niklas Wintermeyer, Andrew R. Winters, Gregor J. Gassner and David A. Kopriva (2017)\n  An entropy stable nodal discontinuous Galerkin method for the two dimensional\n  shallow water equations on unstructured curvilinear meshes with discontinuous bathymetry\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_2d.jl:1151",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_2d.jl",
+   "line": 1151,
+   "language": "julia",
+   "name": "(dissipation::DissipationLaxFriedrichsEntropyVariables)",
+   "signature": "function (dissipation::DissipationLaxFriedrichsEntropyVariables)(u_ll, u_rr,\n                                                                 orientation_or_normal_direction,\n                                                                 equations::ShallowWaterEquations2D)",
+   "system_source": "ShallowWaterEquations2D",
+   "system": "swe2d",
+   "system_from": "signature",
+   "direction": "orientation or normal (untyped)",
+   "phrases": [
+    "entropy stable"
+   ],
+   "phrase_classes": [
+    "ES"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography"
+   ],
+   "doc_line": 1149,
+   "doc_source": "own docstring",
+   "docstring": "Provably entropy stable and well-balanced local Lax-Friedrichs dissipation that avoids\nspurious dissipation in the bottom topography.",
+   "citation_text": null,
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_exner_1d.jl:230",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_exner_1d.jl",
+   "line": 230,
+   "language": "julia",
+   "name": "flux_nonconservative_ersing_etal",
+   "signature": "@inline function flux_nonconservative_ersing_etal(u_ll, u_rr,\n                                                  orientation::Integer,\n                                                  equations::ShallowWaterExnerEquations1D)",
+   "system_source": "ShallowWaterExnerEquations1D",
+   "system": "other:ShallowWaterExnerEquations1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "entropy conservative"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system"
+   ],
+   "nonconservative_evidence": [
+    "non-conservative",
+    "nonconservative"
+   ],
+   "doc_line": 219,
+   "doc_source": "own docstring",
+   "docstring": "    flux_nonconservative_ersing_etal(u_ll, u_rr, orientation, equations::ShallowWaterExnerEquations1D)\n\nNon-symmetric path-conservative two-point flux discretizing the nonconservative terms of the\n[`ShallowWaterExnerEquations1D`](@ref) which consists of the hydrostatic pressure of the fluid\nlayer and an additional pressure contribution from the sediment layer to obtain an entropy\ninequality.\n\nThis non-conservative flux should be used together with [`flux_ersing_etal`](@ref) to create a\nscheme that is entropy conservative and well-balanced.",
+   "citation_text": null,
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_exner_1d.jl:265",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_exner_1d.jl",
+   "line": 265,
+   "language": "julia",
+   "name": "flux_ersing_etal",
+   "signature": "@inline function flux_ersing_etal(u_ll, u_rr, orientation::Integer,\n                                  equations::ShallowWaterExnerEquations1D)",
+   "system_source": "ShallowWaterExnerEquations1D",
+   "system": "other:ShallowWaterExnerEquations1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conservative",
+    "entropy conservative",
+    "entropy stable"
+   ],
+   "phrase_classes": [
+    "EC",
+    "ES"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system"
+   ],
+   "nonconservative_evidence": [
+    "nonconservative"
+   ],
+   "doc_line": 254,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ersing_etal(u_ll, u_rr, orientation::Integer,\n                                     equations::ShallowWaterExnerEquations1D)\n\nEntropy conservative split form, without the hydrostatic pressure. This flux should be used\ntogether with the nonconservative [`flux_nonconservative_ersing_etal`](@ref) to create a scheme\nthat is entropy conservative and well-balanced.\n\nTo obtain an entropy stable formulation the `surface_flux` can be set as\n`FluxPlusDissipation(flux_ersing_etal, DissipationLocalLaxFriedrichs()), flux_nonconservative_ersing_etal`.",
+   "citation_text": null,
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_exner_2d.jl:266",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_exner_2d.jl",
+   "line": 266,
+   "language": "julia",
+   "name": "flux_nonconservative_ersing_etal",
+   "signature": "@inline function flux_nonconservative_ersing_etal(u_ll, u_rr,\n                                                  orientation::Integer,\n                                                  equations::ShallowWaterExnerEquations2D)",
+   "system_source": "ShallowWaterExnerEquations2D",
+   "system": "other:ShallowWaterExnerEquations2D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "entropy conservative"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system"
+   ],
+   "nonconservative_evidence": [
+    "non-conservative",
+    "nonconservative"
+   ],
+   "doc_line": 252,
+   "doc_source": "own docstring",
+   "docstring": "    flux_nonconservative_ersing_etal(u_ll, u_rr, orientation::Integer,\n                                     equations::ShallowWaterExnerEquations2D)\n    flux_nonconservative_ersing_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                                     equations::ShallowWaterExnerEquations2D)\n\nNon-symmetric path-conservative two-point flux discretizing the nonconservative terms of the\n[`ShallowWaterExnerEquations2D`](@ref) which consists of the hydrostatic pressure of the fluid\nlayer and an additional pressure contribution from the sediment layer to obtain an entropy\ninequality.\n\nThis non-conservative flux should be used together with [`flux_ersing_etal`](@ref) to create a\nscheme that is entropy conservative and well-balanced.",
+   "citation_text": null,
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_exner_2d.jl:294",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_exner_2d.jl",
+   "line": 294,
+   "language": "julia",
+   "name": "flux_nonconservative_ersing_etal",
+   "signature": "@inline function flux_nonconservative_ersing_etal(u_ll, u_rr,\n                                                  normal_direction::AbstractVector,\n                                                  equations::ShallowWaterExnerEquations2D)",
+   "system_source": "ShallowWaterExnerEquations2D",
+   "system": "other:ShallowWaterExnerEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "entropy conservative"
+   ],
+   "phrase_classes": [
+    "EC"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system"
+   ],
+   "nonconservative_evidence": [
+    "non-conservative",
+    "nonconservative"
+   ],
+   "doc_line": 252,
+   "doc_source": "names this method",
+   "docstring": "    flux_nonconservative_ersing_etal(u_ll, u_rr, orientation::Integer,\n                                     equations::ShallowWaterExnerEquations2D)\n    flux_nonconservative_ersing_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                                     equations::ShallowWaterExnerEquations2D)\n\nNon-symmetric path-conservative two-point flux discretizing the nonconservative terms of the\n[`ShallowWaterExnerEquations2D`](@ref) which consists of the hydrostatic pressure of the fluid\nlayer and an additional pressure contribution from the sediment layer to obtain an entropy\ninequality.\n\nThis non-conservative flux should be used together with [`flux_ersing_etal`](@ref) to create a\nscheme that is entropy conservative and well-balanced.",
+   "citation_text": null,
+   "notes": [
+    "docstring is the one at line 252, which names this method in its signature line"
+   ],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_exner_2d.jl:331",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_exner_2d.jl",
+   "line": 331,
+   "language": "julia",
+   "name": "flux_ersing_etal",
+   "signature": "@inline function flux_ersing_etal(u_ll, u_rr, orientation::Integer,\n                                  equations::ShallowWaterExnerEquations2D)",
+   "system_source": "ShallowWaterExnerEquations2D",
+   "system": "other:ShallowWaterExnerEquations2D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy conservative",
+    "entropy conservative",
+    "entropy stable"
+   ],
+   "phrase_classes": [
+    "EC",
+    "ES"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system"
+   ],
+   "nonconservative_evidence": [
+    "nonconservative"
+   ],
+   "doc_line": 318,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ersing_etal(u_ll, u_rr, orientation::Integer,\n                                     equations::ShallowWaterExnerEquations2D)\n    flux_ersing_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                                     equations::ShallowWaterExnerEquations2D)\n\nEntropy conservative split form, without the hydrostatic pressure. This flux should be used\ntogether with the nonconservative [`flux_nonconservative_ersing_etal`](@ref) to create a scheme\nthat is entropy conservative and well-balanced.\n\nTo obtain an entropy stable formulation the `surface_flux` can be set as\n`FluxPlusDissipation(flux_ersing_etal, DissipationLocalLaxFriedrichs()), flux_nonconservative_ersing_etal`.",
+   "citation_text": null,
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_exner_2d.jl:369",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_exner_2d.jl",
+   "line": 369,
+   "language": "julia",
+   "name": "flux_ersing_etal",
+   "signature": "@inline function flux_ersing_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                                  equations::ShallowWaterExnerEquations2D)",
+   "system_source": "ShallowWaterExnerEquations2D",
+   "system": "other:ShallowWaterExnerEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "Entropy conservative",
+    "entropy conservative",
+    "entropy stable"
+   ],
+   "phrase_classes": [
+    "EC",
+    "ES"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system"
+   ],
+   "nonconservative_evidence": [
+    "nonconservative"
+   ],
+   "doc_line": 318,
+   "doc_source": "names this method",
+   "docstring": "    flux_ersing_etal(u_ll, u_rr, orientation::Integer,\n                                     equations::ShallowWaterExnerEquations2D)\n    flux_ersing_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                                     equations::ShallowWaterExnerEquations2D)\n\nEntropy conservative split form, without the hydrostatic pressure. This flux should be used\ntogether with the nonconservative [`flux_nonconservative_ersing_etal`](@ref) to create a scheme\nthat is entropy conservative and well-balanced.\n\nTo obtain an entropy stable formulation the `surface_flux` can be set as\n`FluxPlusDissipation(flux_ersing_etal, DissipationLocalLaxFriedrichs()), flux_nonconservative_ersing_etal`.",
+   "citation_text": null,
+   "notes": [
+    "docstring is the one at line 318, which names this method in its signature line"
+   ],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_linearized_moments_1d.jl:226",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_linearized_moments_1d.jl",
+   "line": 226,
+   "language": "julia",
+   "name": "flux_careaga_etal",
+   "signature": "@inline function flux_careaga_etal(u_ll,\n                                   u_rr,\n                                   orientation::Integer,\n                                   equations::ShallowWaterLinearizedMomentEquations1D)",
+   "system_source": "ShallowWaterLinearizedMomentEquations1D",
+   "system": "other:ShallowWaterLinearizedMomentEquations1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "energy conservative",
+    "entropy stable"
+   ],
+   "phrase_classes": [
+    "ES",
+    "energy"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography",
+    "nonconservative"
+   ],
+   "doc_line": 210,
+   "doc_source": "own docstring",
+   "docstring": "    flux_careaga_etal(u_ll, u_rr, orientation::Integer,\n                                     equations::ShallowWaterLinearizedMomentEquations1D)\n\nTotal energy conservative split form, without the hydrostatic pressure.\nWhen the bottom topography is nonzero this scheme will be well-balanced when used with the \nnonconservative flux [`flux_nonconservative_careaga_etal`](@ref).\n\nTo obtain an entropy stable and well-balanced formulation the `surface_flux` can be set as\n`FluxPlusDissipation(flux_careaga_etal, DissipationLaxFriedrichsEntropyVariables()), flux_nonconservative_careaga_etal`.\n\nFor details see the paper:\n  - Julio Careaga, Patrick Ersing, Julian Koellermeier, Andrew R. Winters (2026)\n    Entropy analysis and entropy stable DG methods for the shallow water moment equations\n    [DOI: 10.48550/arXiv.2602.06513](https://doi.org/10.48550/arXiv.2602.06513)",
+   "citation_text": "  - Julio Careaga, Patrick Ersing, Julian Koellermeier, Andrew R. Winters (2026)\n    Entropy analysis and entropy stable DG methods for the shallow water moment equations\n    [DOI: 10.48550/arXiv.2602.06513](https://doi.org/10.48550/arXiv.2602.06513)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_moments_1d.jl:323",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_moments_1d.jl",
+   "line": 323,
+   "language": "julia",
+   "name": "flux_careaga_etal",
+   "signature": "@inline function flux_careaga_etal(u_ll,\n                                   u_rr,\n                                   orientation::Integer,\n                                   equations::ShallowWaterMomentEquations1D)",
+   "system_source": "ShallowWaterMomentEquations1D",
+   "system": "other:ShallowWaterMomentEquations1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "energy conservative",
+    "entropy stable"
+   ],
+   "phrase_classes": [
+    "ES",
+    "energy"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography",
+    "nonconservative"
+   ],
+   "doc_line": 307,
+   "doc_source": "own docstring",
+   "docstring": "    flux_careaga_etal(u_ll, u_rr, orientation::Integer,\n                                     equations::ShallowWaterMomentEquations1D)\n\nTotal energy conservative split form, without the hydrostatic pressure.\nWhen the bottom topography is nonzero this scheme will be well-balanced when used with the\nnonconservative flux [`flux_nonconservative_careaga_etal`](@ref).\n\nTo obtain an entropy stable and well-balanced formulation the `surface_flux` can be set as\n`FluxPlusDissipation(flux_careaga_etal, DissipationLaxFriedrichsEntropyVariables()), flux_nonconservative_careaga_etal`.\n\nFor details see the paper:\n  - Julio Careaga, Patrick Ersing, Julian Koellermeier, Andrew R. Winters (2026)\n    Entropy analysis and entropy stable DG methods for the shallow water moment equations\n    [DOI: 10.48550/arXiv.2602.06513](https://doi.org/10.48550/arXiv.2602.06513)",
+   "citation_text": "  - Julio Careaga, Patrick Ersing, Julian Koellermeier, Andrew R. Winters (2026)\n    Entropy analysis and entropy stable DG methods for the shallow water moment equations\n    [DOI: 10.48550/arXiv.2602.06513](https://doi.org/10.48550/arXiv.2602.06513)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_moments_1d.jl:432",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_moments_1d.jl",
+   "line": 432,
+   "language": "julia",
+   "name": "(dissipation::DissipationLaxFriedrichsEntropyVariables)",
+   "signature": "@inline function (dissipation::DissipationLaxFriedrichsEntropyVariables)(u_ll,\n                                                                         u_rr,\n                                                                         orientation_or_normal_direction,\n                                                                         equations::Union{ShallowWaterLinearizedMomentEquations1D,\n                                                                                          ShallowWaterMomentEquations1D})",
+   "system_source": "Union{ShallowWaterLinearizedMomentEquations1D, ShallowWaterMomentEquations1D}",
+   "system": "other:Union",
+   "system_from": "signature",
+   "direction": "orientation or normal (untyped)",
+   "phrases": [
+    "entropy stable"
+   ],
+   "phrase_classes": [
+    "ES"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography"
+   ],
+   "doc_line": 425,
+   "doc_source": "own docstring",
+   "docstring": "Provably entropy stable and well-balanced local Lax-Friedrichs dissipation for the SWME that avoids\nspurious dissipation in the bottom topography.\n\nFor details see the paper:\n  - Julio Careaga, Patrick Ersing, Julian Koellermeier, Andrew R. Winters (2026)\n    Entropy analysis and entropy stable DG methods for the shallow water moment equations\n    [DOI: 10.48550/arXiv.2602.06513](https://doi.org/10.48550/arXiv.2602.06513)",
+   "citation_text": "  - Julio Careaga, Patrick Ersing, Julian Koellermeier, Andrew R. Winters (2026)\n    Entropy analysis and entropy stable DG methods for the shallow water moment equations\n    [DOI: 10.48550/arXiv.2602.06513](https://doi.org/10.48550/arXiv.2602.06513)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_multilayer_1d.jl:377",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_multilayer_1d.jl",
+   "line": 377,
+   "language": "julia",
+   "name": "flux_ersing_etal",
+   "signature": "@inline function flux_ersing_etal(u_ll, u_rr,\n                                  orientation::Integer,\n                                  equations::ShallowWaterMultiLayerEquations1D)",
+   "system_source": "ShallowWaterMultiLayerEquations1D",
+   "system": "other:ShallowWaterMultiLayerEquations1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "energy conservative",
+    "entropy stable"
+   ],
+   "phrase_classes": [
+    "ES",
+    "energy"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography",
+    "nonconservative"
+   ],
+   "doc_line": 359,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ersing_etal(u_ll, u_rr, orientation::Integer,\n                                     equations::ShallowWaterMultiLayerEquations1D)\n\nTotal energy conservative (mathematical entropy for MLSWE) split form,\nwithout the hydrostatic pressure.\nWhen the bottom topography is nonzero this scheme will be well-balanced when used with the \nnonconservative [`flux_nonconservative_ersing_etal`](@ref).\n\nTo obtain an entropy stable formulation the `surface_flux` can be set as\n`FluxPlusDissipation(flux_ersing_etal, DissipationLocalLaxFriedrichs()), flux_nonconservative_ersing_etal`.\n\nIn the two-layer setting this combination is equivalent to the fluxes in:\n- Patrick Ersing, Andrew R. Winters (2023)\n  An entropy stable discontinuous Galerkin method for the two-layer shallow water equations on \n  curvilinear meshes\n  [DOI: 10.1007/s10915-024-02451-2](https://doi.org/10.1007/s10915-024-02451-2)",
+   "citation_text": "- Patrick Ersing, Andrew R. Winters (2023)\n  An entropy stable discontinuous Galerkin method for the two-layer shallow water equations on \n  curvilinear meshes\n  [DOI: 10.1007/s10915-024-02451-2](https://doi.org/10.1007/s10915-024-02451-2)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_multilayer_2d.jl:852",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_multilayer_2d.jl",
+   "line": 852,
+   "language": "julia",
+   "name": "flux_ersing_etal",
+   "signature": "@inline function flux_ersing_etal(u_ll, u_rr,\n                                  orientation::Integer,\n                                  equations::ShallowWaterMultiLayerEquations2D)",
+   "system_source": "ShallowWaterMultiLayerEquations2D",
+   "system": "other:ShallowWaterMultiLayerEquations2D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "energy conservative",
+    "entropy stable"
+   ],
+   "phrase_classes": [
+    "ES",
+    "energy"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography",
+    "nonconservative"
+   ],
+   "doc_line": 832,
+   "doc_source": "own docstring",
+   "docstring": "    flux_ersing_etal(u_ll, u_rr, orientation::Integer,\n                                     equations::ShallowWaterMultiLayerEquations2D)\n    flux_ersing_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                                     equations::ShallowWaterMultiLayerEquations2D)\n\nTotal energy conservative (mathematical entropy for MLSWE) split form,\nwithout the hydrostatic pressure.\nWhen the bottom topography is nonzero this scheme will be well-balanced when used with the\nnonconservative [`flux_nonconservative_ersing_etal`](@ref).\n\nTo obtain an entropy stable formulation the `surface_flux` can be set as\n`FluxPlusDissipation(flux_ersing_etal, DissipationLocalLaxFriedrichs()), flux_nonconservative_ersing_etal`.\n\nIn the two-layer setting this combination is equivalent to the fluxes in:\n- Patrick Ersing, Andrew R. Winters (2023)\n  An entropy stable discontinuous Galerkin method for the two-layer shallow water equations on\n  curvilinear meshes\n  [DOI: 10.1007/s10915-024-02451-2](https://doi.org/10.1007/s10915-024-02451-2)",
+   "citation_text": "- Patrick Ersing, Andrew R. Winters (2023)\n  An entropy stable discontinuous Galerkin method for the two-layer shallow water equations on\n  curvilinear meshes\n  [DOI: 10.1007/s10915-024-02451-2](https://doi.org/10.1007/s10915-024-02451-2)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_multilayer_2d.jl:891",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_multilayer_2d.jl",
+   "line": 891,
+   "language": "julia",
+   "name": "flux_ersing_etal",
+   "signature": "@inline function flux_ersing_etal(u_ll, u_rr,\n                                  normal_direction::AbstractVector,\n                                  equations::ShallowWaterMultiLayerEquations2D)",
+   "system_source": "ShallowWaterMultiLayerEquations2D",
+   "system": "other:ShallowWaterMultiLayerEquations2D",
+   "system_from": "signature",
+   "direction": "normal vector",
+   "phrases": [
+    "energy conservative",
+    "entropy stable"
+   ],
+   "phrase_classes": [
+    "ES",
+    "energy"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography",
+    "nonconservative"
+   ],
+   "doc_line": 832,
+   "doc_source": "names this method",
+   "docstring": "    flux_ersing_etal(u_ll, u_rr, orientation::Integer,\n                                     equations::ShallowWaterMultiLayerEquations2D)\n    flux_ersing_etal(u_ll, u_rr, normal_direction::AbstractVector,\n                                     equations::ShallowWaterMultiLayerEquations2D)\n\nTotal energy conservative (mathematical entropy for MLSWE) split form,\nwithout the hydrostatic pressure.\nWhen the bottom topography is nonzero this scheme will be well-balanced when used with the\nnonconservative [`flux_nonconservative_ersing_etal`](@ref).\n\nTo obtain an entropy stable formulation the `surface_flux` can be set as\n`FluxPlusDissipation(flux_ersing_etal, DissipationLocalLaxFriedrichs()), flux_nonconservative_ersing_etal`.\n\nIn the two-layer setting this combination is equivalent to the fluxes in:\n- Patrick Ersing, Andrew R. Winters (2023)\n  An entropy stable discontinuous Galerkin method for the two-layer shallow water equations on\n  curvilinear meshes\n  [DOI: 10.1007/s10915-024-02451-2](https://doi.org/10.1007/s10915-024-02451-2)",
+   "citation_text": "- Patrick Ersing, Andrew R. Winters (2023)\n  An entropy stable discontinuous Galerkin method for the two-layer shallow water equations on\n  curvilinear meshes\n  [DOI: 10.1007/s10915-024-02451-2](https://doi.org/10.1007/s10915-024-02451-2)",
+   "notes": [
+    "docstring is the one at line 832, which names this method in its signature line"
+   ],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_multilayer_2d.jl:1010",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_multilayer_2d.jl",
+   "line": 1010,
+   "language": "julia",
+   "name": "(dissipation::DissipationLaxFriedrichsEntropyVariables)",
+   "signature": "function (dissipation::DissipationLaxFriedrichsEntropyVariables)(u_ll, u_rr,\n                                                                 orientation_or_normal_direction,\n                                                                 equations::ShallowWaterMultiLayerEquations2D{4,\n                                                                                                              1,\n                                                                                                              T}) w",
+   "system_source": "ShallowWaterMultiLayerEquations2D{4, 1, T}",
+   "system": "other:ShallowWaterMultiLayerEquations2D",
+   "system_from": "signature",
+   "direction": "orientation or normal (untyped)",
+   "phrases": [
+    "entropy stable"
+   ],
+   "phrase_classes": [
+    "ES"
+   ],
+   "phrase_class": "ES-only",
+   "citation_phrases": [],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "ES only"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography"
+   ],
+   "doc_line": 1008,
+   "doc_source": "own docstring",
+   "docstring": "Provably entropy stable and well-balanced local Lax-Friedrichs dissipation that avoids\nspurious dissipation in the bottom topography.",
+   "citation_text": null,
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_quasi_1d.jl:186",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_quasi_1d.jl",
+   "line": 186,
+   "language": "julia",
+   "name": "Trixi.flux_chan_etal",
+   "signature": "@inline function Trixi.flux_chan_etal(u_ll, u_rr, orientation::Integer,\n                                      equations::ShallowWaterEquationsQuasi1D)",
+   "system_source": "ShallowWaterEquationsQuasi1D",
+   "system": "other:ShallowWaterEquationsQuasi1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy-unmapped",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "energy phrase unmapped"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography"
+   ],
+   "doc_line": 172,
+   "doc_source": "own docstring",
+   "docstring": "    flux_chan_etal(u_ll, u_rr, orientation,\n                   equations::ShallowWaterEquationsQuasi1D)\n\nTotal energy conservative (mathematical entropy for quasi 1D shallow water equations) split form.\nWhen the bottom topography is nonzero this scheme will be well-balanced when used as a `volume_flux`.\nThe `surface_flux` should still use, e.g., [`FluxPlusDissipation(flux_chan_etal, DissipationLocalLaxFriedrichs())`](@extref Trixi.FluxPlusDissipation).\n\nFurther details are available in the paper:\n- Jesse Chan, Khemraj Shukla, Xinhui Wu, Ruofeng Liu, Prani Nalluri (2023) \n  High order entropy stable schemes for the quasi-one-dimensional\n  shallow water and compressible Euler equations\n  [DOI: 10.48550/arXiv.2307.12089](https://doi.org/10.48550/arXiv.2307.12089)",
+   "citation_text": "- Jesse Chan, Khemraj Shukla, Xinhui Wu, Ruofeng Liu, Prani Nalluri (2023) \n  High order entropy stable schemes for the quasi-one-dimensional\n  shallow water and compressible Euler equations\n  [DOI: 10.48550/arXiv.2307.12089](https://doi.org/10.48550/arXiv.2307.12089)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_two_layer_1d.jl:284",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_two_layer_1d.jl",
+   "line": 284,
+   "language": "julia",
+   "name": "Trixi.flux_wintermeyer_etal",
+   "signature": "@inline function Trixi.flux_wintermeyer_etal(u_ll, u_rr,\n                                             orientation::Integer,\n                                             equations::ShallowWaterTwoLayerEquations1D)",
+   "system_source": "ShallowWaterTwoLayerEquations1D",
+   "system": "other:ShallowWaterTwoLayerEquations1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy-unmapped",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "energy phrase unmapped"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography",
+    "nonconservative"
+   ],
+   "doc_line": 268,
+   "doc_source": "own docstring",
+   "docstring": "    flux_wintermeyer_etal(u_ll, u_rr, orientation,\n                          equations::ShallowWaterTwoLayerEquations1D)\n\nTotal energy conservative (mathematical entropy for two-layer shallow water equations) split form.\nWhen the bottom topography is nonzero this scheme will be well-balanced when used with the \nnonconservative [`flux_nonconservative_ersing_etal`](@ref). To obtain the flux for the\ntwo-layer shallow water equations the flux that is described in the paper for the normal shallow \nwater equations is used within each layer.\n\nFurther details are available in Theorem 1 of the paper:\n- Niklas Wintermeyer, Andrew R. Winters, Gregor J. Gassner and David A. Kopriva (2017)\n  An entropy stable nodal discontinuous Galerkin method for the two dimensional\n  shallow water equations on unstructured curvilinear meshes with discontinuous bathymetry\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)",
+   "citation_text": "- Niklas Wintermeyer, Andrew R. Winters, Gregor J. Gassner and David A. Kopriva (2017)\n  An entropy stable nodal discontinuous Galerkin method for the two dimensional\n  shallow water equations on unstructured curvilinear meshes with discontinuous bathymetry\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_two_layer_1d.jl:323",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_two_layer_1d.jl",
+   "line": 323,
+   "language": "julia",
+   "name": "flux_es_ersing_etal",
+   "signature": "@inline function flux_es_ersing_etal(u_ll, u_rr,\n                                     orientation::Integer,\n                                     equations::ShallowWaterTwoLayerEquations1D)",
+   "system_source": "ShallowWaterTwoLayerEquations1D",
+   "system": "other:ShallowWaterTwoLayerEquations1D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "Entropy stable",
+    "entropy conservative"
+   ],
+   "phrase_classes": [
+    "EC",
+    "ES"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 310,
+   "doc_source": "own docstring",
+   "docstring": "    flux_es_ersing_etal(u_ll, u_rr, orientation_or_normal_direction,\n                        equations::ShallowWaterTwoLayerEquations1D)\nEntropy stable surface flux for the two-layer shallow water equations. Uses the entropy conservative \n[`flux_wintermeyer_etal`](@ref) and adds a Lax-Friedrichs type dissipation dependent on the jump of \nentropy variables. \n\nFor further details see:\n- Patrick Ersing, Andrew R. Winters (2023)\n  An entropy stable discontinuous Galerkin method for the two-layer shallow water equations on \n  curvilinear meshes\n  [DOI: 10.1007/s10915-024-02451-2](https://doi.org/10.1007/s10915-024-02451-2)",
+   "citation_text": "- Patrick Ersing, Andrew R. Winters (2023)\n  An entropy stable discontinuous Galerkin method for the two-layer shallow water equations on \n  curvilinear meshes\n  [DOI: 10.1007/s10915-024-02451-2](https://doi.org/10.1007/s10915-024-02451-2)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_two_layer_2d.jl:433",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_two_layer_2d.jl",
+   "line": 433,
+   "language": "julia",
+   "name": "Trixi.flux_wintermeyer_etal",
+   "signature": "@inline function Trixi.flux_wintermeyer_etal(u_ll, u_rr,\n                                             orientation::Integer,\n                                             equations::ShallowWaterTwoLayerEquations2D)",
+   "system_source": "ShallowWaterTwoLayerEquations2D",
+   "system": "other:ShallowWaterTwoLayerEquations2D",
+   "system_from": "signature",
+   "direction": "integer orientation",
+   "phrases": [
+    "energy conservative"
+   ],
+   "phrase_classes": [
+    "energy"
+   ],
+   "phrase_class": "energy-unmapped",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "nonconservative pair or bathymetry",
+   "out_reasons": [
+    "nonconservative pair or bathymetry",
+    "other system",
+    "energy phrase unmapped"
+   ],
+   "nonconservative_evidence": [
+    "bottom topography",
+    "nonconservative"
+   ],
+   "doc_line": 414,
+   "doc_source": "own docstring",
+   "docstring": "    flux_wintermeyer_etal(u_ll, u_rr, orientation,\n                          equations::ShallowWaterTwoLayerEquations2D)\n    flux_wintermeyer_etal(u_ll, u_rr,\n                          normal_direction::AbstractVector,\n                          equations::ShallowWaterTwoLayerEquations2D)\n\nTotal energy conservative (mathematical entropy for two-layer shallow water equations) split form.\nWhen the bottom topography is nonzero this scheme will be well-balanced when used with the \nnonconservative [`flux_nonconservative_ersing_etal`](@ref). To obtain the flux for the\ntwo-layer shallow water equations the flux that is described in the paper for the normal shallow \nwater equations is used within each layer.\n\nFurther details are available in Theorem 1 of the paper:\n- Niklas Wintermeyer, Andrew R. Winters, Gregor J. Gassner and David A. Kopriva (2017)\n  An entropy stable nodal discontinuous Galerkin method for the two dimensional\n  shallow water equations on unstructured curvilinear meshes with discontinuous bathymetry\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)",
+   "citation_text": "- Niklas Wintermeyer, Andrew R. Winters, Gregor J. Gassner and David A. Kopriva (2017)\n  An entropy stable nodal discontinuous Galerkin method for the two dimensional\n  shallow water equations on unstructured curvilinear meshes with discontinuous bathymetry\n  [DOI: 10.1016/j.jcp.2017.03.036](https://doi.org/10.1016/j.jcp.2017.03.036)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  },
+  {
+   "key_id": "trixi-framework/TrixiShallowWater.jl:src/equations/shallow_water_two_layer_2d.jl:520",
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_two_layer_2d.jl",
+   "line": 520,
+   "language": "julia",
+   "name": "flux_es_ersing_etal",
+   "signature": "@inline function flux_es_ersing_etal(u_ll, u_rr,\n                                     orientation_or_normal_direction,\n                                     equations::ShallowWaterTwoLayerEquations2D)",
+   "system_source": "ShallowWaterTwoLayerEquations2D",
+   "system": "other:ShallowWaterTwoLayerEquations2D",
+   "system_from": "signature",
+   "direction": "orientation or normal (untyped)",
+   "phrases": [
+    "Entropy stable",
+    "entropy conservative"
+   ],
+   "phrase_classes": [
+    "EC",
+    "ES"
+   ],
+   "phrase_class": "EC",
+   "citation_phrases": [
+    "entropy stable"
+   ],
+   "status": "out",
+   "out_reason": "other system",
+   "out_reasons": [
+    "other system"
+   ],
+   "nonconservative_evidence": [],
+   "doc_line": 506,
+   "doc_source": "own docstring",
+   "docstring": "    flux_es_ersing_etal(u_ll, u_rr, orientation_or_normal_direction,\n                        equations::ShallowWaterTwoLayerEquations2D)\n\nEntropy stable surface flux for the two-layer shallow water equations. Uses the entropy conservative \n[`flux_wintermeyer_etal`](@ref) and adds a Lax-Friedrichs type dissipation dependent on the jump of \nentropy variables. \n\nFor further details see:\n- Patrick Ersing, Andrew R. Winters (2023)\n  An entropy stable discontinuous Galerkin method for the two-layer shallow water equations on \n  curvilinear meshes\n  [DOI: 10.1007/s10915-024-02451-2](https://doi.org/10.1007/s10915-024-02451-2)",
+   "citation_text": "- Patrick Ersing, Andrew R. Winters (2023)\n  An entropy stable discontinuous Galerkin method for the two-layer shallow water equations on \n  curvilinear meshes\n  [DOI: 10.1007/s10915-024-02451-2](https://doi.org/10.1007/s10915-024-02451-2)",
+   "notes": [],
+   "package": "TrixiShallowWater",
+   "version": "0.3.5",
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "trixi_resolved": "0.18.9"
+  }
+ ],
+ "attached_non_key_definitions": [
+  {
+   "repo": "ACoM-RWTH/AeroTrixi.jl",
+   "path": "src/equations/compressible_euler_ms1T_2D.jl",
+   "line": 81,
+   "name": "CompressibleEulerEquationsMs1T2D",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy-conservative"
+   ]
+  },
+  {
+   "repo": "ACoM-RWTH/AeroTrixi.jl",
+   "path": "src/equations/compressible_euler_ms1T_2D.jl",
+   "line": 1012,
+   "name": "boundary_condition_slip_wall",
+   "why_not_key": "not a two-point flux method; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy stability"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_energy_2d.jl",
+   "line": 326,
+   "name": "flux_shima_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only KEP)",
+   "phrases": [
+    "kinetic energy preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_energy_2d.jl",
+   "line": 364,
+   "name": "flux_kennedy_gruber",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only KEP)",
+   "phrases": [
+    "Kinetic energy preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_energy_3d.jl",
+   "line": 314,
+   "name": "flux_shima_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only KEP)",
+   "phrases": [
+    "kinetic energy preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_energy_3d.jl",
+   "line": 356,
+   "name": "flux_kennedy_gruber",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only KEP)",
+   "phrases": [
+    "Kinetic energy preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_moist_potential_temperature_3d.jl",
+   "line": 218,
+   "name": "flux_kennedy_gruber_souza_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only KEP)",
+   "phrases": [
+    "Kinetic energy preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/compressible_euler_potential_temperature_3d.jl",
+   "line": 444,
+   "name": "flux_kennedy_gruber",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only KEP)",
+   "phrases": [
+    "kinetic-energy-preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/shallow_water_3d.jl",
+   "line": 230,
+   "name": "flux_nonconservative_wintermeyer_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy conservation"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiAtmo.jl",
+   "path": "src/equations/shallow_water_3d.jl",
+   "line": 266,
+   "name": "flux_nonconservative_fjordholm_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy conservation"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/callbacks_stage/positivity_shallow_water.jl",
+   "line": 51,
+   "name": "PositivityPreservingLimiterShallowWater",
+   "why_not_key": "not a two-point flux method; no EC/ES/energy phrase (only positivity)",
+   "phrases": [
+    "positivity-preserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/hyperbolic_sainte_marie_1d.jl",
+   "line": 252,
+   "name": "FluxArtianoEtal",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "energy conserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/hyperbolic_sainte_marie_1d.jl",
+   "line": 310,
+   "name": "FluxNonConservativeArtianoEtal",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "energy conserving"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_1d.jl",
+   "line": 190,
+   "name": "Trixi.initial_condition_weak_blast_wave",
+   "why_not_key": "not a two-point flux method; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "energy conservation"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_1d.jl",
+   "line": 454,
+   "name": "Trixi.flux_nonconservative_wintermeyer_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy conservation"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_1d.jl",
+   "line": 502,
+   "name": "Trixi.flux_nonconservative_fjordholm_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy conservation"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_2d.jl",
+   "line": 202,
+   "name": "Trixi.initial_condition_weak_blast_wave",
+   "why_not_key": "not a two-point flux method; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "energy conservation"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_2d.jl",
+   "line": 664,
+   "name": "Trixi.flux_nonconservative_wintermeyer_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy conservation"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_2d.jl",
+   "line": 717,
+   "name": "Trixi.flux_nonconservative_fjordholm_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy conservation"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_exner_1d.jl",
+   "line": 44,
+   "name": "ShallowWaterExnerEquations1D",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy conservative"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_exner_2d.jl",
+   "line": 45,
+   "name": "ShallowWaterExnerEquations2D",
+   "why_not_key": "not a two-point flux method",
+   "phrases": [
+    "entropy conservative"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_multilayer_1d.jl",
+   "line": 419,
+   "name": "hydrostatic_reconstruction_ersing_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy stability"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_multilayer_2d.jl",
+   "line": 941,
+   "name": "hydrostatic_reconstruction_ersing_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy stability"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_two_layer_1d.jl",
+   "line": 242,
+   "name": "flux_nonconservative_ersing_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy conservation"
+   ]
+  },
+  {
+   "repo": "trixi-framework/TrixiShallowWater.jl",
+   "path": "src/equations/shallow_water_two_layer_2d.jl",
+   "line": 347,
+   "name": "flux_nonconservative_ersing_etal",
+   "why_not_key": "two-point flux; no EC/ES/energy phrase (only unmapped)",
+   "phrases": [
+    "entropy conservation"
+   ]
+  }
+ ]
+}
