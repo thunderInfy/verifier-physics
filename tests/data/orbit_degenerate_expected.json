@@ -1,0 +1,33 @@
+{
+ "written": "2026-12-10, before any Lean build of the degenerate orbit route (HConstant.refutes)",
+ "what": "The expected verdict of every theories/*.json once the orbit tool has the degenerate route (Part A: h(r) = r^3 f(r) takes one value at every r > 0, so l^2 equals it, r'' = 0, r is constant, and a perihelion box and a disjoint aphelion box cannot both hold r). 'before' is the verdict on main (tests/test_lean.py, theories/receipts); 'after' is the one expected with the new route. 'degenerate_route' is what the new route is expected to do for the theory: proposed on which orbit files, and the Lean outcome there. Only inverse-cube-force may move; no other verdict may move.",
+ "orbit_files": ["orbit-earth", "orbit-halley", "orbit-jupiter", "orbit-mars", "orbit-mercury", "orbit-neptune",
+                 "orbit-saturn", "orbit-uranus", "orbit-venus"],
+ "theories": {
+  "brans-dicke-omega-ge-40000": {"before": "NOT_REFUTED", "after": "NOT_REFUTED", "degenerate_route": "no central_force: never proposed"},
+  "brans-dicke-omega-le-1000": {"before": "EXCLUDED", "after": "EXCLUDED", "degenerate_route": "no central_force: never proposed"},
+  "gr-ppn": {"before": "NOT_REFUTED", "after": "NOT_REFUTED", "degenerate_route": "no central_force: never proposed"},
+  "ill-dimensioned-example": {"before": "MALFORMED", "after": "MALFORMED", "degenerate_route": "no central_force: never proposed"},
+  "inverse-cube-force": {"before": "NOT_REFUTED", "after": "REFUTED",
+                         "degenerate_route": "f = K/r^3, h = K at every r > 0: proposed on all 9 orbit files, Lean accepts all 9 (REFUTED via PhysVerify.HConstant.refutes); the EccentricExcluded route is still never proposed (h(aphelion) = h(perihelion), the strict inequality fails)"},
+  "inverse-fourth-force": {"before": "REFUTED", "after": "REFUTED",
+                           "degenerate_route": "f = K/r^4, h = K/r is not constant: never proposed; still REFUTED by EccentricExcluded on all 9 orbit files"},
+  "kepler-wrong-dimension": {"before": "REFUTED", "after": "REFUTED", "degenerate_route": "no central_force: never proposed"},
+  "kepler-wrong-factor": {"before": "REFUTED", "after": "REFUTED", "degenerate_route": "no central_force: never proposed"},
+  "newton-gravity": {"before": "NOT_REFUTED", "after": "NOT_REFUTED",
+                     "degenerate_route": "f = GM/r^2, h = GM r is not constant: never proposed (if a planner proposed it, the statement is false and Lean must reject it)"},
+  "nordstrom-scalar": {"before": "EXCLUDED", "after": "EXCLUDED", "degenerate_route": "no central_force: never proposed"},
+  "pendulum-linear": {"before": "REFUTED", "after": "REFUTED", "degenerate_route": "no central_force: never proposed"},
+  "pendulum-nonlinear": {"before": "NOT_REFUTED", "after": "NOT_REFUTED", "degenerate_route": "no central_force: never proposed"},
+  "pendulum-small-angle": {"before": "NOT_REFUTED", "after": "NOT_REFUTED", "degenerate_route": "no central_force: never proposed"},
+  "photon-anisotropic-1e-16": {"before": "EXCLUDED", "after": "EXCLUDED", "degenerate_route": "no central_force: never proposed"},
+  "photon-lorentz-invariant": {"before": "NOT_REFUTED", "after": "NOT_REFUTED", "degenerate_route": "no central_force: never proposed"},
+  "power-law-2.1": {"before": "REFUTED", "after": "REFUTED",
+                    "degenerate_route": "f = GM/r^2 (r/r0)^(-1/10), h = GM r0^(1/10) r^(9/10) is not constant: never proposed (interval pre-filter); still REFUTED by the enclosure tool"}
+ },
+ "near_misses": {
+  "K/r^3 + eps*K/r^4": "h = K + eps K/r is not constant: never proposed by the degenerate route",
+  "K*r^(-3)": "the same law written differently: proposed",
+  "K/(r*r*r)": "the same law written differently: proposed"
+ }
+}
