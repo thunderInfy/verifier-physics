@@ -11,7 +11,7 @@
 # absent gamma or normal is "-". Each call is evaluated three times: with BigFloat inputs at 200 bits (each input the
 # correctly rounded quotient num/den; tag 200), with Float64 inputs (each input the correctly rounded rational; tag 64)
 # and with BigFloat inputs at 200 bits that are the Float64 inputs converted exactly (tag 200r; amendment A-D4 of
-# prereg entry 20261210T1913..-ec-s4-batch-d-d4-amendment.md compares the Float64 run against this one).
+# prereg entry 20261210T185724Z-ec-s4-batch-d-d4-amendment.md compares the Float64 run against this one).
 #
 # OUT gets, flushed line by line (so a timeout leaves what was done):
 #     VERSION <julia version>

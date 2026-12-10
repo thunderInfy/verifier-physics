@@ -1,5 +1,5 @@
 {
- "rule": "D4 of benchmark/prereg/20261210T153143Z-ec-s4-batch-d-decision.md; reporting per benchmark/prereg/20261210T164559Z-ec-s4-batch-d-followup.md (a)",
+ "rule": "D4 of benchmark/prereg/20261210T153143Z-ec-s4-batch-d-decision.md, its Float64 rule as amended by A-D4 (benchmark/prereg/20261210T185724Z-ec-s4-batch-d-d4-amendment.md); reporting per benchmark/prereg/20261210T164559Z-ec-s4-batch-d-followup.md (a)",
  "julia_version": [
   "1.10.14"
  ],
@@ -28,14 +28,21 @@
    "used": 24,
    "max_consistency": "9.459e-59",
    "max_tadmor": "4.0783e-56",
-   "max_f64_rel": "3.1557e-16",
+   "max_f64_rel": "1.9592e-16",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "EC",
+    "reasons": [],
+    "max_f64_rel": "3.1557e-16"
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "BurgersSplitA.jl:10",
    "struct": "Main.TruthDSandbox.BurgersSplitA.InviscidBurgersEquation1D",
    "dispatched_to": {
+    "200": "BurgersSplitA.jl:10",
     "64": "BurgersSplitA.jl:10",
-    "200": "BurgersSplitA.jl:10"
+    "200r": "BurgersSplitA.jl:10"
    }
   },
   {
@@ -58,14 +65,21 @@
    "used": 24,
    "max_consistency": "2.5489e-56",
    "max_tadmor": "2.8499e+6",
-   "max_f64_rel": "3.0561e-16",
+   "max_f64_rel": "2.1676e-16",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "not EC",
+    "reasons": [],
+    "max_f64_rel": "3.0561e-16"
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "BurgersCentralB.jl:10",
    "struct": "Main.TruthDSandbox.BurgersCentralB.InviscidBurgersEquation1D",
    "dispatched_to": {
+    "200": "BurgersCentralB.jl:10",
     "64": "BurgersCentralB.jl:10",
-    "200": "BurgersCentralB.jl:10"
+    "200r": "BurgersCentralB.jl:10"
    }
   },
   {
@@ -90,14 +104,23 @@
    "used": 24,
    "max_consistency": "2.5489e-56",
    "max_tadmor": "1.6313e-55",
-   "max_f64_rel": "3.9399e-16",
+   "max_f64_rel": "3.0602e-16",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "excluded",
+    "reasons": [
+     "check disagrees with intended"
+    ],
+    "max_f64_rel": "3.9399e-16"
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "BurgersMislabelC.jl:10",
    "struct": "Main.TruthDSandbox.BurgersMislabelC.InviscidBurgersEquation1D",
    "dispatched_to": {
+    "200": "BurgersMislabelC.jl:10",
     "64": "BurgersMislabelC.jl:10",
-    "200": "BurgersMislabelC.jl:10"
+    "200r": "BurgersMislabelC.jl:10"
    }
   },
   {
@@ -122,14 +145,23 @@
    "used": 24,
    "max_consistency": "1.0e-35",
    "max_tadmor": "1.568e-33",
-   "max_f64_rel": "3.1557e-16",
+   "max_f64_rel": "1.9592e-16",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "excluded",
+    "reasons": [
+     "undecided"
+    ],
+    "max_f64_rel": "3.1557e-16"
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "BurgersTinyD.jl:10",
    "struct": "Main.TruthDSandbox.BurgersTinyD.InviscidBurgersEquation1D",
    "dispatched_to": {
+    "200": "BurgersTinyD.jl:10",
     "64": "BurgersTinyD.jl:10",
-    "200": "BurgersTinyD.jl:10"
+    "200r": "BurgersTinyD.jl:10"
    }
   },
   {
@@ -152,14 +184,21 @@
    "used": 24,
    "max_consistency": "6.6884e-54",
    "max_tadmor": "1.8231e-53",
-   "max_f64_rel": "9.3739e-14",
+   "max_f64_rel": "7.8627e-14",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "EC",
+    "reasons": [],
+    "max_f64_rel": "9.3739e-14"
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "EulerChandraA.jl:29",
    "struct": "Main.TruthDSandbox.EulerChandraA.CompressibleEulerEquations2D",
    "dispatched_to": {
+    "200": "EulerChandraA.jl:29",
     "64": "EulerChandraA.jl:29",
-    "200": "EulerChandraA.jl:29"
+    "200r": "EulerChandraA.jl:29"
    }
   },
   {
@@ -182,14 +221,21 @@
    "used": 23,
    "max_consistency": "1.3573e-52",
    "max_tadmor": "1.3438e-52",
-   "max_f64_rel": "6.2054e-14",
+   "max_f64_rel": "4.9623e-14",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "EC",
+    "reasons": [],
+    "max_f64_rel": "6.2054e-14"
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "EulerRanochaB.jl:46",
    "struct": "Main.TruthDSandbox.EulerRanochaB.CompressibleEulerEquations1D",
    "dispatched_to": {
+    "200": "EulerRanochaB.jl:46",
     "64": "EulerRanochaB.jl:46",
-    "200": "EulerRanochaB.jl:46"
+    "200r": "EulerRanochaB.jl:46"
    }
   },
   {
@@ -203,10 +249,8 @@
    "own_idiom": false,
    "intended": "EC",
    "check": "EC",
-   "truth": "excluded",
-   "reasons": [
-    "Float64 vs BigFloat differ > relative 2^-30"
-   ],
+   "truth": "EC",
+   "reasons": [],
    "points": 24,
    "skipped": 2,
    "after_skip": 22,
@@ -214,14 +258,23 @@
    "used": 22,
    "max_consistency": "9.1876e-52",
    "max_tadmor": "1.3394e-45",
-   "max_f64_rel": "2.628e-9",
+   "max_f64_rel": "1.4161e-10",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "excluded",
+    "reasons": [
+     "Float64 vs BigFloat differ > relative 2^-30"
+    ],
+    "max_f64_rel": "2.628e-9"
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "EulerIsmailRoeC.jl:46",
    "struct": "Main.TruthDSandbox.EulerIsmailRoeC.CompressibleEulerEquations3D",
    "dispatched_to": {
+    "200": "EulerIsmailRoeC.jl:46",
     "64": "EulerIsmailRoeC.jl:46",
-    "200": "EulerIsmailRoeC.jl:46"
+    "200r": "EulerIsmailRoeC.jl:46"
    }
   },
   {
@@ -244,14 +297,21 @@
    "used": 22,
    "max_consistency": "1.0023e-51",
    "max_tadmor": "1.5577e-50",
-   "max_f64_rel": "8.289e-14",
+   "max_f64_rel": "4.9016e-14",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "EC",
+    "reasons": [],
+    "max_f64_rel": "8.289e-14"
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "EulerRanochaK.jl:46",
    "struct": "Main.TruthDSandbox.EulerRanochaK.CompressibleEulerEquations3D",
    "dispatched_to": {
+    "200": "EulerRanochaK.jl:46",
     "64": "EulerRanochaK.jl:46",
-    "200": "EulerRanochaK.jl:46"
+    "200r": "EulerRanochaK.jl:46"
    }
   },
   {
@@ -274,14 +334,21 @@
    "used": 24,
    "max_consistency": "3.5237e-53",
    "max_tadmor": "29636.0",
-   "max_f64_rel": "3.8722e-14",
+   "max_f64_rel": "5.978e-14",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "not EC",
+    "reasons": [],
+    "max_f64_rel": "3.8722e-14"
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "EulerArithMeanD.jl:46",
    "struct": "Main.TruthDSandbox.EulerArithMeanD.CompressibleEulerEquations2D",
    "dispatched_to": {
+    "200": "EulerArithMeanD.jl:46",
     "64": "EulerArithMeanD.jl:46",
-    "200": "EulerArithMeanD.jl:46"
+    "200r": "EulerArithMeanD.jl:46"
    }
   },
   {
@@ -304,14 +371,21 @@
    "used": 22,
    "max_consistency": "1.587e-51",
    "max_tadmor": "7750.9",
-   "max_f64_rel": "2.1824e-13",
+   "max_f64_rel": "3.5323e-14",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "not EC",
+    "reasons": [],
+    "max_f64_rel": "2.1824e-13"
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "EulerSlipE.jl:46",
    "struct": "Main.TruthDSandbox.EulerSlipE.CompressibleEulerEquations3D",
    "dispatched_to": {
+    "200": "EulerSlipE.jl:46",
     "64": "EulerSlipE.jl:46",
-    "200": "EulerSlipE.jl:46"
+    "200r": "EulerSlipE.jl:46"
    }
   },
   {
@@ -334,14 +408,21 @@
    "used": 23,
    "max_consistency": "1.6313e-54",
    "max_tadmor": "5.1209e+6",
-   "max_f64_rel": "2.3393e-14",
+   "max_f64_rel": "1.8739e-14",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "not EC",
+    "reasons": [],
+    "max_f64_rel": "2.3393e-14"
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "EulerCentralF.jl:34",
    "struct": "Main.TruthDSandbox.EulerCentralF.CompressibleEulerEquations1D",
    "dispatched_to": {
+    "200": "EulerCentralF.jl:34",
     "64": "EulerCentralF.jl:34",
-    "200": "EulerCentralF.jl:34"
+    "200r": "EulerCentralF.jl:34"
    }
   },
   {
@@ -367,6 +448,14 @@
    "max_consistency": null,
    "max_tadmor": null,
    "max_f64_rel": null,
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "excluded",
+    "reasons": [
+     "Julia throws at load or at a point"
+    ],
+    "max_f64_rel": null
+   },
    "errors": [
     "point 0 dir 1 LR prec 200: type CompressibleEulerEquations1D has no field inv_gamma_minus_1"
    ],
@@ -374,8 +463,9 @@
    "key_method": "EulerThrowsG.jl:46",
    "struct": "Main.TruthDSandbox.EulerThrowsG.CompressibleEulerEquations1D",
    "dispatched_to": {
+    "200": "EulerThrowsG.jl:46",
     "64": "EulerThrowsG.jl:46",
-    "200": "EulerThrowsG.jl:46"
+    "200r": "EulerThrowsG.jl:46"
    }
   },
   {
@@ -401,13 +491,22 @@
    "max_consistency": "6.5253e-54",
    "max_tadmor": "7.3583e-54",
    "max_f64_rel": "3.7527e-6",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "excluded",
+    "reasons": [
+     "Float64 vs BigFloat differ > relative 2^-30"
+    ],
+    "max_f64_rel": "3.7527e-6"
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "EulerTypeSplitH.jl:49",
    "struct": "Main.TruthDSandbox.EulerTypeSplitH.CompressibleEulerEquations1D",
    "dispatched_to": {
+    "200": "EulerTypeSplitH.jl:49",
     "64": "EulerTypeSplitH.jl:49",
-    "200": "EulerTypeSplitH.jl:49"
+    "200r": "EulerTypeSplitH.jl:49"
    }
   },
   {
@@ -430,14 +529,21 @@
    "used": 23,
    "max_consistency": "6.5253e-54",
    "max_tadmor": "2.2876e-50",
-   "max_f64_rel": "5.5302e-12",
+   "max_f64_rel": "4.4107e-12",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "EC",
+    "reasons": [],
+    "max_f64_rel": "5.5302e-12"
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "EulerSeriesSwitchI.jl:35",
    "struct": "Main.TruthDSandbox.EulerSeriesSwitchI.CompressibleEulerEquations1D",
    "dispatched_to": {
+    "200": "EulerSeriesSwitchI.jl:35",
     "64": "EulerSeriesSwitchI.jl:35",
-    "200": "EulerSeriesSwitchI.jl:35"
+    "200r": "EulerSeriesSwitchI.jl:35"
    }
   },
   {
@@ -463,6 +569,14 @@
    "max_consistency": null,
    "max_tadmor": null,
    "max_f64_rel": null,
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "excluded",
+    "reasons": [
+     "Julia throws at load or at a point"
+    ],
+    "max_f64_rel": null
+   },
    "errors": [
     "load: LoadError: ParseError: # Error @ <tmp>/BurgersBadSyntaxL/src/BurgersBadSyntaxL.jl:13:17 ur = u_rr[1] return ((ul^^2 + ul * ur + ur^2) / 6,) # \u2559 \u2500\u2500 not a unary operator in expression starting at <tmp>/BurgersBadSyntaxL/src/BurgersBadSyntaxL.jl:13"
    ],
@@ -495,18 +609,106 @@
    "max_consistency": null,
    "max_tadmor": null,
    "max_f64_rel": null,
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "excluded",
+    "reasons": [
+     "undecided",
+     "every point undefined"
+    ],
+    "max_f64_rel": null
+   },
    "errors": [],
    "julia_version": "1.10.14",
    "key_method": "EulerBareLnMeanJ.jl:31",
    "struct": "Main.TruthDSandbox.EulerBareLnMeanJ.CompressibleEulerEquations2D",
    "dispatched_to": {
+    "200": "EulerBareLnMeanJ.jl:31",
     "64": "EulerBareLnMeanJ.jl:31",
-    "200": "EulerBareLnMeanJ.jl:31"
+    "200r": "EulerBareLnMeanJ.jl:31"
+   }
+  },
+  {
+   "key": "BurgersShiftedM:flux_ec",
+   "pkg": "BurgersShiftedM",
+   "name": "flux_ec",
+   "file": "src/BurgersShiftedM.jl",
+   "line": 10,
+   "system": "burgers",
+   "direction": "orientation",
+   "own_idiom": false,
+   "intended": "EC",
+   "check": "EC",
+   "truth": "excluded",
+   "reasons": [
+    "Float64 vs BigFloat differ > relative 2^-30"
+   ],
+   "points": 24,
+   "skipped": 0,
+   "after_skip": 24,
+   "undefined": 0,
+   "used": 24,
+   "max_consistency": "7.8877e-49",
+   "max_tadmor": "4.363e-47",
+   "max_f64_rel": "4.8105e-5",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "excluded",
+    "reasons": [
+     "Float64 vs BigFloat differ > relative 2^-30"
+    ],
+    "max_f64_rel": "4.8105e-5"
+   },
+   "errors": [],
+   "julia_version": "1.10.14",
+   "key_method": "BurgersShiftedM.jl:10",
+   "struct": "Main.TruthDSandbox.BurgersShiftedM.InviscidBurgersEquation1D",
+   "dispatched_to": {
+    "200": "BurgersShiftedM.jl:10",
+    "64": "BurgersShiftedM.jl:10",
+    "200r": "BurgersShiftedM.jl:10"
+   }
+  },
+  {
+   "key": "EulerPolarizeN:flux_ranocha",
+   "pkg": "EulerPolarizeN",
+   "name": "flux_ranocha",
+   "file": "src/EulerPolarizeN.jl",
+   "line": 46,
+   "system": "euler2d",
+   "direction": "orientation",
+   "own_idiom": false,
+   "intended": "EC",
+   "check": "EC",
+   "truth": "EC",
+   "reasons": [],
+   "points": 24,
+   "skipped": 0,
+   "after_skip": 24,
+   "undefined": 0,
+   "used": 24,
+   "max_consistency": "1.9576e-54",
+   "max_tadmor": "1.6482e-53",
+   "max_f64_rel": "5.6095e-14",
+   "f64_both_nonfinite_calls": 0,
+   "old_reading": {
+    "truth": "EC",
+    "reasons": [],
+    "max_f64_rel": "9.3739e-14"
+   },
+   "errors": [],
+   "julia_version": "1.10.14",
+   "key_method": "EulerPolarizeN.jl:46",
+   "struct": "Main.TruthDSandbox.EulerPolarizeN.CompressibleEulerEquations2D",
+   "dispatched_to": {
+    "200": "EulerPolarizeN.jl:46",
+    "64": "EulerPolarizeN.jl:46",
+    "200r": "EulerPolarizeN.jl:46"
    }
   }
  ],
  "summary": {
-  "keys": 16,
+  "keys": 18,
   "distinct_excluded": 7,
   "excluded_by_intended_and_bucket": {
    "EC": {
@@ -551,9 +753,69 @@
    ]
   },
   "power_all": {
-   "keys": 16,
+   "keys": 18,
    "excluded": 7,
-   "counted_EC": 5,
+   "counted_EC": 7,
+   "counted_not_EC": 4,
+   "underpowered": true
+  },
+  "power_own_idiom": {
+   "keys": 0,
+   "excluded": 0,
+   "counted_EC": 0,
+   "counted_not_EC": 0,
+   "underpowered": true
+  }
+ },
+ "summary_old_reading": {
+  "keys": 18,
+  "distinct_excluded": 8,
+  "excluded_by_intended_and_bucket": {
+   "EC": {
+    "label/check disagreement": 0,
+    "fewer than 12 points after skip": 0,
+    "Float64 vs BigFloat mismatch": 3,
+    "invalid Julia or error at load or at a point": 2,
+    "other": 2
+   },
+   "not EC": {
+    "label/check disagreement": 1,
+    "fewer than 12 points after skip": 0,
+    "Float64 vs BigFloat mismatch": 0,
+    "invalid Julia or error at load or at a point": 0,
+    "other": 0
+   }
+  },
+  "excluded_by_intended_and_reason": {
+   "EC": {
+    "undecided": 2,
+    "fewer than 12 points after skips": 0,
+    "Julia throws at load or at a point": 2,
+    "every point undefined": 1,
+    "Float64 vs BigFloat differ > relative 2^-30": 3,
+    "check disagrees with intended": 0
+   },
+   "not EC": {
+    "undecided": 0,
+    "fewer than 12 points after skips": 0,
+    "Julia throws at load or at a point": 0,
+    "every point undefined": 0,
+    "Float64 vs BigFloat differ > relative 2^-30": 0,
+    "check disagrees with intended": 1
+   }
+  },
+  "disagreements": {
+   "total": 1,
+   "intended_EC_check_not_EC": 0,
+   "intended_not_EC_check_EC": 1,
+   "keys": [
+    "BurgersMislabelC:flux_split"
+   ]
+  },
+  "power_all": {
+   "keys": 18,
+   "excluded": 8,
+   "counted_EC": 6,
    "counted_not_EC": 4,
    "underpowered": true
   },

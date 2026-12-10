@@ -16,8 +16,8 @@ r2_tree.DPS = 60 digits, the consistency residual f*(u_L, u_L) - f(u_L) per comp
 (v_R - v_L) . f*(u_L, u_R) - (psi_R - psi_L), with r2_truth's own phys_flux / entropy_vars / potential (prereg M3).
 Label as r2_truth: 'not EC' if any |residual| > 1e-30, 'EC' if all < 1e-40, otherwise 'undecided'.
 
-Float64 rule, two readings. Primary (amendment A-D4, prereg entry <AMEND>): at every evaluated call the Float64 output
-is compared with a 200-bit BigFloat run at the SAME Float64-rounded inputs (each input rounded to Float64, then
+Float64 rule, two readings. Primary (amendment A-D4, prereg entry 20261210T185724Z-ec-s4-batch-d-d4-amendment.md): at every
+evaluated call the Float64 output is compared with a 200-bit BigFloat run at the SAME Float64-rounded inputs (each input rounded to Float64, then
 converted exactly to BigFloat; Julia tag 200r). Secondary (the pre-amendment reading (5) of the pin
 20261210T181502Z-ec-s4-batch-d-truth-script-pin.md): compared with the BigFloat run at the exact inputs (tag 200).
 Same metric (vector-relative), threshold 2^-30 and non-finite clause for both. Residuals and the check label always
@@ -400,7 +400,7 @@ def run(data: dict, julia: Path = JULIA, timeout: float = TIMEOUT_S) -> dict:
     rows = [evaluate_key(k, data["packages"][k["pkg"]], julia, timeout) for k in data["keys"]]
     versions = sorted({r["julia_version"] for r in rows if r["julia_version"]})
     return {"rule": "D4 of benchmark/prereg/20261210T153143Z-ec-s4-batch-d-decision.md, its Float64 rule as amended by "
-                    "A-D4 (benchmark/prereg/<AMEND>); reporting per "
+                    "A-D4 (benchmark/prereg/20261210T185724Z-ec-s4-batch-d-d4-amendment.md); reporting per "
                     "benchmark/prereg/20261210T164559Z-ec-s4-batch-d-followup.md (a)",
             "julia_version": versions, "seed": r2_truth.SEED, "points_per_key": r2_truth.N_POINTS,
             "dps": DPS, "bigfloat_bits": BIG_BITS, "rows": rows, "summary": summary(rows),
