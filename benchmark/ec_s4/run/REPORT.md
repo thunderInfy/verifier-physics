@@ -208,3 +208,18 @@ reason, not only the first, is our reading of the certificates. The real-populat
   made after it, from the Trixi source (allowed after step 4).
 - The reader, tripwire, guard, prereg files and KEYS.* were not modified. `git rev-parse HEAD:benchmark/ec_s4/reader`
   is still ad8d00613b9ec0cf799cd4788fedfffb4334794b.
+
+## Provenance note (added 2026-12-10, after the merge)
+
+The ids cited above (bfe75bda, d50f8fbd, f4c17c21) are pre-rebase branch ids; none of them is an ancestor of main.
+The merge rebased them. Matched by subject (`git log --format='%h %s'`), main has:
+
+| cited above | on main | content | `git rev-parse <id>:benchmark/ec_s4/run` (main) |
+|---|---|---|---|
+| bfe75bda | 0ad68102 | run13.py, "committed before the run"; also the "worktree HEAD at start" | 097dff7177e90d1da927a835ce9e4094425f545f |
+| d50f8fbd | 3ae5619b | raw outputs | 5fa94353002281980cb22a6beb3f5cc8509f753d |
+| f4c17c21 | 271dc2de | this report | 49d629e7733718d328501d1a2d0b031359602bb1 |
+
+Each subtree hash is the same for the pre-rebase id and its main counterpart, so the content is identical. The
+order (run script, then raw outputs, then report) holds on main: 0ad68102, 3ae5619b, 271dc2de are consecutive, in
+that order. Lines 21-25 above are left as they are.
