@@ -57,20 +57,24 @@
 \maketitle
 
 \begin{abstract}
-Given an exact checker for claims about numerical schemes, does the verification of published claims fail in
-the checking or in turning sentences into formal claims? On four outside sets of published sentences read by blind
-automated readers, the failures we can locate on these sets are all in formalization, which has two parts that we keep apart. \TA{} \emph{Translator failures}, where the claim, or the part at issue,
-was within reach of the checker's language but the reading lost a quantifier, part of the claim or the printed
-precision: in a development rerun (not a result) every check was right in exact arithmetic and \rn{devrerun.match}
-of the \rn{devrerun.decided} fields it decided as printed were right; a preregistered reading policy failed its
-agreement bar in round 1 (\rn{policy.rate} of readings identical) and passed in round 2 by the smallest passing
-count. \LB{} \emph{Description-language limits}, where no reader could state the claim: of the
-\rn{blind.sentences} clean sentences of three blind sets the primary reader stated \rn{blind.stated}, each only in
-part or as a special case, and the reason recorded most often for the rest is that the sentence is about a whole
-class of schemes (\rn{heldout.gaps.class} of \rn{heldout.gaps}, \rn{v2.gaps.class} of \rn{v2.gaps} and
-\rn{v3.a1.gap.class} of \rn{v3.gaps} unformalised entries). The confirmatory set decides \rn{v4.r1.printed} of
+Suppose an exact checker exists for claims about numerical schemes. When published claims are verified with
+it, does the process fail in the checking, or in turning sentences into formal claims? We study four outside sets
+of published sentences, read by blind automated readers. On these sets every failure we can locate is in
+formalization. The basis is narrow: no wrong field came through a checker verdict (\rn{v2.clean.wrongchecker} in
+set 2's first score, against \rn{v2.clean.wrongreading} through a reading), every check in a development rerun was
+right, and the checker's own known faults are reported in separate work. Formalization fails in two ways, which
+we keep apart. \TA{} \emph{Translator failures}: the claim was within reach of the checker's language, but the
+reading lost a quantifier, part of the claim or the printed precision. \LB{} \emph{Description-language limits}:
+no reader could state the claim in that language. For \LB, the primary reader stated \rn{blind.stated} of the
+\rn{blind.sentences} clean sentences of three blind sets, each only in part or as a special case. The reason
+recorded most often for the rest is that the sentence is about a whole class of schemes (\rn{heldout.gaps.class}
+of \rn{heldout.gaps}, \rn{v2.gaps.class} of \rn{v2.gaps} and \rn{v3.a1.gap.class} of \rn{v3.gaps} unformalised
+entries). For \TA{} the evidence is thinner and partly from development data. In the development rerun (not a
+result), \rn{devrerun.match} of the \rn{devrerun.decided} fields decided as printed were right. A preregistered
+reading policy failed its agreement bar in round 1 (\rn{policy.rate} of readings identical) and passed in round 2
+by the smallest passing count. Our evidence has limits. The confirmatory set decides \rn{v4.r1.printed} of
 \rn{v4.fields} fields as printed, so the checker's accuracy on published claims is untested. Every reader was an
-automated session of one model family; no specialist checked a reading, and there is no non-model baseline.
+automated session of one model family. No specialist checked a reading, and there is no non-model baseline.
 \end{abstract}
 
 % ====================================================================================================
@@ -88,11 +92,10 @@ parts that need different remedies. \TA{} A \emph{translator failure}: the sente
 stated in the checker's language, but the reader dropped a quantifier, an assumption or part of the claim, or
 misread the printed precision. \LB{} A \emph{description-language limit}: the sentence cannot be stated in the
 checker's language at all, most often because it is about every scheme of a class, so no translator, human or
-model, could formalise it. A verdict on a narrowed reading can mix the two: the language forces the narrowing
-\LB, and the error \TA{} is in what the narrowed verdict is taken to say. The evidence is uneven: the coverage
+model, could formalise it. A verdict on a narrowed reading can mix the two (Section~\ref{sec:discussion}). The evidence is uneven: the coverage
 counts \LB{} are measured on blind sets, while the translator errors \TA{} are few and partly from development data.
-Contributions: (1) on four outside sets, how much a blind reader can state and why the rest cannot be stated,
-\TA{} and \LB{} kept apart (Sections~\ref{sec:stated}, \ref{sec:coverage}); (2) reader agreement, with a
+Contributions: (1) on four outside sets, what a blind reader can state and why not
+(Sections~\ref{sec:stated}, \ref{sec:coverage}); (2) reader agreement, with a
 preregistered reading policy that failed, then passed (Section~\ref{sec:agree}); (3) every recorded reading error by
 type, and a rerun in which every check was right and no decided answer was (Section~\ref{sec:errors}).
 
@@ -103,11 +106,11 @@ type, and a rerun in which every check was right and no decided answer was (Sect
 \cite{szegedy2020autoformalization,wu2022autoformalization}, measured on benchmarks of formal statements
 \cite{zheng2022minif2f,azerbayev2023proofnet}; there the target language states the theorems, and the question is
 our \TA: does the model write them correctly? Our sentences also meet \LB, a target language too narrow for them.
-\emph{Claim extraction and fact-checking} check claims against evidence text, scientific
-\cite{thorne2018fever,wadden2020scifact} or numerical \cite{quantemp2024}; CFDLLMBench \cite{cfdllmbench2025} tests
-fluid-dynamics knowledge by running code. None asks for a formal verdict on a scheme property.
+\emph{Fact-checking} benchmarks check claims against evidence text: Wikipedia \cite{thorne2018fever}, scientific
+abstracts \cite{wadden2020scifact} or, for numerical claims, the web \cite{quantemp2024}; CFDLLMBench
+\cite{cfdllmbench2025} tests CFD knowledge and solver workflows, partly by running generated code. None asks for a formal verdict on a scheme property.
 \emph{Models as readers and judges} \cite{zheng2023judge,gilardi2023annotation} are often scored by agreement; models
-can favour their own outputs \cite{panickssery2024selfpref}, which bears on our readers, all of one family.
+can favour their own outputs \cite{panickssery2024selfpref}, a risk for our readers, all of one family.
 
 % ====================================================================================================
 \section{Method}\label{sec:method}
@@ -124,8 +127,7 @@ separate work.
 by source into a development half (\rn{dev.items}; read with the expected values in view, the checker then tuned on
 them: fit only) and a held-out half (\rn{outside.heldout.items}; \rn{heldout.clean.items} from \emph{clean} sources,
 ones we had not read while building the checker). Set 2 has \rn{v2.all.items} (\rn{v2.clean.items} clean), set 3
-\rn{v3.items} from \rn{v3.sources} sources, set 4 \rn{v4.items} from \rn{v4.sources}; the clean sentences of sets 1--3
-number \rn{blind.sentences}. Collectors who had not seen the checker took every sentence that asserts a property of a
+\rn{v3.items} from \rn{v3.sources} sources, set 4 \rn{v4.items} from \rn{v4.sources}. Collectors who had not seen the checker took every sentence that asserts a property of a
 named or defined scheme, or of a stated class of schemes, from abstracts, theorem statements and conclusions, and
 fixed two expected values (alone; with every hypothesis the source states), each TRUE, FALSE or UNSURE (not scored),
 frozen before any reading. Each is a \emph{field}, the unit that is scored.
@@ -150,7 +152,7 @@ advance. Since a later amendment (e) a verdict on a special case is never scored
 \paragraph{Who read.} Every collector, reader, scorer, spec writer and binner was an automated session of one model
 family (many on \code{claude-fable-5-2} and \code{claude-opus-5-5}; for the earlier sets the model is not recorded).
 No specialist read a sentence, checked a reading or checked an expected answer; each expected answer is one session's
-conclusion from the literature. There is no human or non-model reader to compare with.
+conclusion from the literature. There is no human or non-model baseline.
 
 % ====================================================================================================
 \section{Results}\label{sec:results}
@@ -186,8 +188,8 @@ preregistered primary endpoint, fields decided as printed for the primary reader
 \rn{v4.fields} (second reader \rn{v4.r2.printed}); at zero it is neither confirmed nor refuted. Layer B gave a kind to
 \rn{v4.r1.kinded} of the primary reader's \rn{v4.r1.claims} claims and \rn{v4.r2.kinded} of the second's
 \rn{v4.r2.claims}; the checker decided \rn{v4.r1.special} and \rn{v4.r2.special} fields on special cases, not
-scored. No verdict on the claims run is known wrong, but the 95\% upper bound on the error rate is about
-\rn{v4.r1.bound} for the primary reader and uninformative for the second: no evidence of soundness.
+scored. No verdict on the claims run is known wrong, but its 95\% upper error bound is about
+\rn{v4.r1.bound} (primary reader) and uninformative (second): no evidence of soundness.
 
 \subsection{Reader agreement and disagreement}\label{sec:agree}
 
@@ -208,8 +210,7 @@ Set 4's binners agree on a share \rn{v4.bins.raw} of \rn{v4.bins.claims} claims 
 \subsection{Coverage: what is stated and what cannot be}\label{sec:coverage}
 
 \emph{\LB{} The language.} In all three blind sets the most frequent primary reason for an unformalised entry is a
-class of schemes (Table~\ref{tab:sets}); other language reasons are systems, several dimensions, time stepping and
-reconstruction (Table~\ref{tab:errors}). Class kinds narrow the gap without closing it: with them set 3 has
+class of schemes (Table~\ref{tab:sets}; the other reasons in Table~\ref{tab:errors}). Class kinds narrow the gap without closing it: with them set 3 has
 \rn{v3.new.stated} stated sentences (\rn{v3.old.stated} without) and none decided as printed, since each kind's class
 is narrower than the printed one; added to set 2 after its scoring, they make \rn{posthoc.ssp.statable} of
 \rn{v2.ssp.class} SSP class sentences statable and change no verdict. In set 4 the binners put a share \rn{v4.r1.F}
@@ -276,10 +277,10 @@ decided: zero wrong because zero answered, no evidence for new sentences.
 \section{Discussion}\label{sec:discussion}
 
 \paragraph{Quantifier loss.} A failure that recurs across sets is a reading that narrows ``every'' to one case.
-Where the language cannot state the class \LB, narrowing is all a reader can do; the error \TA{} is to let the
-narrowed verdict speak for the sentence. The rule and amendment (e) score less; they state no more. \paragraph{Shared biases.} All readers, scorers and checker authors are sessions of one model family.
+Where the language cannot state the class \LB, narrowing is all a reader can do; the error \TA{} is letting that
+verdict speak for the sentence. The rule and amendment (e) score less; they state no more. \paragraph{Shared biases.} All readers, scorers and checker authors are sessions of one model family.
 Their agreement overstates that of independent readers, and requiring two pipelines to agree misses errors both
-share: in the development rerun both narrowed a sentence of set 3 alike and verified the narrowed statement (``\rn{label.shu}''), while the sentence's expected value is FALSE. \paragraph{Missing assumptions and
+share: in the development rerun both narrowed one set 3 sentence alike and verified the result (``\rn{label.shu}''), though its expected value is FALSE. \paragraph{Missing assumptions and
 precision.} Readers diverge most on hypotheses, and a dropped operator or condition made readings of printed
 statements refutable; the record does not say which reader of a disagreeing pair is right, so we cannot count dropped
 against invented assumptions. Printed decimals need an explicit tolerance.
@@ -287,11 +288,13 @@ against invented assumptions. Printed decimals need an explicit tolerance.
 % ====================================================================================================
 \section{Conclusion}\label{sec:conclusion}
 
-With an exact checker in place, the failures we can locate on these sets come before the check: the language cannot state most
-published sentences \LB, chiefly claims about classes of schemes, and where a statement is within reach readings lose
-quantifiers, parts of the claim and printed precision \TA. Future work: a non-model baseline, readers of other model
-families and specialists (who would also check the expected answers), to separate reader error from shared
-bias.\label{body:end}
+With an exact checker in place, the failures we can locate on these sets come before the check: a scoped reading,
+not a measurement of the checker on published claims. No wrong field came through a checker verdict
+(\rn{v2.clean.wrongchecker} in set 2's first score; every check in the development rerun right), and the checker's
+own known faults are reported in separate work. The language cannot state most published sentences \LB, chiefly
+claims about classes of schemes; where a statement is within reach, readings lose quantifiers, parts of the claim
+and printed precision \TA. Next: a non-model baseline, readers of other model families and specialists (who would
+also check the expected answers), to separate reader error from shared bias.\label{body:end}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
