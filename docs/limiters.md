@@ -129,9 +129,15 @@ every decimal literal goes through `physverify/typed_entry.py` with S = 6, and t
 iff some exact object in its box has it. `REFUTED` needs an interval enclosure over the whole box that violates the
 property at one exact point; `VERIFIED` needs an exact witness (the simplest rationals of each box, at most
 `rk_box.MAX_WITNESS_POINTS` points) and an exact proof for it. Every certificate is re-checked, before a verdict is
-printed, by a separate module (`phi_box_recheck.py`, `stencil_box_recheck.py`) that shares no code with its door
-except `schemes/univariate.py` (polynomial arithmetic and Sturm counts), which door and re-check both use: a fault
-there can pass its own verdict (tests/test_recheck_imports.py lists this reach). A
+printed, by a separate module (`phi_box_recheck.py`, `stencil_box_recheck.py`) that shares no code with its door.
+Until 2026-12-10 both re-checks used `schemes/univariate.py` (polynomial arithmetic, Sturm counts, `nonneg_on`), as
+the doors do, so a fault there could pass its own verdict. They now use `recheck_algebra.py` (root counts by
+Descartes' rule of signs with bisection, nonnegativity on [lo, hi] by a Moebius map onto [0, inf) and the odd part
+of Yun's decomposition), and tests/test_recheck_imports.py checks, statically and at run time, that neither can
+reach univariate, `schemes/checks.py` or its door. Planted faults in univariate (`sturm_sequence` or `roots_open`
+blind to one factor, `nonneg_on` answering True) turn a correct `REFUTED` into a `VERIFIED` that the old re-checks
+passed and the new ones reject; old and new agree on every stored certificate
+(`benchmark/crosscheck_ls/ls_recheck_agreement.md`). A
 box `VERIFIED` says "a limiter (stencil) in the box", never "the printed" one, and names its witness. Neither door
 is wired into a claim kind yet (see the last paragraph).
 
