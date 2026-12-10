@@ -1,6 +1,9 @@
-"""Exact algebra for the re-checks of the implicit Runge-Kutta verdicts, sharing no code with physverify/irk.py.
+"""Exact algebra for the re-checks, sharing no code with physverify/irk.py or physverify/schemes/univariate.py.
 
-Standard library only; nothing imported from physverify. Plain functions on tuples and lists of Fractions.
+Used by irk_recheck.py (the field, polynomials over it, root counts, nonnegativity) and, since 2026-12-10, by
+phi_box_recheck.py and stencil_box_recheck.py (the q_* functions: polynomials over Q as plain Fraction lists, built
+on the same code with K = QQ). Standard library only; nothing imported from physverify. Plain functions on tuples
+and lists of Fractions.
 
 FIELD. K = Q[x]/(m), m monic with rational coefficients, deg m in 1..4, irreducible over Q, and a rational interval
 (lo, hi] holding exactly one real root alpha of m (the input format irk.make_field accepts). K is a dict
@@ -36,6 +39,13 @@ f = c f_1 f_2^2 f_3^3 ..., the odd part O = f_1 f_3 f_5 ...; f changes sign on (
 f >= 0 on [0, inf) iff f is the zero polynomial, or O has no root in (0, inf) and the leading coefficient of f is
 positive (the sign of f near +infinity; t = 0 follows by continuity). irk.nonneg_halfline instead isolates the
 roots of the square-free part with Sturm counts and evaluates f at one sample in every gap.
+
+OVER Q (q_*). q_gcd, q_divmod, q_square_free are p_gcd, p_divmod, square_free with K = QQ. q_roots(p, a, b,
+closed) counts distinct real roots on an open or closed interval, either end possibly infinite, by distinct_roots
+(Descartes, above). q_nonneg_on(p, lo, hi) decides p >= 0 on [lo, hi] by the Moebius map x = (lo + hi t)/(1 + t)
+onto t in [0, inf) and nonneg_halfline. schemes/univariate.py, which the doors phi_box.py and stencil_box.py use,
+counts roots with Sturm sequences and decides nonnegativity by a Sturm count of the odd part plus one interior
+sample; the square-free decomposition (Yun) is the same algorithm here, written separately.
 
 Anything outside this (a degree outside 1..4, a float, a sign or a root count not settled within the limits)
 raises Undecided with a code: the caller reports UNKNOWN, never a pass.
@@ -457,6 +467,99 @@ def nonneg_halfline(K, f) -> bool:
     if len(odd) > 1 and distinct_roots(K, odd, 0, None):
         return False
     return sign(K, f[-1]) > 0
+
+
+# ---------------------------------------------------------------- polynomials over Q (plain Fraction lists)
+# For the limiter and stencil re-checks. Each wraps the K = QQ code above (an element is a 1-tuple), so the gcd,
+# division, root counts and nonnegativity are the ones irk_recheck.py already runs, not written a second time.
+
+def _to(p):
+    return [(Fraction(x),) for x in p]
+
+
+def _back(P):
+    return [x[0] for x in P]
+
+
+def q_trim(p) -> list:
+    p = [Fraction(x) for x in p]
+    while p and p[-1] == 0:
+        p.pop()
+    return p
+
+
+def q_add(p, q, s=1) -> list:
+    n = max(len(p), len(q))
+    return q_trim([(p[i] if i < len(p) else 0) + s * (q[i] if i < len(q) else 0) for i in range(n)])
+
+
+def q_mul(p, q) -> list:
+    return q_trim(_qmul(p, q)) if p and q else []
+
+
+def q_pow(p, k: int) -> list:
+    return q_trim(_qpow(q_trim(p), k)) if k else [Fraction(1)]
+
+
+def q_eval(p, x) -> Fraction:
+    return _qeval([Fraction(c) for c in p], Fraction(x))
+
+
+def q_divmod(a, b) -> tuple[list, list]:
+    qq, r = p_divmod(QQ, _to(a), _to(b))
+    return _back(qq), _back(r)
+
+
+def q_gcd(a, b) -> list:
+    """Monic gcd; [] if both are 0."""
+    return _back(p_gcd(QQ, _to(a), _to(b)))
+
+
+def q_square_free(p) -> list:
+    """p / gcd(p, p'), monic; [] for p = 0."""
+    g = square_free(QQ, _to(p))
+    return _back(p_monic(QQ, g))
+
+
+def q_roots(p, a=None, b=None, closed=False) -> int:
+    """Distinct real roots of the nonzero p in the open interval (a, b) ([a, b] if closed); None ends are infinite.
+    Descartes with bisection (distinct_roots); (-inf, b) is (-b, inf) for p(-x)."""
+    P = _to(q_trim(p))
+    if not P:
+        raise ValueError("root count of the zero polynomial")
+    a = None if a is None else Fraction(a)
+    b = None if b is None else Fraction(b)
+    ends = 0
+    if closed:
+        ends = sum(1 for e in {a, b} if e is not None and is_zero(QQ, p_eval_q(QQ, P, e)))
+    if a is not None and b is not None:
+        if b <= a:
+            return ends if a == b else 0
+        return distinct_roots(QQ, P, a, b) - int(is_zero(QQ, p_eval_q(QQ, P, b))) + ends
+    if a is not None:
+        return distinct_roots(QQ, P, a, None) + ends
+    R = [(c[0] * (-1) ** k,) for k, c in enumerate(P)]                    # p(-x)
+    if b is not None:
+        return distinct_roots(QQ, R, -b, None) + ends
+    return (distinct_roots(QQ, P, Fraction(0), None) + int(P[0][0] == 0)
+            + distinct_roots(QQ, R, Fraction(0), None))
+
+
+def q_nonneg_on(p, lo, hi) -> bool:
+    """p(x) >= 0 for every x in [lo, hi] (exact). x = (lo + hi t)/(1 + t) maps t in [0, inf) onto [lo, hi), and
+    g(t) = (1 + t)^n p(x) has the sign of p(x) there, so the question is nonneg_halfline(g) (Yun's odd part of g has
+    no root in (0, inf), Descartes, and lead(g) > 0); hi itself follows by continuity and is evaluated as well.
+    An even-multiplicity root inside (a double root of p is a double root of g) is allowed. univariate.nonneg_on
+    instead counts the odd part's roots in (lo, hi) with a Sturm sequence and samples one interior point."""
+    p, lo, hi = q_trim(p), Fraction(lo), Fraction(hi)
+    if lo > hi:
+        raise Undecided("EMPTY_INTERVAL", f"[{lo}, {hi}] is empty")
+    if not p:
+        return True
+    if lo == hi:
+        return _qeval(p, lo) >= 0
+    g = p_trim(QQ, _moebius(QQ, _to(p), lo, hi))
+    return nonneg_halfline(QQ, g) and _qeval(p, hi) >= 0
 
 
 # ---------------------------------------------------------------- irreducibility over Q

@@ -2,8 +2,11 @@
 
 Shares no code with stencil_box.py or with the kernel checks it routes to (schemes/linear.py, schemes/checks.py):
 its own reading of the weights (the S-digit rule of typed_entry, written again), its own polynomials in nu, its
-own interval arithmetic. It uses physverify/schemes/univariate.py (nonneg_on: square-free decomposition + Sturm),
-which the kernel's positivity and TVD checks also use when Bernstein coefficients do not settle a weight.
+own interval arithmetic. Non-negativity on [lo, hi] is physverify/recheck_algebra.py's q_nonneg_on (a Moebius map
+onto [0, inf), Yun's odd part, Descartes root counts), since 2026-12-10; it does not import
+physverify/schemes/univariate.py (nonneg_on: square-free decomposition + Sturm), which the kernel's positivity and
+TVD checks use, nor stencil_box.py, and tests/test_recheck_imports.py checks that over its whole import closure.
+Anything recheck_algebra does not settle (Undecided) fails the re-check with its code, so the door prints UNKNOWN.
 
 REFUTED: the box is re-read from the weights and must equal the certificate's; at the certificate's point the
 violation is recomputed over the whole box:
@@ -17,10 +20,10 @@ TVD, both kinds: "consistent" must equal our own value: for VERIFIED, sum_k c_k 
 REFUTED, some stencil of the box has sum_k c_k = 1 (per power of nu, the interval sum of the weights contains it).
 VERIFIED: the witness names exactly the box weights, each in its box; at the witness:
   order        every coefficient of (-nu)^j - sum_k c_k(nu) k^j, j <= p, is 0;
-  positive     every c_k(nu) >= 0 on [lo, hi] (univariate.nonneg_on);
+  positive     every c_k(nu) >= 0 on [lo, hi] (recheck_algebra.q_nonneg_on);
   tvd          sum_k |c_k(nu)| <= 1 on [lo, hi] (TV(Hu) <= sum_k |c_k| TV(u)), from the certificate's pieces:
                they must tile [lo, hi] in order with rational ends; the signs must name exactly the non-zero c_k;
-               a sign '+' ('-') is checked as c_k >= 0 (-c_k >= 0) on the piece (univariate.nonneg_on), '+-' allows
+               a sign '+' ('-') is checked as c_k >= 0 (-c_k >= 0) on the piece (q_nonneg_on), '+-' allows
                either; then 1 - sum_k s_k c_k >= 0 on the piece for EVERY sign pattern s the signs allow (all
                2^(number of '+-') of them, enumerated here). Since s . c <= sum |c_k| with equality at the true
                signs, this is exactly sum |c_k| <= 1 on the piece.
@@ -34,13 +37,23 @@ from __future__ import annotations
 from fractions import Fraction
 from math import comb
 
-from .schemes import univariate as U
+from .recheck_algebra import Undecided, q_add, q_mul, q_nonneg_on, q_pow, q_trim
 
 F0, F1 = Fraction(0), Fraction(1)
 
 
 class _Bad(Exception):
     pass
+
+
+def _show(p, x="nu"):
+    """p as text, for messages."""
+    terms = []
+    for i, a in enumerate(q_trim(p)):
+        if a:
+            mono = x + (f"^{i}" if i > 1 else "")
+            terms.append(str(a) if i == 0 else mono if a == 1 else f"-{mono}" if a == -1 else f"({a})*{mono}")
+    return " + ".join(terms) or "0"
 
 
 def _read(x, S):
@@ -169,7 +182,7 @@ def _g(cw: dict) -> dict:
     def cheb_poly(n):              # coefficients of T_n(z), low first
         a, b = [F1], [F0, F1]
         for _ in range(n):
-            a, b = b, U.add(U.mul([F0, Fraction(2)], b), a, -1)
+            a, b = b, q_add(q_mul([F0, Fraction(2)], b), a, -1)
         return a
 
     out: dict = {(0, 0): F1}
@@ -182,9 +195,9 @@ def _g(cw: dict) -> dict:
 
     ks = sorted(cw)
     for a, k in enumerate(ks):
-        put(U.mul(cw[k], cw[k]), [F1], -1)
+        put(q_mul(cw[k], cw[k]), [F1], -1)
         for l in ks[a + 1:]:
-            put(U.mul(cw[k], cw[l]), cheb_poly(l - k), -2)
+            put(q_mul(cw[k], cw[l]), cheb_poly(l - k), -2)
     return {m: v for m, v in out.items() if v}
 
 
@@ -255,7 +268,7 @@ def _von_neumann(c: dict, cw: dict, lo, hi) -> str | None:
 
 
 def _tvd_pieces(pieces, cw: dict, lo, hi) -> str | None:
-    nz = {k: U.trim(row) for k, row in cw.items() if U.trim(row)}
+    nz = {k: q_trim(row) for k, row in cw.items() if q_trim(row)}
     at = lo
     if not pieces:
         return "no pieces"
@@ -273,7 +286,7 @@ def _tvd_pieces(pieces, cw: dict, lo, hi) -> str | None:
                 free.append(k)
             elif v in ("+", "-"):
                 fixed[k] = 1 if v == "+" else -1
-                if not U.nonneg_on([fixed[k] * x for x in nz[k]], a, b)["nonneg"]:
+                if not q_nonneg_on([fixed[k] * x for x in nz[k]], a, b):
                     return f"c_{k} does not keep the sign {v} on [{a}, {b}]"
             else:
                 return f"sign {v!r}"
@@ -282,8 +295,8 @@ def _tvd_pieces(pieces, cw: dict, lo, hi) -> str | None:
             s.update({k: (-1 if bits >> i & 1 else 1) for i, k in enumerate(free)})
             d = [F1]
             for k, row in nz.items():
-                d = U.add(d, [s[k] * x for x in row], -1)
-            if not U.nonneg_on(d, a, b)["nonneg"]:
+                d = q_add(d, [s[k] * x for x in row], -1)
+            if not q_nonneg_on(d, a, b):
                 return f"sum_k s_k c_k exceeds 1 on [{a}, {b}] for s = {s}"
     if at != hi:
         return "the pieces do not reach the end of the range"
@@ -318,22 +331,22 @@ def _verified(c, W, prop) -> str | None:
     lo, hi = (Fraction(x) for x in c["nu_range"])
     if isinstance(prop, dict):
         for j in range(prop["order"] + 1):
-            p = U.add(U.power([F0, -F1], j), [], 1)
+            p = q_add(q_pow([F0, -F1], j), [], 1)
             for k, row in cw.items():
-                p = U.add(p, [x * Fraction(k) ** j for x in row], -1)
-            if U.trim(p):
-                return f"(-nu)^{j} - sum_k c_k k^{j} = {U.show(p)} is not 0"
+                p = q_add(p, [x * Fraction(k) ** j for x in row], -1)
+            if q_trim(p):
+                return f"(-nu)^{j} - sum_k c_k k^{j} = {_show(p)} is not 0"
         return None
     if prop == "tvd":
         total = []
         for row in cw.values():
-            total = U.add(total, row)
-        if c.get("consistent") is not (U.trim(total) == [F1]):
+            total = q_add(total, row)
+        if c.get("consistent") is not (q_trim(total) == [F1]):
             return "the consistency label is wrong"
         return _tvd_pieces(c["kernel"]["witness"]["pieces"], cw, lo, hi)
     if prop == "positive":
         for k, row in cw.items():
-            if not U.nonneg_on(row, lo, hi)["nonneg"]:
+            if not q_nonneg_on(row, lo, hi):
                 return f"c_{k} is negative somewhere in [{lo}, {hi}]"
         return None
     if prop == "von_neumann":
@@ -358,5 +371,7 @@ def recheck(c: dict) -> tuple[bool, str | None]:
         else:
             why = "unknown certificate kind"
         return (why is None), why
+    except Undecided as ex:
+        return False, f"UNKNOWN ({ex.code}): {ex.why}"
     except (_Bad, KeyError, ValueError, TypeError, ZeroDivisionError) as ex:
         return False, f"{type(ex).__name__}: {ex}"

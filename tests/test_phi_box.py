@@ -217,4 +217,4 @@ def test_the_rechecker_imports_nothing_from_phi_box():
     mods = {n.module or "" for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
     mods |= {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
     names = {a.name for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) for a in n.names}
-    assert mods <= {"__future__", "re", "fractions", "schemes"} and "phi_box" not in names, (mods, names)
+    assert mods <= {"__future__", "re", "fractions", "recheck_algebra"} and "phi_box" not in names, (mods, names)

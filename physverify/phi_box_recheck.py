@@ -3,8 +3,11 @@
 Shares no code with phi_box.py. It has its own tokenizer and parser (min, max, minmod are nodes of their own here,
 not |x| formulas), its own decimal reading (the S-digit rule of typed_entry, written again), its own slope -> phi
 degree rule, its own text of the properties L1..L4, its own exact and interval evaluation, and its own derivation
-of the rational function of every condition on every piece. It uses physverify/schemes/univariate.py (polynomial
-arithmetic, gcd, Sturm counts), as phi_box.py does: that module is trusted by both.
+of the rational function of every condition on every piece. Its polynomial arithmetic, gcd and root counts are
+physverify/recheck_algebra.py's (Descartes' rule of signs with bisection, no Sturm sequence), since 2026-12-10; it
+does not import physverify/schemes/univariate.py (Sturm counts), which phi_box.py uses, nor phi_box.py, and
+tests/test_recheck_imports.py checks that over its whole import closure. Anything recheck_algebra does not settle
+(Undecided) fails the re-check with its code, so the door prints UNKNOWN.
 
 REFUTED: the box is re-read from the text and must equal the certificate's; at the certificate's r0 (inside the
 condition's interval) our enclosure of the condition over the whole box must violate it (0 excluded for "=",
@@ -12,18 +15,18 @@ everything below 0 for ">="), and must meet the certificate's enclosure.
 
 VERIFIED: the witness names exactly the box variables, each in its box; with the witness substituted:
   1. the certificate's breakpoints are sorted and disjoint; a rational one is a number, an irrational one an
-     interval (a, b) holding exactly one root of the certificate's polynomial S (Sturm), S(a) S(b) != 0; every
+     interval (a, b) holding exactly one root of the certificate's polynomial S (Descartes), S(a) S(b) != 0; every
      finite end of every condition's interval is a rational breakpoint;
   2. in each gap between breakpoints we take our OWN point x (the midpoint, or an end -+ 1 on a ray), read off the
      signs there of every |.|, min/max difference, minmod argument (innermost first), and derive each condition's
      rational function N/D; every switch, denominator and condition polynomial goes into our own critical product
-     T. T must have no root in any gap (Sturm; a gap's end that is an interval end is included) and, inside an
+     T. T must have no root in any gap (Descartes; a gap's end that is an interval end is included) and, inside an
      interval (a, b), only the certificate's root (every root of T there is a root of gcd(T, S));
   3. so on every gap the signs read at x hold throughout (induction from the innermost switch), and each condition
      is N/D there with N, D free of roots: ">=" holds iff N = 0 or the value at x is > 0; "=" iff N = 0;
   4. each rational breakpoint inside a condition's interval is checked by exact evaluation; at an irrational one
      inside, every denominator's rational function on the gap to the left must be non-zero at the root (gcd with S
-     and a Sturm count), which makes the condition continuous there.
+     and a Descartes count), which makes the condition continuous there.
 """
 
 from __future__ import annotations
@@ -31,7 +34,8 @@ from __future__ import annotations
 import re
 from fractions import Fraction
 
-from .schemes import univariate as U
+from .recheck_algebra import (Undecided, q_add, q_divmod, q_eval, q_gcd, q_mul, q_pow, q_roots, q_square_free,
+                              q_trim)
 
 F0, F1 = Fraction(0), Fraction(1)
 _TOK = re.compile(r"\s*(\d+\.\d+|\d+|[A-Za-z_][A-Za-z0-9_]*|\*\*|[-+*/^(),])")
@@ -305,19 +309,19 @@ def interval(e: tuple, env: dict) -> tuple:
 # ---------------------------------------------------------------- rational functions on a gap
 
 def _lowest(N, D):
-    N, D = U.trim(N), U.trim(D)
+    N, D = q_trim(N), q_trim(D)
     if not D:
         raise _Undef()
     if not N:
         return [], [F1]
-    g = U.gcd(N, D)
-    N, D = U.divmod_(N, g)[0], U.divmod_(D, g)[0]
+    g = q_gcd(N, D)
+    N, D = q_divmod(N, g)[0], q_divmod(D, g)[0]
     return [c / D[-1] for c in N], [c / D[-1] for c in D]
 
 
 def _sg(q):
     N, D, x = q[0], q[1], q[2]
-    v = U.ev(N, x) * U.ev(D, x)
+    v = q_eval(N, x) * q_eval(D, x)
     return (v > 0) - (v < 0)
 
 
@@ -337,20 +341,20 @@ def piece(e: tuple, env: dict, x: Fraction, polys: list, dens: dict) -> tuple[li
         if e[2] < 0:
             polys += [N, D]
             dens[id(e)] = (N, D)
-            return _lowest(U.power(D, -e[2]), U.power(N, -e[2]))
-        return U.power(N, e[2]), U.power(D, e[2])
+            return _lowest(q_pow(D, -e[2]), q_pow(N, -e[2]))
+        return q_pow(N, e[2]), q_pow(D, e[2])
     if k == "abs":
         N, D = piece(e[1], env, x, polys, dens)
         polys += [N, D]
         return ([-c for c in N] if _sg((N, D, x)) < 0 else N), D
     a, b = piece(e[1], env, x, polys, dens), piece(e[2], env, x, polys, dens)
     if k in ("min", "max"):
-        dN, dD = _lowest(U.add(U.mul(a[0], b[1]), U.mul(b[0], a[1]), -1), U.mul(a[1], b[1]))
+        dN, dD = _lowest(q_add(q_mul(a[0], b[1]), q_mul(b[0], a[1]), -1), q_mul(a[1], b[1]))
         polys += [dN, dD]
         s = _sg((dN, dD, x))                       # sign of a - b
         return a if (s <= 0) == (k == "min") else b
     if k == "minmod":
-        dN, dD = _lowest(U.add(U.mul(a[0], b[1]), U.mul(b[0], a[1]), -1), U.mul(a[1], b[1]))
+        dN, dD = _lowest(q_add(q_mul(a[0], b[1]), q_mul(b[0], a[1]), -1), q_mul(a[1], b[1]))
         polys += [a[0], a[1], b[0], b[1], dN, dD]
         sa, sb, s = _sg((a[0], a[1], x)), _sg((b[0], b[1], x)), _sg((dN, dD, x))
         if sa > 0 and sb > 0:
@@ -359,52 +363,45 @@ def piece(e: tuple, env: dict, x: Fraction, polys: list, dens: dict) -> tuple[li
             return a if s >= 0 else b
         return [], [F1]
     if k == "+":
-        return _lowest(U.add(U.mul(a[0], b[1]), U.mul(b[0], a[1])), U.mul(a[1], b[1]))
+        return _lowest(q_add(q_mul(a[0], b[1]), q_mul(b[0], a[1])), q_mul(a[1], b[1]))
     if k == "-":
-        return _lowest(U.add(U.mul(a[0], b[1]), U.mul(b[0], a[1]), -1), U.mul(a[1], b[1]))
+        return _lowest(q_add(q_mul(a[0], b[1]), q_mul(b[0], a[1]), -1), q_mul(a[1], b[1]))
     if k == "*":
-        return _lowest(U.mul(a[0], b[0]), U.mul(a[1], b[1]))
+        return _lowest(q_mul(a[0], b[0]), q_mul(a[1], b[1]))
     polys += [b[0], b[1]]                          # "/"
     dens[id(e)] = b
-    if not U.trim(b[0]):
+    if not q_trim(b[0]):
         raise _Undef()
-    return _lowest(U.mul(a[0], b[1]), U.mul(a[1], b[0]))
+    return _lowest(q_mul(a[0], b[1]), q_mul(a[1], b[0]))
 
 
-def _sqfree(p):
-    p = U.trim(p)
-    return U.monic(U.divmod_(p, U.gcd(p, U.derivative(p)))[0])
-
-
-def _count(seq, lo, hi, T):
-    """Roots of T (square-free, Sturm sequence seq) in the open interval (lo, hi); None ends are infinite."""
-    M = 1 + max((abs(c / T[-1]) for c in T[:-1]), default=F0)
-    lo = -M if lo is None or lo < -M else lo
-    hi = M if hi is None or hi > M else hi
-    return U.roots_open(seq, lo, hi) if lo < hi else 0
+def _pdeg(p) -> int:
+    return len(q_trim(p)) - 1
 
 
 def _zero_at(p, S, a, b) -> bool:
-    p = U.trim(p)
+    """p = 0, or p shares a root with S in the open (a, b)."""
+    p = q_trim(p)
     if not p:
         return True
-    h = U.gcd(p, S)
-    return U.deg(h) > 0 and U.roots_open(U.sturm_sequence(h), a, b) > 0
+    h = q_gcd(p, S)
+    return _pdeg(h) > 0 and q_roots(h, a, b) > 0
 
 
 # ---------------------------------------------------------------- the re-check
 
 def _decision(c: dict, conds: list, env: dict) -> None:
     d = c["decision"]
-    S = _sqfree([Fraction(v) for v in d["S"]]) if len(d["S"]) > 1 else [F1]
-    seqS = U.sturm_sequence(S) if U.deg(S) > 0 else None
+    S = q_square_free([Fraction(v) for v in d["S"]]) if len(d["S"]) > 1 else [F1]
+    if not S:
+        raise _Bad("S is the zero polynomial")
     bps = []
     for b in d["breakpoints"]:
         if "r" in b:
             bps.append(("q", Fraction(b["r"]), Fraction(b["r"])))
         else:
             a, z = (Fraction(v) for v in b["root_in"])
-            if seqS is None or not a < z or U.ev(S, a) == 0 or U.ev(S, z) == 0 or U.roots_open(seqS, a, z) != 1:
+            if _pdeg(S) < 1 or not a < z or q_eval(S, a) == 0 or q_eval(S, z) == 0 or q_roots(S, a, z) != 1:
                 raise _Bad(f"interval ({a}, {z}) does not isolate one root of S")
             bps.append(("alg", a, z))
     for p, q in zip(bps, bps[1:]):
@@ -428,24 +425,22 @@ def _decision(c: dict, conds: list, env: dict) -> None:
         rows.append((x, fs, dens))
     T = [F1]
     for p in polys:
-        if U.deg(p) > 0:
-            for _, fac in U.squarefree(p)[1]:
-                T = U.mul(T, fac)
-    if U.deg(T) > 0:
-        T = _sqfree(T)
-        seqT = U.sturm_sequence(T)
+        if _pdeg(p) > 0:
+            T = q_mul(T, q_square_free(p))
+    if _pdeg(T) > 0:
+        T = q_square_free(T)
         for lb, rb in gaps:
             lo, hi = (None if lb is None else lb[2]), (None if rb is None else rb[1])
-            if _count(seqT, lo, hi, T):
+            if q_roots(T, lo, hi):
                 raise _Bad(f"a switch, denominator or condition polynomial has a root in the gap ({lo}, {hi})")
             for end, b in ((lo, lb), (hi, rb)):
-                if b is not None and b[0] == "alg" and U.ev(T, end) == 0:
+                if b is not None and b[0] == "alg" and q_eval(T, end) == 0:
                     raise _Bad(f"a critical polynomial vanishes at the gap end {end}")
         for b in bps:
             if b[0] == "alg":
-                h = U.gcd(T, S)
-                nh = U.roots_open(U.sturm_sequence(h), b[1], b[2]) if U.deg(h) > 0 else 0
-                if U.roots_open(seqT, b[1], b[2]) != nh:
+                h = q_gcd(T, S)
+                nh = q_roots(h, b[1], b[2]) if _pdeg(h) > 0 else 0
+                if q_roots(T, b[1], b[2]) != nh:
                     raise _Bad(f"a critical root in ({b[1]}, {b[2]}) other than the certificate's")
     for x, fs, _ in rows:
         for name, rel, f, J in conds:
@@ -505,5 +500,7 @@ def recheck(c: dict) -> tuple[bool, str | None]:
             return False, "the witness is not a point of the box"
         _decision(c, conds, w)
         return True, None
+    except Undecided as ex:
+        return False, f"UNKNOWN ({ex.code}): {ex.why}"
     except (_Bad, _Undef, KeyError, ValueError, TypeError, ZeroDivisionError) as ex:
         return False, f"{type(ex).__name__}: {ex}"

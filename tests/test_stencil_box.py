@@ -194,4 +194,5 @@ def test_the_rechecker_imports_neither_the_door_nor_the_kernel_checks():
     import ast
     tree = ast.parse(open(RC.__file__).read())
     names = {a.name for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) for a in n.names}
-    assert names <= {"annotations", "Fraction", "comb", "univariate"}, names
+    assert names <= {"annotations", "Fraction", "comb", "Undecided", "q_add", "q_mul", "q_nonneg_on", "q_pow",
+                     "q_trim"}, names
