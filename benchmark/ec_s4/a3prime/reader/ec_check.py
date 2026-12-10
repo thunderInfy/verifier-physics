@@ -263,6 +263,14 @@ def check_key(files: dict, path: str, system: str, line=None, name=None, reading
         set_deadline(None)
     timing["identity_s"] = round(time.monotonic() - t0, 3)
     cert["static"] = _static_json(kr)
+    # A3'-2: the package preference settings the reading assumed (the package defaults), stated once
+    settings = []
+    for p in (kr.static.preferences if kr.static else []):
+        for s in p["settings"]:
+            s = {"setting": s["setting"], "value": s["value"], "constant": s["constant"], "where": s["where"]}
+            if s not in settings:
+                settings.append(s)
+    cert["preference_settings"] = settings
     reasons = kr.reasons()
     if stop_msg is not None and not reasons:
         reasons = [Reason(rank_of("unparsed"), "unparsed", stop_msg, fd.loc)]
@@ -343,6 +351,8 @@ def _static_json(kr):
         "file_tags": st.file_tags,
         "files_read": st.files_read,
         "operator_overloads": st.overloads,      # R0.6
+        "preferences": st.preferences,           # A3'-2: `@static if` blocks in read files, settings used
+        "preference_dead": st.preference_dead,   # A3'-2: definitions in branches not selected
     }
 
 

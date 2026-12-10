@@ -196,13 +196,29 @@ class Source:
         self.struct_dups: set = set()
         self.hidden: dict[str, list] = {}           # D7: name -> files with a definition index_file did not read
         self.hidden_structs: dict[str, list] = {}
+        # A3'-2: preference constants with a static default, and per file the `@static if` blocks read under them:
+        # line ranges of branches not selected (dead) and of blocks whose condition is not decided
+        self.prefs = J.preference_settings(files)
+        self.static_ifs: dict[str, list] = {}
+        self.dead: dict[str, list] = {}             # path -> [(first line, last line, record, branch index)]
+        self.undecided: dict[str, list] = {}        # path -> [(first line, last line, record)]
+        self.dead_overloads: list = []              # overload definitions in branches not selected
+        self._records: dict = {}
         for path in sorted(files):
-            fnames, snames = J.definition_names(files[path])
             try:
-                fx = J.index_file(path, files[path])
+                fx = J.index_file(path, files[path], self.prefs)
             except J.JuliaParseError as e:
                 self.errors[path] = str(e)
                 fx = None
+            for rec in (fx.static_ifs if fx else []):
+                self.static_ifs.setdefault(path, []).append(rec)
+                if rec["selected"] is None:
+                    self.undecided.setdefault(path, []).append((rec["lines"][0][0], rec["lines"][-1][1], rec))
+                else:
+                    for i, (a, b) in enumerate(rec["lines"]):
+                        if i != rec["selected"]:
+                            self.dead.setdefault(path, []).append((a, b, rec, i))
+            fnames, snames = J.definition_names(files[path], [(a, b) for a, b, _, _ in self.dead.get(path, [])])
             got_f, got_s = {}, {}
             for fd in (fx.functions if fx else []):
                 got_f[fd.name] = got_f.get(fd.name, 0) + 1
@@ -225,10 +241,38 @@ class Source:
                 self.structs[sd.name] = sd
             self.abstract.update(fx.abstract)
 
+    def _in(self, ranges, path, line):
+        return next((r for r in ranges.get(path, []) if r[0] <= line <= r[1]), None)
+
+    def records(self, path, names):
+        """Definitions of `names` in the file (ec_jl.overload_definitions), split by A3'-2: [(name, line, form)]
+        outside dead branches (a record inside an undecided `@static if` gets the form 'inside @static if not
+        decided: ...'), and the dead ones as a list of dicts."""
+        key = (path, frozenset(names))
+        if key not in self._records:
+            live, dead = [], []
+            for name, line, form in J.overload_definitions(self.texts.get(path, ""), names):
+                d = self._in(self.dead, path, line) if line else None
+                if d is not None:
+                    rec = d[2]
+                    dead.append({"name": name, "loc": f"{path}:{line}", "form": form,
+                                 "branch": rec["conds"][d[3]] or "else", "static_if": f"{path}:{rec['line']}",
+                                 "settings": rec["settings"]})
+                    continue
+                u = self._in(self.undecided, path, line) if line else None
+                if u is not None:
+                    form = f"inside @static if not decided: {u[2]['why']} ({path}:{u[2]['line']})"
+                live.append((name, line, form))
+            self._records[key] = (live, dead)
+        return self._records[key]
+
     def overloads(self, path):
-        """R0.6: definitions in the file `path` of a method of a name the reader interprets (OVERLOAD_NAMES)."""
+        """R0.6: definitions in the file `path` of a method of a name the reader interprets (OVERLOAD_NAMES), except
+        in `@static if` branches not selected under the default preferences (A3'-2; listed in dead_overloads)."""
         if path not in self._overloads:
-            self._overloads[path] = J.overload_definitions(self.texts.get(path, ""), OVERLOAD_NAMES)
+            live, dead = self.records(path, OVERLOAD_NAMES)
+            self._overloads[path] = live
+            self.dead_overloads += dead
         return self._overloads[path]
 
     def hidden_why(self, name):
@@ -420,6 +464,8 @@ class Static:
     ctor: dict = field(default_factory=dict)           # struct name -> constructor FuncDef (fields read)
     files_read: list = field(default_factory=list)     # every file a function the reading reads is defined in
     overloads: list = field(default_factory=list)      # R0.6: [{name, loc, form}] in those files
+    preferences: list = field(default_factory=list)    # A3'-2: settings used to read `@static if` in read files
+    preference_dead: list = field(default_factory=list)  # A3'-2: overload definitions in branches not selected
 
 
 class Scanner:
@@ -470,15 +516,25 @@ class Scanner:
 
     def check_file(self, path):
         """R0.6 (new in review, follow-up): the file `path` is read for this key; a method it defines on an operator
-        or a builtin the reader interprets is refused, always (no attempt to show it cannot apply)."""
+        or a builtin the reader interprets is refused, always (no attempt to show it cannot apply). A3'-2 (draft): a
+        definition in a `@static if` branch not selected under the default preferences is not part of the source
+        read (listed in static.preference_dead)."""
         if path in self.st.files_read:
             return
         self.st.files_read.append(path)
+        for rec in self.src.static_ifs.get(path, []):
+            entry = {"static_if": f"{path}:{rec['line']}", "conds": rec["conds"], "selected": rec["selected"],
+                     "settings": rec["settings"], "why": rec["why"]}
+            if entry not in self.st.preferences:
+                self.st.preferences.append(entry)
         for name, line, form in self.src.overloads(path):
             loc = f"{path}:{line}" if line else path
             self.st.overloads.append({"name": name, "loc": loc, "form": form})
             detail = name if form in ("qualified", "unqualified", "parenthesised") else f"{name} ({form})"
             self.add("operator overload", detail, loc)
+        for d in self.src.dead_overloads:
+            if d["loc"].startswith(path + ":") and d not in self.st.preference_dead:
+                self.st.preference_dead.append(d)
 
     def scope_macros(self, fd, arith_only=False):
         """The enclosing-scope check (R0.1, S4, S5) for one function. `arith_only` for a registered helper's

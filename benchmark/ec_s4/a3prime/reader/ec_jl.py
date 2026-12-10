@@ -409,6 +409,7 @@ class FileIndex:
     block_macros: list        # [(macro, line)] macro-wrapped blocks that are not the whole file
     includes: list
     other: list               # [(line, first word)] other top-level statements
+    static_ifs: list = field(default_factory=list)   # A3'-2: `@static if` blocks (static_if records)
 
 
 def _type_name(text):
@@ -654,10 +655,12 @@ _RE_SHORT_DEF = re.compile(r"^[ \t]*(?:@[\w.]+[ \t]+)*(?:[A-Za-z_][\w.]*\.)?([^\
 _RE_STRUCT = re.compile(r"\bstruct\s+([^\W\d]\w*)")
 
 
-def definition_names(src: str):
+def definition_names(src: str, skip_lines=()):
     """Every name the text defines as a function or struct, counted by occurrence, from the tokens (or, if the text
     does not tokenize, by a regex over the raw text). Over-counting is safe: it is compared with what index_file
-    read, and a name defined more often than indexed is refused (READER_RULES D7)."""
+    read, and a name defined more often than indexed is refused (READER_RULES D7). `skip_lines` (A3'-2): line
+    ranges (first, last) of `@static if` branches not selected under the default preferences; definitions there
+    are not counted (index_file did not index them on purpose)."""
     funcs, structs = {}, {}
     try:
         toks = tokenize(src)
@@ -669,7 +672,13 @@ def definition_names(src: str):
         for m in _RE_STRUCT.finditer(src):
             structs[m.group(1)] = structs.get(m.group(1), 0) + 1
         return funcs, structs
+
+    def skip(j):
+        return any(a <= toks[j].line <= b for a, b in skip_lines)
+
     for j, t in enumerate(toks):
+        if skip_lines and skip(j):
+            continue
         if t.kind == "kw" and t.text == "function" and toks[j + 1].kind in ("id", "op"):
             try:
                 nm, k = _sig_name(toks, j + 1)
@@ -827,7 +836,116 @@ def overload_definitions(src: str, names) -> list:
     return out
 
 
-def index_file(path: str, src: str) -> FileIndex:
+_PREF_RE = re.compile(r'^[ \t]*const[ \t]+([^\W\d]\w*)[ \t]*=[ \t]*@load_preference\([ \t]*"([^"\\\n]*)"[ \t]*,[ \t]*'
+                      r'("[^"\\\n]*"|true|false)[ \t]*\)[ \t]*(?:#[^\n]*)?$', re.M)
+_ANY_CONST_RE = re.compile(r'^[ \t]*const[ \t]+([^\W\d]\w*)[ \t]*=', re.M)
+
+
+def preference_settings(files: dict) -> dict:
+    """A3'-2: the package's preference constants with a static default, from every file of the source:
+    `const NAME = @load_preference("key", <default>)` with a string or Bool literal default. Returns
+    {NAME: {"setting": key, "value": default (str, or bool), "where": "file:line"}}. A name assigned as a const more
+    than once anywhere in the source is left out (its value is not determined statically)."""
+    found, count = {}, {}
+    for path in sorted(files):
+        text = files[path]
+        for m in _ANY_CONST_RE.finditer(text):
+            count[m.group(1)] = count.get(m.group(1), 0) + 1
+        for m in _PREF_RE.finditer(text):
+            v = m.group(3)
+            value = v[1:-1] if v.startswith('"') else (v == "true")
+            line = text.count("\n", 0, m.start()) + 1
+            found[m.group(1)] = {"setting": m.group(2), "value": value, "where": f"{path}:{line}"}
+    return {k: v for k, v in found.items() if count.get(k) == 1}
+
+
+def _decide(toks, a, b, prefs):
+    """A3'-2: the truth of a `@static if` condition toks[a:b] under the default preferences, with the setting used,
+    or (None, why). Read: `C == "v"`, `C != "v"`, `C` and `!C` for a Bool C, C a preference constant, also
+    qualified (`Pkg.C`). Anything else is not decided."""
+    t = [x for x in toks[a:b] if x.kind != "nl"]
+    neg = False
+    if t and t[0].kind == "op" and t[0].text == "!":
+        neg, t = True, t[1:]
+    i = 0
+    while i + 2 < len(t) and t[i].kind == "id" and t[i + 1].kind == "op" and t[i + 1].text == "." \
+            and t[i + 2].kind == "id":
+        i += 2                                           # Pkg._PREFERENCE_X -> _PREFERENCE_X
+    if not t or t[i].kind != "id":
+        return None, "condition not read"
+    name, rest = t[i].text, t[i + 1:]
+    if name not in prefs:
+        return None, f"{name} is not a preference constant with a static default"
+    p = prefs[name]
+    used = {"constant": name, "setting": p["setting"], "value": p["value"], "where": p["where"]}
+    if not rest:
+        if not isinstance(p["value"], bool):
+            return None, f"{name} is not a Bool"
+        return (p["value"] != neg), used
+    if (len(rest) == 2 and rest[0].kind == "op" and rest[0].text in ("==", "!=") and rest[1].kind == "str"
+            and not neg and rest[1].text.startswith('"') and not rest[1].text.startswith('"""')):
+        lit = rest[1].text[1:-1]
+        if "\\" in lit or "$" in lit:
+            return None, "string literal not read"
+        eq = isinstance(p["value"], str) and p["value"] == lit
+        return (eq if rest[0].text == "==" else not eq), used
+    return None, "condition not read"
+
+
+def static_if(toks, j, prefs):
+    """A3'-2: toks[j] is the `if` of `@static if`. Returns {"line", "conds": [text per branch, None for else],
+    "ranges": [(a, b) token range of each branch body], "selected": index of the branch Julia takes under the
+    default preferences, -1 if none is taken, None if a condition is not decided, "why", "settings": [...],
+    "lines": [(first, last) line of each branch]}."""
+    end = match_end(toks, j)
+    branches = []                   # (cond range or None, body start)
+    k = j + 1
+    ce = stmt_end(toks, k)
+    branches.append(((k, ce), ce))
+    k = ce
+    while k < end - 1:
+        t = toks[k]
+        if t.kind == "op" and t.text in ("(", "[", "{"):
+            k = _close(toks, k)
+            continue
+        if t.kind == "kw" and t.text in ("elseif", "else"):
+            if t.text == "elseif":
+                ce = stmt_end(toks, k + 1)
+                branches.append(((k + 1, ce), ce))
+                k = ce
+            else:
+                branches.append((None, k + 1))
+                k += 1
+            continue
+        if _is_opener(toks, k, []):
+            k = match_end(toks, k)
+            continue
+        k += 1
+    ranges = []
+    for i, (cond, body) in enumerate(branches):
+        stop = (branches[i + 1][0][0] - 1 if branches[i + 1][0] is not None else branches[i + 1][1] - 1) \
+            if i + 1 < len(branches) else end - 1
+        ranges.append((body, stop))
+    rec = {"line": toks[j].line, "conds": [None if c is None else _text(toks, *c) for c, _ in branches],
+           "ranges": ranges, "selected": None, "why": None, "settings": [],
+           "lines": [(toks[a].line, toks[max(a, b - 1)].line) for a, b in ranges]}
+    for i, (cond, _) in enumerate(branches):
+        if cond is None:
+            rec["selected"] = i
+            return rec
+        v, used = _decide(toks, cond[0], cond[1], prefs)
+        if v is None:
+            rec["why"] = used
+            return rec
+        rec["settings"].append(used)
+        if v:
+            rec["selected"] = i
+            return rec
+    rec["selected"] = -1
+    return rec
+
+
+def index_file(path: str, src: str, prefs: dict | None = None) -> FileIndex:
     toks = tokenize(src)
     fx = FileIndex(path, toks, [], [], {}, None, [], [], [])
 
@@ -875,6 +993,19 @@ def index_file(path: str, src: str) -> FileIndex:
                 else:
                     fx.block_macros.append((name, toks[j].line))
                 walk(j + 2, end - 1, macros + [(name, scope, toks[j].line)], whole and end >= e)
+                return
+            if name == "static" and nxt.kind == "kw" and nxt.text == "if":
+                # A3'-2: `@static if <preference> == "v" ... [elseif/else ...] end` is read under the package's
+                # default preference: the selected branch is indexed like top-level code, the others are recorded
+                # as not selected; a condition the preferences cannot decide leaves every branch unindexed (D7)
+                rec = static_if(toks, j + 1, prefs or {})
+                rec["file"] = path
+                fx.static_ifs.append(rec)
+                if rec["selected"] is not None and rec["selected"] >= 0:
+                    a, b = rec["ranges"][rec["selected"]]
+                    walk(a, b, macros, False)
+                elif rec["selected"] is None:
+                    fx.other.append((toks[j].line, "@static if"))
                 return
             if name == "doc" and nxt.kind == "str":
                 doc = nxt.text
