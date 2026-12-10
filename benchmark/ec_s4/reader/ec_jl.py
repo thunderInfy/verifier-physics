@@ -884,6 +884,11 @@ class Parser:
         p = self.peek()
         if p.kind == "op" and p.text in ("-", "+", "!", "√", "∛", "~"):
             self.next()
+            q, r = self.peek(), self.peek(1)
+            if (p.text in ("√", "∛") and q.kind == "num" and not r.ws
+                    and (r.kind == "id" or (r.kind == "op" and r.text == "("))):
+                # Julia reads `√2x` as (√2) * x (a literal coefficient binds looser than a unary operator); not read
+                raise JuliaParseError(f"{p.text} before a juxtaposed literal coefficient", p.line)
             operand = self.unary()
             if p.text == "-" and operand.kind == "num":
                 return N("num", "-" + operand.args[0], line=p.line)
@@ -913,11 +918,14 @@ class Parser:
         return self.juxt()
 
     def juxt(self):
+        """A numeric literal coefficient (`2x`, `0.5(a + b)`). Julia gives it the precedence of a unary operator
+        with respect to `^`: `2x^3` is 2 * (x^3) and `2(x - 1)^2` is 2 * ((x - 1)^2), so the factor after the
+        literal is read at power level."""
         a = self.typeassert()
         if a.kind == "num":
             p = self.peek()
             if not p.ws and (p.kind == "id" or (p.kind == "op" and p.text == "(")):
-                b = self.typeassert()
+                b = self.power()
                 return N("binop", "*", a, b, line=a.line)
         return a
 
@@ -932,6 +940,8 @@ class Parser:
     def postfix(self, a):
         while True:
             p = self.peek()
+            if p.kind == "op" and p.text == "(" and not p.ws and a.kind == "num":
+                return a          # `2(x + y)` is a literal coefficient (juxt), not a call
             if p.kind == "op" and p.text == "(" and not p.ws:
                 self.next()
                 args, kws = self.call_args(")")
