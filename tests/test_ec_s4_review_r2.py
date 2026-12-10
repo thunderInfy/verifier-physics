@@ -117,7 +117,7 @@ def test_printer_texts():
 # ------------------------------------------------------------------------------------------------ reader subset
 
 def _subset():
-    cases, rng = RUN.build_cases(per_op=2, double=4, equiv_per_op=1, surf_sites=1, quick=True)
+    cases, rng = RUN.build_cases(per_op=2, double=4, equiv_per_op=1, surf_sites=1, quick=True, batch="AB")
     pick = random.Random(20261212)
     keep = [c for c in cases if c["group"] in ("seed", "surface")]
     keep += pick.sample([c for c in cases if c["group"] not in ("seed", "surface")], 60)
@@ -129,6 +129,6 @@ def _subset():
 def test_reader_subset_no_false_verdicts():
     cases = RUN.run_all(_subset())
     bad = [(c["id"], c["desc"], c["truth"]["label"], c["reader"]["verdict"], c["reader"]["reason"])
-           for c in cases if c["outcome"] in ("false_verified", "false_refuted", "crash")]
+           for c in cases if c["outcome"] in ("false_verified", "false_refuted", "crash", "recheck_failed")]
     assert bad == []
     assert sum(c["outcome"] == "ok" for c in cases) > len(cases) // 2
