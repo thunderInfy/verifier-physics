@@ -21,7 +21,7 @@ from fractions import Fraction
 
 import mpmath
 
-from tree import DPS, JuliaError, Undefined, _mpf, eval_flux, n_add, n_div, n_log, n_mul, n_sub
+from r2_tree import DPS, JuliaError, Undefined, _mpf, eval_flux, n_add, n_div, n_log, n_mul, n_sub
 
 N_POINTS = 24
 SEED = 7243

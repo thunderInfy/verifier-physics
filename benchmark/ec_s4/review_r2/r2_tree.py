@@ -19,7 +19,7 @@ A flux is a dict:
   direction   'orientation' | 'normal'
   bindings    [(name, node)], evaluated in order (a later binding of a name overwrites it, as in Julia)
   branches    {o: {'bindings': [...], 'out': [nodes]}}; o is 1..d for 'orientation', 'n' for 'normal'
-  plus optional printing-only fields (see printer.py) that never change the meaning unless listed in SEMANTICS.md.
+  plus optional printing-only fields (see r2_printer.py) that never change the meaning unless listed in SEMANTICS.md.
 """
 from __future__ import annotations
 
@@ -175,7 +175,7 @@ def n_mean(kind, a, b):
 
 
 # ------------------------------------------------------------------------------------------------ surface forms
-# kind -> (arity, semantic function on the evaluated children). The Julia text of each is in printer.SURF_TEXT;
+# kind -> (arity, semantic function on the evaluated children). The Julia text of each is in r2_printer.Printer.surf;
 # the Julia rule that makes text and semantics agree is in SEMANTICS.md.
 
 SURF = {

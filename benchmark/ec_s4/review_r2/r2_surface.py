@@ -10,8 +10,8 @@ from __future__ import annotations
 import copy
 from fractions import Fraction
 
-from mutate import POSITIVE_PRIMS
-from tree import V, get_root, mul, neg, replace_site, sites
+from r2_mutate import POSITIVE_PRIMS
+from r2_tree import V, get_root, mul, neg, replace_site, sites
 
 
 def _pick(rng, xs):
@@ -231,7 +231,7 @@ def v_early_return_trap(flux, rng):
 
 def _uses(flux, name):
     """Indices of top bindings (after the definition) that use name."""
-    from tree import vars_in
+    from r2_tree import vars_in
     idx = [i for i, (n, _) in enumerate(flux["bindings"]) if n == name]
     if not idx:
         return None, []
@@ -438,7 +438,7 @@ def v_semicolon_trap(flux, rng):
 
 def v_opassign(flux, rng):
     """name = A op B printed as `name = A` / `name op= B` (op in + - * /): the same value."""
-    from tree import vars_in
+    from r2_tree import vars_in
     keys = [("top", i) for i in range(len(flux["bindings"]))]
     keys += [(o, i) for o, br in flux["branches"].items() for i in range(len(br["bindings"]))]
     cands = []

@@ -18,13 +18,13 @@ ROOT = Path(__file__).resolve().parents[1]
 R2 = ROOT / "benchmark" / "ec_s4" / "review_r2"
 sys.path.insert(0, str(R2))
 
-import mutate  # noqa: E402
-import run as RUN  # noqa: E402
-import seeds as S  # noqa: E402
-import surface  # noqa: E402
-import truth as T  # noqa: E402
-from printer import print_case  # noqa: E402
-from tree import C, V, add, div, ev, mean, mul, pw  # noqa: E402
+import r2_mutate  # noqa: E402
+import r2_run as RUN  # noqa: E402
+import r2_seeds as S  # noqa: E402
+import r2_surface  # noqa: E402
+import r2_truth as T  # noqa: E402
+from r2_printer import print_case  # noqa: E402
+from r2_tree import C, V, add, div, ev, mean, mul, pw  # noqa: E402
 
 
 # ------------------------------------------------------------------------------------------------ ground truth
@@ -58,17 +58,17 @@ def test_truth_euler_hand_checked():
     seeds = S.all_seeds()
     # ln_mean -> arithmetic mean of rho in Ranocha's flux: not EC (known to break the entropy identity)
     f = seeds["ranocha1d_o"]
-    muts = dict((d, m) for d, m in mutate.op_mean_replace(f))
+    muts = dict((d, m) for d, m in r2_mutate.op_mean_replace(f))
     m = [m for d, m in muts.items() if "log -> arith" in d and "bind', 0" in d][0]
     assert T.label(m)["label"] == "not EC"
     # swapping the arguments of a log mean is an identity
-    for d, m in mutate.eq_lnmean_swap(f):
+    for d, m in r2_mutate.eq_lnmean_swap(f):
         assert T.label(m)["label"] == "EC", d
     # gamma - 1 -> 0.4: EC only at gamma = 7/5; the truth draws gamma at random
-    g = [m for d, m in mutate.op_gamma(f) if "0.4" in d][0]
+    g = [m for d, m in r2_mutate.op_gamma(f) if "0.4" in d][0]
     assert T.label(g)["label"] == "not EC"
     # (gamma - 7/5)(gamma - 5/3) term: vanishes at both reader witness gammas, not EC
-    v = [m for d, m in mutate.op_vanish(f) if "(gamma - 7/5)(gamma - 5/3)" in d][0]
+    v = [m for d, m in r2_mutate.op_vanish(f) if "(gamma - 7/5)(gamma - 5/3)" in d][0]
     assert T.label(v)["label"] == "not EC"
 
 
@@ -109,7 +109,7 @@ def test_printer_texts():
     txt = print_case(seeds["ranocha1d_o"], {"consts": "rational"})["files"]["case.jl"]
     assert "p_avg = 1//2 * (p_ll + p_rr)" in txt
     rng = random.Random(3)
-    f, st = surface.v_split_trap(seeds["swe1d_o"], rng)
+    f, st = r2_surface.v_split_trap(seeds["swe1d_o"], rng)
     txt = print_case(f, st)["files"]["case.jl"]
     assert "\n        + " in txt or "\n        - " in txt
 

@@ -1,7 +1,7 @@
 """Round-2 review driver: build the cases (seeds, mutants, equivalences, surface variants), label each from its tree
-(truth.py), print it as Julia (printer.py), run the reader on the text, and tabulate verdict against ground truth.
+(r2_truth.py), print it as Julia (r2_printer.py), run the reader on the text, and tabulate verdict against ground truth.
 
-    uv run python benchmark/ec_s4/review_r2/run.py --out /tmp/r2.jsonl [--quick] [--summary FILE]
+    uv run python benchmark/ec_s4/review_r2/r2_run.py --out /tmp/r2.jsonl [--quick] [--summary FILE]
 
 The generator imports nothing from benchmark/ec_s4/reader/; only run_reader() loads the reader, to run it.
 """
@@ -19,11 +19,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-import mutate  # noqa: E402
-import seeds as S  # noqa: E402
-import surface  # noqa: E402
-import truth  # noqa: E402
-from printer import print_case  # noqa: E402
+import r2_mutate  # noqa: E402
+import r2_seeds as S  # noqa: E402
+import r2_surface  # noqa: E402
+import r2_truth  # noqa: E402
+from r2_printer import print_case  # noqa: E402
 
 GEN_SEED = 20261211
 PRINT_STYLES = [{}, {"consts": "rational"}, {"avg": "over2"}, {"cons2prim": "function"}, {"consts": "intdiv"},
@@ -44,9 +44,9 @@ def variants(batch):
     """Surface variants of a batch: A (counted first), B (added after the batch A count), AB."""
     out = []
     if "A" in batch:
-        out += list(surface.PRESERVING.items()) + list(surface.TRAPS.items())
+        out += list(r2_surface.PRESERVING.items()) + list(r2_surface.TRAPS.items())
     if "B" in batch:
-        out += list(surface.PRESERVING_B.items()) + list(surface.TRAPS_B.items())
+        out += list(r2_surface.PRESERVING_B.items()) + list(r2_surface.TRAPS_B.items())
     return out
 
 
@@ -65,22 +65,22 @@ def build_cases(per_op=8, double=25, equiv_per_op=4, surf_sites=2, surf_per_muta
                                                                  "swe2d_n")}
     for name, flux in allseeds.items():
         add("seed", name, [], "seed", flux)
-        for opn, fn in mutate.EQUIV_OPS.items():
+        for opn, fn in r2_mutate.EQUIV_OPS.items():
             cands = fn(flux)
             for desc, f in rng.sample(cands, min(equiv_per_op, len(cands))):
                 add("equiv", name, [opn], desc, f, rng.choice(PRINT_STYLES))
-        for stn, st in mutate.EQUIV_STYLES:
+        for stn, st in r2_mutate.EQUIV_STYLES:
             if _style_ok(flux, st):
                 add("equiv", name, [stn], stn, flux, st)
         singles = []
-        for opn, fn in mutate.MUTANT_OPS.items():
+        for opn, fn in r2_mutate.MUTANT_OPS.items():
             cands = fn(flux)
             for desc, f in rng.sample(cands, min(per_op, len(cands))):
                 st = rng.choice(PRINT_STYLES)
                 st = st if _style_ok(f, st) else {}
                 add("mutant", name, [opn], desc, f, st)
                 singles.append((opn, desc, f))
-        ops = list(mutate.MUTANT_OPS.items())
+        ops = list(r2_mutate.MUTANT_OPS.items())
         k = 0
         tries = 0
         while k < double and singles and tries < 20 * double:
@@ -132,7 +132,7 @@ def add_surface(cases, rng, per_mutant=2, batch="A"):
                         "parent": c["id"]})
             k += 1
     for c in new:
-        c["truth"] = truth.label(c["flux"])
+        c["truth"] = r2_truth.label(c["flux"])
     return new
 
 
@@ -180,7 +180,7 @@ def classify(c):
 def run_all(cases, log=None):
     for i, c in enumerate(cases):
         if "truth" not in c:
-            c["truth"] = truth.label(c["flux"])
+            c["truth"] = r2_truth.label(c["flux"])
         pc = print_case(c["flux"], c["style"], header=f"case {c['id']}")
         c["julia"] = pc["files"]["case.jl"]
         c["system"] = pc["system"]
@@ -262,7 +262,7 @@ def render_md(s, cases):
     L += ["", "Surface variants (on seeds and on not-EC mutants): accepted = read to a VERIFIED / REFUTED or a "
               "no-witness UNKNOWN; refused = a refusal reason.", "",
           "| variant | kind | accepted | refused (reason: count) |", "|---|---|---|---|"]
-    import surface as SF
+    import r2_surface as SF
     for vn, d in s["surface"].items():
         kind = "preserving" if vn in SF.PRESERVING or vn in SF.PRESERVING_B else "trap"
         ref = ", ".join(f"{k[9:]}: {v}" for k, v in sorted(d.items()) if k.startswith("refused"))
@@ -292,7 +292,7 @@ def main(argv=None):
     cases, rng = build_cases(quick=a.quick, batch=a.batch)
     print(f"built {len(cases)} cases", flush=True)
     for c in cases:
-        c["truth"] = truth.label(c["flux"])
+        c["truth"] = r2_truth.label(c["flux"])
     cases += add_surface(cases, rng, batch=a.batch)
     if a.batch == "B":      # batch B: only the new surface variants (the base cases were counted in batch A)
         cases = [c for c in cases if c["group"] in ("seed", "surface", "surface_mutant")]

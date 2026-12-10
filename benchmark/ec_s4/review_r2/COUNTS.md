@@ -1,10 +1,10 @@
 # Round-2 review counts (toys only, blind)
 
 Generator: `benchmark/ec_s4/review_r2/` (seeds, 13 mutation operators, 7 equivalence rewrites, 12 printing styles,
-33 surface variants). Ground truth from the trees (`truth.py`), never from the Julia text. Reader: the tree at the
+33 surface variants). Ground truth from the trees (`r2_truth.py`), never from the Julia text. Reader: the tree at the
 start of this branch (main at 22672c9), certificates re-checked (`ec_recheck`). Command:
 
-    uv run python benchmark/ec_s4/review_r2/run.py --out /tmp/w1052-full.jsonl --summary /tmp/w1052-full-summary.json
+    uv run python benchmark/ec_s4/review_r2/r2_run.py --out /tmp/w1052-full.jsonl --summary /tmp/w1052-full-summary.json
 
 ## Before any fix (counted 2026-12-10, committed before any reader change)
 
@@ -177,11 +177,11 @@ Undecided (excluded from the counts):
 ## Batch B, before any fix for it (counted 2026-12-10)
 
 Added after the batch A count because batch A found no false verdict and we wanted harder surface traps (comments,
-semicolons, dispatch, scope, short-circuit, exotic literals; see `surface.PRESERVING_B` / `TRAPS_B`). Run on the
+semicolons, dispatch, scope, short-circuit, exotic literals; see `r2_surface.PRESERVING_B` / `TRAPS_B`). Run on the
 reader with the three batch-A fixes (commits e0409a6, e9c4d39, 82fbe3e), on the 11 seeds and on two random B
 variants of each not-EC mutant of batch A:
 
-    uv run python benchmark/ec_s4/review_r2/run.py --batch B --out /tmp/w1052-batchb.jsonl
+    uv run python benchmark/ec_s4/review_r2/r2_run.py --batch B --out /tmp/w1052-batchb.jsonl
 
 Needless UNKNOWN: 3, all `orientation == 1 && return ...` ('unparsed: and used as a value'). READER_RULES C6 reads
 orientation branches written as if / ternary / ifelse only, so reading `&&` would extend the surface (a rule
@@ -264,7 +264,7 @@ Undecided (excluded from the counts):
 
 ## After the fixes (batches A and B together, counted 2026-12-10)
 
-    uv run python benchmark/ec_s4/review_r2/run.py --batch AB --out /tmp/w1052-after.jsonl
+    uv run python benchmark/ec_s4/review_r2/r2_run.py --batch AB --out /tmp/w1052-after.jsonl
 
 The AB run draws its sites from one RNG stream over both variant lists, so its cases are a different sample from
 the A and B runs above (same seeds, operators and variants). Fixes (each with a regression test in

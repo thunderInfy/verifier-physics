@@ -14,14 +14,14 @@ Style keys (all optional):
   ret       'svector' | 'tuple' | 'bare'
   branch    'if' | 'if_assign' | 'ternary' | 'ifelse'  (orientation fluxes in 2D)
   muladd    unused here (muladd is a tree node)
-Flux fields used only by surface variants (surface.py): ghost, split_op, dead_return, local_helper, global_avg,
+Flux fields used only by surface variants (r2_surface.py): ghost, split_op, dead_return, local_helper, global_avg,
 local_value_avg.
 """
 from __future__ import annotations
 
 from fractions import Fraction
 
-from tree import substitute
+from r2_tree import substitute
 
 ADD, MUL, FRAC, UNARY, POW, ATOM = 1, 2, 2.5, 3, 4, 5
 
@@ -269,7 +269,7 @@ class Printer:
                     and not flux.get("ghost", {}).get((keybase, i + 1))
                     and idx not in flux.get("split_op", set()) and (keybase, i + 1) not in flux.get("split_op", set())):
                 n2, node2 = blist[i + 1]
-                from tree import vars_in
+                from r2_tree import vars_in
                 if name not in vars_in(node2) and n2 != name:
                     lines.append(f"{ind}{name}, {n2} = {self.e(node)[0]}, {self.e(node2)[0]}")
                     i += 2

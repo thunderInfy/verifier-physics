@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from tree import (C, GAMMA, GRAV, HALF, V, add, div, gm1, mean, mul, neg, pw, sub)  # noqa: F401
+from r2_tree import (C, GAMMA, GRAV, HALF, V, add, div, gm1, mean, mul, neg, pw, sub)  # noqa: F401
 
 
 def _sum(xs):
@@ -140,7 +140,7 @@ def shallow_water(d, direction):
 
 
 def all_seeds():
-    """name -> flux. Each must come out 'EC and consistent' from truth.label (tested)."""
+    """name -> flux. Each must come out 'EC and consistent' from r2_truth.label (tested)."""
     return {
         "burgers_o": burgers("orientation"),
         "burgers_n": burgers("normal"),

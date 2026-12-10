@@ -2,14 +2,14 @@
 equivalence-preserving rewrites.
 
 Each operator returns a list of (description, mutant flux) for every site where it applies; the driver samples
-from it with a seeded RNG. The operator never decides whether its mutant is EC: truth.label does.
+from it with a seeded RNG. The operator never decides whether its mutant is EC: r2_truth.label does.
 """
 from __future__ import annotations
 
 import copy
 from fractions import Fraction
 
-from tree import (C, GAMMA, GRAV, V, add, children, mul, pw, replace_site, sites, sub, walk)
+from r2_tree import (C, GAMMA, GRAV, V, add, children, mul, pw, replace_site, sites, sub, walk)
 
 SIDE = {"_ll": "_rr", "_rr": "_ll"}
 POSITIVE_PRIMS = ("rho_ll", "rho_rr", "p_ll", "p_rr", "h_ll", "h_rr")

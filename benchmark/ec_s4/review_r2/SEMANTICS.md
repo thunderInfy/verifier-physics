@@ -1,7 +1,7 @@
 # Julia semantics the round-2 printer relies on
 
-The generator (`printer.py`) writes Julia text whose meaning is the tree it was given; the ground truth
-(`truth.py`) is computed from that tree. So every rule below is an assumption about Julia that, if wrong, would make
+The generator (`r2_printer.py`) writes Julia text whose meaning is the tree it was given; the ground truth
+(`r2_truth.py`) is computed from that tree. So every rule below is an assumption about Julia that, if wrong, would make
 a ground-truth label wrong. **No Julia was run** (there is none on the VM); the rules are taken from the Julia manual
 as we remember it, section names given so they can be checked. Where we were not sure, the printer does not use the
 construct (listed at the end).
