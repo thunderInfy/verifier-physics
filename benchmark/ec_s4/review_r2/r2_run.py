@@ -26,6 +26,7 @@ import r2_truth  # noqa: E402
 from r2_printer import print_case  # noqa: E402
 
 GEN_SEED = 20261211
+GEN_SEED_C = 20261213      # batch C (3D Euler seeds), fixed before the batch C count
 PRINT_STYLES = [{}, {"consts": "rational"}, {"avg": "over2"}, {"cons2prim": "function"}, {"consts": "intdiv"},
                 {"avg": "helper"}]
 
@@ -41,7 +42,10 @@ def _style_ok(flux, style):
 
 
 def variants(batch):
-    """Surface variants of a batch: A (counted first), B (added after the batch A count), AB."""
+    """Surface variants of a batch: A (counted first), B (added after the batch A count), AB; C (3D Euler seeds)
+    uses the A and B variants (those written for two orientations skip a 3-orientation flux by themselves)."""
+    if batch == "C":
+        return variants("AB")
     out = []
     if "A" in batch:
         out += list(r2_surface.PRESERVING.items()) + list(r2_surface.TRAPS.items())
@@ -52,7 +56,8 @@ def variants(batch):
 
 def build_cases(per_op=8, double=25, equiv_per_op=4, surf_sites=2, surf_per_mutant=2, quick=False, batch="A"):
     """Cases without truth for the surface pass over mutants (that needs the mutants' labels; see add_surface)."""
-    rng = random.Random(GEN_SEED)
+    rng = random.Random(GEN_SEED_C if batch == "C" else GEN_SEED)
+    mutant_ops = r2_mutate.MUTANT_OPS
     cases = []
 
     def add(group, seed, ops, desc, flux, style=None):
@@ -60,7 +65,12 @@ def build_cases(per_op=8, double=25, equiv_per_op=4, surf_sites=2, surf_per_muta
                       "flux": flux, "style": style or {}})
 
     allseeds = S.all_seeds()
-    if quick:
+    if batch == "C":
+        import r2c_mutate3d
+        import r2c_seeds3d
+        allseeds = r2c_seeds3d.all_seeds()
+        mutant_ops = r2c_mutate3d.MUTANT_OPS
+    if quick and batch != "C":
         allseeds = {k: v for k, v in allseeds.items() if k in ("burgers_o", "ranocha2d_o", "chandrashekar2d_n",
                                                                  "swe2d_n")}
     for name, flux in allseeds.items():
@@ -73,14 +83,14 @@ def build_cases(per_op=8, double=25, equiv_per_op=4, surf_sites=2, surf_per_muta
             if _style_ok(flux, st):
                 add("equiv", name, [stn], stn, flux, st)
         singles = []
-        for opn, fn in r2_mutate.MUTANT_OPS.items():
+        for opn, fn in mutant_ops.items():
             cands = fn(flux)
             for desc, f in rng.sample(cands, min(per_op, len(cands))):
                 st = rng.choice(PRINT_STYLES)
                 st = st if _style_ok(f, st) else {}
                 add("mutant", name, [opn], desc, f, st)
                 singles.append((opn, desc, f))
-        ops = list(r2_mutate.MUTANT_OPS.items())
+        ops = list(mutant_ops.items())
         k = 0
         tries = 0
         while k < double and singles and tries < 20 * double:
@@ -280,14 +290,59 @@ def render_md(s, cases):
     return "\n".join(L) + "\n"
 
 
+def freeze_md(cases):
+    """Lines added for the freeze runs: verdict splits per ground truth, the Julia-error rows, rule of three."""
+    def cnt(pred):
+        return collections.Counter(c["reader"]["verdict"] for c in cases if pred(c))
+    nonec = cnt(lambda c: c["truth"]["label"] in ("not EC", "error"))
+    ec = cnt(lambda c: c["truth"]["label"] == "EC")
+    err = [c for c in cases if c["truth"]["label"] == "error"]
+    n_non = sum(nonec.values())
+    unk = collections.Counter(reason_class(c["reader"]["reason"]) for c in cases
+                              if c["truth"]["label"] == "EC" and c["reader"]["verdict"] == "UNKNOWN")
+    fv = sum(c["outcome"] == "false_verified" for c in cases)
+    L = [f"- non-EC cases (not EC + error): {n_non}: REFUTED {nonec.get('REFUTED', 0)}, UNKNOWN "
+         f"{nonec.get('UNKNOWN', 0)}, VERIFIED {nonec.get('VERIFIED', 0)}, crash {nonec.get('CRASH', 0)}",
+         f"- EC cases: {sum(ec.values())}: VERIFIED {ec.get('VERIFIED', 0)}, UNKNOWN {ec.get('UNKNOWN', 0)}, "
+         f"REFUTED {ec.get('REFUTED', 0)}, crash {ec.get('CRASH', 0)}; UNKNOWN by reason: "
+         + (", ".join(f"{k}: {v}" for k, v in unk.most_common()) or "none"),
+         f"- 'error' rows (the text throws in Julia): {len(err)}: verdicts "
+         + (", ".join(f"{k} {v}" for k, v in sorted(collections.Counter(c['reader']['verdict'] for c in err).items()))
+            or "none") + "; reasons "
+         + (", ".join(f"{k}: {v}" for k, v in collections.Counter(reason_class(c['reader']['reason'])
+                                                                for c in err).most_common()) or "none"),
+         ]
+    if n_non:
+        if fv == 0:
+            L.append(f"- 0 false VERIFIED of {n_non} non-EC cases: rule-of-three 95% upper bound on the false-VERIFIED "
+                     f"rate about 3/{n_non} = {3 / n_non:.2g}, for THIS mutant distribution only; it says nothing "
+                     "directly about real source keys.")
+        else:
+            L.append(f"- {fv} false VERIFIED of {n_non} non-EC cases (no rule-of-three bound).")
+    return "\n".join(L) + "\n"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out")
     ap.add_argument("--summary")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--markdown")
-    ap.add_argument("--batch", default="A", choices=["A", "B", "AB"])
+    ap.add_argument("--batch", default="A", choices=["A", "B", "AB", "C"])
+    ap.add_argument("--retabulate", help="read the --out JSONL of an earlier run and only write --markdown "
+                                         "(with the freeze lines) and --summary")
     a = ap.parse_args(argv)
+    if a.retabulate:
+        cases = [json.loads(line) for line in Path(a.retabulate).read_text().splitlines()]
+        s = summary(cases)
+        if a.summary:
+            Path(a.summary).write_text(json.dumps(s, indent=1, default=str))
+        if a.markdown:
+            Path(a.markdown).write_text(freeze_md(cases) + "\n" + render_md(s, cases))
+        print(freeze_md(cases))
+        return
+    if not a.out:
+        ap.error("--out is required (unless --retabulate)")
     t0 = time.monotonic()
     cases, rng = build_cases(quick=a.quick, batch=a.batch)
     print(f"built {len(cases)} cases", flush=True)

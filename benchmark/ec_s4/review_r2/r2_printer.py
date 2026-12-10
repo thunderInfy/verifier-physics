@@ -31,11 +31,13 @@ STRUCTS = {
                 "struct CompressibleEulerEquations1D{RealT <: Real}\n    gamma::RealT\nend\n"),
     "euler2d": ("CompressibleEulerEquations2D",
                 "struct CompressibleEulerEquations2D{RealT <: Real}\n    gamma::RealT\nend\n"),
+    "euler3d": ("CompressibleEulerEquations3D",                 # batch C
+                "struct CompressibleEulerEquations3D{RealT <: Real}\n    gamma::RealT\nend\n"),
     "swe1d": ("ShallowWaterEquations1D", "struct ShallowWaterEquations1D{RealT <: Real}\n    gravity::RealT\nend\n"),
     "swe2d": ("ShallowWaterEquations2D", "struct ShallowWaterEquations2D{RealT <: Real}\n    gravity::RealT\nend\n"),
 }
 READER_SYSTEM = {"burgers": "burgers", "euler1d": "euler1d", "euler2d": "euler2d", "swe1d": "swe1d",
-                 "swe2d": "swe2d"}
+                 "swe2d": "swe2d", "euler3d": "euler3d"}
 
 HELPERS_JL = '''# Registered helpers, our own implementation: the logarithmic mean and its reciprocal, with a series near x = y.
 @inline function ln_mean(x, y)

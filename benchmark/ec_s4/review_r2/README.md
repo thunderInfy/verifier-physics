@@ -28,7 +28,12 @@ conservative (or not consistent)? And how many does it call REFUTED that are?
   a tree. Semantics in `SEMANTICS.md`.
 - `r2_printer.py`: prints a tree as Julia (minimal parentheses by Julia precedence).
 - `r2_run.py`: builds the cases, labels them, prints them, runs the reader, tabulates.
-- `COUNTS.md`: the counts before any fix, then after.
+- `r2c_seeds3d.py`, `r2c_mutate3d.py`: batch C, 3D compressible Euler (Chandrashekar-type and Ranocha-type, each in
+  orientation 1/2/3 and normal form), written out per component; the batch A operators with 3D component swaps
+  (n_i <-> n_j, v_i <-> v_j over 1..3) and a swap of two orientation bodies. `--batch C` (seed `GEN_SEED_C`) runs
+  them with the batch A and B surface variants. Ismail-Roe is not covered.
+- `COUNTS.md`: the counts before any fix, then after. `--retabulate JSONL --markdown FILE` rewrites the tables of
+  an earlier run with the freeze lines (verdict splits, Julia-error rows, rule of three).
 
 ## Run
 

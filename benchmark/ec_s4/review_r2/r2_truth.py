@@ -29,7 +29,7 @@ NOT_EC = mpmath.mpf("1e-30")
 EC_BELOW = mpmath.mpf("1e-40")
 
 SYSTEMS = {"burgers": ("burgers", 1), "euler1d": ("euler", 1), "euler2d": ("euler", 2),
-           "swe1d": ("swe", 1), "swe2d": ("swe", 2)}
+           "swe1d": ("swe", 1), "swe2d": ("swe", 2), "euler3d": ("euler", 3)}
 
 
 def _rpos(rng):

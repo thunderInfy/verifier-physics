@@ -15,7 +15,7 @@ Our own code; imports nothing from benchmark/ec_s4/reader/. A node is a tuple (o
                            semantics given in SURF (see SEMANTICS.md)
 
 A flux is a dict:
-  system      'burgers' | 'euler1d' | 'euler2d' | 'swe1d' | 'swe2d'
+  system      'burgers' | 'euler1d' | 'euler2d' | 'euler3d' | 'swe1d' | 'swe2d'
   direction   'orientation' | 'normal'
   bindings    [(name, node)], evaluated in order (a later binding of a name overwrites it, as in Julia)
   branches    {o: {'bindings': [...], 'out': [nodes]}}; o is 1..d for 'orientation', 'n' for 'normal'
