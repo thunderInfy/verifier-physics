@@ -3,7 +3,8 @@
     uv run python benchmark/ec_s4/batch_d/toys/make_toys.py          # rewrite toys.json
     uv run python benchmark/ec_s4/batch_d/toys/make_toys.py --check  # exit 1 if toys.json is stale
 
-Each toy's "expect" field is what truth_d.py must say about it (asserted by tests/test_ec_s4_truth_d.py). The key's
+Each toy's "expect" field is what truth_d.py must say about it under the Float64 rule as amended by A-D4, and
+"expect_old_reading" what the pre-amendment reading (5) says (both asserted by tests/test_ec_s4_truth_d.py). The key's
 "line" is computed: the line of the first `function <name>(` in its file.
 """
 from __future__ import annotations
@@ -114,6 +115,18 @@ BURGERS_EC_NORMAL = BURGERS_STRUCT + doc("flux_split", "normal_direction") + '''
 end
 '''
 
+# the EC flux of FORMULAS 4.4 written in variables shifted by a large background state U0 = 1e6:
+# with w = u + U0, (wl^2 + wl wr + wr^2)/6 - U0 (wl + wr)/2 + U0^2/2 == (ul^2 + ul ur + ur^2)/6 exactly, but the
+# three terms are ~1e11..1e12 and cancel to a value of order 1..100, so Float64 loses about 10 to 12 digits inside
+# the key's own code, at any input (rounded or not)
+BURGERS_SHIFTED = BURGERS_STRUCT + doc("flux_ec") + '''@inline function flux_ec(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)
+    U0 = 1.0e6
+    wl = u_ll[1] + U0
+    wr = u_rr[1] + U0
+    return ((wl^2 + wl * wr + wr^2) / 6 - U0 * (wl + wr) / 2 + U0^2 / 2,)
+end
+'''
+
 BURGERS_TINY = BURGERS_STRUCT + doc("flux_ec_shifted") + '''@inline function flux_ec_shifted(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)
     ul = u_ll[1]
     ur = u_rr[1]
@@ -162,8 +175,12 @@ def chandra(d: int, name: str, slip_orientation: int | None = None, arith_rho: b
     return "\n".join(lines)
 
 
-def ranocha(d: int, name: str, normal: bool, field: str = "inv_gamma_minus_one") -> str:
-    """Ranocha's flux (FORMULAS.md 4.2); `field` lets a toy read a field the struct does not have."""
+def ranocha(d: int, name: str, normal: bool, field: str = "inv_gamma_minus_one", polarize: bool = False) -> str:
+    """Ranocha's flux (FORMULAS.md 4.2); `field` lets a toy read a field the struct does not have; `polarize` writes
+    0.5 v_ll . v_rr by the polarization identity (|v_ll + v_rr|^2 - |v_ll - v_rr|^2) / 8 (equal in exact arithmetic,
+    a difference of two larger terms in floating point)."""
+    vsq = ("    velocity_square_avg = 0.125 * (sum(abs2, v_ll .+ v_rr) - sum(abs2, v_ll .- v_rr))" if polarize else
+           f"    velocity_square_avg = 0.5 * sum(v_ll[i] * v_rr[i] for i in 1:{d})")
     arg = "normal_direction::AbstractVector" if normal else "orientation::Integer"
     lines = [doc(name, arg.split("::")[0]),
              f"@inline function {name}(u_ll, u_rr, {arg}, equations::CompressibleEulerEquations{d}D)",
@@ -173,7 +190,7 @@ def ranocha(d: int, name: str, normal: bool, field: str = "inv_gamma_minus_one")
              "    inv_rho_p_mean = p_ll * p_rr * inv_ln_mean(rho_ll * p_rr, rho_rr * p_ll)",
              f"    v_avg = ntuple(i -> 0.5 * (v_ll[i] + v_rr[i]), {d})",
              "    p_avg = 0.5 * (p_ll + p_rr)",
-             f"    velocity_square_avg = 0.5 * sum(v_ll[i] * v_rr[i] for i in 1:{d})"]
+             vsq]
     if normal:
         lines += ["    n = normal_direction"]
     else:
@@ -265,10 +282,12 @@ TOYS = [
      "FORMULAS 4.2, normal form, non-unit normal."),
     ("EulerIsmailRoeC", {"src/EulerIsmailRoeC.jl": module("EulerIsmailRoeC", euler_struct(3) + "\n" + LN_MEAN_STYLE
                                                          + "\n" + ismail_roe(3, "flux_ismail_roe"))},
-     "flux_ismail_roe", "euler3d", "orientation", "EC", "excluded:" + "Float64 vs BigFloat differ > relative 2^-30",
+     "flux_ismail_roe", "euler3d", "orientation", "EC", "EC",
      "FORMULAS 4.3, orientation form, all three orientations. EC in exact arithmetic, but at euler3d point 20 "
      "p_L/(gamma - 1) is about 1e-8 of E_L, so the Float64 run (correctly rounded conserved inputs) differs from "
-     "the 200-bit run by about 2.6e-9 relative: D4's Float64 rule excludes it (conditioning, not dispatch)."),
+     "the 200-bit run at the exact inputs by about 2.6e-9 relative and the pre-amendment reading excludes it "
+     "(conditioning, not dispatch); against a 200-bit run at the same Float64-rounded inputs (A-D4) it is about "
+     "1.4e-10, below 2^-30, so it is counted."),
     ("EulerRanochaK", {"src/EulerRanochaK.jl": module("EulerRanochaK", euler_struct(3) + "\n" + LN_MEAN_STYLE + "\n"
                                                      + ranocha(3, "flux_ranocha", normal=True))},
      "flux_ranocha", "euler3d", "normal", "EC", "EC",
@@ -307,7 +326,23 @@ TOYS = [
      "flux_ranocha", "euler2d", "normal", "EC", "excluded:" + "undecided" + "|" + "every point undefined",
      "FORMULAS 4.2 with a log mean that has no near-equal branch: NaN at u_ll == u_rr, so the consistency call "
      "is non-finite at every point."),
+    # added with amendment A-D4: cancellation inside the key's own code (expected results written before the run)
+    ("BurgersShiftedM", {"src/BurgersShiftedM.jl": module("BurgersShiftedM", BURGERS_SHIFTED)},
+     "flux_ec", "burgers", "orientation", "EC", "excluded:" + "Float64 vs BigFloat differ > relative 2^-30",
+     "FORMULAS 4.4 written in variables shifted by U0 = 1e6: terms of order 1e11 to 1e12 cancel to a value of "
+     "order 1 to 100. Exact in 200-bit arithmetic (rounding about 1e12 * 2^-200, far below 1e-40), so the check is "
+     "EC; in Float64 the cancellation loses about 10 to 12 digits at the rounded inputs themselves, so A-D4 should "
+     "flag it, as should the old reading."),
+    ("EulerPolarizeN", {"src/EulerPolarizeN.jl": module("EulerPolarizeN", euler_struct(2) + "\n" + LN_MEAN_STYLE + "\n"
+                                                       + ranocha(2, "flux_ranocha", normal=False, polarize=True))},
+     "flux_ranocha", "euler2d", "orientation", "EC", "EC",
+     "FORMULAS 4.2 with 0.5 v_ll . v_rr written as (|v_ll + v_rr|^2 - |v_ll - v_rr|^2)/8: a realistic, mild "
+     "cancellation (amplification (|v_ll|^2 + |v_rr|^2) / (2 |v_ll . v_rr|), large only for nearly orthogonal "
+     "velocities). Expected well below 2^-30 at these points, so neither reading flags it."),
 ]
+
+# expected result under the pre-amendment reading (5) (Float64 vs BigFloat at the exact inputs), where it differs
+EXPECT_OLD = {"EulerIsmailRoeC": "excluded:" + "Float64 vs BigFloat differ > relative 2^-30"}
 
 
 def key_line(text: str, name: str) -> int:
@@ -324,7 +359,7 @@ def build() -> dict:
         mod = f"src/{pkg}.jl"
         keys.append({"pkg": pkg, "file": mod, "line": key_line(files[mod], name), "name": name, "system": system,
                      "direction": direction, "intended": intended, "why": why, "own_idiom": False, "idioms": [],
-                     "expect": expect})
+                     "expect": expect, "expect_old_reading": EXPECT_OLD.get(pkg, expect)})
     return {"packages": packages, "keys": keys}
 
 

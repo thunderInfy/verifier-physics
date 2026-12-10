@@ -8,15 +8,17 @@
 #     SYS     <euler|burgers> <d>
 #     C       <call id> <dir: orientation integer or n> <gamma> <u_ll> <u_rr> <normal>
 # Every number is an exact rational "num/den" (decimal integers); a vector is its rationals joined by spaces; an
-# absent gamma or normal is "-". Each call is evaluated twice: with BigFloat inputs at 200 bits (each input the
-# correctly rounded quotient num/den) and with Float64 inputs (each input the correctly rounded rational).
+# absent gamma or normal is "-". Each call is evaluated three times: with BigFloat inputs at 200 bits (each input the
+# correctly rounded quotient num/den; tag 200), with Float64 inputs (each input the correctly rounded rational; tag 64)
+# and with BigFloat inputs at 200 bits that are the Float64 inputs converted exactly (tag 200r; amendment A-D4 of
+# prereg entry 20261210T1913..-ec-s4-batch-d-d4-amendment.md compares the Float64 run against this one).
 #
 # OUT gets, flushed line by line (so a timeout leaves what was done):
 #     VERSION <julia version>
 #     LOAD OK | LOAD ERR <message>               include of the module file into a fresh module
 #     METHOD <file>:<line> | METHOD none          the method of KEY's name defined at KEY's file and line
 #     STRUCT <name> | STRUCT ERR <message>        the equations struct used (constructed per call: S(gamma) or S())
-#     V <call id> <prec> OK <c1> <c2> ...         prec 200 (BigFloat) or 64 (Float64); components as decimal text
+#     V <call id> <prec> OK <c1> <c2> ...         prec 200, 64 or 200r (see above); components as decimal text
 #     V <call id> <prec> NONFINITE <c1> ...       some component is Inf or NaN
 #     V <call id> <prec> ERR <message>            thrown (incl. a result that is not a tuple/vector of reals)
 #     W <call id> <prec> <file>:<line>            the method the call dispatched to (first call of each prec only)
@@ -33,7 +35,14 @@ function rat(s::AbstractString, ::Type{T}) where {T}
     return T(n // d)
 end
 
-vec_of(s, ::Type{T}) where {T} = [rat(x, T) for x in split(s, ' ')]
+# an input of run `prec`: "200" exact at 200 bits, "64" Float64, "200r" the Float64 value converted exactly to BigFloat
+function input(s::AbstractString, prec::AbstractString)
+    prec == "64" && return rat(s, Float64)
+    prec == "200r" && return BigFloat(rat(s, Float64))
+    return rat(s, BigFloat)
+end
+
+vec_of(s, prec::AbstractString) = [input(x, prec) for x in split(s, ' ')]
 
 fmt(x::BigFloat) = string(x)
 fmt(x::Float64) = repr(x)
@@ -135,16 +144,15 @@ function main(jobs_path, out_path)
         return
     end
     say("STRUCT " * string(S))
-    seen = Set{Int}()
+    seen = Set{String}()
     for c in calls
         cid, dir, gam, ul, ur, nv = c[2], c[3], c[4], c[5], c[6], c[7]
-        for prec in (BIG_BITS, 64)
-            T = prec == 64 ? Float64 : BigFloat
+        for prec in ("200", "64", "200r")
             res = try
                 setprecision(BigFloat, BIG_BITS) do
-                    eq = kind == "burgers" ? Base.invokelatest(S) : Base.invokelatest(S, rat(gam, T))
-                    uL, uR = vec_of(ul, T), vec_of(ur, T)
-                    o = dir == "n" ? vec_of(nv, T) : parse(Int, dir)
+                    eq = kind == "burgers" ? Base.invokelatest(S) : Base.invokelatest(S, input(gam, prec))
+                    uL, uR = vec_of(ul, prec), vec_of(ur, prec)
+                    o = dir == "n" ? vec_of(nv, prec) : parse(Int, dir)
                     if !(prec in seen)
                         push!(seen, prec)
                         w = Base.invokelatest(which, fn, Tuple{typeof(uL), typeof(uR), typeof(o), typeof(eq)})

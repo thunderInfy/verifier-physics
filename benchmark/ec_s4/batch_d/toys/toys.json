@@ -3,6 +3,7 @@
   {
    "direction": "orientation",
    "expect": "EC",
+   "expect_old_reading": "EC",
    "file": "src/BurgersSplitA.jl",
    "idioms": [],
    "intended": "EC",
@@ -16,6 +17,7 @@
   {
    "direction": "normal",
    "expect": "not EC",
+   "expect_old_reading": "not EC",
    "file": "src/BurgersCentralB.jl",
    "idioms": [],
    "intended": "not EC",
@@ -29,6 +31,7 @@
   {
    "direction": "normal",
    "expect": "excluded:check disagrees with intended",
+   "expect_old_reading": "excluded:check disagrees with intended",
    "file": "src/BurgersMislabelC.jl",
    "idioms": [],
    "intended": "not EC",
@@ -42,6 +45,7 @@
   {
    "direction": "orientation",
    "expect": "excluded:undecided",
+   "expect_old_reading": "excluded:undecided",
    "file": "src/BurgersTinyD.jl",
    "idioms": [],
    "intended": "EC",
@@ -55,6 +59,7 @@
   {
    "direction": "orientation",
    "expect": "EC",
+   "expect_old_reading": "EC",
    "file": "src/EulerChandraA.jl",
    "idioms": [],
    "intended": "EC",
@@ -68,6 +73,7 @@
   {
    "direction": "normal",
    "expect": "EC",
+   "expect_old_reading": "EC",
    "file": "src/EulerRanochaB.jl",
    "idioms": [],
    "intended": "EC",
@@ -80,7 +86,8 @@
   },
   {
    "direction": "orientation",
-   "expect": "excluded:Float64 vs BigFloat differ > relative 2^-30",
+   "expect": "EC",
+   "expect_old_reading": "excluded:Float64 vs BigFloat differ > relative 2^-30",
    "file": "src/EulerIsmailRoeC.jl",
    "idioms": [],
    "intended": "EC",
@@ -89,11 +96,12 @@
    "own_idiom": false,
    "pkg": "EulerIsmailRoeC",
    "system": "euler3d",
-   "why": "FORMULAS 4.3, orientation form, all three orientations. EC in exact arithmetic, but at euler3d point 20 p_L/(gamma - 1) is about 1e-8 of E_L, so the Float64 run (correctly rounded conserved inputs) differs from the 200-bit run by about 2.6e-9 relative: D4's Float64 rule excludes it (conditioning, not dispatch)."
+   "why": "FORMULAS 4.3, orientation form, all three orientations. EC in exact arithmetic, but at euler3d point 20 p_L/(gamma - 1) is about 1e-8 of E_L, so the Float64 run (correctly rounded conserved inputs) differs from the 200-bit run at the exact inputs by about 2.6e-9 relative and the pre-amendment reading excludes it (conditioning, not dispatch); against a 200-bit run at the same Float64-rounded inputs (A-D4) it is about 1.4e-10, below 2^-30, so it is counted."
   },
   {
    "direction": "normal",
    "expect": "EC",
+   "expect_old_reading": "EC",
    "file": "src/EulerRanochaK.jl",
    "idioms": [],
    "intended": "EC",
@@ -107,6 +115,7 @@
   {
    "direction": "normal",
    "expect": "not EC",
+   "expect_old_reading": "not EC",
    "file": "src/EulerArithMeanD.jl",
    "idioms": [],
    "intended": "not EC",
@@ -120,6 +129,7 @@
   {
    "direction": "orientation",
    "expect": "not EC",
+   "expect_old_reading": "not EC",
    "file": "src/EulerSlipE.jl",
    "idioms": [],
    "intended": "not EC",
@@ -133,6 +143,7 @@
   {
    "direction": "orientation",
    "expect": "not EC",
+   "expect_old_reading": "not EC",
    "file": "src/EulerCentralF.jl",
    "idioms": [],
    "intended": "not EC",
@@ -146,6 +157,7 @@
   {
    "direction": "orientation",
    "expect": "excluded:Julia throws at load or at a point",
+   "expect_old_reading": "excluded:Julia throws at load or at a point",
    "file": "src/EulerThrowsG.jl",
    "idioms": [],
    "intended": "EC",
@@ -159,6 +171,7 @@
   {
    "direction": "orientation",
    "expect": "excluded:Float64 vs BigFloat differ > relative 2^-30",
+   "expect_old_reading": "excluded:Float64 vs BigFloat differ > relative 2^-30",
    "file": "src/EulerTypeSplitH.jl",
    "idioms": [],
    "intended": "EC",
@@ -172,6 +185,7 @@
   {
    "direction": "orientation",
    "expect": "EC",
+   "expect_old_reading": "EC",
    "file": "src/EulerSeriesSwitchI.jl",
    "idioms": [],
    "intended": "EC",
@@ -185,6 +199,7 @@
   {
    "direction": "orientation",
    "expect": "excluded:Julia throws at load or at a point",
+   "expect_old_reading": "excluded:Julia throws at load or at a point",
    "file": "src/BurgersBadSyntaxL.jl",
    "idioms": [],
    "intended": "EC",
@@ -198,6 +213,7 @@
   {
    "direction": "normal",
    "expect": "excluded:undecided|every point undefined",
+   "expect_old_reading": "excluded:undecided|every point undefined",
    "file": "src/EulerBareLnMeanJ.jl",
    "idioms": [],
    "intended": "EC",
@@ -207,6 +223,34 @@
    "pkg": "EulerBareLnMeanJ",
    "system": "euler2d",
    "why": "FORMULAS 4.2 with a log mean that has no near-equal branch: NaN at u_ll == u_rr, so the consistency call is non-finite at every point."
+  },
+  {
+   "direction": "orientation",
+   "expect": "excluded:Float64 vs BigFloat differ > relative 2^-30",
+   "expect_old_reading": "excluded:Float64 vs BigFloat differ > relative 2^-30",
+   "file": "src/BurgersShiftedM.jl",
+   "idioms": [],
+   "intended": "EC",
+   "line": 10,
+   "name": "flux_ec",
+   "own_idiom": false,
+   "pkg": "BurgersShiftedM",
+   "system": "burgers",
+   "why": "FORMULAS 4.4 written in variables shifted by U0 = 1e6: terms of order 1e11 to 1e12 cancel to a value of order 1 to 100. Exact in 200-bit arithmetic (rounding about 1e12 * 2^-200, far below 1e-40), so the check is EC; in Float64 the cancellation loses about 10 to 12 digits at the rounded inputs themselves, so A-D4 should flag it, as should the old reading."
+  },
+  {
+   "direction": "orientation",
+   "expect": "EC",
+   "expect_old_reading": "EC",
+   "file": "src/EulerPolarizeN.jl",
+   "idioms": [],
+   "intended": "EC",
+   "line": 46,
+   "name": "flux_ranocha",
+   "own_idiom": false,
+   "pkg": "EulerPolarizeN",
+   "system": "euler2d",
+   "why": "FORMULAS 4.2 with 0.5 v_ll . v_rr written as (|v_ll + v_rr|^2 - |v_ll - v_rr|^2)/8: a realistic, mild cancellation (amplification (|v_ll|^2 + |v_rr|^2) / (2 |v_ll . v_rr|), large only for nearly orthogonal velocities). Expected well below 2^-30 at these points, so neither reading flags it."
   }
  ],
  "packages": {
@@ -218,6 +262,9 @@
   },
   "BurgersMislabelC": {
    "src/BurgersMislabelC.jl": "module BurgersMislabelC\n\nstruct InviscidBurgersEquation1D end\n\n\"\"\"\n    flux_split(u_ll, u_rr, normal_direction, equations)\n\nEntropy conservative two-point flux.\n\"\"\"\n@inline function flux_split(u_ll, u_rr, normal_direction::AbstractVector, equations::InviscidBurgersEquation1D)\n    ul = u_ll[1]\n    ur = u_rr[1]\n    return [normal_direction[1] * (ul^2 + ul * ur + ur^2) / 6]\nend\n\nend # module\n"
+  },
+  "BurgersShiftedM": {
+   "src/BurgersShiftedM.jl": "module BurgersShiftedM\n\nstruct InviscidBurgersEquation1D end\n\n\"\"\"\n    flux_ec(u_ll, u_rr, orientation, equations)\n\nEntropy conservative two-point flux.\n\"\"\"\n@inline function flux_ec(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    U0 = 1.0e6\n    wl = u_ll[1] + U0\n    wr = u_rr[1] + U0\n    return ((wl^2 + wl * wr + wr^2) / 6 - U0 * (wl + wr) / 2 + U0^2 / 2,)\nend\n\nend # module\n"
   },
   "BurgersSplitA": {
    "src/BurgersSplitA.jl": "module BurgersSplitA\n\nstruct InviscidBurgersEquation1D end\n\n\"\"\"\n    flux_ec(u_ll, u_rr, orientation, equations)\n\nEntropy conservative two-point flux.\n\"\"\"\n@inline function flux_ec(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    ul = u_ll[1]\n    ur = u_rr[1]\n    return ((ul^2 + ul * ur + ur^2) / 6,)\nend\n\nend # module\n"
@@ -240,6 +287,9 @@
   },
   "EulerIsmailRoeC": {
    "src/EulerIsmailRoeC.jl": "module EulerIsmailRoeC\n\nabstract type AbstractEquations{NDIMS, NVARS} end\n\nstruct CompressibleEulerEquations3D{RealT <: Real} <: AbstractEquations{3, 5}\n    gamma::RealT\n    inv_gamma_minus_one::RealT\n\n    function CompressibleEulerEquations3D(gamma)\n        gamma_, inv_gamma_minus_one = promote(gamma, inv(gamma - 1))\n        new{typeof(gamma_)}(gamma_, inv_gamma_minus_one)\n    end\nend\n\n@inline function cons2prim(u, equations::CompressibleEulerEquations3D)\n    rho = u[1]\n    v = ntuple(i -> u[i + 1] / rho, 3)\n    p = (equations.gamma - 1) * (u[5] - 0.5 * rho * sum(abs2, v))\n    return rho, v, p\nend\n\n@inline function ln_mean(x::RealT, y::RealT) where {RealT <: Real}\n    t = ((x - y) / (x + y))^2\n    if t < convert(RealT, 2.5e-5)\n        return (x + y) / (2 + t * (2 / 3 + t * (2 / 5 + t * (2 / 7))))\n    end\n    return (x - y) / log(x / y)\nend\n@inline ln_mean(x::Real, y::Real) = ln_mean(promote(x, y)...)\n\n@inline function inv_ln_mean(x::RealT, y::RealT) where {RealT <: Real}\n    t = ((x - y) / (x + y))^2\n    if t < convert(RealT, 2.5e-5)\n        return (2 + t * (2 / 3 + t * (2 / 5 + t * (2 / 7)))) / (x + y)\n    end\n    return log(x / y) / (x - y)\nend\n@inline inv_ln_mean(x::Real, y::Real) = inv_ln_mean(promote(x, y)...)\n\n\"\"\"\n    flux_ismail_roe(u_ll, u_rr, orientation, equations)\n\nEntropy conservative two-point flux.\n\"\"\"\n\n@inline function flux_ismail_roe(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations3D)\n    gamma = equations.gamma\n    rho_ll, v_ll, p_ll = cons2prim(u_ll, equations)\n    rho_rr, v_rr, p_rr = cons2prim(u_rr, equations)\n    z1_ll = sqrt(rho_ll / p_ll)\n    z1_rr = sqrt(rho_rr / p_rr)\n    z3_ll = sqrt(rho_ll * p_ll)\n    z3_rr = sqrt(rho_rr * p_rr)\n    z1_avg = 0.5 * (z1_ll + z1_rr)\n    z3_avg = 0.5 * (z3_ll + z3_rr)\n    z1_ln = ln_mean(z1_ll, z1_rr)\n    z3_ln = ln_mean(z3_ll, z3_rr)\n    rho_hat = z1_avg * z3_ln\n    w_hat = ntuple(i -> 0.5 * (z1_ll * v_ll[i] + z1_rr * v_rr[i]) / z1_avg, 3)\n    p1_hat = z3_avg / z1_avg\n    p2_hat = (gamma + 1) / (2 * gamma) * z3_ln / z1_ln + (gamma - 1) / (2 * gamma) * z3_avg / z1_avg\n    h_hat = gamma * p2_hat / ((gamma - 1) * rho_hat) + 0.5 * sum(abs2, w_hat)\n    f_rho = rho_hat * w_hat[orientation]\n    f_m = ntuple(i -> f_rho * w_hat[i] + (i == orientation ? p1_hat : zero(p1_hat)), 3)\n    f_E = f_rho * h_hat\n    return (f_rho, f_m..., f_E)\nend\n\nend # module\n"
+  },
+  "EulerPolarizeN": {
+   "src/EulerPolarizeN.jl": "module EulerPolarizeN\n\nabstract type AbstractEquations{NDIMS, NVARS} end\n\nstruct CompressibleEulerEquations2D{RealT <: Real} <: AbstractEquations{2, 4}\n    gamma::RealT\n    inv_gamma_minus_one::RealT\n\n    function CompressibleEulerEquations2D(gamma)\n        gamma_, inv_gamma_minus_one = promote(gamma, inv(gamma - 1))\n        new{typeof(gamma_)}(gamma_, inv_gamma_minus_one)\n    end\nend\n\n@inline function cons2prim(u, equations::CompressibleEulerEquations2D)\n    rho = u[1]\n    v = ntuple(i -> u[i + 1] / rho, 2)\n    p = (equations.gamma - 1) * (u[4] - 0.5 * rho * sum(abs2, v))\n    return rho, v, p\nend\n\n@inline function ln_mean(x::RealT, y::RealT) where {RealT <: Real}\n    t = ((x - y) / (x + y))^2\n    if t < convert(RealT, 2.5e-5)\n        return (x + y) / (2 + t * (2 / 3 + t * (2 / 5 + t * (2 / 7))))\n    end\n    return (x - y) / log(x / y)\nend\n@inline ln_mean(x::Real, y::Real) = ln_mean(promote(x, y)...)\n\n@inline function inv_ln_mean(x::RealT, y::RealT) where {RealT <: Real}\n    t = ((x - y) / (x + y))^2\n    if t < convert(RealT, 2.5e-5)\n        return (2 + t * (2 / 3 + t * (2 / 5 + t * (2 / 7)))) / (x + y)\n    end\n    return log(x / y) / (x - y)\nend\n@inline inv_ln_mean(x::Real, y::Real) = inv_ln_mean(promote(x, y)...)\n\n\"\"\"\n    flux_ranocha(u_ll, u_rr, orientation, equations)\n\nEntropy conservative two-point flux.\n\"\"\"\n\n@inline function flux_ranocha(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations2D)\n    rho_ll, v_ll, p_ll = cons2prim(u_ll, equations)\n    rho_rr, v_rr, p_rr = cons2prim(u_rr, equations)\n    rho_mean = ln_mean(rho_ll, rho_rr)\n    inv_rho_p_mean = p_ll * p_rr * inv_ln_mean(rho_ll * p_rr, rho_rr * p_ll)\n    v_avg = ntuple(i -> 0.5 * (v_ll[i] + v_rr[i]), 2)\n    p_avg = 0.5 * (p_ll + p_rr)\n    velocity_square_avg = 0.125 * (sum(abs2, v_ll .+ v_rr) - sum(abs2, v_ll .- v_rr))\n    n = ntuple(i -> i == orientation ? 1 : 0, 2)\n    vn_ll = sum(v_ll[i] * n[i] for i in 1:2)\n    vn_rr = sum(v_rr[i] * n[i] for i in 1:2)\n    f_rho = rho_mean * 0.5 * (vn_ll + vn_rr)\n    f_m = ntuple(i -> f_rho * v_avg[i] + p_avg * n[i], 2)\n    f_E = f_rho * (velocity_square_avg + inv_rho_p_mean * equations.inv_gamma_minus_one) +\n          0.5 * (p_ll * vn_rr + p_rr * vn_ll)\n    return (f_rho, f_m..., f_E)\nend\n\nend # module\n"
   },
   "EulerRanochaB": {
    "src/EulerRanochaB.jl": "module EulerRanochaB\n\nabstract type AbstractEquations{NDIMS, NVARS} end\n\nstruct CompressibleEulerEquations1D{RealT <: Real} <: AbstractEquations{1, 3}\n    gamma::RealT\n    inv_gamma_minus_one::RealT\n\n    function CompressibleEulerEquations1D(gamma)\n        gamma_, inv_gamma_minus_one = promote(gamma, inv(gamma - 1))\n        new{typeof(gamma_)}(gamma_, inv_gamma_minus_one)\n    end\nend\n\n@inline function cons2prim(u, equations::CompressibleEulerEquations1D)\n    rho = u[1]\n    v = ntuple(i -> u[i + 1] / rho, 1)\n    p = (equations.gamma - 1) * (u[3] - 0.5 * rho * sum(abs2, v))\n    return rho, v, p\nend\n\n@inline function ln_mean(x::RealT, y::RealT) where {RealT <: Real}\n    t = ((x - y) / (x + y))^2\n    if t < convert(RealT, 2.5e-5)\n        return (x + y) / (2 + t * (2 / 3 + t * (2 / 5 + t * (2 / 7))))\n    end\n    return (x - y) / log(x / y)\nend\n@inline ln_mean(x::Real, y::Real) = ln_mean(promote(x, y)...)\n\n@inline function inv_ln_mean(x::RealT, y::RealT) where {RealT <: Real}\n    t = ((x - y) / (x + y))^2\n    if t < convert(RealT, 2.5e-5)\n        return (2 + t * (2 / 3 + t * (2 / 5 + t * (2 / 7)))) / (x + y)\n    end\n    return log(x / y) / (x - y)\nend\n@inline inv_ln_mean(x::Real, y::Real) = inv_ln_mean(promote(x, y)...)\n\n\"\"\"\n    flux_ranocha(u_ll, u_rr, normal_direction, equations)\n\nEntropy conservative two-point flux.\n\"\"\"\n\n@inline function flux_ranocha(u_ll, u_rr, normal_direction::AbstractVector, equations::CompressibleEulerEquations1D)\n    rho_ll, v_ll, p_ll = cons2prim(u_ll, equations)\n    rho_rr, v_rr, p_rr = cons2prim(u_rr, equations)\n    rho_mean = ln_mean(rho_ll, rho_rr)\n    inv_rho_p_mean = p_ll * p_rr * inv_ln_mean(rho_ll * p_rr, rho_rr * p_ll)\n    v_avg = ntuple(i -> 0.5 * (v_ll[i] + v_rr[i]), 1)\n    p_avg = 0.5 * (p_ll + p_rr)\n    velocity_square_avg = 0.5 * sum(v_ll[i] * v_rr[i] for i in 1:1)\n    n = normal_direction\n    vn_ll = sum(v_ll[i] * n[i] for i in 1:1)\n    vn_rr = sum(v_rr[i] * n[i] for i in 1:1)\n    f_rho = rho_mean * 0.5 * (vn_ll + vn_rr)\n    f_m = ntuple(i -> f_rho * v_avg[i] + p_avg * n[i], 1)\n    f_E = f_rho * (velocity_square_avg + inv_rho_p_mean * equations.inv_gamma_minus_one) +\n          0.5 * (p_ll * vn_rr + p_rr * vn_ll)\n    return (f_rho, f_m..., f_E)\nend\n\nend # module\n"

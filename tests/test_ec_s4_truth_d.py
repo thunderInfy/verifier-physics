@@ -89,6 +89,22 @@ def test_f64_rel_diff():
     assert T.f64_rel_diff([mpmath.mpf(0)], [mpmath.mpf("1e-300")]) == mpmath.inf
 
 
+def test_f64_call_rel_non_finite_clause():
+    one, two = [mpmath.mpf(1)], [mpmath.mpf(2)]
+    assert T.f64_call_rel("OK", one, "OK", two) == mpmath.mpf(1) / 2
+    assert T.f64_call_rel("NONFINITE", one, "OK", two) == mpmath.inf          # Float64 non-finite, reference finite
+    assert T.f64_call_rel("OK", one, "NONFINITE", two) == mpmath.inf          # the mirror (rounded-input run only)
+    assert T.f64_call_rel("NONFINITE", one, "NONFINITE", two) == 0           # both non-finite: the types agree
+
+
+def test_old_rows_use_the_secondary_reading():
+    r = {"key": "k", "intended": "EC", "truth": "EC", "reasons": [], "own_idiom": False,
+         "old_reading": {"truth": "excluded", "reasons": [T.R_F64], "max_f64_rel": "2.6e-9"}}
+    (o,) = T.old_rows([r])
+    assert o["truth"] == "excluded" and o["reasons"] == [T.R_F64]
+    assert r["truth"] == "EC"                                                # the primary row is untouched
+
+
 def test_reasons_multi_and_exact_wording():
     assert T.REASONS == ["undecided", "fewer than 12 points after skips", "Julia throws at load or at a point",
                          "every point undefined", "Float64 vs BigFloat differ > relative 2^-30",
@@ -168,11 +184,17 @@ def test_julia_version(toy_result):
 @needs_julia
 def test_each_toy_outcome(toy_result):
     result, _md = toy_result
-    want = {f"{k['pkg']}:{k['name']}": k["expect"] for k in json.loads(TOYS.read_text())["keys"]}
-    got = {}
-    for r in result["rows"]:
-        got[r["key"]] = r["truth"] if r["truth"] != "excluded" else "excluded:" + "|".join(r["reasons"])
-    assert got == want
+    keys = json.loads(TOYS.read_text())["keys"]
+    want = {f"{k['pkg']}:{k['name']}": k["expect"] for k in keys}
+    want_old = {f"{k['pkg']}:{k['name']}": k["expect_old_reading"] for k in keys}
+
+    def outcome(truth, reasons):
+        return truth if truth != "excluded" else "excluded:" + "|".join(reasons)
+
+    got = {r["key"]: outcome(r["truth"], r["reasons"]) for r in result["rows"]}
+    got_old = {r["key"]: outcome(r["old_reading"]["truth"], r["old_reading"]["reasons"]) for r in result["rows"]}
+    assert got == want                     # primary: A-D4
+    assert got_old == want_old             # secondary: the pre-amendment reading (5)
 
 
 @needs_julia
@@ -187,12 +209,24 @@ def test_toy_details(toy_result):
     for r in result["rows"]:                                            # the key method is found at its line
         if r["check"] != "error":
             assert r["key_method"].endswith(f":{r['line']}")
-            assert r["dispatched_to"]["200"] == r["dispatched_to"]["64"] == r["key_method"]
+            assert r["dispatched_to"]["200"] == r["dispatched_to"]["64"] == r["dispatched_to"]["200r"] \
+                == r["key_method"]
     s = result["summary"]
     assert rows["BurgersBadSyntaxL"]["errors"][0].startswith("load: ")
     assert s["distinct_excluded"] == 7
     assert s["disagreements"]["total"] == 1 and s["disagreements"]["intended_not_EC_check_EC"] == 1
-    assert "Label/check disagreements: 1 of 16 keys" in md
+    assert "Label/check disagreements: 1 of 18 keys" in md
+    # A-D4 vs the old reading: IsmailRoeC moves from excluded to counted; the in-code cancellation toy is excluded
+    # under both; the Float64-only log is excluded under both
+    assert result["summary_old_reading"]["distinct_excluded"] == 8
+    ir = rows["EulerIsmailRoeC"]
+    assert mpmath.mpf(ir["max_f64_rel"]) < T.F64_REL < mpmath.mpf(ir["old_reading"]["max_f64_rel"])
+    for pkg in ("EulerTypeSplitH", "BurgersShiftedM"):
+        assert mpmath.mpf(rows[pkg]["max_f64_rel"]) > T.F64_REL
+        assert rows[pkg]["check"] == "EC"
+    assert rows["EulerPolarizeN"]["check"] == "EC" and mpmath.mpf(rows["EulerPolarizeN"]["max_f64_rel"]) < T.F64_REL
+    assert all(r["f64_both_nonfinite_calls"] == 0 for r in result["rows"])
+    assert "## Secondary: the pre-amendment reading" in md
 
 
 @needs_julia

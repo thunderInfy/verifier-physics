@@ -16,6 +16,13 @@ r2_tree.DPS = 60 digits, the consistency residual f*(u_L, u_L) - f(u_L) per comp
 (v_R - v_L) . f*(u_L, u_R) - (psi_R - psi_L), with r2_truth's own phys_flux / entropy_vars / potential (prereg M3).
 Label as r2_truth: 'not EC' if any |residual| > 1e-30, 'EC' if all < 1e-40, otherwise 'undecided'.
 
+Float64 rule, two readings. Primary (amendment A-D4, prereg entry <AMEND>): at every evaluated call the Float64 output
+is compared with a 200-bit BigFloat run at the SAME Float64-rounded inputs (each input rounded to Float64, then
+converted exactly to BigFloat; Julia tag 200r). Secondary (the pre-amendment reading (5) of the pin
+20261210T181502Z-ec-s4-batch-d-truth-script-pin.md): compared with the BigFloat run at the exact inputs (tag 200).
+Same metric (vector-relative), threshold 2^-30 and non-finite clause for both. Residuals and the check label always
+come from the exact-input BigFloat run. Every row carries both readings; the primary one decides "truth".
+
 Written and tested on toy keys only (benchmark/ec_s4/batch_d/toys/); not run on batch D before its unseal step.
 """
 from __future__ import annotations
@@ -201,6 +208,21 @@ def write_jobs(path: Path, key: dict, modfile: Path, calls: list[dict]) -> None:
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+PRECS = ("200", "64", "200r")          # exact-input BigFloat, Float64, BigFloat at the Float64-rounded inputs
+
+
+def f64_call_rel(tag64: str, v64: list, tagref: str, vref: list):
+    """One call's Float64 comparison against a BigFloat reference run (exact-input or rounded-input).
+    The exact-input reference is finite here (a non-finite exact-input output makes the point undefined first); the
+    rounded-input one may not be. Both non-finite: 0 (the two number types agree). Exactly one non-finite: inf (the
+    non-finite clause, and its mirror for the rounded-input run)."""
+    if tag64 == "NONFINITE" and tagref == "NONFINITE":
+        return mpmath.mpf(0)
+    if tag64 == "NONFINITE" or tagref == "NONFINITE":
+        return mpmath.inf
+    return f64_rel_diff(vref, v64)
+
+
 def run_julia(key: dict, files: dict, calls: list[dict], julia: Path, timeout: float) -> dict:
     """Load the key's package and evaluate every call; returns the parsed OUT file (see truth_d.jl)."""
     res = {"version": None, "load": None, "method": None, "struct": None, "values": {}, "dispatch": {},
@@ -237,10 +259,10 @@ def run_julia(key: dict, files: dict, calls: list[dict], julia: Path, timeout: f
             res["struct"] = rest
         elif head == "W":
             cid, prec, where = rest.split(" ", 2)
-            res["dispatch"][int(prec)] = where
+            res["dispatch"][prec] = where
         elif head == "V":
             cid, prec, tag, *vals = rest.split(" ", 3)
-            res["values"][(int(cid), int(prec))] = (tag, vals[0] if vals else "")
+            res["values"][(int(cid), prec)] = (tag, vals[0] if vals else "")
         elif head == "DONE":
             res["done"] = True
     return res
@@ -269,8 +291,9 @@ def evaluate_key(key: dict, files: dict, julia: Path = JULIA, timeout: float = T
     after_skip = n_points - skipped
     point_ids = sorted({c["point"] for c in calls})
     undefined_points, used_points = set(), set()
-    f64_worst = mpmath.mpf(0)
-    f64_mismatch = False
+    f64_worst = {"200r": mpmath.mpf(0), "200": mpmath.mpf(0)}       # primary (A-D4), secondary (old reading)
+    f64_mismatch = {"200r": False, "200": False}
+    both_nonfinite = 0
     mx_c, mx_t = mpmath.mpf(0), mpmath.mpf(0)
     with mpmath.workdps(DPS):
         if not errors:
@@ -280,7 +303,7 @@ def evaluate_key(key: dict, files: dict, julia: Path = JULIA, timeout: float = T
             for i in point_ids:
                 outs = {}
                 for c in by_point[i]:
-                    for prec in (BIG_BITS, 64):
+                    for prec in PRECS:
                         got = jr["values"].get((c["id"], prec))
                         if got is None:
                             errors.append(f"point {i}: no result (Julia stopped)")
@@ -298,16 +321,20 @@ def evaluate_key(key: dict, files: dict, julia: Path = JULIA, timeout: float = T
                         break
                 if errors:
                     break
-                if any(outs[(c["id"], BIG_BITS)][0] == "NONFINITE" for c in by_point[i]):
+                if any(outs[(c["id"], "200")][0] == "NONFINITE" for c in by_point[i]):
                     undefined_points.add(i)
                     continue
-                # Float64 vs BigFloat, every call at this point
+                # Float64 vs BigFloat, every call at this point, under both readings
                 for c in by_point[i]:
-                    tag64, v64 = outs[(c["id"], 64)]
-                    rel = mpmath.inf if tag64 == "NONFINITE" else f64_rel_diff(outs[(c["id"], BIG_BITS)][1], v64)
-                    f64_worst = max(f64_worst, rel)
-                    if rel > F64_REL:
-                        f64_mismatch = True
+                    tag64, v64 = outs[(c["id"], "64")]
+                    for ref in ("200r", "200"):
+                        tagref, vref = outs[(c["id"], ref)]
+                        if ref == "200r" and tag64 == tagref == "NONFINITE":
+                            both_nonfinite += 1
+                        rel = f64_call_rel(tag64, v64, tagref, vref)
+                        f64_worst[ref] = max(f64_worst[ref], rel)
+                        if rel > F64_REL:
+                            f64_mismatch[ref] = True
                 # residuals from the BigFloat outputs, against the exact states (r2_truth's M3 functions)
                 p = by_point[i][0]["p"]
                 gamma, g = p["$gamma"], p["$g"]
@@ -315,7 +342,7 @@ def evaluate_key(key: dict, files: dict, julia: Path = JULIA, timeout: float = T
                 vL = r2_truth.entropy_vars(kind, stL, gamma, g)
                 vR = r2_truth.entropy_vars(kind, stR, gamma, g)
                 for c in by_point[i]:
-                    F = outs[(c["id"], BIG_BITS)][1]
+                    F = outs[(c["id"], "200")][1]
                     if c["pair"] == "LL":
                         f = r2_truth.phys_flux(kind, stL, gamma, g, c["n"])
                         for a, b in zip(F, f):
@@ -336,7 +363,9 @@ def evaluate_key(key: dict, files: dict, julia: Path = JULIA, timeout: float = T
             check = "undecided"
         else:
             check = label_of(max(mx_c, mx_t))
-        reasons = reasons_for(check, key["intended"], after_skip, threw, all_undefined, f64_mismatch)
+        reasons = reasons_for(check, key["intended"], after_skip, threw, all_undefined, f64_mismatch["200r"])
+        reasons_old = reasons_for(check, key["intended"], after_skip, threw, all_undefined, f64_mismatch["200"])
+        no_numbers = threw or not used_points
         row = {
             "key": f"{key['pkg']}:{key['name']}",
             "pkg": key["pkg"], "name": key["name"], "file": key["file"], "line": key["line"],
@@ -346,33 +375,44 @@ def evaluate_key(key: dict, files: dict, julia: Path = JULIA, timeout: float = T
             "reasons": reasons,
             "points": n_points, "skipped": skipped, "after_skip": after_skip,
             "undefined": len(undefined_points), "used": len(used_points),
-            "max_consistency": None if threw or not used_points else mpmath.nstr(mx_c, 5),
-            "max_tadmor": None if threw or not used_points else mpmath.nstr(mx_t, 5),
-            "max_f64_rel": None if threw or not used_points else mpmath.nstr(f64_worst, 5),
+            "max_consistency": None if no_numbers else mpmath.nstr(mx_c, 5),
+            "max_tadmor": None if no_numbers else mpmath.nstr(mx_t, 5),
+            "max_f64_rel": None if no_numbers else mpmath.nstr(f64_worst["200r"], 5),
+            "f64_both_nonfinite_calls": both_nonfinite,
+            "old_reading": {"truth": "excluded" if reasons_old else check, "reasons": reasons_old,
+                            "max_f64_rel": None if no_numbers else mpmath.nstr(f64_worst["200"], 5)},
             "errors": errors[:3],
             "julia_version": jr["version"],
             "key_method": jr["method"], "struct": jr["struct"] if not (jr["struct"] or "").startswith("ERR") else None,
-            "dispatched_to": {str(k): v for k, v in sorted(jr["dispatch"].items())},
+            "dispatched_to": {k: jr["dispatch"][k] for k in PRECS if k in jr["dispatch"]},
         }
     return row
 
 
 # ------------------------------------------------------------------------------------------------ whole file
 
+def old_rows(rows: list[dict]) -> list[dict]:
+    """The rows as the pre-amendment reading (5) has them (the secondary column)."""
+    return [{**r, "truth": r["old_reading"]["truth"], "reasons": r["old_reading"]["reasons"]} for r in rows]
+
+
 def run(data: dict, julia: Path = JULIA, timeout: float = TIMEOUT_S) -> dict:
     rows = [evaluate_key(k, data["packages"][k["pkg"]], julia, timeout) for k in data["keys"]]
     versions = sorted({r["julia_version"] for r in rows if r["julia_version"]})
-    return {"rule": "D4 of benchmark/prereg/20261210T153143Z-ec-s4-batch-d-decision.md; reporting per "
+    return {"rule": "D4 of benchmark/prereg/20261210T153143Z-ec-s4-batch-d-decision.md, its Float64 rule as amended by "
+                    "A-D4 (benchmark/prereg/<AMEND>); reporting per "
                     "benchmark/prereg/20261210T164559Z-ec-s4-batch-d-followup.md (a)",
             "julia_version": versions, "seed": r2_truth.SEED, "points_per_key": r2_truth.N_POINTS,
-            "dps": DPS, "bigfloat_bits": BIG_BITS, "rows": rows, "summary": summary(rows)}
+            "dps": DPS, "bigfloat_bits": BIG_BITS, "rows": rows, "summary": summary(rows),
+            "summary_old_reading": summary(old_rows(rows))}
 
 
 def markdown(result: dict) -> str:
-    out = ["# Batch D truth check (rule D4)", "",
+    out = ["# Batch D truth check (rule D4, Float64 rule as amended by A-D4)", "",
            f"Julia {', '.join(result['julia_version']) or '(none ran)'}; r2_truth points, seed {result['seed']}, "
            f"{result['points_per_key']} per key; residuals at {result['dps']} digits; BigFloat {result['bigfloat_bits']} bits.",
-           "", "| key | system | direction | own idiom | check | intended | truth | reasons | skipped | undefined "
+           "", "## Primary: A-D4 (Float64 vs BigFloat at the same Float64-rounded inputs)", "",
+           "| key | system | direction | own idiom | check | intended | truth | reasons | skipped | undefined "
            "| max consistency | max Tadmor | max F64 rel |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in result["rows"]:
@@ -380,8 +420,22 @@ def markdown(result: dict) -> str:
                    f"| {r['check']} | {r['intended']} | {r['truth']} | {'; '.join(r['reasons']) or '-'} "
                    f"| {r['skipped']} | {r['undefined']} | {r['max_consistency'] or '-'} | {r['max_tadmor'] or '-'} "
                    f"| {r['max_f64_rel'] or '-'} |")
-    s = result["summary"]
-    out += ["", f"Keys: {s['keys']}. Distinct excluded keys: {s['distinct_excluded']}.", "",
+    out += [""] + _summary_md(result["summary"])
+    out += ["", "## Secondary: the pre-amendment reading (Float64 vs BigFloat at the exact inputs)", "",
+            "Shown so the effect of A-D4 can be seen; not the rule. Check, residuals and skips are as above.", "",
+            "| key | intended | check | truth (old reading) | reasons (old reading) | max F64 rel, exact inputs "
+            "| changed by A-D4 |", "|---|---|---|---|---|---|---|"]
+    for r in result["rows"]:
+        o = r["old_reading"]
+        changed = "yes" if (o["truth"], o["reasons"]) != (r["truth"], r["reasons"]) else "no"
+        out.append(f"| {r['key']} | {r['intended']} | {r['check']} | {o['truth']} | {'; '.join(o['reasons']) or '-'} "
+                   f"| {o['max_f64_rel'] or '-'} | {changed} |")
+    out += [""] + _summary_md(result["summary_old_reading"])
+    return "\n".join(out) + "\n"
+
+
+def _summary_md(s: dict) -> list[str]:
+    out = [f"Keys: {s['keys']}. Distinct excluded keys: {s['distinct_excluded']}.", "",
             "Excluded keys by intended label and reason (a key with several reasons is counted under each):", "",
             "| reason | intended EC | intended not EC |", "|---|---|---|"]
     for b in BUCKETS:
@@ -399,7 +453,7 @@ def markdown(result: dict) -> str:
     for name, pw in (("all keys", s["power_all"]), ("own_idiom keys", s["power_own_idiom"])):
         out.append(f"Power bar, {name}: {pw['keys']} keys, {pw['excluded']} excluded, counted EC {pw['counted_EC']}, "
                    f"counted not EC {pw['counted_not_EC']}: {'UNDERPOWERED' if pw['underpowered'] else 'not underpowered'}.")
-    return "\n".join(out) + "\n"
+    return out
 
 
 def main(argv=None) -> int:
