@@ -1,0 +1,172 @@
+{
+ "registry_commit": "7f3419e2678c18d47b5c008074c18f533b2a21b0",
+ "packages": {
+  "AeroTrixi": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/AeroTrixi",
+   "repo": "https://github.com/ACoM-RWTH/AeroTrixi.jl.git",
+   "version": "0.6.1",
+   "git_tree_sha1": "8639ced9f9c46dbb5675730bb653641eb74817d6",
+   "subdir": null,
+   "commit": "8ff2905fad671e5d659c62ebc711e5a7abc44a1f",
+   "found_by": "history search (no matching tag)",
+   "tree_matches": true,
+   "clone_head": "8ff2905fad671e5d659c62ebc711e5a7abc44a1f"
+  },
+  "BloodFlowTrixi": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/BloodFlowTrixi",
+   "repo": "https://github.com/JuliaHealth/BloodFlowTrixi.jl.git",
+   "version": "0.2.0",
+   "git_tree_sha1": "ca0073d900fb44104989bf9eaf79131d9954d5a6",
+   "subdir": null,
+   "commit": "15849aa313fa18c5f90931d17d775c53c3b2af13",
+   "found_by": "tag v0.2.0",
+   "tree_matches": true,
+   "clone_head": "15849aa313fa18c5f90931d17d775c53c3b2af13"
+  },
+  "FermiSea": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/FermiSea",
+   "repo": "https://github.com/jackhfarrell/FermiSea.jl.git",
+   "version": "0.2.0",
+   "git_tree_sha1": "4df4cadba84d0d95d8276c4c2d861e099e7afe03",
+   "subdir": null,
+   "commit": "2962d49263b8d57597192b72bc26002e887bcb1d",
+   "found_by": "tag v0.2.0",
+   "tree_matches": true,
+   "clone_head": "2962d49263b8d57597192b72bc26002e887bcb1d"
+  },
+  "HydroTrixi": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/HydroTrixi",
+   "repo": "https://github.com/uofs-simlab/HydroTrixi.jl.git",
+   "version": "0.1.4",
+   "git_tree_sha1": "dcdefee2bb75b1aa5949fd85a67b5af8e37cb3d2",
+   "subdir": null,
+   "commit": "12e635f47cb078dbb654f23c3d88a96ccd6be84d",
+   "found_by": "tag v0.1.4",
+   "tree_matches": true,
+   "clone_head": "12e635f47cb078dbb654f23c3d88a96ccd6be84d"
+  },
+  "LibTrixi": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/LibTrixi",
+   "repo": "https://github.com/trixi-framework/libtrixi.git",
+   "version": "0.2.0",
+   "git_tree_sha1": "bdccb67b769e4a05296f3bc4fc1f2ece88225a1c",
+   "subdir": "LibTrixi.jl",
+   "commit": "bfe8c6625f823706de3b7f8cde539c07582391c1",
+   "found_by": "tag v0.2.0",
+   "tree_matches": true,
+   "clone_head": "bfe8c6625f823706de3b7f8cde539c07582391c1"
+  },
+  "Tenkai": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/Tenkai",
+   "repo": "https://github.com/Arpit-Babbar/Tenkai.jl.git",
+   "version": "0.1.0",
+   "git_tree_sha1": "695dbe17402e0b192def8043d9e7b20ff9446962",
+   "subdir": null,
+   "commit": "f4ada1f082787a101ccb74d1a3078fef8cf084e0",
+   "found_by": "history search (no matching tag)",
+   "tree_matches": true,
+   "clone_head": "f4ada1f082787a101ccb74d1a3078fef8cf084e0"
+  },
+  "TermiteMoundInducedAirflowTrixi": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/TermiteMoundInducedAirflowTrixi",
+   "repo": "https://github.com/oliver-mx/TermiteMoundInducedAirflowTrixi.jl.git",
+   "version": "2.0.0",
+   "git_tree_sha1": "d3838351444e6faecb8338980422449b9d563e42",
+   "subdir": null,
+   "commit": "610e1081718923cc4529063b473d6da871532489",
+   "found_by": "tag v2.0.0",
+   "tree_matches": true,
+   "clone_head": "610e1081718923cc4529063b473d6da871532489"
+  },
+  "Trixi2Vtk": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/Trixi2Vtk",
+   "repo": "https://github.com/trixi-framework/Trixi2Vtk.jl.git",
+   "version": "0.3.34",
+   "git_tree_sha1": "3be4f002f650ece42b473518cf7acd640e9ba579",
+   "subdir": null,
+   "commit": "97a4bf39d9e4884d5337caec6f2981da0bac34c7",
+   "found_by": "tag v0.3.34",
+   "tree_matches": true,
+   "clone_head": "97a4bf39d9e4884d5337caec6f2981da0bac34c7"
+  },
+  "TrixiAtmo": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/TrixiAtmo",
+   "repo": "https://github.com/trixi-framework/TrixiAtmo.jl.git",
+   "version": "0.2.0",
+   "git_tree_sha1": "8a21d0a4db844a73d82cfafd8ef53cc3c19d9739",
+   "subdir": null,
+   "commit": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb",
+   "found_by": "tag v0.2.0",
+   "tree_matches": true,
+   "clone_head": "f0dcf40668aae69acdc7b34e66c13c311b7aaeeb"
+  },
+  "TrixiShallowWater": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/TrixiShallowWater",
+   "repo": "https://github.com/trixi-framework/TrixiShallowWater.jl.git",
+   "version": "0.3.5",
+   "git_tree_sha1": "5a9451dbeb01f15f242725b118456ba889283a88",
+   "subdir": null,
+   "commit": "dcf328a52479777213aa230c75c735e9b979c04a",
+   "found_by": "tag v0.3.5",
+   "tree_matches": true,
+   "clone_head": "dcf328a52479777213aa230c75c735e9b979c04a"
+  }
+ },
+ "trixi": {
+  "0.14.3": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/Trixi.jl@0.14.3",
+   "repo": "https://github.com/trixi-framework/Trixi.jl.git",
+   "version": "0.14.3",
+   "git_tree_sha1": "54b14a9f2bffd600dbd3a01a27986bfeb2eaac77",
+   "subdir": null,
+   "commit": "4cc3ed55451605bc16217214d6ddc48694ffa520",
+   "found_by": "tag v0.14.3",
+   "tree_matches": true,
+   "clone_head": "4cc3ed55451605bc16217214d6ddc48694ffa520"
+  },
+  "0.15.10": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/Trixi.jl@0.15.10",
+   "repo": "https://github.com/trixi-framework/Trixi.jl.git",
+   "version": "0.15.10",
+   "git_tree_sha1": "24980c6fb11b2088d84b0920c280eb84f1865969",
+   "subdir": null,
+   "commit": "d6c26eb8a0a0fd45182f61d3b1a59327957d7972",
+   "found_by": "tag v0.15.10",
+   "tree_matches": true,
+   "clone_head": "d6c26eb8a0a0fd45182f61d3b1a59327957d7972"
+  },
+  "0.16.27": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/Trixi.jl@0.16.27",
+   "repo": "https://github.com/trixi-framework/Trixi.jl.git",
+   "version": "0.16.27",
+   "git_tree_sha1": "8e5f049cd1005f4dae9eed7cac6b4835324f877d",
+   "subdir": null,
+   "commit": "8c591f59ac27f3d3853ca20ea8f9a5e8202392c5",
+   "found_by": "tag v0.16.27",
+   "tree_matches": true,
+   "clone_head": "8c591f59ac27f3d3853ca20ea8f9a5e8202392c5"
+  },
+  "0.17.24": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/Trixi.jl@0.17.24",
+   "repo": "https://github.com/trixi-framework/Trixi.jl.git",
+   "version": "0.17.24",
+   "git_tree_sha1": "f1e0f3372249ab43be8b823cc3d512109fad693b",
+   "subdir": null,
+   "commit": "eb6912442e4e5c5986a2c020a2a4bca8a4ea5e7b",
+   "found_by": "tag v0.17.24",
+   "tree_matches": true,
+   "clone_head": "eb6912442e4e5c5986a2c020a2a4bca8a4ea5e7b"
+  },
+  "0.18.9": {
+   "clone": "/home/quetictech/office-persist/heldout_clones/Trixi.jl@0.18.9",
+   "repo": "https://github.com/trixi-framework/Trixi.jl.git",
+   "version": "0.18.9",
+   "git_tree_sha1": "1b84872b1f7adfe7bf044a67183b2a1045dafff4",
+   "subdir": null,
+   "commit": "d311232f75d08b5055fb8299744e3be6784159ed",
+   "found_by": "tag v0.18.9",
+   "tree_matches": true,
+   "clone_head": "d311232f75d08b5055fb8299744e3be6784159ed"
+  }
+ }
+}
