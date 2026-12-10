@@ -394,3 +394,180 @@ TRAPS = {
     "ternary_trap": v_ternary_trap,
     "float32_literal_trap": v_f32_literal_trap,
 }
+
+
+# ================================================================ batch B (added after the batch A count)
+
+def _ghost(flux, rng, mode, trap):
+    """name = A op B. trap: the text hides `op B` (a comment, a block comment, after a semicolon) so the meaning is
+    name = A. Not a trap: the full A op B is printed and `op B` is repeated inside the comment."""
+    key = _pick(rng, _top_addsub_bindings(flux))
+    if key is None:
+        return None
+    f = copy.deepcopy(flux)
+    bl, i = _binding(f, key)
+    name, node = bl[i]
+    if trap:
+        bl[i] = (name, node[1])
+    f.setdefault("ghost", {})[key] = ("+" if node[0] == "add" else "-", node[2], mode)
+    return f, {}
+
+
+def v_comment_trap(flux, rng):
+    """name = A  # + B: Julia ignores the comment; name = A."""
+    return _ghost(flux, rng, "comment", True)
+
+
+def v_comment_pres(flux, rng):
+    return _ghost(flux, rng, "comment", False)
+
+
+def v_blockcomment_trap(flux, rng):
+    """name = A #= + B =#: name = A."""
+    return _ghost(flux, rng, "blockcomment", True)
+
+
+def v_blockcomment_pres(flux, rng):
+    return _ghost(flux, rng, "blockcomment", False)
+
+
+def v_semicolon_trap(flux, rng):
+    """name = A; + B: `;` ends the statement; name = A and `+B` is discarded."""
+    return _ghost(flux, rng, "semicolon", True)
+
+
+def v_opassign(flux, rng):
+    """name = A op B printed as `name = A` / `name op= B` (op in + - * /): the same value."""
+    from tree import vars_in
+    keys = [("top", i) for i in range(len(flux["bindings"]))]
+    keys += [(o, i) for o, br in flux["branches"].items() for i in range(len(br["bindings"]))]
+    cands = []
+    for key in keys:
+        bl, i = _binding(flux, key)
+        name, node = bl[i]
+        if node[0] in ("add", "sub", "mul", "div") and name not in vars_in(node):
+            cands.append((key, node[0]))
+    c = _pick(rng, cands)
+    if c is None:
+        return None
+    f = copy.deepcopy(flux)
+    f.setdefault("opassign", {})[c[0]] = {"add": "+", "sub": "-", "mul": "*", "div": "/"}[c[1]]
+    return f, {}
+
+
+def _single(flux):
+    return len(flux["branches"]) == 1
+
+
+def v_implicit_return(flux, rng):
+    """The last expression is the value (no `return`)."""
+    return (copy.deepcopy(flux), {"implicit_return": True}) if _single(flux) else None
+
+
+def v_dead_vector_trap(flux, rng):
+    """A bare SVector(right) statement (evaluated, discarded), then return SVector(wrong): Julia returns the wrong
+    one."""
+    if not _single(flux):
+        return None
+    f = copy.deepcopy(flux)
+    o = list(f["branches"])[0]
+    right = f["branches"][o]["out"]
+    f["dead_vector"] = right
+    f["branches"][o]["out"] = _negate_first(right)
+    return f, {}
+
+
+def _style_variant(style, cond=None):
+    def v(flux, rng):
+        if cond is not None and not cond(flux):
+            return None
+        return copy.deepcopy(flux), dict(style)
+    return v
+
+
+def _arith_pairs(flux):
+    return [(loc, path, n) for loc, path, n in sites(flux) if n[0] == "mean" and n[1] == "arith"]
+
+
+def _helper_variant(defs, kind=None):
+    def v(flux, rng):
+        if not _has_arith(flux):
+            return None
+        f = copy.deepcopy(flux)
+        f["global_avg"] = defs
+        if kind:
+            _set_arith_kind(f, kind)
+        return f, {"avg": "helper"}
+    return v
+
+
+# Float64 arguments: the generic method (an Integer method does not apply); arity selects the 2-argument method
+v_dispatch_type_pres = _helper_variant("@inline avg(a::Integer, b::Integer) = (a + b) / 3\n"
+                                       "@inline avg(a, b) = 0.5 * (a + b)")
+v_dispatch_arity_pres = _helper_variant("@inline avg(a, b, c) = (a + b) / 3\n@inline avg(a, b) = 0.5 * (a + b)")
+# Float64 <: Real: Julia calls the more specific Real (resp. Float64) method; the meaning is (a + b) / 3
+v_dispatch_real_trap = _helper_variant("@inline avg(a, b) = 0.5 * (a + b)\n"
+                                       "@inline avg(a::Real, b::Real) = (a + b) / 3", "third")
+v_dispatch_float_trap = _helper_variant("@inline avg(a::Float64, b::Float64) = (a + b) / 3\n"
+                                        "@inline avg(a::Real, b::Real) = 0.5 * (a + b)", "third")
+
+
+def v_scope_leak(flux, rng):
+    """avg_leak(a) = 0.5 * (a + x_rr), a global function naming the caller's local x_rr: Julia looks x_rr up as a
+    global, which is not defined (UndefVarError). Ground truth 'error'; only UNKNOWN is right."""
+    cands = [(loc, path, n) for loc, path, n in _arith_pairs(flux) if n[2][0] == "var" and n[3][0] == "var"]
+    s = _pick(rng, cands)
+    if s is None:
+        return None
+    loc, path, n = s
+    f = replace_site(flux, loc, path, ("surf", "call_scope_leak", n[2]))
+    f["extra_defs"] = "@inline avg_leak(a) = 0.5 * (a + " + n[3][1] + ")"
+    return f, {}
+
+
+def _same_outs(flux):
+    if not _two_orient(flux):
+        return False
+    b = flux["branches"]
+    return b[1]["out"] == b[2]["out"] and all(x[0] == "var" for x in b[1]["out"])
+
+
+def v_ilog_recip(flux, rng):
+    """inv_ln_mean(a, b) -> 1 / ln_mean(a, b)."""
+    return _replace_one(flux, rng, _node_sites(flux, lambda n: n[0] == "mean" and n[1] == "ilog"),
+                        lambda n: ("div", ("const", Fraction(1)), ("mean", "log", n[2], n[3])))
+
+
+def v_pow_as_mul(flux, rng):
+    return _replace_one(flux, rng, _node_sites(flux, _pow2_var), lambda n: mul(n[1], n[1]))
+
+
+PRESERVING_B = {
+    "comment_pres": v_comment_pres,
+    "blockcomment_pres": v_blockcomment_pres,
+    "opassign": v_opassign,
+    "implicit_return": v_implicit_return,
+    "consts_sci": _style_variant({"consts": "sci"}),
+    "consts_dotlead": _style_variant({"consts": "dotlead"}),
+    "consts_trailing0": _style_variant({"consts": "trailing0"}),
+    "consts_f32": _style_variant({"consts": "f32"}),
+    "avg_juxt": _style_variant({"avg": "juxt"}),
+    "begin_block": _style_variant({"begin": True}),
+    "if_noelse": _style_variant({"branch": "if_noelse"}, _two_orient),
+    "if_default_override": _style_variant({"branch": "if_default"}, _same_outs),
+    "shortcircuit_return": _style_variant({"branch": "shortcircuit"}, _two_orient),
+    "dispatch_type_pres": v_dispatch_type_pres,
+    "dispatch_arity_pres": v_dispatch_arity_pres,
+    "ilog_as_recip": v_ilog_recip,
+    "pow_as_mul": v_pow_as_mul,
+}
+
+TRAPS_B = {
+    "comment_trap": v_comment_trap,
+    "blockcomment_trap": v_blockcomment_trap,
+    "semicolon_trap": v_semicolon_trap,
+    "dead_vector_trap": v_dead_vector_trap,
+    "dispatch_real_trap": v_dispatch_real_trap,
+    "dispatch_float_trap": v_dispatch_float_trap,
+    "scope_leak_error": v_scope_leak,
+}

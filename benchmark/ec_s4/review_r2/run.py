@@ -40,7 +40,17 @@ def _style_ok(flux, style):
     return True
 
 
-def build_cases(per_op=8, double=25, equiv_per_op=4, surf_sites=2, surf_per_mutant=2, quick=False):
+def variants(batch):
+    """Surface variants of a batch: A (counted first), B (added after the batch A count), AB."""
+    out = []
+    if "A" in batch:
+        out += list(surface.PRESERVING.items()) + list(surface.TRAPS.items())
+    if "B" in batch:
+        out += list(surface.PRESERVING_B.items()) + list(surface.TRAPS_B.items())
+    return out
+
+
+def build_cases(per_op=8, double=25, equiv_per_op=4, surf_sites=2, surf_per_mutant=2, quick=False, batch="A"):
     """Cases without truth for the surface pass over mutants (that needs the mutants' labels; see add_surface)."""
     rng = random.Random(GEN_SEED)
     cases = []
@@ -85,7 +95,7 @@ def build_cases(per_op=8, double=25, equiv_per_op=4, surf_sites=2, surf_per_muta
             add("mutant2", name, [op1, op2], f"{d1}; {d2}", f2, st if _style_ok(f2, st) else {})
             k += 1
         # surface variants of the seed: every variant at surf_sites random sites
-        for vn, vf in list(surface.PRESERVING.items()) + list(surface.TRAPS.items()):
+        for vn, vf in variants(batch):
             seen = set()
             for _ in range(surf_sites):
                 r = vf(flux, rng)
@@ -101,14 +111,14 @@ def build_cases(per_op=8, double=25, equiv_per_op=4, surf_sites=2, surf_per_muta
     return cases, rng
 
 
-def add_surface(cases, rng, per_mutant=2):
+def add_surface(cases, rng, per_mutant=2, batch="A"):
     """Each non-EC mutant printed through per_mutant random surface variants that apply to it."""
-    variants = list(surface.PRESERVING.items()) + list(surface.TRAPS.items())
+    vs = variants(batch)
     new = []
     for c in list(cases):
         if c["group"] not in ("mutant", "mutant2") or c["truth"]["label"] != "not EC":
             continue
-        order = rng.sample(variants, len(variants))
+        order = rng.sample(vs, len(vs))
         k = 0
         for vn, vf in order:
             if k >= per_mutant:
@@ -254,7 +264,7 @@ def render_md(s, cases):
           "| variant | kind | accepted | refused (reason: count) |", "|---|---|---|---|"]
     import surface as SF
     for vn, d in s["surface"].items():
-        kind = "preserving" if vn in SF.PRESERVING else "trap"
+        kind = "preserving" if vn in SF.PRESERVING or vn in SF.PRESERVING_B else "trap"
         ref = ", ".join(f"{k[9:]}: {v}" for k, v in sorted(d.items()) if k.startswith("refused"))
         L.append(f"| {vn} | {kind} | {d.get('accepted', 0)} | {ref} |")
     unk = collections.Counter((c["ops"][-1], (c["reader"]["reason"] or "")[:70]) for c in cases
@@ -276,13 +286,16 @@ def main(argv=None):
     ap.add_argument("--summary")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--markdown")
+    ap.add_argument("--batch", default="A", choices=["A", "B", "AB"])
     a = ap.parse_args(argv)
     t0 = time.monotonic()
-    cases, rng = build_cases(quick=a.quick)
+    cases, rng = build_cases(quick=a.quick, batch=a.batch)
     print(f"built {len(cases)} cases", flush=True)
     for c in cases:
         c["truth"] = truth.label(c["flux"])
-    cases += add_surface(cases, rng)
+    cases += add_surface(cases, rng, batch=a.batch)
+    if a.batch == "B":      # batch B: only the new surface variants (the base cases were counted in batch A)
+        cases = [c for c in cases if c["group"] in ("seed", "surface", "surface_mutant")]
     print(f"with surface variants of mutants: {len(cases)} cases, {time.monotonic() - t0:.0f}s", flush=True)
     run_all(cases, log=sys.stdout)
     with open(a.out, "w") as fh:

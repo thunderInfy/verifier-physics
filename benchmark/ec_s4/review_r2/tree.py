@@ -244,6 +244,8 @@ def ev(node, env):
         kind = node[1]
         if kind == "call_local_value":       # Julia: calling a Float64 local raises a MethodError
             raise JuliaError("call of a local value")
+        if kind == "call_scope_leak":        # Julia: a global function naming a caller's local: UndefVarError
+            raise JuliaError("undefined global in a helper")
         if kind == "f32_pair":                # the text has no variable: 3f<k> - 2f<k> = 10^k
             return Fraction(10) ** int(node[2][1][1:])
         ar, fn = SURF[kind]

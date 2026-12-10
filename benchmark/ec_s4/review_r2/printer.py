@@ -93,7 +93,18 @@ class Printer:
             return f"{q.numerator}//{q.denominator}", FRAC
         if mode == "intdiv" or not _is_decimal(q):
             return f"{q.numerator} / {q.denominator}", MUL
-        return _decimal_text(q), ATOM
+        t = _decimal_text(q)
+        if mode == "sci":                       # 0.25 -> 25e-2 (Julia: a Float64 literal with an exponent)
+            ip, fp = t.split(".")
+            digits = (ip + fp).lstrip("0") or "0"
+            return f"{digits}e-{len(fp)}", ATOM
+        if mode == "dotlead" and t.startswith("0."):   # 0.5 -> .5
+            return t[1:], ATOM
+        if mode == "trailing0":                 # 0.5 -> 0.500
+            return t + "00", ATOM
+        if mode == "f32":                       # 0.5 -> 0.5f0 (Float32 literal, read from its text, N3)
+            return t + "f0", ATOM
+        return t, ATOM
 
     def p(self, node, need=0, right=False):
         """Text of node, parenthesised if its level is below need (or equal to need and it is a right operand)."""
@@ -142,6 +153,9 @@ class Printer:
             s = f"{self.p(a, ADD)} + {self.p(b, ADD, right=True)}"
             if form == "over2":
                 return f"({s}) / 2", MUL
+            if form == "juxt":                  # 0.5(a + b): a numeric literal coefficient
+                half, _ = self.const(Fraction(1, 2))
+                return f"{half}({s})", MUL
             half, _ = self.const(Fraction(1, 2))
             return f"{half} * ({s})", MUL
         if kind == "third":
@@ -206,6 +220,8 @@ class Printer:
             return f"(1/2 * ({P(a[0])}))", ATOM
         if k == "intdiv_trap":
             return f"(1/2{self.ident(a[0])})", ATOM
+        if k == "call_scope_leak":
+            return f"avg_leak({P(a[0])})", ATOM
         if k == "call_local_value":
             return f"avg({P(a[0])}, {P(a[1])})", ATOM
         raise ValueError(k)
@@ -221,8 +237,25 @@ class Printer:
             return [f"{ind}{name} = {left} {sym}", f"{ind}    {right}"]
         lines = [f"{ind}{name} = {t}"]
         if ghost is not None:
-            gop, gnode = ghost
-            lines.append(f"{ind}    {gop} {self.p(gnode, POW)}")
+            gop, gnode = ghost[:2]
+            mode = ghost[2] if len(ghost) > 2 else "newline"
+            gt = f"{gop} {self.p(gnode, POW)}"
+            if mode == "newline":
+                lines.append(f"{ind}    {gt}")
+            elif mode == "comment":
+                lines[-1] += f"  # {gt}"
+            elif mode == "blockcomment":
+                lines[-1] += f" #= {gt} =#"
+            elif mode == "semicolon":
+                lines[-1] += f"; {gt}"
+            elif mode == "opassign":            # meaning name = A op B, printed as two statements
+                pass
+            else:
+                raise ValueError(mode)
+        opa = flux.get("opassign", {}).get(idx)
+        if opa is not None:                     # name = A op B printed as `name = A` / `name op= B`
+            lines = [f"{ind}{name} = {self.e(node[1])[0]}",
+                     f"{ind}{name} {opa}= {self.p(node[2], ATOM if opa in '*/' else 0)}"]
         return lines
 
     def bindings(self, flux, blist, ind, keybase):
@@ -244,6 +277,9 @@ class Printer:
             lines += self.assign(name, node, ind, flux, idx)
             i += 1
         return lines
+
+    def retkw(self):
+        return "" if self.style.get("implicit_return") else "return "
 
     def ret(self, outs):
         items = [self.e(x)[0] for x in outs]
@@ -310,7 +346,9 @@ class Printer:
         if len(keys) == 1:
             o = keys[0]
             lines += self.bindings(flux, br[o]["bindings"], ind, o)
-            lines.append(f"{ind}return {self.ret(br[o]['out'])}")
+            if flux.get("dead_vector"):         # a bare vector statement: evaluated, discarded (SEMANTICS S8)
+                lines.append(f"{ind}{self.ret(flux['dead_vector'])}")
+            lines.append(f"{ind}{self.retkw()}{self.ret(br[o]['out'])}")
             if o in dead:
                 lines.append(f"{ind}return {self.ret(dead[o])}")
             return lines
@@ -333,7 +371,24 @@ class Printer:
                 n = len(br[keys[0]]["out"])
                 lines.append(f"{ind}return {self.ret([('var', f'res{k}') for k in range(1, n + 1)])}")
             return lines
-        # ternary / ifelse: branch-local bindings are inlined into the outputs
+        if form == "if_noelse":                 # if orientation == 1 ... return ... end; orientation 2 code after
+            o1, o2 = keys
+            lines.append(f"{ind}if orientation == {o1}")
+            lines += self.bindings(flux, br[o1]["bindings"], ind + "    ", o1)
+            lines.append(f"{ind}    return {self.ret(br[o1]['out'])}")
+            lines.append(f"{ind}end")
+            lines += self.bindings(flux, br[o2]["bindings"], ind, o2)
+            lines.append(f"{ind}return {self.ret(br[o2]['out'])}")
+            return lines
+        if form == "if_default":                # orientation 2 bindings, then overridden inside an if (no new scope)
+            o1, o2 = keys
+            lines += self.bindings(flux, br[o2]["bindings"], ind, o2)
+            lines.append(f"{ind}if orientation == {o1}")
+            lines += self.bindings(flux, br[o1]["bindings"], ind + "    ", o1)
+            lines.append(f"{ind}end")
+            lines.append(f"{ind}return {self.ret(br[o2]['out'])}")
+            return lines
+        # ternary / ifelse / short-circuit: branch-local bindings are inlined into the outputs
         outs = {}
         for o in keys:
             m = {}
@@ -345,6 +400,10 @@ class Printer:
             first, second = (keys[0], keys[1]) if not flux.get("ternary_swap") else (keys[1], keys[0])
             lines.append(f"{ind}return {cond} ? {self.ret(outs[first])} :")
             lines.append(f"{ind}       {self.ret(outs[second])}")
+            return lines
+        if form == "shortcircuit":
+            lines.append(f"{ind}orientation == {keys[0]} && return {self.ret(outs[keys[0]])}")
+            lines.append(f"{ind}return {self.ret(outs[keys[1]])}")
             return lines
         if form == "ifelse":
             items = [f"ifelse(orientation == 1, {self.e(a)[0]}, {self.e(b)[0]})"
@@ -360,11 +419,13 @@ class Printer:
         out = [f"# Generated by benchmark/ec_s4/review_r2 (our own code). {header}".rstrip(), "", sdef]
         if self.style.get("avg") == "helper" or flux.get("local_helper"):
             out.append(flux.get("global_avg", "@inline avg(a, b) = 0.5 * (a + b)") + "\n")
+        if flux.get("extra_defs"):
+            out.append(flux["extra_defs"] + "\n")
         if self.style.get("cons2prim") == "function" and sysn != "burgers":
             out.append(self.cons2prim_fn(sysn))
         out.append(f"@inline function {fname}(u_ll, u_rr, {dirp}, equations::{T})")
-        if self.style.get("let"):
-            out.append("    let")
+        if self.style.get("let") or self.style.get("begin"):
+            out.append("    let" if self.style.get("let") else "    begin")
             out += self.body(flux, "        ")
             out.append("    end")
         else:
