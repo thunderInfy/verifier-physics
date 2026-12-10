@@ -1,0 +1,3682 @@
+{
+ "what": "IMEX stage 3: rerun of the stage 2 keys under the tie rule (prereg addendum (t)(1)), diffed against run 1 per (t)(4)",
+ "tie_mode": "text",
+ "tag": "[tie:text]",
+ "record": {
+  "inputs": {
+   "benchmark/imex_s2/out/INPUTS.json": "57964f690a16f4bc46073eae547babbbfc0f3805552b1eb77bc05361d018101a",
+   "benchmark/imex_s2/out/run_1.json": "546a6da43a7681e9868683c537b3ffe818fa34b019c9ded2ee29fb85a3eadffd",
+   "benchmark/prereg/20261209T235959Z-imex-s3-addendum-t.md": "99cafbf330edb8668d9f8adbc8b305f203f9c2b4d326fb0336039218afe24e63"
+  },
+  "modules_sha256": {
+   "imex_box.py": "caded8976b460e15bd7433fab2d0552d7ed1331b31998b484258371162ed7af8",
+   "imex_box_recheck.py": "bfe006c12acc9c8606ee9a82e0ab739e8baa5b13da0f2643d4ac6b1b9b9e9c56",
+   "identify.py": "f836e92aa98897b1afc60552ba2846d102cc7dad165e5d311a70f18a53749eb9",
+   "irk_imex.py": "aead0517cd8ee1c6723d60e03a00f9c03f0582189d2b21242dcf1a93ad3c2f66",
+   "irk.py": "df30b7a8038e32265e6eee146d0fee84fdc8eaf85c67b5bba6e7150c3e33d65c",
+   "rk_box.py": "b03820ac613ae019f6a5c9cd8e73ba35158f33f6c74376c5bee85353500b4547",
+   "rk_box_recheck.py": "59a71ab21e24218b0a5fd8f9eb44588919dc3092d983af83d6801d10bc615384",
+   "irk_recheck.py": "2280572a1bdda445d469e8897a12a20daa4187aedee295837703ee4266805d0d",
+   "literal_expr.py": "0eb20e457b8199c45e3669b1ba10a3a810121cfbc6c250c432d735629d13a6dd"
+  },
+  "rerun_tie.py": "658d106938c45680c31c48a89e94908d1dc36ee9bbd1b378a11449b5fc430bde"
+ },
+ "timing_fields_removed": [
+  "elapsed",
+  "seconds",
+  "time",
+  "wall_seconds"
+ ],
+ "forms_in_inputs": {
+  "exponent": [],
+  "float32": [],
+  "underscore": []
+ },
+ "keys": [
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#10",
+   "scheme": "ARS111",
+   "class": "R",
+   "p": 1,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "5b163c74559a3230c2441a339ae6a87d536b351b4798c527c740899e4705db48"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "5b163c74559a3230c2441a339ae6a87d536b351b4798c527c740899e4705db48"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "4ddd0f16f84cf954cad9eaaf34d8d24e8e99431725eec334f7ba4ffb57ff8986"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "9ee12453f2770d974df0b5831f3ccaaee851b1734e246824092e2c8e2f809bb1"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#11",
+   "scheme": "ARS121",
+   "class": "R",
+   "p": 1,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e3962a29ccb57ab56d7ba453dc59282633519ec77d505e010799e4fa58d389dc"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e3962a29ccb57ab56d7ba453dc59282633519ec77d505e010799e4fa58d389dc"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "575727e5779d515c7e26c3b6580e44f0191f72235a25c0fb37063b7cb3f66c7d"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "4aecdfc93715628e969d0a9be2afe9bff52aa200ac0ed65a63d6c410232f64c7"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#12",
+   "scheme": "ARS122",
+   "class": "R",
+   "p": 2,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "edca09be81d9c255dfe7403750146840d4029bdb97ef1496146920877ef30f59"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "edca09be81d9c255dfe7403750146840d4029bdb97ef1496146920877ef30f59"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "c9a3157ddaaacfce8adaf7dc1c73dfec2e0ad52470eeeeaf6dec8cdf292a15d1"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e7254e4230a059d420a4fa35363a3b8fd608ffc8497a2ea279ef7933bef27516"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#13",
+   "scheme": "ARS222",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "f52edb49e0954ee4618646d0a57d37593192b17ae9cf977e0f5d8a6ec343101a"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "f52edb49e0954ee4618646d0a57d37593192b17ae9cf977e0f5d8a6ec343101a"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#14",
+   "scheme": "ARS232",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "c5e6c62ebff9d7627830cf2d4d6431dce9277244ccaf2eb58ea09731aabfe2e3"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "c5e6c62ebff9d7627830cf2d4d6431dce9277244ccaf2eb58ea09731aabfe2e3"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#15",
+   "scheme": "ARS233",
+   "class": "S",
+   "p": 3,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "54837f757fbd7257771d9bf81f57ad158a2f9b3111074d0870181fd5f6d80968"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "54837f757fbd7257771d9bf81f57ad158a2f9b3111074d0870181fd5f6d80968"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#16",
+   "scheme": "ARS343",
+   "class": "D",
+   "p": 3,
+   "runs": [
+    "a",
+    "b"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [
+     "γ",
+     "a42"
+    ],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "a": {
+     "run1": {
+      "n": 2,
+      "m": 18,
+      "route": null,
+      "n_in_conditions": 2,
+      "jacobian_rank": null,
+      "verdict": "UNKNOWN",
+      "reason": "no condition excluded over the box; no exact witness among 16 candidate points (all candidate points tried); fewer decimal entries (2) than conditions that involve them (18): no square system to certify (n = 2, n_in_conditions = 2, m = 18)",
+      "cert_sha256": "dfae62c4ff9b0c199e74f00c6def7ca6cfeab1fd4e8715e6e6572a28c734b7ea"
+     },
+     "rerun": {
+      "n": 2,
+      "m": 18,
+      "route": null,
+      "n_in_conditions": 2,
+      "jacobian_rank": null,
+      "verdict": "UNKNOWN",
+      "reason": "no condition excluded over the box; no exact witness among 16 candidate points (all candidate points tried); fewer decimal entries (2) than conditions that involve them (18): no square system to certify (n = 2, n_in_conditions = 2, m = 18)",
+      "cert_sha256": "01b685fcce59aa4ed3b4d688422396b1cb417d995fd738b78de7595be590f55a"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    },
+    "b": {
+     "run1": {
+      "n": 2,
+      "m": null,
+      "route": "b",
+      "verdict": "UNKNOWN",
+      "reason": "1 of 2 literal(s) not identified: a42 = 0.5529291480359398 (no admissible candidate)",
+      "cert_sha256": "834186aa1fcdea91ad0ed3697fd5116cd38dd9b4fb3e8e6780d2f0a16f6690d2"
+     },
+     "rerun": {
+      "n": 2,
+      "m": null,
+      "route": "b",
+      "verdict": "UNKNOWN",
+      "reason": "1 of 2 literal(s) not identified: a42 = 0.5529291480359398 (no admissible candidate)",
+      "cert_sha256": "e9edced1d5f81ae06dea0e7c741a3d072447fdf76392ef0613a9b506315fcda9"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#17",
+   "scheme": "ARS443",
+   "class": "R",
+   "p": 3,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "3a2d67bac7eb51b48bd6e159e58abd327b32402ff5c5ea135f01e9ce64fc436f"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "3a2d67bac7eb51b48bd6e159e58abd327b32402ff5c5ea135f01e9ce64fc436f"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "5288a09ebf5625d288973a746fd392fd7bc9ad398b337c62a9306f2a1369e352"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e395ea3fab4843bdd05d0b2de8125e553def5e5ad94473f93f7a256e26952971"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#18",
+   "scheme": "ARK2GKC",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "c004217555a901463dbb5e6d91a257a314f9ae214d859dc7ad5fc6e0c0026793"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "c004217555a901463dbb5e6d91a257a314f9ae214d859dc7ad5fc6e0c0026793"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#21",
+   "scheme": "DBM453",
+   "class": "D",
+   "p": 3,
+   "runs": [
+    "a",
+    "b"
+   ],
+   "tie": {
+    "unnamed_listed": 24,
+    "classes": {
+     "b_E_1": [
+      [
+       "b_E[1]",
+       "+"
+      ],
+      [
+       "A_I[5][1]",
+       "+"
+      ],
+      [
+       "b_I[1]",
+       "+"
+      ]
+     ],
+     "b_E_2": [
+      [
+       "b_E[2]",
+       "-"
+      ],
+      [
+       "A_I[5][2]",
+       "-"
+      ],
+      [
+       "b_I[2]",
+       "-"
+      ]
+     ],
+     "b_E_3": [
+      [
+       "b_E[3]",
+       "+"
+      ],
+      [
+       "A_I[5][3]",
+       "+"
+      ],
+      [
+       "b_I[3]",
+       "+"
+      ]
+     ],
+     "b_E_4": [
+      [
+       "b_E[4]",
+       "-"
+      ],
+      [
+       "A_I[5][4]",
+       "-"
+      ],
+      [
+       "b_I[4]",
+       "-"
+      ]
+     ]
+    },
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [
+     "A_E_2_1",
+     "A_E_3_1",
+     "A_E_3_2",
+     "A_E_4_1",
+     "A_E_4_2",
+     "A_E_4_3",
+     "A_E_5_1",
+     "A_E_5_2",
+     "A_E_5_3",
+     "A_E_5_4",
+     "b_E_1",
+     "b_E_2",
+     "b_E_3",
+     "b_E_4",
+     "γ",
+     "A_I_2_1",
+     "A_I_3_1",
+     "A_I_3_2",
+     "A_I_4_1",
+     "A_I_4_2",
+     "A_I_4_3"
+    ],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "a": {
+     "run1": {
+      "n": 25,
+      "m": 20,
+      "route": null,
+      "n_in_conditions": 25,
+      "jacobian_rank": 13,
+      "verdict": "UNKNOWN",
+      "reason": "no condition excluded over the box; coloured conditions dependent: Jacobian rank 13 < m = 20 at the printed values (numerical rank), no square regular system; no exact witness among 512 candidate points (bound MAX_WITNESS_POINTS = 512 reached); Newton did not converge in 12 steps (n = 25, n_in_conditions = 25, m = 20)",
+      "cert_sha256": "cdb7b1955a084f72a2c253b06ad5275a88ed90e845af13c1b61d1b8cb871b781"
+     },
+     "rerun": {
+      "n": 21,
+      "m": 20,
+      "route": null,
+      "n_in_conditions": 21,
+      "jacobian_rank": 9,
+      "verdict": "UNKNOWN",
+      "reason": "no condition excluded over the box; coloured conditions dependent: Jacobian rank 9 < m = 20 at the printed values (numerical rank), no square regular system; no exact witness among 512 candidate points (bound MAX_WITNESS_POINTS = 512 reached); the Jacobian of the conditions is rank-deficient at the printed tableau (n = 21, n_in_conditions = 21, m = 20)",
+      "cert_sha256": "11d052b77d46a611b6808fb485e33f5c8b850cbbde8c7fde65678d4330b73c57"
+     },
+     "changed": [
+      "n",
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "input",
+      "n",
+      "n_in_conditions",
+      "n_named",
+      "printed_box",
+      "tie",
+      "variables"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    },
+    "b": {
+     "run1": {
+      "n": 25,
+      "m": null,
+      "route": "b",
+      "verdict": "UNKNOWN",
+      "reason": "25 of 25 literal(s) not identified: A_E_2_1 = 0.10306208811591838 (no admissible candidate), A_E_3_1 = 0.94124866143519894 (no admissible candidate), A_E_3_2 = 1.6626399742527356 (no admissible candidate), A_E_4_1 = 1.3670975201437765 (no admissible candidate), A_E_4_2 = 1.3815852911016873 (no admissible candidate), A_E_4_3 = 1.2673234025619065 (no admissible candidate), A_E_5_1 = 0.81287582068772448 (no admissible candidate), A_E_5_2 = 0.81223739060505738 (no admissible candidate), A_E_5_3 = 0.90644429603699305 (no admissible candidate), A_E_5_4 = 0.094194134045674111 (no admissible candidate), b_E_1 = 0.87795339639076675 (no admissible candidate), b_E_2 = 0.72692641526151547 (no admissible candidate), b_E_3 = 0.7520413715737272 (no admissible candidate), b_E_4 = 0.22898029400415088 (no admissible candidate), γ = 0.32591194130117247 (no admissible candidate), A_I_2_1 = 0.2228498531852541 (no admissible candidate), A_I_3_1 = 0.46801347074080545 (no admissible candidate), A_I_3_2 = 0.86349284225716961 (no admissible candidate), A_I_4_1 = 0.46509906651927421 (no admissible candidate), A_I_4_2 = 0.81063103116959553 (no admissible candidate), A_I_4_3 = 0.61036726756832357 (no admissible candidate), A_I_5_1 = 0.87795339639076675 (no admissible candidate), A_I_5_2 = 0.72692641526151547 (no admissible candidate), A_I_5_3 = 0.7520413715737272 (no admissible candidate), A_I_5_4 = 0.22898029400415088 (no admissible candidate)",
+      "cert_sha256": "5442e6590b44cc0bcf400bb07986e7834aa69ac99332c76cedc77221e27c660a"
+     },
+     "rerun": {
+      "n": 21,
+      "m": null,
+      "route": "b",
+      "verdict": "UNKNOWN",
+      "reason": "21 of 21 literal(s) not identified: A_E_2_1 = 0.10306208811591838 (no admissible candidate), A_E_3_1 = 0.94124866143519894 (no admissible candidate), A_E_3_2 = 1.6626399742527356 (no admissible candidate), A_E_4_1 = 1.3670975201437765 (no admissible candidate), A_E_4_2 = 1.3815852911016873 (no admissible candidate), A_E_4_3 = 1.2673234025619065 (no admissible candidate), A_E_5_1 = 0.81287582068772448 (no admissible candidate), A_E_5_2 = 0.81223739060505738 (no admissible candidate), A_E_5_3 = 0.90644429603699305 (no admissible candidate), A_E_5_4 = 0.094194134045674111 (no admissible candidate), b_E_1 = 0.87795339639076675 (no admissible candidate), b_E_2 = 0.72692641526151547 (no admissible candidate), b_E_3 = 0.7520413715737272 (no admissible candidate), b_E_4 = 0.22898029400415088 (no admissible candidate), γ = 0.32591194130117247 (no admissible candidate), A_I_2_1 = 0.2228498531852541 (no admissible candidate), A_I_3_1 = 0.46801347074080545 (no admissible candidate), A_I_3_2 = 0.86349284225716961 (no admissible candidate), A_I_4_1 = 0.46509906651927421 (no admissible candidate), A_I_4_2 = 0.81063103116959553 (no admissible candidate), A_I_4_3 = 0.61036726756832357 (no admissible candidate)",
+      "cert_sha256": "da39f1327982a648756ca392d27e096bed4cbdbbb76edace2cb46e3ae47e5f4d"
+     },
+     "changed": [
+      "n",
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "n_variables",
+      "tie",
+      "unidentified"
+     ],
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#22",
+   "scheme": "HOMMEM1",
+   "class": "R",
+   "p": 2,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "07942a6eba4ac0f74415da65f98d0df180126fec01380ddae9c677e9d424e0ac"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "07942a6eba4ac0f74415da65f98d0df180126fec01380ddae9c677e9d424e0ac"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "38584fc54b8c6b391f4a7032bf2d3d3dded8cef739a451de5b20cbc3cfdfac0a"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "d0015cad0d6fe943d7dfb28f781472621f6d9852a8ca66144d116d5432975d6d"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#23",
+   "scheme": "IMKG232a",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "8286a237a7624406f7b1605581922f8473aadc2b79c9e4181aa5c522f76bdd86"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "8286a237a7624406f7b1605581922f8473aadc2b79c9e4181aa5c522f76bdd86"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#24",
+   "scheme": "IMKG232b",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "7425b8925bb701f1813ab043525ec70655a289e9535517f38617d47b410e2291"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "7425b8925bb701f1813ab043525ec70655a289e9535517f38617d47b410e2291"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#25",
+   "scheme": "IMKG242a",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "48bb093f9525833935af687b7b973ce9debaba1207c3ec7fb4305335a8fad717"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "48bb093f9525833935af687b7b973ce9debaba1207c3ec7fb4305335a8fad717"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#26",
+   "scheme": "IMKG242b",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "d3f2573b88a2eb5d8296ee042bb1517e8e5c31c7a80eb489ffd10ca3f284dffa"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "d3f2573b88a2eb5d8296ee042bb1517e8e5c31c7a80eb489ffd10ca3f284dffa"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#27",
+   "scheme": "IMKG243a",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "46417a235a698164cff9d71f3c6aa8e175d9d462301bc084495ceb1f1c4a4084"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "46417a235a698164cff9d71f3c6aa8e175d9d462301bc084495ceb1f1c4a4084"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#28",
+   "scheme": "IMKG252a",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "da02d89647ddd7800a87bf8ad1689857365feedea492d264abb07987c685996d"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "da02d89647ddd7800a87bf8ad1689857365feedea492d264abb07987c685996d"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#29",
+   "scheme": "IMKG252b",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "ae67569fa0bfd666a543156b1011b9f7d42e89881c9db7512f1758083c6f7559"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "ae67569fa0bfd666a543156b1011b9f7d42e89881c9db7512f1758083c6f7559"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#30",
+   "scheme": "IMKG253a",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "92e4aae019382295c9f0ecbd4f7f05cf91454959f5bc8b25be3df70cd448e545"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "92e4aae019382295c9f0ecbd4f7f05cf91454959f5bc8b25be3df70cd448e545"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#31",
+   "scheme": "IMKG253b",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "26ba525dc5d4f74e94a9525072fad5879f18a3c6ce4b1fabfa1ffb3cd78eda73"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "26ba525dc5d4f74e94a9525072fad5879f18a3c6ce4b1fabfa1ffb3cd78eda73"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#32",
+   "scheme": "IMKG254a",
+   "class": "R",
+   "p": 2,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "bea9140d4014a90300519b96a2411690eac59a920bddfacd040d6b761ade6a53"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "bea9140d4014a90300519b96a2411690eac59a920bddfacd040d6b761ade6a53"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "5c99d4ee38895e4622513e506873ca9bdfea080ade1cad6cf373f6ebf67ee51c"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "4de072277b164458d4f78909695f410fb616355ec3d3b11a593b8d409e118b52"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#33",
+   "scheme": "IMKG254b",
+   "class": "R",
+   "p": 2,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "5e3c121867d0e0741e3a110dda9a28ed3e5358cb203a205e8d42a566c0c8da05"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "5e3c121867d0e0741e3a110dda9a28ed3e5358cb203a205e8d42a566c0c8da05"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "78c931b07583d0085ecdc147d1db4137167e35dc9a97fa518e070fa6ba1f3c6b"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "4e00d5dd47d771acc7c0f2494dfa8554d0e7cb2d7369f5e6934cfbe3f0a26313"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#34",
+   "scheme": "IMKG254c",
+   "class": "R",
+   "p": 2,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "df3b39aea0ef39c9b58ae53a342fe319d11e2526c66986181cfc258558d1c558"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "df3b39aea0ef39c9b58ae53a342fe319d11e2526c66986181cfc258558d1c558"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "135c0fa341f89868dac8c16f31e0f334c95a259f94731a489a72d4be3314b647"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "70eabbac5d009274452a93e5ee0ee5eaab66a719cb2a779aa1ca29aa193cf839"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#35",
+   "scheme": "IMKG342a",
+   "class": "S",
+   "p": 3,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "0381873fd48ec92b24b69597d12bb6cda4e5a846793c07c4d72e9c980327fa70"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "0381873fd48ec92b24b69597d12bb6cda4e5a846793c07c4d72e9c980327fa70"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#36",
+   "scheme": "IMKG343a",
+   "class": "R",
+   "p": 3,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e3569156ed446352868ee41b45f8db8bb6c96e658f73cf113470e29b501a9e06"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e3569156ed446352868ee41b45f8db8bb6c96e658f73cf113470e29b501a9e06"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "adaafed5c55b6884ed64f2cc5d5016a58b51b6f43bf4a43280ba93e0f779479c"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "85e8960ae218a8001e36057f75fa566dbd352eaa903cc95166ceac3894bfc089"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#37",
+   "scheme": "SSP222",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "1e79d2e58058129e8318cab4491916529822393d4cd675c53dbec18ffd8cd9cf"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "1e79d2e58058129e8318cab4491916529822393d4cd675c53dbec18ffd8cd9cf"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#38",
+   "scheme": "SSP322",
+   "class": "R",
+   "p": 2,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "b853f31faa47c7dcca9ba6604b0793e7dbcc6f2043a4698279e69599fb1d2912"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "b853f31faa47c7dcca9ba6604b0793e7dbcc6f2043a4698279e69599fb1d2912"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e304bea7b86dba7c29d5368190b4f1a76ce44de418a7a03fd618242f9e7cbf30"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "bdb7fc6ab2dc1716412cba3980bcf3e58dff9238bcbb61090e11c067a172e0df"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#39",
+   "scheme": "SSP332",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "7de910ec49fb4cc5135db2b524c05f7f64bcfbb7d26dabe55f590677ce293fc6"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "7de910ec49fb4cc5135db2b524c05f7f64bcfbb7d26dabe55f590677ce293fc6"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#41",
+   "scheme": "SSP433",
+   "class": "D",
+   "p": 3,
+   "runs": [
+    "a",
+    "b"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [
+     "α",
+     "β",
+     "η"
+    ],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "a": {
+     "run1": {
+      "n": 3,
+      "m": 4,
+      "route": null,
+      "n_in_conditions": 3,
+      "jacobian_rank": null,
+      "verdict": "UNKNOWN",
+      "reason": "no condition excluded over the box; no exact witness among 64 candidate points (all candidate points tried); fewer decimal entries (3) than conditions that involve them (4): no square system to certify (n = 3, n_in_conditions = 3, m = 4)",
+      "cert_sha256": "0181e6d364829e46cc43bb9a504bdfea715aef51e45047e331580f44ab6ae25f"
+     },
+     "rerun": {
+      "n": 3,
+      "m": 4,
+      "route": null,
+      "n_in_conditions": 3,
+      "jacobian_rank": null,
+      "verdict": "UNKNOWN",
+      "reason": "no condition excluded over the box; no exact witness among 64 candidate points (all candidate points tried); fewer decimal entries (3) than conditions that involve them (4): no square system to certify (n = 3, n_in_conditions = 3, m = 4)",
+      "cert_sha256": "d84cd3c63ee754cd51321377babf7e10d22a74b51f01d2ae6451fae3217b7301"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    },
+    "b": {
+     "run1": {
+      "n": 3,
+      "m": null,
+      "route": "b",
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "add80c1048e0882bc8f83302424fa3a4dc86b7e1052d0547a37bccef1f27f196"
+     },
+     "rerun": {
+      "n": 3,
+      "m": null,
+      "route": "b",
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "c775b9630bb42245c2e5c2763a64986fbc20d285eabc4e7148d19838dd18e14f"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#47",
+   "scheme": "ARS111",
+   "class": "R",
+   "p": 1,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "5b163c74559a3230c2441a339ae6a87d536b351b4798c527c740899e4705db48"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "5b163c74559a3230c2441a339ae6a87d536b351b4798c527c740899e4705db48"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "4ddd0f16f84cf954cad9eaaf34d8d24e8e99431725eec334f7ba4ffb57ff8986"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "9ee12453f2770d974df0b5831f3ccaaee851b1734e246824092e2c8e2f809bb1"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#48",
+   "scheme": "ARS121",
+   "class": "R",
+   "p": 1,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e3962a29ccb57ab56d7ba453dc59282633519ec77d505e010799e4fa58d389dc"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e3962a29ccb57ab56d7ba453dc59282633519ec77d505e010799e4fa58d389dc"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "575727e5779d515c7e26c3b6580e44f0191f72235a25c0fb37063b7cb3f66c7d"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "4aecdfc93715628e969d0a9be2afe9bff52aa200ac0ed65a63d6c410232f64c7"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#49",
+   "scheme": "ARS122",
+   "class": "R",
+   "p": 2,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "edca09be81d9c255dfe7403750146840d4029bdb97ef1496146920877ef30f59"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "edca09be81d9c255dfe7403750146840d4029bdb97ef1496146920877ef30f59"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "c9a3157ddaaacfce8adaf7dc1c73dfec2e0ad52470eeeeaf6dec8cdf292a15d1"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e7254e4230a059d420a4fa35363a3b8fd608ffc8497a2ea279ef7933bef27516"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#50",
+   "scheme": "ARS233",
+   "class": "S",
+   "p": 3,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "54837f757fbd7257771d9bf81f57ad158a2f9b3111074d0870181fd5f6d80968"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "54837f757fbd7257771d9bf81f57ad158a2f9b3111074d0870181fd5f6d80968"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#51",
+   "scheme": "ARS232",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "c5e6c62ebff9d7627830cf2d4d6431dce9277244ccaf2eb58ea09731aabfe2e3"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "c5e6c62ebff9d7627830cf2d4d6431dce9277244ccaf2eb58ea09731aabfe2e3"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#52",
+   "scheme": "ARS222",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "f52edb49e0954ee4618646d0a57d37593192b17ae9cf977e0f5d8a6ec343101a"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "f52edb49e0954ee4618646d0a57d37593192b17ae9cf977e0f5d8a6ec343101a"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#53",
+   "scheme": "ARS343",
+   "class": "D",
+   "p": 3,
+   "runs": [
+    "a",
+    "b"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [
+     "γ",
+     "a42"
+    ],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "a": {
+     "run1": {
+      "n": 2,
+      "m": 18,
+      "route": null,
+      "n_in_conditions": 2,
+      "jacobian_rank": null,
+      "verdict": "UNKNOWN",
+      "reason": "no condition excluded over the box; no exact witness among 16 candidate points (all candidate points tried); fewer decimal entries (2) than conditions that involve them (18): no square system to certify (n = 2, n_in_conditions = 2, m = 18)",
+      "cert_sha256": "dfae62c4ff9b0c199e74f00c6def7ca6cfeab1fd4e8715e6e6572a28c734b7ea"
+     },
+     "rerun": {
+      "n": 2,
+      "m": 18,
+      "route": null,
+      "n_in_conditions": 2,
+      "jacobian_rank": null,
+      "verdict": "UNKNOWN",
+      "reason": "no condition excluded over the box; no exact witness among 16 candidate points (all candidate points tried); fewer decimal entries (2) than conditions that involve them (18): no square system to certify (n = 2, n_in_conditions = 2, m = 18)",
+      "cert_sha256": "01b685fcce59aa4ed3b4d688422396b1cb417d995fd738b78de7595be590f55a"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    },
+    "b": {
+     "run1": {
+      "n": 2,
+      "m": null,
+      "route": "b",
+      "verdict": "UNKNOWN",
+      "reason": "1 of 2 literal(s) not identified: a42 = 0.5529291480359398 (no admissible candidate)",
+      "cert_sha256": "834186aa1fcdea91ad0ed3697fd5116cd38dd9b4fb3e8e6780d2f0a16f6690d2"
+     },
+     "rerun": {
+      "n": 2,
+      "m": null,
+      "route": "b",
+      "verdict": "UNKNOWN",
+      "reason": "1 of 2 literal(s) not identified: a42 = 0.5529291480359398 (no admissible candidate)",
+      "cert_sha256": "e9edced1d5f81ae06dea0e7c741a3d072447fdf76392ef0613a9b506315fcda9"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#54",
+   "scheme": "ARS443",
+   "class": "R",
+   "p": 3,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "3a2d67bac7eb51b48bd6e159e58abd327b32402ff5c5ea135f01e9ce64fc436f"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "3a2d67bac7eb51b48bd6e159e58abd327b32402ff5c5ea135f01e9ce64fc436f"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "5288a09ebf5625d288973a746fd392fd7bc9ad398b337c62a9306f2a1369e352"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e395ea3fab4843bdd05d0b2de8125e553def5e5ad94473f93f7a256e26952971"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#55",
+   "scheme": "IMKG232a",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "8286a237a7624406f7b1605581922f8473aadc2b79c9e4181aa5c522f76bdd86"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "8286a237a7624406f7b1605581922f8473aadc2b79c9e4181aa5c522f76bdd86"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#56",
+   "scheme": "IMKG232b",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "7425b8925bb701f1813ab043525ec70655a289e9535517f38617d47b410e2291"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "7425b8925bb701f1813ab043525ec70655a289e9535517f38617d47b410e2291"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#57",
+   "scheme": "IMKG242a",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "48bb093f9525833935af687b7b973ce9debaba1207c3ec7fb4305335a8fad717"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "48bb093f9525833935af687b7b973ce9debaba1207c3ec7fb4305335a8fad717"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#58",
+   "scheme": "IMKG242b",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "d3f2573b88a2eb5d8296ee042bb1517e8e5c31c7a80eb489ffd10ca3f284dffa"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "d3f2573b88a2eb5d8296ee042bb1517e8e5c31c7a80eb489ffd10ca3f284dffa"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#59",
+   "scheme": "IMKG243a",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "46417a235a698164cff9d71f3c6aa8e175d9d462301bc084495ceb1f1c4a4084"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "46417a235a698164cff9d71f3c6aa8e175d9d462301bc084495ceb1f1c4a4084"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#60",
+   "scheme": "IMKG252a",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "da02d89647ddd7800a87bf8ad1689857365feedea492d264abb07987c685996d"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "da02d89647ddd7800a87bf8ad1689857365feedea492d264abb07987c685996d"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#61",
+   "scheme": "IMKG252b",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "ae67569fa0bfd666a543156b1011b9f7d42e89881c9db7512f1758083c6f7559"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "ae67569fa0bfd666a543156b1011b9f7d42e89881c9db7512f1758083c6f7559"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#62",
+   "scheme": "IMKG253a",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "92e4aae019382295c9f0ecbd4f7f05cf91454959f5bc8b25be3df70cd448e545"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "92e4aae019382295c9f0ecbd4f7f05cf91454959f5bc8b25be3df70cd448e545"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#63",
+   "scheme": "IMKG253b",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "26ba525dc5d4f74e94a9525072fad5879f18a3c6ce4b1fabfa1ffb3cd78eda73"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "26ba525dc5d4f74e94a9525072fad5879f18a3c6ce4b1fabfa1ffb3cd78eda73"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#64",
+   "scheme": "IMKG254a",
+   "class": "R",
+   "p": 2,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "bea9140d4014a90300519b96a2411690eac59a920bddfacd040d6b761ade6a53"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "bea9140d4014a90300519b96a2411690eac59a920bddfacd040d6b761ade6a53"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "5c99d4ee38895e4622513e506873ca9bdfea080ade1cad6cf373f6ebf67ee51c"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "4de072277b164458d4f78909695f410fb616355ec3d3b11a593b8d409e118b52"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#65",
+   "scheme": "IMKG254b",
+   "class": "R",
+   "p": 2,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "5e3c121867d0e0741e3a110dda9a28ed3e5358cb203a205e8d42a566c0c8da05"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "5e3c121867d0e0741e3a110dda9a28ed3e5358cb203a205e8d42a566c0c8da05"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "78c931b07583d0085ecdc147d1db4137167e35dc9a97fa518e070fa6ba1f3c6b"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "4e00d5dd47d771acc7c0f2494dfa8554d0e7cb2d7369f5e6934cfbe3f0a26313"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#66",
+   "scheme": "IMKG254c",
+   "class": "R",
+   "p": 2,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "df3b39aea0ef39c9b58ae53a342fe319d11e2526c66986181cfc258558d1c558"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "df3b39aea0ef39c9b58ae53a342fe319d11e2526c66986181cfc258558d1c558"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "135c0fa341f89868dac8c16f31e0f334c95a259f94731a489a72d4be3314b647"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "70eabbac5d009274452a93e5ee0ee5eaab66a719cb2a779aa1ca29aa193cf839"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#67",
+   "scheme": "IMKG342a",
+   "class": "S",
+   "p": 3,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "0381873fd48ec92b24b69597d12bb6cda4e5a846793c07c4d72e9c980327fa70"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "0381873fd48ec92b24b69597d12bb6cda4e5a846793c07c4d72e9c980327fa70"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#68",
+   "scheme": "IMKG343a",
+   "class": "R",
+   "p": 3,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e3569156ed446352868ee41b45f8db8bb6c96e658f73cf113470e29b501a9e06"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e3569156ed446352868ee41b45f8db8bb6c96e658f73cf113470e29b501a9e06"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "adaafed5c55b6884ed64f2cc5d5016a58b51b6f43bf4a43280ba93e0f779479c"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "85e8960ae218a8001e36057f75fa566dbd352eaa903cc95166ceac3894bfc089"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#69",
+   "scheme": "DBM453",
+   "class": "D",
+   "p": 3,
+   "runs": [
+    "a",
+    "b"
+   ],
+   "tie": {
+    "unnamed_listed": 24,
+    "classes": {
+     "b_E_1": [
+      [
+       "b_E[1]",
+       "+"
+      ],
+      [
+       "A_I[5][1]",
+       "+"
+      ],
+      [
+       "b_I[1]",
+       "+"
+      ]
+     ],
+     "b_E_2": [
+      [
+       "b_E[2]",
+       "-"
+      ],
+      [
+       "A_I[5][2]",
+       "-"
+      ],
+      [
+       "b_I[2]",
+       "-"
+      ]
+     ],
+     "b_E_3": [
+      [
+       "b_E[3]",
+       "+"
+      ],
+      [
+       "A_I[5][3]",
+       "+"
+      ],
+      [
+       "b_I[3]",
+       "+"
+      ]
+     ],
+     "b_E_4": [
+      [
+       "b_E[4]",
+       "-"
+      ],
+      [
+       "A_I[5][4]",
+       "-"
+      ],
+      [
+       "b_I[4]",
+       "-"
+      ]
+     ]
+    },
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [
+     "A_E_2_1",
+     "A_E_3_1",
+     "A_E_3_2",
+     "A_E_4_1",
+     "A_E_4_2",
+     "A_E_4_3",
+     "A_E_5_1",
+     "A_E_5_2",
+     "A_E_5_3",
+     "A_E_5_4",
+     "b_E_1",
+     "b_E_2",
+     "b_E_3",
+     "b_E_4",
+     "γ",
+     "A_I_2_1",
+     "A_I_3_1",
+     "A_I_3_2",
+     "A_I_4_1",
+     "A_I_4_2",
+     "A_I_4_3"
+    ],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "a": {
+     "run1": {
+      "n": 25,
+      "m": 20,
+      "route": null,
+      "n_in_conditions": 25,
+      "jacobian_rank": 13,
+      "verdict": "UNKNOWN",
+      "reason": "no condition excluded over the box; coloured conditions dependent: Jacobian rank 13 < m = 20 at the printed values (numerical rank), no square regular system; no exact witness among 512 candidate points (bound MAX_WITNESS_POINTS = 512 reached); Newton did not converge in 12 steps (n = 25, n_in_conditions = 25, m = 20)",
+      "cert_sha256": "cdb7b1955a084f72a2c253b06ad5275a88ed90e845af13c1b61d1b8cb871b781"
+     },
+     "rerun": {
+      "n": 21,
+      "m": 20,
+      "route": null,
+      "n_in_conditions": 21,
+      "jacobian_rank": 9,
+      "verdict": "UNKNOWN",
+      "reason": "no condition excluded over the box; coloured conditions dependent: Jacobian rank 9 < m = 20 at the printed values (numerical rank), no square regular system; no exact witness among 512 candidate points (bound MAX_WITNESS_POINTS = 512 reached); the Jacobian of the conditions is rank-deficient at the printed tableau (n = 21, n_in_conditions = 21, m = 20)",
+      "cert_sha256": "11d052b77d46a611b6808fb485e33f5c8b850cbbde8c7fde65678d4330b73c57"
+     },
+     "changed": [
+      "n",
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "input",
+      "n",
+      "n_in_conditions",
+      "n_named",
+      "printed_box",
+      "tie",
+      "variables"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    },
+    "b": {
+     "run1": {
+      "n": 25,
+      "m": null,
+      "route": "b",
+      "verdict": "UNKNOWN",
+      "reason": "25 of 25 literal(s) not identified: A_E_2_1 = 0.10306208811591838 (no admissible candidate), A_E_3_1 = 0.94124866143519894 (no admissible candidate), A_E_3_2 = 1.6626399742527356 (no admissible candidate), A_E_4_1 = 1.3670975201437765 (no admissible candidate), A_E_4_2 = 1.3815852911016873 (no admissible candidate), A_E_4_3 = 1.2673234025619065 (no admissible candidate), A_E_5_1 = 0.81287582068772448 (no admissible candidate), A_E_5_2 = 0.81223739060505738 (no admissible candidate), A_E_5_3 = 0.90644429603699305 (no admissible candidate), A_E_5_4 = 0.094194134045674111 (no admissible candidate), b_E_1 = 0.87795339639076675 (no admissible candidate), b_E_2 = 0.72692641526151547 (no admissible candidate), b_E_3 = 0.7520413715737272 (no admissible candidate), b_E_4 = 0.22898029400415088 (no admissible candidate), γ = 0.32591194130117247 (no admissible candidate), A_I_2_1 = 0.2228498531852541 (no admissible candidate), A_I_3_1 = 0.46801347074080545 (no admissible candidate), A_I_3_2 = 0.86349284225716961 (no admissible candidate), A_I_4_1 = 0.46509906651927421 (no admissible candidate), A_I_4_2 = 0.81063103116959553 (no admissible candidate), A_I_4_3 = 0.61036726756832357 (no admissible candidate), A_I_5_1 = 0.87795339639076675 (no admissible candidate), A_I_5_2 = 0.72692641526151547 (no admissible candidate), A_I_5_3 = 0.7520413715737272 (no admissible candidate), A_I_5_4 = 0.22898029400415088 (no admissible candidate)",
+      "cert_sha256": "5442e6590b44cc0bcf400bb07986e7834aa69ac99332c76cedc77221e27c660a"
+     },
+     "rerun": {
+      "n": 21,
+      "m": null,
+      "route": "b",
+      "verdict": "UNKNOWN",
+      "reason": "21 of 21 literal(s) not identified: A_E_2_1 = 0.10306208811591838 (no admissible candidate), A_E_3_1 = 0.94124866143519894 (no admissible candidate), A_E_3_2 = 1.6626399742527356 (no admissible candidate), A_E_4_1 = 1.3670975201437765 (no admissible candidate), A_E_4_2 = 1.3815852911016873 (no admissible candidate), A_E_4_3 = 1.2673234025619065 (no admissible candidate), A_E_5_1 = 0.81287582068772448 (no admissible candidate), A_E_5_2 = 0.81223739060505738 (no admissible candidate), A_E_5_3 = 0.90644429603699305 (no admissible candidate), A_E_5_4 = 0.094194134045674111 (no admissible candidate), b_E_1 = 0.87795339639076675 (no admissible candidate), b_E_2 = 0.72692641526151547 (no admissible candidate), b_E_3 = 0.7520413715737272 (no admissible candidate), b_E_4 = 0.22898029400415088 (no admissible candidate), γ = 0.32591194130117247 (no admissible candidate), A_I_2_1 = 0.2228498531852541 (no admissible candidate), A_I_3_1 = 0.46801347074080545 (no admissible candidate), A_I_3_2 = 0.86349284225716961 (no admissible candidate), A_I_4_1 = 0.46509906651927421 (no admissible candidate), A_I_4_2 = 0.81063103116959553 (no admissible candidate), A_I_4_3 = 0.61036726756832357 (no admissible candidate)",
+      "cert_sha256": "da39f1327982a648756ca392d27e096bed4cbdbbb76edace2cb46e3ae47e5f4d"
+     },
+     "changed": [
+      "n",
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "n_variables",
+      "tie",
+      "unidentified"
+     ],
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#70",
+   "scheme": "HOMMEM1",
+   "class": "R",
+   "p": 2,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "07942a6eba4ac0f74415da65f98d0df180126fec01380ddae9c677e9d424e0ac"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "07942a6eba4ac0f74415da65f98d0df180126fec01380ddae9c677e9d424e0ac"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "38584fc54b8c6b391f4a7032bf2d3d3dded8cef739a451de5b20cbc3cfdfac0a"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "d0015cad0d6fe943d7dfb28f781472621f6d9852a8ca66144d116d5432975d6d"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#73",
+   "scheme": "ARK2GKC",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "c004217555a901463dbb5e6d91a257a314f9ae214d859dc7ad5fc6e0c0026793"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "c004217555a901463dbb5e6d91a257a314f9ae214d859dc7ad5fc6e0c0026793"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#74",
+   "scheme": "SSP222",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "1e79d2e58058129e8318cab4491916529822393d4cd675c53dbec18ffd8cd9cf"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "1e79d2e58058129e8318cab4491916529822393d4cd675c53dbec18ffd8cd9cf"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#75",
+   "scheme": "SSP322",
+   "class": "R",
+   "p": 2,
+   "runs": [
+    "exact",
+    "a"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "b853f31faa47c7dcca9ba6604b0793e7dbcc6f2043a4698279e69599fb1d2912"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "b853f31faa47c7dcca9ba6604b0793e7dbcc6f2043a4698279e69599fb1d2912"
+     },
+     "changed": []
+    },
+    "a": {
+     "run1": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "e304bea7b86dba7c29d5368190b4f1a76ce44de418a7a03fd618242f9e7cbf30"
+     },
+     "rerun": {
+      "n": 0,
+      "m": 0,
+      "route": "exact",
+      "n_in_conditions": 0,
+      "jacobian_rank": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "bdb7fc6ab2dc1716412cba3980bcf3e58dff9238bcbb61090e11c067a172e0df"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#76",
+   "scheme": "SSP332",
+   "class": "S",
+   "p": 2,
+   "runs": [
+    "exact"
+   ],
+   "readings": {
+    "exact": {
+     "run1": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "7de910ec49fb4cc5135db2b524c05f7f64bcfbb7d26dabe55f590677ce293fc6"
+     },
+     "rerun": {
+      "n": null,
+      "m": null,
+      "route": null,
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "7de910ec49fb4cc5135db2b524c05f7f64bcfbb7d26dabe55f590677ce293fc6"
+     },
+     "changed": []
+    }
+   }
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#77",
+   "scheme": "SSP433",
+   "class": "D",
+   "p": 3,
+   "runs": [
+    "a",
+    "b"
+   ],
+   "tie": {
+    "unnamed_listed": 0,
+    "classes": {},
+    "fold_only": [],
+    "class_texts_identical": true,
+    "variables_a": [
+     "α",
+     "β",
+     "η"
+    ],
+    "variables_agree": true,
+    "a_read_by": "imex_box.LitProblem"
+   },
+   "readings": {
+    "a": {
+     "run1": {
+      "n": 3,
+      "m": 4,
+      "route": null,
+      "n_in_conditions": 3,
+      "jacobian_rank": null,
+      "verdict": "UNKNOWN",
+      "reason": "no condition excluded over the box; no exact witness among 64 candidate points (all candidate points tried); fewer decimal entries (3) than conditions that involve them (4): no square system to certify (n = 3, n_in_conditions = 3, m = 4)",
+      "cert_sha256": "0181e6d364829e46cc43bb9a504bdfea715aef51e45047e331580f44ab6ae25f"
+     },
+     "rerun": {
+      "n": 3,
+      "m": 4,
+      "route": null,
+      "n_in_conditions": 3,
+      "jacobian_rank": null,
+      "verdict": "UNKNOWN",
+      "reason": "no condition excluded over the box; no exact witness among 64 candidate points (all candidate points tried); fewer decimal entries (3) than conditions that involve them (4): no square system to certify (n = 3, n_in_conditions = 3, m = 4)",
+      "cert_sha256": "d84cd3c63ee754cd51321377babf7e10d22a74b51f01d2ae6451fae3217b7301"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "recheck": {
+      "ok": true,
+      "why": ""
+     },
+     "tagged": true
+    },
+    "b": {
+     "run1": {
+      "n": 3,
+      "m": null,
+      "route": "b",
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "add80c1048e0882bc8f83302424fa3a4dc86b7e1052d0547a37bccef1f27f196"
+     },
+     "rerun": {
+      "n": 3,
+      "m": null,
+      "route": "b",
+      "verdict": "VERIFIED",
+      "reason": null,
+      "cert_sha256": "c775b9630bb42245c2e5c2763a64986fbc20d285eabc4e7148d19838dd18e14f"
+     },
+     "changed": [
+      "cert_sha256"
+     ],
+     "cert_fields_changed": [
+      "tie"
+     ],
+     "tagged": true
+    }
+   }
+  },
+  {
+   "key": "mberto79/XCALibre.jl#0",
+   "scheme": "Euler",
+   "class": "X",
+   "p": 1,
+   "runs": [],
+   "note": "class X (no coefficient table): not read in run 1, not read now"
+  }
+ ],
+ "limit": [
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#19",
+   "stated_order": 4,
+   "status": "LIMIT (IMEX order > 3): listed in INPUTS.json 'limit' with no table; not harvested or read in stage 2, absent from run_1.json: nothing to rerun"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#20",
+   "stated_order": 5,
+   "status": "LIMIT (IMEX order > 3): listed in INPUTS.json 'limit' with no table; not harvested or read in stage 2, absent from run_1.json: nothing to rerun"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#71",
+   "stated_order": 4,
+   "status": "LIMIT (IMEX order > 3): listed in INPUTS.json 'limit' with no table; not harvested or read in stage 2, absent from run_1.json: nothing to rerun"
+  },
+  {
+   "key": "CliMA/ClimaTimeSteppers.jl#72",
+   "stated_order": 5,
+   "status": "LIMIT (IMEX order > 3): listed in INPUTS.json 'limit' with no table; not harvested or read in stage 2, absent from run_1.json: nothing to rerun"
+  }
+ ],
+ "summary": {
+  "n_changed": [
+   [
+    "CliMA/ClimaTimeSteppers.jl#21",
+    "DBM453",
+    "a",
+    25,
+    21
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#21",
+    "DBM453",
+    "b",
+    25,
+    21
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#69",
+    "DBM453",
+    "a",
+    25,
+    21
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#69",
+    "DBM453",
+    "b",
+    25,
+    21
+   ]
+  ],
+  "verdict_changed": [],
+  "route_changed": [],
+  "hash_only": [
+   [
+    "CliMA/ClimaTimeSteppers.jl#10",
+    "ARS111",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#11",
+    "ARS121",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#12",
+    "ARS122",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#16",
+    "ARS343",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#16",
+    "ARS343",
+    "b",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#17",
+    "ARS443",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#22",
+    "HOMMEM1",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#32",
+    "IMKG254a",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#33",
+    "IMKG254b",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#34",
+    "IMKG254c",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#36",
+    "IMKG343a",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#38",
+    "SSP322",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#41",
+    "SSP433",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#41",
+    "SSP433",
+    "b",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#47",
+    "ARS111",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#48",
+    "ARS121",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#49",
+    "ARS122",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#53",
+    "ARS343",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#53",
+    "ARS343",
+    "b",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#54",
+    "ARS443",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#64",
+    "IMKG254a",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#65",
+    "IMKG254b",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#66",
+    "IMKG254c",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#68",
+    "IMKG343a",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#70",
+    "HOMMEM1",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#75",
+    "SSP322",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#77",
+    "SSP433",
+    "a",
+    [
+     "tie"
+    ]
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#77",
+    "SSP433",
+    "b",
+    [
+     "tie"
+    ]
+   ]
+  ],
+  "unchanged": [
+   [
+    "CliMA/ClimaTimeSteppers.jl#10",
+    "ARS111",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#11",
+    "ARS121",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#12",
+    "ARS122",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#13",
+    "ARS222",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#14",
+    "ARS232",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#15",
+    "ARS233",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#17",
+    "ARS443",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#18",
+    "ARK2GKC",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#22",
+    "HOMMEM1",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#23",
+    "IMKG232a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#24",
+    "IMKG232b",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#25",
+    "IMKG242a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#26",
+    "IMKG242b",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#27",
+    "IMKG243a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#28",
+    "IMKG252a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#29",
+    "IMKG252b",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#30",
+    "IMKG253a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#31",
+    "IMKG253b",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#32",
+    "IMKG254a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#33",
+    "IMKG254b",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#34",
+    "IMKG254c",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#35",
+    "IMKG342a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#36",
+    "IMKG343a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#37",
+    "SSP222",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#38",
+    "SSP322",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#39",
+    "SSP332",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#47",
+    "ARS111",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#48",
+    "ARS121",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#49",
+    "ARS122",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#50",
+    "ARS233",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#51",
+    "ARS232",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#52",
+    "ARS222",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#54",
+    "ARS443",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#55",
+    "IMKG232a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#56",
+    "IMKG232b",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#57",
+    "IMKG242a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#58",
+    "IMKG242b",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#59",
+    "IMKG243a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#60",
+    "IMKG252a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#61",
+    "IMKG252b",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#62",
+    "IMKG253a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#63",
+    "IMKG253b",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#64",
+    "IMKG254a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#65",
+    "IMKG254b",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#66",
+    "IMKG254c",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#67",
+    "IMKG342a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#68",
+    "IMKG343a",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#70",
+    "HOMMEM1",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#73",
+    "ARK2GKC",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#74",
+    "SSP222",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#75",
+    "SSP322",
+    "exact"
+   ],
+   [
+    "CliMA/ClimaTimeSteppers.jl#76",
+    "SSP332",
+    "exact"
+   ]
+  ],
+  "recheck_failed": [],
+  "expectation_t4": {
+   "text": "only DBM453 (#21, #69) changes n; no verdict changes except possibly DBM453's",
+   "n_changes_only_dbm453": true,
+   "dbm453_n_changed": true,
+   "no_other_verdict_change": true
+  }
+ }
+}
