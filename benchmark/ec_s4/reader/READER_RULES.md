@@ -85,7 +85,10 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
   in the static phase only declared parameter types and literals are known and an unknown type matches anything.
   The unique most specific candidate (componentwise subtype) is taken; otherwise 'external call: f (dispatch: k
   methods match)', and with no candidate 'external call: f'. Reason: this is Julia's rule restricted to what we can
-  know without running Julia; ambiguity is refused, not guessed.
+  know without running Julia; ambiguity is refused, not guessed. *Changed in review:* a parameter typed by a type
+  variable of a `where` clause is typed by the variable's upper bound (`x::T where {T <: Integer}` takes Integers
+  only; no upper bound: anything). The bound was ignored, so `scale(k::T) where {T <: Integer}` lost to
+  `scale(k::Real)` for an Int argument, where Julia picks it (a false VERIFIED on a toy).
 - **D3 syntactically positive.** A value is syntactically positive if (a) it is built from positive atoms, positive
   literals, gamma, sqrt values and registered-helper values (D4) by +, *, / and integer powers, or (b) its normal
   form (after exact cancellation, `ec_poly.cancel`) is a sum with positive coefficients of monomials in positive

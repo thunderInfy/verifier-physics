@@ -530,6 +530,7 @@ def _parse_signature(toks, j, e):
     params, kwparams = _parse_params(toks, k + 1, c - 1)
     k = c
     where = []
+    bounds = {}       # type variable -> bare name of its upper bound (None: no upper bound)
     while k < e:
         t = toks[k]
         if t.kind == "op" and t.text == "::":
@@ -545,16 +546,26 @@ def _parse_signature(toks, j, e):
                 c = _close(toks, k)
                 for s, ee in _split_commas(toks, k + 1, c - 1)[0]:
                     where.append(toks[s].text)
+                    up = s + 1 < ee and toks[s + 1].kind == "op" and toks[s + 1].text == "<:"
+                    bounds[toks[s].text] = _type_name(_text(toks, s + 2, ee)) if up else None
                 k = c
             else:
                 where.append(toks[k].text)
+                bounds[toks[k].text] = None
                 k += 1
                 while toks[k].kind == "op" and toks[k].text in ("<:", ">:"):
+                    if toks[k].text == "<:":
+                        bounds[where[-1]] = _type_name(toks[k + 1].text)
                     k += 2
                     if toks[k].kind == "op" and toks[k].text == "{":
                         k = _close(toks, k)
             continue
         break
+    # D2 (changed in review): a parameter typed by a type variable is typed by its upper bound (`x::T where
+    # {T <: Integer}` takes Integers only); without one it takes anything. The bound was ignored before.
+    for p in params:
+        if p.type in bounds:
+            p.type = bounds[p.type]
     return name, params, kwparams, where, k
 
 
