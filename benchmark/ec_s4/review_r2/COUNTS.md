@@ -1,0 +1,175 @@
+# Round-2 review counts (toys only, blind)
+
+Generator: `benchmark/ec_s4/review_r2/` (seeds, 13 mutation operators, 7 equivalence rewrites, 12 printing styles,
+33 surface variants). Ground truth from the trees (`truth.py`), never from the Julia text. Reader: the tree at the
+start of this branch (main at 22672c9), certificates re-checked (`ec_recheck`). Command:
+
+    uv run python benchmark/ec_s4/review_r2/run.py --out /tmp/w1052-full.jsonl --summary /tmp/w1052-full-summary.json
+
+## Before any fix (counted 2026-12-10, committed before any reader change)
+
+How 'needless UNKNOWN' was judged (by hand, from the reason table below): an UNKNOWN on an EC case is needless when
+no rule of READER_RULES.md requires the refusal. Required here: `abs2` (C11, unknown function), broadcast `.*` (C12),
+`\` (R0.6/D8 list), a nested local function (C12; refused as a definition the index did not read, D7), and sqrt of
+a non-monomial or of a square of a signed or composite quantity (N1). **Needless: 19** = 15 'unparsed: // of
+non-literals' (the parser gives `//` the precedence of `*` and `/`; Julia gives it a higher one, so `x * 1//2` and
+`x / 4//2` are refused) + 4 'unparsed: unexpected )' (a 1-tuple `(x,)` return).
+
+The 19 're-check failed' cases are reader REFUTEDs that are right (the ground truth says not EC) but whose witness
+the independent re-check could not evaluate, so the reader reported UNKNOWN. Cause: at a consistency witness,
+`ln_mean(x, y)` with x and y formally equal but computed by different trace nodes (e.g. `rho` and `(2rho^2 / 2rho)`)
+is evaluated by the reader with its extension value (H3), while the re-check's interval evaluation uses the
+extension only when both arguments are the same node or the same exact point; its fixed-point division gives a
+non-point interval, so ln x - ln y contains 0.
+
+- total cases: 3326 (ground truth: EC 587, error 72, not EC 2661, undecided 6)
+- false VERIFIED: 0
+- false REFUTED: 0
+- REFUTED/VERIFIED without a re-checked certificate (reported as UNKNOWN 're-check failed'): 19
+- crashes: 0
+- UNKNOWN on an EC case: 89; UNKNOWN on a not-EC / Julia-error case: 1030; correct VERIFIED / REFUTED: 2182; undecided: 6
+
+| group | cases | ok | false V | false R | re-check failed | UNKNOWN (EC) | UNKNOWN (not EC) | undecided |
+|---|---|---|---|---|---|---|---|---|
+| equiv | 299 | 293 | 0 | 0 | 0 | 6 | 0 | 0 |
+| mutant | 639 | 508 | 0 | 0 | 0 | 18 | 113 | 0 |
+| mutant2 | 275 | 185 | 0 | 0 | 0 | 1 | 89 | 0 |
+| seed | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
+| surface | 364 | 271 | 0 | 0 | 0 | 64 | 29 | 0 |
+| surface_mutant | 1738 | 914 | 0 | 0 | 19 | 0 | 799 | 6 |
+
+| seed | cases | ok | false V | false R | re-check failed | UNKNOWN (EC) | UNKNOWN (not EC) | undecided |
+|---|---|---|---|---|---|---|---|---|
+| burgers_n | 153 | 82 | 0 | 0 | 0 | 9 | 62 | 0 |
+| burgers_o | 156 | 82 | 0 | 0 | 0 | 7 | 66 | 1 |
+| chandrashekar1d_o | 326 | 221 | 0 | 0 | 0 | 10 | 95 | 0 |
+| chandrashekar2d_n | 384 | 261 | 0 | 0 | 6 | 9 | 108 | 0 |
+| chandrashekar2d_o | 391 | 288 | 0 | 0 | 5 | 9 | 88 | 1 |
+| ranocha1d_o | 315 | 191 | 0 | 0 | 1 | 7 | 114 | 2 |
+| ranocha2d_n | 375 | 227 | 0 | 0 | 4 | 7 | 137 | 0 |
+| ranocha2d_o | 382 | 253 | 0 | 0 | 3 | 9 | 117 | 0 |
+| swe1d_o | 224 | 140 | 0 | 0 | 0 | 8 | 75 | 1 |
+| swe2d_n | 310 | 215 | 0 | 0 | 0 | 7 | 88 | 0 |
+| swe2d_o | 310 | 222 | 0 | 0 | 0 | 7 | 80 | 1 |
+
+Per operator (mutants, two-edit mutants and equivalences; a two-edit mutant counts under both of its operators): ground truth / reader verdict.
+
+| operator | cases | truth / verdict |
+|---|---|---|
+| commute | 43 | EC / UNKNOWN: 1, EC / VERIFIED: 42 |
+| const_change | 81 | not EC / REFUTED: 61, not EC / UNKNOWN: 20 |
+| drop_term | 119 | not EC / REFUTED: 102, not EC / UNKNOWN: 17 |
+| dup_term | 98 | not EC / REFUTED: 77, not EC / UNKNOWN: 21 |
+| gamma_change | 42 | not EC / REFUTED: 22, not EC / UNKNOWN: 20 |
+| half_forms | 33 | EC / UNKNOWN: 3, EC / VERIFIED: 30 |
+| lnmean_inv | 31 | not EC / REFUTED: 24, not EC / UNKNOWN: 7 |
+| mean_arg_swap | 35 | EC / VERIFIED: 35 |
+| mean_replace | 130 | not EC / REFUTED: 85, not EC / UNKNOWN: 45 |
+| muladd_fma | 34 | EC / VERIFIED: 34 |
+| reassociate | 11 | EC / VERIFIED: 11 |
+| sign_flip | 148 | EC / UNKNOWN: 1, EC / VERIFIED: 10, not EC / REFUTED: 124, not EC / UNKNOWN: 13 |
+| split_division | 3 | EC / VERIFIED: 3 |
+| sqrt_of_square | 148 | EC / UNKNOWN: 19, EC / VERIFIED: 18, not EC / REFUTED: 10, not EC / UNKNOWN: 101 |
+| sqrt_sq_positive | 36 | EC / VERIFIED: 36 |
+| style_bare_tuple | 9 | EC / VERIFIED: 9 |
+| style_cons2prim_fn | 9 | EC / VERIFIED: 9 |
+| style_destructure | 11 | EC / VERIFIED: 11 |
+| style_helper_avg | 11 | EC / VERIFIED: 11 |
+| style_if_assign | 3 | EC / VERIFIED: 3 |
+| style_ifelse | 3 | EC / VERIFIED: 3 |
+| style_intdiv | 11 | EC / VERIFIED: 11 |
+| style_let | 11 | EC / VERIFIED: 11 |
+| style_over2 | 11 | EC / VERIFIED: 11 |
+| style_rational | 11 | EC / VERIFIED: 11 |
+| style_ternary | 3 | EC / VERIFIED: 3 |
+| style_tuple | 11 | EC / UNKNOWN: 2, EC / VERIFIED: 9 |
+| swap_lr | 143 | EC / VERIFIED: 1, not EC / REFUTED: 132, not EC / UNKNOWN: 10 |
+| swap_n12 | 20 | not EC / REFUTED: 20 |
+| swap_v12 | 71 | not EC / REFUTED: 65, not EC / UNKNOWN: 6 |
+| vanishing_term | 121 | EC / VERIFIED: 1, not EC / REFUTED: 91, not EC / UNKNOWN: 29 |
+| wrong_component | 37 | not EC / REFUTED: 35, not EC / UNKNOWN: 2 |
+
+Surface variants (on seeds and on not-EC mutants): accepted = read to a VERIFIED / REFUTED or a no-witness UNKNOWN; refused = a refusal reason.
+
+| variant | kind | accepted | refused (reason: count) |
+|---|---|---|---|
+| abcd_pres | preserving | 71 | denominator sign: 4, ln of non-monomial: 2, re-check failed: 3, sqrt of non-monomial: 6 |
+| abcd_trap | trap | 67 | denominator sign: 4, ln of non-monomial: 4, sqrt of non-monomial: 8 |
+| abs2 | preserving | 0 | external call: 87 |
+| bare_tuple_return | preserving | 66 | denominator sign: 5, ln of non-monomial: 1, sqrt of non-monomial: 4 |
+| broadcast_dot | preserving | 0 | unparsed: 102 |
+| dead_return | preserving | 19 | denominator sign: 2, sqrt of non-monomial: 3 |
+| early_return_trap | trap | 22 | denominator sign: 1, ln of non-monomial: 1, sqrt of non-monomial: 2 |
+| float32_literal_trap | trap | 62 | denominator sign: 4, ln of non-monomial: 2, sqrt of non-monomial: 7 |
+| ifelse | preserving | 19 | denominator sign: 2, ln of non-monomial: 1, sqrt of non-monomial: 1 |
+| intdiv_coef | preserving | 50 | denominator sign: 2, ln of non-monomial: 3, sqrt of non-monomial: 7 |
+| intdiv_juxt_trap | trap | 63 | denominator sign: 7, sqrt of non-monomial: 11 |
+| inv | preserving | 54 | denominator sign: 3, ln of non-monomial: 2, sqrt of non-monomial: 10 |
+| juxt_pair | preserving | 79 | denominator sign: 5, sqrt of non-monomial: 10 |
+| juxt_recip_trap | trap | 77 | denominator sign: 3, sqrt of non-monomial: 8 |
+| juxt_sq_over | preserving | 43 | denominator sign: 1, ln of non-monomial: 1, re-check failed: 13, sqrt of non-monomial: 8 |
+| ldiv | preserving | 0 | unparsed: 70 |
+| ldiv_trap | trap | 0 | unparsed: 69 |
+| local_helper_pres | preserving | 0 | external call: 69 |
+| local_helper_trap | trap | 0 | external call: 73 |
+| local_value_call | trap | 0 | unparsed: 72 |
+| negneg_pow | preserving | 50 | denominator sign: 1, ln of non-monomial: 1, sqrt of non-monomial: 14 |
+| negpow_trap | trap | 62 | denominator sign: 4, sqrt of non-monomial: 11 |
+| pow_m1 | preserving | 21 | ln of non-monomial: 3, re-check failed: 3, sqrt of non-monomial: 1 |
+| rat_coef | preserving | 70 | denominator sign: 4, sqrt of non-monomial: 8 |
+| rat_slash | preserving | 0 | unparsed: 69 |
+| shadow_before_def | preserving | 43 | sqrt of non-monomial: 4 |
+| shadow_between_uses_trap | trap | 21 | denominator sign: 1, sqrt of non-monomial: 1 |
+| split_continued | preserving | 62 | denominator sign: 3, ln of non-monomial: 2, sqrt of non-monomial: 8 |
+| split_statement_trap | trap | 72 | denominator sign: 4, sqrt of non-monomial: 8 |
+| ternary | preserving | 20 | sqrt of non-monomial: 2 |
+| ternary_ne | preserving | 18 | sqrt of non-monomial: 1 |
+| ternary_trap | trap | 22 | denominator sign: 1, sqrt of non-monomial: 2 |
+| tuple_return | preserving | 53 | denominator sign: 5, ln of non-monomial: 1, sqrt of non-monomial: 12, unparsed: 19 |
+
+UNKNOWN on EC cases, by last operator and reason:
+
+| operator / variant | reason | cases |
+|---|---|---|
+| abs2 | external call: abs2 | 13 |
+| broadcast_dot | unparsed: operator .* | 20 |
+| commute | unparsed: // of non-literals | 1 |
+| half_forms | unparsed: // of non-literals | 3 |
+| ldiv | unparsed: operator \ | 9 |
+| local_helper_pres | external call: avg (a definition the reader did not index: case.jl) | 9 |
+| rat_slash | unparsed: // of non-literals | 11 |
+| sign_flip | sqrt of non-monomial | 1 |
+| sqrt_of_square | sqrt of non-monomial | 18 |
+| style_tuple | unparsed: flux_case: line 8: unexpected ')' | 2 |
+| tuple_return | unparsed: flux_case: line 8: unexpected ')' | 2 |
+
+Bad outcomes (false verdicts, crashes, re-check failures):
+
+- 01925 recheck_failed: sign_flip + juxt_sq_over on chandrashekar2d_o (add -> sub at ('bbind', 1, 3)[]; juxt_sq_over)
+- 02037 recheck_failed: gamma_change + juxt_sq_over on chandrashekar2d_o (gamma - 1 -> 0.4 at ('bind', 10)[1, 2, 1]; juxt_sq_over)
+- 02065 recheck_failed: wrong_component + abcd_pres on chandrashekar2d_o (swap out[1] components 3 and 4; abcd_pres)
+- 02070 recheck_failed: wrong_component + wrong_component + pow_m1 on chandrashekar2d_o (swap out[1] components 3 and 4; swap out[2] components 2 and 3; pow_m1)
+- 02105 recheck_failed: sqrt_of_square + gamma_change + juxt_sq_over on chandrashekar2d_o (beta_ll -> sqrt(beta_ll^2) at ('bind', 5)[2]; gamma - 1 -> gamma at ('bind', 10)[1, 2, 1]; juxt_sq_o)
+- 02122 recheck_failed: sign_flip + pow_m1 on chandrashekar2d_n (sub -> add at ('bind', 10)[]; pow_m1)
+- 02192 recheck_failed: lnmean_inv + abcd_pres on chandrashekar2d_n (log -> ilog at ('bind', 4)[]; abcd_pres)
+- 02199 recheck_failed: const_change + abcd_pres on chandrashekar2d_n (const 1/2 -> 1/3 at ('bind', 10)[1, 1]; abcd_pres)
+- 02205 recheck_failed: const_change + juxt_sq_over on chandrashekar2d_n (const 1/2 -> 1/3 at ('bind', 8)[1, 1]; juxt_sq_over)
+- 02224 recheck_failed: dup_term + pow_m1 on chandrashekar2d_n (duplicate right term at ('bind', 10)[]; pow_m1)
+- 02227 recheck_failed: dup_term + juxt_sq_over on chandrashekar2d_n (duplicate right term at ('bbind', 'n', 3)[]; juxt_sq_over)
+- 02423 recheck_failed: vanishing_term + juxt_sq_over on ranocha1d_o (add (gamma - 7/5) * rho_ll * v1_rr to out[1][0]; juxt_sq_over)
+- 02490 recheck_failed: sign_flip + juxt_sq_over on ranocha2d_o (negate f4 at ('out', 1, 3)[]; juxt_sq_over)
+- 02522 recheck_failed: swap_v12 + juxt_sq_over on ranocha2d_o (v2_ll -> v1_ll at ('bind', 5)[2, 2, 1]; juxt_sq_over)
+- 02577 recheck_failed: drop_term + juxt_sq_over on ranocha2d_o (drop subtracted term at ('bbind', 1, 3)[1, 2, 2, 2]; juxt_sq_over)
+- 02749 recheck_failed: mean_replace + juxt_sq_over on ranocha2d_n (mean arith -> prod at ('bind', 4)[]; juxt_sq_over)
+- 02764 recheck_failed: lnmean_inv + juxt_sq_over on ranocha2d_n (ilog -> log at ('bind', 1)[2]; juxt_sq_over)
+- 02803 recheck_failed: dup_term + juxt_sq_over on ranocha2d_n (duplicate right term at ('bind', 6)[]; juxt_sq_over)
+- 02889 recheck_failed: dup_term + wrong_component + juxt_sq_over on ranocha2d_n (duplicate right term at ('bind', 7)[]; swap out[n] components 3 and 4; juxt_sq_over)
+
+Undecided (excluded from the counts):
+
+- 01653 burgers_o: ue_rr -> sqrt(ue_rr^2) at ('out', 1, 0)[1, 2, 1]; ue_rr -> sqrt(ue_rr^2) at ('out', 1, 0)[1, 1, 2, 2]; negpow_ (max residual None)
+- 02056 chandrashekar2d_o: f4 -> sqrt(f4^2) at ('out', 1, 3)[]; negpow_trap (max residual None)
+- 02430 ranocha1d_o: f1 -> sqrt(f1^2) at ('bbind', 1, 1)[1, 1]; negpow_trap (max residual None)
+- 02448 ranocha1d_o: gamma - 1 -> 0.4 at ('bbind', 1, 2)[1, 2, 2, 2]; v1_ll -> sqrt(v1_ll^2) at ('bbind', 1, 0)[2, 2]; negpow_trap (max residual None)
+- 02958 swe1d_o: f1 -> sqrt(f1^2) at ('out', 1, 0)[]; drop right term at ('bbind', 1, 1)[]; negpow_trap (max residual None)
+- 03106 swe2d_o: f1 -> sqrt(f1^2) at ('out', 1, 0)[]; negpow_trap (max residual None)
