@@ -345,10 +345,14 @@ CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, inv(ga
     # a bare `let x` declares a new unassigned local in Julia; it was read as the outer x
     ("v_let_bare_binding", "burgers", b(sub(BURGERS, B_RET, "f = let u_L\n        " + B_EXPR
                                              + "\n    end\n    return SVector(f)")), {U}, "unparsed"),
-    # let bindings in order (`b = a` sees the new a); `let a = 1, b = 2` is two bindings (was mis-parsed)
-    ("r_let_sequential", "burgers", b(sub(BURGERS, B_RET, "a = 0.0\n    f = let a = u_L, b = a + u_R - u_L\n"
-                                           "        (a^2 + a * b + b^2) / 6\n    end\n    return SVector(f)")),
+    # `let a = 1, b = 2` is two bindings (it was mis-parsed as a tuple assignment)
+    ("r_let_two_bindings", "burgers", b(sub(BURGERS, B_RET, "a = 0.0\n    f = let a = u_L, b = u_R\n"
+                                             "        (a^2 + a * b + b^2) / 6\n    end\n    return SVector(f)")),
      {V}, None),
+    # a later binding naming an earlier one: new or outer `a`? Not confirmed without Julia: refused
+    ("v_let_binding_uses_earlier", "burgers", b(sub(BURGERS, B_RET, "a = 0.0\n    f = let a = u_L, b = a + u_R - u_L\n"
+                                                    "        (a^2 + a * b + b^2) / 6\n    end\n    return SVector(f)")),
+     {U}, "unparsed: let binding"),
 
     # ---- calling a local value is a Julia error (C13, fixed in review: it called the builtin / function)
     ("v_call_local_named_like_builtin", "burgers", b(sub(BURGERS, B_RET,

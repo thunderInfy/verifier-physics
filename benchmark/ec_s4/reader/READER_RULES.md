@@ -2,7 +2,8 @@
 
 Status: **proposal**. Written with the reader, before it has run on any harvested key, from prereg sections M and N
 (`benchmark/prereg/20261210T024834Z-ec-s4-prereg-m-n.md`), amendment S1-S5 as described in the stage 4 build brief
-(the S entry was not on main when this was written), and Julia semantics. No harvested flux body was read to decide
+(the S entry was not on main when this was written; it is now, and the review checked S-1..S-6 against it), and
+Julia semantics. No harvested flux body was read to decide
 any rule. The team reviews these and registers them as a prereg addendum before the reader runs on a key; until
 then every rule below is a proposal that may change. Each rule names the code that implements it.
 
@@ -188,10 +189,11 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **C3 indexing** by an integer literal or by an Integer-typed parameter (the orientation, known per reading).
   Anything else (ranges, computed indices, several indices) is 'unparsed'.
 - **C4 let** opens a scope for its bindings; an assignment inside it to a name bound outside updates that name
-  (Julia's local-scope rule). *Changed in review:* bindings are read in order, each right-hand side in the scope of
-  the bindings before it (`let a = u, b = a` gives b = u; `let x = x` reads the outer x), and `let a = 1, b = 2` is
-  two bindings (it was mis-parsed as a tuple assignment); a bare `let x` (a new, unassigned local in Julia) is
-  'unparsed' (it was read as the outer x). `(a, b) = t` destructures like `a, b = t` (was a needless refusal).
+  (Julia's local-scope rule). *Changed in review:* `let a = 1, b = 2` is two bindings (it was mis-parsed as a tuple
+  assignment); each right-hand side is read in the enclosing scope (`let x = x` reads the outer x, as the manual
+  says); a right-hand side that names an earlier binding of the same `let` is 'unparsed' (whether it sees the new
+  or the outer binding was not confirmed: no Julia was run); a bare `let x` (a new, unassigned local in Julia, per
+  the manual's example) is 'unparsed' (it was read as the outer x). `(a, b) = t` destructures like `a, b = t` (was a needless refusal).
 - **C5 rebinding** a local (`x = x + 1`, `x += 1`) is not mutation.
 - **C6 orientation branches.** `if`/`elseif`/`else`, the ternary and `ifelse(c, a, b)` are read per orientation when
   every name in the condition is an Integer-typed parameter (and the rest literals); conditions compare integers.
@@ -279,6 +281,22 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
   N3 sentence with [lit:text].
 - **M1** N7's "a rational or symbolic positive": a and l range over the Q-span of G^j, j = -2..2; a is positive
   iff its coefficients are non-negative and not all zero (G > 0).
+
+## Adversarial review (2026-12-10, blind, toys only)
+
+A second worker tried to break the reader on toys only (`tests/test_ec_s4_reader_adversarial.py`); every rule
+marked *changed in review* or *new in review* above came from it. Amendment S is now on main
+(`benchmark/prereg/20261210T043546Z-ec-s4-predictions-s.md`); S-1..S-6 were checked against its S1-S6 text. The
+Julia semantics behind the changes were taken from the Julia manual (literal coefficients, unsigned literals,
+overflow wraparound, inner constructors, `let x = x`, bare `let x`), not from running Julia (none on the VM).
+Open items, not fixed:
+- H1 by design (M5/N4): a same-source `ln_mean` / `inv_ln_mean` is read as the exact log mean whatever its body;
+  a wrongly implemented helper of that name would not be noticed (its branches and literals are recorded).
+- Float32 values dispatch as Float64 (a method for `::Float32` only would be missed or mis-chosen).
+- Operator methods defined in the source (`Base.:*(...) = ...`) are neither read nor detected by D7.
+- `sqrt(gamma)` (odd powers of G + 1) is refused 'sqrt of non-monomial' (needless).
+- The re-check confirms the arithmetic of the recorded reading, not that the reading is Julia's meaning; a reader
+  semantics bug passes it. The adversarial toys are the guard for that.
 
 ## Not implemented / deviations from N (stated plainly)
 

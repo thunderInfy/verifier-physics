@@ -1147,10 +1147,15 @@ class Evaluator:
             binds, body = a
             inner = Env(env)
             for bnd in binds:
-                # Julia: bindings in order, each right-hand side in the scope of the bindings before it (so
-                # `let x = x` reads the outer x); a bare `let x` declares an unassigned local: not read
+                # `let x = x` reads the outer x (manual); a bare `let x` declares an unassigned local: not read.
+                # A right-hand side naming an earlier binding of the same let is not read either: we could not
+                # confirm from the manual whether it sees the new or the outer binding (no Julia was run)
                 if bnd.kind == "assign" and bnd.args[0].kind == "id":
-                    inner.vars[bnd.args[0].args[0]] = self.ev(bnd.args[1], inner)
+                    names = {x.args[0] for x in J.walk_nodes(bnd.args[1]) if x.kind == "id"}
+                    if names & set(inner.vars):
+                        self.sink("unparsed", "let binding that uses an earlier binding", self.loc(env, nd))
+                        raise Stop("let binding")
+                    inner.vars[bnd.args[0].args[0]] = self.ev(bnd.args[1], env)
                 else:
                     self.sink("unparsed", "let binding form", self.loc(env, nd))
                     raise Stop("let binding")
