@@ -1,0 +1,10 @@
+{
+ "path": "src/equations/inviscid_burgers_1d.jl",
+ "system": "burgers",
+ "reading": "PRIMARY",
+ "function": "cons2entropy",
+ "reason": "arithmetic macro: @muladd (file level)",
+ "wall_s": 12.066,
+ "harness_error": null,
+ "label": "post hoc on known keys"
+}

@@ -1,0 +1,10 @@
+{
+ "path": "src/equations/compressible_euler_2d.jl",
+ "system": "euler2d",
+ "reading": "PRIMARY",
+ "function": "cons2entropy",
+ "reason": "arithmetic macro: @muladd (file level)",
+ "wall_s": 17.61,
+ "harness_error": null,
+ "label": "post hoc on known keys"
+}
