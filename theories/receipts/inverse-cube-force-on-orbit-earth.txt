@@ -1,0 +1,7 @@
+## Central force f = K/r^3 (gravity in 4 space dimensions, any K > 0): REFUTED
+- [REFUTED] (orbit, proven) force law f(r) = (K / (r)^(3)) admits no orbit with perihelion in [1.464e+11, 1.478e+11] and aphelion in [1.513e+11, 1.529e+11]: h(r) = r³ f(r) is the same at every r > 0, so the only orbits with a local min and a local max of r are circles, and the two boxes are disjoint
+    assumes: Newton's second law under a central attraction of magnitude f(r) per unit mass, any f(r) and any angular momentum ℓ (a fixed centre, or two bodies in relative coordinates): the radial equation r'' = ℓ²/r³ − f(r), with this f(r) for every r > 0 (the argument uses f wherever the orbit goes, not only in the boxes)
+    assumes: orbit-earth: r(t) has a local min (r_peri) and a local max (r_aph) inside the stated bounds (NASA NSSDCA fact sheet https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html; retrieved 2026-10-31)
+    assumes: orbit-earth: GM_sun is the DE440 value (JPL), and DE440 is fitted with a general-relativistic N-body model: these data are not independent of gravitational theory
+    via: PhysVerify.HConstant.refutes
+    Lean kernel accepted; axioms: Classical.choice, Quot.sound, propext. generic constant-h script (degenerate route)

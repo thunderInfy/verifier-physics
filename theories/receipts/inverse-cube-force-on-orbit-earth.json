@@ -1,0 +1,24 @@
+{
+ "command": "python3 -m physverify theories/inverse-cube-force.json data/orbit-earth.json",
+ "exit_code": 1,
+ "transcript": "inverse-cube-force-on-orbit-earth.txt",
+ "transcript_sha256": "3f4d01cabdc99ddce562261195adb1cfa68d6cc14e36fb1b6e419f516ae05ec6",
+ "streams": "stdout and stderr, one pipe, verbatim",
+ "commit": "91f73b86a6550df5f59e02f5adaa2943bde76836",
+ "trees": {
+  "lean": "586550d1cb0f85068596549cc636aa9c0767e05c",
+  "physverify": "a8790b97cfb014fa6b9bfc954e328700bb8e00e0",
+  "theories/inverse-cube-force.json": "1c24b6498a60105976fa4f3e370c34693f97ee44",
+  "data/orbit-earth.json": "5d95084f012e6e35336187def1662a9100d01d46"
+ },
+ "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "mathlib_rev": "f369f66ea08e49c46a2fffaceb6699e6bef11555",
+ "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+ "python": "3.12.3",
+ "packages": {
+  "mpmath": "1.4.1",
+  "numpy": "2.5.5"
+ },
+ "host": "lean-build",
+ "date": "2026-12-10"
+}

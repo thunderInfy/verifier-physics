@@ -70,3 +70,35 @@ def test_eccentric_obligation_where_h_is_not_constant(name):
     ob = build("orbit_excluded", {"evidence": "orbit-earth"}, _theory(name), EVS)
     assert ob.conclusion == "PhysVerify.EccentricExcluded.refutes" and ob.statement.startswith("∀ env")
     assert "HConstant" not in ob.statement and "for every r > 0" not in ob.assumptions[0]
+
+
+RECEIPT = "inverse-cube-force-on-orbit-earth"
+
+
+def test_inverse_cube_receipt_says_refuted_through_the_degenerate_route(monkeypatch):
+    """theories/receipts/inverse-cube-force-on-orbit-earth (a real run on lean-build, tools/judge_receipt.py): the
+    1/r^3 force on one orbit file, REFUTED with exit code 1, one finding, through HConstant.refutes, Lean-accepted
+    with the standard axioms. Its theory and data files are those here (object ids), and the finding has the tool,
+    claim and assumptions of the obligation the judge builds now (compared without Lean)."""
+    import hashlib
+    from physverify import judge as J
+    from physverify.planner import plan
+    raw = (ROOT / "theories" / "receipts" / f"{RECEIPT}.txt").read_bytes()
+    side = json.loads((ROOT / "theories" / "receipts" / f"{RECEIPT}.json").read_text())
+    assert side["transcript"] == f"{RECEIPT}.txt" and hashlib.sha256(raw).hexdigest() == side["transcript_sha256"]
+    theory, data = "theories/inverse-cube-force.json", "data/orbit-earth.json"
+    assert side["command"] == f"python3 -m physverify {theory} {data}" and side["exit_code"] == 1
+    assert list(side["trees"]) == ["lean", "physverify", theory, data] and side["host"] == "lean-build"
+    for path in (theory, data):
+        blob = (ROOT / path).read_bytes()
+        assert side["trees"][path] == hashlib.sha1(b"blob %d\0" % len(blob) + blob).hexdigest(), path
+    lines = raw.decode().splitlines()
+    assert lines[0] == "## Central force f = K/r^3 (gravity in 4 space dimensions, any K > 0): REFUTED"
+    assert "    via: PhysVerify.HConstant.refutes" in lines
+    assert "    Lean kernel accepted; axioms: Classical.choice, Quot.sound, propext. generic constant-h script " \
+           "(degenerate route)" in lines
+    monkeypatch.setattr(J.lean_backend, "check", lambda s, p: J.lean_backend.LeanResult(False, set(), "no Lean here"))
+    th, ev = _theory("inverse-cube-force"), registry.load([str(ROOT / data)], registry.DEFAULT_ALPHA)
+    (f,) = J.judge(th, ev, plan(th, ev)).findings
+    assert [ln for ln in lines if ln.startswith("- [")] == [f"- [REFUTED] ({f.tool}, proven) {f.claim}"]
+    assert [ln[len("    assumes: "):] for ln in lines if ln.startswith("    assumes: ")] == list(f.assumptions)
