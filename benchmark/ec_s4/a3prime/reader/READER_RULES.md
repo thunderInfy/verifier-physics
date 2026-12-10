@@ -404,3 +404,23 @@ Julia's rule but did not confirm (not used in the counts; see `review_r2/SEMANTI
 - The float64 helper measurement needs a float implementation supplied by the run (H2).
 - N1 lists gamma itself as a log atom; we reach lam(gamma) only through the G + 1 division (P2), which covers ln of
   any monomial times powers of gamma.
+
+## Changed by A3' (DRAFT, not frozen: benchmark/ec_s4/ADDENDUM_READER_3.md)
+
+The rules above are the frozen reader's (tree ad8d00613b9ec0cf799cd4788fedfffb4334794b). This copy of the reader
+implements the A3' draft on top of them; ADDENDUM_READER_3.md B0 lists every rule touched, whether it loosens, and
+the guard. In short:
+
+- **R0.6 / D8 / D6 for math names** (`sqrt log exp abs max min sign inv muladd fma ^`): every same-source method
+  of the name is read (`ec_pm.judge`); accepted only if every number method reduces to the math function on the
+  domain where the reader evaluates it (M1 Base forward, M2 whitelisted LLVM intrinsic, M3 a guard against zero
+  decided on the domain). Accepted: read as the builtin, tag [overload:package-math], `static.package_math`. Not
+  accepted: 'operator overload: f' as before, or R2's reason when the unreduced method differs by number type.
+  Module-local definitions of the R0.8 names that no read body names: `static.overloads_unused`.
+- **H1**: no name trust. Helper bodies are read (M4 promote forward, M5 the log mean: exact off a branch that is
+  x == y or a truncated series below 2^-52); no same-source body: 'external call'. The value is still N4's.
+- **D7 / index**: `function f end` is not a hidden definition (A3'-5a); a top-level `@static if` on a package
+  preference is read under the package default (A3'-2; `preference_settings` in the certificate).
+- **F4**: a struct / abstract-type header ending in `<:` continues on the next line (A3'-5b); `promote` of scalars
+  is read.
+- The R0 order is unchanged.
