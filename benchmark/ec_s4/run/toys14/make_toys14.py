@@ -10,7 +10,7 @@ verdict: the A3' package tripwire, then the frozen reader) with "PRIMARY_code" /
 None for VERIFIED / REFUTED). tests/test_ec_s4_run14.py asserts all of them. The extra fields "expect" and "role"
 are ignored by run14.py and by truth_d.py. "line" is computed: the line of the first `function <name>(` in its file.
 
-The set (7 keys, 7 packages):
+The set (8 keys, 8 packages; H added after the first toy run, see its comment in TOYS):
   A  T14BurgersEC        burgers EC, plain                                -> counted EC; VERIFIED / VERIFIED
   B  T14BurgersCentral   burgers central average, normal direction        -> counted not EC; REFUTED / REFUTED
   C  T14BurgersMislabel  intended EC, code is the central average         -> excluded (check disagrees with intended)
@@ -19,11 +19,14 @@ The set (7 keys, 7 packages):
   F  T14EulerLogOverload E's text plus a package `log(x::Real) = 1.01 * Base.log(x)` (shadows Base.log in the
                          module, so ln_mean is wrong)                           -> counted not EC; the per-package
                          tripwire fires: UNKNOWN 'package-level overload' under both readings
-  G  T14BurgersMuladd    A's flux inside a file-level `@muladd begin ... end` (STYLE.md's stand-in macro)
-                                                                        -> counted EC; PRIMARY UNKNOWN
+  G  T14BurgersMuladd    A's flux in src/flux.jl, a file that is one `@muladd begin ... end` (STYLE.md's stand-in
+                         macro, defined in the module file)             -> counted EC; PRIMARY UNKNOWN
                          'arithmetic macro', S VERIFIED (tag macro:muladd)
+  H  T14BurgersMuladdBlock  A's flux in a @muladd block inside `module ... end` -> counted EC; UNKNOWN 'arithmetic
+                         macro' under both readings (expectation post hoc)
 E and F carry the same flux text: the isolation test checks that F's overload does not touch E's verdict.
-Power bar: counted EC 4 (A, D, E, G), counted not EC 2 (B, F), excluded 1 (C): UNDERPOWERED (fewer than 6 on a side);
+Power bar: counted EC 5 (A, D, E, G, H), counted not EC 2 (B, F), excluded 1 (C): UNDERPOWERED (fewer than 6 on a
+side);
 own_idiom row (D only): UNDERPOWERED.
 """
 from __future__ import annotations
@@ -44,6 +47,17 @@ DOC = '''"""
 Entropy conservative two-point flux.
 """
 '''
+
+
+def muladd_file_pkg(pkg: str, name: str, body: str) -> dict:
+    """The module file defines the @muladd stand-in and includes src/flux.jl, which is one file-level @muladd block
+    (as the 13 known keys' files are)."""
+    main = (f"module {pkg}\n\n{BURGERS_STRUCT}\n# stand-in for MuladdMacro.@muladd, so the file loads with Base "
+            'only\nmacro muladd(ex)\n    return esc(ex)\nend\n\ninclude("flux.jl")\n\nend # module\n')
+    fn = (DOC.format(name=name, dirarg="orientation")
+          + f"@inline function {name}(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n"
+          + "    ul = u_ll[1]\n    ur = u_rr[1]\n" + body + "end\n")
+    return {f"src/{pkg}.jl": main, "src/flux.jl": "@muladd begin\n" + fn + "end # @muladd\n"}
 
 
 def burgers_pkg(pkg: str, name: str, body: str, normal: bool = False, muladd: bool = False) -> str:
@@ -158,11 +172,25 @@ TOYS = [
          expect=dict(truth="not EC", reasons=[], PRIMARY="UNKNOWN", PRIMARY_code="package-level overload",
                      S="UNKNOWN", S_code="package-level overload")),
     dict(pkg="T14BurgersMuladd", name="flux_ec", system="burgers", direction="orientation", intended="EC",
-         own_idiom=False, idioms=["file-level @muladd"], why="A's flux inside a file-level @muladd block.",
-         role="file-level @muladd",
-         files={"src/T14BurgersMuladd.jl": burgers_pkg("T14BurgersMuladd", "flux_ec", EC_BODY, muladd=True)},
+         own_idiom=False, idioms=["file-level @muladd"],
+         why="A's flux in src/flux.jl, the whole file one @muladd block (the module file includes it).",
+         role="file-level @muladd", file="src/flux.jl",
+         files=muladd_file_pkg("T14BurgersMuladd", "flux_ec", EC_BODY),
          expect=dict(truth="EC", reasons=[], PRIMARY="UNKNOWN", PRIMARY_code="arithmetic macro", S="VERIFIED",
                      S_code=None)),
+    # H: G's FIRST version (the @muladd block inside `module ... end` of the module file). Its expected S VERIFIED
+    # was written before the first run and was wrong: the reader reads that wrapper as block level (READER_RULES
+    # R0.1, S-6: under S only a wrapper of the whole file is read), so S refuses too. Kept as its own toy; the
+    # expectation below was written AFTER that run (post hoc), from the reader's rule. G was then rebuilt as a real
+    # file-level wrapper, its expectation unchanged.
+    dict(pkg="T14BurgersMuladdBlock", name="flux_ec", system="burgers", direction="orientation", intended="EC",
+         own_idiom=False, idioms=["@muladd block inside the module"],
+         why="A's flux in a @muladd block inside module ... end.",
+         role="block-level @muladd (expectation post hoc, after the first toy run)",
+         files={"src/T14BurgersMuladdBlock.jl": burgers_pkg("T14BurgersMuladdBlock", "flux_ec", EC_BODY,
+                                                            muladd=True)},
+         expect=dict(truth="EC", reasons=[], PRIMARY="UNKNOWN", PRIMARY_code="arithmetic macro", S="UNKNOWN",
+                     S_code="arithmetic macro")),
 ]
 
 
@@ -170,7 +198,7 @@ def build() -> dict:
     packages, keys = {}, []
     for t in TOYS:
         packages[t["pkg"]] = t["files"]
-        file = f"src/{t['pkg']}.jl"
+        file = t.get("file", f"src/{t['pkg']}.jl")
         lines = t["files"][file].splitlines()
         line = next(i for i, s in enumerate(lines, 1) if f"function {t['name']}(" in s)
         keys.append({"pkg": t["pkg"], "file": file, "line": line, "name": t["name"], "system": t["system"],

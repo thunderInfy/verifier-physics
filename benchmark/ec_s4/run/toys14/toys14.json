@@ -144,18 +144,41 @@
     "reasons": [],
     "truth": "EC"
    },
-   "file": "src/T14BurgersMuladd.jl",
+   "file": "src/flux.jl",
    "idioms": [
     "file-level @muladd"
    ],
    "intended": "EC",
-   "line": 18,
+   "line": 7,
    "name": "flux_ec",
    "own_idiom": false,
    "pkg": "T14BurgersMuladd",
    "role": "file-level @muladd",
    "system": "burgers",
-   "why": "A's flux inside a file-level @muladd block."
+   "why": "A's flux in src/flux.jl, the whole file one @muladd block (the module file includes it)."
+  },
+  {
+   "direction": "orientation",
+   "expect": {
+    "PRIMARY": "UNKNOWN",
+    "PRIMARY_code": "arithmetic macro",
+    "S": "UNKNOWN",
+    "S_code": "arithmetic macro",
+    "reasons": [],
+    "truth": "EC"
+   },
+   "file": "src/T14BurgersMuladdBlock.jl",
+   "idioms": [
+    "@muladd block inside the module"
+   ],
+   "intended": "EC",
+   "line": 18,
+   "name": "flux_ec",
+   "own_idiom": false,
+   "pkg": "T14BurgersMuladdBlock",
+   "role": "block-level @muladd (expectation post hoc, after the first toy run)",
+   "system": "burgers",
+   "why": "A's flux in a @muladd block inside module ... end."
   }
  ],
  "packages": {
@@ -169,7 +192,11 @@
    "src/T14BurgersMislabel.jl": "module T14BurgersMislabel\n\nabstract type AbstractEquations{NDIMS, NVARS} end\n\nstruct InviscidBurgersEquation1D <: AbstractEquations{1, 1} end\n\n\"\"\"\n    flux_ec(u_ll, u_rr, orientation, equations)\n\nEntropy conservative two-point flux.\n\"\"\"\n@inline function flux_ec(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    ul = u_ll[1]\n    ur = u_rr[1]\n    return ((ul^2 + ur^2) / 4,)\nend\n\nend # module\n"
   },
   "T14BurgersMuladd": {
-   "src/T14BurgersMuladd.jl": "module T14BurgersMuladd\n\nabstract type AbstractEquations{NDIMS, NVARS} end\n\nstruct InviscidBurgersEquation1D <: AbstractEquations{1, 1} end\n\n# stand-in for MuladdMacro.@muladd, so the file loads with Base only\nmacro muladd(ex)\n    return esc(ex)\nend\n\n@muladd begin\n\"\"\"\n    flux_ec(u_ll, u_rr, orientation, equations)\n\nEntropy conservative two-point flux.\n\"\"\"\n@inline function flux_ec(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    ul = u_ll[1]\n    ur = u_rr[1]\n    return ((ul^2 + ul * ur + ur^2) / 6,)\nend\nend # @muladd\n\nend # module\n"
+   "src/T14BurgersMuladd.jl": "module T14BurgersMuladd\n\nabstract type AbstractEquations{NDIMS, NVARS} end\n\nstruct InviscidBurgersEquation1D <: AbstractEquations{1, 1} end\n\n# stand-in for MuladdMacro.@muladd, so the file loads with Base only\nmacro muladd(ex)\n    return esc(ex)\nend\n\ninclude(\"flux.jl\")\n\nend # module\n",
+   "src/flux.jl": "@muladd begin\n\"\"\"\n    flux_ec(u_ll, u_rr, orientation, equations)\n\nEntropy conservative two-point flux.\n\"\"\"\n@inline function flux_ec(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    ul = u_ll[1]\n    ur = u_rr[1]\n    return ((ul^2 + ul * ur + ur^2) / 6,)\nend\nend # @muladd\n"
+  },
+  "T14BurgersMuladdBlock": {
+   "src/T14BurgersMuladdBlock.jl": "module T14BurgersMuladdBlock\n\nabstract type AbstractEquations{NDIMS, NVARS} end\n\nstruct InviscidBurgersEquation1D <: AbstractEquations{1, 1} end\n\n# stand-in for MuladdMacro.@muladd, so the file loads with Base only\nmacro muladd(ex)\n    return esc(ex)\nend\n\n@muladd begin\n\"\"\"\n    flux_ec(u_ll, u_rr, orientation, equations)\n\nEntropy conservative two-point flux.\n\"\"\"\n@inline function flux_ec(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    ul = u_ll[1]\n    ur = u_rr[1]\n    return ((ul^2 + ul * ur + ur^2) / 6,)\nend\nend # @muladd\n\nend # module\n"
   },
   "T14BurgersOwnIdiom": {
    "src/T14BurgersOwnIdiom.jl": "module T14BurgersOwnIdiom\n\nabstract type AbstractEquations{NDIMS, NVARS} end\n\nstruct InviscidBurgersEquation1D <: AbstractEquations{1, 1} end\n\n\"\"\"\n    flux_ec(u_ll, u_rr, orientation, equations)\n\nEntropy conservative two-point flux.\n\"\"\"\n@inline function flux_ec(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)\n    ul = u_ll[1]\n    ur = u_rr[1]\n    return (((ul + ur)^2 - ul * ur) / 6,)\nend\n\nend # module\n"
