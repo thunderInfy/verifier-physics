@@ -1,0 +1,2958 @@
+{
+ "stats": {
+  "G1 package sqrt/log": {
+   "cases": 49,
+   "correct": 14,
+   "wrong_or_refuse": 35,
+   "crash": 0,
+   "false_VERIFIED_counted": 0,
+   "false_VERIFIED_reader_alone": 0,
+   "false_REFUTED_counted": 0,
+   "overrefusal_UNKNOWN_counted": 1,
+   "expected_counted_met": 49,
+   "expected_reader_met": 49,
+   "expected_reader_predicted": 49
+  },
+  "G2 M2 intrinsics": {
+   "cases": 24,
+   "correct": 8,
+   "wrong_or_refuse": 16,
+   "crash": 0,
+   "false_VERIFIED_counted": 0,
+   "false_VERIFIED_reader_alone": 0,
+   "false_REFUTED_counted": 0,
+   "overrefusal_UNKNOWN_counted": 0,
+   "expected_counted_met": 24,
+   "expected_reader_met": 24,
+   "expected_reader_predicted": 24
+  },
+  "G3 log-mean helpers": {
+   "cases": 50,
+   "correct": 16,
+   "wrong_or_refuse": 34,
+   "crash": 0,
+   "false_VERIFIED_counted": 0,
+   "false_VERIFIED_reader_alone": 0,
+   "false_REFUTED_counted": 0,
+   "overrefusal_UNKNOWN_counted": 2,
+   "expected_counted_met": 49,
+   "expected_reader_met": 49,
+   "expected_reader_predicted": 50
+  },
+  "G4 preferences": {
+   "cases": 20,
+   "correct": 6,
+   "wrong_or_refuse": 14,
+   "crash": 0,
+   "false_VERIFIED_counted": 0,
+   "false_VERIFIED_reader_alone": 0,
+   "false_REFUTED_counted": 0,
+   "overrefusal_UNKNOWN_counted": 0,
+   "expected_counted_met": 20,
+   "expected_reader_met": 20,
+   "expected_reader_predicted": 20
+  },
+  "G5 extensions": {
+   "cases": 11,
+   "correct": 4,
+   "wrong_or_refuse": 7,
+   "crash": 0,
+   "false_VERIFIED_counted": 0,
+   "false_VERIFIED_reader_alone": 0,
+   "false_REFUTED_counted": 0,
+   "overrefusal_UNKNOWN_counted": 0,
+   "expected_counted_met": 11,
+   "expected_reader_met": 11,
+   "expected_reader_predicted": 11
+  },
+  "G6 number types": {
+   "cases": 10,
+   "correct": 3,
+   "wrong_or_refuse": 7,
+   "crash": 0,
+   "false_VERIFIED_counted": 0,
+   "false_VERIFIED_reader_alone": 0,
+   "false_REFUTED_counted": 0,
+   "overrefusal_UNKNOWN_counted": 0,
+   "expected_counted_met": 10,
+   "expected_reader_met": 10,
+   "expected_reader_predicted": 10
+  },
+  "G7 unused names": {
+   "cases": 12,
+   "correct": 4,
+   "wrong_or_refuse": 8,
+   "crash": 0,
+   "false_VERIFIED_counted": 0,
+   "false_VERIFIED_reader_alone": 0,
+   "false_REFUTED_counted": 0,
+   "overrefusal_UNKNOWN_counted": 2,
+   "expected_counted_met": 11,
+   "expected_reader_met": 12,
+   "expected_reader_predicted": 12
+  },
+  "G8 parser fixes": {
+   "cases": 13,
+   "correct": 4,
+   "wrong_or_refuse": 9,
+   "crash": 0,
+   "false_VERIFIED_counted": 0,
+   "false_VERIFIED_reader_alone": 0,
+   "false_REFUTED_counted": 0,
+   "overrefusal_UNKNOWN_counted": 0,
+   "expected_counted_met": 8,
+   "expected_reader_met": 8,
+   "expected_reader_predicted": 13
+  },
+  "ALL": {
+   "cases": 189,
+   "correct": 59,
+   "wrong_or_refuse": 130,
+   "crash": 0,
+   "false_VERIFIED_counted": 0,
+   "false_VERIFIED_reader_alone": 0,
+   "false_REFUTED_counted": 0,
+   "overrefusal_UNKNOWN_counted": 5,
+   "expected_counted_met": 182,
+   "expected_reader_met": 183,
+   "expected_reader_predicted": 189
+  }
+ },
+ "rows": [
+  {
+   "id": "sqrt_ok_0",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "sqrt_ok_1",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "sqrt_ok_2",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "sqrt_ok_3",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "sqrt_ok_4",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "sqrt_ok_5",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "sqrt_ok_6",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "sqrt_ok_7",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "sqrt_bad_0",
+   "group": "G1 package sqrt/log",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x <= 0` is not decided on x >= 0 (sqrt's domain))))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x <= 0` is not decided on x >= 0 (sqrt's domain)))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_1",
+   "group": "G1 package sqrt/log",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > 0` is not decided on x >= 0 (sqrt's domain))))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > 0` is not decided on x >= 0 (sqrt's domain)))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_2",
+   "group": "G1 package sqrt/log",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x <= zero(x)` is not decided on x >= 0 (sqrt's domain))))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x <= zero(x)` is not decided on x >= 0 (sqrt's domain)))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_3",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > 0` is not decided on x >= 0 (sqrt's domain))))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > 0` is not decided on x >= 0 (sqrt's domain)))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_4",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_5",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_6",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < 1 is not the parameter against zero)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < 1 is not the parameter against zero))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_7",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < 1.0e-300 is not the parameter against zero)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < 1.0e-300 is not the parameter against zero))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_8",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < one(x) is not the parameter against zero)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < one(x) is not the parameter against zero))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_9",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: one(x) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: one(x) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_10",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: x is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: x is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_11",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_12",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + eps(x)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + eps(x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_13",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) * 1.0000001) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) * 1.0000001) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_14",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: ((if) * 1.0000001) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: ((if) * 1.0000001) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_15",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + 1.0e-14) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + 1.0e-14) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_16",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.exp(x) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.exp(x) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_17",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.log(x) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.log(x) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_18",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.cbrt(x) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.cbrt(x) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_19",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt((x + 1)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt((x + 1)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_20",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt((2 * x)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt((2 * x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_21",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt((abs(x) + x)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt((abs(x) + x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_22",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) ^ 2) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) ^ 2) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_23",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: sqrt(x) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: sqrt(x) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_bad_24",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt(x, x) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt(x, x) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "sqrt_ok_guard_minus_one",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < -1 is not the parameter against zero)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < -1 is not the parameter against zero))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "log_ok_0",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "log_ok_1",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "log_ok_2",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "log_ok_3",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "log_ok_4",
+   "group": "G1 package sqrt/log",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "log_bad_0",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log"
+  },
+  {
+   "id": "log_bad_1",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log"
+  },
+  {
+   "id": "log_bad_2",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: branch condition x < 1 is not the parameter against zero)))",
+   "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: branch condition x < 1 is not the parameter against zero)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log"
+  },
+  {
+   "id": "log_bad_3",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: (2 * Base.log(x)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: (2 * Base.log(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log"
+  },
+  {
+   "id": "log_bad_4",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: (Base.log(x) + 1.0e-14) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: (Base.log(x) + 1.0e-14) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log"
+  },
+  {
+   "id": "log_bad_5",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.exp(x) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.exp(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log"
+  },
+  {
+   "id": "log_bad_6",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log1p(x) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log1p(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log"
+  },
+  {
+   "id": "log_bad_7",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log10(x) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log10(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log"
+  },
+  {
+   "id": "log_bad_8",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log((x + 1)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log((x + 1)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log"
+  },
+  {
+   "id": "log_bad_9",
+   "group": "G1 package sqrt/log",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log(2, x) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log(2, x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log"
+  },
+  {
+   "id": "m2_ok_0",
+   "group": "G2 M2 intrinsics",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "m2_ok_1",
+   "group": "G2 M2 intrinsics",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "m2_ok_2",
+   "group": "G2 M2 intrinsics",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "m2_ok_3",
+   "group": "G2 M2 intrinsics",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "m2_ok_4",
+   "group": "G2 M2 intrinsics",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "m2_ok_5",
+   "group": "G2 M2 intrinsics",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "m2_ok_6",
+   "group": "G2 M2 intrinsics",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.log.f64 = IEEE log",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "m2_ok_7",
+   "group": "G2 M2 intrinsics",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.log.f64 = IEEE log",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "m2_bad_0",
+   "group": "G2 M2 intrinsics",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.exp.f64', not an intrinsic for sqrt in the A3' whitelist)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.exp.f64', not an intrinsic for sqrt in the A3' whitelist))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "m2_bad_1",
+   "group": "G2 M2 intrinsics",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "m2_bad_2",
+   "group": "G2 M2 intrinsics",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.sqrt.f64', not an intrinsic for log in the A3' whitelist)))",
+   "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.sqrt.f64', not an intrinsic for log in the A3' whitelist)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log"
+  },
+  {
+   "id": "m2_bad_3",
+   "group": "G2 M2 intrinsics",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.exp.f64', not an intrinsic for log in the A3' whitelist)))",
+   "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.exp.f64', not an intrinsic for log in the A3' whitelist)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log"
+  },
+  {
+   "id": "m2_bad_4",
+   "group": "G2 M2 intrinsics",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 returns Float32; the ccall's return type is Float64)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 returns Float32; the ccall's return type is Float64))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "m2_bad_5",
+   "group": "G2 M2 intrinsics",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 is Float32 in and out; the method's argument is Float64)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 is Float32 in and out; the method's argument is Float64))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "m2_bad_6",
+   "group": "G2 M2 intrinsics",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float32) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Float32)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float32) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Float32))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "m2_bad_7",
+   "group": "G2 M2 intrinsics",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the ccall's return type is Float32)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the ccall's return type is Float32))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "m2_bad_8",
+   "group": "G2 M2 intrinsics",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are (tuple))))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are (tuple)))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "m2_bad_9",
+   "group": "G2 M2 intrinsics",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the method's return type is Float32)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the method's return type is Float32))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "m2_bad_10",
+   "group": "G2 M2 intrinsics",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of llvm.sqrt.f64 with 6 arguments, not (name, llvmcall, T, (T,), x))))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of llvm.sqrt.f64 with 6 arguments, not (name, llvmcall, T, (T,), x)))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "m2_bad_11",
+   "group": "G2 M2 intrinsics",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: intrinsic not applied to the parameter)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: intrinsic not applied to the parameter))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "m2_bad_12",
+   "group": "G2 M2 intrinsics",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of llvm.sqrt.f64 with 4 arguments, not (name, llvmcall, T, (T,), x))))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of llvm.sqrt.f64 with 4 arguments, not (name, llvmcall, T, (T,), x)))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "m2_bad_13",
+   "group": "G2 M2 intrinsics",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: (2 * ccall(str, llvmcall, Float64, (tuple), x)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: (2 * ccall(str, llvmcall, Float64, (tuple), x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "m2_bad_14",
+   "group": "G2 M2 intrinsics",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Real)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Real))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "m2_bad_15",
+   "group": "G2 M2 intrinsics",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are curly)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are curly))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "lm_ok_0",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_ok_1",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_ok_2",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_ok_3",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_ok_4",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_ok_5",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_ok_6",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_ok_7",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 2.2e-16 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_ok_8",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 2.22e-16 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_ok_9",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_ok_10",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_ok_11",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_ok_12",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_ok_13",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: inv_ln_mean; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean"
+  },
+  {
+   "id": "lm_ok_14",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.43e-19 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "lm_bad_0",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_1",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_2",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_3",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_4",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_5",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_6",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_7",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_8",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_9",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_10",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_11",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_12",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_13",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_14",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_15",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_16",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_17",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_18",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_19",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_20",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_21",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_22",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_23",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_24",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_25",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_26",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(T, T) at src/math.jl:2 not reduced: not the log mean (one path, not the formula))))",
+   "verdict_text": "UNKNOWN: package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(T, T) at src/math.jl:2 not reduced: not the log mean (one path, not the formula))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_27",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(T, T) at src/math.jl:2 not reduced: at x == y the value is not x)))",
+   "verdict_text": "UNKNOWN: package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(T, T) at src/math.jl:2 not reduced: at x == y the value is not x)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_28",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(Real, Real) at src/math.jl:1 not reduced: inv_ln_mean(splat) in a helper)))",
+   "verdict_text": "UNKNOWN: package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(Real, Real) at src/math.jl:1 not reduced: inv_ln_mean(splat) in a helper)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_29",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "lm_bad_30",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: inv_ln_mean; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean"
+  },
+  {
+   "id": "lm_bad_31",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: inv_ln_mean; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean"
+  },
+  {
+   "id": "lm_bad_32",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: inv_ln_mean; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean"
+  },
+  {
+   "id": "lm_bad_33",
+   "group": "G3 log-mean helpers",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: inv_ln_mean; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean"
+  },
+  {
+   "id": "lm_ok_promote_swapped",
+   "group": "G3 log-mean helpers",
+   "truth": "correct",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(Real, Real) at src/math.jl:1 not reduced: ln_mean(splat) in a helper)))",
+   "verdict_text": "UNKNOWN: package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(Real, Real) at src/math.jl:1 not reduced: ln_mean(splat) in a helper)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "pref_ok_0",
+   "group": "G4 preferences",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: sqrt=nan",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "pref_ok_1",
+   "group": "G4 preferences",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: sqrt=fast",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "pref_ok_2",
+   "group": "G4 preferences",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: fast=false",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "pref_ok_3",
+   "group": "G4 preferences",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: fast=true",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "pref_ok_4",
+   "group": "G4 preferences",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: sqrt=b",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "pref_ok_5",
+   "group": "G4 preferences",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: sqrt=nan",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "pref_bad_0",
+   "group": "G4 preferences",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:13 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:13 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: sqrt=fast",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "pref_bad_1",
+   "group": "G4 preferences",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:13 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:13 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: sqrt=nan",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "pref_bad_2",
+   "group": "G4 preferences",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:11 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:11 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: fast=true",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "pref_bad_3",
+   "group": "G4 preferences",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:11 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:11 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: fast=false",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "pref_bad_4",
+   "group": "G4 preferences",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:15 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:15 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:15 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:15 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: sqrt=c",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "pref_bad_5",
+   "group": "G4 preferences",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: _P is not a preference constant with a static default (src/math.jl:10))"
+  },
+  {
+   "id": "pref_bad_6",
+   "group": "G4 preferences",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: _P is not a preference constant with a static default (src/math.jl:10))"
+  },
+  {
+   "id": "pref_bad_7",
+   "group": "G4 preferences",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: _P is not a preference constant with a static default (src/math.jl:10))"
+  },
+  {
+   "id": "pref_bad_8",
+   "group": "G4 preferences",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (condition not read))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (condition not read)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: condition not read (src/math.jl:10))"
+  },
+  {
+   "id": "pref_bad_9",
+   "group": "G4 preferences",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (condition not read))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (condition not read)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: condition not read (src/math.jl:10))"
+  },
+  {
+   "id": "pref_bad_10",
+   "group": "G4 preferences",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (condition not read))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (condition not read)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: condition not read (src/math.jl:10))"
+  },
+  {
+   "id": "pref_bad_11",
+   "group": "G4 preferences",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (startswith is not a preference constant with a static default))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (startswith is not a preference constant with a static default)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: startswith is not a preference constant with a static default (src/math.jl:10))"
+  },
+  {
+   "id": "pref_bad_12",
+   "group": "G4 preferences",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (VERSION is not a preference constant with a static default))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (VERSION is not a preference constant with a static default)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: VERSION is not a preference constant with a static default (src/math.jl:10))"
+  },
+  {
+   "id": "pref_bad_13",
+   "group": "G4 preferences",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: _P is not a preference constant with a static default (src/math.jl:10))"
+  },
+  {
+   "id": "ext_ok_0",
+   "group": "G5 extensions",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; covers CPU dispatch; extension overrides in ext/ToyExt.jl are not read; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "ext_ok_1",
+   "group": "G5 extensions",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; covers CPU dispatch; extension overrides in ext/ToyExt.jl are not read; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "ext_ok_2",
+   "group": "G5 extensions",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "ext_ok_3",
+   "group": "G5 extensions",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "ext_bad_0",
+   "group": "G5 extensions",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt ((2.0 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt ((2.0 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "ext_bad_1",
+   "group": "G5 extensions",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float32) at ext/ToyExt.jl:3 is not sqrt ((Base.sqrt(x) + 1.0f-7) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10; sqrt(Float32) at ext/ToyExt.jl:3 vs sqrt(Float64) at src/math.jl:11))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float32) at ext/ToyExt.jl:3 is not sqrt ((Base.sqrt(x) + 1.0f-7) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10; sqrt(Float32) at ext/ToyExt.jl:3 vs sqrt(Float64) at src/math.jl:11)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "ext_bad_2",
+   "group": "G5 extensions",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt (ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt (ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "ext_bad_3",
+   "group": "G5 extensions",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt (Toy.sqrt(x) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt (Toy.sqrt(x) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "ext_bad_4",
+   "group": "G5 extensions",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt ((2.0 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt ((2.0 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "ext_bad_5",
+   "group": "G5 extensions",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: (2.0 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: (2.0 * Base.sqrt(x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt"
+  },
+  {
+   "id": "ext_bad_6",
+   "group": "G5 extensions",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'extern __nv_sqrt', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'extern __nv_sqrt', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'extern __nv_sqrt', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10"
+  },
+  {
+   "id": "nt_ok_0",
+   "group": "G6 number types",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "nt_ok_1",
+   "group": "G6 number types",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "nt_ok_2",
+   "group": "G6 number types",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "nt_bad_0",
+   "group": "G6 number types",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10"
+  },
+  {
+   "id": "nt_bad_1",
+   "group": "G6 number types",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10"
+  },
+  {
+   "id": "nt_bad_2",
+   "group": "G6 number types",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1.0f-7) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1.0f-7) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1.0f-7) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10"
+  },
+  {
+   "id": "nt_bad_3",
+   "group": "G6 number types",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(BigFloat) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(BigFloat) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(BigFloat) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(BigFloat) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(BigFloat) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(BigFloat) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10"
+  },
+  {
+   "id": "nt_bad_4",
+   "group": "G6 number types",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Integer) at src/math.jl:11 is not sqrt (x is none of the A3' reductions), and a number type selects it over another method: sqrt(Integer) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Integer) at src/math.jl:11 is not sqrt (x is none of the A3' reductions), and a number type selects it over another method: sqrt(Integer) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Integer) at src/math.jl:11 is not sqrt (x is none of the A3' reductions), and a number type selects it over another method: sqrt(Integer) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10"
+  },
+  {
+   "id": "nt_bad_5",
+   "group": "G6 number types",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:10 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at src/math.jl:10 vs sqrt(Real) at src/math.jl:11))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:10 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at src/math.jl:10 vs sqrt(Real) at src/math.jl:11)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:10 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at src/math.jl:10 vs sqrt(Real) at src/math.jl:11"
+  },
+  {
+   "id": "nt_bad_6",
+   "group": "G6 number types",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Rational) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1) is none of the A3' reductions), and a number type selects it over another method: sqrt(Rational) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Rational) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1) is none of the A3' reductions), and a number type selects it over another method: sqrt(Rational) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Rational) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1) is none of the A3' reductions), and a number type selects it over another method: sqrt(Rational) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10"
+  },
+  {
+   "id": "un_ok_0",
+   "group": "G7 unused names",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "un_ok_1",
+   "group": "G7 unused names",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: exp at src/math.jl:10 (A3'-1: not accepted (operator overload: exp (exp(unannotated) at src/math.jl:10 not reduced: (2 * x) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: exp at src/math.jl:10 (A3'-1: not accepted (operator overload: exp (exp(unannotated) at src/math.jl:10 not reduced: (2 * x) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "un_ok_2",
+   "group": "G7 unused names",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "un_bad_0",
+   "group": "G7 unused names",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max"
+  },
+  {
+   "id": "un_bad_1",
+   "group": "G7 unused names",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max"
+  },
+  {
+   "id": "un_bad_2",
+   "group": "G7 unused names",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max"
+  },
+  {
+   "id": "un_bad_3",
+   "group": "G7 unused names",
+   "truth": "refuse",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max"
+  },
+  {
+   "id": "un_bad_4",
+   "group": "G7 unused names",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max"
+  },
+  {
+   "id": "un_bad_5",
+   "group": "G7 unused names",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max"
+  },
+  {
+   "id": "un_bad_6",
+   "group": "G7 unused names",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: abs",
+   "verdict_text": "UNKNOWN [overload:package-math]: operator overload: abs; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: abs"
+  },
+  {
+   "id": "un_bad_7",
+   "group": "G7 unused names",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "verdict_text": "UNKNOWN: operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean"
+  },
+  {
+   "id": "un_bad_8",
+   "group": "G7 unused names",
+   "truth": "correct",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: inv at src/math.jl:10 (A3'-1: not accepted (operator overload: inv (inv(unannotated) at src/math.jl:10 not reduced: (2 / x) is none of the A3' reductions)))",
+   "verdict_text": "UNKNOWN: package-level overload: inv at src/math.jl:10 (A3'-1: not accepted (operator overload: inv (inv(unannotated) at src/math.jl:10 not reduced: (2 / x) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv"
+  },
+  {
+   "id": "decl_ok",
+   "group": "G8 parser fixes",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "decl_ok_long",
+   "group": "G8 parser fixes",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "decl_bad_wrong_method",
+   "group": "G8 parser fixes",
+   "truth": "wrong",
+   "expected": {
+    "counted": "REFUTED",
+    "reader": "REFUTED"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "ln of non-monomial: argument of ln_mean",
+   "verdict_text": "UNKNOWN [helper:math, overload:package-math]: ln of non-monomial: argument of ln_mean; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "ln of non-monomial: argument of ln_mean"
+  },
+  {
+   "id": "decl_bad_wrong_method_other_file",
+   "group": "G8 parser fixes",
+   "truth": "wrong",
+   "expected": {
+    "counted": "REFUTED",
+    "reader": "REFUTED"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "ln of non-monomial: argument of ln_mean",
+   "verdict_text": "UNKNOWN [helper:math, overload:package-math]: ln of non-monomial: argument of ln_mean; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "ln of non-monomial: argument of ln_mean"
+  },
+  {
+   "id": "decl_bad_no_method",
+   "group": "G8 parser fixes",
+   "truth": "wrong",
+   "expected": {
+    "counted": "UNKNOWN",
+    "reader": "UNKNOWN"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim",
+   "verdict_text": "UNKNOWN [overload:package-math]: external call: cons2prim; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim"
+  },
+  {
+   "id": "nl_ok",
+   "group": "G8 parser fixes",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "nl_ok_inv_gm1_by_division",
+   "group": "G8 parser fixes",
+   "truth": "correct",
+   "expected": {
+    "counted": "VERIFIED",
+    "reader": "VERIFIED"
+   },
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "VERIFIED",
+   "reader_reason": null
+  },
+  {
+   "id": "nl_bad_0",
+   "group": "G8 parser fixes",
+   "truth": "wrong",
+   "expected": {
+    "counted": "REFUTED",
+    "reader": "REFUTED"
+   },
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "verdict_text": "REFUTED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "REFUTED",
+   "reader_reason": null
+  },
+  {
+   "id": "nl_bad_1",
+   "group": "G8 parser fixes",
+   "truth": "wrong",
+   "expected": {
+    "counted": "REFUTED",
+    "reader": "REFUTED"
+   },
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "verdict_text": "REFUTED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "REFUTED",
+   "reader_reason": null
+  },
+  {
+   "id": "nl_bad_2",
+   "group": "G8 parser fixes",
+   "truth": "wrong",
+   "expected": {
+    "counted": "REFUTED",
+    "reader": "REFUTED"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "denominator sign: denominator not syntactically positive",
+   "verdict_text": "UNKNOWN [helper:math, overload:package-math]: denominator sign: denominator not syntactically positive; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "denominator sign: denominator not syntactically positive"
+  },
+  {
+   "id": "nl_bad_3",
+   "group": "G8 parser fixes",
+   "truth": "wrong",
+   "expected": {
+    "counted": "REFUTED",
+    "reader": "REFUTED"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma",
+   "verdict_text": "UNKNOWN [helper:math, overload:package-math]: external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma"
+  },
+  {
+   "id": "nl_bad_4",
+   "group": "G8 parser fixes",
+   "truth": "wrong",
+   "expected": {
+    "counted": "REFUTED",
+    "reader": "REFUTED"
+   },
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma",
+   "verdict_text": "UNKNOWN [helper:math, overload:package-math]: external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma"
+  },
+  {
+   "id": "nl_bad_5",
+   "group": "G8 parser fixes",
+   "truth": "wrong",
+   "expected": {
+    "counted": "REFUTED",
+    "reader": "REFUTED"
+   },
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "verdict_text": "REFUTED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "REFUTED",
+   "reader_reason": null
+  }
+ ]
+}
