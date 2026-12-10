@@ -232,3 +232,13 @@ that order. Lines 21-25 above are left as they are.
    src/auxiliary/math.jl, the ln_mean/inv_ln_mean forwards, the GPU log overrides) do replace the Base methods, and
    whether they agree with Base on the admissible domain is untested here. A later dated amendment and run test it.
 3. The real miss is our calibration: we predicted the wrong failure mode, and P3 scored below the uniform forecast.
+
+## Lessons (added 2026-12-10, after the report)
+
+P3 scored worse than the uniform forecast (Brier 1.11 vs 0.67). We priced the reader's own surface (macros,
+overloads it might meet in the key's files) and never priced the package around the keys; the A2 tripwire was
+predicted not to fire at P = 0.95 and fired with 15 hits. Next time, scan the package-level surface before
+predicting.
+
+A held-out-set finding for stage 4 is not stated here: its evidence (benchmark/ec_s4/heldout/) is not on main as of
+2026-12-10, so we leave it out until it is.
