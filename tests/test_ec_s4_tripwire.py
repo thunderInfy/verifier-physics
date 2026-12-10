@@ -215,3 +215,116 @@ def test_frozen_hash_comes_from_the_pinned_addendum(tmp_path):
     bad.write_bytes(T.ADDENDUM.read_bytes() + b"\n")
     with pytest.raises(T.ReaderTreeMismatch):
         T.frozen_reader_tree(addendum=bad)
+
+
+# ------------------------------------------------------------------- guard supersession (ADDENDUM_READER_2.md, B0)
+
+TREE_OLD = "1" * 40
+TREE_NEW = "2" * 40
+
+
+def _addendum(root, name, tree, extra=""):
+    p = root / "benchmark" / "ec_s4" / name
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(f"# {name}\n{extra}\nFreeze: reader = git tree of benchmark/ec_s4/reader {tree}.\n")
+    return p
+
+
+def _pin(prereg, stamp, slug, name, path):
+    import hashlib
+    prereg.mkdir(parents=True, exist_ok=True)
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    (prereg / f"{stamp}-{slug}.md").write_text(
+        f"- {stamp[:4]}-{stamp[4:6]}-{stamp[6:8]} PIN: the file `benchmark/ec_s4/{name}`, sha256 {sha}, committed.\n")
+    return sha
+
+
+def _reader(root, text="x = 1\n"):
+    d = root / "benchmark" / "ec_s4" / "reader"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "ec_reader.py").write_text(text)
+    return d
+
+
+def _setup(tmp_path, two=True):
+    root, prereg = tmp_path, tmp_path / "benchmark" / "prereg"
+    old = _addendum(root, "ADDENDUM_READER.md", TREE_OLD)
+    s_old = _pin(prereg, "20261210T084238Z", "ec-s4-addendum-reader", "ADDENDUM_READER.md", old)
+    (prereg / "20261210T093128Z-other-entry.md").write_text("- 2026-12-10 AMENDMENT not a pin\n")
+    new = s_new = None
+    if two:
+        new = _addendum(root, "ADDENDUM_READER_2.md", TREE_NEW, "B0. supersedes the freeze part")
+        s_new = _pin(prereg, "20261210T150000Z", "ec-s4-addendum-reader-2", "ADDENDUM_READER_2.md", new)
+    return root, prereg, old, new, s_old, s_new
+
+
+def test_guard_one_pin(tmp_path):
+    root, prereg, old, _, s_old, _ = _setup(tmp_path, two=False)
+    pin = T.enforced_pin(prereg, root)
+    assert (pin.addendum, pin.sha256, pin.tree) == ("benchmark/ec_s4/ADDENDUM_READER.md", s_old, TREE_OLD)
+    assert pin.entry == "20261210T084238Z-ec-s4-addendum-reader.md"
+
+
+def test_guard_two_pins_enforces_the_latest_and_checks_both(tmp_path):
+    root, prereg, old, new, s_old, s_new = _setup(tmp_path)
+    pins = T.addendum_pins(prereg, root)
+    assert [p.tree for p in pins] == [TREE_OLD, TREE_NEW]
+    pin = T.enforced_pin(prereg, root)
+    assert (pin.addendum, pin.sha256, pin.tree) == ("benchmark/ec_s4/ADDENDUM_READER_2.md", s_new, TREE_NEW)
+
+
+def test_guard_tampered_old_addendum_raises(tmp_path):
+    root, prereg, old, new, *_ = _setup(tmp_path)
+    old.write_text(old.read_text() + "\n")
+    with pytest.raises(T.ReaderTreeMismatch, match="ADDENDUM_READER.md"):
+        T.enforced_pin(prereg, root)
+
+
+def test_guard_tampered_new_addendum_raises(tmp_path):
+    root, prereg, old, new, *_ = _setup(tmp_path)
+    new.write_text(new.read_text().replace(TREE_NEW, "3" * 40))
+    with pytest.raises(T.ReaderTreeMismatch, match="ADDENDUM_READER_2.md"):
+        T.enforced_pin(prereg, root)
+
+
+def test_guard_two_pins_at_the_same_timestamp_raise(tmp_path):
+    root, prereg, old, new, *_ = _setup(tmp_path)
+    third = _addendum(root, "ADDENDUM_READER_3.md", "4" * 40)
+    _pin(prereg, "20261210T150000Z", "zz-other", "ADDENDUM_READER_3.md", third)
+    with pytest.raises(T.ReaderTreeMismatch, match="several addendum pins"):
+        T.enforced_pin(prereg, root)
+
+
+def test_guard_reader_differing_from_the_newest_freeze_raises(tmp_path, capsys):
+    root, prereg, *_ = _setup(tmp_path)
+    reader = _reader(root)
+    tree = T.files_tree_hash(reader)
+    # the reader matches only the OLD freeze: refused
+    root2, prereg2, *_ = _setup(tmp_path / "b")
+    _addendum(root2, "ADDENDUM_READER.md", tree)       # rewrite old with this tree and re-pin it
+    for p in prereg2.glob("*addendum-reader.md"):
+        p.unlink()
+    _pin(prereg2, "20261210T084238Z", "ec-s4-addendum-reader", "ADDENDUM_READER.md",
+         root2 / "benchmark" / "ec_s4" / "ADDENDUM_READER.md")
+    with pytest.raises(T.ReaderTreeMismatch, match="ADDENDUM_READER_2.md"):
+        T.check_reader_tree(reader, root2, use_git=False, prereg_dir=prereg2)
+    # the reader matches the NEW freeze: accepted, and the report names the enforced pin
+    root3, prereg3, *_ = _setup(tmp_path / "c")
+    new3 = _addendum(root3, "ADDENDUM_READER_2.md", tree, "B0. supersedes the freeze part")
+    for p in prereg3.glob("*addendum-reader-2.md"):
+        p.unlink()
+    s_new = _pin(prereg3, "20261210T150000Z", "ec-s4-addendum-reader-2", "ADDENDUM_READER_2.md", new3)
+    capsys.readouterr()
+    assert T.check_reader_tree(reader, root3, use_git=False, prereg_dir=prereg3) == tree
+    out = capsys.readouterr().out
+    assert "20261210T150000Z-ec-s4-addendum-reader-2.md" in out and "benchmark/ec_s4/ADDENDUM_READER_2.md" in out
+    assert s_new in out and tree in out
+
+
+def test_guard_on_head_names_the_enforced_pin(capsys):
+    capsys.readouterr()
+    T.check_reader_tree()
+    out = capsys.readouterr().out
+    pin = T.enforced_pin()
+    assert out.strip() == pin.describe()
+    assert len(T.addendum_pins()) >= 1

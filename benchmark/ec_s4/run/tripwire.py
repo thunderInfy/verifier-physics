@@ -342,21 +342,77 @@ class ReaderTreeMismatch(RuntimeError):
 
 
 _FREEZE = re.compile(r"^Freeze: reader = git tree of benchmark/ec_s4/reader ([0-9a-f]{40})\.?\s*$", re.M)
-_ADDENDUM_ENTRY = re.compile(r"`benchmark/ec_s4/ADDENDUM_READER\.md`, sha256 ([0-9a-f]{64})")
+# a prereg entry pinning a reader addendum: ADDENDUM_READER.md (the first freeze) or ADDENDUM_READER_<n>.md (a refreeze
+# that supersedes the freeze part of the earlier ones: ADDENDUM_READER_2.md, B0)
+_ADDENDUM_ENTRY = re.compile(r"`(benchmark/ec_s4/ADDENDUM_READER(?:_\d+)?\.md)`, sha256 ([0-9a-f]{64})")
+_ENTRY_NAME = re.compile(r"^(\d{8}T\d{6}Z)-([a-z0-9-]+)\.md$")
 
 
-def frozen_reader_tree(addendum: Path = ADDENDUM, prereg_dir: Path = PREREG_DIR) -> str:
-    """The reader tree hash recorded in the committed addendum (A4 'Freeze:' line). The addendum's bytes are first
-    checked against the sha256 its prereg entry records."""
-    data = Path(addendum).read_bytes()
-    pinned = {m.group(1) for p in sorted(Path(prereg_dir).glob("*.md"))
-              for m in _ADDENDUM_ENTRY.finditer(p.read_text(encoding="utf-8"))}
-    if hashlib.sha256(data).hexdigest() not in pinned or len(pinned) != 1:
-        raise ReaderTreeMismatch(f"{addendum} does not match the sha256 in its prereg entry ({sorted(pinned)})")
-    found = _FREEZE.findall(data.decode("utf-8"))
-    if len(found) != 1:
-        raise ReaderTreeMismatch(f"{addendum}: expected one 'Freeze: reader = git tree ...' line, found {len(found)}")
-    return found[0]
+@dataclass(frozen=True)
+class Pin:
+    """One addendum pin: the prereg entry that records it, the addendum (repo-relative), its sha256 and the reader
+    tree of its Freeze line."""
+    entry: str
+    addendum: str
+    sha256: str
+    tree: str
+
+    def describe(self) -> str:
+        return (f"reader tree guard: enforced pin {self.entry} -> {self.addendum} sha256 {self.sha256}; "
+                f"Freeze: reader tree {self.tree}")
+
+
+def addendum_pins(prereg_dir: Path = PREREG_DIR, root: Path = ROOT, overrides: dict | None = None) -> list[Pin]:
+    """Every addendum pin in the prereg entries, oldest first (entry file name: timestamp, then slug). EACH pinned
+    addendum is checked against its sha256 and must have exactly one Freeze line; any failure raises. `overrides`:
+    repo-relative addendum path -> file to read instead (tests)."""
+    overrides = overrides or {}
+    pins = []
+    entries = [p for p in Path(prereg_dir).glob("*.md") if _ENTRY_NAME.match(p.name)]
+    for p in sorted(entries, key=lambda q: _ENTRY_NAME.match(q.name).groups()):
+        for m in _ADDENDUM_ENTRY.finditer(p.read_text(encoding="utf-8")):
+            rel, sha = m.group(1), m.group(2)
+            path = Path(overrides.get(rel, Path(root) / rel))
+            if not path.exists():
+                raise ReaderTreeMismatch(f"{rel} (pinned by {p.name}) does not exist")
+            data = path.read_bytes()
+            if hashlib.sha256(data).hexdigest() != sha:
+                raise ReaderTreeMismatch(f"{path} does not match the sha256 {sha} pinned by {p.name}")
+            found = _FREEZE.findall(data.decode("utf-8"))
+            if len(found) != 1:
+                raise ReaderTreeMismatch(f"{path}: expected one 'Freeze: reader = git tree ...' line, "
+                                         f"found {len(found)}")
+            pins.append(Pin(p.name, rel, sha, found[0]))
+    if not pins:
+        raise ReaderTreeMismatch(f"no reader addendum pin in {prereg_dir}")
+    return pins
+
+
+def enforced_pin(prereg_dir: Path = PREREG_DIR, root: Path = ROOT, overrides: dict | None = None) -> Pin:
+    """The pin whose Freeze line is enforced: the latest-dated one (every pin is checked by addendum_pins). Two
+    different pins in entries with the same timestamp are ambiguous and raise."""
+    pins = addendum_pins(prereg_dir, root, overrides)
+    last = pins[-1]
+    stamp = _ENTRY_NAME.match(last.entry).group(1)
+    same = {(q.addendum, q.sha256) for q in pins if _ENTRY_NAME.match(q.entry).group(1) == stamp}
+    if len(same) > 1:
+        raise ReaderTreeMismatch(f"several addendum pins at the latest timestamp {stamp}: {sorted(same)}")
+    return last
+
+
+def frozen_reader_tree(addendum: Path | None = None, prereg_dir: Path = PREREG_DIR) -> str:
+    """The reader tree hash of the enforced pin's Freeze line. Every pinned addendum's bytes are first checked against
+    the sha256 its prereg entry records. `addendum`: a file read in place of the pinned addendum with the same file
+    name (tests: a tampered copy)."""
+    overrides = {}
+    if addendum is not None:
+        addendum = Path(addendum)
+        rels = {m.group(1) for p in Path(prereg_dir).glob("*.md")
+                for m in _ADDENDUM_ENTRY.finditer(p.read_text(encoding="utf-8"))}
+        overrides = {rel: addendum for rel in rels if Path(rel).name == addendum.name}
+        if not overrides:
+            raise ReaderTreeMismatch(f"{addendum} is not a pinned addendum")
+    return enforced_pin(prereg_dir, overrides=overrides).tree
 
 
 def _skip(name: str) -> bool:
@@ -396,11 +452,18 @@ def git_head_tree(repo_root=ROOT, rel=READER_REL) -> str | None:
     return r.stdout.strip() if r.returncode == 0 else None
 
 
-def check_reader_tree(reader_dir=READER_DIR, repo_root=ROOT, expected: str | None = None, use_git: bool = True) -> str:
+def check_reader_tree(reader_dir=READER_DIR, repo_root=ROOT, expected: str | None = None, use_git: bool = True,
+                      prereg_dir: Path = PREREG_DIR, quiet: bool = False) -> str:
     """Raise ReaderTreeMismatch unless the reader is the frozen tree. Checks the files on disk (what a run imports)
-    and, when git is there, HEAD:benchmark/ec_s4/reader too. `expected` defaults to the hash parsed from the
-    committed addendum. Returns the hash. Call it before any key is read."""
-    want = expected if expected is not None else frozen_reader_tree()
+    and, when git is there, HEAD:benchmark/ec_s4/reader too. `expected` defaults to the Freeze line of the enforced
+    (latest-dated) addendum pin, after every pinned addendum is checked against its sha256; the enforced pin is
+    printed (entry, addendum, sha256, tree) unless `quiet`. Returns the hash. Call it before any key is read."""
+    pin = None
+    if expected is None:
+        pin = enforced_pin(prereg_dir, repo_root)
+        want = pin.tree
+    else:
+        want = expected
     got = {"files": files_tree_hash(reader_dir)}
     if use_git:
         head = git_head_tree(repo_root)
@@ -408,5 +471,12 @@ def check_reader_tree(reader_dir=READER_DIR, repo_root=ROOT, expected: str | Non
             got["git HEAD"] = head
     bad = {k: v for k, v in got.items() if v != want}
     if bad:
-        raise ReaderTreeMismatch(f"reader tree {bad} != frozen {want}: refusing to read any key")
+        raise ReaderTreeMismatch(f"reader tree {bad} != frozen {want}"
+                                 + (f" ({pin.entry} -> {pin.addendum})" if pin else "") + ": refusing to read any key")
+    if pin is not None and not quiet:
+        print(pin.describe())
     return want
+
+
+if __name__ == "__main__":
+    check_reader_tree()
