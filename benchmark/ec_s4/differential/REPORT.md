@@ -96,7 +96,9 @@ inputs and a `Float64` method made to match. Under the registered rule, though, 
 REFUTED here agrees with the round-2 ground truth, which also uses the Float64 method. What the run does show: the
 reader's results hold only for Float64 states. A key whose state is not Float64 (Float32, BigFloat, dual numbers in
 AD) and that has a type-specialised helper would be read wrongly. That is consistent with D2 as written, but it is a
-real limit on what VERIFIED means.
+real limit on what VERIFIED means. The reader addendum already discloses its Float32 side (A5: "Float32 values
+dispatch as Float64 (a Float32-only method would be missed or mis-chosen)"). This run shows the same limit for
+BigFloat inputs and a Float64-only method.
 
 ## Julia errors
 
@@ -148,11 +150,13 @@ The medians are at Float64 rounding. We did not look into the maxima; cancellati
   not a proof, that the two expressions are equal; a reading that differs only on a set these points miss would go
   unnoticed. Toys without a reading (1523: static refusals, opaque nodes) are checked only for whether Julia throws.
   The registered helpers are taken as the exact log mean, so the toy's own series implementation is not tested.
-- For the 13-key run report (addendum A5, "NOT RUN"; the addendum file is not in this tree yet, so the line could
-  not be edited here), we suggest: "A5 run 2026-12-10 on the round-2 toys (A+B+C, 7004): 111 VERIFIED/REFUTED
-  reading mismatches against Julia, from two causes: `inv(Int)` read exactly without `[lit:text]` (14) and
-  Float64-only dispatch tested with BigFloat inputs (97); no other misreading. See
-  benchmark/ec_s4/differential/REPORT.md."
+- For the 13-key run report: `benchmark/ec_s4/ADDENDUM_READER.md` A5 says the Julia differential is "NOT RUN at
+  this freeze" and that the run report must say so if it is still not run. It has now run. The addendum is committed
+  byte-identical and is left unedited. We suggest this line for the run report instead: "Julia differential run
+  2026-12-10 on the round-2 toys (A+B+C, 7004 toys): 111 VERIFIED/REFUTED reading mismatches against Julia
+  BigFloat, from two causes: `inv(Int)` read exactly without `[lit:text]` (14) and Float64-only dispatch evaluated
+  with BigFloat inputs (97; Julia Float64 agrees). No other misreading. Under the registered rule this reopens the
+  freeze. See benchmark/ec_s4/differential/REPORT.md."
 
 ## Runtime
 
