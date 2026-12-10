@@ -161,7 +161,10 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **C3 indexing** by an integer literal or by an Integer-typed parameter (the orientation, known per reading).
   Anything else (ranges, computed indices, several indices) is 'unparsed'.
 - **C4 let** opens a scope for its bindings; an assignment inside it to a name bound outside updates that name
-  (Julia's local-scope rule).
+  (Julia's local-scope rule). *Changed in review:* bindings are read in order, each right-hand side in the scope of
+  the bindings before it (`let a = u, b = a` gives b = u; `let x = x` reads the outer x), and `let a = 1, b = 2` is
+  two bindings (it was mis-parsed as a tuple assignment); a bare `let x` (a new, unassigned local in Julia) is
+  'unparsed' (it was read as the outer x). `(a, b) = t` destructures like `a, b = t` (was a needless refusal).
 - **C5 rebinding** a local (`x = x + 1`, `x += 1`) is not mutation.
 - **C6 orientation branches.** `if`/`elseif`/`else`, the ternary and `ifelse(c, a, b)` are read per orientation when
   every name in the condition is an Integer-typed parameter (and the rest literals); conditions compare integers.
@@ -174,7 +177,10 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **C9 muladd / fma as functions.** `muladd(a, b, c)` and `fma(a, b, c)` are read as a*b + c, tagged [fn:muladd] /
   [fn:fma]. Reason: N3 refuses the *macro*; the function's documented value is a*b + c and only its rounding
   differs, the same status as [lit:text]. (Proposal; the alternative is 'external call'.)
-- **C10** `zero(x)` -> 0, `one(x)` -> 1, `oftype(x, y)` -> y.
+- **C10** `zero(x)` -> 0, `one(x)` -> 1, `oftype(x, y)` -> y. *Changed in review:* `zero` of a vector is the zero
+  vector; `one` of a vector (a Julia error) and any scalar builtin (`sqrt`, `log`, `inv`, `muladd`, `fma`, the
+  helpers) applied to a non-scalar is 'unparsed' (`one(u_ll)` was read as 1: a false VERIFIED on a toy; the others
+  crashed the reader).
 - **C11** `sqrt(x)` and `√x` -> N1 root rule; `log(x)` -> N1 log rule; `log(b, x)`, `log2`, `log10`, `exp2`,
   `cbrt`, trigonometric and any other unknown function -> 'external call'.
 - **C12** broadcast (`.+`, `f.(x)`, `.=`), splat, lambdas, nested functions, try, strings, keyword arguments, the

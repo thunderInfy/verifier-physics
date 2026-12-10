@@ -311,6 +311,19 @@ CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, inv(ga
     ("r_gamma_fixed_by_source", "euler1d", e1(head=E1_FIXED, flux_text=sub(RANOCHA_1D,
      "equations.inv_gamma_minus_one", "2.5")), {U}, "non-identity, no witness"),
 
+    # ---- builtins on the wrong kind of value (fixed in review: one(::SVector) is an error in Julia, was 1)
+    ("v_one_of_vector", "burgers", b(sub(BURGERS, B_RET, "return one(u_ll) * SVector(" + B_EXPR + ")")), {U},
+     "unparsed"),
+    ("r_zero_of_vector", "burgers", b(sub(BURGERS, B_RET, "return zero(u_ll) + SVector(" + B_EXPR + ")")), {V},
+     None),
+    # a bare `let x` declares a new unassigned local in Julia; it was read as the outer x
+    ("v_let_bare_binding", "burgers", b(sub(BURGERS, B_RET, "f = let u_L\n        " + B_EXPR
+                                             + "\n    end\n    return SVector(f)")), {U}, "unparsed"),
+    # let bindings in order (`b = a` sees the new a); `let a = 1, b = 2` is two bindings (was mis-parsed)
+    ("r_let_sequential", "burgers", b(sub(BURGERS, B_RET, "a = 0.0\n    f = let a = u_L, b = a + u_R - u_L\n"
+                                           "        (a^2 + a * b + b^2) / 6\n    end\n    return SVector(f)")),
+     {V}, None),
+
     # ---- false REFUTED hunt: correct fluxes in unusual but legal forms
     ("r_fma_muladd_negative_power", "burgers", b(sub(BURGERS, B_EXPR,
      "fma(u_L, u_L, muladd(u_L, u_R, u_R * u_R)) * 6^-1")), {V}, None),
@@ -337,6 +350,30 @@ def test_parser_literal_coefficient_precedence():
     assert lhs.args[0] == "-" and lhs.args[1].args[0] == "*" and lhs.args[1].args[2].args[0] == "^"
     assert lhs.args[2].args[0] == "*" and lhs.args[2].args[2].args[0] == "^"
     assert rhs.args[0] == "/" and rhs.args[2].args[0] == "*"
+
+
+CRASHERS = {
+    "sqrt_of_vector": sub(BURGERS, B_EXPR, "sqrt(u_ll)"),
+    "log_of_vector": sub(BURGERS, B_EXPR, "log(u_ll)"),
+    "ln_mean_of_vectors": sub(BURGERS, B_EXPR, "ln_mean(u_ll, u_rr)"),
+    "inv_of_vector": sub(BURGERS, B_EXPR, "inv(u_ll)"),
+    "muladd_of_vector": sub(BURGERS, B_EXPR, "muladd(u_ll, u_L, u_rr)"),
+    "update_of_undefined": sub(BURGERS, B_RET, "zz += 1\n    " + B_RET),
+}
+
+
+@pytest.mark.parametrize("cid", sorted(CRASHERS))
+def test_odd_values_give_unknown_not_a_crash(cid):
+    # these raised AttributeError / KeyError out of check_key before the review
+    r = check(b(CRASHERS[cid]), "burgers")
+    assert r["verdict"] == U and r["reason"].startswith(("unparsed", "external call"))
+
+
+def test_parenthesised_destructuring_is_read():
+    src = e1(sub(sub(RANOCHA_1D, "rho_ll, v1_ll, p_ll = cons2prim", "(rho_ll, v1_ll, p_ll) = cons2prim"),
+                 "rho_rr, v1_rr, p_rr = cons2prim", "(rho_rr, v1_rr, p_rr) = cons2prim"))
+    r = check(src, "euler1d")
+    assert r["verdict"] == V and r["recheck"]["ok"]
 
 
 def test_computed_integer_division_is_tagged():

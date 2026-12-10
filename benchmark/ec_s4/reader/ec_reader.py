@@ -384,7 +384,7 @@ class Scanner:
         assigned = set(ptypes)
         for nd in J.walk_nodes(b):
             if nd.kind in ("assign", "opassign"):
-                lhs = nd.args[0] if nd.kind == "assign" else nd.args[1]
+                lhs = _unparen(nd.args[0] if nd.kind == "assign" else nd.args[1])
                 for x in (lhs.args[0] if lhs.kind == "tuple" else [lhs]):
                     if x.kind == "id":
                         assigned.add(x.args[0])
@@ -432,7 +432,7 @@ class Scanner:
             elif k in ("for", "while", "comprehension", "break", "continue"):
                 self.add("loop", k, loc)
             elif k in ("assign", "opassign"):
-                lhs = nd.args[0] if k == "assign" else nd.args[1]
+                lhs = _unparen(nd.args[0] if k == "assign" else nd.args[1])
                 for x in (lhs.args[0] if lhs.kind == "tuple" else [lhs]):
                     if x.kind in ("index", "field"):
                         self.add("mutation", "assignment into " + ("an index" if x.kind == "index" else "a field"),
@@ -670,6 +670,12 @@ class Scanner:
                 out.append(rec)
             desc["source"] = out
         self.st.helpers[name] = desc
+
+
+def _unparen(nd):
+    while nd.kind == "paren":
+        nd = nd.args[0]
+    return nd
 
 
 def _node_text(nd):
@@ -981,7 +987,11 @@ class Evaluator:
             op, lhs, rhs = s.args
             if lhs.kind != "id":
                 raise Stop("unparsed opassign")
-            cur = env.lookup(lhs.args[0])
+            try:
+                cur = env.lookup(lhs.args[0])
+            except KeyError:
+                self.sink("external call", f"global {lhs.args[0]}", self.loc(env, s))
+                raise Stop("free name")
             v = self.arith(op[:-1], cur, self.ev(rhs, env), env, s)
             env.set(lhs.args[0], v)
             return v
@@ -995,7 +1005,7 @@ class Evaluator:
         return self.ev(s, env)
 
     def bind(self, lhs, v, env):
-        if lhs.kind == "typeassert":
+        while lhs.kind in ("typeassert", "paren"):     # `(a, b) = t` destructures like `a, b = t`
             lhs = lhs.args[0]
         if lhs.kind == "id":
             env.set(lhs.args[0], v)
@@ -1090,11 +1100,12 @@ class Evaluator:
             binds, body = a
             inner = Env(env)
             for bnd in binds:
+                # Julia: bindings in order, each right-hand side in the scope of the bindings before it (so
+                # `let x = x` reads the outer x); a bare `let x` declares an unassigned local: not read
                 if bnd.kind == "assign" and bnd.args[0].kind == "id":
-                    inner.vars[bnd.args[0].args[0]] = self.ev(bnd.args[1], env)
-                elif bnd.kind == "id":
-                    inner.vars[bnd.args[0]] = env.lookup(bnd.args[0])
+                    inner.vars[bnd.args[0].args[0]] = self.ev(bnd.args[1], inner)
                 else:
+                    self.sink("unparsed", "let binding form", self.loc(env, nd))
                     raise Stop("let binding")
             return self.block(body, inner)
         if k in ("compare", "and", "or", "bool"):
@@ -1315,24 +1326,37 @@ class Evaluator:
         vals = [self.ev(x, env) for x in args]
         return self.builtin(name, vals, nd, env)
 
+    def num(self, v, name, loc):
+        """A scalar argument of a scalar builtin; anything else (a vector, the equations) is not read."""
+        v = self.scalar(v)
+        if not isinstance(v, Sc):
+            self.sink("unparsed", f"{name} of a non-scalar", loc)
+            raise Stop("non-scalar argument")
+        return v
+
     def builtin(self, name, vals, nd, env):
         loc = self.loc(env, nd)
         A = self.alg
         if name in REGISTERED_HELPERS and len(vals) == 2:
-            x, y = map(self.scalar, vals)
+            x, y = (self.num(v, name, loc) for v in vals)
             return A.helper(name, x, y, loc)
         if name == "sqrt" and len(vals) == 1:
-            return A.sqrt(self.scalar(vals[0]), loc)
+            return A.sqrt(self.num(vals[0], name, loc), loc)
         if name == "log" and len(vals) == 1:
-            return A.ln(self.scalar(vals[0]), loc)
+            return A.ln(self.num(vals[0], name, loc), loc)
         if name == "inv" and len(vals) == 1:
-            return A.div(A.const(1), self.scalar(vals[0]), loc)
+            return A.div(A.const(1), self.num(vals[0], name, loc), loc)
         if name in ("muladd", "fma") and len(vals) == 3:
             self.tags.add(f"fn:{name}")
-            x, y, z = map(self.scalar, vals)
+            x, y, z = (self.num(v, name, loc) for v in vals)
             return A.add(A.mul(x, y), z)
         if name in ("zero", "one") and len(vals) == 1:
-            return A.const(0 if name == "zero" else 1)
+            v = vals[0]
+            if isinstance(v, IntV):
+                return IntV(0 if name == "zero" else 1)
+            if isinstance(v, Vec) and name == "zero" and all(isinstance(x, (Sc, IntV)) for x in v.items):
+                return Vec([A.const(0) for _ in v.items])      # zero(::SVector) is the zero vector
+            return A.const(0 if name == "zero" else 1) if isinstance(v, Sc) else self.num(v, name, loc)
         if name == "oftype" and len(vals) == 2:
             return vals[1]
         types = [self.value_type(v) for v in vals]

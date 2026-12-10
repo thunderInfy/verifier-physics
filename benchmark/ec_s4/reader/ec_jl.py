@@ -1121,7 +1121,12 @@ class Parser:
             if w == "let":
                 binds = []
                 while not (self.at("nl") or self.at_op(";")):
-                    e = self.assignment()
+                    # one binding `x = expr` (not a tuple: `let a = 1, b = 2` is two bindings)
+                    e = self.expr()
+                    if self.at_op("="):
+                        q = self.next()
+                        self.skip_newlines_only()
+                        e = N("assign", e, self.expr(), line=q.line)
                     binds.append(e)
                     if self.at_op(","):
                         self.next()
