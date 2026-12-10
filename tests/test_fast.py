@@ -69,10 +69,15 @@ def test_interval_planner_finds_no_certificate_for_true_kepler():
     assert len(evs) == 8 and algebra.propose(th, evs) == []
 
 
-def test_interval_planner_refutes_wrong_constant_on_every_planet():
+def test_interval_planner_proposes_a_refutation_for_every_planet():
+    """Counts proposals only; the refutation itself is checked in Lean
+    (tests/test_lean.py::test_false_theories_refuted)."""
     th = load_theory(T / "kepler-wrong-factor.json")
     evs = [load_evidence(p) for p in sorted(D.glob("kepler-*.json"))]
-    assert len(algebra.propose(th, evs)) == 8
+    cands = algebra.propose(th, evs)
+    assert len(cands) == 8
+    assert {c.args["evidence"] for c in cands} == {e.id for e in evs}
+    assert all(c.tool == algebra.NAME and c.kind == "law_vs_evidence" and isinstance(c.proof, str) for c in cands)
 
 
 def _enclosure_cert():
