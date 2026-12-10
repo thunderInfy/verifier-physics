@@ -191,7 +191,7 @@ def test_unparseable_signature_fires(src):
 
 def test_tree_hash_guard_passes_on_head():
     want = T.frozen_reader_tree()
-    assert want == "83639005c15e05296c467884bbd8a5440b54b981"
+    assert want == "ad8d00613b9ec0cf799cd4788fedfffb4334794b"      # ADDENDUM_READER_2.md B2 (supersedes 8363900...)
     assert T.check_reader_tree() == want
     head = T.git_head_tree()
     if head is not None:

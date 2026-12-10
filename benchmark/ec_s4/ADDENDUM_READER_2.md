@@ -31,6 +31,10 @@ exact real result is not exact in Float64 is either
 - (refuse) UNKNOWN 'float constant: <operation>' (new evaluation reason, rank R0.18), when the exact value is not a
   rational the reader can record (sqrt, log, the helpers) or Julia's value is more than one rounding.
 
+An operand that is itself an inexact literal (`0.1`, `1/3`) is already recorded and tagged; an operation on it of
+the record kind is recorded too, and D6's literal rounding is then only approximate for that constant (the tag is
+what the reading promises, as for any `[lit:text]` reading).
+
 Never silently exact. When the exact result is exact in Float64 (e.g. `inv(2)`, `2^-3`, `sqrt(4)`, `log(1)`), Julia
 computes it without error and the reading is unchanged. "Literal-only" may over-fire on a value built from `zero(x)`
 or `one(x)` (constant nodes too); that only adds a tag or an UNKNOWN. If any Float32 literal is read in the same
@@ -57,7 +61,7 @@ The table (Julia column: checked by running the office's Julia 1.10.14, Base onl
 | 13 | `c^k`, c a literal-only non-Int scalar, k an integer literal | `literal_pow` (k = 2, 3: repeated products; k = -1: `inv`; otherwise `^(Float64, Int)`) | exact, not tagged | exact in binary: unchanged; k = -1: as row 12; else refuse (over-fires on `(a//b)^k`, exact in Julia: only an UNKNOWN) |
 | 14 | `muladd(a, b, c)`, `fma(a, b, c)` of three literal-only values | Int if all Int (exact); else Float64, one or two roundings | exact, tagged [fn:...] | exact in binary: unchanged; else refuse |
 | 15 | `ln_mean(a, b)`, `inv_ln_mean(a, b)` of two literal-only values | the helper evaluated in Float64 (a log of an Int is a Float64) | the N4 rule (exact log mean), [helper:math] | refuse |
-| 16 | an Int value k with \|k\| > 2^53 in arithmetic with a non-Int scalar | promoted to Float64 in a Float64 state (rounds k), exact for BigFloat | exact, not tagged | record k (kind 'int to Float64') and tag |
+| 16 | an Int value k with \|k\| > 2^53 in arithmetic with a non-Int scalar | promoted to Float64 in a Float64 state (rounds k), exact for BigFloat | exact, not tagged | when k is not exact in Float64: record `k -> Float64` (kind 'int to Float64') and tag |
 | 17 | any row 2-16 operation when a Float32 literal is read in the same evaluation | Float32 arithmetic rounds to 24 bits | as the rows | inexact at 24 bits: refuse 'float constant: Float32 constant arithmetic' |
 | 18 | `zero(c)`, `one(c)`, `oftype(x, c)` | exact (`oftype` converts c, already a literal value of rows 1-16) | exact | unchanged |
 | 19 | `a//b`, a and b Int literals | exact Rational | exact (L4) | unchanged |
@@ -73,7 +77,9 @@ A static, syntactic trigger, independent of which number types the toys or keys 
 reader resolves by D2 (at any depth: the key's callees, their callees, constructor methods resolved by D2, and a
 same-source method of a builtin's name, D6) has two or more methods of the same positional arity whose signatures
 differ on a numeric argument, the key is UNKNOWN 'type-specialised dispatch' (new static reason, rank R0.17), and
-the detail lists the methods (name, argument types, file:line). The same rule applies to the key itself: if the
+the detail lists the methods (name, argument types, file:line). When D2 itself finds the call ambiguous (it already
+refuses it as 'external call: f (dispatch: k methods match)', a lower rank), R2 is listed in the certificate's
+reasons too. The same rule applies to the key itself: if the
 key's own name has such methods, it fires.
 
 "Differ on a numeric argument": at some argument position the two (bare) declared types differ and each is either
@@ -115,4 +121,4 @@ selected by number type are not one formula to verify.
 The rerun is NOT blind on the toys. Its pass shows the two fixes work, not that the reader is right in general. The mutation rerun and the 13 unread keys are what's still blind.
 
 ## B2. Freeze
-Freeze: reader = git tree of benchmark/ec_s4/reader (set after the reader commit).
+Freeze: reader = git tree of benchmark/ec_s4/reader ad8d00613b9ec0cf799cd4788fedfffb4334794b.
