@@ -21,11 +21,18 @@ proof fails, times out, or Lean is not installed, the result is `UNKNOWN` and th
 | Law against measured bounds | proven | `Bnd.*` interval lemmas |
 | Well-posedness of the equations of motion | proven theorem, checked on each box | `wellPosed_exists`, `wellPosed_unique` (Picard-Lindelöf) |
 | Trajectory against an observed position | validated numerics | Taylor enclosures replayed by the judge; uses well-posedness |
-| Orbit existence | proven | `EccentricExcluded.refutes`: if r³f(r) is smaller at aphelion than at perihelion, no orbit has both |
+| Orbit existence | proven | `EccentricExcluded.refutes`: if r³f(r) is smaller at aphelion than at perihelion, no orbit has both; `HConstant.refutes`: if r³f(r) is the same at every r > 0, no orbit has both in disjoint boxes |
 
 A trajectory check that was tried and decided nothing is reported as `UNKNOWN` with the reason: the enclosure
 overlaps the observation, or the interval search did not close for 200 or 800 steps. The orbit check is
-deliberately weak: a 1/r³ force, the borderline case, is not rejected.
+deliberately weak. It has two routes. `EccentricExcluded` needs h(r) = r³f(r) strictly smaller at every admissible
+aphelion than at every admissible perihelion. The constant-h route (since 2026-12-10, `HConstant.refutes`) covers the
+borderline case the strict inequality cannot: if h is the same at every r > 0, turning points force ℓ² = h, so
+r'' = 0, r' is constant and 0 at the perihelion, and r is constant; a 1/r³ force (h = K) is refuted that way on every
+orbit file. Its hypothesis is about every r > 0, because the orbit may leave the boxes, and it is an extra assumption
+the finding lists: the radial equation holds with this f at every radius. What is still not rejected: a force law
+whose h is constant only on part of (0, ∞), or whose h is not monotone between the boxes without being smaller at
+every aphelion (the energy condition below is the one extra check we found for that case; no theory here needs it).
 
 Two steps are assumptions, not Lean proofs: the radial equation of motion for a central force, and the
 translation from a theory file to the Lean expression. Both are listed on every result that depends on them.

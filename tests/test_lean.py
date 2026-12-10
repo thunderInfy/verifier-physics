@@ -28,19 +28,17 @@ def test_true_theories_not_refuted(name):
     assert run(name).verdict == NOT_REFUTED
 
 
-# A false theory the orbit check cannot reach: a 1/r^3 force has no eccentric orbits (r'' = (l^2-K)/r^3 keeps one
-# sign), but it is the knife-edge (h = K at every radius), so the strict EccentricExcluded hypothesis never holds and
-# any REFUTED here would be a faked certificate. See README "The orbit check is deliberately weak" and
-# tests/test_orbit_prefilter.py::test_inverse_cube_never_proposed.
-@pytest.mark.parametrize("name", ["inverse-cube-force"])
-def test_out_of_reach_false_theory_not_refuted(name):
-    assert run(name).verdict == NOT_REFUTED
-
-
+# No out-of-reach false theory is left for the orbit check (since 2026-12-10), so that test is gone: inverse-cube-force,
+# its only member, is refuted (below). A 1/r^3 force has no eccentric orbits: h(r) = r^3 f(r) = K at every r > 0, so
+# turning points force l^2 = K, r'' = (l^2 - K)/r^3 = 0, r' is constant and 0 at the perihelion, and r is constant,
+# which cannot be in a perihelion box and in a disjoint aphelion box. That is the degenerate route
+# (PhysVerify.HConstant.refutes, stated by tools/orbit.obligation). The strict EccentricExcluded route still cannot
+# reach it (h(aphelion) < h(perihelion) never holds when h is constant), and the judge does not state it for 1/r^3.
 @pytest.mark.parametrize("name,tool", [
     ("kepler-wrong-dimension", "dimension"),
     ("kepler-wrong-factor", "algebra"),
     ("inverse-fourth-force", "orbit"),
+    ("inverse-cube-force", "orbit"),
     ("pendulum-linear", "enclosure"),
     ("power-law-2.1", "enclosure"),
 ])
@@ -48,6 +46,39 @@ def test_false_theories_refuted(name, tool):
     r = run(name)
     assert r.verdict == REFUTED
     assert any(f.status == REFUTED and f.tool == tool for f in r.findings)
+
+
+def test_inverse_cube_refuted_by_the_degenerate_route_only():
+    """Every orbit file refutes 1/r^3 through HConstant.refutes; no EccentricExcluded certificate is proposed."""
+    r = run("inverse-cube-force")
+    orbits = sorted(e.id for e in EVIDENCE if e.extra.get("orbit"))
+    hits = [f for f in r.findings if f.status == REFUTED]
+    assert len(hits) == len(r.findings) == len(orbits)
+    assert all(f.certificate["conclusion"] == "PhysVerify.HConstant.refutes" for f in hits)
+    assert sorted(f.evidence[0] for f in hits) == orbits
+
+
+def test_degenerate_route_rejected_for_newton():
+    """Newtonian gravity (h = GM r, not constant) through the degenerate route gets nothing. The judge states
+    EccentricExcluded for it (the route is the judge's choice, not the planner's), so the constant-h script and
+    sorry are rejected there; and the HConstant statement itself, asked of Lean directly with the same script, is
+    rejected too (it is false: GM x = GM y fails for x != y)."""
+    from physverify import lean_terms as lt
+    from physverify.lean_backend import check
+    from physverify.tools import orbit
+    th = load_theory(ROOT / "theories" / "newton-gravity.json")
+    ev = next(e for e in EVIDENCE if e.id == "orbit-earth")
+    spec = orbit._orbit_spec(th, ev)
+    generic = orbit._degenerate_candidate(ev, spec)
+    r = run("newton-gravity", [generic, Candidate("orbit", "orbit_excluded", {"evidence": "orbit-earth"}, "sorry")])
+    assert r.verdict == NOT_REFUTED and len(r.findings) == 2
+    assert {f.certificate["conclusion"] for f in r.findings} == {"PhysVerify.EccentricExcluded.refutes"}
+    rsym, f, (a1, b1, a2, b2), params, positive = spec
+    hyps, _ = lt.bound_hyps(th, params)
+    idx = lt.index(th)
+    stmt = (f"{lt.real(b1)} < {lt.real(a2)} ∧ ∀ env : ℕ → ℝ, {hyps} → "
+            f"HConstant {lt.expr(f, th)} {idx[rsym]} env")
+    assert not check(stmt, generic.proof).ok
 
 
 def test_kepler_wrong_dimension_transcript_is_what_the_cli_prints_now(capsys):

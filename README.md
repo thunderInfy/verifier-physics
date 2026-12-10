@@ -131,7 +131,7 @@ quantifier, parameters) is [docs/claim-kinds.md](docs/claim-kinds.md); this one 
 | `el_equations` | derivation | Lean | `verified_meaning_at` |
 | `dim_mismatch` | theory | Lean; only for a law whose two sides are each well-dimensioned; a type error inside a side is MALFORMED first | `Law.dimMismatch_refutes` |
 | `law_vs_evidence` | theory | Lean | none (gloss only) |
-| `orbit_excluded` | theory | Lean | `EccentricExcluded.refutes` |
+| `orbit_excluded` | theory | Lean; for a rational f with r³f(r) equal at both boxes' ends and midpoints the statement is HConstant (r³f(r) the same at every r > 0) and the meaning theorem `HConstant.refutes` | `EccentricExcluded.refutes` |
 | `trajectory_vs_evidence` | theory | interval arithmetic (not Lean) | none (gloss only) |
 <!-- claim-kinds-short:end -->
 
@@ -178,7 +178,7 @@ claim verdict (sufficient, necessary, equivalent) is in [docs/schemes.md](docs/s
 | Planners and tools that search for proofs and witnesses | Planners that search for proofs and certificates are not trusted where their output is replayed (linear-programming certificates, Lean proofs, trajectory boxes); the witness of a scheme refutation is replayed on the spec's own expressions before `REFUTED` is printed, except the cases [docs/TRUST.md](docs/TRUST.md#trusted-today-need-not-be) lists (truncation order, the "at every dt/dx" and "for every small nu" parts, the reconstruction files). | `physverify/tools/`, `planner.py`, `schemes/lean_planner.py` |
 | Float64 studies | evidence only | `physverify/schemes/` |
 
-The function-level account is [docs/TRUST.md](docs/TRUST.md): 18,310 of 24,638 code lines (74%) are trusted today.
+The function-level account is [docs/TRUST.md](docs/TRUST.md): 18,341 of 24,676 code lines (74%) are trusted today.
 
 ## What is not verified
 
@@ -225,10 +225,10 @@ The function-level account is [docs/TRUST.md](docs/TRUST.md): 18,310 of 24,638 c
   (steady steps, TV increase, SSP violations, limiter data).
 - Expressions outside polynomials, square roots of squares and division by monomials (sin, exp, log, division
   by a sum) give `UNKNOWN` in the scheme layer; stated identities are scalar and rational only.
-- Theories: the statistical channel takes value ± σ error bars only, no correlated likelihoods. Interval
-  certificates assume non-negative quantities under `*`, `/` and powers; theories with `sin`, `exp` or
-  non-integer powers are checked by the trajectory tool only. The orbit check is deliberately weak: a 1/r³
-  force is not rejected. The radial equation of motion for a central force is assumed, not proven.
+- Theories: the statistical channel takes value ± σ error bars only, no correlated likelihoods. Interval certificates
+  assume non-negative quantities under `*`, `/` and powers; `sin`, `exp` and non-integer powers go to the trajectory
+  tool only. The orbit check is deliberately weak: it refutes when r³f(r) is smaller at aphelion than at perihelion or the
+  same at every r > 0 (1/r³), not when it is constant on part of (0, ∞) only. The radial equation is assumed, not proven.
 - Derivations: the tactics do not try double-angle identities (the textbook double pendulum is `UNKNOWN`).
   Variational order checks handle polynomial Lagrangians only.
 - Reconstructions: ENO enumeration stops at order 3; above it the ratio bound can be refuted and not
