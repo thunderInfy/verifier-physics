@@ -62,6 +62,25 @@ class Tok:
     ws: bool = False   # whitespace (or a comment) right before this token
 
 
+def _bracket_newline_ok(toks, src, i):
+    """A newline at src[i] inside [ ] that cannot separate rows: after `,` `;` `[` or a continuing binary operator,
+    or before `]` or a comprehension's `for` (comments and blank lines skipped)."""
+    p = toks[-1] if toks else None
+    if p is not None and p.kind == "op" and (p.text in (",", ";", "[") or
+                                             (p.text in CONT_OPS and p.text not in ("'", ")", "]", "}"))):
+        return True
+    j = i
+    while j < len(src):
+        if src[j] in " \t\r\n":
+            j += 1
+        elif src[j] == "#" and not src.startswith("#=", j):
+            while j < len(src) and src[j] != "\n":
+                j += 1
+        else:
+            break
+    return src.startswith("]", j) or re.match(r"for\b", src[j:j + 4]) is not None
+
+
 def tokenize(src: str) -> list[Tok]:
     toks: list[Tok] = []
     i, n, line = 0, len(src), 1
@@ -111,6 +130,11 @@ def tokenize(src: str) -> list[Tok]:
         if c == "\n":
             if not depth or depth[-1] == "{":
                 toks.append(Tok("nl", "\n", line, ws))
+            elif depth[-1] == "[" and not _bracket_newline_ok(toks, src, i):
+                # inside [ ] a newline separates rows (`[a\n - b]` is vcat(a, -b)); we read only newlines that
+                # follow a comma, an opening bracket or an operator, or precede `]` or a comprehension's `for`.
+                # A marker token, so only a body that contains it fails to parse (not the whole file)
+                toks.append(Tok("rowsep", "\n", line, ws))
             line += 1
             i += 1
             ws = True
@@ -193,6 +217,13 @@ def tokenize(src: str) -> list[Tok]:
                 break
         else:
             raise JuliaParseError(f"unexpected character {c!r}", line)
+        if (op in ("+", "-") and depth and depth[-1] == "[" and ws and i + 1 < n and src[i + 1] not in " \t\r\n"
+                and toks and (toks[-1].kind in ("id", "num", "str", "chr")
+                              or (toks[-1].kind == "op" and toks[-1].text in (")", "]", "}", "'"))
+                              or (toks[-1].kind == "kw" and toks[-1].text in ("end", "true", "false")))):
+            # inside [ ], `a -b` is two elements (hcat), not a subtraction: a marker token the parser does not
+            # accept, so the body containing it is 'unparsed'
+            toks.append(Tok("hcat", "", line, ws))
         if op in ("(", "[", "{"):
             depth.append(op)
         elif op in (")", "]", "}"):

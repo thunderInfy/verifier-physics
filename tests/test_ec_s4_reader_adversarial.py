@@ -1,0 +1,272 @@
+"""Adversarial review of the stage 4 flux reader (benchmark/ec_s4/reader/), on toys we wrote ourselves.
+
+Every source here is our own: published entropy-conservative formulas (Ranocha's flux for Euler, the Burgers EC
+flux) and deliberately broken or oddly written variants. No harvested source is read. Each case states which
+verdicts are acceptable: a flux that is not EC (or not consistent) must never come out VERIFIED; a correct flux in
+an unusual but legal form must never come out REFUTED. Where the reader cannot tell, UNKNOWN is the right answer.
+No float is compared exactly.
+"""
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+READER = ROOT / "benchmark" / "ec_s4" / "reader"
+sys.path.insert(0, str(READER))
+
+import ec_check as C  # noqa: E402
+import ec_jl as J  # noqa: E402
+
+HELPERS = """
+@inline function ln_mean(x, y)
+    return (x - y) / log(x / y)
+end
+@inline function inv_ln_mean(x, y)
+    return log(x / y) / (x - y)
+end
+"""
+
+E1_HEAD = """
+struct CompressibleEulerEquations1D{RealT <: Real}
+    gamma::RealT
+    inv_gamma_minus_one::RealT
+    function CompressibleEulerEquations1D(gamma)
+        return new{typeof(gamma)}(gamma, inv(gamma - 1))
+    end
+end
+@inline function cons2prim(u, equations::CompressibleEulerEquations1D)
+    rho, rho_v1, rho_e = u
+    v1 = rho_v1 / rho
+    p = (equations.gamma - 1) * (rho_e - 0.5 * rho_v1 * v1)
+    return SVector(rho, v1, p)
+end
+"""
+
+RANOCHA_1D = """
+@inline function flux(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)
+    rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)
+    rho_rr, v1_rr, p_rr = cons2prim(u_rr, equations)
+    rho_mean = ln_mean(rho_ll, rho_rr)
+    inv_rho_p_mean = p_ll * p_rr * inv_ln_mean(rho_ll * p_rr, rho_rr * p_ll)
+    v1_avg = 0.5 * (v1_ll + v1_rr)
+    p_avg = 0.5 * (p_ll + p_rr)
+    velocity_square_avg = 0.5 * (v1_ll * v1_rr)
+    f1 = rho_mean * v1_avg
+    f2 = f1 * v1_avg + p_avg
+    f3 = f1 * (velocity_square_avg + inv_rho_p_mean * equations.inv_gamma_minus_one) + 0.5 * (p_ll * v1_rr + p_rr * v1_ll)
+    return SVector(f1, f2, f3)
+end
+"""
+
+E2_HEAD = """
+struct CompressibleEulerEquations2D{RealT <: Real}
+    gamma::RealT
+    inv_gamma_minus_one::RealT
+    function CompressibleEulerEquations2D(gamma)
+        return new{typeof(gamma)}(gamma, inv(gamma - 1))
+    end
+end
+@inline function cons2prim(u, equations::CompressibleEulerEquations2D)
+    rho, rho_v1, rho_v2, rho_e = u
+    v1 = rho_v1 / rho
+    v2 = rho_v2 / rho
+    p = (equations.gamma - 1) * (rho_e - 0.5 * (rho_v1 * v1 + rho_v2 * v2))
+    return SVector(rho, v1, v2, p)
+end
+"""
+
+RANOCHA_2D_N = """
+@inline function flux(u_ll, u_rr, normal_direction::AbstractVector, equations::CompressibleEulerEquations2D)
+    rho_ll, v1_ll, v2_ll, p_ll = cons2prim(u_ll, equations)
+    rho_rr, v1_rr, v2_rr, p_rr = cons2prim(u_rr, equations)
+    v_dot_n_ll = v1_ll * normal_direction[1] + v2_ll * normal_direction[2]
+    v_dot_n_rr = v1_rr * normal_direction[1] + v2_rr * normal_direction[2]
+    rho_mean = ln_mean(rho_ll, rho_rr)
+    inv_rho_p_mean = p_ll * p_rr * inv_ln_mean(rho_ll * p_rr, rho_rr * p_ll)
+    v1_avg = 0.5 * (v1_ll + v1_rr)
+    v2_avg = 0.5 * (v2_ll + v2_rr)
+    p_avg = 0.5 * (p_ll + p_rr)
+    velocity_square_avg = 0.5 * (v1_ll * v1_rr + v2_ll * v2_rr)
+    f1 = rho_mean * 0.5 * (v_dot_n_ll + v_dot_n_rr)
+    f2 = f1 * v1_avg + p_avg * normal_direction[1]
+    f3 = f1 * v2_avg + p_avg * normal_direction[2]
+    f4 = f1 * (velocity_square_avg + inv_rho_p_mean * equations.inv_gamma_minus_one) + 0.5 * (p_ll * v_dot_n_rr + p_rr * v_dot_n_ll)
+    return SVector(f1, f2, f3, f4)
+end
+"""
+
+RANOCHA_2D_O = """
+@inline function flux(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations2D)
+    rho_ll, v1_ll, v2_ll, p_ll = cons2prim(u_ll, equations)
+    rho_rr, v1_rr, v2_rr, p_rr = cons2prim(u_rr, equations)
+    rho_mean = ln_mean(rho_ll, rho_rr)
+    inv_rho_p_mean = p_ll * p_rr * inv_ln_mean(rho_ll * p_rr, rho_rr * p_ll)
+    v1_avg = 0.5 * (v1_ll + v1_rr)
+    v2_avg = 0.5 * (v2_ll + v2_rr)
+    p_avg = 0.5 * (p_ll + p_rr)
+    velocity_square_avg = 0.5 * (v1_ll * v1_rr + v2_ll * v2_rr)
+    if orientation == 1
+        f1 = rho_mean * v1_avg
+        f2 = f1 * v1_avg + p_avg
+        f3 = f1 * v2_avg
+        f4 = f1 * (velocity_square_avg + inv_rho_p_mean * equations.inv_gamma_minus_one) + 0.5 * (p_ll * v1_rr + p_rr * v1_ll)
+    else
+        f1 = rho_mean * v2_avg
+        f2 = f1 * v1_avg
+        f3 = f1 * v2_avg + p_avg
+        f4 = f1 * (velocity_square_avg + inv_rho_p_mean * equations.inv_gamma_minus_one) + 0.5 * (p_ll * v2_rr + p_rr * v2_ll)
+    end
+    return SVector(f1, f2, f3, f4)
+end
+"""
+
+BURGERS_HEAD = """
+struct InviscidBurgersEquation1D end
+"""
+BURGERS = """
+@inline function flux(u_ll, u_rr, orientation::Integer, equations::InviscidBurgersEquation1D)
+    u_L = u_ll[1]
+    u_R = u_rr[1]
+    return SVector((u_L^2 + u_L * u_R + u_R^2) / 6)
+end
+"""
+B_EXPR = "(u_L^2 + u_L * u_R + u_R^2) / 6"
+B_RET = "return SVector((u_L^2 + u_L * u_R + u_R^2) / 6)"
+
+
+def sub(text, old, new):
+    assert old in text, old
+    return text.replace(old, new, 1)
+
+
+def e1(flux_text=RANOCHA_1D, head=E1_HEAD, helpers=HELPERS):
+    return head + helpers + flux_text
+
+
+def e2(flux_text, head=E2_HEAD):
+    return head + HELPERS + flux_text
+
+
+def b(flux_text=BURGERS, head=BURGERS_HEAD):
+    return head + flux_text
+
+
+def check(src, system, reading="PRIMARY", direction=None, files=None):
+    files = dict(files or {})
+    files["t.jl"] = src
+    return C.check_key(files, "t.jl", system, name="flux", reading=reading, direction=direction)
+
+
+V, U, R = "VERIFIED", "UNKNOWN", "REFUTED"
+NOT_V = {R, U}
+NOT_R = {V, U}
+
+# (id, system, source, acceptable verdicts, reason prefix required when UNKNOWN or None)
+CASES = [
+    # controls: the published fluxes, written plainly
+    ("ctl_ranocha_1d", "euler1d", e1(), {V}, None),
+    ("ctl_ranocha_2d_normal", "euler2d", e2(RANOCHA_2D_N), {V}, None),
+    ("ctl_ranocha_2d_orientation", "euler2d", e2(RANOCHA_2D_O), {V}, None),
+    ("ctl_burgers", "burgers", b(), {V}, None),
+
+    # ---- false VERIFIED hunt: none of these is EC (or consistent)
+    ("v_sign_error_f2", "euler1d", e1(sub(RANOCHA_1D, "f1 * v1_avg + p_avg", "f1 * v1_avg - p_avg")), {R}, None),
+    # symmetric and consistent, but not EC: the extra term vanishes at u_ll = u_rr
+    ("v_wrong_average_consistent", "euler1d", e1(sub(RANOCHA_1D, "v1_avg = 0.5 * (v1_ll + v1_rr)",
+     "v1_avg = 0.5 * (v1_ll + v1_rr) + (v1_ll - v1_rr) * (rho_ll - rho_rr) / (rho_ll + rho_rr)")), {R}, None),
+    # a term that vanishes only at gamma = 7/5 (in the Tadmor residual only, then in the consistency residual)
+    ("v_gamma_7_5_tadmor", "euler1d", e1(sub(RANOCHA_1D, "return SVector(f1, f2, f3)",
+     "f3 = f3 + (equations.gamma - 1.4) * (v1_ll - v1_rr)^2 * rho_ll\n    return SVector(f1, f2, f3)")), {R}, None),
+    ("v_gamma_7_5_consistency", "euler1d", e1(sub(RANOCHA_1D, "return SVector(f1, f2, f3)",
+     "f1 = f1 + (equations.gamma - 7 / 5) * rho_ll * rho_rr\n    return SVector(f1, f2, f3)")), {R}, None),
+    ("v_gamma_hardcoded_1_4", "euler1d", e1(sub(RANOCHA_1D, "inv_rho_p_mean * equations.inv_gamma_minus_one",
+     "inv_rho_p_mean * 2.5")), {R}, None),
+    ("v_normal_n1_in_n2_slot", "euler2d", e2(sub(RANOCHA_2D_N, "f3 = f1 * v2_avg + p_avg * normal_direction[2]",
+     "f3 = f1 * v2_avg + p_avg * normal_direction[1]")), {R}, None),
+    ("v_orientation_2_wrong_component", "euler2d", e2(sub(RANOCHA_2D_O, "f3 = f1 * v2_avg + p_avg",
+     "f3 = f1 * v1_avg + p_avg")), {R}, None),
+    ("v_orientation_2_takes_branch_1", "euler2d", e2(sub(RANOCHA_2D_O, "if orientation == 1",
+     "if orientation >= 1")), {R}, None),
+    ("v_helper_arguments_swapped", "euler1d", e1(sub(RANOCHA_1D, "inv_ln_mean(rho_ll * p_rr, rho_rr * p_ll)",
+     "inv_ln_mean(rho_ll * p_ll, rho_rr * p_rr)")), {R}, None),
+    ("v_inv_ln_mean_for_ln_mean", "euler1d", e1(sub(RANOCHA_1D, "rho_mean = ln_mean(rho_ll, rho_rr)",
+     "rho_mean = inv_ln_mean(rho_ll, rho_rr) * rho_ll * rho_rr")), {R}, None),
+    ("v_ln_mean_one_side", "euler1d", e1(sub(RANOCHA_1D, "rho_mean = ln_mean(rho_ll, rho_rr)",
+     "rho_mean = ln_mean(rho_ll, rho_ll)")), {R}, None),
+    # a velocity-dependent denominator that is only sometimes positive (it cancels, but it may vanish)
+    ("v_velocity_denominator", "euler1d", e1(sub(RANOCHA_1D, "v1_avg = 0.5 * (v1_ll + v1_rr)",
+     "v1_avg = 0.5 * (v1_ll + v1_rr) * (1 + v1_ll * v1_rr) / (1 + v1_ll * v1_rr)")), {U}, "denominator sign"),
+    ("v_velocity_denominator_square", "euler1d", e1(sub(RANOCHA_1D, "v1_avg = 0.5 * (v1_ll + v1_rr)",
+     "v1_avg = 0.5 * (v1_ll + v1_rr) * (1 + v1_ll^2) / (1 + v1_ll^2)")), {U}, "denominator sign"),
+    # sqrt(w^2) = |w|, not w
+    ("v_sqrt_of_velocity_square", "euler1d", e1(sub(RANOCHA_1D, "v1_avg = 0.5 * (v1_ll + v1_rr)",
+     "v1_avg = 0.5 * (sqrt(v1_ll^2) + sqrt(v1_rr^2))")), {U}, "sqrt of non-monomial"),
+    ("v_sqrt_of_momentum_square", "euler1d", e1(sub(RANOCHA_1D, "v1_avg = 0.5 * (v1_ll + v1_rr)",
+     "v1_avg = 0.5 * (sqrt((rho_ll * v1_ll)^2) / rho_ll + sqrt((rho_rr * v1_rr)^2) / rho_rr)")), {U},
+     "sqrt of non-monomial"),
+    ("v_ln_mean_of_velocity_product", "euler1d", e1(sub(RANOCHA_1D, "rho_mean = ln_mean(rho_ll, rho_rr)",
+     "rho_mean = ln_mean(rho_ll * v1_ll^2, rho_rr * v1_rr^2) / ln_mean(v1_ll^2, v1_rr^2)")), {U},
+     "ln of non-monomial"),
+    ("v_log_of_velocity_product", "euler1d", e1(sub(RANOCHA_1D, "return SVector(f1, f2, f3)",
+     "f1 = f1 + log(rho_ll * v1_ll^2) - log(rho_ll) - log(v1_ll^2)\n    return SVector(f1, f2, f3)")), {U},
+     "ln of non-monomial"),
+    # the field is named inv_gamma_minus_one but the constructor stores 1 / (gamma + 1)
+    ("v_field_name_lies", "euler1d", e1(head=sub(E1_HEAD, "inv(gamma - 1)", "inv(gamma + 1)")), {R}, None),
+
+    # ---- parser: Julia precedence the reader must follow (fixed in review)
+    # 0.5u^2 is 0.5 * (u^2) in Julia; it was read as (0.5u)^2
+    ("v_literal_coefficient_power", "burgers", b(sub(BURGERS, B_EXPR, "(4 * 0.5u_L^2 + u_L * u_R + u_R^2) / 6")),
+     NOT_V, None),
+    ("r_literal_coefficient_power", "burgers", b(sub(BURGERS, B_EXPR, "(2u_L^2 + 2u_L * u_R + 2u_R^2) / 12")),
+     NOT_R, None),
+    ("r_literal_coefficient_paren_power", "burgers", b(sub(BURGERS, B_EXPR,
+     "(2(u_L)^2 + 2u_L * u_R + 2(u_R)^2) / 2(6)")), {V}, None),
+    # √1x is (√1) * x in Julia; it was read as √(1x): refused now
+    ("v_sqrt_literal_coefficient", "euler1d", e1(sub(RANOCHA_1D, "rho_mean = ln_mean(rho_ll, rho_rr)",
+     "rho_mean = ln_mean(√1rho_ll * sqrt(rho_ll), √1rho_rr * sqrt(rho_rr))")), {U}, "unparsed"),
+    # a backslash at a line end is the left-division operator, not a line continuation
+    ("v_backslash_line_end", "burgers", b(sub(BURGERS, B_RET,
+     "f = (u_L^2 + u_L * u_R \\\n        + u_R^2) / 6\n    return SVector(f)")), {U}, "unparsed"),
+    # inside [ ], `a -b` and a newline separate elements
+    ("v_bracket_space_minus", "burgers", b(sub(BURGERS, B_RET,
+     "return [(u_L^2 + u_L * u_R + u_R^2) / 6 + u_L -u_L]")), {U}, "unparsed"),
+    ("v_bracket_newline", "burgers", b(sub(BURGERS, B_RET,
+     "return [(u_L^2 + u_L * u_R + u_R^2) / 6 + u_L\n            - u_L]")), {U}, "unparsed"),
+    ("r_bracket_continued_line", "burgers", b(sub(BURGERS, B_RET,
+     "return [(u_L^2 + u_L * u_R +\n             u_R^2) / 6]")), {V}, None),
+
+    # ---- false REFUTED hunt: correct fluxes in unusual but legal forms
+    ("r_fma_muladd_negative_power", "burgers", b(sub(BURGERS, B_EXPR,
+     "fma(u_L, u_L, muladd(u_L, u_R, u_R * u_R)) * 6^-1")), {V}, None),
+    ("r_association_inv", "burgers", b(sub(BURGERS, B_EXPR,
+     "u_R^2 / 6 + (u_L * (u_R / 3)) / 2 + inv(6) * u_L^2")), {V}, None),
+    ("r_scalar_result", "burgers", b(sub(BURGERS, B_RET, "return (u_L^2 + u_L * u_R + u_R^2) / 6")), {V}, None),
+]
+
+
+@pytest.mark.parametrize("cid,system,src,ok,reason", CASES, ids=[c[0] for c in CASES])
+def test_adversarial_case(cid, system, src, ok, reason):
+    r = check(src, system)
+    assert r["verdict"] in ok, (r["verdict"], r["reason"])
+    if r["verdict"] in (V, R):
+        assert r["recheck"]["ok"], r["recheck"]
+    if r["verdict"] == U and reason is not None:
+        assert r["reason"].startswith(reason), r["reason"]
+
+
+def test_parser_literal_coefficient_precedence():
+    body = J.Parser(J.tokenize("2x^3 - 2(x - 1)^2 + 1/2x\n"), 0, 10 ** 6).assignment()
+    # ((2 * (x^3)) - (2 * ((x - 1)^2))) + (1 / (2 * x))
+    lhs, rhs = body.args[1], body.args[2]
+    assert lhs.args[0] == "-" and lhs.args[1].args[0] == "*" and lhs.args[1].args[2].args[0] == "^"
+    assert lhs.args[2].args[0] == "*" and lhs.args[2].args[2].args[0] == "^"
+    assert rhs.args[0] == "/" and rhs.args[2].args[0] == "*"
+
+
+def test_tokenizer_bracket_markers_do_not_fail_the_whole_file():
+    # a matrix literal elsewhere in the file must not make every key in it 'unparsed'
+    src = b() + "\nfunction other()\n    return [1 -1\n            2 3]\nend\n"
+    fx = J.index_file("t.jl", src)
+    assert {f.name for f in fx.functions} == {"flux", "other"}
+    assert check(src, "burgers")["verdict"] == V
