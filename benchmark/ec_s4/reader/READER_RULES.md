@@ -1,0 +1,214 @@
+# Stage 4 reader: refusal order and reading rules (PROPOSALS, to be frozen before any key is read)
+
+Status: **proposal**. Written with the reader, before it has run on any harvested key, from prereg sections M and N
+(`benchmark/prereg/20261210T024834Z-ec-s4-prereg-m-n.md`), amendment S1-S5 as described in the stage 4 build brief
+(the S entry was not on main when this was written), and Julia semantics. No harvested flux body was read to decide
+any rule. The team reviews these and registers them as a prereg addendum before the reader runs on a key; until
+then every rule below is a proposal that may change. Each rule names the code that implements it.
+
+Code: `ec_jl.py` (parser), `ec_poly.py` (exact arithmetic), `ec_reader.py` (scan, evaluator), `ec_check.py`
+(identity, witness, certificate), `ec_interval.py` (intervals), `ec_recheck.py` (independent re-check), `ec_m4.py`
+(findings). `R0_ORDER` in `ec_reader.py` must equal the table below (a test checks).
+
+## R0. Order of checks and refusals
+
+The reader collects every reason it finds, then records the one with the smallest rank (ties: the order found).
+Static reasons are found by a syntactic scan of the key method and of every same-source function it reaches,
+before any evaluation; semantic reasons only during evaluation, which runs only when no static reason fired.
+
+| rank | reason recorded | phase | what fires it |
+|---|---|---|---|
+| R0.1 | arithmetic macro | static | a macro that changes arithmetic encloses the key method or a function the reading enters: a file-level wrapper (PRIMARY only; under S, @muladd/@fastmath wrapping the whole file is read and tagged), a block-level wrapper, or a macro written on the definition (S4, S5: this check runs first) |
+| R0.2 | unparsed | static | the file, or the body of a function the reading enters, does not parse in our subset |
+| R0.3 | arithmetic macro | static | an arithmetic macro inside a body (expression level) |
+| R0.4 | loop | static | for, while, a comprehension or generator, break/continue |
+| R0.5 | mutation | static | assignment into an index or a field; a call of a function whose name ends in `!` |
+| R0.6 | external call | static | a call no same-source method answers (or not uniquely: dispatch), a global name, a struct field not resolved by F1, the operators `⋅` `×` |
+| R0.7 | non-smooth or exp | static | exp, abs, min, max, sign (exactly the N3 list) |
+| R0.8 | unregistered helper | static | a same-source callee (not ln_mean / inv_ln_mean) whose body has a data-dependent branch (C7) |
+| R0.9 | data-dependent branch | static | an if / elseif / ternary / ifelse condition in the key method that is not on the orientation (C6) |
+| R0.10 | literal | static | a literal not read exactly from its text: hex floats, pi, π, ℯ, Inf, NaN, eps, ... |
+| R0.11 | unparsed | static or evaluation | a construct that parses but is outside the N3 surface: broadcast, splat, lambdas, nested functions, try, strings, keyword arguments, an unknown non-arithmetic macro, a non-literal index, a non-integer power, a comparison used as a value, a method that does not return a vector of scalars |
+| R0.12 | ln of non-monomial | evaluation | ln (or a helper's argument) not a positive rational times a monomial in positive atoms (N1) |
+| R0.13 | sqrt of non-monomial | evaluation | the same for sqrt; also a quarter power |
+| R0.14 | helper argument sign | evaluation | an argument of ln_mean / inv_ln_mean not syntactically positive (D3) |
+| R0.15 | denominator sign | evaluation | a denominator (or the base of a negative power) not syntactically positive (D3) |
+
+Why this order. R0.1 first because S5 fixes it. Then "we cannot read the text" (R0.2) before anything that needs
+the text read, so a recorded reason never depends on how far a broken parse got. Then refusals meaning the code is
+not one straight-line formula (R0.3 to R0.5), then refusals about what is called (R0.6 to R0.8), then control flow
+on data (R0.9), then values (R0.10), then constructs outside the surface (R0.11), which come after the named ones
+so that, say, a loop is recorded as 'loop' and not as the loop index it needs (R0.11). The semantic checks come last
+because they need a complete evaluation; they do not stop the evaluation (an opaque atom stands in for an unread ln
+or sqrt), so among them too the recorded one is the first in this order, not the first met. Two other outcomes are
+not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5).
+
+## Scope and macros (S1-S5)
+
+- **S-1 file-level wrapper.** A macro block `@m begin ... end` is file level iff it is the only top-level statement
+  of the file (comments and blank lines aside), or the only statement of a module that is itself the file's only
+  statement. Reason: S1 says "wrapping the whole file"; a module wrapper does not change what the code computes.
+  (`index_file`, scope 'file')
+- **S-2 other wrappers.** A macro block that is not the whole file has scope 'block' and an arithmetic one refuses
+  under both readings. Reason: S1 covers exactly the whole-file form; anything else is a different choice.
+- **S-3 definition macros.** A macro written on a definition (`@fastmath function ...`, `@inline @fastmath f(x) =
+  ...`) has scope 'function'; an arithmetic one refuses under both readings (S3).
+- **S-4 macro classes.** Arithmetic: @fastmath, @muladd, @turbo, @tturbo, @avx, @avxt, @simd, @evalpoly, @. .
+  Annotation (ignored, counted): @inline, @inbounds, @propagate_inbounds, @noinline, @boundscheck. Any other macro:
+  'unparsed' (R0.11), e.g. @SVector, @assert, @unpack; on a definition (e.g. @generated) also 'unparsed'. Reason: N3
+  ignores only macros that annotate; a macro we have not classified might rewrite code.
+- **S-5 who is checked.** The enclosing-scope check (R0.1) covers the key method and every function the reading
+  enters (inlined callees, the constructor read for a field). Under S each function is judged by its own file's
+  wrapper, and the tags are the union: [macro:muladd], [macro:fastmath]. Reason: S1 is per file, and an inlined
+  callee's arithmetic is part of the formula read.
+- **S-6 S only for @muladd/@fastmath.** Under S a file-level @turbo (or any other arithmetic macro) still refuses.
+
+## Resolution and the same source (D)
+
+- **D1 same source.** All `.jl` files of the repository at the recorded commit that the run hands to the reader
+  (the whole source tree). `include` and `using` are recorded, not followed separately. Calls into another
+  repository or package are 'external call'. Reason: N3 says "functions in the same source"; the repository at the
+  commit is the source, and file boundaries inside it do not change what the code computes.
+- **D2 dispatch.** Candidates: same-source methods with the called name (a qualified name `Base.f` uses `f`), the
+  same number of positional arguments, no defaults / varargs / keywords; each argument type compatible with the
+  declared parameter type (subtype via `<:` of the source's structs and abstract types and a fixed builtin table:
+  Int <: Integer <: Real, SVector <: AbstractVector, Float64 <: Real). Argument types known: the equations struct
+  (from the key's signature), Int (integer literals, the orientation), SVector (vectors), Float64 (other scalars);
+  in the static phase only declared parameter types and literals are known and an unknown type matches anything.
+  The unique most specific candidate (componentwise subtype) is taken; otherwise 'external call: f (dispatch: k
+  methods match)', and with no candidate 'external call: f'. Reason: this is Julia's rule restricted to what we can
+  know without running Julia; ambiguity is refused, not guessed.
+- **D3 syntactically positive.** A value is syntactically positive if (a) it is built from positive atoms, positive
+  literals, gamma, sqrt values and registered-helper values (D4) by +, *, / and integer powers, or (b) its normal
+  form (after exact cancellation, `ec_poly.cancel`) is a sum with positive coefficients of monomials in positive
+  atoms over denominator factors of the same kind. Positive atoms: rho_S, p_S, h_S, G = gamma - 1, g. Reason: N2
+  states the rule for expressions in atoms, and the source's cons2prim gives p as `(gamma - 1) * (rho_e - ...)`,
+  which is the atom p only after simplification (N1 requires that it simplify back exactly).
+- **D4 helper values are positive.** ln_mean / inv_ln_mean of syntactically positive arguments are syntactically
+  positive. Reason: the logarithmic mean of two positive numbers is positive (elementary, proven).
+- **D5 inlining.** A resolved same-source call is inlined (its parameters bound to the argument values) and recorded
+  by name and `file:line`. Depth above 64: 'unparsed'.
+
+## Struct fields and parameters (F, P)
+
+- **F1 derived fields.** `equations.<field>`: a parameter field (F2) is the parameter atom. Any other field is read
+  from the struct's unique one-argument constructor in the same source: an inner constructor ending in
+  `new(...)`, or an outer one calling the struct with every field; its argument is bound to the parameter atom and
+  the field's expression is read like any code. The constructed struct's parameter field must then equal the
+  parameter, else 'external call'. No such constructor, or more than one: 'external call: field ...'. Reason: a
+  stored field is data; it is the formula only when the source itself says how it is computed from the parameter.
+- **F2 parameter names.** Euler: `gamma` -> gamma. Shallow water: `gravity`, `gravitational_acceleration`, `g` -> g.
+  Advection: `advection_velocity`, `a` -> a. Any other field name is a derived field (F1).
+- **F3 types are not read.** Type parameters in braces (`new{typeof(g)}(...)`, `SVector{3, T}`) and type
+  annotations (`x::Float64`) are skipped.
+- **P1 G = gamma - 1.** The parameter atom is G = gamma - 1 > 0 and gamma is read as G + 1. Reason: a polynomial
+  change of variables both ways, so an identity in gamma is an identity in G; it makes gamma - 1 a positive monomial
+  (N2: "gamma - 1 counts as one").
+- **P2 ln of gamma.** ln of an expression with factors G + 1 is written with lam(gamma) after exact division by
+  G + 1; ln(gamma - 1) is lam(G).
+- **P3 ln of a rational c != 1** is its own atom lam[c], one per c (as N1 says; no factoring into primes).
+- **P4 roots.** sqrt of a non-square positive rational c is the root atom c[c]^(1/2) with c[c]^2 = c. A quarter
+  power (sqrt of a half power) is refused 'sqrt of non-monomial' (N1 allows integer and half-integer powers only).
+
+## Literals (L)
+
+- **L1** A decimal, integer or exponent literal is read exactly from its printed text (`0.5` -> 1/2, `1e-3` ->
+  1/1000, `2.5e2` -> 250) and recorded with its kind (int, float64, float32) and whether it is inexact in binary
+  (denominator not a power of 2, or an odd mantissa longer than 53 bits, 24 for float32).
+- **L2 [lit:text].** Tagged when any literal read is inexact in binary, or a division of two integer literals
+  (`1/3`) is not dyadic (N3: read as the exact rational, tagged).
+- **L3 Float32** literals (`0.5f0`) are read exactly and counted separately (`literal_counts.float32`); no tag of
+  their own.
+- **L4 Rational** `a//b` of integer literals is read exactly (kind 'rational'); `//` of anything else is 'unparsed'.
+- **L5** hex floats, `pi`, `π`, `ℯ`, `Inf`, `NaN`, `eps`, `floatmin`/`floatmax`, `typemin`/`typemax` -> 'literal'.
+- **L6** An integer literal is an Int value: it dispatches as Int (D2) and converts exactly in arithmetic.
+- **L7 powers.** `x^k` only with an integer-literal exponent (also `x^-1`); `x^0.5`, `x^(1/2)`, `x^n` -> 'unparsed'.
+  `inv(x)` is `1/x` (the denominator rule applies). `0.5 * x` and `x / 2` read the same value.
+
+## Constructs (C)
+
+- **C1 destructuring** `a, b, c = v` of a tuple / SVector value with at least as many items (Julia ignores extras).
+- **C2 vectors.** `SVector(...)`, `SVector{N}(...)`, `SVector{N,T}(...)`, tuples and `[a, b]` are vectors; vector
+  +/- vector, scalar * vector, vector * scalar and vector / scalar are elementwise.
+- **C3 indexing** by an integer literal or by an Integer-typed parameter (the orientation, known per reading).
+  Anything else (ranges, computed indices, several indices) is 'unparsed'.
+- **C4 let** opens a scope for its bindings; an assignment inside it to a name bound outside updates that name
+  (Julia's local-scope rule).
+- **C5 rebinding** a local (`x = x + 1`, `x += 1`) is not mutation.
+- **C6 orientation branches.** `if`/`elseif`/`else`, the ternary and `ifelse(c, a, b)` are read per orientation when
+  every name in the condition is an Integer-typed parameter (and the rest literals); conditions compare integers.
+  Early `return` is allowed anywhere.
+- **C7 other branches.** In the key method: 'data-dependent branch'. In a same-source callee (other than the
+  registered helpers): 'unregistered helper: name', and that callee's body is not scanned further. Reason: N4 / M5
+  refuse a helper with a branch by name; telling a removable-singularity branch from any other would mean judging
+  the code.
+- **C8** A comparison or boolean used as a value (not as a condition) is 'unparsed'.
+- **C9 muladd / fma as functions.** `muladd(a, b, c)` and `fma(a, b, c)` are read as a*b + c, tagged [fn:muladd] /
+  [fn:fma]. Reason: N3 refuses the *macro*; the function's documented value is a*b + c and only its rounding
+  differs, the same status as [lit:text]. (Proposal; the alternative is 'external call'.)
+- **C10** `zero(x)` -> 0, `one(x)` -> 1, `oftype(x, y)` -> y.
+- **C11** `sqrt(x)` and `√x` -> N1 root rule; `log(x)` -> N1 log rule; `log(b, x)`, `log2`, `log10`, `exp2`,
+  `cbrt`, trigonometric and any other unknown function -> 'external call'.
+- **C12** broadcast (`.+`, `f.(x)`, `.=`), splat, lambdas, nested functions, try, strings, keyword arguments, the
+  adjoint `'`, `global`, local `const` -> 'unparsed' (R0.11). Top-level `const` names used in a body: 'external
+  call: global X'.
+
+## Helpers (H)
+
+- **H1** `ln_mean` and `inv_ln_mean` are resolved by name to the N4 rule wherever they are defined (same source or a
+  package). If the same source defines them, their bodies are parsed and the certificate records each branch
+  condition (as text) and every literal (`static.helpers`), as N4 asks; the body is never used for the value.
+- **H2 float sample** (N4 measurement): y = 1, x = 1 + (2u - 1) 2^-6 with u from `random.Random(20261210).random()`,
+  10^4 points; relative difference against the interval reference, upper endpoint (`ec_m4.helper_float_error`).
+  Running it needs a float64 implementation of the helper; we have no Julia, so the run must supply one (a
+  transcription of the recorded series, or values computed elsewhere). The measurement is a finding, never graded.
+- **H3 extension.** If the two arguments are formally equal (as rational functions), the value is the extension
+  (x, resp. 1/x), in any reading, not only the consistency one. Reason: then they are equal at every point.
+- **H4** A helper argument whose ln is not a monomial in positive atoms: 'ln of non-monomial' (N4: arguments are
+  written in log atoms by N1).
+
+## Directions and inputs (X)
+
+- **X1** The direction comes from the declared type of the method's third parameter: a subtype of Integer ->
+  orientations 1..d, each graded; a subtype of AbstractVector -> the symbolic normal (n1..nd), not unit. Anything
+  else: 'unparsed'. The fourth parameter's declared type is the equations struct.
+- **X2** Inputs are SVectors of the conserved expressions (N1); Burgers and advection inputs are 1-vectors, and a
+  scalar result is read as a 1-vector.
+- **X3** The consistency reading binds u_rr to the same L expressions (N2); the Tadmor reading binds L and R atoms;
+  symmetry compares the Tadmor reading with the reading on swapped inputs (reported only).
+
+## Witness (W)
+
+- **W1 PRNG.** Python's `random.Random(20261210)`, re-seeded for every key; `randint` bounds inclusive. Per point:
+  side L then R, each positive state variables first (rho then p; h), then velocities w1..wd (Burgers / advection: u,
+  drawn like a velocity); then, for a normal-direction key only, n1..nd.
+- **W2** The same 64 points are used in both passes (pass 1 gamma = 7/5, pass 2 gamma = 5/3): 128 candidates. g = 1,
+  a = 1. Reason: N5 says "64 points per key"; the second pass changes gamma only.
+- **W3** A normal drawn all zero is redrawn as a block, from the same stream.
+- **W4** At each candidate every formally nonzero residual is evaluated (directions in order; per direction the
+  consistency components in order, then Tadmor); the first exclusion of 0 (candidate order, then residual order)
+  is the witness.
+- **W5** An interval operation that fails (division by an interval containing 0, ln of a non-positive interval)
+  makes that residual inconclusive at that candidate.
+- **W6** ln_mean at a candidate uses its extension value x only when both arguments are the same exact point.
+
+## Time, verdicts, findings (T, V, M)
+
+- **T1** 600 s per key per check (identity including the static scan; witness search; re-check), checked
+  cooperatively every 256 polynomial or interval operations; exceeded -> UNKNOWN 'time'. Timing is kept out of the
+  certificate (it is in the result next to it).
+- **V1** A VERIFIED or REFUTED whose independent re-check fails is reported as UNKNOWN 're-check failed' (the
+  reader's claim stays in the certificate's `reader_verdict`): never shipped.
+- **V2** The certificate states the (ii) continuity sentence of N2 always, the M5 sentence with [helper:math] and the
+  N3 sentence with [lit:text].
+- **M1** N7's "a rational or symbolic positive": a and l range over the Q-span of G^j, j = -2..2; a is positive
+  iff its coefficients are non-negative and not all zero (G > 0).
+
+## Not implemented / deviations from N (stated plainly)
+
+- No Julia is run; the parser is a subset (no `[if ... end]` inside brackets, no whitespace-sensitive matrix
+  literals, no `macro` definitions read, no string macros other than raw/r/b/s/L/html/doc/md).
+- Shallow water and advection pairs are implemented and only lightly tested (no toy flux for shallow water).
+- The float64 helper measurement needs a float implementation supplied by the run (H2).
+- N1 lists gamma itself as a log atom; we reach lam(gamma) only through the G + 1 division (P2), which covers ln of
+  any monomial times powers of gamma.

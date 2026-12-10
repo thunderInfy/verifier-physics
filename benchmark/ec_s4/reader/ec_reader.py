@@ -456,8 +456,8 @@ class Scanner:
                     if self.int_literal(nd.args[2]) is None:
                         self.add("unparsed", "power with a non-integer-literal exponent", loc)
             elif k == "unop":
-                if nd.args[0] not in ("-", "+"):
-                    self.add("unparsed" if nd.args[0] != "√" else "external call", f"unary {nd.args[0]}", loc)
+                if nd.args[0] not in ("-", "+", "√"):
+                    self.add("unparsed", f"unary {nd.args[0]}", loc)
             elif k == "num":
                 if id(nd) in power_exps:
                     continue
@@ -975,6 +975,8 @@ class Evaluator:
             x = self.ev(a[1], env)
             if a[0] == "+":
                 return x
+            if a[0] == "√":
+                return self.alg.sqrt(self.scalar(x), self.loc(env, nd))
             return self.negate(x, env, nd)
         if k == "binop":
             op = a[0]
