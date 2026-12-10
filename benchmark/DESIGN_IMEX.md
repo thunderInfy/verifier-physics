@@ -3,6 +3,16 @@
 Status: design only. No checker code exists yet. Build after stage B reports, and only after the known-answer ladder
 (see "Soundness plan") is committed as a preregistration entry in benchmark/prereg/.
 
+Status update (2026-12-10): stage 1 is built. The checker is physverify/irk.py (with irk_imex.py and irk_recheck.py);
+the known-answer ladder was preregistered in benchmark/prereg/20261209T084957Z-prereg-imex-s1-ladder.md (erratum:
+benchmark/prereg/20261209T102918Z-erratum-imex-s1-ladder.md). Results: benchmark/imex_s1/RESULTS.md (run 1: 1 miss in
+129 claims, ARS443 IMEX order 4) and benchmark/imex_s1/RESULTS_run2.md (run 2: 0 misses in 129 claims, after the
+checker was capped at IMEX order 3). Run 2 is a second run after a fix, not a fresh blind test; run 1's miss stands.
+Stages 2 and 3 have their own entries in benchmark/prereg/ (files named *imex-s2* and *imex-s3*); the stage-2 decision
+is benchmark/prereg/20261209T105719Z-imex-stage2.md. Their reports are benchmark/imex_s2/REPORT_run1.md (with
+benchmark/imex_s2/ERRATUM_run1_20261209.md) and benchmark/imex_s3/REPORT_s3.md; we do not summarise them here. The
+text below is the design as written before stage 1 and is kept as history.
+
 History: first sketch 2026-12-07 (team draft); numerics agreed 2026-12-07 15:29-15:30; stage 1 decisions 2026-12-09
 (section "Decisions of 2026-12-09" below; where they narrow the sketch, they win).
 
