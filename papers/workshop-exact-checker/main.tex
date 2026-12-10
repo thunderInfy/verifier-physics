@@ -67,8 +67,10 @@ refutation, a rational counterexample. Against z3 and cvc5, on \rn{diff.cases} g
 of the \rn{diff.schemekinds} claim kinds its update-formula layer then had, no answer disagreed
 (\rn{diff.agree} agreed, \rn{diff.weaker} consistent on a weaker sentence, \rn{diff.notcompared} not compared).
 Lean accepts \rn{lean.pin.accepted} of \rn{lean.pin.theorems} theorems of a pinned run, all
-\rn{lean.fixed.pin.theorems} after two planner fixes. The solver test checks only a stated sentence's logic: on \rn{diff.empty.agree} of \rn{diff.empty} claims over an empty domain the
-solvers share the checker's wrong \V{}; the checker now calls such input ill-posed.
+\rn{lean.fixed.pin.theorems} after two fixes to our proof writer; acceptance shows that a proof matches our formal
+statement, not that the statement means the original claim. The solver test checks only a
+stated sentence's logic: on \rn{diff.empty.agree} of \rn{diff.empty} claims over an empty domain the checker
+wrongly said \V{} and the solvers agreed; the checker now calls such input ill-posed.
 \end{abstract}
 
 % ====================================================================================================
@@ -77,14 +79,13 @@ solvers share the checker's wrong \V{}; the checker now calls such input ill-pos
 Compilers check code and proof assistants check mathematics; claims about numerical schemes (``this scheme is
 monotone under CFL $\le c$'') are, as far as we know, checked only by reviewers reading the paper. In two
 literature searches, which can miss things, we found no tool that, given a scheme and such a claim, returns a
-counterexample or an identity a proof assistant checks (Section~\ref{sec:related}). Many such claims are about one
+counterexample or an identity a proof assistant checks (Section~\ref{sec:related}). Many such claims concern one
 finite formula, the scheme's update: conservation is an identity, monotonicity or TVD under a CFL condition an
 inequality, and classical theorems carry these to the limit of fine grids \cite{laxwendroff1960,crandallmajda1980}.
-Our contributions: (i)~an exact checker whose verdicts carry their premises and, where it has one, a re-checkable
-witness (Section~\ref{sec:method}); (ii)~a worked example, from a sentence's wording to verdicts at four CFL bounds
-(\ref{sec:rusanov}--\ref{sec:third}); (iii)~a preregistered test against two SMT solvers
-(\ref{sec:differential}); (iv)~a Lean replay of the certificates (\ref{sec:lean}). Section~\ref{sec:limits} says
-what this does not show. Every number is generated (\code{numbers.tex}; our long manuscript names each source).
+We give an exact checker whose verdicts carry their premises and, where it has one, a re-checkable witness
+(Section~\ref{sec:method}), a worked example (\ref{sec:rusanov}--\ref{sec:third}), a preregistered test against
+two SMT solvers (\ref{sec:differential}) and a Lean replay (\ref{sec:lean}); Section~\ref{sec:limits} says what
+this does not show. Every number is generated (our long manuscript names each source).
 
 % ====================================================================================================
 \section{Related work}\label{sec:related}
@@ -94,14 +95,15 @@ quantifier elimination \cite{hongliskasteinberg1997} decides the inequality clai
 ours only checks given bounds. \emph{SMT solvers} \cite{z3,cvc5,dreal2013}: we test against two
 (\ref{sec:differential}). \emph{Formal verification:} Coq proofs cover one scheme \cite{boldo2010} and Lax
 equivalence \cite{tekriwal2021}; see also \cite{solovyev2013,harrison2007}. Ours adds exact verdicts with
-Lean-replayable witnesses, not reach: on \rn{diff.nc.unknown.coverage} cases it left at \U{} the solvers decided an
+Lean-replayable witnesses, not reach (how many cases it decides): on \rn{diff.nc.unknown.coverage} cases it left at \U{} the solvers decided an
 equivalent sentence.
 
 % ====================================================================================================
 \section{Method}\label{sec:method}
 
 \paragraph{Claims.} The input is a \emph{named claim}: a \emph{claim kind}, one named property with a fixed formal
-statement (\rn{families.kinds} kinds, Table~\ref{tab:kinds}), applied to a \emph{spec}, the file that holds a
+statement (\rn{families.kinds} kinds now, Table~\ref{tab:kinds}; the solver test of \ref{sec:differential} covered
+\rn{diff.kinds} of the \rn{diff.schemekinds} its update-formula layer had then), applied to a \emph{spec}, the file that holds a
 scheme's numerical flux and the equation's flux as written. Expressions are normalised with $|x| = \sqrt{x^2}$, and
 $\max$, $\min$ through $|\cdot|$. In a \emph{class kind} the flux, limiter or Runge--Kutta coefficients are bounded
 symbols; it is verified by showing exactly that the bounds imply the hypotheses of a theorem proved in our Lean
@@ -124,29 +126,31 @@ RK; classes; reconstructions & \code{ssp\_\allowbreak{}coefficient}, \code{tvd\_
 \end{table}
 
 \paragraph{The relation table and the judge.} A \emph{check} is \emph{exact} (\code{Fraction} arithmetic) or
-\emph{empirical} (a float64 study, which never verifies). For each claim the relation table (\rn{table.claims}
-claims, \rn{table.rows} rows) lists the checks bearing on it, each with the theorem the row rests on and a relation:
+\emph{empirical} (float64; never verifies). For each claim the relation table (\rn{table.claims}
+claims, \rn{table.rows} rows) lists its checks, each with the theorem the row rests on and a relation:
 if check $A$ is \SUF{} for claim $B$, \V{} passes from $A$ to $B$ and \R{} does not; \NEC{} is the reverse (a pass
-gives only \NR); \EQV{} passes both. The \emph{judge} applying it is trusted code (\rn{judge.lines} lines in
+gives only \NR: no counterexample, nothing verified); \EQV{} passes both. The \emph{judge} is trusted code (\rn{judge.lines} lines in
 \rn{judge.functions} functions; tested, not proven). Whether a claim is well-formed (a non-empty set of states, every
 term defined on it) is a separate layer, tested less.
 
-\paragraph{Certificates.} As in certifying algorithms \cite{mcconnell2011}, a search may be untrusted if a simple
-program confirms its witness. Every exact refutation returns a rational witness; if it is a point, a separate module
-(\rn{replay.lines} lines; tested, not proven) re-evaluates the spec there before the \R{} is built. A
-verification returns a telescoping identity (conservation); Bernstein coefficients \cite{bernstein-farouki2012} on
-boxes covering the CFL range, of each stencil coefficient in the CFL number $\nu$ (positivity, linear schemes) or of
-$1 - |g|^2$ in $\nu$ and $z = \cos\theta \in [-1, 1]$, factors $1 \pm z$ divided out while they divide
-(von Neumann stability; failing boxes bisected up to a budget, then \U{} if no rational counterexample is
-found); or
-Farkas identities \cite{farkas1902} on sign cells (monotonicity; Harten's form for flux-limited schemes
-\cite{sweby1984}, e.g.\ superbee on \rn{cert.superbee.cells} cells). Some checks have no witness, and nothing
-certifies the \emph{cover}, that the cells leave no state out: there it is not yet certifying.
+\paragraph{Certificates.} The checker is not yet certifying everywhere: some checks have no witness, and nothing
+certifies the \emph{cover}, that the cells leave no state out. Elsewhere, as in certifying algorithms
+\cite{mcconnell2011}, a search may be untrusted because a simple program confirms its witness. By claim type:
+\begin{itemize}
+\item any exact \R: a rational counterexample; if a point, a separate module (\rn{replay.lines} lines; tested, not
+  proven) re-evaluates the spec there first;
+\item positivity (linear schemes), von Neumann stability: Bernstein coefficients \cite{bernstein-farouki2012} on
+  boxes covering the CFL range, of each stencil coefficient in the CFL number $\nu$, or of $1 - |g|^2$ in $\nu$ and
+  $z = \cos\theta$ (factors $1 \pm z$ divided out); failing boxes are bisected up to a budget, then \U{} if no rational
+  counterexample is found;
+\item conservation: a telescoping identity; monotonicity: Farkas identities \cite{farkas1902} on sign cells
+  (Harten's form for flux-limited schemes \cite{sweby1984}, e.g.\ superbee on \rn{cert.superbee.cells} cells).
+\end{itemize}
 
-\paragraph{Lean replay.} Lean~4 \cite{lean4} with Mathlib \cite{mathlib2020} replays parts of certificates: trusted
+\paragraph{Lean replay.} Lean~4 \cite{lean4} with Mathlib \cite{mathlib2020} replays certificate parts: trusted
 Python writes each statement from the spec, an untrusted \emph{planner} only the proof steps. A \emph{theorem}
-(one piece of a certificate for one spec: an identity, a cell's inequality, a counterexample) is \emph{accepted} if
-Lean reports no error and its proof uses only Lean's three axioms. Lean never changes a verdict; a verdict gets a
+(one piece of a certificate: an identity, a cell's inequality, a counterexample) is \emph{accepted} if
+Lean reports no error and its proof uses only Lean's standard axioms (propext, choice, Quot.sound). Lean never changes a verdict; a verdict gets a
 Lean label only if every theorem a deciding check needs is accepted (per cell, the cover left to Python); some
 checks are never replayed.
 
@@ -163,9 +167,10 @@ $F(u_L, u_R) = \tfrac12(f(u_L) + f(u_R)) - \tfrac12\max(|u_L|, |u_R|)(u_R - u_L)
 
 \paragraph{The formal reading.} The spec holds both fluxes, with $|x|$ spelled $\sqrt{x^2}$
 (Figure~\ref{fig:excerpt}). The sentence becomes the named claim \code{monotone\_under\_cfl} with bound $c = 1$:
-for every $\lambda > 0$ and all states with $\lambda|u_j| \le 1$ (the \emph{CFL box}), $H$ is non-decreasing in
-each argument (monotone). This is a choice of reading (``CFL $\le 1$'' at each cell of the stencil, ``monotone'' for the
-fully discrete $H$); a source that meant something else needs another reading.
+for every $\lambda > 0$ and all states with $\lambda|u_j| \le 1$ (the \emph{CFL box}: waves move at most
+one cell per step), $H$ is non-decreasing in
+each argument (monotone). This is our reading (``CFL $\le 1$'' at each cell of the stencil, ``monotone'' for the
+fully discrete $H$); another intended meaning needs another reading.
 
 \begin{figure}[t]\scriptsize
 \input{rusanov_excerpt.tex}
@@ -191,7 +196,7 @@ partials is affine on its cell (the flux is quadratic), so by the affine Farkas 
 wherever it is $\ge 0$. On the cell $u_i \ge u_{i\pm1} \ge 0$ the stored certificate for the middle partial is (the
 last constraint is the CFL box)
 \input{farkas_identity.tex}
-At $c = 334/1000$ and $c = 1/2$ it returns \R, each with its own pair.
+At $c = 334/1000$, just above $1/3$, and at $c = 1/2$ it returns \R, each with its own pair.
 
 \subsection{The bound $1/3$}\label{sec:third}
 
@@ -201,23 +206,20 @@ from the sign cell where $|u_i|$ is the larger ($u_i > 0 > u_{i\pm1}$) the middl
 other cell it differs (a test checks this on the spec's own $H$ at the values it tries, and only there). So ``$1/3$
 is the largest bound'' is our conclusion from the verdicts and this derivation, not a verdict. Since the scheme is
 also certified conservative and consistent, the table's Crandall--Majda row turns the certificate at
-$1/3$ into \V{} for the claim that the fully discrete scheme selects the entropy solution. That verdict rests on the
-Crandall--Majda theorem (not formalised; printed as a premise) and on an uncertified cover of the states by
+$1/3$ into a conditional \V{} for the claim that the fully discrete scheme selects the entropy solution, resting on
+the Crandall--Majda theorem (not formalised; printed as a premise) and on an uncertified cover of the states by
 cells.
 
 \subsection{Differential test against z3 and cvc5}\label{sec:differential}
 
-\paragraph{Design.} Our generator, seed fixed, writes \rn{diff.generated} cases in \rn{diff.kinds} kinds:
+\paragraph{Design.} Our seeded generator writes \rn{diff.generated} cases in \rn{diff.kinds} kinds:
 \rn{diff.cases} to compare and \rn{diff.empty} spellings built to empty the claim's
-domain. A preregistration, committed before the first generated-case result and not changed after it, fixed the
-generator, counts, comparison table and stop rules. An encoding written from each kind's statement, not from the
-checker's checks, turns each case into one sentence ``for all real $x_1,\ldots,x_n$: hypotheses imply conclusion''
+domain. A preregistration, committed before the first result and unchanged since, fixed the generator, counts, comparison table, stop rules. An encoding written from each kind's statement, not the checker's checks, turns each case into a sentence ``for all real $x_1,\ldots,x_n$: hypotheses imply conclusion''
 over $+, -, \times, /, |\cdot|$; it shares the checker's expression parser, whose faults would reach both sides. z3 \cite{z3} and cvc5 \cite{cvc5} each decide, within \rn{diff.limit}~s, whether the negation has a
 solution (\emph{holds} if none, \emph{fails} if one, its model checked exactly if rational). For most kinds the sentence is
 equivalent to the claim; for \code{tvd\_under\_cfl}, about every periodic grid, Harten's conditions at an interface
 are only sufficient and a few-cell grid only necessary (its \emph{holds} beside a \V{} is ``consistent on a weaker
-sentence''). A case the checker left at \U{} is not compared. Before any solver runs, the test's own rule, written
-after faults 1, 2 and 6 were known, decides if the domain is non-empty and every term defined on it.
+sentence''). A case the checker left at \U{} is not compared. Before solvers run, the test's rule, written after faults 1, 2 and 6 (\S\ref{sec:limits}) were known, checks that the domain is non-empty and every term defined.
 
 \begin{table}[t]\footnotesize
 \caption{The test against two SMT solvers. The compared run: \rv{diff.cases} generated cases in \rv{diff.kinds} of
@@ -231,7 +233,7 @@ not compared: the sentence is only sufficient, and the solvers say \emph{fails} 
 not compared: checker \U, solvers decided; a coverage loss of the checker & \rv{diff.nc.unknown.coverage} \\
 not compared: checker \U, solvers decided; the declared entropy pair is invalid & \rv{diff.nc.unknown.pair} \\
 not compared: both solvers timed out at \rv{diff.limit}\,s & \rv{diff.nc.timeout} \\ \midrule
-\emph{apart:} \rv{diff.empty} empty-domain spellings: solvers share the wrong \V{} / the test's rule flags &
+\emph{apart:} \rv{diff.empty} empty-domain spellings: checker's wrong \V{}, solvers agree / the test's rule flags &
 \rv{diff.empty.agree} / \rv{diff.empty.flagged} \\
 \bottomrule
 \end{tabularx}
@@ -239,18 +241,20 @@ not compared: both solvers timed out at \rv{diff.limit}\,s & \rv{diff.nc.timeout
 
 \paragraph{Result.} No answer disagreed (Table~\ref{tab:diff}); \rn{diff.notcompared} could not be
 compared (a sufficient sentence that fails says nothing of the claim). In \rn{diff.fails.unchecked} agreeing cases
-no solver model was rational, so agreement there rests on their sat answer (as preregistered; the checker's
+no solver model could be checked exactly (it held irrational values), so agreement there rests on the
+sat answer (as preregistered; the checker's
 witness is exact). Of the \rn{diff.nc.unknown} the checker left
 at \U{} and the solvers decided, \rn{diff.nc.unknown.coverage} are a coverage loss where the solvers did better
 (\rn{diff.nc.unknown.procedure} a missing procedure, \rn{diff.nc.unknown.witness} a witness search started where a
 denominator vanishes); in \rn{diff.nc.unknown.pair} our encoding counts an invalid entropy pair as \emph{fails}
-where both sides should say ill-posed (an encoding fault, unchanged since preregistration). After a checker fix, a judged run on \rn{fix1.oos} compared cases not
-drawn here has \rn{fix1.oos.unknown.after} such case (from \rn{fix1.oos.unknown.before}) and
-\rn{fix1.disagree} disagreements.
+where both sides should say ill-posed (an encoding fault, kept as preregistered). After a checker fix, a judged run on \rn{fix1.oos} compared cases not
+drawn here has \rn{fix1.oos.unknown.after} such case (from \rn{fix1.oos.unknown.before}), \rn{fix1.disagree} disagreements.
 
-\paragraph{The blind spot.} On \rn{diff.empty.agree} of \rn{diff.empty} spellings that empty a domain the solvers
-share the checker's wrong \V{} (the test's rule flags all \rn{diff.empty.flagged}): a universal statement over an
-empty set is vacuously true, and no decision procedure sees that from the sentence. This was fault 6, since fixed.
+\paragraph{The blind spot.} Of \rn{diff.empty} spellings that empty a domain, the checker wrongly said \V{} on
+\rn{diff.empty.agree} and the solvers agreed; on the rest it said \U{} or raised an error, and no solver said
+\emph{fails} (the test's rule flags all \rn{diff.empty.flagged}). A universal
+statement over an empty set is vacuously true, and no decision procedure sees that from the sentence. This was
+fault 6, since fixed.
 
 \paragraph{What the test does not show.} The solvers decide our encoding of a stated sentence, not a paper's
 intent: agreement checks only that sentence's logic; a misformalization shared by spec and encoding passes. Other
@@ -260,13 +264,13 @@ a printed sentence into a spec and a claim is not tested.
 \subsection{Lean replay counts}\label{sec:lean}
 
 In the pinned run (commit \code{\rn{lean.pin.keycommit}}, \rn{lean.pin.date}; every theorem the judge states for
-\rn{lean.pin.specs} specs, \rn{lean.all.limit} limit each), Lean accepts \rn{lean.pin.accepted} of
-\rn{lean.pin.theorems} distinct theorems. The \rn{lean.pin.notaccepted} others the planner could not prove (verdicts unchanged): \rn{lean.pin.tactic} failed at a tactic; \rn{lean.pin.heartbeat} (superbee's TVD claim via Harten's
-lemma) hit the time limit and, retried, Lean's heartbeat cap. After two planner fixes (commit
+\rn{lean.pin.specs} specs, \rn{lean.all.limit} each), Lean accepts \rn{lean.pin.accepted} of
+\rn{lean.pin.theorems} theorems. The planner failed on the other \rn{lean.pin.notaccepted} (verdicts unchanged): \rn{lean.pin.tactic} failed at a tactic; \rn{lean.pin.heartbeat} (superbee's TVD claim via Harten's
+lemma) hit the time limit and, retried, the heartbeat cap. After two planner fixes (commit
 \code{\rn{lean.fixed.commit}}), Lean accepts \rn{lean.fixed.pin.accepted} of \rn{lean.fixed.pin.theorems} over the
 pin's specs and \rn{lean.fixed.accepted} of \rn{lean.fixed.theorems} over all \rn{lean.fixed.specs} specs.
-Acceptance shows the certificate proves what our code stated, not that the statement means the claim (no independent
-reader checked them).
+Acceptance shows a certificate proves what our code stated, not that it means the claim (no
+independent reader checked).
 
 % ====================================================================================================
 \section{Discussion and limitations}\label{sec:limits}
@@ -280,17 +284,20 @@ is meant to return \U{} (fault 1 below is a known breach); the global order of a
 now needs a value at every state); (3)~a true amplification factor got \R, caught by the replay (now \U); (4)~a proof
 text could make Lean accept a later, false statement (a deny-list refuses forms we tried); (5)~another tool's
 interval exp/log could round the wrong way (now padded outward; tested, not proven); (6)~claims over an empty set
-were vacuously \V{} (\rn{emptyset.wrong.main} on main, by a sweep of our keys only; now ill-posed); (7)~latent: a
-JSON decimal read as a binary float (no recorded verdict used it). We know of no reported verdict they change.
+were vacuously \V{} (a separate sweep, of our keys only, found \rn{emptyset.wrong.main} such inputs on main before the fix; now
+ill-posed); (7)~latent: a
+JSON decimal read as a binary float (no recorded verdict used it). Beyond the wrong empty-domain \V{}s of \ref{sec:differential}, we know of no verdict in this paper that they
+change.
 
 \paragraph{What is trusted.} A small program replays search output for the class kinds' linear programs, the
 Lean planner and point counterexamples; not yet elsewhere (e.g.\ cell splitting). Trusted and tested, not proven:
 the exact checks (\rn{trust.size.percent}\% of the package's lines; a mutation run's tests caught
-\rn{mutation.killed} of \rn{mutation.run} sampled faults and missed \rn{mutation.survived}, which measures the tests,
-not the checker), the relation table and judge, and the code that writes Lean statements. Trusted and checked by
+\rn{mutation.killed} of \rn{mutation.run} sampled faults, missed \rn{mutation.survived} and timed out on
+\rn{mutation.timeout}, which measures the tests,
+not the checker), the relation table and judge, and the Lean statement writer. Trusted and checked by
 nothing: the formal reading, which a session chose and no specialist reviewed; the data files; and four unformalised
-theorems behind table rows (Lax--Richtmyer \cite{laxrichtmyer1956}, Lax--Wendroff, Crandall--Majda, Tadmor's entropy
-theory \cite{tadmor1987}), each printed as a premise. Harten's lemma is proved in Lean.
+theorems behind rows (Lax--Richtmyer \cite{laxrichtmyer1956}, Lax--Wendroff, Crandall--Majda, Tadmor's entropy
+theory \cite{tadmor1987}), printed as premises. Harten's lemma is proved in Lean.
 
 \paragraph{Who did the work.} Automated sessions of one model family wrote much of the checker and the test; no
 specialist reviewed them or this text, so an error they share passes every comparison.
