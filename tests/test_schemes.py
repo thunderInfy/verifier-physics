@@ -1,5 +1,7 @@
 """Tests for the discrete-scheme checker (physverify/schemes)."""
 import random
+import subprocess
+import sys
 from fractions import Fraction
 from math import factorial
 from pathlib import Path
@@ -155,8 +157,35 @@ def test_burgers_exact_solution_satisfies_characteristics():
     x = np.linspace(0, 1, 101)
     u = convergence.exact(pr, x, 0.3)
     assert np.max(np.abs(u - 0.5 - 0.25 * np.sin(2 * np.pi * (x - 0.3 * u)))) < 1e-14
-    with pytest.raises(AssertionError):
+    with pytest.raises(ValueError):
         convergence.exact(pr, x, 1.0)                                              # after the shock
+
+
+def test_burgers_exact_refuses_just_after_shock_time():
+    x = np.linspace(0, 1, 11)
+    for amp in (0.25, -0.25):                                                      # both signs form a shock
+        pr = {"kind": "burgers-sine", "mean": 0.5, "amplitude": amp}
+        t_star = 1 / (2 * np.pi * abs(amp))
+        with pytest.raises(ValueError, match="shock formation"):
+            convergence.exact(pr, x, t_star * (1 + 1e-9))
+
+
+def test_burgers_exact_values_unchanged_well_before_shock():
+    """Values computed with the earlier (assert-guarded) code, hard-coded."""
+    x = np.array([0.0, 0.1, 0.37, 0.5, 0.83])
+    u = convergence.exact({"kind": "burgers-sine", "mean": 0.5, "amplitude": 0.25}, x, 0.3)
+    assert u.tolist() == [0.3476498279656071, 0.4468936811378028, 0.7088246395633405, 0.7466718860592819,
+                          0.25012156703715294]
+    u = convergence.exact({"kind": "burgers-sine", "mean": 0.0, "amplitude": -0.4}, x, 0.2)
+    assert u.tolist() == [0.0, -0.35068950903602386, -0.2100489240205928, -4.898587196589413e-17, 0.4]
+
+
+def test_burgers_exact_guard_survives_python_O():
+    code = ("import numpy as np\nfrom physverify.schemes import convergence\n"
+            "try:\n    convergence.exact({'kind': 'burgers-sine', 'amplitude': 0.25}, np.zeros(3), 1.0)\n"
+            "except ValueError:\n    print('refused')\n")
+    out = subprocess.run([sys.executable, "-O", "-c", code], capture_output=True, text=True, check=True)
+    assert out.stdout.strip() == "refused"
 
 
 def test_three_checkers_one_claim(results):

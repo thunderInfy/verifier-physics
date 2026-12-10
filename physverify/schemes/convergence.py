@@ -125,7 +125,8 @@ def exact(problem: dict, x: np.ndarray, t: float) -> np.ndarray:
         # characteristics: u = g(x - u t), g = mean + amp*sin(2 pi .); smooth while
         # t < 1/(2 pi amp). Newton on the implicit equation until the residual is at round-off.
         mean = problem.get("mean", 0.0)
-        assert t * 2 * np.pi * amp < 1, "Burgers exact solution requested after shock formation"
+        if not (t * 2 * np.pi * abs(amp) < 1):
+            raise ValueError("Burgers exact solution requested at t >= 1/(2 pi |amp|) (after shock formation)")
         u = mean + amp * np.sin(2 * np.pi * x)
         for _ in range(100):
             xi = x - u * t
@@ -133,6 +134,8 @@ def exact(problem: dict, x: np.ndarray, t: float) -> np.ndarray:
             u = u - r / (1 + 2 * np.pi * amp * t * np.cos(2 * np.pi * xi))
             if np.max(np.abs(r)) < 1e-15:
                 break
+        else:
+            raise ValueError("Burgers exact solution: Newton did not converge")
         return u
     if problem["kind"] == "advection-smooth-step":
         # a C-infinity monotone step from 0 to amp on [x1, x2], constant outside: no extrema, and with

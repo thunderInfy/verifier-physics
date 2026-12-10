@@ -49,7 +49,7 @@ Three kinds of U appear in the last column:
 
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
-row. 94 files, 1,749 top-level functions and classes, 24,631 lines.
+row. 94 files, 1,749 top-level functions and classes, 24,634 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
@@ -57,9 +57,9 @@ row. 94 files, 1,749 top-level functions and classes, 24,631 lines.
 | domain | 42 | 985 | 11 |
 | io | 72 | 891 | 73 |
 | utils | 119 | 909 | 283 |
-| services | 384 | 0 | 5,471 |
+| services | 384 | 0 | 5,474 |
 | cli | 32 | 25 (bench plumbing, bench tables only) | 475 |
-| total | 1,749 | 18,306 | 6,325 |
+| total | 1,749 | 18,306 | 6,328 |
 
 So 74% of the package is trusted today, and kernel/ would hold 15,447 lines (63%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
