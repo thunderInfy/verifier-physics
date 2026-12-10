@@ -128,9 +128,10 @@ with a certificate, under the printed-decimal box semantics of the Runge-Kutta d
 every decimal literal goes through `physverify/typed_entry.py` with S = 6, and the printed object has the property
 iff some exact object in its box has it. `REFUTED` needs an interval enclosure over the whole box that violates the
 property at one exact point; `VERIFIED` needs an exact witness (the simplest rationals of each box, at most
-`rk_box.MAX_WITNESS_POINTS` points) and an exact proof for it. Every certificate is re-checked by a separate module
-that shares no code with its door except `schemes/univariate.py` (polynomial arithmetic and Sturm counts), which both
-trust (`phi_box_recheck.py`, `stencil_box_recheck.py`) before a verdict is printed. A
+`rk_box.MAX_WITNESS_POINTS` points) and an exact proof for it. Every certificate is re-checked, before a verdict is
+printed, by a separate module (`phi_box_recheck.py`, `stencil_box_recheck.py`) that shares no code with its door
+except `schemes/univariate.py` (polynomial arithmetic and Sturm counts), which door and re-check both use: a fault
+there can pass its own verdict (tests/test_recheck_imports.py lists this reach). A
 box `VERIFIED` says "a limiter (stencil) in the box", never "the printed" one, and names its witness. Neither door
 is wired into a claim kind yet (see the last paragraph).
 
