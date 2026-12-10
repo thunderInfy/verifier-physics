@@ -259,7 +259,7 @@ def _fake(n_ec: int, n_not: int, n_excl: int, own: int = 0):
                                   for rd in ("PRIMARY", "S")}})
     tr = {"rows": rows, "summary": T.summary(rows), "summary_old_reading": T.summary(rows), "rule": "D4",
           "julia_version": ["1.10.14"]}
-    meta = {"worktree_head": "x", "reader_tree": "t", "guard_pin": "g", "batch_d_sha256": "s"}
+    meta = {"worktree_head": "x", "run14_sha256": "r", "reader_tree": "t", "guard_pin": "g", "batch_d_sha256": "s"}
     rep = R.d_report(recs, tr, False, meta)
     return rep, R.d_markdown(rep)
 
@@ -321,6 +321,8 @@ def test_known_13_output_matches_a3prime_posthoc():
     assert got == want
     assert [r["verdict_text"] for r in s["runs"]] == [r["verdict_text"] for r in ph["runs"]]
     assert s["tripwire_a3"]["fired"] is False
+    # the committed output is from this run14.py (pinned in its prereg entry)
+    assert s["run14_sha256"] == hashlib.sha256(SCRIPT.read_bytes()).hexdigest()
     md = (OUT13 / "SUMMARY.md").read_text()
     for ln in md.splitlines():
         if ln.startswith("|") and not ln.startswith("|---"):

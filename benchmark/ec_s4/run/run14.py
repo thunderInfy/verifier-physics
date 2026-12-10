@@ -302,7 +302,8 @@ def known_md(s: dict, keys: list) -> str:
     L = [f"# EC s4 run 14, part (a): the 13 known keys, {POSTHOC.upper()}", "",
          f"Every line, count and table below is {POSTHOC}: these keys, their tripwire hits and the run-13 report "
          "were read before A3' was written. Not evidence of generality; never pooled with batch D.", "",
-         f"- ({POSTHOC}) worktree HEAD at start: `{s['worktree_head']}`",
+         f"- ({POSTHOC}) run14.py sha256 `{s['run14_sha256']}` (the worktree HEAD at start is in SUMMARY.json only: a "
+         "branch commit id changes on rebase)",
          f"- ({POSTHOC}) frozen reader tree `{s['reader_tree']}`; {s['guard_pin']}",
          f"- ({POSTHOC}) clone `{REPO}` at `{s['clone_commit']}`, clean = {s['clone_clean']}",
          f"- ({POSTHOC}) Python {s['python']}; TIMEOUT {s['timeout_s']} s wall clock per key per reading",
@@ -512,7 +513,7 @@ def d_markdown(rep: dict) -> str:
     L = [f"# {title}", "", cap, "",
          f"- batch D file sha256 `{rep['batch_d_sha256']}`; " +
          (f"TOY: the pin {D_SHA256} was NOT checked (toy mode)" if toy else f"equals the pin {D_SHA256}"),
-         f"- worktree HEAD at start `{rep['worktree_head']}`; frozen reader tree `{rep['reader_tree']}`; "
+         f"- run14.py sha256 `{rep['run14_sha256']}`; frozen reader tree `{rep['reader_tree']}`; "
          f"{rep['guard_pin']}",
          f"- A3' package tripwire per package (D6); TIMEOUT {rep['timeout_s']} s per key per reading; "
          f"truth: {rep['rule']}; Julia {', '.join(rep['julia_version']) or '(none)'}",
@@ -642,8 +643,8 @@ def main(a) -> int:
         head = git("rev-parse", "HEAD", cwd=ROOT)
     except (OSError, subprocess.CalledProcessError):
         head = None
-    meta = {"worktree_head": head, **g, "python": sys.version.split()[0],
-            "python_impl": platform.python_implementation()}
+    meta = {"worktree_head": head, "run14_sha256": sha256_file(Path(__file__)), **g,
+            "python": sys.version.split()[0], "python_impl": platform.python_implementation()}
     try:
         if a.known:
             run_known(TW, Path(a.clone), out13, meta)
