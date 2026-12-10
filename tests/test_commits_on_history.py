@@ -61,6 +61,9 @@ OFF_HISTORY = {
                 "3ae5619b on main"),
     "f4c17c2": ("benchmark/ec_s4/run/REPORT.md provenance note: the run 13 report commit on the work branch; rebased "
                 "to 271dc2de on main"),
+    "e2f48d9": ("benchmark/ec_s4/a3prime/out/posthoc13/SUMMARY.md: the worktree HEAD when the A3' post hoc run on reader "
+                "tree 9f06731 ran (the work-branch commit 'EC s4 A3' fix ... five-value shape for the frozen A2 scan'), "
+                "before the branch was rebased onto main"),
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a
