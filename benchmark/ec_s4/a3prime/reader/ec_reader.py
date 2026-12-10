@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 
 import ec_jl as J
+import ec_pm as PM
 from ec_poly import (RF, ONE, is_positive_atom, rf_equal, nf_positive, as_monomial, is_square_rational,
                      root_atom, Deadline)
 
@@ -199,6 +200,7 @@ class Source:
         # A3'-2: preference constants with a static default, and per file the `@static if` blocks read under them:
         # line ranges of branches not selected (dead) and of blocks whose condition is not decided
         self.prefs = J.preference_settings(files)
+        self.base_imports = PM.base_imports(files)
         self.static_ifs: dict[str, list] = {}
         self.dead: dict[str, list] = {}             # path -> [(first line, last line, record, branch index)]
         self.undecided: dict[str, list] = {}        # path -> [(first line, last line, record)]
@@ -275,9 +277,31 @@ class Source:
             self.dead_overloads += dead
         return self._overloads[path]
 
-    def hidden_why(self, name):
-        """D7: why a call of `name` cannot be resolved because part of the source defining it was not indexed."""
-        if name in REGISTERED_HELPERS or name not in self.hidden:
+    def unindexed_definitions(self, name):
+        """A3'-1: definitions of `name` the token scan finds (outside dead branches) that index_file did not index as
+        a method (bare `function name end` declarations aside): [loc]. Empty when the judgment sees every method."""
+        out = []
+        for path in sorted(self.texts):
+            live, _ = self.records(path, {name})
+            bare = J.bare_declaration_lines(self.texts[path], name)
+            indexed = {fd.def_line for fd in self.funcs.get(name, []) if fd.file == path and fd.owner_struct is None}
+            for _, line, form in live:
+                if line in bare and form in ("qualified", "unqualified", "parenthesised"):
+                    continue
+                if line not in indexed or form.startswith("inside @static if"):
+                    out.append(f"{path}:{line} ({form})")
+        return out
+
+    def shadows(self, name):
+        """A3'-1: the source defines a module-local `name` (an unqualified definition, no `import Base: name`)."""
+        if name in self.base_imports:
+            return False
+        return any(form == "unqualified" for path in self.texts for _, _, form in self.records(path, {name})[0])
+
+    def hidden_why(self, name, helpers_too=False):
+        """D7: why a call of `name` cannot be resolved because part of the source defining it was not indexed.
+        `helpers_too` (A3'-1): also for the registered helpers, whose bodies are now read."""
+        if (name in REGISTERED_HELPERS and not helpers_too) or name not in self.hidden:
             return None
         return f"{name} (a definition the reader did not index: {', '.join(sorted(set(self.hidden[name])))})"
 
@@ -464,8 +488,10 @@ class Static:
     ctor: dict = field(default_factory=dict)           # struct name -> constructor FuncDef (fields read)
     files_read: list = field(default_factory=list)     # every file a function the reading reads is defined in
     overloads: list = field(default_factory=list)      # R0.6: [{name, loc, form}] in those files
+    package_math: list = field(default_factory=list)   # A3'-1: accepted judgments (ec_pm.Judgment.as_json)
     preferences: list = field(default_factory=list)    # A3'-2: settings used to read `@static if` in read files
     preference_dead: list = field(default_factory=list)  # A3'-2: overload definitions in branches not selected
+    overloads_unused: list = field(default_factory=list)  # A3'-1: module-local R0.8 names the reading never names
 
 
 class Scanner:
@@ -476,6 +502,8 @@ class Scanner:
         self.seq = 0
         self.bodies = {}
         self.extra = []
+        self.named = set()            # A3'-1: every name a read body calls or mentions
+        self.pending_unused = {}      # A3'-1: (name, loc) -> Judgment, module-local R0.8 names not yet named
 
     def add(self, code, detail, loc, sub=""):
         self.seq += 1
@@ -512,13 +540,31 @@ class Scanner:
             todo += self.scan(fd, fd is self.key)
             todo += self.extra
             self.extra = []
+        self.check_unused()
         return self.st
+
+    def accept_pm(self, j):
+        """A3'-1: record an accepted judgment once (certificate static.package_math; tag [overload:package-math])."""
+        if all(x["name"] != j.name for x in self.st.package_math):
+            self.st.package_math.append(j.as_json())
+
+    def check_unused(self):
+        """A3'-1 (unused): a module-local definition of a name the reader refuses whenever it is called (R0.8) is
+        harmless while no read body names it; once one does, its judgment's reason is recorded."""
+        for (name, loc), j in list(self.pending_unused.items()):
+            if name in self.named:
+                del self.pending_unused[(name, loc)]
+                self.add(j.code, j.detail, loc)
 
     def check_file(self, path):
         """R0.6 (new in review, follow-up): the file `path` is read for this key; a method it defines on an operator
-        or a builtin the reader interprets is refused, always (no attempt to show it cannot apply). A3'-2 (draft): a
-        definition in a `@static if` branch not selected under the default preferences is not part of the source
-        read (listed in static.preference_dead)."""
+        or a builtin the reader interprets is refused. Changed by A3' (draft): a definition of a math name
+        (ec_pm.PM_NAMES) is judged by reading every same-source method of the name (ec_pm.judge): accepted if
+        each number method reduces to the math function, else refused with the judgment's reason ('operator
+        overload', or R2's 'type-specialised dispatch'); a module-local definition of a name whose call refuses
+        anyway (R0.8) is refused only if a read body names it; a definition in a `@static if` branch not selected
+        under the default preferences is not part of the source read (listed, A3'-2); any other definition refuses
+        as before."""
         if path in self.st.files_read:
             return
         self.st.files_read.append(path)
@@ -530,6 +576,16 @@ class Scanner:
         for name, line, form in self.src.overloads(path):
             loc = f"{path}:{line}" if line else path
             self.st.overloads.append({"name": name, "loc": loc, "form": form})
+            if name in PM.PM_NAMES and form in ("qualified", "unqualified", "parenthesised"):
+                j = PM.judge(self.src, name)
+                if j.ok:
+                    self.accept_pm(j)
+                    continue
+                if name in PM.UNUSED_OK and form == "unqualified" and name not in self.src.base_imports:
+                    self.pending_unused[(name, loc)] = j
+                    continue
+                self.add(j.code, j.detail, loc)
+                continue
             detail = name if form in ("qualified", "unqualified", "parenthesised") else f"{name} ({form})"
             self.add("operator overload", detail, loc)
         for d in self.src.dead_overloads:
@@ -601,6 +657,13 @@ class Scanner:
         called_fn_nodes = set()
         power_exps = set()
         for nd in J.walk_nodes(b):
+            # A3'-1 (unused): every name the body calls or mentions, type subtrees included (over-counting only
+            # makes a definition count as used)
+            if nd.kind == "id":
+                self.named.add(nd.args[0])
+            elif nd.kind == "field" and isinstance(nd.args[1], str):
+                self.named.add(nd.args[1])
+        for nd in J.walk_nodes(b):
             if id(nd) in skip:
                 continue
             loc = f"{fd.file}:{nd.line}"
@@ -654,6 +717,20 @@ class Scanner:
                     self.add("unparsed", f"call of the local value {name}", loc)
                     continue
                 shadowed =name in BUILTINS and self.src.defines(name, len(nd.args[1]))
+                if shadowed and name in PM.PM_NAMES:
+                    # A3'-1: every same-source method of the name is read; if each number method is the math
+                    # function, the call is read as the builtin (no D6 inlining, no R2 on the builtin), and the
+                    # files of those methods are read (R0.6 judges the other definitions there)
+                    j = PM.judge(self.src, name)
+                    for m in self.src.funcs.get(name, []):
+                        self.check_file(m.file)
+                    if j.ok:
+                        self.accept_pm(j)
+                    else:
+                        # not the math function: the judgment's reason, and the method is not inlined (its body
+                        # was read by the judgment; D6 inlining could only add reasons, never a verdict)
+                        self.add(j.code, j.detail, loc)
+                    continue
                 if shadowed and name in ("ifelse", "SVector", "tuple"):
                     self.add("external call", f"{name} (a same-source method shadows the builtin)", loc)
                     continue
@@ -881,6 +958,19 @@ class Scanner:
                 if len(fd.params) == 2:
                     self.scope_macros(fd, arith_only=True)    # S3 (changed in review: was not checked)
             desc["source"] = out
+        # A3'-1 (draft): no name trust. The helper's same-source methods are read (ec_pm M4, M5) and each number
+        # method must be the log mean (resp. its reciprocal); a package log the body calls is judged too. The value
+        # is still read by N4 (the exact function, [helper:math]); the series branch is what M5 measures.
+        j = PM.judge(self.src, name)
+        desc["rule"] = "N4 [helper:math], body read (A3' M4/M5)"
+        desc["a3"] = j.as_json()
+        if j.ok:
+            self.accept_pm(j)
+            if self.src.funcs.get("log") and PM.judge(self.src, "log").ok:
+                self.accept_pm(PM.judge(self.src, "log"))
+        else:
+            fds = [fd for fd in self.src.funcs.get(name, []) if fd.owner_struct is None]
+            self.add(j.code, j.detail, fds[0].loc if fds else self.key.loc)
         self.st.helpers[name] = desc
 
 
@@ -1253,6 +1343,7 @@ class Evaluator:
             self.static.reachable.append(fd)
             self.scanner.scope_macros(fd)
             self.scanner.scan(fd, False)
+            self.scanner.check_unused()          # A3'-1: a late body may name a module-local R0.8 name
             if len(self.static.reasons) > n_before:
                 raise Stop("late static reason")
         rec = (fd.name, fd.loc)
@@ -1660,8 +1751,10 @@ class Evaluator:
                 self.sink("external call", f"{name}(...) with {len(vals)} arguments", loc)
                 raise Stop("new")
             return StructV(T, dict(zip(fields, vals)))
-        if name in BUILTINS and self.src.defines(name, len(args)):
-            # D6: a same-source method that matches the call answers it, not the builtin
+        if (name in BUILTINS and self.src.defines(name, len(args))
+                and not (name in PM.PM_NAMES and PM.judge(self.src, name).ok)):
+            # D6: a same-source method that matches the call answers it, not the builtin (A3'-1: unless every
+            # number method of the name was read and is the math function, which the builtin reading computes)
             if name in ("SVector", "tuple", "ifelse"):
                 self.sink("external call", f"{name} (a same-source method shadows the builtin)", loc)
                 raise Stop("shadowed builtin")

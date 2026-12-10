@@ -41,6 +41,10 @@ HELPER_SENTENCE = (
     '"VERIFIED [helper:math]" means the formula the code encodes is EC. It does not mean the floating-point code '
     "conserves entropy exactly.")
 LIT_SENTENCE = ("VERIFIED with [lit:text] means the formula the text encodes is EC, not that the float64 code is.")
+# A3' (draft): every acceptance of a package method of a math name is listed in static.package_math
+PM_SENTENCE = ("[overload:package-math]: package methods of math names were read and each method a number can "
+               "select was shown to compute the math function on the domain where the reading evaluates it "
+               "(A3'); static.package_math lists each method (file:line) and the argument used.")
 
 
 # ------------------------------------------------------------------------------------------------ M3 pairs
@@ -276,6 +280,8 @@ def check_key(files: dict, path: str, system: str, line=None, name=None, reading
         reasons = [Reason(rank_of("unparsed"), "unparsed", stop_msg, fd.loc)]
     cert["reasons_all"] = [r.as_json() for r in reasons]
     tags = sorted(set(kr.static.file_tags if kr.static else []))
+    if kr.static is not None and kr.static.package_math:
+        tags = sorted(set(tags) | {"overload:package-math"})          # A3'-1
     if kr.ev is not None:
         tags = sorted(set(tags) | kr.ev.tags | ({"helper:math"} if kr.alg.helpers_used else set()))
         lits = _dedupe(kr.ev.literals, lambda r: (r["text"], r["loc"]))
@@ -295,6 +301,7 @@ def check_key(files: dict, path: str, system: str, line=None, name=None, reading
     if all(r["zero"] for r in residuals):
         cert["helper_sentence"] = HELPER_SENTENCE if "helper:math" in tags else None
         cert["lit_sentence"] = LIT_SENTENCE if "lit:text" in tags else None
+        cert["pm_sentence"] = PM_SENTENCE if "overload:package-math" in tags else None
         return _finish(cert, "VERIFIED", None, [], timing, recheck)
     # W7: a system parameter the reading never takes from the equations may be fixed by the source (N1: "symbolic
     # unless the method's signature or body fixes a value"; N5: "a parameter fixed by the source keeps its value"),
@@ -351,8 +358,11 @@ def _static_json(kr):
         "file_tags": st.file_tags,
         "files_read": st.files_read,
         "operator_overloads": st.overloads,      # R0.6
+        "package_math": st.package_math,         # A3'-1, -3: accepted judgments
         "preferences": st.preferences,           # A3'-2: `@static if` blocks in read files, settings used
         "preference_dead": st.preference_dead,   # A3'-2: definitions in branches not selected
+        "overloads_unused": [{"name": n, "loc": l, "judgment": j.detail}
+                             for (n, l), j in sorted(kr.scanner.pending_unused.items())],
     }
 
 

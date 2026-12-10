@@ -655,6 +655,24 @@ _RE_SHORT_DEF = re.compile(r"^[ \t]*(?:@[\w.]+[ \t]+)*(?:[A-Za-z_][\w.]*\.)?([^\
 _RE_STRUCT = re.compile(r"\bstruct\s+([^\W\d]\w*)")
 
 
+def bare_declaration_lines(src: str, name: str) -> set:
+    """A3'-1: lines of `function name end` declarations (no method) in the text."""
+    try:
+        toks = tokenize(src)
+    except JuliaParseError:
+        return set()
+    out = set()
+    for j, t in enumerate(toks):
+        if t.kind == "kw" and t.text == "function" and toks[j + 1].kind in ("id", "op"):
+            try:
+                nm, k = _sig_name(toks, j + 1)
+            except JuliaParseError:
+                continue
+            if nm == name and _bare_declaration(toks, j, k):
+                out.add(toks[j + 1].line)
+    return out
+
+
 def definition_names(src: str, skip_lines=()):
     """Every name the text defines as a function or struct, counted by occurrence, from the tokens (or, if the text
     does not tokenize, by a regex over the raw text). Over-counting is safe: it is compared with what index_file
