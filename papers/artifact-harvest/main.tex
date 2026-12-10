@@ -907,14 +907,21 @@ applied (the report's \code{stop} list is empty), so the report was written with
 % =====================================================================================================
 \section{Round 6: the same claims, after changing how keys are made}\label{sec:r6}
 
+A claim is \emph{reached} when an adapter written by a model session made the package's own code take one step in
+the smoke check, so the probe can be pointed at that step; M3 counts the reached claims (M3p, below, counts only
+those where the probe then ran). A \emph{key} is the unit one adapter serves (redefined for this round below); one
+key can carry several claims.
+
 \textbf{Headline}\gP. Round~6 ran the step-map probe again on the \hn{rSixClaims} in-domain claims of round~5,
 after changing the adapter pipeline. \hn{rSixMThree} of \hn{rSixClaims} claims were reached (M3), on
 \hn{rSixReachedKeys} keys, all in \hn{rSixReachedRepo}. All \hn{rSixAccepted} of \hn{rSixMThree} reached claims are
-\vw{ACCEPTED} and \hn{rSixCandidate} are \vw{CANDIDATE}: the round found no defect. Here \vw{ACCEPTED} means the
-probe read the step the code executes and that step met the order the documentation states. It is the expected
-outcome with nothing caught. It says the published scheme and the code agree on these claims; it does not say the
-packages are correct. The counts are from \fp{benchmark/claims_r6/REPORT_R6_M3.json}, which is generated from the
-run of record, and its claim-by-claim table.
+\vw{ACCEPTED} and \hn{rSixCandidate} are \vw{CANDIDATE}: the probe flagged no defect. Here \vw{ACCEPTED} means the
+probe read the step the code executes and that step met the order the documentation states. Round~6 did not split
+\vw{ACCEPTED} into certified and within the rounding bound, as round~5 did (Section~\ref{sec:r5b}), so this
+section does not say how strong each of the \hn{rSixAccepted} is. \vw{ACCEPTED} is what one would see if the docs and the
+code agree. So it is good news about these claims, but it is not a test the checker passed by catching something,
+and it is not a proof that the package is correct. The counts are from \fp{benchmark/claims_r6/REPORT_R6_M3.json},
+which is generated from the run of record, and its claim-by-claim table.
 
 \textbf{What changed from round~5} (\fp{benchmark/adapters_r6/README.md}, \fp{CONTRACT_R6.md}). A key is now
 (repository, function, scheme), not (repository, function string), so a family string such as
@@ -930,19 +937,25 @@ not the state's. \hn{rSixKeptKeys} keys kept their round-5 adapter unchanged bec
 (\code{run\_r5.outcome\_of}) does, and that code also counts an adapter that failed at construction. M3p counts a
 claim only if its outcome came from a probe that ran, read from a closed table of causes (preregistration entry of
 2026-12-08 in \fp{benchmark/claims_r6/PREREG_R6_SAMPLE.md}). Round~5 had M3 \hn{rFiveReached} of \hn{rFiveInDomain}
-claims and M3p \hn{rSixRFiveMThreeP} of \hn{rFiveInDomain} claims. The preregistered gate before any new claim is
-drawn is M3 at least \hn{rSixMThreeBar} and M3p at least \hn{rSixMThreePBar}, both of \hn{rSixClaims} claims.
+claims and M3p \hn{rSixRFiveMThreeP} of \hn{rFiveInDomain} claims. The preregistered gate is M3 at least
+\hn{rSixMThreeBar} and M3p at least \hn{rSixMThreePBar}, both of \hn{rSixClaims} claims. Passing it is what allows
+new claims to be drawn from the round~6 sample; until both hold, none is drawn. M3~=~\hn{rSixMThree} meets its bar
+with no margin.
 
-\textbf{The gate, read two ways}\gP. Both lines are in the report and carry equal weight.
+\textbf{The gate, read two ways}\gP. Both lines are in the report and carry equal weight. In plain terms:
+the \hn{rSixLsrkKeys} adapters for the low-storage Runge--Kutta (LSRK) methods of ClimaTimeSteppers.jl do a little
+arithmetic of their own before handing the right-hand side to the package. Our rules forbid that, apart from one
+exact form we allowed after the adapters were written. Count their \hn{rSixLsrkClaims} claims and the gate passes;
+leave them out and it fails.
 \begin{description}[style=nextline,leftmargin=2.2em,font=\normalfont\itshape]
-\item[(a) under the LSRK wrapper convention] M3p = \hn{rSixMThreePa} of \hn{rSixClaims} claims. The gate
-  \hn{rSixGateA}.
-\item[(b) without it] the \hn{rSixLsrkClaims} claims of ClimaTimeSteppers.jl on its low-storage keys
-  (\hn{rSixLsrkList}; \hn{rSixLsrkKeys} keys) counted as not probe-ran: M3p = \hn{rSixMThreePb} of \hn{rSixClaims}
-  claims. The gate \hn{rSixGateB}.
+\item[(a) under the LSRK wrapper convention (the allowed form counts)] M3p = \hn{rSixMThreePa} of \hn{rSixClaims}
+  claims. The gate \hn{rSixGateA}.
+\item[(b) without it] the \hn{rSixLsrkClaims} claims on the LSRK keys (\hn{rSixLsrkList}; \hn{rSixLsrkKeys} keys)
+  counted as claims the probe did not run on: M3p = \hn{rSixMThreePb} of \hn{rSixClaims} claims, below the bar of
+  \hn{rSixMThreePBar}. The gate \hn{rSixGateB}.
 \end{description}
-The gate is evaluated on (a), as preregistered, and it passes only because of those \hn{rSixLsrkClaims} claims. Their
-adapters wrap the right-hand side as $\alpha f + \beta\,\mathit{du}$, with $\alpha$ and $\beta$ supplied by the code at
+The gate is evaluated on (a), as preregistered, and it passes only because of those \hn{rSixLsrkClaims} claims. The
+mechanism: their adapters wrap the right-hand side as $\alpha f + \beta\,\mathit{du}$, with $\alpha$ and $\beta$ supplied by the code at
 its call site. That is arithmetic in a wrapper, which the round-5 contract forbids. A dated entry permits this one
 form, checked character for character after normalising whitespace and a trailing comma; it was added after the round-6 writers finished
 and before any round-6 smoke or probe run. It is a convention we chose, not a result of the run. The smoke check also
@@ -968,7 +981,8 @@ round-5 adapter, unchanged.}
 \label{tab:r6reach}
 \end{table}
 
-\textbf{Soundness gate and rerun}\gP. Before any probe, the 13.5 set rerun inside the round-6 run gave
+\textbf{Soundness gate and rerun}\gP. Before any probe, the soundness fixtures (preregistration item 13.5:
+known-good steps, steps that must be rejected, and deliberately broken copies of real step code), rerun inside the round-6 run, gave
 \hn{rSixSoundItems} items and \hn{rSixSoundVerdictChanges} verdict changes. The probe was run twice: the first run's
 Python environment had been built on a different interpreter patch release from the recorded one, which a dated
 deviation entry records as found late (\fp{ENV_REBUILD_R6.md}), and the rerun on the corrected environment is the
@@ -976,10 +990,11 @@ result of record. The two runs agree on all \hn{rSixRerunAgree} of \hn{rSixRerun
 \hn{rSixRerunFields} compared fields, and \hn{rSixRerunTracesFileOnly} of \hn{rSixRerunTraces} probe traces are equal
 apart from the adapter's path (\fp{RERUN_COMPARE_R6.md}).
 
-\subsection*{Found after the round~5 run (2026-12-08): a closed-list fill asserted a false order}
+\subsection*{Found after the round~5 run (2026-12-08): when the docs gave no order, we took one from the scheme's
+name, and one of these was wrong}
 
 When the docs name a scheme but state no order, round~5's resolver takes the order from a closed list of classical
-names. That fill never reads what the evidence says about the scheme. For \hn{fillChangedRepo} claim
+names (RK4 gives order~4, and so on); we call this a \emph{fill}. The fill never reads what the evidence says about the scheme. For \hn{fillChangedRepo} claim
 \#\hn{fillChangedNum} the scheme string is \code{RK4}, so the fill gave order \hn{fillOldOrder}. The docstring the
 writers cited calls these Jameson multistage schemes, meant for steady problems, and says they ``are not time
 accurate''. The order was our claim, and it was false. The claim was never reached, in round~5 or round~6, so no
@@ -991,17 +1006,18 @@ that is not a number. Unreadable or missing evidence gives no fill. These criter
 executed is the re-resolution: the committed round-5 writer outputs, resolved with each rule by the script that
 writes this paper, give this claim order \hn{fillNewOrder} under the new rule (criteria \hn{fillChangedCriteria}),
 and \hn{fillChanged} of \hn{fillRFiveFills} round-5 fills changes. An audit of every order set from a name in
-rounds 4 to 6 (\fp{benchmark/claims_r7/AUDIT_FILL_R7.md}) found \hn{fillAuditNameOrders}, \hn{fillAuditContradicted}
-of them contradicted by its evidence, and \hn{fillAuditReal} reported verdicts resting on one.
+rounds 4 to 6 (\fp{benchmark/claims_r7/AUDIT_FILL_R7.md}) found \hn{fillAuditNameOrders} orders that came from a name alone,
+\hn{fillAuditContradicted} of them contradicted by its evidence, and \hn{fillAuditReal} reported verdicts resting on one.
 
 % =====================================================================================================
 \section{Round 7: two classifications, and a constructor call that names no single method}\label{sec:r7}
 
 Round~7 has two parts so far. The first moves some claims out of the count by rules written after rounds 5 and 6.
 The second reaches the two Trixi.jl claims that round~6 left as NOT REACHED, and in doing so finds that the docs'
-constructor calls do not name one method. The preregistration calls this second part G1, a name unrelated to the
-loader's guard G1 (Section~\ref{sec:guards}). Every rule is a dated entry in \fp{benchmark/claims_r7/PREREG_R7.md}; the
-counts are from \fp{REPORT_RECLASS_R7.json} and the G1 results from \fp{REPORT_G1_R7.json} (its sha256 checked against
+constructor calls do not name one method. We call this second part \emph{the Trixi part} (the preregistration
+and the file names call it G1, a name unrelated to the loader's guard G1 of Section~\ref{sec:guards}). Every rule
+is a dated entry in \fp{benchmark/claims_r7/PREREG_R7.md}; the counts are from \fp{REPORT_RECLASS_R7.json} and the
+Trixi part's results from \fp{REPORT_G1_R7.json} (its sha256 checked against
 the PIN in \fp{REPORT_G1_R7.md}), both in that directory.
 
 \textbf{The entries, in order, and when each was written.} Each entry says in its first lines what was known when
@@ -1011,13 +1027,13 @@ it was written; we repeat that here.
   the claims it moves as NOT REACHED. It calls itself ``a rule made after seeing outcomes''.
 \item[\hn{rSevenGradesDate}, two evidence grades for compiled code] Defines COMPUTED-TRANSCRIBED and RECOVERED before
   any code for them exists. Its item~3 also applies one post-hoc label (moose \#20, below).
-\item[\hn{rSevenGOneDate}, G1, the Trixi.jl member channel] Written after both G1 spikes, so after we knew the
+\item[\hn{rSevenGOneDate}, the Trixi part: the Trixi.jl member channel] Written after both spikes of the Trixi part, so after we knew the
   coefficients and their order residuals at three BLAS settings. It says every rule in it was chosen knowing those
   residuals. It states the expected outcome of both probes.
 \item[\hn{rSevenAnugaDate}, anuga COMPUTED-TRANSCRIBED, the error branch and the wheel limit] Written after
   groundwork whose result cannot depend on any claim's outcome, and before any helper was transcribed or any probe
   input chosen.
-\item[\hn{rSevenWritersDate}, G1 adapter writers] Written after the member records were frozen and before any
+\item[\hn{rSevenWritersDate}, the Trixi part: adapter writers] Written after the member records were frozen and before any
   writer session for these keys existed.
 \item[\hn{rSevenRulingsDate}, anuga: the domain of \#3/\#4, and mutants equivalent at the entry point] Written after
   the phase~A mutation results and before any phase~B run. No claim outcome had been computed.
@@ -1038,24 +1054,38 @@ rows the JSON marks post hoc are the three subtractions, and each cites the entr
 
 Two things are separate here. The \emph{rules} were written after the outcomes they act on were known, and they are
 post hoc. Their \emph{application} was predicted: item~3 of the first entry names the set it expects to move,
-stated before the rules were run, and the report finds the moved set equal to it. Nobody moved a claim by hand. One
-weakness remains: the link-chain record that decides UNDER-SPECIFIED was built on the same day, after the expected
-answer was known (the report says so). So for every round~7 result we give both denominators, the preregistered
+stated before the rules were run, and the report finds the moved set equal to it. Why the difference matters: a
+rule written after seeing results could be shaped to drop inconvenient claims, and predicting its effect does not
+remove that risk. What the prediction does show is that the written rule moved exactly the claims named, and that
+nobody moved a claim by hand. A further weakness: the link-chain record that decides UNDER-SPECIFIED was built on
+the same day, after the expected answer was known (the report says so). Because the risk remains, for every
+round~7 result we give both denominators, the preregistered
 \hn{rSevenPrereg} claims and the \hn{rSevenAfter} after the entry. Neither one replaces the other.
 
 \begin{table}[!tbp]
 \centering\footnotesize
 \input{r7_count_table.tex}
-\caption{The round~7 count chain, all \hn{rSevenRows} rows. Generated by \fp{tools/harvest_numbers.py} from
-\fp{benchmark/claims_r7/REPORT_RECLASS_R7.json}, which writes no report unless its sums hold (rows 0--3, 4--7, 7--10,
-11--13, 13--16); the script checks them again. ``Licensed by'' names the \fp{PREREG_R7.md} entry by date, title and
-item, and the script checks that the entry exists with that date. Row~10's label dates from before the G1 probe.}
+\caption{The round~7 count chain, all \hn{rSevenRows} rows, in three blocks separated by rules. Block~A (rows
+0--3): where the \hn{rSevenQueue} come from. Block~B (rows 4--10): the \hn{rSevenPrereg} preregistered claims down
+to \hn{rSevenAfter}. Block~C (rows 11--16): the \hn{rSevenReclass} reclassified claims down to
+\hn{rSevenReclassAfter}. A number that appears twice (rows 1 and 4; rows 2 and 11) is the same set of claims, carried
+into the next block. The sums: $\hn{rSevenQueue} = \hn{rSevenPrereg} + \hn{rSevenReclass} + 0$;
+$\hn{rSevenPrereg} - \hn{rSevenUnderSpec} - \hn{rSevenNoRhs} = \hn{rSevenAfter}$;
+$\hn{rSevenAfter} = \hn{rSevenReachedRSix} + \hn{rSevenPrecheck} + \hn{rSevenPending}$;
+$\hn{rSevenReclass} - \hn{rSevenMoose} = \hn{rSevenReclassAfter}$;
+$\hn{rSevenReclassAfter} = \hn{rSevenAnuga} + \hn{rSevenParked} + \hn{rSevenDeNr}$. Generated by
+\fp{tools/harvest_numbers.py} from \fp{benchmark/claims_r7/REPORT_RECLASS_R7.json}, which writes no report unless
+these sums hold; the script checks them again. Row~9's ``still counted'' means still in the denominator, so those
+claims count against the reach rate. ``Licensed by'' names the \fp{PREREG_R7.md} entry by date, title and
+item, and the script checks that the entry exists with that date. Row~10's label dates from before the probe of the Trixi part, which it calls G1.}
 \label{tab:r7chain}
 \end{table}
 
-\textbf{G1: the docs name a family, not a method.} This finding comes from two spikes run before the
-probe, not from a pinned run. Trixi.jl \#0 and \#1 claim second and third order for the
-methods built by \code{PairedExplicitRK2(6, tspan, semi)} and \code{PairedExplicitRK3(8, tspan, semi)}. These calls
+\textbf{The Trixi part: the docs name a family, not a method.} The documented call does not fix the method's
+numbers. It runs an optimiser, and the number of threads the linear-algebra library uses shifts the optimiser's
+input very slightly, enough to make it land on different coefficients. So a verdict has to be about one frozen set of coefficients (a \emph{member} of the family),
+not about the call. The details follow. This finding comes from two spikes run before the probe, not from a pinned
+run. Trixi.jl \#0 and \#1 claim second and third order for the paired explicit Runge--Kutta (PERK) methods built by \code{PairedExplicitRK2(6, tspan, semi)} and \code{PairedExplicitRK3(8, tspan, semi)}. These calls
 build their coefficients with an optimiser over the eigenvalues of the semidiscretisation's Jacobian. On our VM the
 Jacobian is bitwise stable. The eigenvalues are not: under multithreaded OpenBLAS they move by about
 $10^{-\hn{gOneSpecRelExp}}$ relative, and the optimiser turns that into different coefficients. At BLAS threads
@@ -1087,15 +1117,18 @@ The writers were blind, but they were not independent: they share one model and 
 
 \textbf{Results}\gP. Both claims are in both denominators: \hn{gOneReached} of \hn{rSevenPrereg} preregistered claims
 and \hn{gOneReached} of \hn{rSevenAfter} after the entry. With round~6's \hn{rSevenReachedRSix}, \hn{rSevenReachedNow}
-of the \hn{rSevenAfter} claims have now been reached (\hn{rSevenReachedNow} of \hn{rSevenPrereg}). Both expected
-outcomes below were written in the G1 entry of \hn{rSevenGOneDate}, and the writer rules on \hn{rSevenWritersDate},
+of the \hn{rSevenAfter} claims have now been reached (\hn{rSevenReachedNow} of \hn{rSevenPrereg}); reached means
+the probe could be run on them, not that they were checked correct. Both expected
+outcomes below were written in the Trixi part's entry of \hn{rSevenGOneDate}, and the writer rules on \hn{rSevenWritersDate},
 before the probe ran.
 \begin{description}[style=nextline,leftmargin=2.2em,font=\normalfont\itshape]
 \item[Trixi.jl \#0, for the member with sha256 \code{\hn{gOneZeroSha}\ldots}] \vw{\hn{gOneZeroVerdict}}. Orders 1 to
   \hn{gOneZeroVerOrder} are \vw{VERIFIED} on both the autonomous and the non-autonomous side: the order conditions
   hold exactly in the rationals of the stored doubles. Expected: order~2 exact. Comparison: \hn{gOneZeroMatch}.
-\item[Trixi.jl \#1, for the member with sha256 \code{\hn{gOneOneSha}\ldots}] \vw{\hn{gOneOneVerdict}}, with order~3
-  \vw{COMPUTED-WITHIN-BOUND}. It is not certified. Expected: ``at best COMPUTED-WITHIN-BOUND, never VERIFIED''.
+\item[Trixi.jl \#1, for the member with sha256 \code{\hn{gOneOneSha}\ldots}] Order~3 holds only within the rounding
+  bound, with a margin of a factor of \hn{gOneOneTightFactor} on the tightest row, and only for this member: on
+  another machine the docs call can build another member, with another grade (``Secondary line'', below). On that
+  basis the verdict is \vw{\hn{gOneOneVerdict}}, with order~3 \vw{COMPUTED-WITHIN-BOUND}. It is not certified. Expected: ``at best COMPUTED-WITHIN-BOUND, never VERIFIED''.
   Comparison: \hn{gOneOneMatch}.
 \end{description}
 Here is where ``within bound'' sits for \#1. Against the stored stage times $c$, the order conditions up to order~3
@@ -1114,19 +1147,24 @@ a different grade, and it would be grading a different method.
 \textbf{anuga: a grade for compiled helpers.} The \hn{rSevenAnuga} anuga claims among the \hn{rSevenReclassAfter}
 (generic RK2/RK3: \#3, \#4, \#11, \#12) do their state arithmetic in compiled C helpers, which our exact types
 cannot enter. The entry of \hn{rSevenGradesDate} defined a grade for this case, COMPUTED-TRANSCRIBED, before any
-code for it existed. We transcribed the \hn{rSevenCtHelpers} operations that write the state (three C helpers and
-one numpy division) into Python. Each transcription was checked bit for bit against the shipped wheel's compiled
-entry points on doubles, on \hn{rSevenCtBitSets} input sets, with a mutation control: of \hn{rSevenCtMutAll} seeded
-faults, \hn{rSevenCtMutKilled} were caught and \hn{rSevenCtEquiv} is EQUIVALENT-AT-INTERFACE (below). The shipped
-Python orchestration was then run with the transcriptions in place of the helpers, on exact arithmetic, and the
-coefficient table read from that run. So the grade is about the transcription run on exact arithmetic, not about
-the compiled bytes, and the bitwise check is an inductive check at the probed inputs, not a proof of the
-transcription. COMPUTED-TRANSCRIBED is its own grade, on its own line in every table. It is never merged into
+code for it existed. In short: we copied the compiled helpers into Python, confirmed that the copy gives identical
+bits to the real compiled code on \hn{rSevenCtBitSets} test inputs (evidence, not proof), and then ran the copy in
+exact arithmetic. The grade is about the copy. In detail: we transcribed the \hn{rSevenCtHelpers} operations that
+write the state (three C helpers and one numpy division) into Python. Each transcription was checked bit for bit
+against the shipped wheel's compiled entry points on doubles, on those \hn{rSevenCtBitSets} input sets. As a control
+on that check, we planted deliberate small errors (\emph{seeded faults}, for example a flipped sign or a wrong
+array index) in copies of the transcription: of \hn{rSevenCtMutAll}, the bitwise check caught
+\hn{rSevenCtMutKilled}, and \hn{rSevenCtEquiv} is EQUIVALENT-AT-INTERFACE, meaning it behaves identically at the
+entry point the code calls (below). The shipped Python orchestration was then run with the transcriptions in place
+of the helpers, on exact arithmetic, and the coefficient table read from that run. So the grade is about the
+transcription run on exact arithmetic, not about the compiled bytes, and the bitwise check is evidence at the probed
+inputs only, not a proof that the transcription is right. COMPUTED-TRANSCRIBED is its own grade, on its own line in every table. It is never merged into
 \vw{VERIFIED} or \vw{COMPUTED-WITHIN-BOUND}.
 
 \textbf{Results.} Table~\ref{tab:r7anuga} has one line per claim; all \hn{rSevenCtGraded} are COMPUTED-TRANSCRIBED.
 \begin{description}[style=nextline,leftmargin=2.2em,font=\normalfont\itshape]
-\item[\#3 and \#11, generic RK2] The table is Heun's method exactly: every entry of $A$, $b$ and $c$ has radius~0.
+\item[\#3 and \#11, generic RK2] The table is Heun's method exactly: every entry of $A$, $b$ and $c$ has \emph{radius}~0 (an entry's radius is how far rounding could
+  have moved it).
   The order conditions pass exactly up to order~2 and fail at order~3. Graded COMPUTED-TRANSCRIBED, order~2.
 \item[\#4 and \#12, generic RK3] The table is the Shu--Osher SSP-RK3. $A$ and $c$ are exact. The order conditions
   pass exactly up to order~3 at the computed $b = (1/6, 1/6, 2/3)$ and fail at order~4; that exact pass is what the
@@ -1194,11 +1232,13 @@ that the shallow-water step uses the same C kernels as the generic one; the trac
 round~5 record is left as it stands.
 
 \textbf{Where the count stands.} Of the \hn{rSevenReclassAfter} reclassified claims, \hn{rSevenCtGraded} (the anuga
-generic RK2/RK3 claims) are now graded COMPUTED-TRANSCRIBED. They are outside both denominators, so the
+generic RK2/RK3 claims) are now graded COMPUTED-TRANSCRIBED. They are outside both denominators, because round~5
+had already classed them as compiled at the adapter stage, outside the preregistered \hn{rSevenPrereg} (row~2 of
+Table~\ref{tab:r7chain}), so the
 \hn{rSevenPrereg} preregistered claims and the \hn{rSevenAfter} after the entry are unchanged. Of the rest of the
 \hn{rSevenReclassAfter}, the JSON records \hn{rSevenParked} moose claims as parked and \hn{rSevenDeNr} anuga claims
 (DE1/DE2) as NOT REACHED (compiled). The \hn{rSevenPrecheck} moose claims removed by round~6's compiled pre-check
-stay in the \hn{rSevenAfter}, not reached.
+stay in the \hn{rSevenAfter}, not reached, so they count against the reach rate.
 
 % =====================================================================================================
 \section{Limits}\label{sec:limits}
@@ -1248,7 +1288,7 @@ stay in the \hn{rSevenAfter}, not reached.
   \code{\_update} is argued, not proved, and the compiled bytes were not rebuilt (Section~\ref{sec:r7}).
 \item \textbf{The G1 member result is from one machine.} The \hn{gOneMembers} members at BLAS threads
   \hn{gOneThreads} were built on our VM only.
-\item \textbf{The docs page's own member is unknown.} The G1 verdicts are for the members we froze, not for whatever
+\item \textbf{The docs page's own member is unknown.} The verdicts of the Trixi part are for the members we froze, not for whatever
   the published page ran.
 \item \textbf{The population is still small and concentrated.} After round~7 it is \hn{rSevenAfter} claims (or
   \hn{rSevenPrereg} preregistered), and all \hn{rSevenReachedNow} reached ones are in \hn{rSevenReachedRepos}.
