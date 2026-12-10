@@ -1,0 +1,89 @@
+{
+ "label": "EXPLORATORY: no verdict, grade or preregistered result depends on this output",
+ "key": "CliMA/ClimaTimeSteppers.jl#21",
+ "scheme": "DBM453",
+ "input": "benchmark/imex_s2/out/run_1.json",
+ "input_sha256": "546a6da43a7681e9868683c537b3ffe818fa34b019c9ded2ee29fb85a3eadffd",
+ "quantity": "(row sum of A_E) - (row sum of A_I) per row, exact range over run 1's printed box (reading (a) certificate, untied)",
+ "rows": [
+  {
+   "row": 1,
+   "coefficients": {},
+   "at_printed": "0",
+   "range": [
+    "0",
+    "0"
+   ],
+   "zero_in_range": true
+  },
+  {
+   "row": 2,
+   "coefficients": {
+    "A_E_2_1": 1,
+    "A_I_2_1": 1,
+    "γ": -1
+   },
+   "at_printed": "1/100000000000000000",
+   "range": [
+    "-1/20000000000000000",
+    "7/100000000000000000"
+   ],
+   "zero_in_range": true
+  },
+  {
+   "row": 3,
+   "coefficients": {
+    "A_E_3_1": -1,
+    "A_E_3_2": 1,
+    "A_I_3_1": 1,
+    "A_I_3_2": -1,
+    "γ": -1
+   },
+   "at_printed": "3/100000000000000000",
+   "range": [
+    "-1/25000000000000000",
+    "1/10000000000000000"
+   ],
+   "zero_in_range": true
+  },
+  {
+   "row": 4,
+   "coefficients": {
+    "A_E_4_1": -1,
+    "A_E_4_2": 1,
+    "A_E_4_3": 1,
+    "A_I_4_1": 1,
+    "A_I_4_2": -1,
+    "A_I_4_3": -1,
+    "γ": -1
+   },
+   "at_printed": "-3/50000000000000000",
+   "range": [
+    "-23/100000000000000000",
+    "11/100000000000000000"
+   ],
+   "zero_in_range": true
+  },
+  {
+   "row": 5,
+   "coefficients": {
+    "A_E_5_1": -1,
+    "A_E_5_2": 1,
+    "A_E_5_3": 1,
+    "A_E_5_4": 1,
+    "A_I_5_1": -1,
+    "A_I_5_2": 1,
+    "A_I_5_3": -1,
+    "A_I_5_4": 1,
+    "γ": -1
+   },
+   "at_printed": "-9/1000000000000000000",
+   "range": [
+    "-189/2000000000000000000",
+    "153/2000000000000000000"
+   ],
+   "zero_in_range": true
+  }
+ ],
+ "zero_in_range_rows_2_to_s": true
+}
