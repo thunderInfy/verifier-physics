@@ -45,6 +45,8 @@ R0_ORDER = [
     ("R0.14", "sqrt of non-monomial", ""),
     ("R0.15", "helper argument sign", ""),
     ("R0.16", "denominator sign", ""),
+    ("R0.17", "type-specialised dispatch", ""),     # static (refreeze R2): a resolved callee with methods by number type
+    ("R0.18", "float constant", ""),                # evaluation (refreeze R1): a literal-only operation that rounds
 ]
 RANK = {(c, s): i + 1 for i, (_, c, s) in enumerate(R0_ORDER)}
 DEFAULT_SUB = {"unparsed": "surface", "arithmetic macro": "expression"}
@@ -272,6 +274,51 @@ class Source:
         return cands[0] if len(cands) == 1 else None
 
 
+# R2 (refreeze, ADDENDUM_READER_2.md): number types. A declared type is numeric if it is one of these or a same-source
+# type whose supertype chain reaches one; unannotated / Any / an unbounded type variable / a Union is wider.
+NUMERIC_TYPES = {"Number", "Real", "AbstractFloat", "Integer", "Signed", "Unsigned", "Bool", "Float64", "Float32",
+                 "Float16", "BigFloat", "Int", "Int8", "Int16", "Int32", "Int64", "Int128", "UInt", "UInt8", "UInt16",
+                 "UInt32", "UInt64", "UInt128", "BigInt", "Rational", "AbstractIrrational", "Irrational", "Complex"}
+
+
+def _r2_type(fd: J.FuncDef, p: J.Param):
+    """The bare declared type of a positional argument as D2 reads it (a bounded type variable is already its
+    bound, ec_jl), None for unannotated / Any / an unbounded type variable."""
+    t = p.type
+    return None if t is None or t == "Any" or t in fd.where else t
+
+
+def _r2_numeric(src: Source, t) -> bool:
+    return t is not None and (t in NUMERIC_TYPES or any(s in NUMERIC_TYPES for s in src.supertypes(t)[1:]
+                                                         if s != "Any"))
+
+
+def _r2_numeric_or_wider(src: Source, t) -> bool:
+    return t is None or t == "Union" or _r2_numeric(src, t)
+
+
+def type_specialised(src: Source, name, nargs, constructors=False, builtin=False):
+    """R2 (refreeze): the methods of `name` with `nargs` positional arguments (constructor methods too when
+    `constructors`; Julia's builtin as one more, unannotated, method when `builtin`) that differ from another such
+    method on a numeric argument: at some position the two declared types differ and each is numeric or wider.
+    Returns their descriptions ([] when R2 does not fire). A single method never fires (explicit non-trigger)."""
+    if name in REGISTERED_HELPERS:
+        return []
+    fds = [fd for fd in src.funcs.get(name, []) if len(fd.params) == nargs
+           and (constructors or fd.owner_struct is None)]
+    sigs = [(f"{fd.name}({', '.join(p.type_text or 'unannotated' for p in fd.params)}) at {fd.loc}",
+             [_r2_type(fd, p) for p in fd.params]) for fd in fds]
+    if builtin and sigs:
+        sigs.append((f"Base.{name} (builtin)", [None] * nargs))
+    hit = set()
+    for i in range(len(sigs)):
+        for j in range(i + 1, len(sigs)):
+            if any(a != b and _r2_numeric_or_wider(src, a) and _r2_numeric_or_wider(src, b)
+                   for a, b in zip(sigs[i][1], sigs[j][1])):
+                hit |= {i, j}
+    return [sigs[k][0] for k in sorted(hit)]
+
+
 def type_matches(src: Source, arg_type, param_type):
     if param_type is None or param_type == "Any" or arg_type is None:
         return True
@@ -396,7 +443,16 @@ class Scanner:
                 self.bodies[k] = e
         return self.bodies[k]
 
+    def check_dispatch(self, name, nargs, loc, constructors=False, builtin=False):
+        """R2 (refreeze): a function the reading resolves by D2 whose methods differ by number type is refused.
+        Returns True if it fired."""
+        ms = type_specialised(self.src, name, nargs, constructors, builtin)
+        if ms:
+            self.add("type-specialised dispatch", f"{name}: " + "; ".join(ms), loc)
+        return bool(ms)
+
     def run(self):
+        self.check_dispatch(self.key.name, len(self.key.params), self.key.loc)     # R2: the key's own name
         todo = [self.key]
         seen = set()
         while todo:
@@ -571,9 +627,15 @@ class Scanner:
                     if how is None:
                         self.add("external call", f"{name} ({tgt})", loc)
                         continue
+                    self.check_dispatch(name, len(types), loc, constructors=True)      # R2 (refreeze)
                     ncand = 1
                 else:
                     tgt, ncand = resolve(self.src, name, types)
+                    if tgt is not None or ncand > 1 or (shadowed and ncand == 0):
+                        # R2 (refreeze): a resolved callee (or the builtin a same-source method of its name might
+                        # shadow, D6) whose methods are chosen by number type; scanning goes on, so a reason of a
+                        # lower rank is still the one recorded
+                        self.check_dispatch(name, len(types), loc, builtin=shadowed)
                 if tgt is None and ncand == 0 and shadowed:
                     continue      # D6: no same-source method of the builtin's name can match: the builtin
                 if tgt is None:
@@ -868,6 +930,25 @@ class Alg:
         self.sink = sink
         self.helpers_used = set()
         self.opaque = 0
+        self._lit = []      # R1: per trace node, whether no input atom is below it
+
+    def lit_only(self, x: Sc) -> bool:
+        """R1 (refreeze): the scalar is built from constants only (no input atom or opaque value below its node):
+        Julia computes it from the literals, in the literals' number type. Children have smaller ids (the trace is
+        topological), so one forward pass extends the table."""
+        lit, nodes = self._lit, self.t.nodes
+        for i in range(len(lit), len(nodes)):
+            n = nodes[i]
+            if n[0] == "const":
+                r = True
+            elif n[0] in ("atom", "opaque"):
+                r = False
+            elif n[0] in ("neg", "pow", "ln", "sqrt"):
+                r = lit[n[1]]
+            else:
+                r = lit[n[1]] and lit[n[2]]
+            lit.append(r)
+        return lit[x.node]
 
     def const(self, q):
         q = Fraction(q)
@@ -1027,6 +1108,86 @@ class Evaluator:
         self.depth = 0
         self.fields_cache = {}
         self.params_read = set()   # parameter atoms the reading took from the equations (W7)
+        self.r1_records = 0        # R1 literal records made (a Float32 literal read after one refuses)
+
+    # -- R1 (refreeze, ADDENDUM_READER_2.md): literal-only operations that Julia rounds
+    def is_lit(self, v):
+        return isinstance(v, IntV) or (isinstance(v, Sc) and self.alg.lit_only(v))
+
+    def lit_value(self, v):
+        return Fraction(v.k) if isinstance(v, IntV) else v.rf.const_value()
+
+    def r1(self, q, text, kind, env, nd, once=True):
+        """A literal-only operation with exact real result q. None when q is exact in binary (Julia computes it
+        exactly; the caller reads it as before). Otherwise: refused 'float constant' when a Float32 literal is read
+        in this evaluation or when Julia's value is more than one rounding (`once` False); else read as q, folded to
+        one constant node, recorded as a literal and tagged [lit:text], as L2 does for Int / Int."""
+        f32 = any(lit["kind"] == "float32" for lit in self.literals)
+        if q is None or (not inexact_in_binary(q) and not (f32 and inexact_in_binary(q, 24))):
+            return None
+        loc = self.loc(env, nd)
+        if f32:
+            return self.r1_refuse(f"Float32 constant arithmetic ({text})", loc)
+        if not once:
+            return self.r1_refuse(text, loc)
+        self.tags.add("lit:text")
+        self.literals.append({"text": text, "value": str(q), "kind": kind, "inexact_binary": True, "loc": loc})
+        self.r1_records += 1
+        return self.alg.const(q)
+
+    def r1_refuse(self, what, loc):
+        self.sink("float constant", what, loc)
+        return self.alg.opaque_value("float constant")
+
+    def r1_root(self, v, env, nd):
+        """R1 row 5: sqrt of a literal-only value is read only when Julia's value is exact (c exact in binary and
+        sqrt(c) a rational exact in binary); otherwise refused. None: read as before."""
+        if not self.is_lit(v):
+            return None
+        c = self.lit_value(v)
+        s = is_square_rational(c) if c is not None and c >= 0 else None
+        f32 = any(lit["kind"] == "float32" for lit in self.literals)
+        bits = 24 if f32 else 53
+        if s is not None and not inexact_in_binary(c, bits) and not inexact_in_binary(s, bits):
+            return None
+        return self.r1_refuse(f"sqrt of a constant ({_node_text(nd)})", self.loc(env, nd))
+
+    def r1_builtin(self, name, vals, env, nd):
+        """R1 rows 2, 6, 12, 14, 15 for a builtin applied to literal-only values. None: read as before."""
+        loc = self.loc(env, nd)
+        if not vals or not all(self.is_lit(v) for v in vals):
+            return None
+        text = f"{name}({', '.join(_node_text(x) for x in nd.args[1])})"
+        if name == "inv" and len(vals) == 1:
+            c = self.lit_value(vals[0])
+            if c == 0 and isinstance(vals[0], IntV):
+                self.sink("unparsed", "integer division by zero", loc)      # inv(0) is Inf in Julia
+                raise Stop("division by zero")
+            if c is None or c == 0:
+                return None
+            kind = "integer division" if isinstance(vals[0], IntV) else "float constant operation"
+            return self.r1(1 / c, text, kind, env, nd)
+        if name == "sqrt" and len(vals) == 1:
+            return self.r1_root(vals[0], env, nd)
+        if name == "log" and len(vals) == 1:
+            return None if self.lit_value(vals[0]) == 1 else self.r1_refuse(f"log of a constant ({text})", loc)
+        if name in ("muladd", "fma") and len(vals) == 3:
+            if all(isinstance(v, IntV) for v in vals):
+                return None                       # Int arithmetic, exact (Julia returns an Int)
+            a, b, c = (self.lit_value(v) for v in vals)
+            if None in (a, b, c):
+                return None
+            return self.r1(a * b + c, text, "float constant operation", env, nd, once=False)
+        if name in REGISTERED_HELPERS and len(vals) == 2:
+            return self.r1_refuse(f"{name} of constants ({text})", loc)
+        return None
+
+    def r1_big_int(self, v, other, env, nd):
+        """R1 row 16: an Int beyond 2^53 meeting a non-Int value is converted to Float64 in a Float64 state."""
+        if isinstance(v, IntV) and inexact_in_binary(Fraction(v.k)) and not isinstance(other, IntV):
+            self.tags.add("lit:text")
+            self.literals.append({"text": f"{v.k} -> Float64", "value": str(v.k), "kind": "int to Float64",
+                                  "inexact_binary": inexact_in_binary(Fraction(v.k)), "loc": self.loc(env, nd)})
 
     # -- functions
     def call_function(self, fd: J.FuncDef, args: list):
@@ -1122,6 +1283,10 @@ class Evaluator:
                    "inexact_binary": inexact_in_binary(v, 24 if info["kind"] == "float32" else 53),
                    "loc": self.loc(env, nd)}
             self.literals.append(rec)
+            if info["kind"] == "float32" and self.r1_records:
+                # R1 row 17: a constant recorded as one Float64 rounding may have been Float32 arithmetic
+                self.r1_refuse("Float32 constant arithmetic (a Float32 literal after a recorded constant)",
+                               self.loc(env, nd))
             if info["kind"] == "int":
                 return IntV(int(v))      # an Int: dispatches as Int (D2); arithmetic converts it exactly
             return self.alg.const(v)
@@ -1149,6 +1314,9 @@ class Evaluator:
             if a[0] == "+":
                 return x
             if a[0] == "√":
+                r = self.r1_root(x, env, nd)
+                if r is not None:
+                    return r
                 return self.alg.sqrt(self.scalar(x), self.loc(env, nd))
             return self.negate(x, env, nd)
         if k == "binop":
@@ -1268,6 +1436,15 @@ class Evaluator:
     def power(self, x, e, env, nd):
         if isinstance(x, IntV) and e is not None and e >= 0:
             return self.int_value(x.k ** e, env, nd)
+        if e is not None and self.is_lit(x) and not isinstance(x, Vec):
+            # R1 rows 3, 4, 13 (refreeze): k^-1 is inv(k), one rounding; any other power of a literal-only value
+            # that is not exact in binary is more than one rounding in Julia (literal_pow / power_by_squaring)
+            b = self.lit_value(x)
+            if b is not None and not (b == 0 and e < 0):
+                kind = "integer division" if isinstance(x, IntV) else "float constant operation"
+                r = self.r1(b ** e, _node_text(nd), kind, env, nd, once=(e == -1))
+                if r is not None:
+                    return r
         if isinstance(x, IntV):
             x = self.alg.const(x.k)
         if not isinstance(x, Sc):
@@ -1293,16 +1470,29 @@ class Evaluator:
                 if y.k == 0:
                     self.sink("unparsed", "integer division by zero", self.loc(env, nd))
                     raise Stop("division by zero")
+                if inexact_in_binary(Fraction(x.k)) or inexact_in_binary(Fraction(y.k)):
+                    # R1 row 1 (refreeze): float(a) / float(b) rounds an operand first: not one rounding
+                    return self.r1_refuse(f"Int beyond 2^53 converted to Float64 ({x.k}/{y.k})", self.loc(env, nd))
                 q = Fraction(x.k, y.k)
                 if inexact_in_binary(q):
                     self.tags.add("lit:text")
                     self.literals.append({"text": f"{x.k}/{y.k}", "value": str(q), "kind": "integer division",
                                           "inexact_binary": True, "loc": self.loc(env, nd)})
                 return self.alg.const(q)
+        self.r1_big_int(x, y, env, nd)
+        self.r1_big_int(y, x, env, nd)
         x, y = self.scalar(x), self.scalar(y)
         A = self.alg
         loc = self.loc(env, nd)
         if isinstance(x, Sc) and isinstance(y, Sc):
+            if op in ("+", "-", "*", "/") and self.is_lit(x) and self.is_lit(y):
+                # R1 row 11 (refreeze): Float64 arithmetic of literal-only values rounds once
+                a, b = x.rf.const_value(), y.rf.const_value()
+                if a is not None and b is not None and not (op == "/" and b == 0):
+                    q = a + b if op == "+" else a - b if op == "-" else a * b if op == "*" else a / b
+                    r = self.r1(q, _node_text(nd), "float constant operation", env, nd)
+                    if r is not None:
+                        return r
             if op == "+":
                 return A.add(x, y)
             if op == "-":
@@ -1445,6 +1635,10 @@ class Evaluator:
     def builtin(self, name, vals, nd, env):
         loc = self.loc(env, nd)
         A = self.alg
+        if name in ("inv", "sqrt", "log", "muladd", "fma") or name in REGISTERED_HELPERS:
+            r = self.r1_builtin(name, vals, env, nd)       # R1 (refreeze)
+            if r is not None:
+                return r
         if name in REGISTERED_HELPERS and len(vals) == 2:
             x, y = (self.num(v, name, loc) for v in vals)
             return A.helper(name, x, y, loc)

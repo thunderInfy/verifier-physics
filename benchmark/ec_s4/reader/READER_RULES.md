@@ -35,6 +35,8 @@ before any evaluation; semantic reasons only during evaluation, which runs only 
 | R0.14 | sqrt of non-monomial | evaluation | the same for sqrt; also a quarter power |
 | R0.15 | helper argument sign | evaluation | an argument of ln_mean / inv_ln_mean not syntactically positive (D3) |
 | R0.16 | denominator sign | evaluation | a denominator (or the base of a negative power) not syntactically positive (D3) |
+| R0.17 | type-specialised dispatch | static | a function the reading resolves by D2 (or the key's own name, or a same-source method of a builtin's name) has two methods of the same arity that differ on a numeric argument; changed at the refreeze (R2), see D2 |
+| R0.18 | float constant | evaluation | a literal-only operation that Julia rounds and whose value cannot be recorded as one rounded literal (sqrt, log, a helper of constants, a power other than -1, muladd / fma, Float32 constants, an Int beyond 2^53 in `/`); changed at the refreeze (R1), see L2 |
 
 Why this order. R0.1 first because S5 fixes it. Then "we cannot read the text" (R0.2) before anything that needs
 the text read, so a recorded reason never depends on how far a broken parse got. Then refusals meaning the code is
@@ -47,7 +49,10 @@ one call: when both fire, the wider reason is the one recorded. It comes after l
 is not one formula whatever its operators mean. The semantic checks come last
 because they need a complete evaluation; they do not stop the evaluation (an opaque atom stands in for an unread ln
 or sqrt), so among them too the recorded one is the first in this order, not the first met. Two other outcomes are
-not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5).
+not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5). *Changed at the refreeze
+(ADDENDUM_READER_2.md):* R0.17 and R0.18 were appended after R0.16, so no earlier rank moved and a toy that already
+had a reason keeps it; they are recorded only when nothing else fires. R0.17 is static (it stops the evaluation
+like the other static reasons); R0.18 is an evaluation reason (an opaque value stands in, the evaluation goes on).
 
 ## Scope and macros (S1-S5)
 
@@ -97,6 +102,19 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
   variable of a `where` clause is typed by the variable's upper bound (`x::T where {T <: Integer}` takes Integers
   only; no upper bound: anything). The bound was ignored, so `scale(k::T) where {T <: Integer}` lost to
   `scale(k::Real)` for an Int argument, where Julia picks it (a false VERIFIED on a toy).
+  *Changed at the refreeze (R2, ADDENDUM_READER_2.md):* D2 types every non-literal scalar as Float64, so beside
+  `avg(a::Float64, b::Float64) = (a + b) / 3` and `avg(a::Real, b::Real) = 0.5 * (a + b)` it took the Float64
+  method, while Julia with BigFloat inputs takes the Real one (97 round-2 toys mismatched Julia in the differential,
+  `differential/ATTRIBUTION.md`). Such a source has two formulas chosen by number type, not one formula. Now, if a
+  function the reading resolves by D2 (any depth; constructor methods resolved by D2; a same-source method of a
+  builtin's name under D6, the builtin counting as one more unannotated method), or the key's own name, has two or
+  more methods of the same positional arity that differ on a numeric argument (at some position the two declared
+  types differ and each is numeric, see `NUMERIC_TYPES`, or wider: unannotated, Any, an unbounded type variable, a
+  Union), the key is UNKNOWN 'type-specialised dispatch' (R0.17, static), listing the methods. It does not fire for
+  a single method (EXPLICIT NON-TRIGGER: only `f(x::Float64)` gives other types a MethodError, not a second
+  formula), for methods differing in arity only, for methods differing only on non-numeric arguments (Integer vs
+  AbstractVector, MyType vs MyOtherType), or for the registered helpers (H1). It only adds UNKNOWN.
+  (`type_specialised`, `Scanner.check_dispatch`)
 - **D3 syntactically positive.** A value is syntactically positive if (a) it is built from positive atoms, positive
   literals, gamma, sqrt values and registered-helper values (D4) by +, *, / and integer powers, or (b) its normal
   form (after exact cancellation, `ec_poly.cancel`) is a sum with positive coefficients of monomials in positive
@@ -205,6 +223,21 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **L2 [lit:text].** Tagged when any literal read is inexact in binary, or a division of two Int values (`1/3`, and,
   *changed in review*, also computed Ints such as `1/(2*3)`, which were not tagged) is not dyadic (N3: read as the
   exact rational, tagged).
+  *Changed at the refreeze (R1, ADDENDUM_READER_2.md):* `inv(6)` was read as exact 1/6 with no record and no tag,
+  while Julia computes the Float64 1/6 whatever the inputs' type (14 round-2 toys mismatched Julia, 2 of them
+  VERIFIED). L2 now covers the whole class: an operation whose operands are all literal-only (an Int value, or a
+  scalar with no input atom below its trace node) and whose exact result is not exact in Float64 is either recorded
+  (folded to one constant node, a literal record with its text, exact value and kind 'integer division' / 'float
+  constant operation', tagged [lit:text]) when Julia's value is one IEEE rounding of it (`inv(k)`, `k^-1`, `+ - * /`
+  of literal-only scalars, `inv(c)`), or refused 'float constant: ...' (R0.18) when the exact value is not a
+  rational we record (`sqrt(c)`, `√c`, `log(c)`, `ln_mean` / `inv_ln_mean` of constants) or Julia's value is more
+  than one rounding (`k^-n`, n >= 2, other powers of a literal-only scalar, `muladd` / `fma` of three non-Int
+  constants, `a / b` with an Int beyond 2^53). If a Float32 literal is read in the same evaluation, an inexact
+  literal-only operation is refused (Float32 rounds to 24 bits; Float32 constants are not tracked). An Int beyond
+  2^53 meeting a non-Int value is recorded (kind 'int to Float64') and tagged. Results exact in Float64 (`inv(2)`,
+  `2^-3`, `sqrt(4)`, `log(1)`) are read as before. Literal-only may over-fire on `zero(x)` / `one(x)` (constant
+  nodes): only a tag or an UNKNOWN. The table with Julia's behaviour per operation is R1 of ADDENDUM_READER_2.md.
+  (`Evaluator.r1`, `r1_builtin`, `r1_root`, `Alg.lit_only`)
 - **L3 Float32** literals (`0.5f0`) are read exactly and counted separately (`literal_counts.float32`); no tag of
   their own.
 - **L4 Rational** `a//b` of integer literals is read exactly (kind 'rational'); `//` of anything else is 'unparsed'.
@@ -223,6 +256,8 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
   a Float64 (L2).
 - **L7 powers.** `x^k` only with an integer-literal exponent (also `x^-1`); `x^0.5`, `x^(1/2)`, `x^n` -> 'unparsed'.
   `inv(x)` is `1/x` (the denominator rule applies). `0.5 * x` and `x / 2` read the same value.
+  *Changed at the refreeze (R1):* `inv` and powers of literal-only values follow L2's refreeze note (`inv(6)`,
+  `6^-1`: recorded and tagged; `3^-2`: refused 'float constant').
 
 ## Constructs (C)
 
@@ -259,6 +294,8 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
   crashed the reader).
 - **C11** `sqrt(x)` and `√x` -> N1 root rule; `log(x)` -> N1 log rule; `log(b, x)`, `log2`, `log10`, `exp2`,
   `cbrt`, trigonometric and any other unknown function -> 'external call'.
+  *Changed at the refreeze (R1):* `sqrt` / `√` / `log` of a literal-only value follow L2's refreeze note (read
+  only when Julia's value is exact; otherwise 'float constant').
 - **C12** broadcast (`.+`, `f.(x)`, `.=`), splat, lambdas, nested functions, try, strings, keyword arguments, the
   adjoint `'`, `global`, local `const` -> 'unparsed' (R0.12). Top-level `const` names used in a body: 'external
   call: global X'.
