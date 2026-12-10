@@ -1056,6 +1056,23 @@ class Parser:
             else:
                 return a
 
+    def skip_generator(self, close):
+        """Skip a generator's `for ...` clauses up to (not past) the bracket `close` that ends it."""
+        depth = 0
+        while True:
+            p = self.peek()
+            if p.kind == "eof":
+                raise JuliaParseError("generator not closed", p.line)
+            if p.kind == "op" and p.text in ("(", "[", "{"):
+                depth += 1
+            elif p.kind == "op" and p.text in (")", "]", "}"):
+                if depth == 0:
+                    if p.text != close:
+                        raise JuliaParseError("generator not closed", p.line)
+                    return
+                depth -= 1
+            self.i += 1
+
     def call_args(self, close):
         args, kws = [], []
         in_kw = False
@@ -1074,7 +1091,9 @@ class Parser:
                     raise JuliaParseError("bad keyword argument", e.line)
                 kws.append((e.args[0], v))
             elif self.at("kw", "for"):
-                raise JuliaParseError("generator", e.line)  # replaced below by comprehension parse
+                # a generator `f(x for x in v)`: kept as a comprehension node so the reader records 'loop' (R0.4)
+                self.skip_generator(close)
+                args.append(N("comprehension", e, N("block", [], line=e.line), line=e.line))
             elif in_kw:
                 kws.append((e.args[0] if e.kind == "id" else None, e))
             else:
@@ -1131,7 +1150,9 @@ class Parser:
                     self.expect_op(")")
                     return N("block", stmts, line=t.line)
                 if self.at("kw", "for"):
-                    raise JuliaParseError("generator", t.line)
+                    self.skip_generator(")")
+                    self.expect_op(")")
+                    return N("comprehension", first, N("block", [], line=t.line), line=t.line)
                 self.expect_op(")")
                 return N("paren", first, line=t.line)
             if t.text == "[":
@@ -1162,6 +1183,11 @@ class Parser:
             w = t.text
             if w in ("true", "false"):
                 return N("bool", w == "true", line=t.line)
+            if w == "return":
+                # `cond && return x`: a return in expression position (the reader refuses the branch)
+                if self.at("nl") or self.at("eof") or self.at_op(";", ")") or self.at("kw", "end"):
+                    return N("return", None, line=t.line)
+                return N("return", self.expr(), line=t.line)
             if w == "begin":
                 b = self.block()
                 self.expect_kw("end")

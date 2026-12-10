@@ -651,6 +651,8 @@ class Scanner:
             if nd.kind == "call" and callee_name(nd.args[0]) == "ifelse" and nd.args[1]:
                 if not self.cond_is_static(nd.args[1][0], int_params):
                     return True
+            if nd.kind in ("and", "or") and not self.cond_is_static(nd.args[0], int_params):
+                return True        # `x < y && return a`: a short-circuit branch on data (C7, changed in review)
         return False
 
     def check_field(self, fd, nd, ptypes, loc):

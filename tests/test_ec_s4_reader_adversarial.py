@@ -331,6 +331,18 @@ CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, inv(ga
      "half = 6.0\n    return SVector((u_L^2 + u_L * u_R + u_R^2) / half(2))") + "\nhalf(x) = 3x\n"), {U},
      "unparsed: call of the local"),
 
+    # ---- dispatch with `where` bounds (D2, fixed in review): Julia picks the more specific T <: Integer method (3)
+    ("v_where_bound_dispatch", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(1 + 1)")
+     + "\nscale(k::T) where {T <: Integer} = 3\nscale(k::Real) = 6\n"), NOT_V, None),
+    ("v_where_bound_dispatch_float", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(2.0)")
+     + "\nscale(k::T) where T <: AbstractFloat = 3\nscale(k::Real) = 6\n"), NOT_V, None),
+    ("r_where_bound_excludes", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(2.0)")
+     + "\nscale(k::T) where {T <: Integer} = 3\nscale(k::Real) = 6\n"), {V}, None),
+    ("r_where_bound_orientation", "burgers", b(sub(BURGERS, "orientation::Integer", "orientation::T")
+                                               .replace("equations::InviscidBurgersEquation1D)",
+                                                        "equations::InviscidBurgersEquation1D) where {T <: Integer}")),
+     {V}, None),
+
     # ---- exact identities the formal check does not see: no witness may be certified
     ("r_ln4_minus_2ln2", "burgers", b(sub(BURGERS, B_EXPR,
      "(u_L^2 + u_L * u_R + u_R^2) / 6 * (log(4) - 2 * log(2) + 1)")), {U}, "non-identity, no witness"),
@@ -387,6 +399,20 @@ def test_odd_values_give_unknown_not_a_crash(cid):
     # these raised AttributeError / KeyError out of check_key before the review
     r = check(b(CRASHERS[cid]), "burgers")
     assert r["verdict"] == U and r["reason"].startswith(("unparsed", "external call"))
+
+
+@pytest.mark.parametrize("expr", ["sum(u_ll[i]^2 for i in 1:1) / 6", "(sum(x for x in u_ll))"])
+def test_generator_is_a_loop(expr):
+    # R0.4 names generators; they were a parse error ('unparsed', R0.2)
+    r = check(b(sub(BURGERS, B_EXPR, expr)), "burgers")
+    assert r["verdict"] == U and r["reason"] == "loop: comprehension"
+
+
+def test_short_circuit_branch_in_a_callee_is_an_unregistered_helper():
+    src = b(sub(BURGERS, B_EXPR, "safe_div(u_L^2 + u_L * u_R + u_R^2, 6.0)")) + \
+        "\nfunction safe_div(a, b)\n    b < 1.0e-12 && return a\n    return a / b\nend\n"
+    r = check(src, "burgers")
+    assert r["verdict"] == U and r["reason"] == "unregistered helper: safe_div"
 
 
 def test_parenthesised_destructuring_is_read():

@@ -21,7 +21,7 @@ before any evaluation; semantic reasons only during evaluation, which runs only 
 | R0.1 | arithmetic macro | static | a macro that changes arithmetic encloses the key method or a function the reading enters: a file-level wrapper (PRIMARY only; under S, @muladd/@fastmath wrapping the whole file is read and tagged), a block-level wrapper, or a macro written on the definition (S4, S5: this check runs first) |
 | R0.2 | unparsed | static | the file, or the body of a function the reading enters, does not parse in our subset |
 | R0.3 | arithmetic macro | static | an arithmetic macro inside a body (expression level) |
-| R0.4 | loop | static | for, while, a comprehension or generator, break/continue |
+| R0.4 | loop | static | for, while, a comprehension or generator (a generator was a parse failure, R0.2, until the review), break/continue |
 | R0.5 | mutation | static | assignment into an index or a field; a call of a function whose name ends in `!` |
 | R0.6 | external call | static | a call no same-source method answers (or not uniquely: dispatch), a global name, a struct field not resolved by F1, the operators `⋅` `×` |
 | R0.7 | non-smooth or exp | static | exp, abs, min, max, sign (exactly the N3 list) |
@@ -197,7 +197,9 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **C7 other branches.** In the key method: 'data-dependent branch'. In a same-source callee (other than the
   registered helpers): 'unregistered helper: name', and that callee's body is not scanned further. Reason: N4 / M5
   refuse a helper with a branch by name; telling a removable-singularity branch from any other would mean judging
-  the code.
+  the code. *Changed in review:* a short-circuit `&&` / `||` whose left side is not an orientation condition
+  (`b < eps && return a`) is such a branch in a callee (it was a parse failure, 'unparsed', since `return` was not
+  read in expression position).
 - **C8** A comparison or boolean used as a value (not as a condition) is 'unparsed'.
 - **C9 muladd / fma as functions.** `muladd(a, b, c)` and `fma(a, b, c)` are read as a*b + c, tagged [fn:muladd] /
   [fn:fma]. Reason: N3 refuses the *macro*; the function's documented value is a*b + c and only its rounding
