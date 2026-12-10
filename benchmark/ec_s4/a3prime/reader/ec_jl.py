@@ -294,6 +294,16 @@ def match_end(toks, k):
         j += 1
 
 
+def _bare_declaration(toks, j, k):
+    """A3'-5a: toks[j] is `function` and k is just past its name: True for a declaration with no method,
+    `function f end` (also with the `end` on a later line). False if the block cannot be matched."""
+    try:
+        end = match_end(toks, j)
+    except JuliaParseError:
+        return False
+    return all(t.kind == "nl" or (t.kind == "op" and t.text == ";") for t in toks[k:end - 1])
+
+
 def stmt_end(toks, k):
     """Index of the token that ends the statement starting at k (a nl/; at depth 0, or eof/end), exclusive."""
     stack = []
@@ -655,8 +665,13 @@ def definition_names(src: str):
     for j, t in enumerate(toks):
         if t.kind == "kw" and t.text == "function" and toks[j + 1].kind in ("id", "op"):
             try:
-                nm = _sig_name(toks, j + 1)[0]
+                nm, k = _sig_name(toks, j + 1)
             except JuliaParseError:
+                continue
+            if _bare_declaration(toks, j, k):
+                # A3'-5a: `function f end` declares a function with no method; it is not a definition the index
+                # could have missed (index_file records it in `other`), so it does not make f hidden (D7). A call of
+                # f resolves among f's methods elsewhere in the source (D2), and with none it is 'external call'.
                 continue
             if not nm.startswith("("):
                 funcs[nm] = funcs.get(nm, 0) + 1
@@ -868,7 +883,7 @@ def index_file(path: str, src: str) -> FileIndex:
         if t.kind == "kw" and t.text == "function":
             end = match_end(toks, j)
             try:
-                bare = _sig_name(toks, j + 1)[1] == end - 1
+                bare = _bare_declaration(toks, j, _sig_name(toks, j + 1)[1])
             except JuliaParseError:
                 bare = False
             if bare:
