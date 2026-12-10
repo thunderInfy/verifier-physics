@@ -52,3 +52,21 @@ def test_recheck_uses_extension_for_formally_equal_lnmean_arguments():
     assert r["verdict"] == "REFUTED" and r["recheck"]["ok"]
     w = r["certificate"]["witness"]
     assert w["residual"]["check"] == "consistency"
+
+
+EC_B = "(a^2 + a * b + b^2)"
+
+
+def test_rational_binds_tighter_than_times_and_divide():
+    """Julia: `//` binds tighter than `*` and `/` (manual, Operator Precedence: Fractions). `x / 2//3 / 9` is
+    x * 3/2 / 9 = x/6. The reader read `//` at the level of `/` and refused ('// of non-literals'): needless."""
+    for body in (f"    return SVector({EC_B} * 1//6)", f"    return SVector({EC_B} / 12//2)",
+                 f"    return SVector({EC_B} / 2//3 / 9)"):
+        r = run(BURGERS, body, "burgers")
+        assert r["verdict"] == "VERIFIED" and r["recheck"]["ok"], (body, r["reason"])
+    # x / 2//3 / 4 = 3x/8: not EC, and must not be read as (x/2)//3...
+    r = run(BURGERS, f"    return SVector({EC_B} / 2//3 / 4)", "burgers")
+    assert r["verdict"] == "REFUTED" and r["recheck"]["ok"]
+    # `//` of a non-literal is still refused (L4)
+    r = run(BURGERS, f"    return SVector({EC_B} * 1//6^1)", "burgers")
+    assert r["verdict"] == "UNKNOWN" and r["reason"].startswith("unparsed")

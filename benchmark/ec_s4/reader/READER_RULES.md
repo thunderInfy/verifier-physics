@@ -208,6 +208,10 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **L3 Float32** literals (`0.5f0`) are read exactly and counted separately (`literal_counts.float32`); no tag of
   their own.
 - **L4 Rational** `a//b` of integer literals is read exactly (kind 'rational'); `//` of anything else is 'unparsed'.
+  *Changed in review round 2:* `//` is parsed at its own precedence, above `*` `/` and below the bitshifts, left
+  associative (Julia manual, Operator Precedence: Fractions); it was parsed at the level of `*` `/`, so `x * 1//2`
+  and `x / 4//2` were refused as '// of non-literals' (15 needless UNKNOWNs in the round-2 count; never a wrong
+  value, since `//` reads integer literals only).
 - **L5** hex floats, `pi`, `π`, `ℯ`, `Inf`, `NaN`, `eps`, `floatmin`/`floatmax`, `typemin`/`typemax` -> 'literal'.
   *Changed in review:* hex, binary and octal integer literals (`0x06`, `0b1`, `0o7`) too: Julia makes them unsigned
   (UInt8 ...) and their arithmetic wraps around (`0x06 + 0xff + 0x01 == 0x06`); they were read as exact integers,

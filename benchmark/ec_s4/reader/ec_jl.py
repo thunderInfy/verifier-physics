@@ -952,7 +952,7 @@ ASSIGN_OPS = {"=", "+=", "-=", "*=", "/=", "^=", ".=", ".+=", ".-=", ".*=", "./=
 COMPARE = {"==", "!=", "<", ">", "<=", ">=", "===", "!==", "<:", ">:", "in", "isa", "≈", "≤", "≥", "≠", "∈", "∉",
            ".==", ".<", ".>"}
 PLUS = {"+", "-", "|", "⊻", ".+", ".-", "±", "∓"}
-TIMES = {"*", "/", "//", "\\", "%", "&", "⋅", "×", "÷", ".*", "./"}
+TIMES = {"*", "/", "\\", "%", "&", "⋅", "×", "÷", ".*", "./"}
 
 
 class Parser:
@@ -1136,15 +1136,27 @@ class Parser:
                 return a
 
     def times(self):
-        a = self.shift()
+        a = self.fraction()
         while True:
             p = self.peek()
             if p.kind == "op" and p.text in TIMES:
                 self.next()
                 self.skip_newlines_only()
-                a = N("binop", p.text, a, self.shift(), line=p.line)
+                a = N("binop", p.text, a, self.fraction(), line=p.line)
             else:
                 return a
+
+    def fraction(self):
+        """`//` binds tighter than `*` and `/` and looser than the bitshifts (Julia manual, Operator Precedence:
+        Fractions), left associative: `x * 1//2` is x * (1//2), `x / 4//2` is x / (4//2). Changed in review round 2:
+        `//` was read at the level of `*`, so these refused as '// of non-literals' (never a wrong value: `//`
+        reads only integer literals)."""
+        a = self.shift()
+        while self.at_op("//"):
+            p = self.next()
+            self.skip_newlines_only()
+            a = N("binop", p.text, a, self.shift(), line=p.line)
+        return a
 
     def shift(self):
         a = self.unary()
