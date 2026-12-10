@@ -12,6 +12,10 @@
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=*}
 \setlength{\emergencystretch}{3em}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
 % ---------------------------------------------------------------- generated numbers
 % Copied from the long manuscript (papers/scheme-claims/main.tex). \rn{KEY} and \rv{KEY} print the value of KEY
@@ -59,16 +63,16 @@
 \begin{abstract}
 With an exact checker for claims about numerical schemes, does verifying published claims fail in the checking,
 or in turning sentences into formal claims? On four outside sets of published sentences, read by
-blind automated readers, every failure we can locate is in formalization (the checker's known faults are
-reported separately). We keep two kinds apart. \TA{} \emph{Translator failures}: the claim was within reach
-of the checker's language, but the reading lost a quantifier, part of the claim or the printed precision. \LB{}
-\emph{Description-language limits}: none of the checker's \rn{families.kinds} claim kinds as they stand states the
-claim (adding a kind moves this boundary). For \LB, the primary reader stated \rn{blind.stated} of the
-\rn{blind.sentences} clean sentences of three blind sets, each only in part or as a special case; the rest bound
-\LB{} from above, since they include this reader's misses. The reason recorded most often is a class of schemes (\rn{heldout.gaps.class} of \rn{heldout.gaps}, \rn{v2.gaps.class} of \rn{v2.gaps} and
-\rn{v3.a1.gap.class} of \rn{v3.gaps} unformalised entries). For \TA{} the evidence is thin: in set 2's first score
-\rn{v2.clean.wrongchecker} wrong fields came through a checker verdict and \rn{v2.clean.wrongreading} through a
-reading, both narrowing forced by \LB{} (one slope of an ``every slope'' sentence checked and let stand for it). A preregistered reading policy failed its agreement bar in
+blind automated readers, no failure we can locate traces to a checker verdict (its known faults are reported
+separately). We keep apart \TA{} \emph{translator failures}: a claim kind states the claim, or the
+part at issue, and the reading gets it wrong (e.g.\ the printed precision); \LB{} \emph{description-language
+limits}: no claim kind (\rn{families.kinds} today) states the claim; and between them \emph{narrowing}, \LB{}
+forcing \TA: a kind states only a special case, and the reading marks it \emph{equivalent} to an ``every''
+sentence, for which it is only \emph{necessary}. For \LB, of \rn{blind.sentences} clean sentences in three blind
+sets the primary reader stated none in full and \rn{blind.stated} in part; the other \rn{blind.unstated} bound from
+above, for this reader, those with no statable part (they include its misses). The commonest recorded reason is a class of schemes (\rn{heldout.gaps.class} of \rn{heldout.gaps}, \rn{v2.gaps.class} of \rn{v2.gaps} and
+\rn{v3.a1.gap.class} of \rn{v3.gaps} unformalised entries). For \TA{} the evidence is thin: \rn{v4.r1.special.wrong}
+scored field and \rn{printed.body.literal} unscored readings by our scripts. A preregistered reading policy failed its agreement bar in
 round 1 (\rn{policy.rate} of readings identical) and passed in round 2 by the smallest passing count. Limits: the
 confirmatory set decides \rn{v4.r1.printed} of \rn{v4.fields} fields as printed, so the checker's accuracy on
 published claims is untested; every reader was an automated session of one model family; no specialist checked a
@@ -84,13 +88,14 @@ Automatic verifiers are used to select, train and reward models
 $\le c$'' in a fixed formal language, it returns \V, \R{} or \U{} in exact rational arithmetic. Papers print
 sentences, so we ask: \emph{where does verification fail, in the checking or in formalization?}
 
-On that checker's record, verification fails in formalization, in two ways that need different remedies: \TA{} a
-\emph{translator failure}, where the claim or the part at issue could be stated in the checker's language but the
-reader dropped a quantifier, an assumption or part of the claim, or misread the printed precision; \LB{} a
-\emph{description-language limit}, where the language as it stands cannot state it, most often a claim about every
-scheme of a class. A narrowed reading mixes them: \LB{} forces the narrowing, and \TA{} is letting its verdict stand
-for the sentence (Table~\ref{tab:errors}). The counts \LB{} come from blind sets; the errors \TA{} are few and partly
-from development data.
+On that checker's record, verification fails in formalization, in two ways needing different remedies: \TA{} a
+\emph{translator failure}, where a kind states the claim or the part at issue but the reading gets it wrong (a
+printed decimal stated as exact, a condition dropped); \LB{} a \emph{description-language limit}, where no kind
+states it, most often a claim about every scheme of a class. Between them is \emph{narrowing}, \LB{} forcing \TA: a
+kind states only a special case, which is \emph{necessary} for an ``every'' sentence (the sentence implies it); the
+narrowing is forced, and the error \TA{} is marking the case \emph{equivalent} to the sentence, counted in the
+first score even where the narrowing rule later applies the right direction (Table~\ref{tab:errors}). The counts
+\LB{} come from blind sets; the errors \TA{} are few and partly from development data.
 
 % ====================================================================================================
 \section{Related work}\label{sec:related}
@@ -113,26 +118,28 @@ scheme's formulas. Scope: one space dimension, scalar laws (and $2\times2$ syste
 stencils, in two \emph{layers}, one for update formulas and one for reconstructions inside a cell. A
 \emph{reading} of a sentence is a conjunction of named claims, each marked equivalent to, necessary for or
 sufficient for the reading, plus an \emph{unformalised entry} (\UF) with a reason for each part no named claim
-expresses. Here \emph{the description language} is this list of kinds as it stands
-(\code{physverify/claimkinds.py}, last changed in commit f49b646). Adding a kind moves the boundary, as the class
-kinds did (set 3: \rn{v3.old.stated} stated sentences without them, \rn{v3.new.stated} with), so \LB{} is relative
-to today's list, not a permanent wall.
+expresses. Here \emph{the description language} is this list of kinds (\code{physverify/claimkinds.py}, last
+changed in commit f49b646 at the time of writing). Adding a kind moves the boundary, as the class kinds did (set 3:
+\rn{v3.old.stated} stated sentences without them, \rn{v3.new.stated} with), so \LB{} is no permanent wall. Each set
+was read against the list at its pinned commit (\code{benchmark/*/*PIN.md}); since then kinds were added, none
+removed or renamed, but \code{ssp\_preserves} narrowed from every stage to the new step (after sets 2, 3) and
+\code{godunov\_order\_barrier} now excludes integer CFL numbers (after set 4): \LB{} is relative to each set's list.
 
 \begin{table}[t]\footnotesize
-\caption{The outside sets. Stated: by the primary reader, each only in part or as a special case; the rest bound
-\LB{} from above. Class gaps: unformalised entries with primary reason ``class of schemes'', of all. Agreement
-(second reader's subset): same stated-or-not decision; same primary reason where both left a field unformalised.
-Decided: as printed.}\label{tab:sets}
+\caption{The outside sets. Stated: by the primary reader, none in full. Class gaps: unformalised entries with
+primary reason ``class of schemes''. Agreement (second reader's subset): same stated-or-not decision; same
+primary reason where both left a field unformalised. Decided: as printed; $^*$nothing even on a special case;
+$^\dagger$under the narrowing rule, written after the verdicts; $^\ddagger$rule fixed before; $^\S$claims without a kind binned (Section~\ref{sec:coverage}).}\label{tab:sets}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X rrrl@{}}
 \toprule
 set (sentences) & stated (sent.) & class gaps (entries) & agreement (sent.; fields) & decided (fields) \\ \midrule
 1 clean (\rv{heldout.clean.items}) & \rv{heldout.clean.stated} & \rv{heldout.gaps.class} of \rv{heldout.gaps}
-  & \rv{heldout.agree.statable}; \rv{heldout.agree.reason} & \rv{heldout.clean.decided}, even on a special case \\
+  & \rv{heldout.agree.statable}; \rv{heldout.agree.reason} & \rv{heldout.clean.decided}$^*$ \\
 2 clean (\rv{v2.clean.items}) & \rv{v2.clean.stated} & \rv{v2.gaps.class} of \rv{v2.gaps}
-  & \rv{v2.agree.statable}; \rv{v2.agree.reason} & \rv{posthoc.decided} (rule written after) \\
+  & \rv{v2.agree.statable}; \rv{v2.agree.reason} & \rv{posthoc.decided}$^\dagger$ \\
 3 (\rv{v3.items}) & \rv{v3.new.stated} & \rv{v3.a1.gap.class} of \rv{v3.gaps}
-  & \rv{v3.agree.statable}; \rv{v3.agree.reason} & \rv{v3.row.new.decided} (rule fixed before) \\
-4 confirm.\ (\rv{v4.items}) & \rv{v4.r1.stated} / \rv{v4.r2.stated} & see bins & ---
+  & \rv{v3.agree.statable}; \rv{v3.agree.reason} & \rv{v3.row.new.decided}$^\ddagger$ \\
+4 confirm.\ (\rv{v4.items}) & \rv{v4.r1.stated} / \rv{v4.r2.stated} & ---$^\S$ & ---
   & \rv{v4.r1.printed} / \rv{v4.r2.printed} of \rv{v4.fields} \\
 \bottomrule
 \end{tabularx}
@@ -145,8 +152,7 @@ ones we had not read while building the checker; the others are \emph{contaminat
 \rn{v3.items} from \rn{v3.sources} sources, set 4 \rn{v4.items} from \rn{v4.sources}. Collectors who had not seen the checker took every sentence that asserts a property of a
 named or defined scheme, or of a stated class of schemes, from abstracts, theorem statements and conclusions, and
 fixed two expected values (alone; with every hypothesis the source states), each TRUE, FALSE or UNSURE (not scored),
-frozen before any reading. Each is a \emph{field}, the unit that is scored. So a sentence has up to two scored
-fields and gets zero or more readings, each made of named claims and unformalised entries.
+frozen before any reading. Each is a \emph{field}, the scored unit.
 
 \paragraph{Readers and protocol.} In sets 1--3 a blind primary reader read every sentence, a second reader a subset
 for agreement; they saw the sentence, scheme, hypotheses and locations (in set 3 also whether it says ``every'' or
@@ -154,8 +160,7 @@ for agreement; they saw the sentence, scheme, hypotheses and locations (in set 3
 session reported it or a log showed it. A \emph{reading policy} (rules for a structured reading) was
 written from the sentences of sets 1 and 2, with a preregistered agreement bar. Set 4 is the only confirmatory set:
 policy, briefs, scorer and checker commit were fixed before any of its sentences was read. Two blind readers read all
-of it; \emph{layer B}, a fixed lookup table of ours from reader phrases to claim kinds (a translator-side tool),
-gave kinds to their claims, blind spec writers wrote specs, and two blind binners sorted each claim without a kind
+of it; \emph{layer B}, a fixed lookup table of ours from reader phrases to claim kinds, gave kinds to their claims, blind spec writers wrote specs, and two blind binners sorted each claim without a kind
 into K (an existing kind fits), X (no definite content as read, e.g.\ ``robust''), F (a new kind over objects the
 spec format writes) or L (a new layer, for objects it cannot write, e.g.\ two space dimensions).
 
@@ -165,17 +170,17 @@ case} if only for a narrower statement the reader wrote (the reading fixes a par
 Checking one case of an ``every'' sentence can show it false, never true, so by the \emph{narrowing rule} a \V{} on
 that case is scored \NR{} (not refuted) and an \R{} stands; for a ``some'' sentence only a \V{} stands. The rule was
 written after the verdicts of set 2 were seen, and that set's quantifiers were marked afterwards with the verdicts
-in view; for set 3 it was fixed in advance. A later rule, amendment (e), goes further: a verdict on a
-special case is never scored against the sentence's expected value.
+in view; for set 3 it was fixed in advance. A later rule, the \emph{special-case amendment}, goes further: a
+verdict on a special case is never scored against the sentence's expected value. A set's \emph{first score} is the
+one recorded before any rule written after its data (for set 2 the narrowing rule; for set 4 the amendments).
 
 \begin{figure}[tb]\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\footnotesize\textbf{Worked example}
 (set 2, record \code{barsukow\_uzh\_notes:13}). \emph{Sentence:} a slope method for linear advection ``is stable and
 second-order accurate \dots{} as long as $s_i = (\partial_x q)(x_i) + O(\Delta x)$'', i.e.\ for every such slope;
-expected FALSE in both fields (some such slopes are unstable). \emph{Reading:} narrowed to the central slope.
-\emph{Named claims:} \code{stable\_for\_small\_cfl}, \code{consistent\_order\_p}, both marked equivalent, on the spec
-\code{barsukow-slope-fromm-advection}. \emph{Verdicts:} \V, \V. \emph{Field score:} first score, \V{} against FALSE:
-both fields wrong through a reading (Table~\ref{tab:errors}). Under the narrowing rule one slope verified says
-nothing about every slope: \V{} becomes \NR, and both fields have no decided verdict.}}\end{figure}
+expected FALSE in both fields (some such slopes are unstable). \emph{Reading:} narrowed to the central slope, forced by \LB: every admissible slope ``would be a class'' (reader's note), which no kind states. \emph{Named claims:} \code{stable\_for\_small\_cfl}, \code{consistent\_order\_p}, on the spec
+\code{barsukow-slope-fromm-advection}, both marked \emph{equivalent}; one slope is only necessary for the sentence: that marking is the error \TA. \emph{Verdicts:} \V, \V. \emph{Field score:} first score, \V{} against FALSE:
+both fields wrong through the reading (Table~\ref{tab:errors}). The narrowing rule applies the direction the reader
+should have marked: \V{} becomes \NR, and neither field has a decided verdict.}}\end{figure}
 
 \paragraph{Who read.} Every collector, reader, scorer, spec writer and binner was an automated session of one model
 family (many on \code{claude-fable-5-2} and \code{claude-opus-5-5}; for the earlier sets the model is not recorded).
@@ -187,10 +192,11 @@ conclusion from the literature. There is no human or non-model baseline.
 
 \subsection{Published claims: what can be stated, and what is decided}\label{sec:stated}
 
-Of the \rn{blind.sentences} clean sentences of sets 1--3 the primary reader stated \rn{blind.stated}
-(Table~\ref{tab:sets}), each only in part or as a special case. The sentences not stated are \LB{} plus any
-statable claim this reader missed, so they bound \LB{} from above for this reader; the agreement column is our
-evidence on misses. The \rn{stated.readings} readings get
+Of the \rn{blind.sentences} clean sentences of sets 1--3 the primary reader stated none in full and
+\rn{blind.stated} in part or as a special case (Table~\ref{tab:sets}), so these meet \LB{} too. The other
+\rn{blind.unstated} are sentences with no statable part plus any this reader missed: an upper bound, for this
+reader, on the sentences no kind states even in part. The agreement column is our evidence on misses, though two
+readers can miss the same claim. The \rn{stated.readings} readings get
 \rn{stated.verified} \V{} on what the reader wrote; the records store a witness (a counterexample or
 certificate saved with the verdict) for \rn{stated.witness}, and \rn{stated.printed} decide a sentence as printed. In sets 2 and 3 the checker decides \rn{blind.special} fields on a
 special case (\rn{blind.special.readings} readings, all \V); each sentence says ``every'', so none is decided as
@@ -199,17 +205,19 @@ preregistered primary endpoint, fields decided as printed for the primary reader
 \rn{v4.fields} (second reader \rn{v4.r2.printed}); at zero it is neither confirmed nor refuted. Layer B gave a kind to
 \rn{v4.r1.kinded} of the primary reader's \rn{v4.r1.claims} claims and \rn{v4.r2.kinded} of the second's
 \rn{v4.r2.claims}; the checker decided \rn{v4.r1.special} and \rn{v4.r2.special} fields on special cases, not
-scored. No verdict on the \rn{v4.r1.run} claims run for the primary reader is known wrong, but with zero errors in
-$n = \rn{v4.r1.run}$ the 95\% upper bound on the error rate (rule of three, $3/n$) is \rn{v4.r1.bound};
-for the second, $n = \rn{v4.r2.run}$, it says nothing. No evidence of soundness.
+scored. Each reader has one kinded claim not run (no spec: the format's documents have no spelling for it). No
+verdict on the \rn{v4.r1.run} claims run for the primary reader is known wrong for the formal statement given
+(Table~\ref{tab:errors}'s refuted precision field is a correct \R{} on a too-literal reading); zero such errors in
+$n = \rn{v4.r1.run}$ give a 95\% upper bound ($3/n$) of \rn{v4.r1.bound}, and $n = \rn{v4.r2.run}$ for the second
+says nothing: no evidence that the checker is sound (never a wrong \V{} or \R{} on what it is given).
 
 \subsection{Reader agreement and disagreement}\label{sec:agree}
 
 Readers mostly agree on whether a sentence can be stated and why not (Table~\ref{tab:sets}; set 1's subset
 includes contaminated sentences), less on what to state: in set 2, on the \rn{v2.agree.kinds.both} fields both
-formalised, they chose the same claim kinds \rn{v2.agree.kinds.same} times; in set 3 a sentence about monotone
-schemes that the primary reader left unformalised as a class statement the second narrowed to the upwind scheme, and
-the rules did not say which is right. The policy's preregistered bar: identical complete readings on at
+formalised, they chose the same claim kinds \rn{v2.agree.kinds.same} times; in set 3 one reader left a sentence about
+monotone schemes unformalised as a class, the other narrowed it to the upwind scheme, and the rules did not say
+which is right. The policy's preregistered bar: identical complete readings on at
 least \rn{policy.bar.agreement} of a named subset and kappa at least \rn{policy.bar.kappa} on two slots. Round 1:
 \rn{policy.agree} of \rn{policy.bar.items} (\rn{policy.rate}), \rn{policy.result}. Round 2, after the one revision
 allowed, with fresh readers: \rn{policy2.agreement}, \rn{policy2.result} by the smallest passing count, on the
@@ -221,41 +229,39 @@ Set 4's binners agree on \rn{v4.bins.raw} of \rn{v4.bins.claims} claims (kappa \
 
 \subsection{Coverage: what is stated and what cannot be}\label{sec:coverage}
 
-\emph{\LB{} The language, relative to today's kinds.} A class of schemes is the most frequent primary reason for an
-unformalised entry in all three blind sets (Tables~\ref{tab:sets}, \ref{tab:errors}). Class kinds narrow the gap without closing it: set 3's sentences
+\emph{\LB{} The language.} A class of schemes is the commonest reason for an unformalised entry
+in all three blind sets (Tables~\ref{tab:sets}, \ref{tab:errors}). Class kinds narrow the gap, not close it: set 3's sentences
 stated with them (Section~\ref{sec:method}) have none decided as printed, since each kind's class is narrower than
 the printed one; added to set 2 after its scoring, they make \rn{posthoc.ssp.statable} of
-\rn{v2.ssp.class} SSP class sentences statable and change no verdict. In set 4 the binners put a share \rn{v4.r1.F}
+\rn{v2.ssp.class} SSP class sentences statable and change no verdict. In set 4 the binners put \rn{v4.r1.F}
 of the primary reader's \rn{v4.r1.untyped} claims without a kind in F, \LB{} only until a kind is added, and
 \rn{v4.r1.L} in L (second reader, \rn{v4.r2.untyped} claims: \rn{v4.r2.F}, \rn{v4.r2.L}). Ranges span the two binners
 (for F and L, with and without the L claims a binner marked ``F?'', unsure).
-\emph{\TA{} side: our lookup.} Re-reading set 3 under the frozen policy, layer B gave a kind to \rn{v3b.kinded} of
-\rn{v3b.claims} claims, all about a class, mostly because the family is in no row of its table: a limit of our
-lookup, not of the kinds. Bin K holds \rn{v4.r1.K} and \rn{v4.r2.K}: layer B lacks a row, or refuses necessary and
-equivalent directions by design (a choice, not an error). \emph{Neither}: bin X (\rn{v4.r1.X}, \rn{v4.r2.X}) and
-the ``not checkable as stated'' entries have no definite claim to state in any language, unlike \LB; some set-3
-entries are illegible (Table~\ref{tab:errors}).
+\emph{Our lookup.} A layer-B gap where a kind exists counts as \TA, including its deliberate refusals of
+necessary and equivalent directions (a design choice); where no kind exists, it is narrowing or \LB. Bin K, where a
+kind exists, holds \rn{v4.r1.K} and \rn{v4.r2.K}. Re-reading set 3 under the frozen policy, layer B gave a kind to
+\rn{v3b.kinded} of \rn{v3b.claims} claims, all about a class, mostly because the family is in no row of its table: a limit of the lookup, not of the kinds. \emph{Neither}: bin X (\rn{v4.r1.X}, \rn{v4.r2.X}),
+the ``not checkable as stated'' and the illegible entries have no definite claim to state, unlike \LB.
 
 \begin{table}[t]\footnotesize
-\caption{Error types. Counts: fields counted wrong in a score before amendment (e), or unformalised entries by
-reason; runs apart. Dev: the development rerun, each entry both fields of one sentence (a field can
-have several causes). Middle band: where no kind states the whole claim \LB, narrowing is all a reader can do;
-the error \TA{} is letting its verdict speak for the sentence.}\label{tab:errors}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{2.1cm}@{}}
+\caption{Error types. Counts: fields wrong in a first score (set 4: special-case column) or unformalised entries
+by reason. Dev: development rerun, one sentence each (causes can overlap).}\label{tab:errors}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{1.8cm}@{}}
 \toprule
 type & where, and what happened & count \\ \midrule
-\multicolumn{3}{@{}l}{\emph{\TA{} translator failure: the claim, or the part at issue, could be stated}} \\
+\multicolumn{3}{@{}l}{\emph{\TA{} translator failure: a kind states the claim, or the part at issue}} \\
 precision & set 4, primary reader: SSP coefficient printed as \rv{v4.round.printed} stated as an exact equality
   ($C \approx \rv{v4.round.C}$), refuted; dev: the same, unlabelled & \rv{v4.r1.special.wrong} field \\
-condition dropped & set 2: our scripts read printed statements literally (speed at the two end states); the
-  source's definition (a maximum over the states between) excludes the counterexample: the scripts erred, not the
-  source; unscored & \rv{printed.body.literal} of \rv{v2.errata} \\
+condition dropped & set 2: our erratum-check scripts read printed statements literally, but the
+  source's definition excludes the counterexample; unscored & \rv{printed.body.literal} of \rv{v2.errata} \\
 \midrule
-\multicolumn{3}{@{}l}{\emph{\LB{} forcing \TA: narrowing, where no kind states the whole claim}} \\
-quantifier loss & set 2: ``every slope'' read as the central slope (the box); dev: a kind for non-integer CFL
-  numbers only, the sentence's counterexample at $\nu = 1$ & \rv{v2.clean.wrongreading} fields; dev: one sentence \\
-part of the claim dropped & set 4, second reader: a class spec drops the second (downwind) operator; dev, one
-  sentence: a lookup row sent it to a one-operator kind. No kind has two & \rv{v4.r2.special.wrong} fields \\
+\multicolumn{3}{@{}l}{\emph{\LB{} forcing \TA: narrowing, where no kind states the whole claim; the error is
+  marking the case equivalent}} \\
+quantifier loss & set 2: ``every slope'' read as the central slope (the box); dev: a kind that skips integer CFL $\nu$,
+  the counterexample's, marked equivalent by a spec writer & \rv{v2.clean.wrongreading} fields; dev: one sentence \\
+part of the claim dropped & set 4, second reader: no kind has two operators, so the class spec drops the downwind
+  one (Section~\ref{sec:errors}); dev, one sentence: a lookup row did the same
+  & \rv{v4.r2.special.wrong} fields \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{\LB{} description-language limit: no claim kind can state it}} \\
 scheme class & set 1 held-out clean; set 2 clean; set 3 & \rv{heldout.gaps.class}; \rv{v2.gaps.class};
@@ -271,35 +277,31 @@ other & set 1: systems; time stepping; 2-D. Set 3: reconstruction; systems & \rv
 
 \subsection{Error analysis}\label{sec:errors}
 
-Table~\ref{tab:errors} lists every reading error the records count; in set 2's first score
+Table~\ref{tab:errors} lists every reading error on record; in set 2's first score
 \rn{v2.clean.wrongchecker} wrong fields came through a checker verdict. In the precision row the printed value is
 within half a unit of its last digit of $C$ (the rounding test), so a preregistered rule labels it printed rounding
-(the \R{} is kept as recorded): an exact checker refuted a true statement read too literally. In the dropped-operator row
-the writer marked the data incomparable: nothing passed to the sentence.
+(the \R{} is kept): an exact checker refuted a true statement read too literally. In the dropped-operator
+row the spec writer marked the class narrowed and the data incomparable, so nothing passed as printed; the two
+fields are wrong only in the special-case column (\R{} on the narrowed class, against TRUE), which the special-case
+amendment drops.
 
 \paragraph{Development rerun (illustrative, not a result).} After set 4 we added claim kinds from development data
-and reran the later readings of sets 3 and 4 through two pipelines (each reader with its own blind spec writer):
-\rn{devrerun.fields} fields. \rn{devrerun.decided} were decided as printed: \rn{devrerun.wrong} contradict the
+and reran the later readings of sets 3 and 4 through two pipelines (each with its own blind spec writer).
+Of \rn{devrerun.fields} fields, \rn{devrerun.decided} were decided as printed: \rn{devrerun.wrong} contradict the
 expected value, \rn{devrerun.unsure} is UNSURE and wrong under the rounding test, \rn{devrerun.match} are right. Each
-verdict is right for the formal statement its check states (rerun exactly), which does not make the answer right:
-every error sits before the check (causes sorted by one session, a judgement).
-Amendments written after these data leave \rn{devrerun.amended.decided} decided: zero wrong because zero answered,
-no evidence for new sentences.
+verdict is right for the formal statement its check states (rerun exactly), so every error sits before the check (causes sorted by one session: a judgement). Amendments written after these data leave
+\rn{devrerun.amended.decided} decided: zero wrong because zero answered, no evidence for new sentences.
 
 % ====================================================================================================
-\section{Discussion}\label{sec:discussion}
+\section{Discussion and conclusion}\label{sec:discussion}\label{sec:conclusion}
 
-\paragraph{Shared biases.} Sessions of one model family agree more than independent readers would, and requiring two pipelines to agree misses errors both
-share: in the development rerun both verified the same narrowing of a set 3 sentence (``\rn{label.shu}''), expected FALSE. \paragraph{Assumptions and
-precision.} Readers diverge most on hypotheses; with no record of which is right, we cannot count dropped
-against invented assumptions. Printed decimals need a tolerance.
-
-% ====================================================================================================
-\section{Conclusion}\label{sec:conclusion}
-
+Sessions of one model family agree more than independent readers would, and requiring two pipelines to agree
+misses errors both share: in the development rerun both verified the same narrowing (Table~\ref{tab:errors}, dev
+quantifier loss), expected FALSE. Readers diverge most on hypotheses; with no record of which is right, we cannot
+count dropped against invented assumptions. Printed decimals need a tolerance.
 On these sets the failures we can locate come before the check (a scoped reading, not a measurement of the checker
-on published claims). With today's kinds our reader stated few sentences, the rest an upper bound on \LB; readers
-narrow class claims, and lose conditions and precision \TA. Next: non-model, other-family and specialist readers.\label{body:end}
+on published claims). No sentence was stated in full; most errors are forced narrowings marked equivalent; pure \TA{} is one
+precision field and our scripts. Next: non-model, other-family and specialist readers.\label{body:end}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
