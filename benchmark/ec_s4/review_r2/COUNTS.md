@@ -173,3 +173,91 @@ Undecided (excluded from the counts):
 - 02448 ranocha1d_o: gamma - 1 -> 0.4 at ('bbind', 1, 2)[1, 2, 2, 2]; v1_ll -> sqrt(v1_ll^2) at ('bbind', 1, 0)[2, 2]; negpow_trap (max residual None)
 - 02958 swe1d_o: f1 -> sqrt(f1^2) at ('out', 1, 0)[]; drop right term at ('bbind', 1, 1)[]; negpow_trap (max residual None)
 - 03106 swe2d_o: f1 -> sqrt(f1^2) at ('out', 1, 0)[]; negpow_trap (max residual None)
+
+## Batch B, before any fix for it (counted 2026-12-10)
+
+Added after the batch A count because batch A found no false verdict and we wanted harder surface traps (comments,
+semicolons, dispatch, scope, short-circuit, exotic literals; see `surface.PRESERVING_B` / `TRAPS_B`). Run on the
+reader with the three batch-A fixes (commits e0409a6, e9c4d39, 82fbe3e), on the 11 seeds and on two random B
+variants of each not-EC mutant of batch A:
+
+    uv run python benchmark/ec_s4/review_r2/run.py --batch B --out /tmp/w1052-batchb.jsonl
+
+Needless UNKNOWN: 3, all `orientation == 1 && return ...` ('unparsed: and used as a value'). READER_RULES C6 reads
+orientation branches written as if / ternary / ifelse only, so reading `&&` would extend the surface (a rule
+change); not fixed, listed. The blockcomment_trap UNKNOWN on an EC case is a sqrt of a non-monomial in the
+mutant (required).
+
+- total cases: 1975 (ground truth: EC 175, error 68, not EC 1732)
+- false VERIFIED: 0
+- false REFUTED: 0
+- REFUTED/VERIFIED without a re-checked certificate (reported as UNKNOWN 're-check failed'): 0
+- crashes: 0
+- UNKNOWN on an EC case: 4; UNKNOWN on a not-EC / Julia-error case: 407; correct VERIFIED / REFUTED: 1564; undecided: 0
+
+| group | cases | ok | false V | false R | re-check failed | UNKNOWN (EC) | UNKNOWN (not EC) | undecided |
+|---|---|---|---|---|---|---|---|---|
+| seed | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
+| surface | 242 | 224 | 0 | 0 | 0 | 3 | 15 | 0 |
+| surface_mutant | 1722 | 1329 | 0 | 0 | 0 | 1 | 392 | 0 |
+
+| seed | cases | ok | false V | false R | re-check failed | UNKNOWN (EC) | UNKNOWN (not EC) | undecided |
+|---|---|---|---|---|---|---|---|---|
+| burgers_n | 94 | 78 | 0 | 0 | 0 | 0 | 16 | 0 |
+| burgers_o | 96 | 76 | 0 | 0 | 0 | 0 | 20 | 0 |
+| chandrashekar1d_o | 191 | 155 | 0 | 0 | 0 | 0 | 36 | 0 |
+| chandrashekar2d_n | 225 | 201 | 0 | 0 | 0 | 0 | 24 | 0 |
+| chandrashekar2d_o | 231 | 178 | 0 | 0 | 0 | 1 | 52 | 0 |
+| ranocha1d_o | 183 | 138 | 0 | 0 | 0 | 0 | 45 | 0 |
+| ranocha2d_n | 227 | 184 | 0 | 0 | 0 | 0 | 43 | 0 |
+| ranocha2d_o | 226 | 168 | 0 | 0 | 0 | 1 | 57 | 0 |
+| swe1d_o | 132 | 87 | 0 | 0 | 0 | 1 | 44 | 0 |
+| swe2d_n | 191 | 155 | 0 | 0 | 0 | 0 | 36 | 0 |
+| swe2d_o | 179 | 144 | 0 | 0 | 0 | 1 | 34 | 0 |
+
+Per operator (mutants, two-edit mutants and equivalences; a two-edit mutant counts under both of its operators): ground truth / reader verdict.
+
+| operator | cases | truth / verdict |
+|---|---|---|
+
+Surface variants (on seeds and on not-EC mutants): accepted = read to a VERIFIED / REFUTED or a no-witness UNKNOWN; refused = a refusal reason.
+
+| variant | kind | accepted | refused (reason: count) |
+|---|---|---|---|
+| avg_juxt | preserving | 93 | denominator sign: 4, ln of non-monomial: 2, sqrt of non-monomial: 8 |
+| begin_block | preserving | 77 | denominator sign: 4, ln of non-monomial: 2, sqrt of non-monomial: 15 |
+| blockcomment_pres | preserving | 70 | denominator sign: 4, sqrt of non-monomial: 6 |
+| blockcomment_trap | trap | 77 | denominator sign: 1, helper argument sign: 1, ln of non-monomial: 1, sqrt of non-monomial: 8 |
+| comment_pres | preserving | 69 | denominator sign: 3, ln of non-monomial: 2, sqrt of non-monomial: 6 |
+| comment_trap | trap | 78 | denominator sign: 3, ln of non-monomial: 1, sqrt of non-monomial: 3 |
+| consts_dotlead | preserving | 94 | denominator sign: 5, sqrt of non-monomial: 14 |
+| consts_f32 | preserving | 88 | denominator sign: 4, ln of non-monomial: 3, sqrt of non-monomial: 9 |
+| consts_sci | preserving | 90 | ln of non-monomial: 3, sqrt of non-monomial: 10 |
+| consts_trailing0 | preserving | 88 | denominator sign: 6, ln of non-monomial: 1, sqrt of non-monomial: 7 |
+| dead_vector_trap | trap | 64 | denominator sign: 6, ln of non-monomial: 3, sqrt of non-monomial: 15 |
+| dispatch_arity_pres | preserving | 81 | denominator sign: 5, ln of non-monomial: 1, sqrt of non-monomial: 7 |
+| dispatch_float_trap | trap | 74 | denominator sign: 5, helper argument sign: 1, ln of non-monomial: 2, sqrt of non-monomial: 11 |
+| dispatch_real_trap | trap | 69 | denominator sign: 3, ln of non-monomial: 2, sqrt of non-monomial: 9 |
+| dispatch_type_pres | preserving | 81 | denominator sign: 2, ln of non-monomial: 2, sqrt of non-monomial: 8 |
+| if_default_override | preserving | 16 | denominator sign: 1, sqrt of non-monomial: 2 |
+| if_noelse | preserving | 33 | denominator sign: 2, ln of non-monomial: 1, sqrt of non-monomial: 5 |
+| ilog_as_recip | preserving | 29 | denominator sign: 4, ln of non-monomial: 1, sqrt of non-monomial: 3 |
+| implicit_return | preserving | 68 | denominator sign: 1, ln of non-monomial: 1, sqrt of non-monomial: 15 |
+| opassign | preserving | 86 | denominator sign: 6, ln of non-monomial: 1, sqrt of non-monomial: 9 |
+| pow_as_mul | preserving | 69 | denominator sign: 1, sqrt of non-monomial: 8 |
+| scope_leak_error | trap | 0 | external call: 68 |
+| semicolon_trap | trap | 85 | denominator sign: 3, sqrt of non-monomial: 8 |
+| shortcircuit_return | preserving | 0 | unparsed: 27 |
+
+UNKNOWN on EC cases, by last operator and reason:
+
+| operator / variant | reason | cases |
+|---|---|---|
+| blockcomment_trap | sqrt of non-monomial | 1 |
+| shortcircuit_return | unparsed: and used as a value | 3 |
+
+Bad outcomes (false verdicts, crashes, re-check failures):
+
+
+Undecided (excluded from the counts):
+
