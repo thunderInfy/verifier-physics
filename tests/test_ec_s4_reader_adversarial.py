@@ -449,6 +449,31 @@ def test_d7_unrelated_unindexed_definitions_do_not_matter():
     assert r2["verdict"] == U and "did not index" in r2["reason"]
 
 
+def test_recheck_independence_at_run_time_and_in_the_text():
+    import ast
+    import subprocess
+    # 1. a fresh interpreter that imports the re-check loads no other ec_* module
+    code = ("import sys; sys.path.insert(0, %r); import ec_recheck; "
+            "print(sorted(m for m in sys.modules if m.startswith('ec_')))" % str(READER))
+    out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == "['ec_recheck']"
+    # 2. no dynamic import or code execution that could reach the reader's modules
+    text = (READER / "ec_recheck.py").read_text()
+    tree = ast.parse(text)
+    names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)} | \
+        {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)}
+    assert not names & {"__import__", "importlib", "exec", "eval", "compile", "sys", "globals", "open", "runpy"}
+    # 3. no function body copied from the reader's arithmetic (same AST up to the function name)
+    def bodies(path):
+        t = ast.parse(path.read_text())
+        return {ast.dump(ast.Module(body=f.body, type_ignores=[])): f.name
+                for f in ast.walk(t) if isinstance(f, ast.FunctionDef) and len(f.body) > 1}
+    rc = bodies(READER / "ec_recheck.py")
+    for other in ("ec_poly.py", "ec_interval.py", "ec_reader.py", "ec_check.py"):
+        shared = set(rc) & set(bodies(READER / other))
+        assert not shared, (other, [rc[s] for s in shared])
+
+
 def test_computed_integer_division_is_tagged():
     r = check(b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) * (1 / (2 * 3))")), "burgers")
     assert r["verdict"] == V and "lit:text" in r["tags"]

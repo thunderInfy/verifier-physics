@@ -78,8 +78,9 @@ def _p_mul(p, q):
 
 
 def _p_const(c):
-    c = Fraction(c)
-    return {(): c} if c else {}
+    if c == 0:
+        return {}
+    return {(): Fraction(c)}
 
 
 def _p_atom(a, twice=2):
