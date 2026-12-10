@@ -1,0 +1,7 @@
+{
+ "lines": [
+  "per-toy verdict and reason against r2_C.jsonl: 1703 toys compared, 0 differ"
+ ],
+ "missing": [],
+ "against": "r2_C.jsonl"
+}
