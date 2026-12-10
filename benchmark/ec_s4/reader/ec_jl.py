@@ -1049,7 +1049,9 @@ class Parser:
             items = [first]
             while self.at_op(","):
                 self.next()
-                if self.at("nl") or self.at_op("=") or self.at("eof"):
+                # a trailing comma before `)` ends the tuple: `(x,)` is a 1-tuple (changed in review round 2: it was
+                # a parse failure)
+                if self.at("nl") or self.at_op("=") or self.at("eof") or self.at_op(")"):
                     break
                 items.append(self.expr())
             return N("tuple", items, line=first.line)

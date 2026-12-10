@@ -70,3 +70,14 @@ def test_rational_binds_tighter_than_times_and_divide():
     # `//` of a non-literal is still refused (L4)
     r = run(BURGERS, f"    return SVector({EC_B} * 1//6^1)", "burgers")
     assert r["verdict"] == "UNKNOWN" and r["reason"].startswith("unparsed")
+
+
+def test_one_tuple_return():
+    """`return (x,)` is a 1-tuple (Julia manual, Tuples); it was a parse failure ('unexpected )'): needless. A wrong
+    1-tuple flux must still be REFUTED, and `(x)` stays a parenthesised scalar."""
+    r = run(BURGERS, f"    return ({EC_B} / 6,)", "burgers")
+    assert r["verdict"] == "VERIFIED" and r["recheck"]["ok"]
+    r = run(BURGERS, f"    return ({EC_B} / 5,)", "burgers")
+    assert r["verdict"] == "REFUTED" and r["recheck"]["ok"]
+    r = run(BURGERS, f"    return ({EC_B} / 6)", "burgers")
+    assert r["verdict"] == "VERIFIED"

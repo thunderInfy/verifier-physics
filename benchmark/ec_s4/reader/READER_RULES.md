@@ -228,7 +228,8 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 
 - **C1 destructuring** `a, b, c = v` of a tuple / SVector value with at least as many items (Julia ignores extras).
 - **C2 vectors.** `SVector(...)`, `SVector{N}(...)`, `SVector{N,T}(...)`, tuples and `[a, b]` are vectors; vector
-  +/- vector, scalar * vector, vector * scalar and vector / scalar are elementwise.
+  +/- vector, scalar * vector, vector * scalar and vector / scalar are elementwise. *Changed in review round 2:*
+  the 1-tuple `(x,)` is read (it was a parse failure; 4 needless UNKNOWNs in the round-2 count).
 - **C3 indexing** by an integer literal or by an Integer-typed parameter (the orientation, known per reading).
   Anything else (ranges, computed indices, several indices) is 'unparsed'.
 - **C4 let** opens a scope for its bindings; an assignment inside it to a name bound outside updates that name
