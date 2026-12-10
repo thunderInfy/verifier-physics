@@ -242,3 +242,12 @@ predicting.
 
 A held-out-set finding for stage 4 is not stated here: its evidence (benchmark/ec_s4/heldout/) is not on main as of
 2026-12-10, so we leave it out until it is.
+
+2026-12-10, later: the held-out evidence is now on main (benchmark/ec_s4/heldout/). The packages in the General
+registry whose latest version depends directly on Trixi.jl number 10 (REGISTRY.md). Rules M1-M3, unchanged, give 58
+candidate keys in them, 0 in stage 4 (36 out for a nonconservative pair or bathymetry, 22 for another system;
+HELDOUT_KEYS.md and HELDOUT_KEYS.json), so rule H3 (fewer than 5 in stage) holds and no rule was relaxed. The fallback,
+the same rules on Trixi.jl 0.18.9, gives 44 keys, 13 in stage 4, all 13 among the known keys and 0 new
+(FALLBACK_KEYS.md and FALLBACK_KEYS.json). So the run 13 sample (n = 13) all comes from one package, and that is itself
+a result: no held-out stage-4 set exists under the preregistered rules. This is why batch D is authored; see
+benchmark/prereg/20261210T153143Z-ec-s4-batch-d-decision.md.
