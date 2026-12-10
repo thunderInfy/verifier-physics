@@ -98,8 +98,12 @@ NOT_LITERAL_NAMES = {"pi", "π", "ℯ", "Inf", "NaN", "Inf32", "NaN32", "Inf64",
 
 # builtin supertypes for dispatch (D2)
 BUILTIN_SUPERS = {
-    "Int": ["Integer", "Real", "Number", "Any"], "Int64": ["Integer", "Real", "Number", "Any"],
+    "Int": ["Signed", "Integer", "Real", "Number", "Any"], "Int64": ["Signed", "Integer", "Real", "Number", "Any"],
+    "Signed": ["Integer", "Real", "Number", "Any"],
     "Integer": ["Real", "Number", "Any"],
+    "AbstractFloat": ["Real", "Number", "Any"], "Number": ["Any"],
+    "StaticVector": ["StaticArray", "AbstractVector", "AbstractArray", "Any"],
+    "StaticArray": ["AbstractArray", "Any"],
     "SVector": ["StaticVector", "StaticArray", "AbstractVector", "AbstractArray", "Any"],
     "AbstractVector": ["AbstractArray", "Any"],
     "Float64": ["AbstractFloat", "Real", "Number", "Any"],

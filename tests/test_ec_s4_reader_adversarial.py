@@ -361,7 +361,7 @@ CompressibleEulerEquations1D(gamma) = CompressibleEulerEquations1D(gamma, inv(ga
     ("v_where_bound_dispatch", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(1 + 1)")
      + "\nscale(k::T) where {T <: Integer} = 3\nscale(k::Real) = 6\n"), NOT_V, None),
     ("v_where_bound_dispatch_float", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(2.0)")
-     + "\nscale(k::T) where T <: AbstractFloat = 3\nscale(k::Real) = 6\n"), NOT_V, None),
+     + "\nscale(k::T) where T <: AbstractFloat = 3\nscale(k::Real) = 6\n"), {R}, None),
     ("r_where_bound_excludes", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / scale(2.0)")
      + "\nscale(k::T) where {T <: Integer} = 3\nscale(k::Real) = 6\n"), {V}, None),
     ("r_where_bound_orientation", "burgers", b(sub(BURGERS, "orientation::Integer", "orientation::T")

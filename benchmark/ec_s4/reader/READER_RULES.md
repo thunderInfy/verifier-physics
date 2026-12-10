@@ -80,7 +80,9 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **D2 dispatch.** Candidates: same-source methods with the called name (a qualified name `Base.f` uses `f`), the
   same number of positional arguments, no defaults / varargs / keywords; each argument type compatible with the
   declared parameter type (subtype via `<:` of the source's structs and abstract types and a fixed builtin table:
-  Int <: Integer <: Real, SVector <: AbstractVector, Float64 <: Real). Argument types known: the equations struct
+  Int <: Integer <: Real, SVector <: AbstractVector, Float64 <: Real; *added in review:* Int <: Signed <: Integer,
+  Float64 <: AbstractFloat <: Real <: Number, StaticVector <: StaticArray <: AbstractArray, so that AbstractFloat and
+  Real compare as Julia does instead of as ambiguous). Argument types known: the equations struct
   (from the key's signature), Int (integer literals, the orientation), SVector (vectors), Float64 (other scalars);
   in the static phase only declared parameter types and literals are known and an unknown type matches anything.
   The unique most specific candidate (componentwise subtype) is taken; otherwise 'external call: f (dispatch: k
