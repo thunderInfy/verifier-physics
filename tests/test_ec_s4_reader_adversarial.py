@@ -236,6 +236,16 @@ CASES = [
     ("r_bracket_continued_line", "burgers", b(sub(BURGERS, B_RET,
      "return [(u_L^2 + u_L * u_R +\n             u_R^2) / 6]")), {V}, None),
 
+    # ---- a same-source method of a builtin's name answers the call (rule D6, fixed in review)
+    ("v_shadowed_inv", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) * inv(6)")
+                                    + "\ninv(x::Real) = 1 / (x + 1)\n"), NOT_V, None),
+    ("v_shadowed_sqrt", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / sqrt(36)")
+                                     + "\nsqrt(x) = x / 2\n"), NOT_V, None),
+    ("r_builtin_other_type_method", "burgers", b(sub(BURGERS, B_EXPR, "(u_L^2 + u_L * u_R + u_R^2) / sqrt(36)")
+     + "\nsqrt(x::InviscidBurgersEquation1D) = 0.0\n"), {V}, None),
+    ("v_shadowed_ifelse", "burgers", b(sub(BURGERS, B_EXPR, "ifelse(true, (u_L^2 + u_L * u_R + u_R^2) / 6, 0.0)")
+                                       + "\nifelse(c, a, b) = b\n"), {U}, "external call"),
+
     # ---- false REFUTED hunt: correct fluxes in unusual but legal forms
     ("r_fma_muladd_negative_power", "burgers", b(sub(BURGERS, B_EXPR,
      "fma(u_L, u_L, muladd(u_L, u_R, u_R * u_R)) * 6^-1")), {V}, None),

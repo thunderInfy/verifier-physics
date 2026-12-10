@@ -174,6 +174,13 @@ class Source:
                 self.structs[sd.name] = sd
             self.abstract.update(fx.abstract)
 
+    def defines(self, name, nargs):
+        """True if the same source has a (non-constructor) method `name` that may take `nargs` positional
+        arguments: then that method, not Julia's builtin, may answer the call (READER_RULES D6)."""
+        return any(fd.owner_struct is None and (len(fd.params) == nargs or
+                                                any(p.vararg or p.default is not None for p in fd.params))
+                   for fd in self.funcs.get(name, []))
+
     def supertypes(self, t):
         out, seen = [t], {t}
         cur = t
@@ -410,6 +417,10 @@ class Scanner:
                 if name.endswith("!"):
                     self.add("mutation", f"call {name}", loc)
                     continue
+                shadowed = name in BUILTINS and self.src.defines(name, len(nd.args[1]))
+                if shadowed and name in ("ifelse", "SVector", "tuple"):
+                    self.add("external call", f"{name} (a same-source method shadows the builtin)", loc)
+                    continue
                 if name == "ifelse":
                     if len(nd.args[1]) == 3:
                         cond_nodes.add(id(nd.args[1][0]))
@@ -423,13 +434,15 @@ class Scanner:
                     continue
                 if name == "new" and fd.owner_struct is not None:
                     continue
-                if name in BUILTINS:
+                if name in BUILTINS and not shadowed:
                     continue
                 if name in self.src.structs and (fd.owner_struct == name or
                                                  len(nd.args[1]) == len(self.src.structs[name].fields)):
                     continue   # default constructor with every field (F1)
                 types = [self.static_type(a, ptypes) for a in nd.args[1]]
                 tgt, ncand = resolve(self.src, name, types)
+                if tgt is None and ncand == 0 and shadowed:
+                    continue      # D6: no same-source method of the builtin's name can match: the builtin
                 if tgt is None:
                     self.add("external call", name + (f" (dispatch: {ncand} methods match)" if ncand else ""), loc)
                     continue
@@ -1186,12 +1199,30 @@ class Evaluator:
                 self.sink("external call", f"{name}(...) with {len(vals)} arguments", loc)
                 raise Stop("new")
             return StructV(T, dict(zip(fields, vals)))
+        if name in BUILTINS and self.src.defines(name, len(args)):
+            # D6: a same-source method that matches the call answers it, not the builtin
+            if name in ("SVector", "tuple", "ifelse"):
+                self.sink("external call", f"{name} (a same-source method shadows the builtin)", loc)
+                raise Stop("shadowed builtin")
+            vals = [self.ev(x, env) for x in args]
+            fd, n = resolve(self.src, name, [self.value_type(v) for v in vals])
+            if fd is not None:
+                return self.call_function(fd, vals)
+            if n:
+                self.sink("external call", f"{name} (dispatch: {n} methods match)", loc)
+                raise Stop("external")
+            return self.builtin(name, vals, nd, env)
         if name in ("SVector", "tuple"):
             return Vec([self.ev(x, env) for x in args])
         if name == "ifelse":
             b = self.truth(args[0], env)
             return self.ev(args[1] if b else args[2], env)
         vals = [self.ev(x, env) for x in args]
+        return self.builtin(name, vals, nd, env)
+
+    def builtin(self, name, vals, nd, env):
+        loc = self.loc(env, nd)
+        A = self.alg
         if name in REGISTERED_HELPERS and len(vals) == 2:
             x, y = map(self.scalar, vals)
             return A.helper(name, x, y, loc)

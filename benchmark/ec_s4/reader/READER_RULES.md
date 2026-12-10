@@ -86,6 +86,14 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
   which is the atom p only after simplification (N1 requires that it simplify back exactly).
 - **D4 helper values are positive.** ln_mean / inv_ln_mean of syntactically positive arguments are syntactically
   positive. Reason: the logarithmic mean of two positive numbers is positive (elementary, proven).
+- **D6 same-source methods before builtins.** *Changed in review (new rule): the reader used to read `sqrt`, `log`,
+  `inv`, `muladd`, `fma`, `zero`, `one`, `oftype` by their Julia meaning even when the same source defines a method of
+  that name, which then answers the call in Julia (a toy with `inv(x::Real) = 1 / (x + 1)` came out VERIFIED).* If the
+  same source has a method of a builtin's name with a matching arity, the call is resolved by D2 with the argument
+  types known at evaluation: a matching same-source method is inlined like any callee (and scanned statically, so
+  its refusals apply), several matching methods give 'external call: f (dispatch: ...)', and only when none matches
+  is the builtin read. `ifelse`, `SVector`, `tuple` with a same-source method: 'external call: f (a same-source
+  method shadows the builtin)'. Registered helpers stay resolved by name (H1). (`Source.defines`, `Evaluator.call`)
 - **D5 inlining.** A resolved same-source call is inlined (its parameters bound to the argument values) and recorded
   by name and `file:line`. Depth above 64: 'unparsed'.
 
