@@ -67,6 +67,12 @@ Reductions, the closed list:
 - **M2 LLVM intrinsic** (trusted base): `ccall("<i>", llvmcall, T, (T,), x)` with `<i>` in the whitelist, mapped to
   f. The whitelist, complete: `llvm.sqrt.f64`, `llvm.sqrt.f32`, `llvm.sqrt.f16` -> sqrt; `llvm.log.f64`,
   `llvm.log.f32`, `llvm.log.f16` -> log (IEEE square root and natural logarithm in the intrinsic's float type).
+  (Condition C1, set by the team before the freeze.) The intrinsic's float suffix fixes T: f64 <-> Float64,
+  f32 <-> Float32, f16 <-> Float16. The ccall's return type and its argument tuple must both be exactly that T
+  (`(T,)`, one element), the method's parameter must be of type T (annotated `x::T`, or a type variable whose
+  bound is T), and a return-type annotation on the method, if present, must be T. The ccall has exactly these
+  five arguments. Any mismatch (e.g. `llvm.sqrt.f32` with Float64 in or out, a wrong return type, an extra
+  argument) refuses, with R0.6's text ('operator overload: f').
 - **M3 domain guard**: `c ? a : b`, `if c a else b end`, or `if c return a end; return b`, with c comparing the
   parameter with zero (`0`, `0.0`, `-0.0`, `zero(x)`; either side) and decided on f's domain: on x >= 0 (sqrt)
   `x < 0` is false and `x >= 0` true, `x <= 0` and `x > 0` are NOT decided (x = 0 is in the domain); on x > 0 (log)

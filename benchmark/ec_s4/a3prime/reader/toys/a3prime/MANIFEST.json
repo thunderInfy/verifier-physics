@@ -151,6 +151,153 @@
    ]
   },
   {
+   "id": "m2_f32_intrinsic_in_float64_method",
+   "rule": "A3'-1 M2 (C1)",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "tags": [],
+    "scope_line": false
+   },
+   "why": "llvm.sqrt.f32 is a Float32 square root; declared with Float64 in and out it is not `sqrt in Float64` (C1).",
+   "files": [
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "m2_return_type_mismatch",
+   "rule": "A3'-1 M2 (C1)",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "tags": [],
+    "scope_line": false
+   },
+   "why": "The ccall's return type is Float32, the suffix's is Float64.",
+   "files": [
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "m2_argument_type_mismatch",
+   "rule": "A3'-1 M2 (C1)",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "tags": [],
+    "scope_line": false
+   },
+   "why": "The argument tuple says Float32: ccall converts x to Float32 first (C1).",
+   "files": [
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "m2_method_type_mismatch",
+   "rule": "A3'-1 M2 (C1)",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "tags": [],
+    "scope_line": false
+   },
+   "why": "The method is for Float32 but the intrinsic is the Float64 one: ccall converts in and out (C1).",
+   "files": [
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "m2_float32_all_match",
+   "rule": "A3'-1 M2 (C1)",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math",
+     "helper:math"
+    ],
+    "scope_line": false
+   },
+   "why": "Each method's intrinsic suffix, ccall types and method types agree.",
+   "files": [
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "m2_return_annotation_mismatch",
+   "rule": "A3'-1 M2 (C1)",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "tags": [],
+    "scope_line": false
+   },
+   "why": "The method's return annotation converts to Float32 (C1).",
+   "files": [
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
    "id": "lnmean_named_but_arithmetic",
    "rule": "A3'-1 (helpers)",
    "key": {

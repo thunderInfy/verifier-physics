@@ -196,6 +196,40 @@ TOYS = [
       "UNKNOWN", "package-level overload", "UNKNOWN",
       "The Float64 method calls the log intrinsic: not sqrt; the Real one is. Two formulas by number type: R2.",
       reader_reason="type-specialised dispatch"),
+    # ---- rule 1, M2 suffix = type (condition C1; these expectations were written before the C1 code first ran)
+    T("m2_f32_intrinsic_in_float64_method", "A3'-1 M2 (C1)",
+      {"src/flux.jl": flux(), "src/math.jl": LN_MEAN +
+       "\n@inline sqrt(x::Float64) = ccall(\"llvm.sqrt.f32\", llvmcall, Float64, (Float64,), x)\n"},
+      "UNKNOWN", "package-level overload", "UNKNOWN",
+      "llvm.sqrt.f32 is a Float32 square root; declared with Float64 in and out it is not `sqrt in Float64` (C1).",
+      reader_reason="operator overload"),
+    T("m2_return_type_mismatch", "A3'-1 M2 (C1)",
+      {"src/flux.jl": flux(), "src/math.jl": LN_MEAN +
+       "\n@inline sqrt(x::Float64) = ccall(\"llvm.sqrt.f64\", llvmcall, Float32, (Float64,), x)\n"},
+      "UNKNOWN", "package-level overload", "UNKNOWN", "The ccall's return type is Float32, the suffix's is Float64.",
+      reader_reason="operator overload"),
+    T("m2_argument_type_mismatch", "A3'-1 M2 (C1)",
+      {"src/flux.jl": flux(), "src/math.jl": LN_MEAN +
+       "\n@inline sqrt(x::Float64) = ccall(\"llvm.sqrt.f64\", llvmcall, Float64, (Float32,), x)\n"},
+      "UNKNOWN", "package-level overload", "UNKNOWN",
+      "The argument tuple says Float32: ccall converts x to Float32 first (C1).", reader_reason="operator overload"),
+    T("m2_method_type_mismatch", "A3'-1 M2 (C1)",
+      {"src/flux.jl": flux(), "src/math.jl": LN_MEAN +
+       "\n@inline sqrt(x::Float32) = ccall(\"llvm.sqrt.f64\", llvmcall, Float64, (Float64,), x)\n"},
+      "UNKNOWN", "package-level overload", "UNKNOWN",
+      "The method is for Float32 but the intrinsic is the Float64 one: ccall converts in and out (C1).",
+      reader_reason="operator overload"),
+    T("m2_float32_all_match", "A3'-1 M2 (C1)",
+      {"src/flux.jl": flux(), "src/math.jl": LN_MEAN +
+       "\n@inline sqrt(x::Float64) = ccall(\"llvm.sqrt.f64\", llvmcall, Float64, (Float64,), x)\n"
+       "@inline sqrt(x::Float32)::Float32 = ccall(\"llvm.sqrt.f32\", llvmcall, Float32, (Float32,), x)\n"},
+      "VERIFIED", None, "VERIFIED", "Each method's intrinsic suffix, ccall types and method types agree.",
+      tags=(PM, HM)),
+    T("m2_return_annotation_mismatch", "A3'-1 M2 (C1)",
+      {"src/flux.jl": flux(), "src/math.jl": LN_MEAN +
+       "\n@inline sqrt(x::Float64)::Float32 = ccall(\"llvm.sqrt.f64\", llvmcall, Float64, (Float64,), x)\n"},
+      "UNKNOWN", "package-level overload", "UNKNOWN", "The method's return annotation converts to Float32 (C1).",
+      reader_reason="operator overload"),
     # ---- rule 1: the log-mean helpers
     T("lnmean_named_but_arithmetic", "A3'-1 (helpers)",
       {"src/flux.jl": flux(PLAIN_HOOK), "src/math.jl": "@inline ln_mean(x, y) = (x + y) / 2\n"},

@@ -94,7 +94,7 @@ def judge(d, name, text, extra=None):
 
 def test_a3prime_toys_match_the_expectations_written_first(draft):
     manifest = json.loads((A3 / "reader" / "toys" / "a3prime" / "MANIFEST.json").read_text())["toys"]
-    assert len(manifest) == 29
+    assert len(manifest) == 35          # 29 of the draft + 6 for condition C1
     bad = [(t["id"], r["checks"]) for t in manifest for r in [draft.RT.run_one(t)] if not r["pass"]]
     assert bad == []
 
@@ -140,6 +140,32 @@ def test_toy_tree_is_what_make_toys_writes(tmp_path):
 def test_sqrt_reductions(draft, body, ok):
     j = judge(draft, "sqrt", body + "\n")
     assert j.ok is ok, (body, j.detail, j.failed)
+
+
+@pytest.mark.parametrize("body,ok", [
+    # C1: the intrinsic's suffix fixes T; ccall return type, argument tuple, parameter and return annotation are T
+    ('sqrt(x::Float32) = ccall("llvm.sqrt.f32", llvmcall, Float32, (Float32,), x)', True),
+    ('sqrt(x::Float16) = ccall("llvm.sqrt.f16", llvmcall, Float16, (Float16,), x)', True),
+    ('sqrt(x::Float64)::Float64 = ccall("llvm.sqrt.f64", llvmcall, Float64, (Float64,), x)', True),
+    ('sqrt(x::T) where {T <: Float64} = ccall("llvm.sqrt.f64", llvmcall, Float64, (Float64,), x)', True),
+    ('sqrt(x::Float64) = ccall("llvm.sqrt.f32", llvmcall, Float64, (Float64,), x)', False),     # suffix f32
+    ('sqrt(x::Float64) = ccall("llvm.sqrt.f32", llvmcall, Float32, (Float32,), x)', False),     # method Float64
+    ('sqrt(x::Float64) = ccall("llvm.sqrt.f64", llvmcall, Float32, (Float64,), x)', False),     # return type
+    ('sqrt(x::Float64) = ccall("llvm.sqrt.f64", llvmcall, Float64, (Float32,), x)', False),     # argument tuple
+    ('sqrt(x::Float64) = ccall("llvm.sqrt.f64", llvmcall, Float64, Float64, x)', False),        # not a tuple
+    ('sqrt(x::Float64) = ccall("llvm.sqrt.f64", llvmcall, Float64, (Float64, Float64), x)', False),
+    ('sqrt(x::Float64) = ccall("llvm.sqrt.f64", llvmcall, Float64, (Float64,), x, x)', False),  # extra argument
+    ('sqrt(x::Real) = ccall("llvm.sqrt.f64", llvmcall, Float64, (Float64,), x)', False),        # method Real
+    ('sqrt(x) = ccall("llvm.sqrt.f64", llvmcall, Float64, (Float64,), x)', False),              # unannotated
+    ('sqrt(x::Float64)::Float32 = ccall("llvm.sqrt.f64", llvmcall, Float64, (Float64,), x)', False),
+    ('sqrt(x::Float64) = x < 0 ? NaN : ccall("llvm.sqrt.f64", llvmcall, Float64, (Float64,), x)', True),
+    ('sqrt(x::Float64) = x < 0 ? NaN : ccall("llvm.sqrt.f32", llvmcall, Float64, (Float64,), x)', False),
+])
+def test_m2_suffix_must_match_the_type(draft, body, ok):
+    j = judge(draft, "sqrt", body + "\n")
+    assert j.ok is ok, (body, j.detail, j.failed)
+    if not ok:
+        assert j.code in ("operator overload", "type-specialised dispatch")
 
 
 @pytest.mark.parametrize("body,ok", [
