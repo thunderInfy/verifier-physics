@@ -49,12 +49,12 @@
       {
        "loc": "src/math.jl:11",
        "signature": "sqrt(Float64)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
       },
       {
        "loc": "src/math.jl:12",
        "signature": "sqrt(Float32)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
       }
      ],
      "excluded": [],
@@ -102,12 +102,12 @@
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
        }
       ],
       "excluded": [],
@@ -134,12 +134,12 @@
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
        }
       ],
       "excluded": [],
@@ -166,12 +166,12 @@
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
        }
       ],
       "excluded": [],
@@ -580,6 +580,512 @@
      "form": "unqualified",
      "why": "every argument builtin numeric or unannotated (Float64)",
      "a3": "A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10)"
+    }
+   ],
+   "discharged": [],
+   "scope_line": null,
+   "preference_settings": []
+  },
+  "checks": {
+   "counted": true,
+   "counted_reason_code": true,
+   "reader": true,
+   "reader_reason_code": true,
+   "tags": true,
+   "scope_line": true
+  },
+  "pass": true
+ },
+ {
+  "id": "m2_f32_intrinsic_in_float64_method",
+  "rule": "A3'-1 M2 (C1)",
+  "expected": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "reader": "UNKNOWN",
+   "reader_reason_code": "operator overload",
+   "tags": [],
+   "scope_line": false
+  },
+  "counted": {
+   "verdict": "UNKNOWN",
+   "reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 returns Float32; the ccall's return type is Float64)))",
+   "reason_code": "package-level overload",
+   "tags": [],
+   "scope_line": null,
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 returns Float32; the ccall's return type is Float64)))"
+  },
+  "reader": {
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "overload:package-math"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [],
+   "package_math": [
+    {
+     "name": "ln_mean",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/math.jl:1",
+       "signature": "ln_mean(unannotated, unannotated)",
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    }
+   ]
+  },
+  "tripwire": {
+   "a2_fired": true,
+   "fired": true,
+   "remaining": [
+    {
+     "name": "sqrt",
+     "where": "src/math.jl:10",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Float64)",
+     "a3": "A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 returns Float32; the ccall's return type is Float64))"
+    }
+   ],
+   "discharged": [],
+   "scope_line": null,
+   "preference_settings": []
+  },
+  "checks": {
+   "counted": true,
+   "counted_reason_code": true,
+   "reader": true,
+   "reader_reason_code": true,
+   "tags": true,
+   "scope_line": true
+  },
+  "pass": true
+ },
+ {
+  "id": "m2_return_type_mismatch",
+  "rule": "A3'-1 M2 (C1)",
+  "expected": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "reader": "UNKNOWN",
+   "reader_reason_code": "operator overload",
+   "tags": [],
+   "scope_line": false
+  },
+  "counted": {
+   "verdict": "UNKNOWN",
+   "reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the ccall's return type is Float32)))",
+   "reason_code": "package-level overload",
+   "tags": [],
+   "scope_line": null,
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the ccall's return type is Float32)))"
+  },
+  "reader": {
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "overload:package-math"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [],
+   "package_math": [
+    {
+     "name": "ln_mean",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/math.jl:1",
+       "signature": "ln_mean(unannotated, unannotated)",
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    }
+   ]
+  },
+  "tripwire": {
+   "a2_fired": true,
+   "fired": true,
+   "remaining": [
+    {
+     "name": "sqrt",
+     "where": "src/math.jl:10",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Float64)",
+     "a3": "A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the ccall's return type is Float32))"
+    }
+   ],
+   "discharged": [],
+   "scope_line": null,
+   "preference_settings": []
+  },
+  "checks": {
+   "counted": true,
+   "counted_reason_code": true,
+   "reader": true,
+   "reader_reason_code": true,
+   "tags": true,
+   "scope_line": true
+  },
+  "pass": true
+ },
+ {
+  "id": "m2_argument_type_mismatch",
+  "rule": "A3'-1 M2 (C1)",
+  "expected": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "reader": "UNKNOWN",
+   "reader_reason_code": "operator overload",
+   "tags": [],
+   "scope_line": false
+  },
+  "counted": {
+   "verdict": "UNKNOWN",
+   "reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are (tuple))))",
+   "reason_code": "package-level overload",
+   "tags": [],
+   "scope_line": null,
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are (tuple))))"
+  },
+  "reader": {
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "overload:package-math"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [],
+   "package_math": [
+    {
+     "name": "ln_mean",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/math.jl:1",
+       "signature": "ln_mean(unannotated, unannotated)",
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    }
+   ]
+  },
+  "tripwire": {
+   "a2_fired": true,
+   "fired": true,
+   "remaining": [
+    {
+     "name": "sqrt",
+     "where": "src/math.jl:10",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Float64)",
+     "a3": "A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are (tuple)))"
+    }
+   ],
+   "discharged": [],
+   "scope_line": null,
+   "preference_settings": []
+  },
+  "checks": {
+   "counted": true,
+   "counted_reason_code": true,
+   "reader": true,
+   "reader_reason_code": true,
+   "tags": true,
+   "scope_line": true
+  },
+  "pass": true
+ },
+ {
+  "id": "m2_method_type_mismatch",
+  "rule": "A3'-1 M2 (C1)",
+  "expected": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "reader": "UNKNOWN",
+   "reader_reason_code": "operator overload",
+   "tags": [],
+   "scope_line": false
+  },
+  "counted": {
+   "verdict": "UNKNOWN",
+   "reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float32) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Float32)))",
+   "reason_code": "package-level overload",
+   "tags": [],
+   "scope_line": null,
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float32) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Float32)))"
+  },
+  "reader": {
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "overload:package-math"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [],
+   "package_math": [
+    {
+     "name": "ln_mean",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/math.jl:1",
+       "signature": "ln_mean(unannotated, unannotated)",
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    }
+   ]
+  },
+  "tripwire": {
+   "a2_fired": true,
+   "fired": true,
+   "remaining": [
+    {
+     "name": "sqrt",
+     "where": "src/math.jl:10",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Float32)",
+     "a3": "A3'-1: not accepted (operator overload: sqrt (sqrt(Float32) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Float32))"
+    }
+   ],
+   "discharged": [],
+   "scope_line": null,
+   "preference_settings": []
+  },
+  "checks": {
+   "counted": true,
+   "counted_reason_code": true,
+   "reader": true,
+   "reader_reason_code": true,
+   "tags": true,
+   "scope_line": true
+  },
+  "pass": true
+ },
+ {
+  "id": "m2_float32_all_match",
+  "rule": "A3'-1 M2 (C1)",
+  "expected": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "reader": "VERIFIED",
+   "reader_reason_code": null,
+   "tags": [
+    "overload:package-math",
+    "helper:math"
+   ],
+   "scope_line": false
+  },
+  "counted": {
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "scope_line": null,
+   "verdict_text": "VERIFIED [helper:math, overload:package-math]"
+  },
+  "reader": {
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "recheck_ok": true,
+   "preference_settings": [],
+   "package_math": [
+    {
+     "name": "sqrt",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/math.jl:10",
+       "signature": "sqrt(Float64)",
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+      },
+      {
+       "loc": "src/math.jl:11",
+       "signature": "sqrt(Float32)",
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    },
+    {
+     "name": "ln_mean",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/math.jl:1",
+       "signature": "ln_mean(unannotated, unannotated)",
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    }
+   ]
+  },
+  "tripwire": {
+   "a2_fired": true,
+   "fired": false,
+   "remaining": [],
+   "discharged": [
+    {
+     "name": "sqrt",
+     "where": "src/math.jl:10",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Float64)",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "sqrt",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:10",
+        "signature": "sqrt(Float64)",
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+       },
+       {
+        "loc": "src/math.jl:11",
+        "signature": "sqrt(Float32)",
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "sqrt",
+     "where": "src/math.jl:11",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Float32)",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "sqrt",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:10",
+        "signature": "sqrt(Float64)",
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
+       },
+       {
+        "loc": "src/math.jl:11",
+        "signature": "sqrt(Float32)",
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "scope_line": null,
+   "preference_settings": []
+  },
+  "checks": {
+   "counted": true,
+   "counted_reason_code": true,
+   "reader": true,
+   "reader_reason_code": true,
+   "tags": true,
+   "scope_line": true
+  },
+  "pass": true
+ },
+ {
+  "id": "m2_return_annotation_mismatch",
+  "rule": "A3'-1 M2 (C1)",
+  "expected": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "reader": "UNKNOWN",
+   "reader_reason_code": "operator overload",
+   "tags": [],
+   "scope_line": false
+  },
+  "counted": {
+   "verdict": "UNKNOWN",
+   "reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the method's return type is Float32)))",
+   "reason_code": "package-level overload",
+   "tags": [],
+   "scope_line": null,
+   "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the method's return type is Float32)))"
+  },
+  "reader": {
+   "verdict": "UNKNOWN",
+   "reason": "operator overload: sqrt",
+   "reason_code": "operator overload",
+   "tags": [
+    "overload:package-math"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [],
+   "package_math": [
+    {
+     "name": "ln_mean",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/math.jl:1",
+       "signature": "ln_mean(unannotated, unannotated)",
+       "how": "M5 series: exact formula where `u < 1.0e-6` is false; the 3-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/1000000 (relative truncation <= 1.43e-19 <= 2^-52, [helper:math] M5)"
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    }
+   ]
+  },
+  "tripwire": {
+   "a2_fired": true,
+   "fired": true,
+   "remaining": [
+    {
+     "name": "sqrt",
+     "where": "src/math.jl:10",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Float64)",
+     "a3": "A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the method's return type is Float32))"
     }
    ],
    "discharged": [],
@@ -1643,7 +2149,7 @@
       {
        "loc": "src/math.jl:10",
        "signature": "sqrt(Float64)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
       }
      ],
      "excluded": [],
@@ -1686,7 +2192,7 @@
        {
         "loc": "src/math.jl:10",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
        }
       ],
       "excluded": [],
@@ -1757,12 +2263,12 @@
       {
        "loc": "src/math.jl:11",
        "signature": "sqrt(Float64)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
       },
       {
        "loc": "src/math.jl:12",
        "signature": "sqrt(Float32)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
       }
      ],
      "excluded": [],
@@ -1817,12 +2323,12 @@
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
        }
       ],
       "excluded": [],
@@ -1849,12 +2355,12 @@
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
        }
       ],
       "excluded": [],
@@ -1881,12 +2387,12 @@
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
        }
       ],
       "excluded": [],
@@ -1951,12 +2457,12 @@
       {
        "loc": "src/math.jl:11",
        "signature": "sqrt(Float64)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
       },
       {
        "loc": "src/math.jl:12",
        "signature": "sqrt(Float32)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
       }
      ],
      "excluded": [],
@@ -2012,12 +2518,12 @@
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
        }
       ],
       "excluded": [],
@@ -2044,12 +2550,12 @@
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
        }
       ],
       "excluded": [],
@@ -2076,12 +2582,12 @@
        {
         "loc": "src/math.jl:11",
         "signature": "sqrt(Float64)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)"
        },
        {
         "loc": "src/math.jl:12",
         "signature": "sqrt(Float32)",
-        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)"
        }
       ],
       "excluded": [],

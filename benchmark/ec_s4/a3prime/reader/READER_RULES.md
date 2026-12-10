@@ -413,8 +413,9 @@ the guard. In short:
 
 - **R0.6 / D8 / D6 for math names** (`sqrt log exp abs max min sign inv muladd fma ^`): every same-source method
   of the name is read (`ec_pm.judge`); accepted only if every number method reduces to the math function on the
-  domain where the reader evaluates it (M1 Base forward, M2 whitelisted LLVM intrinsic, M3 a guard against zero
-  decided on the domain). Accepted: read as the builtin, tag [overload:package-math], `static.package_math`. Not
+  domain where the reader evaluates it (M1 Base forward, M2 whitelisted LLVM intrinsic whose float suffix is the
+  ccall's return and argument type and the method's own type T (C1), M3 a guard against zero decided on the
+  domain). Accepted: read as the builtin, tag [overload:package-math], `static.package_math`. Not
   accepted: 'operator overload: f' as before, or R2's reason when the unreduced method differs by number type.
   Module-local definitions of the R0.8 names that no read body names: `static.overloads_unused`.
 - **H1**: no name trust. Helper bodies are read (M4 promote forward, M5 the log mean: exact off a branch that is

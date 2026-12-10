@@ -10,6 +10,12 @@ Counted = A3' tripwire (tripwire_a3.py) then the draft reader; reader = the draf
 | sqrt_plus_epsilon | A3'-1 | UNKNOWN (package-level overload) | UNKNOWN (package-level overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) |  | yes |
 | sqrt_guard_wrong_side | A3'-1 | UNKNOWN (package-level overload) | UNKNOWN (package-level overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) |  | yes |
 | sqrt_wrong_intrinsic | A3'-1 / A3'-3 | UNKNOWN (package-level overload) | UNKNOWN (package-level overload) | UNKNOWN (type-specialised dispatch) | UNKNOWN (type-specialised dispatch) |  | yes |
+| m2_f32_intrinsic_in_float64_method | A3'-1 M2 (C1) | UNKNOWN (package-level overload) | UNKNOWN (package-level overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) |  | yes |
+| m2_return_type_mismatch | A3'-1 M2 (C1) | UNKNOWN (package-level overload) | UNKNOWN (package-level overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) |  | yes |
+| m2_argument_type_mismatch | A3'-1 M2 (C1) | UNKNOWN (package-level overload) | UNKNOWN (package-level overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) |  | yes |
+| m2_method_type_mismatch | A3'-1 M2 (C1) | UNKNOWN (package-level overload) | UNKNOWN (package-level overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) |  | yes |
+| m2_float32_all_match | A3'-1 M2 (C1) | VERIFIED | VERIFIED | VERIFIED | VERIFIED | helper:math overload:package-math | yes |
+| m2_return_annotation_mismatch | A3'-1 M2 (C1) | UNKNOWN (package-level overload) | UNKNOWN (package-level overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) |  | yes |
 | lnmean_named_but_arithmetic | A3'-1 (helpers) | UNKNOWN (operator overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) |  | yes |
 | lnmean_wrong_series_coefficient | A3'-1 (helpers) | UNKNOWN (operator overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) |  | yes |
 | lnmean_wide_switch | A3'-1 (helpers) | UNKNOWN (operator overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) |  | yes |
@@ -34,4 +40,4 @@ Counted = A3' tripwire (tripwire_a3.py) then the draft reader; reader = the draf
 | used_shadow_max | A3'-1 (unused) | UNKNOWN (operator overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) | overload:package-math | yes |
 | qualified_max_unused | A3'-1 (unused) | UNKNOWN (operator overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) | UNKNOWN (operator overload) | overload:package-math | yes |
 
-29 / 29 toys as expected.
+35 / 35 toys as expected.

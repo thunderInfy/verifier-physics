@@ -381,6 +381,7 @@ class FuncDef:
     doc: str | None = None
     owner_struct: str | None = None   # inner constructor of this struct
     toks: list = field(default=None, repr=False)
+    rettype: str | None = None        # A3'-1 M2 (C1): return-type annotation text, `f(x)::T`
 
     @property
     def loc(self):
@@ -586,8 +587,9 @@ def _sig_name(toks, j):
 
 
 def _parse_signature(toks, j, e):
-    """toks[j] is the function name (or a callable-object form); returns (name, params, kwparams, where, k) with k
-    the index just past the signature (past `where ...` and a return type)."""
+    """toks[j] is the function name (or a callable-object form); returns (name, params, kwparams, where, k, rettype)
+    with k the index just past the signature (past `where ...` and a return type) and rettype the text of a
+    return-type annotation (None without one)."""
     name, k = _sig_name(toks, j)
     if toks[k].kind == "op" and toks[k].text == "{":
         k = _close(toks, k)
@@ -598,14 +600,17 @@ def _parse_signature(toks, j, e):
     k = c
     where = []
     bounds = {}       # type variable -> bare name of its upper bound (None: no upper bound)
+    rettype = []      # A3'-1 M2 (C1): the text of a return-type annotation `f(x)::T`
     while k < e:
         t = toks[k]
         if t.kind == "op" and t.text == "::":
+            k0 = k + 1
             k += 1
             if toks[k].kind == "id":
                 k += 1
                 if toks[k].kind == "op" and toks[k].text == "{":
                     k = _close(toks, k)
+            rettype.append(_text(toks, k0, k) if k > k0 else "?")
             continue
         if t.kind == "kw" and t.text == "where":
             k += 1
@@ -633,19 +638,19 @@ def _parse_signature(toks, j, e):
     for p in params:
         if p.type in bounds:
             p.type = bounds[p.type]
-    return name, params, kwparams, where, k
+    return name, params, kwparams, where, k, (" ".join(rettype) if rettype else None)
 
 
 def _oneline_def(toks, s, e):
-    """If [s, e) is `name(args) [where ..] [::T] = expr`, return (name, params, kw, where, eq index)."""
+    """If [s, e) is `name(args) [where ..] [::T] = expr`, return (name, params, kw, where, eq index, rettype)."""
     if not (toks[s].kind == "id" or (toks[s].kind == "op" and (toks[s].text == "(" or toks[s].text in DEF_OPS))):
         return None
     try:
-        name, params, kwp, where, k = _parse_signature(toks, s, e)
+        name, params, kwp, where, k, rt = _parse_signature(toks, s, e)
     except JuliaParseError:
         return None
     if k < e and toks[k].kind == "op" and toks[k].text == "=":
-        return name, params, kwp, where, k
+        return name, params, kwp, where, k, rt
     return None
 
 
@@ -1046,9 +1051,9 @@ def index_file(path: str, src: str, prefs: dict | None = None) -> FileIndex:
                 # `function f end`: a function with no method (R0.6 refuses it for an interpreted name)
                 fx.other.append((t.line, "function"))
                 return
-            name, params, kwp, where, k = _parse_signature(toks, j + 1, end)
+            name, params, kwp, where, k, rt = _parse_signature(toks, j + 1, end)
             fx.functions.append(FuncDef(name, params, kwp, where, path, toks[s].line, toks[j + 1].line,
-                                        (k, end - 1), False, macros + lead, doc, None, toks))
+                                        (k, end - 1), False, macros + lead, doc, None, toks, rt))
             return
         if t.kind == "kw" and t.text in ("struct", "mutable"):
             k = j + 1 if t.text == "struct" else j + 2
@@ -1078,14 +1083,14 @@ def index_file(path: str, src: str, prefs: dict | None = None) -> FileIndex:
                     _ = sub
                     if ft.kind == "kw" and ft.text == "function":
                         fe = match_end(toks, m)
-                        name, params, kwp, where, kk = _parse_signature(toks, m + 1, fe)
+                        name, params, kwp, where, kk, rt = _parse_signature(toks, m + 1, fe)
                         fx.functions.append(FuncDef(name, params, kwp, where, path, ft.line, toks[m + 1].line,
-                                                    (kk, fe - 1), False, macros, None, sname, toks))
+                                                    (kk, fe - 1), False, macros, None, sname, toks, rt))
                         se = fe
                     else:
-                        name, params, kwp, where, eq = _oneline_def(toks, m, se)
+                        name, params, kwp, where, eq, rt = _oneline_def(toks, m, se)
                         fx.functions.append(FuncDef(name, params, kwp, where, path, ft.line, ft.line,
-                                                    (eq + 1, se), True, macros, None, sname, toks))
+                                                    (eq + 1, se), True, macros, None, sname, toks, rt))
                 elif ft.kind == "id" and (se == m + 1 or toks[m + 1].text in ("::", "=")):
                     ttext = _text(toks, m + 2, se) if se > m + 1 and toks[m + 1].text == "::" else None
                     fields.append((ft.text, ttext))
@@ -1111,9 +1116,9 @@ def index_file(path: str, src: str, prefs: dict | None = None) -> FileIndex:
             return
         one = _oneline_def(toks, j, e)
         if one:
-            name, params, kwp, where, eq = one
+            name, params, kwp, where, eq, rt = one
             fx.functions.append(FuncDef(name, params, kwp, where, path, toks[s].line, t.line, (eq + 1, e), True,
-                                        macros + lead, doc, None, toks))
+                                        macros + lead, doc, None, toks, rt))
             return
         fx.other.append((t.line, t.text))
 

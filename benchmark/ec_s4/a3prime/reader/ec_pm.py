@@ -41,6 +41,9 @@ UNUSED_OK = frozenset({"exp", "abs", "max", "min", "sign"})
 # logarithm), in the intrinsic's own float type.
 INTRINSICS = {"llvm.sqrt.f64": "sqrt", "llvm.sqrt.f32": "sqrt", "llvm.sqrt.f16": "sqrt",
               "llvm.log.f64": "log", "llvm.log.f32": "log", "llvm.log.f16": "log"}
+# M2 (C1): the intrinsic's suffix is its float type T; the ccall's return type, its argument tuple, the method's
+# parameter type and a return-type annotation must all be that T
+SUFFIX_TYPES = {"f64": "Float64", "f32": "Float32", "f16": "Float16"}
 # M3: where the reader evaluates the function (N1/D3: a positive monomial, or a non-negative literal-only value for
 # sqrt and the literal 1 for log): (lower bound, bound included)
 DOMAINS = {"sqrt": (Fraction(0), True), "log": (Fraction(0), False)}
@@ -240,16 +243,19 @@ def _reduce(e, name, params, fd, src=None):
             if src is not None and not src.module_local(fd):
                 raise NotReduced(f"Base.{name}(...) inside a method added to Base.{name} itself")
             return f"M1 forwards to Base.{name}({', '.join(params)})"
-        # M2: ccall("llvm....", llvmcall, T, (T,), x)
-        if f.kind == "id" and f.args[0] == "ccall" and len(args) == 5 and args[0].kind == "str":
+        # M2: ccall("llvm.<f>.<suffix>", llvmcall, T, (T,), x), T the suffix's float type
+        if f.kind == "id" and f.args[0] == "ccall" and args and args[0].kind == "str":
             intr = args[0].args[0].strip('"')
             if INTRINSICS.get(intr) != name:
                 raise NotReduced(f"ccall of {intr!r}, not an intrinsic for {name} in the A3' whitelist")
+            if len(args) != 5:
+                raise NotReduced(f"ccall of {intr} with {len(args)} arguments, not (name, llvmcall, T, (T,), x)")
             if not (args[1].kind == "id" and args[1].args[0] == "llvmcall"):
                 raise NotReduced("ccall that is not an llvmcall")
             if len(params) != 1 or not _is_param(args[4], params):
                 raise NotReduced("intrinsic not applied to the parameter")
-            return f"M2 LLVM intrinsic {intr} = {name} (A3' trusted base)"
+            _check_intrinsic_types(intr, args[2], args[3], fd)
+            return f"M2 LLVM intrinsic {intr} = {name} on {SUFFIX_TYPES[intr.rsplit('.', 1)[1]]} (A3' trusted base)"
     if e.kind == "if" and not e.args[2] and e.args[3] is not None:
         taken, why = _decide_guard(e.args[0], name, params)
         if src is not None:
@@ -259,6 +265,25 @@ def _reduce(e, name, params, fd, src=None):
         inner = _reduce(branch, name, params, fd, src)
         return f"M3 {why}, so the value is the other side: {inner}" if not taken else f"M3 {why}: {inner}"
     raise NotReduced(f"{_txt(e)} is none of the A3' reductions")
+
+
+def _check_intrinsic_types(intr, ret, argtypes, fd):
+    """M2 (C1): the intrinsic's float suffix fixes T (f64 Float64, f32 Float32, f16 Float16); the ccall's return type
+    and its one-element argument tuple must both be T, and so must the method's parameter type and its return-type
+    annotation, if any. Otherwise ccall converts the argument or the result, and the method is not `the IEEE
+    function in T` (refused, R0.6 text)."""
+    t = SUFFIX_TYPES[intr.rsplit(".", 1)[1]]
+    if not (ret.kind == "id" and ret.args[0] == t):
+        raise NotReduced(f"{intr} returns {t}; the ccall's return type is {_txt(ret)}")
+    tup = _unparen(argtypes) if argtypes.kind == "paren" else None
+    if tup is None or tup.kind != "tuple" or len(tup.args[0]) != 1 \
+            or not (tup.args[0][0].kind == "id" and tup.args[0][0].args[0] == t):
+        raise NotReduced(f"{intr} takes ({t},); the ccall's argument types are {_txt(argtypes)}")
+    p = fd.params[0]
+    if p.type != t:
+        raise NotReduced(f"{intr} is {t} in and out; the method's argument is {p.type_text or 'unannotated'}")
+    if fd.rettype is not None and fd.rettype != t:
+        raise NotReduced(f"{intr} returns {t}; the method's return type is {fd.rettype}")
 
 
 def _zero_like(nd, params):
