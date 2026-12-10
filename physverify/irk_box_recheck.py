@@ -20,7 +20,7 @@ from __future__ import annotations
 from fractions import Fraction
 
 from .rk_box_recheck import _all_trees, _gamma
-from .schemes.checks import REFUTED, UNKNOWN, VERIFIED
+from .verdicts import REFUTED, UNKNOWN, VERIFIED
 
 PASS, FAIL = "PASS", "FAIL"
 _STAGES = 4

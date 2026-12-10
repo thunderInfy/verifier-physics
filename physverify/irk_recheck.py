@@ -18,7 +18,12 @@ Nothing is imported from irk.py (tests/test_irk_recheck_independent.py checks it
 number field (built again from the certificate's m and interval: irreducibility, the isolating interval, products,
 inverses and signs), polynomial arithmetic, gcd, root counts and nonnegativity are physverify/recheck_algebra.py,
 standard library only, by other algorithms than irk.py's (listed in its docstring). Shared with rk_box_recheck.py:
-the rooted trees. A wrong pass here gives a wrong verdict.
+the rooted trees; the verdict strings come from physverify/verdicts.py, not schemes/checks.py, so the whole import
+closure (rk_box_recheck, recheck_algebra, verdicts; tests/test_recheck_imports.py walks it) reaches none of irk.py,
+irk_imex.py, irk_box.py, rk_box.py, imex_box.py or schemes/univariate.py. Its exact verdicts are those of irk.py
+(a_stable, l_stable, order) and, through rk_box_recheck.recheck_stable and imex_box_recheck, of rk_box.stable's exact
+routes and imex_box's all-exact pairs: there it is the same check irk.py already ran inside _verdict, repeated on the
+same dict (one independent check, not two). A wrong pass here gives a wrong verdict.
 """
 
 from __future__ import annotations
@@ -27,7 +32,7 @@ from fractions import Fraction
 
 from . import recheck_algebra as ra
 from .rk_box_recheck import _all_trees, _gamma, _parse_tree, _size
-from .schemes.checks import REFUTED, UNKNOWN, VERIFIED
+from .verdicts import REFUTED, UNKNOWN, VERIFIED
 
 PASS, FAIL = "PASS", "FAIL"
 
