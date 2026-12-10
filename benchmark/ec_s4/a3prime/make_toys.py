@@ -153,27 +153,39 @@ end
 """
 
 
-def T(id_, rule, files, counted, reason, reader, why, tags=(), scope_line=False, reader_reason=None):
+def T(id_, rule, files, counted, reason, reader, why, tags=(), scope_line=False, reader_reason=None, scope=None):
+    """scope (condition C2): the exact assumption lines the counted verdict text must carry, in order (None: not
+    checked; used for the toys whose counted verdict is VERIFIED or REFUTED)."""
     return {"id": id_, "rule": rule, "files": files,
             "key": {"path": "src/flux.jl", "name": "flux_toy", "system": "euler1d", "direction": "orientation",
                     "reading": "PRIMARY"},
             "expected": {"counted": counted, "counted_reason_code": reason, "reader": reader,
-                         "reader_reason_code": reader_reason, "tags": list(tags), "scope_line": scope_line},
+                         "reader_reason_code": reader_reason, "tags": list(tags), "scope_line": scope_line,
+                         "scope_assumptions": None if scope is None else list(scope)},
             "why": why}
 
 
 PM = "overload:package-math"
 HM = "helper:math"
+# C2 verdict-text lines (written before the C2 code first ran). LN_MEAN: 3-term series for f^2 < 1e-6, bound
+# K'^3 / (7 (1 - K')) = 1.43e-19; TRIXI_STYLE_LN_MEAN: 4-term series for f^2 < 1e-4, bound K'^4 / (9 (1 - K')) =
+# 1.11e-17.
+S_LN = "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+S_LN4 = "ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)"
+S_INV4 = "inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative)"
+S_F64 = "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+S_F32 = "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt"
 
 TOYS = [
     # ---- rule 1: semantic allowance (sqrt)
     T("sqrt_nan_intrinsic", "A3'-1", {"src/flux.jl": flux(), "src/math.jl": LN_MEAN + "\n" + SQRT_NAN},
       "VERIFIED", None, "VERIFIED",
       "Real method: x < zero(x) is false on x >= 0, so Base.sqrt(x); Float64/Float32 methods: the whitelisted "
-      "llvm.sqrt intrinsics. Every number method is sqrt on its domain.", tags=(PM, HM)),
+      "llvm.sqrt intrinsics. Every number method is sqrt on its domain.", tags=(PM, HM),
+      scope=(S_LN, S_F32, S_F64)),
     T("sqrt_nan_real_only", "A3'-1",
       {"src/flux.jl": flux(), "src/math.jl": LN_MEAN + "\nsqrt(x::Real) = x < 0 ? NaN : Base.sqrt(x)\n"},
-      "VERIFIED", None, "VERIFIED", "x < 0 is false on x >= 0: Base.sqrt(x).", tags=(PM, HM)),
+      "VERIFIED", None, "VERIFIED", "x < 0 is false on x >= 0: Base.sqrt(x).", tags=(PM, HM), scope=(S_LN,)),
     T("sqrt_off_by_factor", "A3'-1",
       {"src/flux.jl": flux(), "src/math.jl": LN_MEAN + "\nsqrt(x::Real) = 1.01 * Base.sqrt(x)\n"},
       "UNKNOWN", "package-level overload", "UNKNOWN",
@@ -224,7 +236,7 @@ TOYS = [
        "\n@inline sqrt(x::Float64) = ccall(\"llvm.sqrt.f64\", llvmcall, Float64, (Float64,), x)\n"
        "@inline sqrt(x::Float32)::Float32 = ccall(\"llvm.sqrt.f32\", llvmcall, Float32, (Float32,), x)\n"},
       "VERIFIED", None, "VERIFIED", "Each method's intrinsic suffix, ccall types and method types agree.",
-      tags=(PM, HM)),
+      tags=(PM, HM), scope=(S_LN, S_F32, S_F64)),
     T("m2_return_annotation_mismatch", "A3'-1 M2 (C1)",
       {"src/flux.jl": flux(), "src/math.jl": LN_MEAN +
        "\n@inline sqrt(x::Float64)::Float32 = ccall(\"llvm.sqrt.f64\", llvmcall, Float64, (Float64,), x)\n"},
@@ -253,17 +265,18 @@ TOYS = [
     T("lnmean_exact_with_diagonal", "A3'-1 (helpers)",
       {"src/flux.jl": flux(PLAIN_HOOK),
        "src/math.jl": "@inline ln_mean(x, y) = x == y ? x : (x - y) / log(x / y)\n"},
-      "VERIFIED", None, "VERIFIED", "Exact everywhere: x at x == y, the formula elsewhere.", tags=(HM,)),
+      "VERIFIED", None, "VERIFIED", "Exact everywhere: x at x == y, the formula elsewhere.", tags=(HM,), scope=()),
     T("lnmean_promote_forward", "A3'-1 (helpers)",
       {"src/flux.jl": flux(PLAIN_HOOK), "src/math.jl": TRIXI_STYLE_LN_MEAN},
       "VERIFIED", None, "VERIFIED",
       "The (Real, Real) method forwards to the (RealT, RealT) method after promote; that one is the exact formula "
       "off the diagonal and the 4-term series for f^2 < 1e-4 (truncation <= 2^-52); the MyVec method takes no "
-      "number. Two applicable ln_mean methods fire A2; A3' discharges them.", tags=(HM, PM)),
+      "number. Two applicable ln_mean methods fire A2; A3' discharges them.", tags=(HM, PM),
+      scope=(S_INV4, S_LN4)),
     T("log_package_forward", "A3'-1",
       {"src/flux.jl": flux(PLAIN_HOOK), "src/math.jl": LN_MEAN + "\n@inline log(x::Real) = Base.log(x)\n"},
       "VERIFIED", None, "VERIFIED", "The helper's log is the package log, which forwards to Base.log.",
-      tags=(HM, PM)),
+      tags=(HM, PM), scope=(S_LN,)),
     T("log_package_wrong_in_helper", "A3'-1",
       {"src/flux.jl": flux(PLAIN_HOOK), "src/math.jl": LN_MEAN + "\n@inline log(x::Real) = 2 * Base.log(x)\n"},
       "UNKNOWN", "package-level overload", "UNKNOWN",
@@ -275,7 +288,7 @@ TOYS = [
        "src/math.jl": LN_MEAN + "\n" + PREF_BLOCK},
       "VERIFIED", None, "VERIFIED",
       "Default setting sqrt = \"sqrt_NaN\" selects the true sqrt; the wrong else branch is not selected.",
-      tags=(PM, HM)),
+      tags=(PM, HM), scope=(S_LN, "under the package default preferences: sqrt=sqrt_NaN")),
     T("pref_default_selects_wrong_sqrt", "A3'-2",
       {"src/Toy.jl": PREF_CONST.replace("{DEFAULT}", "sqrt_fast"), "src/flux.jl": flux(),
        "src/math.jl": LN_MEAN + "\n" + PREF_BLOCK},
@@ -286,6 +299,20 @@ TOYS = [
        "src/math.jl": LN_MEAN + "\n" + PREF_BLOCK},
       "UNKNOWN", "package-level overload", "UNKNOWN", "The setting is read from the environment: no static default.",
       reader_reason="operator overload"),
+    # ---- condition C2: the assumption lines in the verdict text (written before the C2 code first ran)
+    T("c2_pref_bool_default", "A3'-2 (C2)",
+      {"src/Toy.jl": 'const _PREFERENCE_FAST = @load_preference("fast_sqrt", false)\n', "src/flux.jl": flux(),
+       "src/math.jl": LN_MEAN + "\n@static if _PREFERENCE_FAST\n    @inline sqrt(x::Real) = 2 * Base.sqrt(x)\n"
+                                "else\n    @inline sqrt(x::Real) = x < zero(x) ? oftype(x, NaN) : Base.sqrt(x)\nend\n"},
+      "VERIFIED", None, "VERIFIED",
+      "Bool preference, default false: the else branch (the true sqrt) is selected; the verdict text says so.",
+      tags=(PM, HM), scope=(S_LN, "under the package default preferences: fast_sqrt=false")),
+    T("c2_log_intrinsic_in_helper", "A3'-1 M2 (C2)",
+      {"src/flux.jl": flux(PLAIN_HOOK), "src/math.jl": LN_MEAN +
+       "\n@inline log(x::Float64) = ccall(\"llvm.log.f64\", llvmcall, Float64, (Float64,), x)\n"},
+      "VERIFIED", None, "VERIFIED",
+      "The helper's log is the package's Float64 log, the llvm.log.f64 intrinsic; the verdict text names it.",
+      tags=(PM, HM), scope=(S_LN, "trusts LLVM intrinsic llvm.log.f64 = IEEE log")),
     # ---- rule 3: number types
     T("float64_only_with_wrong_generic", "A3'-3",
       {"src/flux.jl": flux(), "src/math.jl": LN_MEAN +
@@ -299,14 +326,14 @@ TOYS = [
        "\n@inline sqrt(x::Float64) = ccall(\"llvm.sqrt.f64\", llvmcall, Float64, (Float64,), x)\n"},
       "VERIFIED", None, "VERIFIED",
       "One concrete method (R2's explicit non-trigger: another type gets a MethodError, not a second formula); "
-      "it is the sqrt intrinsic. The verdict covers Float64 (Scope).", tags=(PM, HM)),
+      "it is the sqrt intrinsic. The verdict covers Float64 (Scope).", tags=(PM, HM), scope=(S_LN, S_F64)),
     # ---- rule 4: extensions
     T("ext_device_override", "A3'-4",
       {"src/flux.jl": flux(), "src/math.jl": LN_MEAN + "\n" + SQRT_NAN,
        "ext/ToyGPUExt.jl": "module ToyGPUExt\nimport Toy\n@device_override Toy.sqrt(x::Float64) = "
                            "ccall(\"extern __nv_sqrt\", llvmcall, Cdouble, (Cdouble,), x)\nend\n"},
       "VERIFIED", None, "VERIFIED", "A device-method-table override, not read; the scope line says so.",
-      tags=(PM, HM), scope_line=True),
+      tags=(PM, HM), scope_line=True, scope=(S_LN, S_F32, S_F64)),
     T("ext_cpu_override_wrong", "A3'-4",
       {"src/flux.jl": flux(), "src/math.jl": LN_MEAN + "\n" + SQRT_NAN,
        "ext/ToyExt.jl": "module ToyExt\nimport Toy\nToy.sqrt(x::Float64) = 2.0 * Base.sqrt(x)\nend\n"},
@@ -317,7 +344,7 @@ TOYS = [
     T("decl_with_methods", "A3'-5a",
       {"src/equations.jl": "function cons2prim end\n", "src/flux.jl": flux(PLAIN_HOOK), "src/math.jl": LN_MEAN},
       "VERIFIED", None, "VERIFIED", "The declaration has no method; cons2prim resolves to the method in flux.jl.",
-      tags=(HM,)),
+      tags=(HM,), scope=(S_LN,)),
     T("decl_without_methods", "A3'-5a",
       {"src/equations.jl": "function cons2prim end\n",
        "src/flux.jl": flux(PLAIN_HOOK, cons2prim=None), "src/math.jl": LN_MEAN},
@@ -328,22 +355,24 @@ TOYS = [
       {"src/equations.jl": TRIXI_STRUCT.replace("{GM1}", "gamma - 1"),
        "src/flux.jl": flux(PLAIN_HOOK, inv_gm1="equations.inv_gamma_minus_one", struct=None), "src/math.jl": LN_MEAN},
       "VERIFIED", None, "VERIFIED",
-      "inv_gamma_minus_one is read from the inner constructor: inv(gamma - 1) after promote.", tags=(HM,)),
+      "inv_gamma_minus_one is read from the inner constructor: inv(gamma - 1) after promote.", tags=(HM,),
+      scope=(S_LN,)),
     T("struct_nextline_ctor_wrong", "A3'-5b",
       {"src/equations.jl": TRIXI_STRUCT.replace("{GM1}", "gamma + 1"),
        "src/flux.jl": flux(PLAIN_HOOK, inv_gm1="equations.inv_gamma_minus_one", struct=None), "src/math.jl": LN_MEAN},
-      "REFUTED", None, "REFUTED", "The constructor stores inv(gamma + 1): not EC.", tags=(HM,)),
+      "REFUTED", None, "REFUTED", "The constructor stores inv(gamma + 1): not EC.", tags=(HM,), scope=(S_LN,)),
     T("struct_nextline_no_ctor", "A3'-5b",
       {"src/equations.jl": "abstract type AbstractCompressibleEulerEquations{NDIMS, NVARS} end\n\n"
                            + NEXTLINE_STRUCT_NO_CTOR,
        "src/flux.jl": flux(PLAIN_HOOK, struct=None), "src/math.jl": LN_MEAN},
       "VERIFIED", None, "VERIFIED", "Only the supertype line break; equations.gamma is the parameter field.",
-      tags=(HM,)),
+      tags=(HM,), scope=(S_LN,)),
     # ---- R0.6 / D8 for names the reader refuses when called (unused shadowing definitions)
     T("unused_shadow_max", "A3'-1 (unused)",
       {"src/flux.jl": flux(PLAIN_HOOK), "src/math.jl": LN_MEAN + "\n@inline max(args...) = @fastmath max(args...)\n"},
       "VERIFIED", None, "VERIFIED",
-      "A module-local max (no import) that the reading never names cannot change a value read.", tags=(HM,)),
+      "A module-local max (no import) that the reading never names cannot change a value read.", tags=(HM,),
+      scope=(S_LN,)),
     T("used_shadow_max", "A3'-1 (unused)",
       {"src/flux.jl": flux("max(rho_ll, rho_ll)"),
        "src/math.jl": LN_MEAN + "\n@inline max(args...) = @fastmath max(args...)\n"},

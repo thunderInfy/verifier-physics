@@ -42,6 +42,10 @@ def run_one(t: dict) -> dict:
         "tags": set(e["tags"]) <= set(got["tags"]),
         "scope_line": bool(got["scope_line"]) == e["scope_line"]
                       and (not e["scope_line"] or got["scope_line"] in got["verdict_text"]),
+        # C2: the assumption lines, exactly and in order, and each in the verdict text
+        "scope_assumptions": e.get("scope_assumptions") is None
+                             or (got["scope_assumptions"] == e["scope_assumptions"]
+                                 and all(f"; {x}" in got["verdict_text"] for x in e["scope_assumptions"])),
     }
     return {"id": t["id"], "rule": t["rule"], "expected": e, "counted": got,
             "reader": {"verdict": r["verdict"], "reason": r["reason"],

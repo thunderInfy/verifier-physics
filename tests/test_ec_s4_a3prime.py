@@ -94,7 +94,7 @@ def judge(d, name, text, extra=None):
 
 def test_a3prime_toys_match_the_expectations_written_first(draft):
     manifest = json.loads((A3 / "reader" / "toys" / "a3prime" / "MANIFEST.json").read_text())["toys"]
-    assert len(manifest) == 35          # 29 of the draft + 6 for condition C1
+    assert len(manifest) == 37          # 29 of the draft + 6 for condition C1 + 2 for C2
     bad = [(t["id"], r["checks"]) for t in manifest for r in [draft.RT.run_one(t)] if not r["pass"]]
     assert bad == []
 
@@ -461,6 +461,39 @@ def test_combine_puts_the_tripwire_first(draft):
     c = TW.combine(tw, r)
     assert c["verdict"] == "VERIFIED" and c["tags"] == ["helper:math", "overload:package-math"]
     assert c["verdict_text"].endswith("; covers CPU dispatch; z")
+
+
+# ------------------------------------------------------------------------------------- C2: scope in the verdict
+
+def test_scope_lines_series_intrinsic_preference(draft):
+    PM = draft.PM
+    j = judge(draft, "ln_mean", SERIES.replace("EPS", "1.0e-4")
+              .replace("POLY", "2 + 2 * u / 3 + 2 * u * u / 5 + 2 * u * u * u / 7"))
+    s = judge(draft, "sqrt", 'sqrt(x::Float64) = x < 0 ? NaN : ccall("llvm.sqrt.f64", llvmcall, Float64, '
+                             '(Float64,), x)\n')
+    assert j.ok and s.ok
+    lines = PM.scope_lines([j.as_json(), s.as_json()], [{"setting": "b", "value": True}, {"setting": "a",
+                                                                                         "value": "x"}])
+    assert lines == ["ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)",
+                     "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+                     "under the package default preferences: a=x, b=true"]
+    # an x == y helper is exact: no line; M1 / M3 need no line
+    e = judge(draft, "ln_mean", "ln_mean(x, y) = x == y ? x : (x - y) / log(x / y)\n")
+    b = judge(draft, "sqrt", "sqrt(x::Real) = x < 0 ? NaN : Base.sqrt(x)\n")
+    assert e.ok and b.ok and PM.scope_lines([e.as_json(), b.as_json()], []) == []
+
+
+def test_scope_lines_reach_the_verdict_text(draft):
+    files = {"src/flux.jl": flux("sqrt(rho_ll * rho_ll)"), "src/math.jl": LN_MEAN +
+             'sqrt(x::Float64) = ccall("llvm.sqrt.f64", llvmcall, Float64, (Float64,), x)\n'}
+    tw = draft.TW.judge_package(files)
+    r = check(draft, files)
+    c = draft.TW.combine(tw, r)
+    assert c["verdict"] == "VERIFIED"
+    want = ["ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+            "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"]
+    assert c["scope_assumptions"] == want and r["certificate"]["scope_assumptions"] == want
+    assert c["verdict_text"].endswith("; " + "; ".join(want))
 
 
 # ------------------------------------------------------------------------------------- A3'-5: parser fixes

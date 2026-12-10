@@ -19,7 +19,12 @@
      "overload:package-math",
      "helper:math"
     ],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+     "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+    ]
    },
    "why": "Real method: x < zero(x) is false on x >= 0, so Base.sqrt(x); Float64/Float32 methods: the whitelisted llvm.sqrt intrinsics. Every number method is sqrt on its domain.",
    "files": [
@@ -46,7 +51,10 @@
      "overload:package-math",
      "helper:math"
     ],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ]
    },
    "why": "x < 0 is false on x >= 0: Base.sqrt(x).",
    "files": [
@@ -70,7 +78,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "1.01 * sqrt(x) is not sqrt on x > 0: not reduced. Read as sqrt it would give a false VERIFIED.",
    "files": [
@@ -94,7 +103,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "sqrt(x) + 1e-14 is not sqrt: not reduced.",
    "files": [
@@ -118,7 +128,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "The guard is true on x > 0, so the value there is NaN: not sqrt.",
    "files": [
@@ -142,7 +153,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "type-specialised dispatch",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "The Float64 method calls the log intrinsic: not sqrt; the Real one is. Two formulas by number type: R2.",
    "files": [
@@ -166,7 +178,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "llvm.sqrt.f32 is a Float32 square root; declared with Float64 in and out it is not `sqrt in Float64` (C1).",
    "files": [
@@ -190,7 +203,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "The ccall's return type is Float32, the suffix's is Float64.",
    "files": [
@@ -214,7 +228,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "The argument tuple says Float32: ccall converts x to Float32 first (C1).",
    "files": [
@@ -238,7 +253,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "The method is for Float32 but the intrinsic is the Float64 one: ccall converts in and out (C1).",
    "files": [
@@ -265,7 +281,12 @@
      "overload:package-math",
      "helper:math"
     ],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+     "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+    ]
    },
    "why": "Each method's intrinsic suffix, ccall types and method types agree.",
    "files": [
@@ -289,7 +310,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "The method's return annotation converts to Float32 (C1).",
    "files": [
@@ -313,7 +335,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "Named ln_mean, computes the arithmetic mean. The frozen reader (H1, name trust) reads it as the log mean.",
    "files": [
@@ -337,7 +360,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "The series branch is not a truncation of the log mean's series.",
    "files": [
@@ -361,7 +385,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "Right coefficients, but used for f^2 < 1/4: truncation error far above 2^-52 on its region.",
    "files": [
@@ -385,7 +410,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "Exact off the diagonal, 0/0 at x = y (where the consistency reading evaluates it): not the log mean there.",
    "files": [
@@ -411,7 +437,8 @@
     "tags": [
      "helper:math"
     ],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": []
    },
    "why": "Exact everywhere: x at x == y, the formula elsewhere.",
    "files": [
@@ -438,7 +465,11 @@
      "helper:math",
      "overload:package-math"
     ],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": [
+     "inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative)",
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)"
+    ]
    },
    "why": "The (Real, Real) method forwards to the (RealT, RealT) method after promote; that one is the exact formula off the diagonal and the 4-term series for f^2 < 1e-4 (truncation <= 2^-52); the MyVec method takes no number. Two applicable ln_mean methods fire A2; A3' discharges them.",
    "files": [
@@ -465,7 +496,10 @@
      "helper:math",
      "overload:package-math"
     ],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ]
    },
    "why": "The helper's log is the package log, which forwards to Base.log.",
    "files": [
@@ -489,7 +523,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "The helper's log is the package log, 2 ln x: the helper is not the log mean.",
    "files": [
@@ -516,7 +551,11 @@
      "overload:package-math",
      "helper:math"
     ],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "under the package default preferences: sqrt=sqrt_NaN"
+    ]
    },
    "why": "Default setting sqrt = \"sqrt_NaN\" selects the true sqrt; the wrong else branch is not selected.",
    "files": [
@@ -541,7 +580,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "Default sqrt = \"sqrt_fast\" selects the else branch, 2 sqrt(x).",
    "files": [
@@ -566,11 +606,75 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "The setting is read from the environment: no static default.",
    "files": [
     "src/Toy.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "c2_pref_bool_default",
+   "rule": "A3'-2 (C2)",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "under the package default preferences: fast_sqrt=false"
+    ]
+   },
+   "why": "Bool preference, default false: the else branch (the true sqrt) is selected; the verdict text says so.",
+   "files": [
+    "src/Toy.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "c2_log_intrinsic_in_helper",
+   "rule": "A3'-1 M2 (C2)",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "trusts LLVM intrinsic llvm.log.f64 = IEEE log"
+    ]
+   },
+   "why": "The helper's log is the package's Float64 log, the llvm.log.f64 intrinsic; the verdict text names it.",
+   "files": [
     "src/flux.jl",
     "src/math.jl"
    ]
@@ -591,7 +695,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "type-specialised dispatch",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "Float64 gets the true sqrt, every other number type 2 sqrt(x): R2's behaviour, unchanged.",
    "files": [
@@ -618,7 +723,11 @@
      "overload:package-math",
      "helper:math"
     ],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+    ]
    },
    "why": "One concrete method (R2's explicit non-trigger: another type gets a MethodError, not a second formula); it is the sqrt intrinsic. The verdict covers Float64 (Scope).",
    "files": [
@@ -645,7 +754,12 @@
      "overload:package-math",
      "helper:math"
     ],
-    "scope_line": true
+    "scope_line": true,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+     "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+    ]
    },
    "why": "A device-method-table override, not read; the scope line says so.",
    "files": [
@@ -670,7 +784,8 @@
     "reader": "VERIFIED",
     "reader_reason_code": null,
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "A plain (CPU) method in an extension changes CPU dispatch once the extension loads; it is not a device override and it is not sqrt. The reader alone (src/ only) does not see it.",
    "files": [
@@ -697,7 +812,10 @@
     "tags": [
      "helper:math"
     ],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ]
    },
    "why": "The declaration has no method; cons2prim resolves to the method in flux.jl.",
    "files": [
@@ -722,7 +840,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "external call",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "No method anywhere: Julia raises a MethodError.",
    "files": [
@@ -749,7 +868,10 @@
     "tags": [
      "helper:math"
     ],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ]
    },
    "why": "inv_gamma_minus_one is read from the inner constructor: inv(gamma - 1) after promote.",
    "files": [
@@ -776,7 +898,10 @@
     "tags": [
      "helper:math"
     ],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ]
    },
    "why": "The constructor stores inv(gamma + 1): not EC.",
    "files": [
@@ -803,7 +928,10 @@
     "tags": [
      "helper:math"
     ],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ]
    },
    "why": "Only the supertype line break; equations.gamma is the parameter field.",
    "files": [
@@ -830,7 +958,10 @@
     "tags": [
      "helper:math"
     ],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ]
    },
    "why": "A module-local max (no import) that the reading never names cannot change a value read.",
    "files": [
@@ -854,7 +985,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "max is named by the reading: the overload is judged and not reduced.",
    "files": [
@@ -878,7 +1010,8 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "operator overload",
     "tags": [],
-    "scope_line": false
+    "scope_line": false,
+    "scope_assumptions": null
    },
    "why": "A method added to Base's max changes Base's own callers too: no unused exemption.",
    "files": [

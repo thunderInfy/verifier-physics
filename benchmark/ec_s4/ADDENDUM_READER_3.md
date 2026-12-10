@@ -41,7 +41,7 @@ resolved by D2, and the A2 scan itself.
 | 11 | C10 / BUILTINS | `promote(x1, ..., xn)` of scalars is read (the values; Ints unchanged when all Int; else Float64, an Int beyond 2^53 recorded as R1 row 16). | new reading | A non-scalar argument is 'unparsed'; a same-source `promote` refuses (R0.6) or is resolved by D6, as the other builtins. |
 | 12 | R2 | Unchanged for every function D2 resolves. For a math name judged by A3'-1, an unreduced method that differs on a numeric argument from another number method gives R2's reason ('type-specialised dispatch', methods listed). The clause "Julia's own builtin counts as one more, unannotated, method" is not applied to an ACCEPTED math name (every method and the builtin compute the same function). | yes (that clause, accepted names only) | Acceptance requires every number method to reduce to the same math function (A3'-3). |
 | 13 | Run step (run13.py: A2 tripwire, then the reader) | The counted verdict is the A3' tripwire (A3'-T) and then the reader, in that order (tripwire_a3.combine). | follows 1 | |
-| 14 | Certificate | New: tag `[overload:package-math]` and `pm_sentence`; `static.package_math`, `package_math_refused`, `overloads_unused`, `preferences`, `preference_dead`; top-level `preference_settings`; the ext/ scope line in the verdict text. | no | |
+| 14 | Certificate and verdict text | New: tag `[overload:package-math]` and `pm_sentence`; `static.package_math` (each method's `assumes`), `package_math_refused`, `overloads_unused`, `preferences`, `preference_dead`; top-level `preference_settings` and `scope_assumptions`. In the verdict text (condition C2): the ext/ scope line (A3'-4), then one line per M5 series helper used (the exact log mean read; the series' relative bound printed), per M2 intrinsic used (`trusts LLVM intrinsic <name> = IEEE <f>`) and, if a preference decided a `@static if`, the default settings. | no | The lines narrow what VERIFIED claims; they are not optional notes. |
 
 ## A3'-1. Semantic allowance, not name trust
 
@@ -101,6 +101,21 @@ llvm.sqrt.f64 = sqrt (A3' trusted base)"; the series' term count, K and bound); 
 their type. Not accepted: UNKNOWN; reason 'operator overload: f' (R0.6, its old text) or R2's (A3'-3); the full
 judgment in `static.package_math_refused`. Anything the reader cannot reduce this way stays UNKNOWN.
 
+Scope in the verdict text (condition C2, set by the team before the freeze). Two acceptances limit what VERIFIED
+covers, so, like the ext/ scope line (A3'-4), they are stated in the verdict text itself, not only in the
+certificate (`scope_assumptions` in the reader's certificate and in the counted verdict):
+- an M5 series branch: `ln_mean read as the exact log mean; the source's series differs by <= <bound> (relative)`
+  (resp. `inv_ln_mean read as the exact reciprocal log mean; ...`), with the bound K'^(n+1)/((2n+3)(1-K')) computed
+  and printed to three significant digits (the largest over the helper's series methods). A helper accepted by its
+  `x == y` branch gets no such line: it is exact off the diagonal and equal (x, y or (x + y)/2, all = x) on it, so
+  reading it as the exact log mean assumes nothing. M1, M3 and M4 add no line (they are exact).
+- an M2 reduction: `trusts LLVM intrinsic <name> = IEEE <f>` once for each intrinsic used (e.g. `trusts LLVM
+  intrinsic llvm.sqrt.f64 = IEEE sqrt`).
+"Used" means relied on by the counted verdict: the judgments of the reader's reading (`static.package_math`) and
+those of the tripwire's discharges (a discharged hit is part of why the key is not UNKNOWN 'package-level
+overload', so a helper the flux never calls can still contribute a line). The lines follow the ext/ scope line, in
+the order: series lines, intrinsic lines, the preference line (A3'-2), each sorted by name.
+
 Unused names (B0 row 3): a module-local definition of `exp`, `abs`, `min`, `max` or `sign` in a read file that no
 read body names is listed in `static.overloads_unused`; a call of any of them refuses anyway (R0.8).
 
@@ -115,6 +130,10 @@ the selected branch is indexed like top-level code; the others are dead (not cou
 (`preference_settings`: setting, value, constant, file:line). Any other condition, or a constant without a static
 default, leaves the block undecided: nothing in it is indexed (D7: a call of a name defined there is 'external
 call'), its R0.6 records refuse, its tripwire hits stay: UNKNOWN.
+
+When a preference decided a `@static if` the reading or a tripwire discharge relied on, the verdict text carries
+(condition C2) `under the package default preferences: <setting=value, ...>` (the settings sorted, a Bool as
+`true` / `false`), once; the verdict covers the package under those defaults only.
 
 ## A3'-3. Number types
 
@@ -131,7 +150,8 @@ resolves; the one clause not applied is B0 row 12.
 The reader reads src/ only. Hits of the package tripwire in ext/:
 - a definition carrying `@device_override` (a method for the device method table, not CPU dispatch) is not read;
   the verdict text and the certificate carry the scope line **"covers CPU dispatch; extension overrides in <files>
-  are not read"** with the files listed;
+  are not read"** with the files listed (in the verdict text it comes first among the scope lines, before the C2
+  lines of A3'-1 and A3'-2);
 - any other ext/ method (CPU dispatch once the extension loads) is judged by A3'-1 together with src/; not
   accepted: the hit stays.
 
