@@ -151,7 +151,20 @@ the reader.
 
 ## B1. Evidence (toys, reruns, post hoc)
 
-Filled in from the committed outputs; see the sections below and `benchmark/ec_s4/a3prime/REPORT.md`.
+Details in `benchmark/ec_s4/a3prime/REPORT.md`; all runs on draft reader tree
+d78695f414de515bce4d9a677bf36bb7487f090e.
+- A3' toys (29, expectations written first): 29 / 29 as expected (first run 26 / 29: two reason codes, one bug;
+  no wrong VERIFIED / REFUTED among them).
+- Round 1 again (the frozen reader's tests on the draft): every failure is one of the two intended changes (a helper
+  with no branch at x = y; a helper with no definition); with the first removed, 271 / 272 pass.
+- Mutation round 2 rerun A+B+C: false VERIFIED 0, false REFUTED 0, crash 0 (before: 0 / 0 / 0); 0 of 7004 cases
+  changed verdict or reason.
+- Julia differential A/B/C: 0 mismatches on VERIFIED / REFUTED toys (before: 0); counts equal to the refreeze rerun.
+- The 13 keys, POST HOC, NOT A PREDICTION: A3' tripwire 15 / 15 hits discharged; S: VERIFIED 13 / 13 (re-check
+  ok); PRIMARY: UNKNOWN 'arithmetic macro' 13 / 13.
+The mutation and differential toys never reach the new allowances (no package math overload, preference,
+declaration or next-line supertype); they show the draft did not break the old surface. The new rules are tested by
+the A3' toys and tests/test_ec_s4_a3prime.py only.
 
 ## B2. Freeze
 
