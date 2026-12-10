@@ -290,9 +290,11 @@ def test_lean_stores_are_named_explicitly():
     in one link at the same code, no theorem re-run and no verdict changed; the stores of 41167ab stay as the
     record of that run. Then lean_measured_key_9c9248e89091.json, a second link, to the code that reads a JSON
     decimal of a scheme spec as its decimal text (schemes.exact_numbers): the theorem files are the same, and no
-    verdict and no label differs. The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
+    verdict and no label differs. Then lean_measured_key_9d4e5afbdd0d.json, a third link, to the code whose exact
+    Burgers solution raises ValueError instead of assert (schemes/convergence.py, 2026-12-10): the theorem files are
+    the same, and no verdict and no label differs. The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_9c9248e89091.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_9d4e5afbdd0d.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_d8689dd.json"
     prev, run_ = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("key_ef0b8276dd4a", "d8689dd"))
     cc = prev["carried"]
@@ -300,11 +302,16 @@ def test_lean_stores_are_named_explicitly():
         "lean_measured_d8689dd.json", "lean_measured_d8689dd.json", 0, 1)
     assert cc["from_key"] == run_["key"] == prev["key"] and "carried" not in run_
     assert (cc["claims_changed"], cc["checks_changed"]) == ([], [])
-    cur = json.loads(pn.MAIN_STORE.read_text())
-    c2 = cur["carried"]
+    mid = json.loads((PAPER / "lean_measured_key_9c9248e89091.json").read_text())
+    c2 = mid["carried"]
     assert (c2["from"], c2["measured_store"], c2["theorems_rerun"], len(c2["chain"])) == (
         "lean_measured_key_ef0b8276dd4a.json", "lean_measured_d8689dd.json", 0, 2)
     assert c2["from_key"] == prev["key"] and (c2["claims_changed"], c2["checks_changed"]) == ([], [])
+    cur = json.loads(pn.MAIN_STORE.read_text())
+    c3 = cur["carried"]
+    assert (c3["from"], c3["measured_store"], c3["theorems_rerun"], len(c3["chain"])) == (
+        "lean_measured_key_9c9248e89091.json", "lean_measured_d8689dd.json", 0, 3)
+    assert c3["from_key"] == mid["key"] and (c3["claims_changed"], c3["checks_changed"]) == ([], [])
     # since the class kinds of the fourth set's pin (2026-12-01): a real run at 41167ab (a commit of main), and the
     # store on main carried from it in one link at the same code, then in a second; the chain below is that of the
     # store before them
@@ -1169,7 +1176,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_9c9248e89091.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_9d4e5afbdd0d.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
     assert (out["main: measured commit"], out["main: carried from"]) == ("d8689dd", "d8689dd")
     assert out["main: theorems re-run since the measured commit"] == "0"
