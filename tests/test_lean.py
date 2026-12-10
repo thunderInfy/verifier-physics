@@ -22,9 +22,18 @@ def run(name, candidates=None):
 
 # Completeness regression: true theories must never be refuted.
 @pytest.mark.parametrize("name", ["newton-gravity", "pendulum-nonlinear", "pendulum-small-angle",
-                                  "inverse-cube-force", "gr-ppn", "brans-dicke-omega-ge-40000",
+                                  "gr-ppn", "brans-dicke-omega-ge-40000",
                                   "photon-lorentz-invariant"])
 def test_true_theories_not_refuted(name):
+    assert run(name).verdict == NOT_REFUTED
+
+
+# A false theory the orbit check cannot reach: a 1/r^3 force has no eccentric orbits (r'' = (l^2-K)/r^3 keeps one
+# sign), but it is the knife-edge (h = K at every radius), so the strict EccentricExcluded hypothesis never holds and
+# any REFUTED here would be a faked certificate. See README "The orbit check is deliberately weak" and
+# tests/test_orbit_prefilter.py::test_inverse_cube_never_proposed.
+@pytest.mark.parametrize("name", ["inverse-cube-force"])
+def test_out_of_reach_false_theory_not_refuted(name):
     assert run(name).verdict == NOT_REFUTED
 
 
