@@ -223,3 +223,12 @@ The merge rebased them. Matched by subject (`git log --format='%h %s'`), main ha
 Each subtree hash is the same for the pre-rebase id and its main counterpart, so the content is identical. The
 order (run script, then raw outputs, then report) holds on main: 0ad68102, 3ae5619b, 271dc2de are consecutive, in
 that order. Lines 21-25 above are left as they are.
+
+## Reading of the miss (added 2026-12-10, after the report)
+
+1. P1 is graded on the counted verdict (UNKNOWN 'package-level overload' for all 13), so it is a miss. The reader's
+   own primary reading ('arithmetic macro @muladd' on 13/13) is reported above but not counted.
+2. The claim that the tripwire hits are needless UNKNOWNs is a conjecture. The package overloads (sqrt/log in
+   src/auxiliary/math.jl, the ln_mean/inv_ln_mean forwards, the GPU log overrides) do replace the Base methods, and
+   whether they agree with Base on the admissible domain is untested here. A later dated amendment and run test it.
+3. The real miss is our calibration: we predicted the wrong failure mode, and P3 scored below the uniform forecast.
