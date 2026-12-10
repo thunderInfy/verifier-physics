@@ -16,7 +16,7 @@
  "v_source": [
   "RF({(('u_L', Fraction(1, 1)),): Fraction(1, 1)} / {})"
  ],
- "wall_s": 19.878,
+ "wall_s": 11.818,
  "harness_error": null,
  "label": "post hoc, not a prediction"
 }

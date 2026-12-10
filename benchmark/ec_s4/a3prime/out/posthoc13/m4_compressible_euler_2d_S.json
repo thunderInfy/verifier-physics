@@ -22,7 +22,7 @@
   "RF({(('p_L', Fraction(-1, 1)), ('rho_L', Fraction(1, 1)), ('w2_L', Fraction(1, 1))): Fraction(1, 1)} / {})",
   "RF({(('p_L', Fraction(-1, 1)), ('rho_L', Fraction(1, 1))): Fraction(-1, 1)} / {})"
  ],
- "wall_s": 60.015,
+ "wall_s": 16.936,
  "harness_error": null,
  "label": "post hoc, not a prediction"
 }

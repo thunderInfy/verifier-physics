@@ -4,7 +4,7 @@ Files: test_ec_s4_reader.py, test_ec_s4_reader_adversarial.py, test_ec_s4_reader
 
 ## Pass 1: as is
 
-Result: 42 failed, 230 passed in 15.44s
+Result: 42 failed, 230 passed in 9.67s
 
 - FAILED test_adversarial_case[ctl_ranocha_1d]: AssertionError: ('UNKNOWN', 'operator overload: ln_mean')
 - FAILED test_adversarial_case[ctl_ranocha_2d_normal]: AssertionError: ('UNKNOWN', 'operator overload: ln_mean')
@@ -51,7 +51,7 @@ Result: 42 failed, 230 passed in 15.44s
 
 ## Pass 2: helpers with a diagonal branch
 
-Result: 1 failed, 271 passed in 25.81s
+Result: 1 failed, 271 passed in 15.71s
 
 - FAILED test_recheck_uses_extension_for_formally_equal_lnmean_arguments: AssertionError: assert ('UNKNOWN' == 'REFUTED'
 

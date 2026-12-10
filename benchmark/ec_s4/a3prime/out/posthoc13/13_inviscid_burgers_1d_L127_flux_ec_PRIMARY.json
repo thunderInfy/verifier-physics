@@ -3,7 +3,7 @@
  "n": 13,
  "key_id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:127",
  "reading": "PRIMARY",
- "wall_s": 15.724,
+ "wall_s": 11.693,
  "harness_error": null,
  "reader": {
   "verdict": "UNKNOWN",
@@ -130,6 +130,7 @@
     "overloads_unused": []
    },
    "preference_settings": [],
+   "scope_assumptions": [],
    "reasons_all": [
     {
      "rank": "R0.1",
@@ -156,14 +157,14 @@
    "reason": "arithmetic macro: @muladd (file level)",
    "reason_code": "arithmetic macro"
   },
-  "sha256": "2b90156aca098a255bb4d8b03f92ee86d5462d984d71648846dcffcd2645b336",
+  "sha256": "d6c3f3668a32eb219abdf65d65379fea10f5f25ce1855c5d9269c0f4739bbbaa",
   "timing": {
    "identity_s": 0.007
   },
   "recheck": null,
   "harness": {
    "files_given": 316,
-   "load_s": 0.046
+   "load_s": 0.045
   }
  },
  "counted": {
@@ -174,7 +175,18 @@
    "overload:package-math"
   ],
   "scope_line": "covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
-  "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read"
+  "scope_assumptions": [
+   "inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative)",
+   "ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)",
+   "trusts LLVM intrinsic llvm.log.f16 = IEEE log",
+   "trusts LLVM intrinsic llvm.log.f32 = IEEE log",
+   "trusts LLVM intrinsic llvm.log.f64 = IEEE log",
+   "trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt",
+   "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+   "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+   "under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN"
+  ],
+  "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN"
  },
  "tripwire_a3": {
   "fired": false,

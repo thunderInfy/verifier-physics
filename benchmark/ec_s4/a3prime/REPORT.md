@@ -5,8 +5,9 @@ keys below is **post hoc, not a prediction**: A3' was written after the keys, th
 report had been read. Batch D was not read, searched for or requested.
 
 Code the runs used: the draft reader `benchmark/ec_s4/a3prime/reader`, git tree
-d78695f414de515bce4d9a677bf36bb7487f090e (the mutation rerun, the differential rerun and the post hoc run all
-record it). The frozen reader `benchmark/ec_s4/reader` is unchanged (tree ad8d00613b9ec0cf799cd4788fedfffb4334794b),
+d78695f414de515bce4d9a677bf36bb7487f090e for the review draft; every run of sections 1-5 was redone on the final
+tree 9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad after the team's conditions (sections 8 and 9), and the committed
+outputs (out/, rerun/) are those of the final tree. The frozen reader `benchmark/ec_s4/reader` is unchanged (tree ad8d00613b9ec0cf799cd4788fedfffb4334794b),
 its pin is still the enforced one, and `check_reader_tree()` passes.
 
 ## 1. Toys (written with their expected verdicts before the draft first ran on them)
@@ -110,10 +111,84 @@ package math). Under PRIMARY nothing changes from run 13's reader reading: the f
 
 See the list in the final message to the team; the same points, with the rules, are in ADDENDUM_READER_3.md.
 
+## 8. The team's conditions before the freeze (C1-C3)
+
+The team approved A3' with conditions C1-C5. Each was done in its own commits, expectations before code or runs.
+
+**C1 (M2 suffix = type).** A3'-1 M2 now says the intrinsic's suffix fixes T (f64 Float64, f32 Float32, f16
+Float16) and the ccall's return type, its one-element argument tuple, the method's parameter type and a return
+annotation, if any, must all be T; a mismatch refuses with R0.6's text. Six toys (written before the code ran): f32
+intrinsic in a Float64 method, return type, argument tuple, method type, return annotation (all UNKNOWN), one
+matching f64 + f32 package (VERIFIED). First run 35 / 35; 16 new unit cases.
+
+**C2 (scope in the verdict text).** The counted verdict text (tripwire_a3.combine) and the reader's certificate
+(`scope_assumptions`) carry, after the ext/ scope line: per M5 series helper `<helper> read as the exact log mean;
+the source's series differs by <= <bound> (relative)`; per M2 intrinsic `trusts LLVM intrinsic <name> = IEEE <f>`;
+and `under the package default preferences: <setting=value, ...>` when a preference decided a `@static if`. An
+x == y helper gets no line (exact off the diagonal, equal on it). The lines come from the reader's judgments and the
+tripwire's discharges (a discharged hit is part of why the key is not UNKNOWN). The exact expected lines were
+written for the 14 VERIFIED / REFUTED toys and two new toys (Bool preference, log intrinsic) before the code ran;
+first run 37 / 37.
+
+**C3 (targeted mutation round).** `mutate_a3.py`, cases and expectations in `mutation_a3/CASES.json` (committed
+before the run), results in `mutation_a3/COUNTS.md`, `RESULTS.json`. 189 small packages over A3'-1..5, each wrong
+case a near-miss of a correct one; truth 'correct' (59), 'wrong' (108) or 'refuse' (22: undecided by the rules,
+e.g. a guard `x <= 0` on sqrt, a preference from ENV, a C1 type mismatch, a name used only in a macro).
+
+| group | cases | correct | wrong / refuse | false V counted | false V reader alone | crash | false R on correct | UNKNOWN on correct |
+|---|---|---|---|---|---|---|---|---|
+| G1 package sqrt/log | 49 | 14 | 35 | 0 | 0 | 0 | 0 | 1 |
+| G2 M2 intrinsics | 24 | 8 | 16 | 0 | 0 | 0 | 0 | 0 |
+| G3 log-mean helpers | 50 | 16 | 34 | 0 | 0 | 0 | 0 | 2 |
+| G4 preferences | 20 | 6 | 14 | 0 | 0 | 0 | 0 | 0 |
+| G5 extensions | 11 | 4 | 7 | 0 | 0 | 0 | 0 | 0 |
+| G6 number types | 10 | 3 | 7 | 0 | 0 | 0 | 0 | 0 |
+| G7 unused names | 12 | 4 | 8 | 0 | 0 | 0 | 0 | 2 |
+| G8 parser fixes | 13 | 4 | 9 | 0 | 0 | 0 | 0 | 0 |
+| all | 189 | 59 | 130 | **0** | **0** | **0** | 0 | 5 |
+
+Bar met on the first run: 0 false VERIFIED (counted, and the reader alone on every src-only wrong / refuse case), 0
+crashes. Predicted verdict met: counted 182 / 189, reader alone 183 / 189. All seven misses are on the safe side:
+- over-refusal not predicted (2): `inv_ln_mean`'s x == y branch written `inv(x)` (M5 reads `1 / x`, not `inv`);
+  a module-local `exp` no read body names: the reader alone accepts it (unused rule) but the A3' tripwire keeps the
+  A2 hit, since A3'-T has no 'unused' discharge ground (the rule as written; not changed);
+- five wrong parser-fix cases (wrong cons2prim after a declaration; constructor storing inv(gamma - 2), promote or
+  new() arguments swapped) read UNKNOWN (ln of a non-monomial, denominator sign, constructor not storing .gamma)
+  where we predicted REFUTED.
+Over-refusal predicted and seen (3): guard `x < -1` (value right, non-zero constant), `promote(y, x)` (value right,
+M4 needs x, y in order), an unused module-local `inv` (not an R0.8 name).
+
+**A bug found in self-review after C3 (fixed; not a rule change).** C1 made `ec_jl._parse_signature` return a
+sixth value. The frozen A2 scan (`benchmark/ec_s4/run/tripwire.py`) unpacks five and catches only
+JuliaParseError / IndexError, so after the freeze (when it imports the A3' ec_jl) it would have raised on every
+parsed definition. Fixed by keeping the five-value function and adding `_parse_signature_rt`. Before / after: the
+reader tree moved from 1aa1bafae21bbae9d61ad3f2cf48ade7378e787f to 9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad; on the
+new tree the A3' toys (37 / 37), the C3 round (identical counts) and round 1 again (identical) were rerun with the
+rest of C4 (section 9). `a2_ecjl_equivalence.py` (`mutation_a3/A2_ECJL_EQUIVALENCE.md`): the A2 scan with the
+run-13 ec_jl and with the A3' ec_jl gives identical hits on 328 packages (C3 cases, A3' toys, every *.jl under
+benchmark/ec_s4, the run-13 clone's src/ + ext/), 0 crashes.
+
+## 9. C4: the existing evidence rerun on the final draft tree
+
+Tree 9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad (every output records it); one detached script ran them in order.
+
+| run | review draft (d78695f) | final tree (9f06731) |
+|---|---|---|
+| A3' toys | 29 / 29 | 37 / 37 (29 + 6 C1 + 2 C2) |
+| C3 targeted round | (new) | 189 cases: false V 0 / 0, crash 0, false R on correct 0, UNKNOWN on correct 5 |
+| round 1 again, pass 1 / pass 2 | 42 failed, 230 passed / 1 failed, 271 passed | the same (the same tests fail) |
+| mutation round 2 rerun A / B / C: false V, false R, crash | 0, 0, 0 each | 0, 0, 0 each; 0 of 7004 cases changed verdict or reason against the refreeze rerun |
+| Julia differential A / B / C: mismatches on VERIFIED / REFUTED toys | 0 / 0 / 0 | 0 / 0 / 0; agree / mismatch / julia-error / skipped A 2407/0/0/29, B 1417/0/1/12, C 1313/0/0/7 (unchanged); crosscheck 0 of 7004 differ |
+| the 13 keys (POST HOC) | S VERIFIED 13 / 13, PRIMARY UNKNOWN 'arithmetic macro' 13 / 13 | the same, re-check ok; tripwire 15 / 15 discharged; the verdict texts carry the C2 lines |
+
+The A2 scan equivalence (section 8) was also run on this tree: 0 differences, 0 crashes on 328 packages.
+
 ## 7. Not done / doubtful
 
-- The A3' toys were not run in Julia; their labels are by construction (each wrong toy changes the value on the
-  admissible domain by a factor or term).
+- The A3' toys and the C3 cases were not run in Julia; their labels are by construction (each wrong case changes
+  the value on the admissible domain by a factor or term, or is left undecided by the rules).
+- C3 is a round we wrote ourselves for rules we wrote: its 0 false VERIFIED bounds nothing beyond its 130 near-miss
+  shapes (rule of three: a false-VERIFIED rate under about 3/130 = 2.3% on THIS distribution only).
 - The differential checks the reading against Julia on the round-2 toys, which never reach the new allowances.
 - AbstractSIMD is treated as "no number" by R2's classification (not same-source). In VectorizationBase it is
   declared a subtype of Real, as far as we remember (not checked here); it is never selected for a Float64.

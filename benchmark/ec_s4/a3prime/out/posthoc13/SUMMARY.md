@@ -2,7 +2,7 @@
 
 Every line below is post hoc, not a prediction: the keys, their tripwire hits and the run-13 report were read before A3' was drafted, and A3' was written with them in view.
 
-- worktree HEAD: `140f83e1b1c93e119500ae8206dae1f7dc84ff06`; draft reader tree (NOT frozen): files `d78695f414de515bce4d9a677bf36bb7487f090e`, git HEAD `d78695f414de515bce4d9a677bf36bb7487f090e`
+- worktree HEAD: `e2f48d9e2e1531cd47e2ebb9e47747118ef03ca3`; draft reader tree (NOT frozen): files `9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad`, git HEAD `9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad`
 - clone: `trixi-framework/Trixi.jl` at `bf8b8f74d37311527e0cd5a83a212543689bb077`, clean = True
 - Python 3.12.15 (CPython); TIMEOUT 1200 s per key per reading
 - A3' tripwire: A2 fired = True; after A3': fired = False, 15 discharged, 0 remaining
@@ -27,42 +27,42 @@ Every line below is post hoc, not a prediction: the keys, their tripwire hits an
 
 | # | key | reading | counted verdict (post hoc) | reason | tags | reader alone | wall s |
 |---|---|---|---|---|---|---|---|
-| 1 | compressible_euler_1d.jl:379 flux_chandrashekar (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 24.622 |
-| 1 | compressible_euler_1d.jl:379 flux_chandrashekar (integer orientation) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 25.75 |
-| 2 | compressible_euler_1d.jl:422 flux_ranocha (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 26.303 |
-| 2 | compressible_euler_1d.jl:422 flux_ranocha (integer orientation) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 27.955 |
-| 3 | compressible_euler_1d.jl:454 flux_ranocha (normal vector) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 28.87 |
-| 3 | compressible_euler_1d.jl:454 flux_ranocha (normal vector) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 26.228 |
-| 4 | compressible_euler_2d.jl:608 flux_chandrashekar (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 28.767 |
-| 4 | compressible_euler_2d.jl:608 flux_chandrashekar (integer orientation) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 25.697 |
-| 5 | compressible_euler_2d.jl:648 flux_chandrashekar (normal vector) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 28.987 |
-| 5 | compressible_euler_2d.jl:648 flux_chandrashekar (normal vector) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 28.821 |
-| 6 | compressible_euler_2d.jl:695 flux_ranocha (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 26.223 |
-| 6 | compressible_euler_2d.jl:695 flux_ranocha (integer orientation) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 26.16 |
-| 7 | compressible_euler_2d.jl:733 flux_ranocha (normal vector) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 30.679 |
-| 7 | compressible_euler_2d.jl:733 flux_ranocha (normal vector) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 28.128 |
-| 8 | compressible_euler_3d.jl:649 flux_chandrashekar (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 22.501 |
-| 8 | compressible_euler_3d.jl:649 flux_chandrashekar (integer orientation) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 28.751 |
-| 9 | compressible_euler_3d.jl:701 flux_chandrashekar (normal vector) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 25.778 |
-| 9 | compressible_euler_3d.jl:701 flux_chandrashekar (normal vector) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 19.46 |
-| 10 | compressible_euler_3d.jl:754 flux_ranocha (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 19.616 |
-| 10 | compressible_euler_3d.jl:754 flux_ranocha (integer orientation) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 20.678 |
-| 11 | compressible_euler_3d.jl:803 flux_ranocha (normal vector) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 27.304 |
-| 11 | compressible_euler_3d.jl:803 flux_ranocha (normal vector) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 31.075 |
-| 12 | inviscid_burgers_1d.jl:117 flux_ec (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 20.5 |
-| 12 | inviscid_burgers_1d.jl:117 flux_ec (integer orientation) | S | VERIFIED |  | macro:muladd overload:package-math | VERIFIED | 13.47 |
-| 13 | inviscid_burgers_1d.jl:127 flux_ec (normal vector) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 15.724 |
-| 13 | inviscid_burgers_1d.jl:127 flux_ec (normal vector) | S | VERIFIED |  | macro:muladd overload:package-math | VERIFIED | 15.206 |
+| 1 | compressible_euler_1d.jl:379 flux_chandrashekar (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 16.486 |
+| 1 | compressible_euler_1d.jl:379 flux_chandrashekar (integer orientation) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 16.53 |
+| 2 | compressible_euler_1d.jl:422 flux_ranocha (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 16.742 |
+| 2 | compressible_euler_1d.jl:422 flux_ranocha (integer orientation) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 16.75 |
+| 3 | compressible_euler_1d.jl:454 flux_ranocha (normal vector) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 16.907 |
+| 3 | compressible_euler_1d.jl:454 flux_ranocha (normal vector) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 17.753 |
+| 4 | compressible_euler_2d.jl:608 flux_chandrashekar (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 17.279 |
+| 4 | compressible_euler_2d.jl:608 flux_chandrashekar (integer orientation) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 17.617 |
+| 5 | compressible_euler_2d.jl:648 flux_chandrashekar (normal vector) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 17.242 |
+| 5 | compressible_euler_2d.jl:648 flux_chandrashekar (normal vector) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 16.895 |
+| 6 | compressible_euler_2d.jl:695 flux_ranocha (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 16.865 |
+| 6 | compressible_euler_2d.jl:695 flux_ranocha (integer orientation) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 16.802 |
+| 7 | compressible_euler_2d.jl:733 flux_ranocha (normal vector) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 16.868 |
+| 7 | compressible_euler_2d.jl:733 flux_ranocha (normal vector) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 16.783 |
+| 8 | compressible_euler_3d.jl:649 flux_chandrashekar (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 16.744 |
+| 8 | compressible_euler_3d.jl:649 flux_chandrashekar (integer orientation) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 17.403 |
+| 9 | compressible_euler_3d.jl:701 flux_chandrashekar (normal vector) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 16.657 |
+| 9 | compressible_euler_3d.jl:701 flux_chandrashekar (normal vector) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 17.533 |
+| 10 | compressible_euler_3d.jl:754 flux_ranocha (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 17.427 |
+| 10 | compressible_euler_3d.jl:754 flux_ranocha (integer orientation) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 17.4 |
+| 11 | compressible_euler_3d.jl:803 flux_ranocha (normal vector) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 17.314 |
+| 11 | compressible_euler_3d.jl:803 flux_ranocha (normal vector) | S | VERIFIED |  | helper:math macro:muladd overload:package-math | VERIFIED | 16.689 |
+| 12 | inviscid_burgers_1d.jl:117 flux_ec (integer orientation) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 12.038 |
+| 12 | inviscid_burgers_1d.jl:117 flux_ec (integer orientation) | S | VERIFIED |  | macro:muladd overload:package-math | VERIFIED | 11.881 |
+| 13 | inviscid_burgers_1d.jl:127 flux_ec (normal vector) | PRIMARY | UNKNOWN | arithmetic macro: @muladd (file level) | overload:package-math | UNKNOWN | 11.693 |
+| 13 | inviscid_burgers_1d.jl:127 flux_ec (normal vector) | S | VERIFIED |  | macro:muladd overload:package-math | VERIFIED | 11.643 |
 
 ## M4 (cons2entropy vs M3 v), post hoc
 
 | file | reading | equivalent | reason | wall s |
 |---|---|---|---|---|
-| src/equations/compressible_euler_1d.jl | PRIMARY | None | arithmetic macro: @muladd (file level) | 21.339 |
-| src/equations/compressible_euler_1d.jl | S | True | None | 31.674 |
-| src/equations/compressible_euler_2d.jl | PRIMARY | None | arithmetic macro: @muladd (file level) | 35.54 |
-| src/equations/compressible_euler_2d.jl | S | True | None | 60.015 |
-| src/equations/compressible_euler_3d.jl | PRIMARY | None | arithmetic macro: @muladd (file level) | 31.643 |
-| src/equations/compressible_euler_3d.jl | S | True | None | 32.107 |
-| src/equations/inviscid_burgers_1d.jl | PRIMARY | None | arithmetic macro: @muladd (file level) | 23.717 |
-| src/equations/inviscid_burgers_1d.jl | S | True | None | 19.878 |
+| src/equations/compressible_euler_1d.jl | PRIMARY | None | arithmetic macro: @muladd (file level) | 16.443 |
+| src/equations/compressible_euler_1d.jl | S | True | None | 16.591 |
+| src/equations/compressible_euler_2d.jl | PRIMARY | None | arithmetic macro: @muladd (file level) | 16.61 |
+| src/equations/compressible_euler_2d.jl | S | True | None | 16.936 |
+| src/equations/compressible_euler_3d.jl | PRIMARY | None | arithmetic macro: @muladd (file level) | 17.964 |
+| src/equations/compressible_euler_3d.jl | S | True | None | 17.081 |
+| src/equations/inviscid_burgers_1d.jl | PRIMARY | None | arithmetic macro: @muladd (file level) | 11.682 |
+| src/equations/inviscid_burgers_1d.jl | S | True | None | 11.818 |

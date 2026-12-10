@@ -177,20 +177,34 @@ the reader.
 
 ## B1. Evidence (toys, reruns, post hoc)
 
-Details in `benchmark/ec_s4/a3prime/REPORT.md`; all runs on draft reader tree
-d78695f414de515bce4d9a677bf36bb7487f090e.
-- A3' toys (29, expectations written first): 29 / 29 as expected (first run 26 / 29: two reason codes, one bug;
-  no wrong VERIFIED / REFUTED among them).
+Details in `benchmark/ec_s4/a3prime/REPORT.md`. The review draft's runs were on draft reader tree
+d78695f414de515bce4d9a677bf36bb7487f090e; after the team's conditions C1-C3 (and one bug fix, REPORT.md section 8)
+every run below was redone on the final draft tree **9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad** (2026-12-10), with
+the same counts unless stated:
+- A3' toys: 37 / 37 as expected (29 of the draft, 6 for C1, 2 for C2; the C1 and C2 expectations, including the
+  exact verdict-text lines, written before their code ran).
+- C3 targeted mutation round (`a3prime/mutate_a3.py`, expectations in `a3prime/mutation_a3/CASES.json` committed
+  before the run): 189 cases (59 correct, 130 wrong or undecided near-misses) over A3'-1..5: **false VERIFIED 0**
+  (counted, and the reader alone on src-only cases), crash 0; false REFUTED on correct cases 0, UNKNOWN on correct
+  cases 5 (over-refusal, reported, not a bar).
+- The A2 scan with the run-13 ec_jl and with this tree's ec_jl: identical hits on 328 packages, 0 crashes
+  (`a3prime/mutation_a3/A2_ECJL_EQUIVALENCE.md`), so the frozen A2 code runs unchanged on the frozen A3' reader.
+The review draft's evidence, rerun on the final tree with the same counts:
+- A3' toys of the draft (29, expectations written first): 29 / 29 as expected (first run 26 / 29: two reason codes,
+  one bug; no wrong VERIFIED / REFUTED among them).
 - Round 1 again (the frozen reader's tests on the draft): every failure is one of the two intended changes (a helper
   with no branch at x = y; a helper with no definition); with the first removed, 271 / 272 pass.
 - Mutation round 2 rerun A+B+C: false VERIFIED 0, false REFUTED 0, crash 0 (before: 0 / 0 / 0); 0 of 7004 cases
   changed verdict or reason.
 - Julia differential A/B/C: 0 mismatches on VERIFIED / REFUTED toys (before: 0); counts equal to the refreeze rerun.
 - The 13 keys, POST HOC, NOT A PREDICTION: A3' tripwire 15 / 15 hits discharged; S: VERIFIED 13 / 13 (re-check
-  ok); PRIMARY: UNKNOWN 'arithmetic macro' 13 / 13.
-The mutation and differential toys never reach the new allowances (no package math overload, preference,
+  ok); PRIMARY: UNKNOWN 'arithmetic macro' 13 / 13. Every verdict text now also carries the C2 lines (the two
+  helpers' series bounds 1.11e-17, the six llvm.sqrt / llvm.log intrinsics, the defaults sqrt=sqrt_Trixi_NaN,
+  log=log_Trixi_NaN).
+The round-2 mutation and differential toys never reach the new allowances (no package math overload, preference,
 declaration or next-line supertype); they show the draft did not break the old surface. The new rules are tested by
-the A3' toys and tests/test_ec_s4_a3prime.py only.
+the A3' toys, the C3 round and tests/test_ec_s4_a3prime.py (no Julia run on any of them: their labels are by
+construction).
 
 ## B2. Freeze
 

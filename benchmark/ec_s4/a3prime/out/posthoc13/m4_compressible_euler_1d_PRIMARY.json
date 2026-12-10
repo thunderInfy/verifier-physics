@@ -4,7 +4,7 @@
  "reading": "PRIMARY",
  "function": "cons2entropy",
  "reason": "arithmetic macro: @muladd (file level)",
- "wall_s": 21.339,
+ "wall_s": 16.443,
  "harness_error": null,
  "label": "post hoc, not a prediction"
 }

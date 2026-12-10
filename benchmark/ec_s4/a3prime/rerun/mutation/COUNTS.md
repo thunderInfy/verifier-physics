@@ -1,6 +1,6 @@
 # EC s4 A3' DRAFT: mutation rerun on the draft reader (raw counts)
 
-Generator `benchmark/ec_s4/review_r2/` unchanged, round-2 seeds (GEN_SEED 20261211 for A and B, GEN_SEED_C 20261213 for C), no other option. Reader: the A3' draft, benchmark/ec_s4/a3prime/reader, files tree d78695f414de515bce4d9a677bf36bb7487f090e (NOT frozen). Reader only (no package tripwire), as in round 2 and the refreeze rerun.
+Generator `benchmark/ec_s4/review_r2/` unchanged, round-2 seeds (GEN_SEED 20261211 for A and B, GEN_SEED_C 20261213 for C), no other option. Reader: the A3' draft, benchmark/ec_s4/a3prime/reader, files tree 9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad (NOT frozen). Reader only (no package tripwire), as in round 2 and the refreeze rerun.
 
     uv run python benchmark/ec_s4/a3prime/rerun_mutation.py run --batch A --out W/r2_A.jsonl   # B, C
     uv run python benchmark/ec_s4/a3prime/rerun_mutation.py counts --work W

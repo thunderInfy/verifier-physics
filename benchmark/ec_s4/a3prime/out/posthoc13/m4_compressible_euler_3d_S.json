@@ -24,7 +24,7 @@
   "RF({(('p_L', Fraction(-1, 1)), ('rho_L', Fraction(1, 1)), ('w3_L', Fraction(1, 1))): Fraction(1, 1)} / {})",
   "RF({(('p_L', Fraction(-1, 1)), ('rho_L', Fraction(1, 1))): Fraction(-1, 1)} / {})"
  ],
- "wall_s": 32.107,
+ "wall_s": 17.081,
  "harness_error": null,
  "label": "post hoc, not a prediction"
 }

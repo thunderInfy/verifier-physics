@@ -1,9 +1,9 @@
 {
  "label": "post hoc, not a prediction",
- "worktree_head": "140f83e1b1c93e119500ae8206dae1f7dc84ff06",
+ "worktree_head": "e2f48d9e2e1531cd47e2ebb9e47747118ef03ca3",
  "draft_reader_tree": {
-  "files": "d78695f414de515bce4d9a677bf36bb7487f090e",
-  "git HEAD": "d78695f414de515bce4d9a677bf36bb7487f090e"
+  "files": "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad",
+  "git HEAD": "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"
  },
  "frozen": false,
  "clone": "/home/quetictech/office-persist/structure_grep_clones/trixi-framework__Trixi.jl",
@@ -68,22 +68,44 @@
       {
        "loc": "src/auxiliary/math.jl:89",
        "signature": "sqrt(Real)",
-       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+       "assumes": []
       },
       {
        "loc": "src/auxiliary/math.jl:95",
        "signature": "sqrt(Float64)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f64",
+         "function": "sqrt"
+        }
+       ]
       },
       {
        "loc": "src/auxiliary/math.jl:96",
        "signature": "sqrt(Float32)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f32",
+         "function": "sqrt"
+        }
+       ]
       },
       {
        "loc": "src/auxiliary/math.jl:97",
        "signature": "sqrt(Float16)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f16 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f16 = sqrt on Float16 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f16",
+         "function": "sqrt"
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -105,22 +127,44 @@
       {
        "loc": "src/auxiliary/math.jl:89",
        "signature": "sqrt(Real)",
-       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+       "assumes": []
       },
       {
        "loc": "src/auxiliary/math.jl:95",
        "signature": "sqrt(Float64)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f64",
+         "function": "sqrt"
+        }
+       ]
       },
       {
        "loc": "src/auxiliary/math.jl:96",
        "signature": "sqrt(Float32)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f32",
+         "function": "sqrt"
+        }
+       ]
       },
       {
        "loc": "src/auxiliary/math.jl:97",
        "signature": "sqrt(Float16)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f16 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f16 = sqrt on Float16 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f16",
+         "function": "sqrt"
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -142,22 +186,44 @@
       {
        "loc": "src/auxiliary/math.jl:89",
        "signature": "sqrt(Real)",
-       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)",
+       "assumes": []
       },
       {
        "loc": "src/auxiliary/math.jl:95",
        "signature": "sqrt(Float64)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt on Float64 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f64",
+         "function": "sqrt"
+        }
+       ]
       },
       {
        "loc": "src/auxiliary/math.jl:96",
        "signature": "sqrt(Float32)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt on Float32 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f32",
+         "function": "sqrt"
+        }
+       ]
       },
       {
        "loc": "src/auxiliary/math.jl:97",
        "signature": "sqrt(Float16)",
-       "how": "M2 LLVM intrinsic llvm.sqrt.f16 = sqrt (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.sqrt.f16 = sqrt on Float16 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.sqrt.f16",
+         "function": "sqrt"
+        }
+       ]
       }
      ],
      "excluded": [],
@@ -179,22 +245,44 @@
       {
        "loc": "src/auxiliary/math.jl:137",
        "signature": "log(Real)",
-       "how": "M3 `x < zero(x)` is false on x > 0 (log's domain), so the value is the other side: M1 forwards to Base.log(x)"
+       "how": "M3 `x < zero(x)` is false on x > 0 (log's domain), so the value is the other side: M1 forwards to Base.log(x)",
+       "assumes": []
       },
       {
        "loc": "src/auxiliary/math.jl:138",
        "signature": "log(Float64)",
-       "how": "M2 LLVM intrinsic llvm.log.f64 = log (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.log.f64 = log on Float64 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.log.f64",
+         "function": "log"
+        }
+       ]
       },
       {
        "loc": "src/auxiliary/math.jl:139",
        "signature": "log(Float32)",
-       "how": "M2 LLVM intrinsic llvm.log.f32 = log (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.log.f32 = log on Float32 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.log.f32",
+         "function": "log"
+        }
+       ]
       },
       {
        "loc": "src/auxiliary/math.jl:140",
        "signature": "log(Float16)",
-       "how": "M2 LLVM intrinsic llvm.log.f16 = log (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.log.f16 = log on Float16 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.log.f16",
+         "function": "log"
+        }
+       ]
       }
      ],
      "excluded": [
@@ -222,22 +310,44 @@
       {
        "loc": "src/auxiliary/math.jl:137",
        "signature": "log(Real)",
-       "how": "M3 `x < zero(x)` is false on x > 0 (log's domain), so the value is the other side: M1 forwards to Base.log(x)"
+       "how": "M3 `x < zero(x)` is false on x > 0 (log's domain), so the value is the other side: M1 forwards to Base.log(x)",
+       "assumes": []
       },
       {
        "loc": "src/auxiliary/math.jl:138",
        "signature": "log(Float64)",
-       "how": "M2 LLVM intrinsic llvm.log.f64 = log (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.log.f64 = log on Float64 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.log.f64",
+         "function": "log"
+        }
+       ]
       },
       {
        "loc": "src/auxiliary/math.jl:139",
        "signature": "log(Float32)",
-       "how": "M2 LLVM intrinsic llvm.log.f32 = log (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.log.f32 = log on Float32 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.log.f32",
+         "function": "log"
+        }
+       ]
       },
       {
        "loc": "src/auxiliary/math.jl:140",
        "signature": "log(Float16)",
-       "how": "M2 LLVM intrinsic llvm.log.f16 = log (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.log.f16 = log on Float16 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.log.f16",
+         "function": "log"
+        }
+       ]
       }
      ],
      "excluded": [
@@ -265,22 +375,44 @@
       {
        "loc": "src/auxiliary/math.jl:137",
        "signature": "log(Real)",
-       "how": "M3 `x < zero(x)` is false on x > 0 (log's domain), so the value is the other side: M1 forwards to Base.log(x)"
+       "how": "M3 `x < zero(x)` is false on x > 0 (log's domain), so the value is the other side: M1 forwards to Base.log(x)",
+       "assumes": []
       },
       {
        "loc": "src/auxiliary/math.jl:138",
        "signature": "log(Float64)",
-       "how": "M2 LLVM intrinsic llvm.log.f64 = log (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.log.f64 = log on Float64 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.log.f64",
+         "function": "log"
+        }
+       ]
       },
       {
        "loc": "src/auxiliary/math.jl:139",
        "signature": "log(Float32)",
-       "how": "M2 LLVM intrinsic llvm.log.f32 = log (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.log.f32 = log on Float32 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.log.f32",
+         "function": "log"
+        }
+       ]
       },
       {
        "loc": "src/auxiliary/math.jl:140",
        "signature": "log(Float16)",
-       "how": "M2 LLVM intrinsic llvm.log.f16 = log (A3' trusted base)"
+       "how": "M2 LLVM intrinsic llvm.log.f16 = log on Float16 (A3' trusted base)",
+       "assumes": [
+        {
+         "kind": "intrinsic",
+         "intrinsic": "llvm.log.f16",
+         "function": "log"
+        }
+       ]
       }
      ],
      "excluded": [
@@ -308,12 +440,22 @@
       {
        "loc": "src/auxiliary/math.jl:236",
        "signature": "inv_ln_mean(Real, Real)",
-       "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself"
+       "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+       "assumes": []
       },
       {
        "loc": "src/auxiliary/math.jl:238",
        "signature": "inv_ln_mean(RealT, RealT)",
-       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "inv_ln_mean",
+         "terms": 4,
+         "K": "1/10000",
+         "bound": 1.1112222333344485e-17
+        }
+       ]
       }
      ],
      "excluded": [
@@ -341,12 +483,22 @@
       {
        "loc": "src/auxiliary/math.jl:236",
        "signature": "inv_ln_mean(Real, Real)",
-       "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself"
+       "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+       "assumes": []
       },
       {
        "loc": "src/auxiliary/math.jl:238",
        "signature": "inv_ln_mean(RealT, RealT)",
-       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "inv_ln_mean",
+         "terms": 4,
+         "K": "1/10000",
+         "bound": 1.1112222333344485e-17
+        }
+       ]
       }
      ],
      "excluded": [
@@ -374,12 +526,22 @@
       {
        "loc": "src/auxiliary/math.jl:196",
        "signature": "ln_mean(Real, Real)",
-       "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself"
+       "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+       "assumes": []
       },
       {
        "loc": "src/auxiliary/math.jl:198",
        "signature": "ln_mean(RealT, RealT)",
-       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 4,
+         "K": "1/10000",
+         "bound": 1.1112222333344485e-17
+        }
+       ]
       }
      ],
      "excluded": [
@@ -407,12 +569,22 @@
       {
        "loc": "src/auxiliary/math.jl:196",
        "signature": "ln_mean(Real, Real)",
-       "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself"
+       "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+       "assumes": []
       },
       {
        "loc": "src/auxiliary/math.jl:198",
        "signature": "ln_mean(RealT, RealT)",
-       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)",
+       "assumes": [
+        {
+         "kind": "series",
+         "helper": "ln_mean",
+         "terms": 4,
+         "K": "1/10000",
+         "bound": 1.1112222333344485e-17
+        }
+       ]
       }
      ],
      "excluded": [
@@ -441,7 +613,7 @@
     "where": "src/Trixi.jl:19"
    }
   ],
-  "wall_s": 58.877
+  "wall_s": 35.638
  },
  "runs": [
   {
@@ -454,7 +626,7 @@
    "tags": [
     "overload:package-math"
    ],
-   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "UNKNOWN",
    "reader_reason": "arithmetic macro: @muladd (file level)",
    "reasons_all": [
@@ -479,7 +651,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 24.622,
+   "wall_s": 16.486,
    "harness_error": null
   },
   {
@@ -494,7 +666,7 @@
     "macro:muladd",
     "overload:package-math"
    ],
-   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "VERIFIED",
    "reader_reason": null,
    "reasons_all": [],
@@ -513,7 +685,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 25.75,
+   "wall_s": 16.53,
    "harness_error": null
   },
   {
@@ -526,7 +698,7 @@
    "tags": [
     "overload:package-math"
    ],
-   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "UNKNOWN",
    "reader_reason": "arithmetic macro: @muladd (file level)",
    "reasons_all": [
@@ -555,7 +727,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 26.303,
+   "wall_s": 16.742,
    "harness_error": null
   },
   {
@@ -570,7 +742,7 @@
     "macro:muladd",
     "overload:package-math"
    ],
-   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "VERIFIED",
    "reader_reason": null,
    "reasons_all": [],
@@ -589,7 +761,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 27.955,
+   "wall_s": 16.75,
    "harness_error": null
   },
   {
@@ -602,7 +774,7 @@
    "tags": [
     "overload:package-math"
    ],
-   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "UNKNOWN",
    "reader_reason": "arithmetic macro: @muladd (file level)",
    "reasons_all": [
@@ -632,7 +804,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 28.87,
+   "wall_s": 16.907,
    "harness_error": null
   },
   {
@@ -647,7 +819,7 @@
     "macro:muladd",
     "overload:package-math"
    ],
-   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "VERIFIED",
    "reader_reason": null,
    "reasons_all": [],
@@ -666,7 +838,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 26.228,
+   "wall_s": 17.753,
    "harness_error": null
   },
   {
@@ -679,7 +851,7 @@
    "tags": [
     "overload:package-math"
    ],
-   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "UNKNOWN",
    "reader_reason": "arithmetic macro: @muladd (file level)",
    "reasons_all": [
@@ -704,7 +876,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 28.767,
+   "wall_s": 17.279,
    "harness_error": null
   },
   {
@@ -719,7 +891,7 @@
     "macro:muladd",
     "overload:package-math"
    ],
-   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "VERIFIED",
    "reader_reason": null,
    "reasons_all": [],
@@ -738,7 +910,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 25.697,
+   "wall_s": 17.617,
    "harness_error": null
   },
   {
@@ -751,7 +923,7 @@
    "tags": [
     "overload:package-math"
    ],
-   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "UNKNOWN",
    "reader_reason": "arithmetic macro: @muladd (file level)",
    "reasons_all": [
@@ -776,7 +948,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 28.987,
+   "wall_s": 17.242,
    "harness_error": null
   },
   {
@@ -791,7 +963,7 @@
     "macro:muladd",
     "overload:package-math"
    ],
-   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "VERIFIED",
    "reader_reason": null,
    "reasons_all": [],
@@ -810,7 +982,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 28.821,
+   "wall_s": 16.895,
    "harness_error": null
   },
   {
@@ -823,7 +995,7 @@
    "tags": [
     "overload:package-math"
    ],
-   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "UNKNOWN",
    "reader_reason": "arithmetic macro: @muladd (file level)",
    "reasons_all": [
@@ -852,7 +1024,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 26.223,
+   "wall_s": 16.865,
    "harness_error": null
   },
   {
@@ -867,7 +1039,7 @@
     "macro:muladd",
     "overload:package-math"
    ],
-   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "VERIFIED",
    "reader_reason": null,
    "reasons_all": [],
@@ -886,7 +1058,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 26.16,
+   "wall_s": 16.802,
    "harness_error": null
   },
   {
@@ -899,7 +1071,7 @@
    "tags": [
     "overload:package-math"
    ],
-   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "UNKNOWN",
    "reader_reason": "arithmetic macro: @muladd (file level)",
    "reasons_all": [
@@ -928,7 +1100,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 30.679,
+   "wall_s": 16.868,
    "harness_error": null
   },
   {
@@ -943,7 +1115,7 @@
     "macro:muladd",
     "overload:package-math"
    ],
-   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "VERIFIED",
    "reader_reason": null,
    "reasons_all": [],
@@ -962,7 +1134,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 28.128,
+   "wall_s": 16.783,
    "harness_error": null
   },
   {
@@ -975,7 +1147,7 @@
    "tags": [
     "overload:package-math"
    ],
-   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "UNKNOWN",
    "reader_reason": "arithmetic macro: @muladd (file level)",
    "reasons_all": [
@@ -1000,7 +1172,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 22.501,
+   "wall_s": 16.744,
    "harness_error": null
   },
   {
@@ -1015,7 +1187,7 @@
     "macro:muladd",
     "overload:package-math"
    ],
-   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "VERIFIED",
    "reader_reason": null,
    "reasons_all": [],
@@ -1034,7 +1206,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 28.751,
+   "wall_s": 17.403,
    "harness_error": null
   },
   {
@@ -1047,7 +1219,7 @@
    "tags": [
     "overload:package-math"
    ],
-   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "UNKNOWN",
    "reader_reason": "arithmetic macro: @muladd (file level)",
    "reasons_all": [
@@ -1072,7 +1244,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 25.778,
+   "wall_s": 16.657,
    "harness_error": null
   },
   {
@@ -1087,7 +1259,7 @@
     "macro:muladd",
     "overload:package-math"
    ],
-   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "VERIFIED",
    "reader_reason": null,
    "reasons_all": [],
@@ -1106,7 +1278,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 19.46,
+   "wall_s": 17.533,
    "harness_error": null
   },
   {
@@ -1119,7 +1291,7 @@
    "tags": [
     "overload:package-math"
    ],
-   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "UNKNOWN",
    "reader_reason": "arithmetic macro: @muladd (file level)",
    "reasons_all": [
@@ -1148,7 +1320,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 19.616,
+   "wall_s": 17.427,
    "harness_error": null
   },
   {
@@ -1163,7 +1335,7 @@
     "macro:muladd",
     "overload:package-math"
    ],
-   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "VERIFIED",
    "reader_reason": null,
    "reasons_all": [],
@@ -1182,7 +1354,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 20.678,
+   "wall_s": 17.4,
    "harness_error": null
   },
   {
@@ -1195,7 +1367,7 @@
    "tags": [
     "overload:package-math"
    ],
-   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "UNKNOWN",
    "reader_reason": "arithmetic macro: @muladd (file level)",
    "reasons_all": [
@@ -1224,7 +1396,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 27.304,
+   "wall_s": 17.314,
    "harness_error": null
   },
   {
@@ -1239,7 +1411,7 @@
     "macro:muladd",
     "overload:package-math"
    ],
-   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "VERIFIED",
    "reader_reason": null,
    "reasons_all": [],
@@ -1258,7 +1430,7 @@
      "where": "src/Trixi.jl:20"
     }
    ],
-   "wall_s": 31.075,
+   "wall_s": 16.689,
    "harness_error": null
   },
   {
@@ -1271,7 +1443,7 @@
    "tags": [
     "overload:package-math"
    ],
-   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "UNKNOWN",
    "reader_reason": "arithmetic macro: @muladd (file level)",
    "reasons_all": [
@@ -1279,7 +1451,7 @@
    ],
    "recheck_ok": null,
    "preference_settings": [],
-   "wall_s": 20.5,
+   "wall_s": 12.038,
    "harness_error": null
   },
   {
@@ -1293,13 +1465,13 @@
     "macro:muladd",
     "overload:package-math"
    ],
-   "verdict_text": "VERIFIED [macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "VERIFIED [macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "VERIFIED",
    "reader_reason": null,
    "reasons_all": [],
    "recheck_ok": true,
    "preference_settings": [],
-   "wall_s": 13.47,
+   "wall_s": 11.881,
    "harness_error": null
   },
   {
@@ -1312,7 +1484,7 @@
    "tags": [
     "overload:package-math"
    ],
-   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "UNKNOWN",
    "reader_reason": "arithmetic macro: @muladd (file level)",
    "reasons_all": [
@@ -1321,7 +1493,7 @@
    ],
    "recheck_ok": null,
    "preference_settings": [],
-   "wall_s": 15.724,
+   "wall_s": 11.693,
    "harness_error": null
   },
   {
@@ -1335,13 +1507,13 @@
     "macro:muladd",
     "overload:package-math"
    ],
-   "verdict_text": "VERIFIED [macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "verdict_text": "VERIFIED [macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative); trusts LLVM intrinsic llvm.log.f16 = IEEE log; trusts LLVM intrinsic llvm.log.f32 = IEEE log; trusts LLVM intrinsic llvm.log.f64 = IEEE log; trusts LLVM intrinsic llvm.sqrt.f16 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt; under the package default preferences: log=log_Trixi_NaN, sqrt=sqrt_Trixi_NaN",
    "reader_verdict": "VERIFIED",
    "reader_reason": null,
    "reasons_all": [],
    "recheck_ok": true,
    "preference_settings": [],
-   "wall_s": 15.206,
+   "wall_s": 11.643,
    "harness_error": null
   }
  ],
@@ -1350,7 +1522,7 @@
    "path": "src/equations/compressible_euler_1d.jl",
    "reading": "PRIMARY",
    "reason": "arithmetic macro: @muladd (file level)",
-   "wall_s": 21.339,
+   "wall_s": 16.443,
    "harness_error": null,
    "equivalent": null
   },
@@ -1358,7 +1530,7 @@
    "path": "src/equations/compressible_euler_1d.jl",
    "reading": "S",
    "reason": null,
-   "wall_s": 31.674,
+   "wall_s": 16.591,
    "harness_error": null,
    "equivalent": true
   },
@@ -1366,7 +1538,7 @@
    "path": "src/equations/compressible_euler_2d.jl",
    "reading": "PRIMARY",
    "reason": "arithmetic macro: @muladd (file level)",
-   "wall_s": 35.54,
+   "wall_s": 16.61,
    "harness_error": null,
    "equivalent": null
   },
@@ -1374,7 +1546,7 @@
    "path": "src/equations/compressible_euler_2d.jl",
    "reading": "S",
    "reason": null,
-   "wall_s": 60.015,
+   "wall_s": 16.936,
    "harness_error": null,
    "equivalent": true
   },
@@ -1382,7 +1554,7 @@
    "path": "src/equations/compressible_euler_3d.jl",
    "reading": "PRIMARY",
    "reason": "arithmetic macro: @muladd (file level)",
-   "wall_s": 31.643,
+   "wall_s": 17.964,
    "harness_error": null,
    "equivalent": null
   },
@@ -1390,7 +1562,7 @@
    "path": "src/equations/compressible_euler_3d.jl",
    "reading": "S",
    "reason": null,
-   "wall_s": 32.107,
+   "wall_s": 17.081,
    "harness_error": null,
    "equivalent": true
   },
@@ -1398,7 +1570,7 @@
    "path": "src/equations/inviscid_burgers_1d.jl",
    "reading": "PRIMARY",
    "reason": "arithmetic macro: @muladd (file level)",
-   "wall_s": 23.717,
+   "wall_s": 11.682,
    "harness_error": null,
    "equivalent": null
   },
@@ -1406,7 +1578,7 @@
    "path": "src/equations/inviscid_burgers_1d.jl",
    "reading": "S",
    "reason": null,
-   "wall_s": 19.878,
+   "wall_s": 11.818,
    "harness_error": null,
    "equivalent": true
   }
