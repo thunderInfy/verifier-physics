@@ -301,6 +301,11 @@ not refusals and sit outside R0: 'time' (N6) and 'non-identity, no witness' (N5)
 - **W5** An interval operation that fails (division by an interval containing 0, ln of a non-positive interval)
   makes that residual inconclusive at that candidate.
 - **W6** ln_mean at a candidate uses its extension value x only when both arguments are the same exact point.
+  *Changed in review round 2 (re-check only):* the independent re-check also uses the extension when the two
+  arguments expand to the same rational function (H3, by its own `_expand`). Its fixed-point interval division
+  does not give a point for formally equal arguments computed differently (`rho` and `2 rho^2 / (2 rho)`), so
+  ln x - ln y contained 0 and 19 right REFUTEDs at consistency witnesses came out 're-check failed'. No verdict
+  changes from this other than those UNKNOWNs becoming the REFUTED the reader found.
 - **W7 parameter not read.** *New in review.* For Euler, shallow water and advection, if no reading takes the
   system parameter (gamma, g, a) from the equations (a parameter field, or a constructor argument for a derived
   field), no witness is searched and the result is UNKNOWN 'non-identity, no witness: <p> is never read from the

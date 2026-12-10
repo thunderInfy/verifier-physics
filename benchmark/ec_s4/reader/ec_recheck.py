@@ -533,7 +533,12 @@ def _sqrt_iv(x: _F):
     return _F(isqrt(x.lo * _ONE), isqrt(x.hi * _ONE) + 1)
 
 
-def _evaluate(nodes, point, wanted):
+def _evaluate(nodes, point, wanted, formal_equal=frozenset()):
+    """Interval values of the trace at a point. formal_equal: indices of ln_mean / inv_ln_mean nodes whose two
+    arguments expand to the same rational function (_expand, H3); they take the extension value, as in the reader.
+    Changed in review round 2: before, only the same node or the same exact point took it, and the fixed-point
+    division of formally equal arguments (rho vs 2 rho^2 / (2 rho)) left ln x - ln y containing 0, so 19 right
+    REFUTEDs at consistency witnesses were reported as 're-check failed'."""
     vals = {}
     for i in range(max(wanted) + 1):
         n = nodes[i]
@@ -556,7 +561,7 @@ def _evaluate(nodes, point, wanted):
                     r = b.recip()
                     v = None if r is None else a.mul(r)
                 else:
-                    if n[1] == n[2] or (a.lo == a.hi == b.lo == b.hi):
+                    if n[1] == n[2] or i in formal_equal or (a.lo == a.hi == b.lo == b.hi):
                         v = a if op == "ln_mean" else a.recip()
                     else:
                         la, lb = _ln_iv(a), _ln_iv(b)
@@ -617,9 +622,11 @@ def _witness(cert):
     rd = rd[0]
     nodes = cert["trace"]
     want = sorted(set(rd["outputs"]) | set(rd["inputs"]["u_ll"]) | set(rd["inputs"]["u_rr"]))
-    vals = _evaluate(nodes, pt, want)
     # inputs must be the conserved expressions (checked symbolically too)
     sym = _expand(nodes, want)
+    feq = frozenset(i for i in range(max(want) + 1) if nodes[i][0] in ("ln_mean", "inv_ln_mean")
+                    and _same(sym[nodes[i][1]], sym[nodes[i][2]]))
+    vals = _evaluate(nodes, pt, want, feq)
     PL, PR = _prims(kind, d, "L"), _prims(kind, d, "R")
     cL = _cons(kind, PL)
     if not all(_same(sym[i], c) for i, c in zip(rd["inputs"]["u_ll"], cL)):
