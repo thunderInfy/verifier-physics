@@ -198,3 +198,79 @@ def scan_package_dir(root) -> list[Hit]:
     return scan_package((str(p.relative_to(root)), p.read_text(encoding="utf-8", errors="replace"))
                         for p in sorted(root.rglob("*.jl")))
 
+
+# ------------------------------------------------------------------------------------------- reader tree-hash guard
+
+class ReaderTreeMismatch(RuntimeError):
+    """The reader tree is not the frozen one: no key may be read."""
+
+
+_FREEZE = re.compile(r"^Freeze: reader = git tree of benchmark/ec_s4/reader ([0-9a-f]{40})\.?\s*$", re.M)
+_ADDENDUM_ENTRY = re.compile(r"`benchmark/ec_s4/ADDENDUM_READER\.md`, sha256 ([0-9a-f]{64})")
+
+
+def frozen_reader_tree(addendum: Path = ADDENDUM, prereg_dir: Path = PREREG_DIR) -> str:
+    """The reader tree hash recorded in the committed addendum (A4 'Freeze:' line). The addendum's bytes are first
+    checked against the sha256 its prereg entry records."""
+    data = Path(addendum).read_bytes()
+    pinned = {m.group(1) for p in sorted(Path(prereg_dir).glob("*.md"))
+              for m in _ADDENDUM_ENTRY.finditer(p.read_text(encoding="utf-8"))}
+    if hashlib.sha256(data).hexdigest() not in pinned or len(pinned) != 1:
+        raise ReaderTreeMismatch(f"{addendum} does not match the sha256 in its prereg entry ({sorted(pinned)})")
+    found = _FREEZE.findall(data.decode("utf-8"))
+    if len(found) != 1:
+        raise ReaderTreeMismatch(f"{addendum}: expected one 'Freeze: reader = git tree ...' line, found {len(found)}")
+    return found[0]
+
+
+def _skip(name: str) -> bool:
+    return name == "__pycache__" or name.endswith(".pyc")       # .gitignore'd byproducts of importing the reader
+
+
+def files_tree_hash(path) -> str:
+    """The git tree hash of a directory computed from the files (no git): what `git rev-parse HEAD:<dir>` gives when
+    the directory holds exactly the committed files. Skips __pycache__ / *.pyc (ignored by the repo)."""
+    path = Path(path)
+    entries = []
+    for e in os.scandir(path):
+        if _skip(e.name):
+            continue
+        if e.is_symlink():
+            mode, sha = b"120000", _git_object(b"blob", os.readlink(e.path).encode())
+        elif e.is_dir():
+            mode, sha = b"40000", bytes.fromhex(files_tree_hash(e.path))
+        else:
+            mode = b"100755" if os.stat(e.path).st_mode & 0o100 else b"100644"
+            sha = _git_object(b"blob", Path(e.path).read_bytes())
+        entries.append((e.name.encode() + (b"/" if mode == b"40000" else b""), mode, e.name.encode(), sha))
+    body = b"".join(mode + b" " + name + b"\0" + sha for _, mode, name, sha in sorted(entries))
+    return _git_object(b"tree", body).hex()
+
+
+def _git_object(kind: bytes, body: bytes) -> bytes:
+    return hashlib.sha1(kind + b" " + str(len(body)).encode() + b"\0" + body).digest()
+
+
+def git_head_tree(repo_root=ROOT, rel=READER_REL) -> str | None:
+    """`git rev-parse HEAD:<rel>`, or None if there is no git or no repository."""
+    try:
+        r = subprocess.run(["git", "-C", str(repo_root), "rev-parse", f"HEAD:{rel}"], capture_output=True, text=True)
+    except OSError:
+        return None
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def check_reader_tree(reader_dir=READER_DIR, repo_root=ROOT, expected: str | None = None, use_git: bool = True) -> str:
+    """Raise ReaderTreeMismatch unless the reader is the frozen tree. Checks the files on disk (what a run imports)
+    and, when git is there, HEAD:benchmark/ec_s4/reader too. `expected` defaults to the hash parsed from the
+    committed addendum. Returns the hash. Call it before any key is read."""
+    want = expected if expected is not None else frozen_reader_tree()
+    got = {"files": files_tree_hash(reader_dir)}
+    if use_git:
+        head = git_head_tree(repo_root)
+        if head is not None:
+            got["git HEAD"] = head
+    bad = {k: v for k, v in got.items() if v != want}
+    if bad:
+        raise ReaderTreeMismatch(f"reader tree {bad} != frozen {want}: refusing to read any key")
+    return want

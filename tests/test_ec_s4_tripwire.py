@@ -125,3 +125,30 @@ def test_unparseable_signature_fires(src):
     hits = scan(src)
     assert hits and all(h.form == T.UNPARSED for h in hits), hits
 
+
+def test_tree_hash_guard_passes_on_head():
+    want = T.frozen_reader_tree()
+    assert want == "83639005c15e05296c467884bbd8a5440b54b981"
+    assert T.check_reader_tree() == want
+    head = T.git_head_tree()
+    if head is not None:
+        assert head == want
+
+
+def test_tree_hash_guard_raises_on_mismatch(tmp_path):
+    copy = tmp_path / "reader"
+    shutil.copytree(T.READER_DIR, copy, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    assert T.check_reader_tree(copy, use_git=False) == T.frozen_reader_tree()      # an exact copy passes
+    with open(copy / "ec_jl.py", "a", encoding="utf-8") as f:
+        f.write("\n")
+    with pytest.raises(T.ReaderTreeMismatch):
+        T.check_reader_tree(copy, use_git=False)
+    with pytest.raises(T.ReaderTreeMismatch):
+        T.check_reader_tree(expected="0" * 40)
+
+
+def test_frozen_hash_comes_from_the_pinned_addendum(tmp_path):
+    bad = tmp_path / "ADDENDUM_READER.md"
+    bad.write_bytes(T.ADDENDUM.read_bytes() + b"\n")
+    with pytest.raises(T.ReaderTreeMismatch):
+        T.frozen_reader_tree(addendum=bad)
