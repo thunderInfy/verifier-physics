@@ -490,7 +490,14 @@ encoding (\code{encode.py}, written out line by line in \code{ENCODING.md}) writ
 the statement of each kind, not from the checker's checks. It shares one step with the checker, the parser of an
 expression, whose faults would reach both sides. Each solver is asked, in its own process and within \rn{diff.limit}~s,
 whether the negation of the sentence has a solution: \emph{holds} if it has none, \emph{fails} if it has one, with
-the solver's model put back into the sentence in exact arithmetic.
+the solver's model put back into the sentence in exact arithmetic when the model is rational. A model with an
+irrational value (an algebraic number) is not checked, and its \emph{fails} still counts, as the preregistration
+says: \rn{diff.irrational.answers} answers in \rn{diff.irrational.cases} cases, each agreeing with a \R. In
+\rn{diff.fails.checked} of them the other solver's rational model was checked exactly; in \rn{diff.fails.unchecked}
+no solver model was rational, so the agreement there rests on the solvers' sat answer. The checker's own
+counterexample is exact in every case. In the judged run after a fix (below), \rn{fix1.fails.unchecked} of
+\rn{fix1.irrational.cases} such cases had no model checked; each agrees with a \R{} before and after the fix, so
+none is among the disagreements or the \U{} cases that run counts.
 
 \paragraph{When a comparison exists.} The relation of the sentence to the claim decides it, by the rule of
 Section~\ref{sec:example}. For most kinds the sentence is equivalent to the claim, and \emph{holds} or \emph{fails}

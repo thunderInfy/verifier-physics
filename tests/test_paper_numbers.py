@@ -4233,6 +4233,24 @@ def test_the_cases_the_checker_left_unknown_are_printed_split():
             in intro)
 
 
+def test_the_solver_models_that_are_not_rational_are_printed():
+    """2026-12-10: a sat model with an irrational value (a z3 algebraic number) is not put into the sentence, and run.py's
+    judge() still counts its `fails` (PREREG.md says so). In the full run 22 such answers in 16 cases, each a REFUTED
+    that agrees: in 9 another solver's rational model was checked exactly, in 7 none was, so the agreement there rests
+    on the solvers' sat answer. In the judged run of the fix, 20 such cases (13 with no model checked), each agreeing
+    before and after the fix, so none is among its disagreements or its UNKNOWN cases. The paper says so where it
+    says a model is checked exactly; every number through \\rn."""
+    d, f = _out("differential"), _out("differential_fix1")
+    assert (d["irrational: answers"], d["irrational: cases"], d["irrational: a model checked"],
+            d["irrational: no model checked"]) == ("22", "16", "9", "7")
+    assert (f["irrational: cases"], f["irrational: no model checked"]) == ("20", "13")
+    assert f["disagreements after"] == "0"
+    sec = _section("sec:differential")
+    assert "put back into the sentence in exact arithmetic when the model is rational" in sec
+    assert "\\rn{diff.fails.unchecked} no solver model was rational" in sec
+    assert "The checker's own counterexample is exact in every case." in sec
+
+
 def test_the_pilot_sentence_carries_set_3_layer_b():
     """2026-12-01: the abstract's pilot sentence carries set 3 (the re-read): layer B gives a kind to 0 of 151 claims
     of two fresh readings, all about a class of schemes, the family in no row the most frequent miss (47 of 78 and 37

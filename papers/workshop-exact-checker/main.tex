@@ -129,17 +129,19 @@ claims, \rn{table.rows} rows) lists the checks bearing on it, each with the theo
 if check $A$ is \SUF{} for claim $B$, \V{} passes from $A$ to $B$ and \R{} does not; \NEC{} is the reverse (a pass
 gives only \NR); \EQV{} passes both. The \emph{judge} applying it is trusted code (\rn{judge.lines} lines in
 \rn{judge.functions} functions; tested, not proven). Whether a claim is well-formed (a non-empty set of states, every
-term defined on it) is a separate layer, tested less than the logic.
+term defined on it) is a separate layer, tested less.
 
 \paragraph{Certificates.} As in certifying algorithms \cite{mcconnell2011}, a search may be untrusted if a simple
 program confirms its witness. Every exact refutation returns a rational witness; if it is a point, a separate module
-(\rn{replay.lines} lines; tested, not proven) re-evaluates the spec's expressions there before the \R{} is built. A
+(\rn{replay.lines} lines; tested, not proven) re-evaluates the spec there before the \R{} is built. A
 verification returns a telescoping identity (conservation); Bernstein coefficients \cite{bernstein-farouki2012} on
 boxes covering the CFL range, of each stencil coefficient in the CFL number $\nu$ (positivity, linear schemes) or of
-$1 - |g|^2$ in $\nu$ and $z = \cos\theta \in [-1, 1]$, factors $1 \pm z$ divided out (von Neumann stability); or
+$1 - |g|^2$ in $\nu$ and $z = \cos\theta \in [-1, 1]$, factors $1 \pm z$ divided out while they divide
+(von Neumann stability; failing boxes bisected up to a budget, then \U{} if no rational counterexample is
+found); or
 Farkas identities \cite{farkas1902} on sign cells (monotonicity; Harten's form for flux-limited schemes
 \cite{sweby1984}, e.g.\ superbee on \rn{cert.superbee.cells} cells). Some checks have no witness, and nothing
-certifies the \emph{cover}, that the cells leave no state out: there the checker is not yet certifying.
+certifies the \emph{cover}, that the cells leave no state out: there it is not yet certifying.
 
 \paragraph{Lean replay.} Lean~4 \cite{lean4} with Mathlib \cite{mathlib2020} replays parts of certificates: trusted
 Python writes each statement from the spec, an untrusted \emph{planner} only the proof steps. A \emph{theorem}
@@ -200,8 +202,8 @@ other cell it differs (a test checks this on the spec's own $H$ at the values it
 is the largest bound'' is our conclusion from the verdicts and this derivation, not a verdict. Since the scheme is
 also certified conservative and consistent, the table's Crandall--Majda row turns the certificate at
 $1/3$ into \V{} for the claim that the fully discrete scheme selects the entropy solution. That verdict rests on the
-Crandall--Majda theorem (not formalised by us; printed as a premise) and on an uncertified cover of the state
-space by cells.
+Crandall--Majda theorem (not formalised; printed as a premise) and on an uncertified cover of the states by
+cells.
 
 \subsection{Differential test against z3 and cvc5}\label{sec:differential}
 
@@ -211,11 +213,11 @@ domain. A preregistration, committed before the first generated-case result and 
 generator, counts, comparison table and stop rules. An encoding written from each kind's statement, not from the
 checker's checks, turns each case into one sentence ``for all real $x_1,\ldots,x_n$: hypotheses imply conclusion''
 over $+, -, \times, /, |\cdot|$; it shares the checker's expression parser, whose faults would reach both sides. z3 \cite{z3} and cvc5 \cite{cvc5} each decide, within \rn{diff.limit}~s, whether the negation has a
-solution (\emph{holds} if none, \emph{fails} if one, the model checked exactly). For most kinds the sentence is
+solution (\emph{holds} if none, \emph{fails} if one, its model checked exactly if rational). For most kinds the sentence is
 equivalent to the claim; for \code{tvd\_under\_cfl}, about every periodic grid, Harten's conditions at an interface
 are only sufficient and a few-cell grid only necessary (its \emph{holds} beside a \V{} is ``consistent on a weaker
 sentence''). A case the checker left at \U{} is not compared. Before any solver runs, the test's own rule, written
-after faults 1, 2 and 6 were known, decides whether the domain is non-empty and every term is defined on it.
+after faults 1, 2 and 6 were known, decides if the domain is non-empty and every term defined on it.
 
 \begin{table}[t]\footnotesize
 \caption{The test against two SMT solvers. The compared run: \rv{diff.cases} generated cases in \rv{diff.kinds} of
@@ -235,13 +237,15 @@ not compared: both solvers timed out at \rv{diff.limit}\,s & \rv{diff.nc.timeout
 \end{tabularx}
 \end{table}
 
-\paragraph{Result.} No answer disagreed (Table~\ref{tab:diff}); \rn{diff.notcompared} cases could not be
-compared (a sufficient sentence that fails says nothing of the claim). Of the \rn{diff.nc.unknown} the checker left
+\paragraph{Result.} No answer disagreed (Table~\ref{tab:diff}); \rn{diff.notcompared} could not be
+compared (a sufficient sentence that fails says nothing of the claim). In \rn{diff.fails.unchecked} agreeing cases
+no solver model was rational, so agreement there rests on their sat answer (as preregistered; the checker's
+witness is exact). Of the \rn{diff.nc.unknown} the checker left
 at \U{} and the solvers decided, \rn{diff.nc.unknown.coverage} are a coverage loss where the solvers did better
 (\rn{diff.nc.unknown.procedure} a missing procedure, \rn{diff.nc.unknown.witness} a witness search started where a
 denominator vanishes); in \rn{diff.nc.unknown.pair} our encoding counts an invalid entropy pair as \emph{fails}
-where both sides should say ill-posed (an encoding fault, unchanged since the preregistration). After a fix of the checker, a judged run on \rn{fix1.oos} compared cases this
-run had not drawn has \rn{fix1.oos.unknown.after} such case (from \rn{fix1.oos.unknown.before}) and
+where both sides should say ill-posed (an encoding fault, unchanged since preregistration). After a checker fix, a judged run on \rn{fix1.oos} compared cases not
+drawn here has \rn{fix1.oos.unknown.after} such case (from \rn{fix1.oos.unknown.before}) and
 \rn{fix1.disagree} disagreements.
 
 \paragraph{The blind spot.} On \rn{diff.empty.agree} of \rn{diff.empty} spellings that empty a domain the solvers
@@ -257,7 +261,7 @@ a printed sentence into a spec and a claim is not tested.
 
 In the pinned run (commit \code{\rn{lean.pin.keycommit}}, \rn{lean.pin.date}; every theorem the judge states for
 \rn{lean.pin.specs} specs, \rn{lean.all.limit} limit each), Lean accepts \rn{lean.pin.accepted} of
-\rn{lean.pin.theorems} distinct theorems. The \rn{lean.pin.notaccepted} others (verdicts unchanged): \rn{lean.pin.tactic} failed at a tactic; \rn{lean.pin.heartbeat} (superbee's TVD claim via Harten's
+\rn{lean.pin.theorems} distinct theorems. The \rn{lean.pin.notaccepted} others the planner could not prove (verdicts unchanged): \rn{lean.pin.tactic} failed at a tactic; \rn{lean.pin.heartbeat} (superbee's TVD claim via Harten's
 lemma) hit the time limit and, retried, Lean's heartbeat cap. After two planner fixes (commit
 \code{\rn{lean.fixed.commit}}), Lean accepts \rn{lean.fixed.pin.accepted} of \rn{lean.fixed.pin.theorems} over the
 pin's specs and \rn{lean.fixed.accepted} of \rn{lean.fixed.theorems} over all \rn{lean.fixed.specs} specs.

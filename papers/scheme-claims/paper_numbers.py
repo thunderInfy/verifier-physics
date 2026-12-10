@@ -2126,7 +2126,35 @@ def differential() -> dict:
             "power: solvers too": str(pw["solvers_too"]), "power: missed": word(pw["missed"]),
             "solver limit, s": limit, "stopped at case": stop,
             "retry: case outcomes changed": word(s["retry"]["case_outcomes_changed"]),
-            **_differential_unknowns(res, groups["checker_undecided"]["count"])}
+            **_differential_unknowns(res, groups["checker_undecided"]["count"]),
+            **_irrational_models([json.loads(x) for x in (DIFFERENTIAL / "full_rows.jsonl").read_text().splitlines()],
+                                 lambda r: (r["checker"], r["comparison"]))}
+
+
+NOT_RATIONAL = "not rational: not checked"     # run.py's judge(): a sat model with a value that is not rational
+
+
+def _irrational_models(rows: list, verdict) -> dict:
+    """The solver answers whose sat model holds a value that is not rational (a z3 algebraic number, say): run.py's
+    judge() cannot put such a model into the sentence exactly, marks it 'not rational: not checked' and counts the
+    answer as `fails` (the preregistration, PREREG.md, says so). Counted per answer and per case; a case is `checked`
+    if some solver's model in it was put into the sentence exactly and violates it, else `unchecked` (its agreement
+    rests on the solvers' sat answer). Every such case must be a REFUTED that agrees (`verdict(row)` gives the
+    checker's verdict and the comparison), so the checker's own exact counterexample stands behind each."""
+    answers, checked, unchecked = 0, 0, 0
+    for r in rows:
+        sv = (r.get("solvers") or {}).values()
+        n = sum(s.get("witness_check") == NOT_RATIONAL for s in sv)
+        if not n:
+            continue
+        assert r["outcome"] == "fails" and verdict(r) == ("REFUTED", "agreement"), (r["id"], verdict(r))
+        answers += n
+        if any((s.get("witness_check") or "").startswith("violates the sentence") for s in sv):
+            checked += 1
+        else:
+            unchecked += 1
+    return {"irrational: answers": str(answers), "irrational: cases": str(checked + unchecked),
+            "irrational: a model checked": str(checked), "irrational: no model checked": str(unchecked)}
 
 
 def _differential_unknowns(res: dict, group: int) -> dict:
@@ -2159,7 +2187,16 @@ def differential_fix1() -> dict:
     t = json.loads((fix1 / "results_fix1.json").read_text())["totals"]
     b, a = t["base"], t["after"]
     pd = [x for x in json.loads((fix1 / "partial_domain.json").read_text())["b"] if x["run"].startswith("judged run")]
-    return {"out of sample": str(t["compared_out_of_sample"]),
+    # the solvers' models that are not rational, in this run: each case must agree before the fix and after it (so
+    # none is among the disagreements or the cases left UNKNOWN that the paper counts)
+    judged = {r["id"]: r for r in json.loads((fix1 / "results_fix1.json").read_text())["rows"]}
+
+    def both(r):
+        j = judged[r["id"]]
+        before, after = [(j[f"checker_{w}"]["verdict"], j[f"comparison_{w}"]) for w in ("base", "after")]
+        return before if before == after else (before, after)
+    irr = _irrational_models([json.loads(x) for x in (fix1 / "rows_fix1.jsonl").read_text().splitlines()], both)
+    return {**irr, "out of sample": str(t["compared_out_of_sample"]),
             "unknown, solvers decide, before": str(sum(b["unknown_solvers_decided_out_of_sample"].values())),
             "unknown, solvers decide, after": str(sum(a["unknown_solvers_decided_out_of_sample"].values())),
             "disagreements after": str(len(a["disagreements"])),
@@ -4564,12 +4601,15 @@ NUMBERS = {
         ("nc.unknown.procedure", "unknown: missing procedure"),
         ("nc.unknown.witness", "unknown: witness where a denominator vanishes"),
         ("nc.unknown.pair", "unknown: invalid entropy pair"), ("nc.unknown.notpair", "unknown: not an entropy pair"),
-        ("nc.unknown.convexity", "unknown: eta'' >= 0 false"))},
+        ("nc.unknown.convexity", "unknown: eta'' >= 0 false"), ("irrational.answers", "irrational: answers"),
+        ("irrational.cases", "irrational: cases"), ("fails.checked", "irrational: a model checked"),
+        ("fails.unchecked", "irrational: no model checked"))},
     # the judged run of the key-path fix (benchmark/differential/fix1): the out-of-sample judgment
     **{f"fix1.{k}": ("differential_fix1", v) for k, v in (
         ("oos", "out of sample"), ("oos.unknown.before", "unknown, solvers decide, before"),
         ("oos.unknown.after", "unknown, solvers decide, after"), ("disagree", "disagreements after"),
-        ("partial", "partial domain, in sample"))},
+        ("partial", "partial domain, in sample"), ("irrational.cases", "irrational: cases"),
+        ("fails.unchecked", "irrational: no model checked"))},
     # set 3, the re-read: layer B gives no claim a kind (READING_POLICY_PREREG.md, section 11, 2026-12-01)
     **{f"v3b.{k}": ("set3_layer_b", v) for k, v in (
         ("claims", "claims"), ("kinded", "with a kind"), ("r1", "r1: claims"), ("r2", "r2: claims"),
