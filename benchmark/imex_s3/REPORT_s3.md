@@ -186,7 +186,8 @@ The exploratory script `benchmark/imex_s3/exploratory/ssp433_edge.py` evaluated 
 - The L2 box for η is the closed half-ulp box of the printed `0.12915286960590`: X_η = [25830573921179/200000000000000,
   25830573921181/200000000000000], midpoint 1291528696059/10000000000000, half-width 1/200000000000000.
 - The root η equals the lower edge of X_η exactly: η - lower edge = 0. This is an artefact of how the source printed
-  η: it equals (1 - 2α)/4 computed from the printed α (0.129152869605895), rounded half up at the 14th digit, and our
+  η: it equals (1 - 2α)/4 = 0.129152869605895 (exact; the decimal terminates), computed from the printed α, rounded
+  half up at the 14th digit (giving the printed 0.12915286960590), and our
   closed half-ulp box reading then puts the exact root on the edge of the box.
 - The root β lies strictly inside its box (1/400000000000000 above the midpoint, half the half-width).
 - The certificate's K_η has lower end 8724792231464084708680060108379231705067667/67553994410557440000000000000000000000000000.
@@ -202,6 +203,16 @@ at `benchmark/imex_s3/exploratory/ssp433_edge.py`), and that every order conditi
 This is what would decide SSP433 at L2. We have not run it as a rung. (u) fixes L2 as one strict-inclusion Krawczyk
 step ((u)(2), (u)(5)), and adding a method after seeing the result would not be preregistered. So the exploratory
 computation is evidence about the method, not a verdict on the claim.
+
+Exact linear solve: future work, not a test. The method: when the kept system, with the fixed variables at their
+printed values, is affine in the free variables, solve it exactly and test the root for membership in the closed box.
+Krawczyk cannot certify a root on the box boundary; this can. We propose the method but have no test of it: its only
+candidate in our population (SSP433, two printings) was seen before the method was written, so the exploratory result
+above is evidence that it works on that case, nothing more. By a structural count (no residual evaluated), of the 89
+IMEX keys, 83 are not laddered and none of them has a free variable left (20 have no variables after the tie rule, 33
+an exact reading only, 30 no committed table); among the 6 laddered keys only SSP433 (#41, #77) has an affine kept
+system (DBM453 has degree-2 and degree-3 terms; ARS343 has no free set). A preregistered addendum would have an empty
+test set, so we did not register one; a test needs a new population of printed tables.
 
 ## 7. Disclosures
 
