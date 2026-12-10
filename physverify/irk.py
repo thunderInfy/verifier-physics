@@ -1,7 +1,8 @@
 """Exact machinery for implicit and IMEX Runge-Kutta tables: order, stability function, A- and L-stability.
 
-Not wired into any claim kind and not run on any named method from the literature (IMEX stage 1, part B). Every
-public function returns a plain dict {"claim", "verdict", "reason", "code", "certificate"}; VERIFIED and REFUTED are
+Not wired into any claim kind (IMEX stage 1, part B); the IMEX stage 1 ladder benchmark (runs 1 and 2) runs it on
+named textbook tables, each VERIFIED / REFUTED re-checked as below. Every public function returns a plain dict
+{"claim", "verdict", "reason", "code", "certificate"}; VERIFIED and REFUTED are
 returned only after physverify/irk_recheck.py:recheck re-derives them from the certificate alone (otherwise the
 verdict is UNKNOWN('certificate failed re-check: ...'), as in rk_box.py).
 

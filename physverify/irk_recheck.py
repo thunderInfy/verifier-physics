@@ -11,7 +11,10 @@ the certificate (UNKNOWN only if the re-check cannot decide it either), the axis
 cancelled-factor entry must match gcd(P, Q), and the named condition, verdict and code are re-derived from the rule
 (the first failing graded condition in the order pole > axis > r_inf), not read from the certificate.
 Shared with irk.py: the field arithmetic and its sign (irk.Field, make_field re-run from the certificate's m and
-interval), polynomial division, gcd and the Sturm sequence. A wrong pass here gives a wrong verdict.
+interval), polynomial arithmetic (p_mul, p_sub, p_scale, p_trim, p_deriv, p_exact_div, p_gcd), the Sturm sequence
+with its counts and sign evaluation (sturm, p_count, p_sign_at), and irk.nonneg_halfline, called directly when the
+axis status is UNKNOWN. The axis condition is decided here by the same square-free + Sturm + samples procedure as in
+irk.py, so a fault in that shared code passes its own verdict. A wrong pass here gives a wrong verdict.
 """
 
 from __future__ import annotations
