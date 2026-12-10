@@ -1,0 +1,201 @@
+{
+ "label": "post hoc, not a prediction",
+ "n": 13,
+ "key_id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:127",
+ "reading": "PRIMARY",
+ "wall_s": 15.724,
+ "harness_error": null,
+ "reader": {
+  "verdict": "UNKNOWN",
+  "reason": "arithmetic macro: @muladd (file level)",
+  "reason_code": "arithmetic macro",
+  "tags": []
+ },
+ "result": {
+  "verdict": "UNKNOWN",
+  "reason": "arithmetic macro: @muladd (file level)",
+  "tags": [],
+  "certificate": {
+   "schema": "ec_s4_reader_certificate/1",
+   "key": {
+    "id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:127",
+    "file": "src/equations/inviscid_burgers_1d.jl",
+    "line": 127,
+    "name": "flux_ec",
+    "system": "burgers",
+    "method": {
+     "name": "flux_ec",
+     "loc": "src/equations/inviscid_burgers_1d.jl:127",
+     "params": [
+      [
+       "u_ll",
+       null
+      ],
+      [
+       "u_rr",
+       null
+      ],
+      [
+       "normal_direction",
+       "AbstractVector"
+      ],
+      [
+       "equations",
+       "InviscidBurgersEquation1D"
+      ]
+     ]
+    }
+   },
+   "reading": "PRIMARY",
+   "r0_order": [
+    "R0.1: arithmetic macro (scope)",
+    "R0.2: unparsed (parse)",
+    "R0.3: arithmetic macro (expression)",
+    "R0.4: loop",
+    "R0.5: mutation",
+    "R0.6: operator overload",
+    "R0.7: external call",
+    "R0.8: non-smooth or exp",
+    "R0.9: unregistered helper",
+    "R0.10: data-dependent branch",
+    "R0.11: literal",
+    "R0.12: unparsed (surface)",
+    "R0.13: ln of non-monomial",
+    "R0.14: sqrt of non-monomial",
+    "R0.15: helper argument sign",
+    "R0.16: denominator sign",
+    "R0.17: type-specialised dispatch",
+    "R0.18: float constant"
+   ],
+   "atoms": {
+    "state": "rho_S, w<i>_S, p_S (Euler); h_S, w<i>_S (shallow water); u_S (Burgers, advection); S in L, R",
+    "parameters": "G = gamma - 1 > 0 (gamma = G + 1, READER_RULES P1), g > 0, a",
+    "normal": "n1..nd symbolic, not unit (M2)",
+    "logs": "lam(x) = ln x for positive atoms; lam(gamma); lam[c] = ln c, one atom per rational c != 1",
+    "roots": "positive atoms carry half-integer exponents (x^(1/2)^2 = x); c[q]^(1/2) = sqrt(q)"
+   },
+   "continuity_sentence": "(ii) holds as a formal identity on the open dense set where helper denominators are nonzero; both sides are continuous on the domain under N4, so it holds on the whole domain.",
+   "direction": "normal",
+   "static": {
+    "macros": [
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/equations/inviscid_burgers_1d.jl:5",
+      "function": "flux_ec src/equations/inviscid_burgers_1d.jl:127"
+     },
+     {
+      "name": "inline",
+      "scope": "function",
+      "loc": "src/equations/inviscid_burgers_1d.jl:127",
+      "function": "flux_ec src/equations/inviscid_burgers_1d.jl:127"
+     },
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/equations/inviscid_burgers_1d.jl:5",
+      "function": "flux_ec src/equations/inviscid_burgers_1d.jl:117"
+     },
+     {
+      "name": "inline",
+      "scope": "function",
+      "loc": "src/equations/inviscid_burgers_1d.jl:117",
+      "function": "flux_ec src/equations/inviscid_burgers_1d.jl:117"
+     }
+    ],
+    "annotations_counted": {
+     "inline": 2
+    },
+    "helpers": [],
+    "reachable": [
+     {
+      "name": "flux_ec",
+      "loc": "src/equations/inviscid_burgers_1d.jl:127"
+     },
+     {
+      "name": "flux_ec",
+      "loc": "src/equations/inviscid_burgers_1d.jl:117"
+     }
+    ],
+    "constructors": {},
+    "file_tags": [],
+    "files_read": [
+     "src/equations/inviscid_burgers_1d.jl"
+    ],
+    "operator_overloads": [],
+    "package_math": [],
+    "package_math_refused": [],
+    "preferences": [],
+    "preference_dead": [],
+    "overloads_unused": []
+   },
+   "preference_settings": [],
+   "reasons_all": [
+    {
+     "rank": "R0.1",
+     "code": "arithmetic macro",
+     "detail": "@muladd (file level)",
+     "loc": "src/equations/inviscid_burgers_1d.jl:5"
+    },
+    {
+     "rank": "R0.1",
+     "code": "arithmetic macro",
+     "detail": "@muladd (file level)",
+     "loc": "src/equations/inviscid_burgers_1d.jl:5"
+    }
+   ],
+   "literals": [],
+   "literal_counts": {
+    "read": 0,
+    "inexact_binary": 0,
+    "float32": 0
+   },
+   "inlined": [],
+   "tags": [],
+   "reader_verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro"
+  },
+  "sha256": "2b90156aca098a255bb4d8b03f92ee86d5462d984d71648846dcffcd2645b336",
+  "timing": {
+   "identity_s": 0.007
+  },
+  "recheck": null,
+  "harness": {
+   "files_given": 316,
+   "load_s": 0.046
+  }
+ },
+ "counted": {
+  "verdict": "UNKNOWN",
+  "reason": "arithmetic macro: @muladd (file level)",
+  "reason_code": "arithmetic macro",
+  "tags": [
+   "overload:package-math"
+  ],
+  "scope_line": "covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+  "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read"
+ },
+ "tripwire_a3": {
+  "fired": false,
+  "remaining": [],
+  "scope_line": "covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+  "preference_settings": [
+   {
+    "setting": "log",
+    "value": "log_Trixi_NaN",
+    "constant": "_PREFERENCE_LOG",
+    "where": "src/Trixi.jl:20"
+   },
+   {
+    "setting": "sqrt",
+    "value": "sqrt_Trixi_NaN",
+    "constant": "_PREFERENCE_SQRT",
+    "where": "src/Trixi.jl:19"
+   }
+  ],
+  "tags": [
+   "overload:package-math"
+  ]
+ }
+}

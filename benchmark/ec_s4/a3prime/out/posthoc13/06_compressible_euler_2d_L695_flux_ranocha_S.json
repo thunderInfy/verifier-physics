@@ -1,0 +1,2227 @@
+{
+ "label": "post hoc, not a prediction",
+ "n": 6,
+ "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:695",
+ "reading": "S",
+ "wall_s": 26.16,
+ "harness_error": null,
+ "reader": {
+  "verdict": "VERIFIED",
+  "reason": null,
+  "reason_code": null,
+  "tags": [
+   "helper:math",
+   "macro:muladd",
+   "overload:package-math"
+  ]
+ },
+ "result": {
+  "verdict": "VERIFIED",
+  "reason": null,
+  "tags": [
+   "helper:math",
+   "macro:muladd",
+   "overload:package-math"
+  ],
+  "certificate": {
+   "schema": "ec_s4_reader_certificate/1",
+   "key": {
+    "id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:695",
+    "file": "src/equations/compressible_euler_2d.jl",
+    "line": 695,
+    "name": "flux_ranocha",
+    "system": "euler2d",
+    "method": {
+     "name": "flux_ranocha",
+     "loc": "src/equations/compressible_euler_2d.jl:695",
+     "params": [
+      [
+       "u_ll",
+       null
+      ],
+      [
+       "u_rr",
+       null
+      ],
+      [
+       "orientation",
+       "Integer"
+      ],
+      [
+       "equations",
+       "CompressibleEulerEquations2D"
+      ]
+     ]
+    }
+   },
+   "reading": "S",
+   "r0_order": [
+    "R0.1: arithmetic macro (scope)",
+    "R0.2: unparsed (parse)",
+    "R0.3: arithmetic macro (expression)",
+    "R0.4: loop",
+    "R0.5: mutation",
+    "R0.6: operator overload",
+    "R0.7: external call",
+    "R0.8: non-smooth or exp",
+    "R0.9: unregistered helper",
+    "R0.10: data-dependent branch",
+    "R0.11: literal",
+    "R0.12: unparsed (surface)",
+    "R0.13: ln of non-monomial",
+    "R0.14: sqrt of non-monomial",
+    "R0.15: helper argument sign",
+    "R0.16: denominator sign",
+    "R0.17: type-specialised dispatch",
+    "R0.18: float constant"
+   ],
+   "atoms": {
+    "state": "rho_S, w<i>_S, p_S (Euler); h_S, w<i>_S (shallow water); u_S (Burgers, advection); S in L, R",
+    "parameters": "G = gamma - 1 > 0 (gamma = G + 1, READER_RULES P1), g > 0, a",
+    "normal": "n1..nd symbolic, not unit (M2)",
+    "logs": "lam(x) = ln x for positive atoms; lam(gamma); lam[c] = ln c, one atom per rational c != 1",
+    "roots": "positive atoms carry half-integer exponents (x^(1/2)^2 = x); c[q]^(1/2) = sqrt(q)"
+   },
+   "continuity_sentence": "(ii) holds as a formal identity on the open dense set where helper denominators are nonzero; both sides are continuous on the domain under N4, so it holds on the whole domain.",
+   "direction": "orientation",
+   "static": {
+    "macros": [
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/equations/compressible_euler_2d.jl:5",
+      "function": "flux_ranocha src/equations/compressible_euler_2d.jl:695"
+     },
+     {
+      "name": "inline",
+      "scope": "function",
+      "loc": "src/equations/compressible_euler_2d.jl:695",
+      "function": "flux_ranocha src/equations/compressible_euler_2d.jl:695"
+     },
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/auxiliary/math.jl:5",
+      "function": "ln_mean src/auxiliary/math.jl:196"
+     },
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/auxiliary/math.jl:5",
+      "function": "ln_mean src/auxiliary/math.jl:198"
+     },
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/auxiliary/math.jl:5",
+      "function": "ln_mean src/auxiliary/math.jl:213"
+     },
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/auxiliary/math.jl:5",
+      "function": "inv_ln_mean src/auxiliary/math.jl:236"
+     },
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/auxiliary/math.jl:5",
+      "function": "inv_ln_mean src/auxiliary/math.jl:238"
+     },
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/auxiliary/math.jl:5",
+      "function": "inv_ln_mean src/auxiliary/math.jl:253"
+     },
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/equations/compressible_euler_2d.jl:5",
+      "function": "CompressibleEulerEquations2D src/equations/compressible_euler_2d.jl:45"
+     },
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/equations/compressible_euler_2d.jl:5",
+      "function": "cons2prim src/equations/compressible_euler_2d.jl:2035"
+     },
+     {
+      "name": "inline",
+      "scope": "function",
+      "loc": "src/equations/compressible_euler_2d.jl:2035",
+      "function": "cons2prim src/equations/compressible_euler_2d.jl:2035"
+     }
+    ],
+    "annotations_counted": {
+     "inline": 2
+    },
+    "helpers": [
+     {
+      "name": "inv_ln_mean",
+      "rule": "N4 [helper:math], body read (A3' M4/M5)",
+      "source": [
+       {
+        "loc": "src/auxiliary/math.jl:236",
+        "branch": [],
+        "literals": [],
+        "macros": [
+         [
+          "muladd",
+          "file",
+          5
+         ],
+         [
+          "inline",
+          "function",
+          236
+         ]
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:238",
+        "branch": [
+         "f2 < epsilon_f2"
+        ],
+        "literals": [
+         "1.0e-4",
+         "2",
+         "2",
+         "2",
+         "2",
+         "3",
+         "2",
+         "5",
+         "2",
+         "7"
+        ],
+        "macros": [
+         [
+          "muladd",
+          "file",
+          5
+         ],
+         [
+          "inline",
+          "function",
+          238
+         ]
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:253",
+        "branch": [],
+        "literals": [
+         "1.0e-4",
+         "2",
+         "2",
+         "2",
+         "2",
+         "3",
+         "2",
+         "5",
+         "2",
+         "7"
+        ],
+        "macros": [
+         [
+          "muladd",
+          "file",
+          5
+         ],
+         [
+          "inline",
+          "function",
+          253
+         ]
+        ]
+       }
+      ],
+      "a3": {
+       "name": "inv_ln_mean",
+       "ok": true,
+       "code": null,
+       "detail": "",
+       "methods": [
+        {
+         "loc": "src/auxiliary/math.jl:236",
+         "signature": "inv_ln_mean(Real, Real)",
+         "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself"
+        },
+        {
+         "loc": "src/auxiliary/math.jl:238",
+         "signature": "inv_ln_mean(RealT, RealT)",
+         "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+        }
+       ],
+       "excluded": [
+        {
+         "loc": "src/auxiliary/math.jl:253",
+         "signature": "inv_ln_mean(AbstractSIMD, AbstractSIMD)",
+         "why": "takes no number (argument type AbstractSIMD, AbstractSIMD; R2's classification)"
+        }
+       ],
+       "failed": []
+      }
+     },
+     {
+      "name": "ln_mean",
+      "rule": "N4 [helper:math], body read (A3' M4/M5)",
+      "source": [
+       {
+        "loc": "src/auxiliary/math.jl:196",
+        "branch": [],
+        "literals": [],
+        "macros": [
+         [
+          "muladd",
+          "file",
+          5
+         ],
+         [
+          "inline",
+          "function",
+          196
+         ]
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:198",
+        "branch": [
+         "f2 < epsilon_f2"
+        ],
+        "literals": [
+         "1.0e-4",
+         "2",
+         "2",
+         "2",
+         "2",
+         "3",
+         "2",
+         "5",
+         "2",
+         "7"
+        ],
+        "macros": [
+         [
+          "muladd",
+          "file",
+          5
+         ],
+         [
+          "inline",
+          "function",
+          198
+         ]
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:213",
+        "branch": [],
+        "literals": [
+         "1.0e-4",
+         "2",
+         "2",
+         "2",
+         "2",
+         "3",
+         "2",
+         "5",
+         "2",
+         "7"
+        ],
+        "macros": [
+         [
+          "muladd",
+          "file",
+          5
+         ],
+         [
+          "inline",
+          "function",
+          213
+         ]
+        ]
+       }
+      ],
+      "a3": {
+       "name": "ln_mean",
+       "ok": true,
+       "code": null,
+       "detail": "",
+       "methods": [
+        {
+         "loc": "src/auxiliary/math.jl:196",
+         "signature": "ln_mean(Real, Real)",
+         "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself"
+        },
+        {
+         "loc": "src/auxiliary/math.jl:198",
+         "signature": "ln_mean(RealT, RealT)",
+         "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+        }
+       ],
+       "excluded": [
+        {
+         "loc": "src/auxiliary/math.jl:213",
+         "signature": "ln_mean(AbstractSIMD, AbstractSIMD)",
+         "why": "takes no number (argument type AbstractSIMD, AbstractSIMD; R2's classification)"
+        }
+       ],
+       "failed": []
+      }
+     }
+    ],
+    "reachable": [
+     {
+      "name": "flux_ranocha",
+      "loc": "src/equations/compressible_euler_2d.jl:695"
+     },
+     {
+      "name": "cons2prim",
+      "loc": "src/equations/compressible_euler_2d.jl:2035"
+     }
+    ],
+    "constructors": {
+     "CompressibleEulerEquations2D": "src/equations/compressible_euler_2d.jl:45"
+    },
+    "file_tags": [
+     "macro:muladd"
+    ],
+    "files_read": [
+     "src/equations/compressible_euler_2d.jl",
+     "src/auxiliary/math.jl"
+    ],
+    "operator_overloads": [
+     {
+      "name": "sqrt",
+      "loc": "src/auxiliary/math.jl:89",
+      "form": "unqualified"
+     },
+     {
+      "name": "sqrt",
+      "loc": "src/auxiliary/math.jl:95",
+      "form": "unqualified"
+     },
+     {
+      "name": "sqrt",
+      "loc": "src/auxiliary/math.jl:96",
+      "form": "unqualified"
+     },
+     {
+      "name": "sqrt",
+      "loc": "src/auxiliary/math.jl:97",
+      "form": "unqualified"
+     },
+     {
+      "name": "log",
+      "loc": "src/auxiliary/math.jl:137",
+      "form": "unqualified"
+     },
+     {
+      "name": "log",
+      "loc": "src/auxiliary/math.jl:138",
+      "form": "unqualified"
+     },
+     {
+      "name": "log",
+      "loc": "src/auxiliary/math.jl:139",
+      "form": "unqualified"
+     },
+     {
+      "name": "log",
+      "loc": "src/auxiliary/math.jl:140",
+      "form": "unqualified"
+     },
+     {
+      "name": "log",
+      "loc": "src/auxiliary/math.jl:145",
+      "form": "unqualified"
+     },
+     {
+      "name": "max",
+      "loc": "src/auxiliary/math.jl:359",
+      "form": "unqualified"
+     },
+     {
+      "name": "min",
+      "loc": "src/auxiliary/math.jl:378",
+      "form": "unqualified"
+     }
+    ],
+    "package_math": [
+     {
+      "name": "sqrt",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:89",
+        "signature": "sqrt(Real)",
+        "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+       },
+       {
+        "loc": "src/auxiliary/math.jl:95",
+        "signature": "sqrt(Float64)",
+        "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+       },
+       {
+        "loc": "src/auxiliary/math.jl:96",
+        "signature": "sqrt(Float32)",
+        "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+       },
+       {
+        "loc": "src/auxiliary/math.jl:97",
+        "signature": "sqrt(Float16)",
+        "how": "M2 LLVM intrinsic llvm.sqrt.f16 = sqrt (A3' trusted base)"
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     },
+     {
+      "name": "log",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:137",
+        "signature": "log(Real)",
+        "how": "M3 `x < zero(x)` is false on x > 0 (log's domain), so the value is the other side: M1 forwards to Base.log(x)"
+       },
+       {
+        "loc": "src/auxiliary/math.jl:138",
+        "signature": "log(Float64)",
+        "how": "M2 LLVM intrinsic llvm.log.f64 = log (A3' trusted base)"
+       },
+       {
+        "loc": "src/auxiliary/math.jl:139",
+        "signature": "log(Float32)",
+        "how": "M2 LLVM intrinsic llvm.log.f32 = log (A3' trusted base)"
+       },
+       {
+        "loc": "src/auxiliary/math.jl:140",
+        "signature": "log(Float16)",
+        "how": "M2 LLVM intrinsic llvm.log.f16 = log (A3' trusted base)"
+       }
+      ],
+      "excluded": [
+       {
+        "loc": "src/auxiliary/math.jl:145",
+        "signature": "log(AbstractSIMD)",
+        "why": "takes no number (argument type AbstractSIMD; R2's classification)"
+       }
+      ],
+      "failed": []
+     },
+     {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:196",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself"
+       },
+       {
+        "loc": "src/auxiliary/math.jl:198",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+       }
+      ],
+      "excluded": [
+       {
+        "loc": "src/auxiliary/math.jl:213",
+        "signature": "ln_mean(AbstractSIMD, AbstractSIMD)",
+        "why": "takes no number (argument type AbstractSIMD, AbstractSIMD; R2's classification)"
+       }
+      ],
+      "failed": []
+     },
+     {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:236",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself"
+       },
+       {
+        "loc": "src/auxiliary/math.jl:238",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+       }
+      ],
+      "excluded": [
+       {
+        "loc": "src/auxiliary/math.jl:253",
+        "signature": "inv_ln_mean(AbstractSIMD, AbstractSIMD)",
+        "why": "takes no number (argument type AbstractSIMD, AbstractSIMD; R2's classification)"
+       }
+      ],
+      "failed": []
+     }
+    ],
+    "package_math_refused": [],
+    "preferences": [
+     {
+      "static_if": "src/auxiliary/math.jl:64",
+      "conds": [
+       "_PREFERENCE_SQRT == \"sqrt_Trixi_NaN\""
+      ],
+      "selected": 0,
+      "settings": [
+       {
+        "constant": "_PREFERENCE_SQRT",
+        "setting": "sqrt",
+        "value": "sqrt_Trixi_NaN",
+        "where": "src/Trixi.jl:19"
+       }
+      ],
+      "why": null
+     },
+     {
+      "static_if": "src/auxiliary/math.jl:115",
+      "conds": [
+       "_PREFERENCE_LOG == \"log_Trixi_NaN\""
+      ],
+      "selected": 0,
+      "settings": [
+       {
+        "constant": "_PREFERENCE_LOG",
+        "setting": "log",
+        "value": "log_Trixi_NaN",
+        "where": "src/Trixi.jl:20"
+       }
+      ],
+      "why": null
+     }
+    ],
+    "preference_dead": [],
+    "overloads_unused": [
+     {
+      "name": "max",
+      "loc": "src/auxiliary/math.jl:359",
+      "judgment": "max (max(unannotated...) at src/auxiliary/math.jl:359 not reduced: varargs, defaults or keywords)"
+     },
+     {
+      "name": "min",
+      "loc": "src/auxiliary/math.jl:378",
+      "judgment": "min (min(unannotated...) at src/auxiliary/math.jl:378 not reduced: varargs, defaults or keywords)"
+     }
+    ]
+   },
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "reasons_all": [],
+   "literals": [
+    {
+     "text": "1",
+     "value": "1",
+     "kind": "int",
+     "inexact_binary": false,
+     "loc": "src/equations/compressible_euler_2d.jl:2040"
+    },
+    {
+     "text": "0.5f0",
+     "value": "1/2",
+     "kind": "float32",
+     "inexact_binary": false,
+     "loc": "src/equations/compressible_euler_2d.jl:2040"
+    },
+    {
+     "text": "0.5f0",
+     "value": "1/2",
+     "kind": "float32",
+     "inexact_binary": false,
+     "loc": "src/equations/compressible_euler_2d.jl:708"
+    },
+    {
+     "text": "0.5f0",
+     "value": "1/2",
+     "kind": "float32",
+     "inexact_binary": false,
+     "loc": "src/equations/compressible_euler_2d.jl:709"
+    },
+    {
+     "text": "0.5f0",
+     "value": "1/2",
+     "kind": "float32",
+     "inexact_binary": false,
+     "loc": "src/equations/compressible_euler_2d.jl:710"
+    },
+    {
+     "text": "0.5f0",
+     "value": "1/2",
+     "kind": "float32",
+     "inexact_binary": false,
+     "loc": "src/equations/compressible_euler_2d.jl:711"
+    },
+    {
+     "text": "1",
+     "value": "1",
+     "kind": "int",
+     "inexact_binary": false,
+     "loc": "src/equations/compressible_euler_2d.jl:46"
+    },
+    {
+     "text": "0.5f0",
+     "value": "1/2",
+     "kind": "float32",
+     "inexact_binary": false,
+     "loc": "src/equations/compressible_euler_2d.jl:720"
+    },
+    {
+     "text": "0.5f0",
+     "value": "1/2",
+     "kind": "float32",
+     "inexact_binary": false,
+     "loc": "src/equations/compressible_euler_2d.jl:727"
+    }
+   ],
+   "literal_counts": {
+    "read": 9,
+    "inexact_binary": 0,
+    "float32": 7
+   },
+   "inlined": [
+    {
+     "name": "flux_ranocha",
+     "loc": "src/equations/compressible_euler_2d.jl:695"
+    },
+    {
+     "name": "cons2prim",
+     "loc": "src/equations/compressible_euler_2d.jl:2035"
+    },
+    {
+     "name": "CompressibleEulerEquations2D",
+     "loc": "src/equations/compressible_euler_2d.jl:45"
+    }
+   ],
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "trace": [
+    [
+     "const",
+     "1"
+    ],
+    [
+     "const",
+     "0"
+    ],
+    [
+     "atom",
+     "rho_L"
+    ],
+    [
+     "atom",
+     "w1_L"
+    ],
+    [
+     "atom",
+     "w2_L"
+    ],
+    [
+     "atom",
+     "p_L"
+    ],
+    [
+     "atom",
+     "rho_R"
+    ],
+    [
+     "atom",
+     "w1_R"
+    ],
+    [
+     "atom",
+     "w2_R"
+    ],
+    [
+     "atom",
+     "p_R"
+    ],
+    [
+     "mul",
+     2,
+     3
+    ],
+    [
+     "mul",
+     2,
+     4
+    ],
+    [
+     "mul",
+     3,
+     3
+    ],
+    [
+     "add",
+     1,
+     12
+    ],
+    [
+     "mul",
+     4,
+     4
+    ],
+    [
+     "add",
+     13,
+     14
+    ],
+    [
+     "atom",
+     "G"
+    ],
+    [
+     "div",
+     5,
+     16
+    ],
+    [
+     "const",
+     "1/2"
+    ],
+    [
+     "mul",
+     2,
+     15
+    ],
+    [
+     "mul",
+     18,
+     19
+    ],
+    [
+     "add",
+     17,
+     20
+    ],
+    [
+     "mul",
+     6,
+     7
+    ],
+    [
+     "mul",
+     6,
+     8
+    ],
+    [
+     "mul",
+     7,
+     7
+    ],
+    [
+     "add",
+     1,
+     24
+    ],
+    [
+     "mul",
+     8,
+     8
+    ],
+    [
+     "add",
+     25,
+     26
+    ],
+    [
+     "div",
+     9,
+     16
+    ],
+    [
+     "mul",
+     6,
+     27
+    ],
+    [
+     "mul",
+     18,
+     29
+    ],
+    [
+     "add",
+     28,
+     30
+    ],
+    [
+     "div",
+     10,
+     2
+    ],
+    [
+     "div",
+     11,
+     2
+    ],
+    [
+     "add",
+     16,
+     0
+    ],
+    [
+     "sub",
+     34,
+     0
+    ],
+    [
+     "mul",
+     10,
+     32
+    ],
+    [
+     "mul",
+     11,
+     33
+    ],
+    [
+     "add",
+     36,
+     37
+    ],
+    [
+     "mul",
+     18,
+     38
+    ],
+    [
+     "sub",
+     21,
+     39
+    ],
+    [
+     "mul",
+     35,
+     40
+    ],
+    [
+     "ln_mean",
+     2,
+     2
+    ],
+    [
+     "mul",
+     41,
+     41
+    ],
+    [
+     "mul",
+     2,
+     41
+    ],
+    [
+     "inv_ln_mean",
+     44,
+     44
+    ],
+    [
+     "mul",
+     43,
+     45
+    ],
+    [
+     "add",
+     32,
+     32
+    ],
+    [
+     "mul",
+     18,
+     47
+    ],
+    [
+     "add",
+     33,
+     33
+    ],
+    [
+     "mul",
+     18,
+     49
+    ],
+    [
+     "add",
+     41,
+     41
+    ],
+    [
+     "mul",
+     18,
+     51
+    ],
+    [
+     "mul",
+     32,
+     32
+    ],
+    [
+     "mul",
+     33,
+     33
+    ],
+    [
+     "add",
+     53,
+     54
+    ],
+    [
+     "mul",
+     18,
+     55
+    ],
+    [
+     "mul",
+     42,
+     48
+    ],
+    [
+     "mul",
+     57,
+     48
+    ],
+    [
+     "add",
+     58,
+     52
+    ],
+    [
+     "mul",
+     57,
+     50
+    ],
+    [
+     "div",
+     0,
+     35
+    ],
+    [
+     "mul",
+     46,
+     61
+    ],
+    [
+     "add",
+     56,
+     62
+    ],
+    [
+     "mul",
+     57,
+     63
+    ],
+    [
+     "mul",
+     41,
+     32
+    ],
+    [
+     "add",
+     65,
+     65
+    ],
+    [
+     "mul",
+     18,
+     66
+    ],
+    [
+     "add",
+     64,
+     67
+    ],
+    [
+     "mul",
+     3,
+     0
+    ],
+    [
+     "mul",
+     4,
+     1
+    ],
+    [
+     "add",
+     69,
+     70
+    ],
+    [
+     "add",
+     12,
+     14
+    ],
+    [
+     "mul",
+     2,
+     72
+    ],
+    [
+     "mul",
+     18,
+     73
+    ],
+    [
+     "add",
+     17,
+     74
+    ],
+    [
+     "mul",
+     2,
+     71
+    ],
+    [
+     "mul",
+     10,
+     71
+    ],
+    [
+     "mul",
+     5,
+     0
+    ],
+    [
+     "add",
+     77,
+     78
+    ],
+    [
+     "mul",
+     11,
+     71
+    ],
+    [
+     "mul",
+     5,
+     1
+    ],
+    [
+     "add",
+     80,
+     81
+    ],
+    [
+     "add",
+     75,
+     5
+    ],
+    [
+     "mul",
+     83,
+     71
+    ],
+    [
+     "sub",
+     57,
+     76
+    ],
+    [
+     "sub",
+     59,
+     79
+    ],
+    [
+     "sub",
+     60,
+     82
+    ],
+    [
+     "sub",
+     68,
+     84
+    ],
+    [
+     "div",
+     22,
+     6
+    ],
+    [
+     "div",
+     23,
+     6
+    ],
+    [
+     "mul",
+     22,
+     89
+    ],
+    [
+     "mul",
+     23,
+     90
+    ],
+    [
+     "add",
+     91,
+     92
+    ],
+    [
+     "mul",
+     18,
+     93
+    ],
+    [
+     "sub",
+     31,
+     94
+    ],
+    [
+     "mul",
+     35,
+     95
+    ],
+    [
+     "ln_mean",
+     2,
+     6
+    ],
+    [
+     "mul",
+     41,
+     96
+    ],
+    [
+     "mul",
+     2,
+     96
+    ],
+    [
+     "mul",
+     6,
+     41
+    ],
+    [
+     "inv_ln_mean",
+     99,
+     100
+    ],
+    [
+     "mul",
+     98,
+     101
+    ],
+    [
+     "add",
+     32,
+     89
+    ],
+    [
+     "mul",
+     18,
+     103
+    ],
+    [
+     "add",
+     33,
+     90
+    ],
+    [
+     "mul",
+     18,
+     105
+    ],
+    [
+     "add",
+     41,
+     96
+    ],
+    [
+     "mul",
+     18,
+     107
+    ],
+    [
+     "mul",
+     32,
+     89
+    ],
+    [
+     "mul",
+     33,
+     90
+    ],
+    [
+     "add",
+     109,
+     110
+    ],
+    [
+     "mul",
+     18,
+     111
+    ],
+    [
+     "mul",
+     97,
+     104
+    ],
+    [
+     "mul",
+     113,
+     104
+    ],
+    [
+     "add",
+     114,
+     108
+    ],
+    [
+     "mul",
+     113,
+     106
+    ],
+    [
+     "mul",
+     102,
+     61
+    ],
+    [
+     "add",
+     112,
+     117
+    ],
+    [
+     "mul",
+     113,
+     118
+    ],
+    [
+     "mul",
+     41,
+     89
+    ],
+    [
+     "mul",
+     96,
+     32
+    ],
+    [
+     "add",
+     120,
+     121
+    ],
+    [
+     "mul",
+     18,
+     122
+    ],
+    [
+     "add",
+     119,
+     123
+    ],
+    [
+     "ln",
+     5
+    ],
+    [
+     "ln",
+     2
+    ],
+    [
+     "mul",
+     34,
+     126
+    ],
+    [
+     "sub",
+     125,
+     127
+    ],
+    [
+     "sub",
+     34,
+     128
+    ],
+    [
+     "div",
+     129,
+     16
+    ],
+    [
+     "const",
+     "2"
+    ],
+    [
+     "mul",
+     131,
+     5
+    ],
+    [
+     "div",
+     73,
+     132
+    ],
+    [
+     "sub",
+     130,
+     133
+    ],
+    [
+     "div",
+     10,
+     5
+    ],
+    [
+     "div",
+     11,
+     5
+    ],
+    [
+     "div",
+     2,
+     5
+    ],
+    [
+     "neg",
+     137
+    ],
+    [
+     "ln",
+     9
+    ],
+    [
+     "ln",
+     6
+    ],
+    [
+     "mul",
+     34,
+     140
+    ],
+    [
+     "sub",
+     139,
+     141
+    ],
+    [
+     "add",
+     24,
+     26
+    ],
+    [
+     "sub",
+     34,
+     142
+    ],
+    [
+     "div",
+     144,
+     16
+    ],
+    [
+     "mul",
+     6,
+     143
+    ],
+    [
+     "mul",
+     131,
+     9
+    ],
+    [
+     "div",
+     146,
+     147
+    ],
+    [
+     "sub",
+     145,
+     148
+    ],
+    [
+     "div",
+     22,
+     9
+    ],
+    [
+     "div",
+     23,
+     9
+    ],
+    [
+     "div",
+     6,
+     9
+    ],
+    [
+     "neg",
+     152
+    ],
+    [
+     "sub",
+     149,
+     134
+    ],
+    [
+     "mul",
+     154,
+     113
+    ],
+    [
+     "sub",
+     150,
+     135
+    ],
+    [
+     "mul",
+     156,
+     115
+    ],
+    [
+     "add",
+     155,
+     157
+    ],
+    [
+     "sub",
+     151,
+     136
+    ],
+    [
+     "mul",
+     159,
+     116
+    ],
+    [
+     "add",
+     158,
+     160
+    ],
+    [
+     "sub",
+     153,
+     138
+    ],
+    [
+     "mul",
+     162,
+     124
+    ],
+    [
+     "add",
+     161,
+     163
+    ],
+    [
+     "mul",
+     7,
+     0
+    ],
+    [
+     "mul",
+     8,
+     1
+    ],
+    [
+     "add",
+     165,
+     166
+    ],
+    [
+     "mul",
+     6,
+     167
+    ],
+    [
+     "sub",
+     168,
+     76
+    ],
+    [
+     "sub",
+     164,
+     169
+    ],
+    [
+     "ln_mean",
+     6,
+     2
+    ],
+    [
+     "mul",
+     96,
+     41
+    ],
+    [
+     "inv_ln_mean",
+     100,
+     99
+    ],
+    [
+     "mul",
+     172,
+     173
+    ],
+    [
+     "add",
+     89,
+     32
+    ],
+    [
+     "mul",
+     18,
+     175
+    ],
+    [
+     "add",
+     90,
+     33
+    ],
+    [
+     "mul",
+     18,
+     177
+    ],
+    [
+     "add",
+     96,
+     41
+    ],
+    [
+     "mul",
+     18,
+     179
+    ],
+    [
+     "mul",
+     89,
+     32
+    ],
+    [
+     "mul",
+     90,
+     33
+    ],
+    [
+     "add",
+     181,
+     182
+    ],
+    [
+     "mul",
+     18,
+     183
+    ],
+    [
+     "mul",
+     171,
+     176
+    ],
+    [
+     "mul",
+     185,
+     176
+    ],
+    [
+     "add",
+     186,
+     180
+    ],
+    [
+     "mul",
+     185,
+     178
+    ],
+    [
+     "mul",
+     174,
+     61
+    ],
+    [
+     "add",
+     184,
+     189
+    ],
+    [
+     "mul",
+     185,
+     190
+    ],
+    [
+     "add",
+     121,
+     120
+    ],
+    [
+     "mul",
+     18,
+     192
+    ],
+    [
+     "add",
+     191,
+     193
+    ],
+    [
+     "sub",
+     113,
+     185
+    ],
+    [
+     "sub",
+     115,
+     187
+    ],
+    [
+     "sub",
+     116,
+     188
+    ],
+    [
+     "sub",
+     124,
+     194
+    ],
+    [
+     "mul",
+     42,
+     50
+    ],
+    [
+     "mul",
+     199,
+     48
+    ],
+    [
+     "mul",
+     199,
+     50
+    ],
+    [
+     "add",
+     201,
+     52
+    ],
+    [
+     "mul",
+     199,
+     63
+    ],
+    [
+     "mul",
+     41,
+     33
+    ],
+    [
+     "add",
+     204,
+     204
+    ],
+    [
+     "mul",
+     18,
+     205
+    ],
+    [
+     "add",
+     203,
+     206
+    ],
+    [
+     "mul",
+     3,
+     1
+    ],
+    [
+     "mul",
+     4,
+     0
+    ],
+    [
+     "add",
+     208,
+     209
+    ],
+    [
+     "mul",
+     2,
+     210
+    ],
+    [
+     "mul",
+     10,
+     210
+    ],
+    [
+     "add",
+     212,
+     81
+    ],
+    [
+     "mul",
+     11,
+     210
+    ],
+    [
+     "add",
+     214,
+     78
+    ],
+    [
+     "mul",
+     83,
+     210
+    ],
+    [
+     "sub",
+     199,
+     211
+    ],
+    [
+     "sub",
+     200,
+     213
+    ],
+    [
+     "sub",
+     202,
+     215
+    ],
+    [
+     "sub",
+     207,
+     216
+    ],
+    [
+     "mul",
+     97,
+     106
+    ],
+    [
+     "mul",
+     221,
+     104
+    ],
+    [
+     "mul",
+     221,
+     106
+    ],
+    [
+     "add",
+     223,
+     108
+    ],
+    [
+     "mul",
+     221,
+     118
+    ],
+    [
+     "mul",
+     41,
+     90
+    ],
+    [
+     "mul",
+     96,
+     33
+    ],
+    [
+     "add",
+     226,
+     227
+    ],
+    [
+     "mul",
+     18,
+     228
+    ],
+    [
+     "add",
+     225,
+     229
+    ],
+    [
+     "mul",
+     154,
+     221
+    ],
+    [
+     "mul",
+     156,
+     222
+    ],
+    [
+     "add",
+     231,
+     232
+    ],
+    [
+     "mul",
+     159,
+     224
+    ],
+    [
+     "add",
+     233,
+     234
+    ],
+    [
+     "mul",
+     162,
+     230
+    ],
+    [
+     "add",
+     235,
+     236
+    ],
+    [
+     "mul",
+     7,
+     1
+    ],
+    [
+     "mul",
+     8,
+     0
+    ],
+    [
+     "add",
+     238,
+     239
+    ],
+    [
+     "mul",
+     6,
+     240
+    ],
+    [
+     "sub",
+     241,
+     211
+    ],
+    [
+     "sub",
+     237,
+     242
+    ],
+    [
+     "mul",
+     171,
+     178
+    ],
+    [
+     "mul",
+     244,
+     176
+    ],
+    [
+     "mul",
+     244,
+     178
+    ],
+    [
+     "add",
+     246,
+     180
+    ],
+    [
+     "mul",
+     244,
+     190
+    ],
+    [
+     "add",
+     227,
+     226
+    ],
+    [
+     "mul",
+     18,
+     249
+    ],
+    [
+     "add",
+     248,
+     250
+    ],
+    [
+     "sub",
+     221,
+     244
+    ],
+    [
+     "sub",
+     222,
+     245
+    ],
+    [
+     "sub",
+     224,
+     247
+    ],
+    [
+     "sub",
+     230,
+     251
+    ]
+   ],
+   "readings": [
+    {
+     "check": "consistency",
+     "direction": 1,
+     "inputs": {
+      "u_ll": [
+       2,
+       10,
+       11,
+       21
+      ],
+      "u_rr": [
+       2,
+       10,
+       11,
+       21
+      ],
+      "normal": null
+     },
+     "outputs": [
+      57,
+      59,
+      60,
+      68
+     ]
+    },
+    {
+     "check": "tadmor",
+     "direction": 1,
+     "inputs": {
+      "u_ll": [
+       2,
+       10,
+       11,
+       21
+      ],
+      "u_rr": [
+       6,
+       22,
+       23,
+       31
+      ],
+      "normal": null
+     },
+     "outputs": [
+      113,
+      115,
+      116,
+      124
+     ]
+    },
+    {
+     "check": "consistency",
+     "direction": 2,
+     "inputs": {
+      "u_ll": [
+       2,
+       10,
+       11,
+       21
+      ],
+      "u_rr": [
+       2,
+       10,
+       11,
+       21
+      ],
+      "normal": null
+     },
+     "outputs": [
+      199,
+      200,
+      202,
+      207
+     ]
+    },
+    {
+     "check": "tadmor",
+     "direction": 2,
+     "inputs": {
+      "u_ll": [
+       2,
+       10,
+       11,
+       21
+      ],
+      "u_rr": [
+       6,
+       22,
+       23,
+       31
+      ],
+      "normal": null
+     },
+     "outputs": [
+      221,
+      222,
+      224,
+      230
+     ]
+    }
+   ],
+   "residuals": [
+    {
+     "check": "consistency",
+     "direction": 1,
+     "component": 1,
+     "zero": true,
+     "node": 85
+    },
+    {
+     "check": "consistency",
+     "direction": 1,
+     "component": 2,
+     "zero": true,
+     "node": 86
+    },
+    {
+     "check": "consistency",
+     "direction": 1,
+     "component": 3,
+     "zero": true,
+     "node": 87
+    },
+    {
+     "check": "consistency",
+     "direction": 1,
+     "component": 4,
+     "zero": true,
+     "node": 88
+    },
+    {
+     "check": "tadmor",
+     "direction": 1,
+     "component": null,
+     "zero": true,
+     "node": 170
+    },
+    {
+     "check": "consistency",
+     "direction": 2,
+     "component": 1,
+     "zero": true,
+     "node": 217
+    },
+    {
+     "check": "consistency",
+     "direction": 2,
+     "component": 2,
+     "zero": true,
+     "node": 218
+    },
+    {
+     "check": "consistency",
+     "direction": 2,
+     "component": 3,
+     "zero": true,
+     "node": 219
+    },
+    {
+     "check": "consistency",
+     "direction": 2,
+     "component": 4,
+     "zero": true,
+     "node": 220
+    },
+    {
+     "check": "tadmor",
+     "direction": 2,
+     "component": null,
+     "zero": true,
+     "node": 243
+    }
+   ],
+   "symmetry": [
+    {
+     "direction": 1,
+     "symmetric": true
+    },
+    {
+     "direction": 2,
+     "symmetric": true
+    }
+   ],
+   "helper_sentence": "\"VERIFIED [helper:math]\" means the formula the code encodes is EC. It does not mean the floating-point code conserves entropy exactly.",
+   "lit_sentence": null,
+   "pm_sentence": "[overload:package-math]: package methods of math names were read and each method a number can select was shown to compute the math function on the domain where the reading evaluates it (A3'); static.package_math lists each method (file:line) and the argument used.",
+   "reader_verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null
+  },
+  "sha256": "8328a9ea0f2691875e3c95c505e5bb5a7ea6cc4832a64c04e1a3e16f9fe6811b",
+  "timing": {
+   "identity_s": 8.165,
+   "recheck_s": 0.056
+  },
+  "recheck": {
+   "ok": true,
+   "why": "every residual expands to the zero numerator (re-check)"
+  },
+  "harness": {
+   "files_given": 316,
+   "load_s": 0.081
+  }
+ },
+ "counted": {
+  "verdict": "VERIFIED",
+  "reason": null,
+  "reason_code": null,
+  "tags": [
+   "helper:math",
+   "macro:muladd",
+   "overload:package-math"
+  ],
+  "scope_line": "covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+  "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read"
+ },
+ "tripwire_a3": {
+  "fired": false,
+  "remaining": [],
+  "scope_line": "covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+  "preference_settings": [
+   {
+    "setting": "log",
+    "value": "log_Trixi_NaN",
+    "constant": "_PREFERENCE_LOG",
+    "where": "src/Trixi.jl:20"
+   },
+   {
+    "setting": "sqrt",
+    "value": "sqrt_Trixi_NaN",
+    "constant": "_PREFERENCE_SQRT",
+    "where": "src/Trixi.jl:19"
+   }
+  ],
+  "tags": [
+   "overload:package-math"
+  ]
+ }
+}

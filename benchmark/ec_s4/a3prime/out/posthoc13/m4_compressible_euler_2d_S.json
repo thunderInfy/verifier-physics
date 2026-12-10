@@ -1,0 +1,28 @@
+{
+ "path": "src/equations/compressible_euler_2d.jl",
+ "system": "euler2d",
+ "reading": "S",
+ "function": "cons2entropy",
+ "reason": null,
+ "comparison": {
+  "equivalent": true,
+  "a": {
+   "G^0": "1"
+  },
+  "l": [
+   {},
+   {},
+   {},
+   {}
+  ]
+ },
+ "v_source": [
+  "RF({(): Fraction(1, 1), (('G', Fraction(-1, 1)),): Fraction(1, 1), (('G', Fraction(-1, 1)), ('lam(p_L)', Fraction(1, 1))): Fraction(-1, 1), (('lam(rho_L)', Fraction(1, 1)),): Fraction(1, 1), (('G', Fraction(-1, 1)), ('lam(rho_L)', Fraction(1, 1))): Fraction(1, 1), (('p_L', Fraction(-1, 1)), ('rho_L', Fraction(1, 1)), ('w1_L', Fraction(2, 1))): Fraction(-1, 2), (('p_L', Fraction(-1, 1)), ('rho_L', Fraction(1, 1)), ('w2_L', Fraction(2, 1))): Fraction(-1, 2)} / {})",
+  "RF({(('p_L', Fraction(-1, 1)), ('rho_L', Fraction(1, 1)), ('w1_L', Fraction(1, 1))): Fraction(1, 1)} / {})",
+  "RF({(('p_L', Fraction(-1, 1)), ('rho_L', Fraction(1, 1)), ('w2_L', Fraction(1, 1))): Fraction(1, 1)} / {})",
+  "RF({(('p_L', Fraction(-1, 1)), ('rho_L', Fraction(1, 1))): Fraction(-1, 1)} / {})"
+ ],
+ "wall_s": 60.015,
+ "harness_error": null,
+ "label": "post hoc, not a prediction"
+}

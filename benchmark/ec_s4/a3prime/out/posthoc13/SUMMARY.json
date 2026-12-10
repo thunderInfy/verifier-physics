@@ -1,0 +1,1414 @@
+{
+ "label": "post hoc, not a prediction",
+ "worktree_head": "140f83e1b1c93e119500ae8206dae1f7dc84ff06",
+ "draft_reader_tree": {
+  "files": "d78695f414de515bce4d9a677bf36bb7487f090e",
+  "git HEAD": "d78695f414de515bce4d9a677bf36bb7487f090e"
+ },
+ "frozen": false,
+ "clone": "/home/quetictech/office-persist/structure_grep_clones/trixi-framework__Trixi.jl",
+ "clone_commit": "bf8b8f74d37311527e0cd5a83a212543689bb077",
+ "clone_clean": true,
+ "python": "3.12.15",
+ "python_impl": "CPython",
+ "timeout_s": 1200,
+ "file_set": "every *.jl under the clone's src/ (reader); src/ and ext/ (A3' tripwire)",
+ "tripwire_a3": {
+  "a2_fired": true,
+  "fired": false,
+  "remaining": [],
+  "discharged": [
+   {
+    "name": "log",
+    "where": "ext/TrixiAMDGPUExt.jl:22",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float64)",
+    "a3": "A3'-4: device override (@device_override), not read"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiAMDGPUExt.jl:25",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float32)",
+    "a3": "A3'-4: device override (@device_override), not read"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiCUDACoreExt.jl:21",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float64)",
+    "a3": "A3'-4: device override (@device_override), not read"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiCUDACoreExt.jl:23",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float32)",
+    "a3": "A3'-4: device override (@device_override), not read"
+   },
+   {
+    "name": "log",
+    "where": "ext/TrixiMetalExt.jl:21",
+    "form": "qualified",
+    "why": "every argument builtin numeric or unannotated (Float32)",
+    "a3": "A3'-4: device override (@device_override), not read"
+   },
+   {
+    "name": "sqrt",
+    "where": "src/auxiliary/math.jl:89",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Real)",
+    "a3": "A3'-1: accepted",
+    "judgment": {
+     "name": "sqrt",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/auxiliary/math.jl:89",
+       "signature": "sqrt(Real)",
+       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:95",
+       "signature": "sqrt(Float64)",
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:96",
+       "signature": "sqrt(Float32)",
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:97",
+       "signature": "sqrt(Float16)",
+       "how": "M2 LLVM intrinsic llvm.sqrt.f16 = sqrt (A3' trusted base)"
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    }
+   },
+   {
+    "name": "sqrt",
+    "where": "src/auxiliary/math.jl:95",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float64)",
+    "a3": "A3'-1: accepted",
+    "judgment": {
+     "name": "sqrt",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/auxiliary/math.jl:89",
+       "signature": "sqrt(Real)",
+       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:95",
+       "signature": "sqrt(Float64)",
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:96",
+       "signature": "sqrt(Float32)",
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:97",
+       "signature": "sqrt(Float16)",
+       "how": "M2 LLVM intrinsic llvm.sqrt.f16 = sqrt (A3' trusted base)"
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    }
+   },
+   {
+    "name": "sqrt",
+    "where": "src/auxiliary/math.jl:96",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float32)",
+    "a3": "A3'-1: accepted",
+    "judgment": {
+     "name": "sqrt",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/auxiliary/math.jl:89",
+       "signature": "sqrt(Real)",
+       "how": "M3 `x < zero(x)` is false on x >= 0 (sqrt's domain), so the value is the other side: M1 forwards to Base.sqrt(x)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:95",
+       "signature": "sqrt(Float64)",
+       "how": "M2 LLVM intrinsic llvm.sqrt.f64 = sqrt (A3' trusted base)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:96",
+       "signature": "sqrt(Float32)",
+       "how": "M2 LLVM intrinsic llvm.sqrt.f32 = sqrt (A3' trusted base)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:97",
+       "signature": "sqrt(Float16)",
+       "how": "M2 LLVM intrinsic llvm.sqrt.f16 = sqrt (A3' trusted base)"
+      }
+     ],
+     "excluded": [],
+     "failed": []
+    }
+   },
+   {
+    "name": "log",
+    "where": "src/auxiliary/math.jl:137",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Real)",
+    "a3": "A3'-1: accepted",
+    "judgment": {
+     "name": "log",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/auxiliary/math.jl:137",
+       "signature": "log(Real)",
+       "how": "M3 `x < zero(x)` is false on x > 0 (log's domain), so the value is the other side: M1 forwards to Base.log(x)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:138",
+       "signature": "log(Float64)",
+       "how": "M2 LLVM intrinsic llvm.log.f64 = log (A3' trusted base)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:139",
+       "signature": "log(Float32)",
+       "how": "M2 LLVM intrinsic llvm.log.f32 = log (A3' trusted base)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:140",
+       "signature": "log(Float16)",
+       "how": "M2 LLVM intrinsic llvm.log.f16 = log (A3' trusted base)"
+      }
+     ],
+     "excluded": [
+      {
+       "loc": "src/auxiliary/math.jl:145",
+       "signature": "log(AbstractSIMD)",
+       "why": "takes no number (argument type AbstractSIMD; R2's classification)"
+      }
+     ],
+     "failed": []
+    }
+   },
+   {
+    "name": "log",
+    "where": "src/auxiliary/math.jl:138",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float64)",
+    "a3": "A3'-1: accepted",
+    "judgment": {
+     "name": "log",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/auxiliary/math.jl:137",
+       "signature": "log(Real)",
+       "how": "M3 `x < zero(x)` is false on x > 0 (log's domain), so the value is the other side: M1 forwards to Base.log(x)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:138",
+       "signature": "log(Float64)",
+       "how": "M2 LLVM intrinsic llvm.log.f64 = log (A3' trusted base)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:139",
+       "signature": "log(Float32)",
+       "how": "M2 LLVM intrinsic llvm.log.f32 = log (A3' trusted base)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:140",
+       "signature": "log(Float16)",
+       "how": "M2 LLVM intrinsic llvm.log.f16 = log (A3' trusted base)"
+      }
+     ],
+     "excluded": [
+      {
+       "loc": "src/auxiliary/math.jl:145",
+       "signature": "log(AbstractSIMD)",
+       "why": "takes no number (argument type AbstractSIMD; R2's classification)"
+      }
+     ],
+     "failed": []
+    }
+   },
+   {
+    "name": "log",
+    "where": "src/auxiliary/math.jl:139",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Float32)",
+    "a3": "A3'-1: accepted",
+    "judgment": {
+     "name": "log",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/auxiliary/math.jl:137",
+       "signature": "log(Real)",
+       "how": "M3 `x < zero(x)` is false on x > 0 (log's domain), so the value is the other side: M1 forwards to Base.log(x)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:138",
+       "signature": "log(Float64)",
+       "how": "M2 LLVM intrinsic llvm.log.f64 = log (A3' trusted base)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:139",
+       "signature": "log(Float32)",
+       "how": "M2 LLVM intrinsic llvm.log.f32 = log (A3' trusted base)"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:140",
+       "signature": "log(Float16)",
+       "how": "M2 LLVM intrinsic llvm.log.f16 = log (A3' trusted base)"
+      }
+     ],
+     "excluded": [
+      {
+       "loc": "src/auxiliary/math.jl:145",
+       "signature": "log(AbstractSIMD)",
+       "why": "takes no number (argument type AbstractSIMD; R2's classification)"
+      }
+     ],
+     "failed": []
+    }
+   },
+   {
+    "name": "inv_ln_mean",
+    "where": "src/auxiliary/math.jl:236",
+    "form": "unqualified",
+    "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean",
+    "a3": "A3'-1: accepted",
+    "judgment": {
+     "name": "inv_ln_mean",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/auxiliary/math.jl:236",
+       "signature": "inv_ln_mean(Real, Real)",
+       "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:238",
+       "signature": "inv_ln_mean(RealT, RealT)",
+       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+      }
+     ],
+     "excluded": [
+      {
+       "loc": "src/auxiliary/math.jl:253",
+       "signature": "inv_ln_mean(AbstractSIMD, AbstractSIMD)",
+       "why": "takes no number (argument type AbstractSIMD, AbstractSIMD; R2's classification)"
+      }
+     ],
+     "failed": []
+    }
+   },
+   {
+    "name": "inv_ln_mean",
+    "where": "src/auxiliary/math.jl:238",
+    "form": "unqualified",
+    "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean",
+    "a3": "A3'-1: accepted",
+    "judgment": {
+     "name": "inv_ln_mean",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/auxiliary/math.jl:236",
+       "signature": "inv_ln_mean(Real, Real)",
+       "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:238",
+       "signature": "inv_ln_mean(RealT, RealT)",
+       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+      }
+     ],
+     "excluded": [
+      {
+       "loc": "src/auxiliary/math.jl:253",
+       "signature": "inv_ln_mean(AbstractSIMD, AbstractSIMD)",
+       "why": "takes no number (argument type AbstractSIMD, AbstractSIMD; R2's classification)"
+      }
+     ],
+     "failed": []
+    }
+   },
+   {
+    "name": "ln_mean",
+    "where": "src/auxiliary/math.jl:196",
+    "form": "unqualified",
+    "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+    "a3": "A3'-1: accepted",
+    "judgment": {
+     "name": "ln_mean",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/auxiliary/math.jl:196",
+       "signature": "ln_mean(Real, Real)",
+       "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:198",
+       "signature": "ln_mean(RealT, RealT)",
+       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+      }
+     ],
+     "excluded": [
+      {
+       "loc": "src/auxiliary/math.jl:213",
+       "signature": "ln_mean(AbstractSIMD, AbstractSIMD)",
+       "why": "takes no number (argument type AbstractSIMD, AbstractSIMD; R2's classification)"
+      }
+     ],
+     "failed": []
+    }
+   },
+   {
+    "name": "ln_mean",
+    "where": "src/auxiliary/math.jl:198",
+    "form": "unqualified",
+    "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+    "a3": "A3'-1: accepted",
+    "judgment": {
+     "name": "ln_mean",
+     "ok": true,
+     "code": null,
+     "detail": "",
+     "methods": [
+      {
+       "loc": "src/auxiliary/math.jl:196",
+       "signature": "ln_mean(Real, Real)",
+       "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself"
+      },
+      {
+       "loc": "src/auxiliary/math.jl:198",
+       "signature": "ln_mean(RealT, RealT)",
+       "how": "M5 series: exact formula where `f2 < epsilon_f2` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/10000 (relative truncation <= 1.11e-17 <= 2^-52, [helper:math] M5)"
+      }
+     ],
+     "excluded": [
+      {
+       "loc": "src/auxiliary/math.jl:213",
+       "signature": "ln_mean(AbstractSIMD, AbstractSIMD)",
+       "why": "takes no number (argument type AbstractSIMD, AbstractSIMD; R2's classification)"
+      }
+     ],
+     "failed": []
+    }
+   }
+  ],
+  "scope_line": "covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+  "preference_settings": [
+   {
+    "setting": "log",
+    "value": "log_Trixi_NaN",
+    "constant": "_PREFERENCE_LOG",
+    "where": "src/Trixi.jl:20"
+   },
+   {
+    "setting": "sqrt",
+    "value": "sqrt_Trixi_NaN",
+    "constant": "_PREFERENCE_SQRT",
+    "where": "src/Trixi.jl:19"
+   }
+  ],
+  "wall_s": 58.877
+ },
+ "runs": [
+  {
+   "n": 1,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:379",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [
+    "overload:package-math"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "reasons_all": [
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_1d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_1d.jl:5)"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 24.622,
+   "harness_error": null
+  },
+  {
+   "n": 1,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:379",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "VERIFIED",
+   "reader_reason": null,
+   "reasons_all": [],
+   "recheck_ok": true,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 25.75,
+   "harness_error": null
+  },
+  {
+   "n": 2,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:422",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [
+    "overload:package-math"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "reasons_all": [
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_1d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_1d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_1d.jl:5)"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 26.303,
+   "harness_error": null
+  },
+  {
+   "n": 2,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:422",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "VERIFIED",
+   "reader_reason": null,
+   "reasons_all": [],
+   "recheck_ok": true,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 27.955,
+   "harness_error": null
+  },
+  {
+   "n": 3,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:454",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [
+    "overload:package-math"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "reasons_all": [
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_1d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_1d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_1d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_1d.jl:5)"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 28.87,
+   "harness_error": null
+  },
+  {
+   "n": 3,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_1d.jl:454",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "VERIFIED",
+   "reader_reason": null,
+   "reasons_all": [],
+   "recheck_ok": true,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 26.228,
+   "harness_error": null
+  },
+  {
+   "n": 4,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:608",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [
+    "overload:package-math"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "reasons_all": [
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_2d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_2d.jl:5)"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 28.767,
+   "harness_error": null
+  },
+  {
+   "n": 4,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:608",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "VERIFIED",
+   "reader_reason": null,
+   "reasons_all": [],
+   "recheck_ok": true,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 25.697,
+   "harness_error": null
+  },
+  {
+   "n": 5,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:648",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [
+    "overload:package-math"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "reasons_all": [
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_2d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_2d.jl:5)"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 28.987,
+   "harness_error": null
+  },
+  {
+   "n": 5,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:648",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "VERIFIED",
+   "reader_reason": null,
+   "reasons_all": [],
+   "recheck_ok": true,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 28.821,
+   "harness_error": null
+  },
+  {
+   "n": 6,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:695",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [
+    "overload:package-math"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "reasons_all": [
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_2d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_2d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_2d.jl:5)"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 26.223,
+   "harness_error": null
+  },
+  {
+   "n": 6,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:695",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "VERIFIED",
+   "reader_reason": null,
+   "reasons_all": [],
+   "recheck_ok": true,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 26.16,
+   "harness_error": null
+  },
+  {
+   "n": 7,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:733",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [
+    "overload:package-math"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "reasons_all": [
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_2d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_2d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_2d.jl:5)"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 30.679,
+   "harness_error": null
+  },
+  {
+   "n": 7,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_2d.jl:733",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "VERIFIED",
+   "reader_reason": null,
+   "reasons_all": [],
+   "recheck_ok": true,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 28.128,
+   "harness_error": null
+  },
+  {
+   "n": 8,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:649",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [
+    "overload:package-math"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "reasons_all": [
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_3d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_3d.jl:5)"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 22.501,
+   "harness_error": null
+  },
+  {
+   "n": 8,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:649",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "VERIFIED",
+   "reader_reason": null,
+   "reasons_all": [],
+   "recheck_ok": true,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 28.751,
+   "harness_error": null
+  },
+  {
+   "n": 9,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:701",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [
+    "overload:package-math"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "reasons_all": [
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_3d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_3d.jl:5)"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 25.778,
+   "harness_error": null
+  },
+  {
+   "n": 9,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:701",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "VERIFIED",
+   "reader_reason": null,
+   "reasons_all": [],
+   "recheck_ok": true,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 19.46,
+   "harness_error": null
+  },
+  {
+   "n": 10,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:754",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [
+    "overload:package-math"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "reasons_all": [
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_3d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_3d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_3d.jl:5)"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 19.616,
+   "harness_error": null
+  },
+  {
+   "n": 10,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:754",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "VERIFIED",
+   "reader_reason": null,
+   "reasons_all": [],
+   "recheck_ok": true,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 20.678,
+   "harness_error": null
+  },
+  {
+   "n": 11,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:803",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [
+    "overload:package-math"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "reasons_all": [
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_3d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/auxiliary/math.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_3d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/compressible_euler_3d.jl:5)"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 27.304,
+   "harness_error": null
+  },
+  {
+   "n": 11,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/compressible_euler_3d.jl:803",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "VERIFIED",
+   "reader_reason": null,
+   "reasons_all": [],
+   "recheck_ok": true,
+   "preference_settings": [
+    {
+     "setting": "sqrt",
+     "value": "sqrt_Trixi_NaN",
+     "constant": "_PREFERENCE_SQRT",
+     "where": "src/Trixi.jl:19"
+    },
+    {
+     "setting": "log",
+     "value": "log_Trixi_NaN",
+     "constant": "_PREFERENCE_LOG",
+     "where": "src/Trixi.jl:20"
+    }
+   ],
+   "wall_s": 31.075,
+   "harness_error": null
+  },
+  {
+   "n": 12,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:117",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [
+    "overload:package-math"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "reasons_all": [
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/inviscid_burgers_1d.jl:5)"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [],
+   "wall_s": 20.5,
+   "harness_error": null
+  },
+  {
+   "n": 12,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:117",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "verdict_text": "VERIFIED [macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "VERIFIED",
+   "reader_reason": null,
+   "reasons_all": [],
+   "recheck_ok": true,
+   "preference_settings": [],
+   "wall_s": 13.47,
+   "harness_error": null
+  },
+  {
+   "n": 13,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:127",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "reason_code": "arithmetic macro",
+   "tags": [
+    "overload:package-math"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "reasons_all": [
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/inviscid_burgers_1d.jl:5)",
+    "R0.1 arithmetic macro: @muladd (file level) (src/equations/inviscid_burgers_1d.jl:5)"
+   ],
+   "recheck_ok": null,
+   "preference_settings": [],
+   "wall_s": 15.724,
+   "harness_error": null
+  },
+  {
+   "n": 13,
+   "key_id": "trixi-framework/Trixi.jl:src/equations/inviscid_burgers_1d.jl:127",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "reason_code": null,
+   "tags": [
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "verdict_text": "VERIFIED [macro:muladd, overload:package-math]; covers CPU dispatch; extension overrides in ext/TrixiAMDGPUExt.jl, ext/TrixiCUDACoreExt.jl, ext/TrixiMetalExt.jl are not read",
+   "reader_verdict": "VERIFIED",
+   "reader_reason": null,
+   "reasons_all": [],
+   "recheck_ok": true,
+   "preference_settings": [],
+   "wall_s": 15.206,
+   "harness_error": null
+  }
+ ],
+ "m4": [
+  {
+   "path": "src/equations/compressible_euler_1d.jl",
+   "reading": "PRIMARY",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "wall_s": 21.339,
+   "harness_error": null,
+   "equivalent": null
+  },
+  {
+   "path": "src/equations/compressible_euler_1d.jl",
+   "reading": "S",
+   "reason": null,
+   "wall_s": 31.674,
+   "harness_error": null,
+   "equivalent": true
+  },
+  {
+   "path": "src/equations/compressible_euler_2d.jl",
+   "reading": "PRIMARY",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "wall_s": 35.54,
+   "harness_error": null,
+   "equivalent": null
+  },
+  {
+   "path": "src/equations/compressible_euler_2d.jl",
+   "reading": "S",
+   "reason": null,
+   "wall_s": 60.015,
+   "harness_error": null,
+   "equivalent": true
+  },
+  {
+   "path": "src/equations/compressible_euler_3d.jl",
+   "reading": "PRIMARY",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "wall_s": 31.643,
+   "harness_error": null,
+   "equivalent": null
+  },
+  {
+   "path": "src/equations/compressible_euler_3d.jl",
+   "reading": "S",
+   "reason": null,
+   "wall_s": 32.107,
+   "harness_error": null,
+   "equivalent": true
+  },
+  {
+   "path": "src/equations/inviscid_burgers_1d.jl",
+   "reading": "PRIMARY",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "wall_s": 23.717,
+   "harness_error": null,
+   "equivalent": null
+  },
+  {
+   "path": "src/equations/inviscid_burgers_1d.jl",
+   "reading": "S",
+   "reason": null,
+   "wall_s": 19.878,
+   "harness_error": null,
+   "equivalent": true
+  }
+ ]
+}
