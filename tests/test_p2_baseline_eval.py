@@ -80,3 +80,24 @@ def test_posthoc_equal_typing_counts():
     assert "LINE 2 (POST HOC, both arms typed by the same frozen layer B): set 4 reading (b) candidates 0\n" in txt
     assert ("  tadmor_1983_numerical_viscosity:04: kinds ['class_kind_missing'] -> ['max_principle_incremental_form']; "
             "r1 outcome none -> in full; baseline outcome none") in txt
+
+
+R8_LINE = ("\"At the plan stage (R8) we called the model-free class count the stronger instrument. The dev 2x2 shows it is "
+           "a poor proxy for the reader's class scope, so that judgement was wrong, and the count is reported as context "
+           "only.\"")
+
+
+def test_result_entry_records_team_rulings():
+    entries = sorted((ROOT / "benchmark" / "prereg").glob("*-paper2-nonmodel-baseline-result.md"))
+    assert len(entries) == 1
+    txt = entries[0].read_text(encoding="utf-8")
+    assert R8_LINE in txt
+    assert "No set-4 reader miss survives equal typing." in txt
+    assert POSTHOC_SHA256 in txt and POSTHOC_SCRIPT_SHA256 in txt
+    assert "Line 1 (preregistered)" in txt and "Line 2, POST HOC" in txt
+    assert txt.index("Line 1 (preregistered)") < txt.index("Line 2, POST HOC")
+    assert "dev recall 7/44" in txt and "20 dev false flags" in txt
+    assert "NO language-versus-reader claim is made" in txt
+    for i in ("gottlieb_shu_tadmor_2001_ssp:02", "gottlieb_shu_tadmor_2001_ssp:03", "ranocha_etal_2020_rrk_entropy:03",
+              "osher_chakravarthy_1983_entropy:06", "spiteri_ruuth_2002_ssp:04", "spiteri_ruuth_2002_ssp:05"):
+        assert i in txt
