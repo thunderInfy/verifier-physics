@@ -1,0 +1,36 @@
+{
+ "checks": {
+  "JR": {
+   "toy": "region_series_branch_witness",
+   "u": "0.6944444444444445",
+   "thr": "0.8",
+   "series_branch": "true",
+   "value": "1.1295758280069728",
+   "log_mean": "1.0425809785606157"
+  },
+  "JM": {
+   "toy": "margin_boundary_witness",
+   "u": "0.7511111111111111",
+   "thr": "0.7511111111111111",
+   "series_branch": "true",
+   "exact_q_above_thr": "true",
+   "exact_q_within_margin": "true",
+   "value": "1.3754361547668383",
+   "log_mean": "1.2315003404923412"
+  },
+  "JP": {
+   "toy": "mpmath_disagrees",
+   "value": "1.0e-45",
+   "log_mean": "2.2407100588622746",
+   "big_minus_log_mean": "1.0e-45"
+  },
+  "JD": {
+   "toy": "package_macro_on_definition",
+   "value": "2.8853900817779268",
+   "log_mean": "1.4426950408889634",
+   "twice_log_mean": "2.8853900817779268"
+  }
+ },
+ "version": "1.10.14",
+ "ran": true
+}

@@ -1,0 +1,287 @@
+{
+ "toys": 99,
+ "sets": [
+  "a4",
+  "a4n",
+  "a4v",
+  "a4l",
+  "a4s"
+ ],
+ "baseline_failed_checks": {
+  "a4/sqrt_ext_override_wrong": [
+   "reader"
+  ]
+ },
+ "mutants": [
+  {
+   "id": "al_lead_open",
+   "breaks": "2(c)/(e): a Lead right side admitted unread (main's behaviour)",
+   "killed": true,
+   "by": [
+    "a4l/closure_rebinds_local",
+    "a4l/closure_ref_counter",
+    "a4l/let_rebinds_local",
+    "a4l/mutating_call_local_array",
+    "a4l/nested_function_rebinds_arg"
+   ],
+   "changes": {
+    "a4l/closure_rebinds_local": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4l/closure_ref_counter": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4l/let_rebinds_local": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4l/mutating_call_local_array": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4l/nested_function_rebinds_arg": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "al_series_off",
+   "breaks": "2: the series side not walked",
+   "killed": true,
+   "by": [
+    "a4/lnmean_series_loop",
+    "a4l/series_side_ref",
+    "a4n/thr_name_inner_function",
+    "a4v/thr_name_global_decl"
+   ],
+   "changes": {
+    "a4/lnmean_series_loop": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4l/series_side_ref": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4n/thr_name_inner_function": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4v/thr_name_global_decl": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "al_calls_open",
+   "breaks": "2(f): a call of any name admitted (its arguments not looked at)",
+   "killed": true,
+   "by": [
+    "a4l/closure_ref_counter",
+    "a4l/series_side_ref"
+   ],
+   "changes": {
+    "a4l/closure_ref_counter": {
+     "verdict": [
+      "UNKNOWN",
+      "UNKNOWN"
+     ],
+     "checks_failed": [
+      "a4_refusal"
+     ]
+    },
+    "a4l/series_side_ref": {
+     "verdict": [
+      "UNKNOWN",
+      "UNKNOWN"
+     ],
+     "checks_failed": [
+      "a4_refusal"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "al_ssa_off",
+   "breaks": "2(d): a second assignment of a name admitted",
+   "killed": true,
+   "by": [
+    "a4l/local_rebound_log_side"
+   ],
+   "changes": {
+    "a4l/local_rebound_log_side": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "al_rettype_off",
+   "breaks": "2(a): a return-type annotation admitted",
+   "killed": true,
+   "by": [
+    "a4l/rettype_int"
+   ],
+   "changes": {
+    "a4l/rettype_int": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "al_abs_unjudged",
+   "breaks": "2(f): the package's abs not judged",
+   "killed": true,
+   "by": [
+    "a4l/package_abs"
+   ],
+   "changes": {
+    "a4l/package_abs": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "al_defmacro_open",
+   "breaks": "2(a): any macro on the definition admitted",
+   "killed": true,
+   "by": [
+    "a4s/package_macro_on_definition"
+   ],
+   "changes": {
+    "a4s/package_macro_on_definition": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  }
+ ]
+}

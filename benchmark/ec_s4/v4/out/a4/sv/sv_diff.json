@@ -1,0 +1,93 @@
+{
+ "record": "9dbe990532fc14ad5d8196402946f0a98704f373",
+ "toys": {
+  "a4": [],
+  "a4n": [],
+  "a4v": [],
+  "a4l": [],
+  "a2": [],
+  "a1": [],
+  "a5": [],
+  "a3prime": []
+ },
+ "a4_refusal_changed": {
+  "a4": [],
+  "a4n": [],
+  "a4v": [],
+  "a4l": [],
+  "a2": [],
+  "a1": [],
+  "a5": [],
+  "a3prime": []
+ },
+ "label_text_changed": {
+  "a4": 0,
+  "a4n": 0,
+  "a4v": 0,
+  "a4l": 0,
+  "a2": 0,
+  "a1": 0,
+  "a5": 0,
+  "a3prime": 0
+ },
+ "coverage_loss": [],
+ "frozen_toys": [],
+ "c3": [],
+ "r2": {
+  "A": [],
+  "B": [],
+  "C": []
+ },
+ "series_branch_lost": {
+  "A": {
+   "record": 27,
+   "now": 27
+  },
+  "B": {
+   "record": 12,
+   "now": 12
+  },
+  "C": {
+   "record": 7,
+   "now": 7
+  }
+ },
+ "r2_tag_counts": {
+  "A": [
+   {
+    "overload:package-math:sqrt": 0,
+    "overload:package-math:ln_mean": 1455,
+    "overload:package-math:inv_ln_mean": 723
+   },
+   {
+    "overload:package-math:sqrt": 0,
+    "overload:package-math:ln_mean": 1455,
+    "overload:package-math:inv_ln_mean": 723
+   }
+  ],
+  "B": [
+   {
+    "overload:package-math:sqrt": 0,
+    "overload:package-math:ln_mean": 851,
+    "overload:package-math:inv_ln_mean": 388
+   },
+   {
+    "overload:package-math:sqrt": 0,
+    "overload:package-math:ln_mean": 851,
+    "overload:package-math:inv_ln_mean": 388
+   }
+  ],
+  "C": [
+   {
+    "overload:package-math:sqrt": 0,
+    "overload:package-math:ln_mean": 1206,
+    "overload:package-math:inv_ln_mean": 602
+   },
+   {
+    "overload:package-math:sqrt": 0,
+    "overload:package-math:ln_mean": 1206,
+    "overload:package-math:inv_ln_mean": 602
+   }
+  ]
+ }
+}

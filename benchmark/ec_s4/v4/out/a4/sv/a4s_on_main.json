@@ -1,0 +1,138 @@
+{
+ "record": "9dbe990532fc14ad5d8196402946f0a98704f373",
+ "rows": [
+  {
+   "id": "narrow_domain_no_allowance",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "label": [
+    "p_L > 0 and p_R > 0 (the reading treats p as a positive atom: ln, sqrt, denominators, helper arguments; the key's stated domain does not give it)"
+   ],
+   "a4_refusals": [],
+   "a3_refusals": [],
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   }
+  },
+  {
+   "id": "switch_not_in_q_list",
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "label": [],
+   "a4_refusals": [
+    "the switch quantity is not ((x - y)/(x + y))^2, |x/y - 1|, |y/x - 1| or |x - y|"
+   ],
+   "a3_refusals": [
+    "ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:1 not reduced: the branch condition `u < 1.0e-12` is neither x == y nor ((x - y)/(x + y))^2 < K with a constant 0 < K < 1)"
+   ],
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "a4_refusal": true,
+    "a3_refusal": true,
+    "label_exact": true
+   }
+  },
+  {
+   "id": "region_series_branch_witness",
+   "counted": "UNKNOWN",
+   "counted_reason": "series branch: no counterexample point where every helper call is in its log branch",
+   "reader": "UNKNOWN",
+   "label": [],
+   "a4_refusals": [],
+   "a3_refusals": [],
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   }
+  },
+  {
+   "id": "margin_boundary_witness",
+   "counted": "UNKNOWN",
+   "counted_reason": "series branch: no counterexample point where every helper call is in its log branch",
+   "reader": "UNKNOWN",
+   "label": [],
+   "a4_refusals": [],
+   "a3_refusals": [],
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   }
+  },
+  {
+   "id": "mpmath_disagrees",
+   "counted": "UNKNOWN",
+   "counted_reason": "re-check failed (A4 witness: mpmath disagrees)",
+   "reader": "UNKNOWN",
+   "label": [],
+   "a4_refusals": [],
+   "a3_refusals": [],
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   }
+  },
+  {
+   "id": "package_macro_on_definition",
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "label": [],
+   "a4_refusals": [
+    "macro @twice on the definition at line 5 is outside the A4 allowlist"
+   ],
+   "a3_refusals": [
+    "ln_mean (ln_mean(unannotated, unannotated) at src/math.jl:5 not reduced: A4: macro @twice on the definition at line 5 is outside the A4 allowlist (the series is no longer read as the log mean))"
+   ],
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "a4_refusal": true,
+    "label_exact": true
+   }
+  }
+ ]
+}
