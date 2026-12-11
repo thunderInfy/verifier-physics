@@ -91,6 +91,17 @@ def _toks(text):
         return None
 
 
+def bare_declaration(src, path, text, line, name) -> bool:
+    """Amendment 20261211T110315Z: an unqualified `function f end` in a src/ file, recorded by index_file as a bare
+    `function` (not a method)."""
+    fx = src.files.get(path)
+    if fx is None or (line, "function") not in fx.other:
+        return False
+    lines = text.splitlines()
+    s = lines[line - 1] if 0 < line <= len(lines) else ""
+    return re.fullmatch(r"\s*(?:@[\w.]+\s+)*function\s+" + re.escape(name) + r"\s+end\s*(?:#.*)?", s) is not None
+
+
 def name_info(src, ext: dict, name: str) -> dict:
     """The methods of `name` (entry, 2) and the conditions c1-c5 (entry, 3)."""
     indexed = [fd for fd in src.funcs.get(name, []) if fd.owner_struct is None]
@@ -109,6 +120,8 @@ def name_info(src, ext: dict, name: str) -> dict:
                 fails.append(("c2", f"a method of {name} in ext/ at {where} ({form})"))
                 continue
             here = [fd for fd in indexed if fd.file == p and line in (fd.def_line, fd.line)]
+            if not here and bare_declaration(src, p, text, line, name):
+                continue                   # amendment 20261211T110315Z: `function f end` defines no method
             if not here:
                 unindexed.append(where)
                 fails.append(("c2", f"a definition of {name} the reader did not index at {where} ({form})"))
