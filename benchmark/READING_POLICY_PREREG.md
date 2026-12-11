@@ -2157,4 +2157,10 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   verdict file, bundle, layer-B file or results page is edited, and every run of a pin uses the pin's checker
   commit, so none changes. **Tests that pin this:** `tests/test_claimkinds.py` (the registry before and after, both
   hashes in this line), `tests/test_lean.py` (the meaning theorem and the route lemmas on the standard axioms).
+- 2026-12-11, after the line above and before the edit it declares, a change of bookkeeping only. The section
+  "Amendments" of `docs/claim-kinds.md` named this file by its path, and a file the spec writer is given may not name
+  a path under the benchmark directory (`tests/test_writer_files.py`); the sentence now says "the reading-policy
+  preregistration" instead, with no other change: `docs/claim-kinds.md` changes from sha256
+  `0e21b1244f89d5f94a3d0039fb80e4d868def00e0feda853345003eb62fcd89c` to `docs/claim-kinds.md` (sha256
+  `fdde7f58388dc35bf96ae95bbb580627ba473d2b87003f4816fd938666ba34e4`). The registry and the table do not change.
 <!-- later-readings-followup:end -->
