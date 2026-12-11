@@ -1,0 +1,1845 @@
+{
+ "entry": "20261211T103408Z-ec-s4-v4-step1-entry-a4.md",
+ "toys": [
+  {
+   "id": "sqrt_m3_discharged",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "S1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:sqrt",
+     "overload:package-math",
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [
+     {
+      "kind": "sqrt",
+      "text": [
+       "every sqrt argument >= 0"
+      ],
+      "function": "sqrt",
+      "file": "src/math.jl"
+     }
+    ],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "The pair (b): package sqrt (NaN below 0, M3) on sqrt(rho/p); positive density and pressure discharge H_S.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_m3_undischarged",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "S2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals",
+    "domain": {
+     "positive": [
+      "rho",
+      "G"
+     ]
+    }
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:sqrt",
+     "overload:package-math",
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [
+     {
+      "kind": "sqrt",
+      "text": [
+       "every sqrt argument >= 0"
+      ],
+      "function": "sqrt",
+      "file": "src/math.jl"
+     },
+     {
+      "kind": "domain",
+      "text": [
+       "p_L > 0",
+       "p_R > 0"
+      ]
+     }
+    ],
+    "label_exact": 2,
+    "discharged": [],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "The pair (a): S1's files; the key states pressure of any sign, so H_S is not discharged (and H_D is listed).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_guard_le",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "S3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:sqrt",
+     "overload:package-math",
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [
+     {
+      "kind": "sqrt",
+      "text": [
+       "every sqrt argument > 0"
+      ],
+      "function": "sqrt",
+      "file": "src/math.jl"
+     }
+    ],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Guard x <= 0, decided on x > 0 only (A4 coverage): H_S '> 0', discharged.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_guard_gt",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "S4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:sqrt",
+     "overload:package-math",
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [
+     {
+      "kind": "sqrt",
+      "text": [
+       "every sqrt argument > 0"
+      ],
+      "function": "sqrt",
+      "file": "src/math.jl"
+     }
+    ],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Guard x > 0 true on x > 0: Base.sqrt; H_S '> 0', discharged.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_guard_le_undischarged",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "S5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals",
+    "domain": {
+     "positive": [
+      "rho",
+      "G"
+     ]
+    }
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:sqrt"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "sqrt",
+      "text": [
+       "every sqrt argument > 0"
+      ],
+      "function": "sqrt",
+      "file": "src/math.jl"
+     },
+     {
+      "kind": "domain",
+      "text": [
+       "p_L > 0",
+       "p_R > 0"
+      ]
+     }
+    ],
+    "label_exact": 2,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "S3 under the narrower stated domain.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_intrinsic",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "S6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:sqrt",
+     "overload:package-math"
+    ],
+    "tags_absent": [],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [
+     {
+      "kind": "sqrt",
+      "text": [
+       "every sqrt argument >= 0"
+      ],
+      "function": "sqrt",
+      "file": "src/math.jl"
+     }
+    ],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "llvm.sqrt.f64 (M2, NaN below 0) beside the M3 Real method: H_S '>= 0', discharged.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_forward_only",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "S7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "A plain Base forward (M1) is Base.sqrt: no hypothesis, A4 not used.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_wrong_flux",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "S8",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:sqrt"
+    ],
+    "tags_absent": [],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "REFUTED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "S1 with the wrong pressure sign in f2.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_wrong_flux_undischarged",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "S9",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals",
+    "domain": {
+     "positive": [
+      "rho",
+      "G"
+     ]
+    }
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:sqrt"
+    ],
+    "tags_absent": [],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "REFUTED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "S8 under the narrower stated domain: the witness has p > 0, inside it.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_plain_base",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "S10",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Base's own sqrt (no same-source method): A4 not used.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_series",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean",
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt"
+    ],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-6"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:4"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Tightening: the M5 series is no longer read as the log mean; the log branch gives H_L.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_series_le",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 > 1.0e-6"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:4"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "`<=` at thr: the log branch is q > thr.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_abs_ratio",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "|x/y - 1| >= 1.0e-3"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-3",
+      "thr_where": "src/math.jl:2"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Coverage: switch on |x/y - 1|.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_abs_diff",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "|x - y| >= 1.0e-8"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-8",
+      "thr_where": "src/math.jl:2"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Coverage: switch on |x - y|.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_wide_switch",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= 0.25"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "0.25",
+      "thr_where": "src/math.jl:4"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Switch point far from the diagonal: H_L with thr 0.25.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_wrong_series",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-6"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:4"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "A wrong series: not read; the log branch is exact, so VERIFIED-UNDER H_L (entry 8).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_exact_diag",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "M5 exact (x == y branch): A4 not used.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "inv_lnmean_series",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L8",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-6"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:4"
+     },
+     {
+      "kind": "inv_ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-6"
+      ],
+      "function": "inv_ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:13"
+     }
+    ],
+    "label_exact": 2,
+    "discharged": [],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "ln_mean and inv_ln_mean, both with a series: two H_L.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_and_lnmean",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L9",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-6"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:5"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [
+     {
+      "kind": "sqrt",
+      "text": [
+       "every sqrt argument >= 0"
+      ],
+      "function": "sqrt",
+      "file": "src/math.jl"
+     }
+    ],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Package sqrt and a series helper: label H_L, H_S discharged beside it.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_series_wrong_flux",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L10",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "REFUTED",
+    "frozen_reason_kept": false,
+    "point": {
+     "rho_L": "1",
+     "p_L": "1",
+     "w1_L": "0",
+     "rho_R": "2",
+     "p_R": "3/2",
+     "w1_R": "1/4",
+     "G": "2/5"
+    }
+   },
+   "why": "L1 with the wrong f2: a witness with every helper call in its log branch.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_wrong_log_branch",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L11",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": false,
+    "point": {
+     "rho_L": "1",
+     "p_L": "1",
+     "w1_L": "0",
+     "rho_R": "2",
+     "p_R": "3/2",
+     "w1_R": "1/4",
+     "G": "2/5"
+    }
+   },
+   "why": "A wrong log branch: refuted by A4's witness in the log-branch region (L2), never VERIFIED-UNDER.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_reversed_switch",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L12",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": true,
+    "point": null
+   },
+   "why": "The exact formula on the side containing the diagonal: refused.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_thr_not_literal",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L13",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": true,
+    "point": null
+   },
+   "why": "The threshold is a name, not a literal: refused.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_shadowed_log",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L14",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": true,
+    "point": null
+   },
+   "why": "The helper's log is the package's log, 2 ln x: refused.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_float_claim",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L15",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "float"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "G0",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "G0",
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "A4 used under a float claim: G0.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_thr_zero",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L16",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": true,
+    "point": null
+   },
+   "why": "thr = 0: refused.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_f2_thr_ge_one",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L17",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": true,
+    "point": null
+   },
+   "why": "f2 < 1 always: the log branch is never taken; refused.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_two_methods",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L18",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-6"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:4"
+     },
+     {
+      "kind": "ln_mean",
+      "text": [
+       "|x/y - 1| >= 1.0e-3"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-3",
+      "thr_where": "src/math.jl:11"
+     }
+    ],
+    "label_exact": 2,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Two number methods, two switches: both hypotheses listed.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_series_loop",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L19",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": true,
+    "point": null
+   },
+   "why": "A loop on the series side: refused.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_series_reading_s",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L20",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "S",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-6"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:4"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "L1 under reading S.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_series_muladd",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L21",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "overload:package-math:ln_mean",
+     "ctor:SVector"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-6"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:4"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "A1 and A4 on one key.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_series_no_staticarrays",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L22",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "A2 refuses (no StaticArrays import); A4 not applied.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_and_sqrt_undischarged",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "L23",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals",
+    "domain": {
+     "positive": [
+      "rho",
+      "G"
+     ]
+    }
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-6"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:5"
+     },
+     {
+      "kind": "sqrt",
+      "text": [
+       "every sqrt argument >= 0"
+      ],
+      "function": "sqrt",
+      "file": "src/math.jl"
+     },
+     {
+      "kind": "domain",
+      "text": [
+       "p_L > 0",
+       "p_R > 0"
+      ]
+     }
+    ],
+    "label_exact": 3,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "L9 under the narrower domain: H_L, H_S and H_D.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_unread_body",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "M1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": true,
+    "point": null
+   },
+   "why": "A sqrt body the reader cannot reduce: refused, the frozen reason.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_differs_on_domain",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "M2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": true,
+    "point": null
+   },
+   "why": "NaN on [0, 1): refused.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_guard_gt_wrong_side",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "M3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": true,
+    "point": null
+   },
+   "why": "x > 0 takes the NaN branch: refused.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_scaled",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "M4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": true,
+    "point": null
+   },
+   "why": "2 sqrt(x): refused.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_float_claim",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "M5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "float"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "G0",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "G0",
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "VERIFIED",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "A4 used under a float claim: G0.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "sqrt_ext_override_wrong",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "M6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "A CPU method in ext/ (2 sqrt(x) for Float64): the A3' tripwire's hit stays.",
+   "files": [
+    "ext/ToyExt.jl",
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_no_branch",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "M7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": "UNKNOWN",
+    "frozen_reason_kept": true,
+    "point": null
+   },
+   "why": "No switch: 0/0 at x = y; refused.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "lnmean_wrong_log_branch_undischarged",
+   "rule": "A4 [overload:package-math] + L1",
+   "entry": "M8",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals",
+    "domain": {
+     "positive": [
+      "rho",
+      "G"
+     ]
+    }
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "L11 with the package sqrt under the narrower domain: never VERIFIED-UNDER.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  }
+ ]
+}
