@@ -2,8 +2,8 @@
 
 This is the draft text for the driver's pin entry. It is not in benchmark/prereg/ and binds nothing. The team
 reviews it, decides, and commits the real entry as ONE new file `benchmark/prereg/<UTC timestamp>-pin-r5-driver.md`
-(slug exactly `pin-r5-driver`: run_r5.py looks for `*-pin-r5-driver.md`), regenerates INDEX.md with
-`uv run python benchmark/prereg/index.py`, and commits both. Put the real date in place of YYYY-MM-DD. Recompute
+(slug exactly `pin-r5-driver`: run_r5.py looks for `*-pin-r5-driver.md`) and commits it (the prereg index is
+generated on demand, nothing else to commit). Put the real date in place of YYYY-MM-DD. Recompute
 every sha256 at the commit you pin (`sha256sum`, and `uv run python benchmark/claims_r5/run_r5.py gate-files` for
 the gate files) if any of these files changed after this draft was written.
 

@@ -1,4 +1,0 @@
-# Generated index of preregistration entries: two branches that each add a row merge by keeping both rows
-# (git's built-in union driver). tests/test_prereg_layout.py checks the rows as a multiset, so a duplicated or
-# stale row left by a union merge fails the suite; regenerate with benchmark/prereg/index.py.
-benchmark/prereg/INDEX.md merge=union

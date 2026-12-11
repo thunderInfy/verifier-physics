@@ -3,6 +3,8 @@ benchmark/crossfamily/predictions/ and pinned by sha256, together with the STEP 
 import hashlib
 from pathlib import Path
 
+from conftest import prereg_index
+
 ROOT = Path(__file__).resolve().parents[1]
 PRED = ROOT / "benchmark" / "crossfamily" / "predictions"
 PREREG = ROOT / "benchmark" / "prereg"
@@ -45,4 +47,4 @@ def test_entry_lists_each_file_with_its_sha_and_mtime():
 def test_entry_is_indexed():
     first = ENTRY.read_text(encoding="utf-8").split("\n", 1)[0]
     assert first.startswith("- 2026-12-11 STEP 2 ENTRY PAPER 2 CROSS-FAMILY READER, PREDICTIONS")
-    assert f"| `{ENTRY.name}` | {first} |" in (PREREG / "INDEX.md").read_text(encoding="utf-8")
+    assert f"| `{ENTRY.name}` | {first} |" in prereg_index().render()

@@ -8,6 +8,8 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+
+from conftest import prereg_index
 from types import SimpleNamespace
 
 import pytest
@@ -56,7 +58,7 @@ def test_entry():
     for tid in A3_ENTRIES + GAP_ENTRIES:
         assert f"  {tid} " in text, tid
     assert "NEW COVERAGE, not a tightening" in text and "G0" in text and V4_READER_TREE in text
-    assert ENTRY.name in (PREREG / "INDEX.md").read_text()
+    assert ENTRY.name in prereg_index().render()
 
 
 def test_reader_trees_untouched(a3):

@@ -6,6 +6,8 @@ import json
 import sys
 from pathlib import Path
 
+from conftest import prereg_index
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "benchmark" / "crossfamily"))
 import measures as M  # noqa: E402
@@ -62,7 +64,7 @@ def test_entry_is_pinned_and_indexed():
     first = _text().split("\n", 1)[0]
     assert first.startswith("- 2026-12-11 STEP 1 ENTRY PAPER 2 CROSS-FAMILY READER, PILOT RESULT + STAGING FROZEN")
     assert "BEFORE any eval-set session" in first
-    assert f"| `{ENTRY.name}` | {first} |" in (PREREG / "INDEX.md").read_text(encoding="utf-8")
+    assert f"| `{ENTRY.name}` | {first} |" in prereg_index().render()
     assert "`20261211T125431Z-p2-cross-family-reader-step2-predictions.md`" in first
     assert "`20261211T110633Z-p2-cross-family-reader-step0.md`" in first
 

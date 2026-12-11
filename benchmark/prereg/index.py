@@ -1,4 +1,4 @@
-"""The dated entries of the preregistration, in order, and benchmark/prereg/INDEX.md.
+"""The dated entries of the preregistration, in order, and a table of them (INDEX.md, generated on demand).
 
 benchmark/ARTIFACT_PREREG.md is frozen after its PREREG LAYOUT line (2026-12-06). Every later dated entry is one file
 in this directory, named <UTC timestamp YYYYMMDDTHHMMSSZ>-<slug>.md, written once and never edited (README.md).
@@ -8,19 +8,20 @@ in this directory, named <UTC timestamp YYYYMMDDTHHMMSSZ>-<slug>.md, written onc
 'ARTIFACT_PREREG.md:<line number>'), then the files of this directory by (timestamp, slug). Readers that look for a
 dated line read it through here, so an entry is found whichever of the two places holds it.
 
-    uv run python benchmark/prereg/index.py           # rewrite INDEX.md
-    uv run python benchmark/prereg/index.py --check   # exit 1 if INDEX.md is stale
+    uv run python benchmark/prereg/index.py --stdout   # print the table
+    uv run python benchmark/prereg/index.py            # write it to benchmark/prereg/INDEX.md (local, untracked)
 
-INDEX.md is merged with git's union driver (.gitattributes), so two branches that each add a row rebase without a
-conflict. The check therefore reads the rows as a multiset (`stale`): the header must be exact, row order is free,
-and a missing, extra, duplicate or changed row is stale. A row edited on both sides of a union merge comes out as two
-rows (old and new), which the check catches. index.py itself always writes the rows sorted.
+The entry files are the record and their names are the order: the directory listing sorted by name is the index.
+INDEX.md is therefore not tracked (.gitignore). It used to be committed and merged with git's union driver, but a
+derived file that many branches regenerate kept producing repeated union-merge duplicates (both sides' rows kept, or
+a row re-sorted by one branch and appended by another), which failed the staleness test after a rebase; the merge
+gate rebases and runs tests but cannot rerun a generator, so each such merge needed a manual reland. Generating the
+table on demand removes the derived file from the merge entirely.
 """
 from __future__ import annotations
 
 import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -108,30 +109,11 @@ def render(directory: Path | None = None) -> str:
     ]) + "\n"
 
 
-def stale(committed: str, expected: str | None = None) -> list[str]:
-    """What is wrong with `committed` (an INDEX.md text) against `expected` (default: render()); [] if current.
-
-    The header (every line up to and including the table's '|---|---|' line) must equal the generated one; the rows
-    after it are compared as a multiset, so their order does not matter but a missing, extra, duplicated or changed
-    row does (a changed row shows as one missing and one extra)."""
-    exp = (render() if expected is None else expected).splitlines()
-    cut = exp.index("|---|---|") + 1
-    got = committed.splitlines()
-    out = []
-    if got[:cut] != exp[:cut]:
-        out.append("the header differs from the generated one")
-    have, want = Counter(got[cut:]), Counter(exp[cut:])
-    for row in sorted((want - have).elements()):
-        out.append(f"missing or changed row: {row[:120]}")
-    for row in sorted((have - want).elements()):
-        out.append(("duplicate row: " if row in want else "extra or stale row: ") + row[:120])
-    return out
-
-
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--check"]:
-        problems = stale(INDEX.read_text(encoding="utf-8"))
-        if problems:
-            print("\n".join(problems), file=sys.stderr)
-        sys.exit(1 if problems else 0)
-    INDEX.write_text(render(), encoding="utf-8")
+    args = sys.argv[1:]
+    if args == ["--stdout"]:
+        sys.stdout.write(render())
+    elif not args:
+        INDEX.write_text(render(), encoding="utf-8")
+    else:
+        sys.exit("usage: index.py [--stdout]   (no option: write benchmark/prereg/INDEX.md, which is not tracked)")

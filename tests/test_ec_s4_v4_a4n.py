@@ -8,6 +8,8 @@ import json
 import sys
 from fractions import Fraction
 from pathlib import Path
+
+from conftest import prereg_index
 from types import SimpleNamespace
 
 import pytest
@@ -70,7 +72,7 @@ def test_entry():
     for tid in ENTRIES:
         assert f"  {tid} " in text, tid
     assert PHYSICAL in text
-    assert ENTRY.name in (PREREG / "INDEX.md").read_text()
+    assert ENTRY.name in prereg_index().render()
     # the amended entry is not edited
     a4 = PREREG / "20261211T103408Z-ec-s4-v4-step1-entry-a4.md"
     assert hashlib.sha256(a4.read_bytes()).hexdigest() == A4_ENTRY_SHA

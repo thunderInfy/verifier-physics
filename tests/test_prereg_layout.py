@@ -1,9 +1,9 @@
 """The preregistration layout (benchmark/ARTIFACT_PREREG.md, 2026-12-06 PREREG LAYOUT line; benchmark/prereg/README.md):
 the old file is frozen with that line last, later dated entries are files of benchmark/prereg/ named
-<YYYYMMDDTHHMMSSZ>-<slug>.md, INDEX.md is what benchmark/prereg/index.py writes, and no entry file is edited, renamed
-or deleted once committed (read from the git history; skipped in a shallow clone)."""
+<YYYYMMDDTHHMMSSZ>-<slug>.md, the generated table (benchmark/prereg/index.py) has one row per entry in file-name order
+and is not tracked, and no entry file is edited, renamed or deleted once committed (read from the git history; skipped
+in a shallow clone)."""
 import hashlib
-import os
 import subprocess
 from pathlib import Path
 
@@ -46,34 +46,44 @@ def test_entry_names_match_the_pattern():
         ix.entry_text(p)              # first line '- YYYY-MM-DD ', the date of the timestamp
 
 
-def test_index_is_current():
-    """INDEX.md is merged with git's union driver (.gitattributes), so its rows are checked as a multiset: the
-    header exact, row order free, no row missing, extra, duplicated or different from the generated one."""
+def test_directory_holds_only_entries_readme_and_index_py():
+    """Every tracked file of benchmark/prereg/ is an entry, README.md or index.py; INDEX.md may exist in a working
+    tree (generated locally) but is never tracked."""
     ix = prereg_index()
-    assert ix.stale((DIR / "INDEX.md").read_text(encoding="utf-8")) == [], \
-        "benchmark/prereg/INDEX.md is stale: run uv run python benchmark/prereg/index.py"
+    tracked = _git("ls-files", "--", "benchmark/prereg/").stdout.split()
+    assert tracked, "git ls-files found nothing under benchmark/prereg/"
+    for rel in tracked:
+        name = Path(rel).name
+        assert Path(rel).parent == Path("benchmark/prereg"), rel
+        assert name in ("README.md", "index.py") or ix.NAME.match(name), f"{rel}: not an entry, README.md or index.py"
+    on_disk = {p.name for p in DIR.iterdir() if p.name != "__pycache__"}
+    assert on_disk - {Path(r).name for r in tracked} <= {"INDEX.md"} | {p.name for p in ix.entry_files()}
 
 
-def test_index_is_union_merged():
-    attrs = (ROOT / ".gitattributes").read_text(encoding="utf-8").splitlines()
-    assert "benchmark/prereg/INDEX.md merge=union" in attrs
-    r = _git("check-attr", "merge", "--", "benchmark/prereg/INDEX.md")
-    assert r.stdout.strip().endswith("merge: union"), r.stdout + r.stderr
+def test_index_md_is_not_tracked():
+    assert _git("ls-files", "--", "benchmark/prereg/INDEX.md").stdout == ""
+    assert _git("check-ignore", "-q", "benchmark/prereg/INDEX.md").returncode == 0, "INDEX.md must be in .gitignore"
+    assert not (ROOT / ".gitattributes").exists() or "INDEX.md" not in (ROOT / ".gitattributes").read_text()
 
 
-def test_stale_rows_as_a_multiset():
+def test_generated_table_one_row_per_entry_in_file_name_order():
     ix = prereg_index()
-    want = ix.render().splitlines(keepends=True)
-    cut = want.index("|---|---|\n") + 1
-    head, rows = want[:cut], want[cut:]
-    assert len(rows) >= 2
-    assert ix.stale("".join(head + rows[::-1])) == []                         # order is free
-    assert ix.stale("".join(head + rows[1:])) != []                           # a missing row
-    assert ix.stale("".join(head + rows + rows[:1])) != []                    # a duplicate row
-    assert ix.stale("".join(head + rows + ["| `x.md` | - x |\n"])) != []      # an extra row
-    changed = rows[0].replace(" | - ", " | - CHANGED ", 1)
-    assert changed != rows[0] and ix.stale("".join(head + [changed] + rows[1:])) != []
-    assert ix.stale("".join(head[1:] + rows)) != []                           # a header line missing
+    names = [p.name for p in ix.entry_files()]
+    assert names == sorted(names, key=lambda n: (ix.NAME.match(n)[1], ix.NAME.match(n)[2]))
+    out = ix.render().splitlines()
+    rows = out[out.index("|---|---|") + 1:]
+    got = [r.split("`")[1] for r in rows]
+    assert got == names and len(set(got)) == len(got)
+    for row, p in zip(rows, ix.entry_files()):
+        assert row.startswith(f"| `{p.name}` | ") and row.endswith(" |")
+
+
+def test_stdout_prints_the_table():
+    import sys
+    r = subprocess.run([sys.executable, str(DIR / "index.py"), "--stdout"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert r.stdout == prereg_index().render()
+    assert subprocess.run([sys.executable, str(DIR / "index.py"), "--check"], capture_output=True).returncode != 0
 
 
 def test_entries_order_legacy_lines_then_files(tmp_path):
@@ -198,109 +208,3 @@ def test_history_check_on_a_tmp_repo(tmp_path):
     assert _git_in(root, "mv", str(entry), str(entry.with_name("20261208T000000Z-y.md"))).returncode == 0
     commit("entry renamed")
     assert any("removed or renamed" in m for m in _history_problems(root, entries(), ix.NAME))
-
-
-# --- INDEX.md under the union merge driver, in a temporary git repo with the repository's own .gitattributes ----
-
-def _union_repo(tmp_path, attributes=True):
-    """A tmp repo on branch main with one entry, its INDEX.md and (if `attributes`) this repository's .gitattributes,
-    all committed. Returns (root, commit, regen, check) where regen rewrites INDEX.md and check gives ix.stale()."""
-    ix = prereg_index()
-    root, commit = _tmp_repo(tmp_path)
-    assert _git_in(root, "checkout", "-q", "-b", "main").returncode == 0
-    d = root / "benchmark" / "prereg"
-    index = d / "INDEX.md"
-    if attributes:
-        (root / ".gitattributes").write_bytes((ROOT / ".gitattributes").read_bytes())
-
-    def regen():
-        index.write_text(ix.render(d), encoding="utf-8")
-
-    def check():
-        return ix.stale(index.read_text(encoding="utf-8"), ix.render(d))
-    (d / "20261210T000000Z-base.md").write_text("- 2026-12-10 PIN base: the first entry\n")
-    regen()
-    commit("base")
-    return root, commit, regen, check, d
-
-
-def _branch_adding(root, commit, regen, d, branch, name, first_line, from_="main"):
-    assert _git_in(root, "checkout", "-q", "-b", branch, from_).returncode == 0
-    (d / name).write_text(first_line + "\n")
-    regen()
-    commit(f"{branch}: add {name}")
-
-
-def _rebase(root, onto, branch):
-    return subprocess.run(["git", "-C", str(root), "-c", "core.editor=true", "rebase", onto, branch],
-                          capture_output=True, text=True, env={**os.environ, "GIT_EDITOR": "true"})
-
-
-def test_union_two_branches_adding_entries_rebase_cleanly(tmp_path):
-    """(1) Two branches each add an entry and regenerate INDEX.md; rebasing one onto the other has no conflict and
-    the check passes, although the union leaves the rows out of sorted order. Without the attribute the same
-    rebase conflicts (the failure this guards against)."""
-    for attributes in (True, False):
-        root, commit, regen, check, d = _union_repo(tmp_path / str(attributes), attributes)
-        if attributes:
-            r = _git_in(root, "check-attr", "merge", "--", "benchmark/prereg/INDEX.md")
-            assert r.stdout.strip().endswith("merge: union"), r.stdout
-        # b2's entry is older than b1's, so after b2 is rebased onto b1 the union puts its row after b1's
-        _branch_adding(root, commit, regen, d, "b1", "20261211T120000Z-one.md", "- 2026-12-11 PIN one: from b1")
-        _branch_adding(root, commit, regen, d, "b2", "20261211T110000Z-two.md", "- 2026-12-11 PIN two: from b2")
-        r = _rebase(root, "b1", "b2")
-        if not attributes:
-            assert r.returncode != 0 and "CONFLICT" in r.stdout + r.stderr, r.stdout + r.stderr
-            continue
-        assert r.returncode == 0, r.stdout + r.stderr
-        text = (d / "INDEX.md").read_text(encoding="utf-8")
-        assert "<<<<<<<" not in text and text.count("PIN one") == 1 and text.count("PIN two") == 1
-        assert text != prereg_index().render(d)        # rows out of order ...
-        assert check() == []                            # ... and still current as a multiset
-        regen()
-        assert check() == []
-
-
-def test_union_entry_added_without_regenerating_fails(tmp_path):
-    """(2) An entry added without regenerating INDEX.md fails the check."""
-    root, commit, regen, check, d = _union_repo(tmp_path)
-    (d / "20261211T120000Z-new.md").write_text("- 2026-12-11 PIN new: not indexed\n")
-    commit("entry without its row")
-    problems = check()
-    assert problems and all(p.startswith("missing") for p in problems), problems
-    regen()
-    assert check() == []
-
-
-def test_union_same_row_changed_on_both_branches_fails_until_regenerated(tmp_path):
-    """(3) Two branches change the same entry's first line differently, each regenerating INDEX.md. The rebase
-    conflicts on the entry file itself (no union there) but union-merges INDEX.md into both rows, old b1 and new b2.
-    With the entry resolved to b2's text the check fails (b1's row is stale); regenerating fixes it."""
-    root, commit, regen, check, d = _union_repo(tmp_path)
-    base = d / "20261210T000000Z-base.md"
-    for branch, title in (("b1", "TITLE ONE"), ("b2", "TITLE TWO")):
-        assert _git_in(root, "checkout", "-q", "-b", branch, "main").returncode == 0
-        base.write_text(f"- 2026-12-10 PIN base: {title}\n")
-        regen()
-        commit(f"{branch}: retitle")
-    r = _rebase(root, "b1", "b2")
-    assert r.returncode != 0, "the entry file itself must conflict"
-    unmerged = _git_in(root, "diff", "--name-only", "--diff-filter=U").stdout.split()
-    assert unmerged == ["benchmark/prereg/20261210T000000Z-base.md"], unmerged   # INDEX.md merged by union
-    text = (d / "INDEX.md").read_text(encoding="utf-8")
-    assert "<<<<<<<" not in text and "TITLE ONE" in text and "TITLE TWO" in text
-    # resolve the entry to b2's side (during a rebase, --theirs is the commit being replayed) and finish
-    assert _git_in(root, "checkout", "--theirs", "--", str(base)).returncode == 0
-    assert _git_in(root, "add", "-A").returncode == 0
-    r = subprocess.run(["git", "-C", str(root), "-c", "core.editor=true", "rebase", "--continue"],
-                       capture_output=True, text=True, env={**os.environ, "GIT_EDITOR": "true"})
-    assert r.returncode == 0, r.stdout + r.stderr
-    assert "TITLE TWO" in base.read_text()
-    problems = check()
-    assert any("TITLE ONE" in p and p.startswith("extra or stale") for p in problems), problems
-    # the case where neither surviving row is the generated one: both stale, the generated row missing
-    (d / "INDEX.md").write_text((d / "INDEX.md").read_text().replace("TITLE TWO", "TITLE THREE"), encoding="utf-8")
-    problems = check()
-    assert any(p.startswith("missing") for p in problems) and sum(p.startswith("extra") for p in problems) == 2
-    regen()
-    assert check() == []

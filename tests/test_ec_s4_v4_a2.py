@@ -7,6 +7,8 @@ them from the `a2` fixture (sys.modules / sys.path swapped and restored, as test
 import json
 import sys
 from pathlib import Path
+
+from conftest import prereg_index
 from types import SimpleNamespace
 
 import pytest
@@ -57,7 +59,7 @@ def test_entries():
     assert "fragment rule" in text and "G0" in text and V4_READER_TREE in text
     c = CLARIFY.read_text()
     assert c.startswith("- 2026-12-11 CLARIFY EC S4 READER V4 A2 TAG RULE") and ENTRY_SHA in c
-    index = (PREREG / "INDEX.md").read_text()
+    index = prereg_index().render()
     assert ENTRY.name in index and CLARIFY.name in index
 
 

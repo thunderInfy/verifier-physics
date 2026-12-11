@@ -10,6 +10,8 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+
+from conftest import prereg_index
 from types import SimpleNamespace
 
 import pytest
@@ -72,7 +74,7 @@ def test_entry_and_amendment():
     assert "BOTH, mostly a TIGHTENING" in text and V4_READER_TREE in text and FROZEN_TREE in text
     am = AMEND.read_text()
     assert ENTRY_SHA in am and "beb1d1a64996969d32ee097a9cfd9e3f98f0d25ebb3779f81c3c6dd8347544fe" in am
-    index = (PREREG / "INDEX.md").read_text()
+    index = prereg_index().render()
     assert ENTRY.name in index and AMEND.name in index
 
 

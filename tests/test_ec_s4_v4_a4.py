@@ -10,6 +10,8 @@ import json
 import sys
 from fractions import Fraction
 from pathlib import Path
+
+from conftest import prereg_index
 from types import SimpleNamespace
 
 import pytest
@@ -72,7 +74,7 @@ def test_entry():
     for s in ("VERIFIED-UNDER", "G0", "series branch", "file's sha256", V4_READER_TREE, FROZEN_TREE,
               "coverage AND tightening"):
         assert s in text, s
-    assert ENTRY.name in (PREREG / "INDEX.md").read_text()
+    assert ENTRY.name in prereg_index().render()
 
 
 def test_reader_trees_untouched(a4):

@@ -1,17 +1,18 @@
 """The implicit-Krawczyk ladder prereg entry and its oracle (benchmark/ikraw/): physverify never imports the oracle,
 the oracle imports nothing from physverify, a rerun reproduces ORACLE_OUT.txt verbatim with no mismatch, every value
-the oracle checks appears in the entry's row of the same ID, and INDEX.md lists the entry."""
+the oracle checks appears in the entry's row of the same ID, and the prereg index (benchmark/prereg/index.py) lists the entry."""
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+from conftest import prereg_index
 
 ROOT = Path(__file__).resolve().parents[1]
 IKRAW = ROOT / "benchmark" / "ikraw"
 ORACLE = IKRAW / "expected_oracle.py"
 OUT = IKRAW / "ORACLE_OUT.txt"
 ENTRY = ROOT / "benchmark" / "prereg" / "20261209T112416Z-prereg-ikraw-ladder.md"
-INDEX = ROOT / "benchmark" / "prereg" / "INDEX.md"
 ROW = re.compile(r"^  ([NMCP]\d+[a-z]?) ")
 CHECK = re.compile(r"^  CHECK (\S+) (.*?) := (.*)$")
 FACT = re.compile(r"^  CHECK (\S+) (.*): (yes|no)$")
@@ -66,4 +67,4 @@ def test_entry_counts_and_index():
     assert len(rows) == 23
     first = ENTRY.read_text(encoding="utf-8").split("\n", 1)[0]
     assert first.startswith("- 2026-12-09 PREREG IKRAW LADDER: ") and "23 rows, 41 claims" in first
-    assert f"| `{ENTRY.name}` | {first} |" in INDEX.read_text(encoding="utf-8")
+    assert f"| `{ENTRY.name}` | {first} |" in prereg_index().render()

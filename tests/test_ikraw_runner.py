@@ -12,6 +12,8 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
+from conftest import prereg_index
+
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -648,7 +650,7 @@ def test_the_clarification_entry_exists_is_indexed_and_matches_the_grader():
     text = CLARIFY.read_text(encoding="utf-8")
     first = text.split("\n")[0]
     assert first.startswith("- 2026-12-09 PREREG IKRAW LADDER CLARIFICATION (committed before any ladder run")
-    assert CLARIFY.name in (ROOT / "benchmark" / "prereg" / "INDEX.md").read_text(encoding="utf-8")
+    assert CLARIFY.name in prereg_index().render()
     assert L.ENTRY.split("/")[-1] in first
     for k in range(1, 11):
         assert f"  ({k}) " in text and "Entry silent/loose, decided before any run" in text

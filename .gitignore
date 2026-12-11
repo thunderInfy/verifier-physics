@@ -8,3 +8,6 @@ research/
 tools/vm.local.sh
 .env
 .env.*
+
+# generated on demand by benchmark/prereg/index.py; the entry files are the record
+/benchmark/prereg/INDEX.md

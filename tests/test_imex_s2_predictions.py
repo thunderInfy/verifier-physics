@@ -1,10 +1,12 @@
 """The IMEX stage 2 PREDICTIONS prereg entry: it cites the sha256 of the committed reconciled triage, every graded key
 (in scope, not LIMIT) has exactly one prediction row, the 4 LIMIT and 11 OUT keys are listed without predictions, the
-table covers all 74 keys, and INDEX.md lists the entry."""
+table covers all 74 keys, and the prereg index (benchmark/prereg/index.py) lists the entry."""
 import hashlib
 import json
 import re
 from pathlib import Path
+
+from conftest import prereg_index
 
 ROOT = Path(__file__).resolve().parents[1]
 PREREG = ROOT / "benchmark" / "prereg"
@@ -103,4 +105,4 @@ def test_every_prediction_row_is_complete():
 def test_entry_is_indexed():
     first = _text().split("\n", 1)[0]
     assert first.startswith("- 2026-12-09 PREREG IMEX S2 PREDICTIONS (written after triage, before any reading (d))")
-    assert f"| `{_entry().name}` | {first} |" in (PREREG / "INDEX.md").read_text(encoding="utf-8")
+    assert f"| `{_entry().name}` | {first} |" in prereg_index().render()

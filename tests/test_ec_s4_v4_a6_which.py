@@ -8,6 +8,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+from conftest import prereg_index
 from types import SimpleNamespace
 
 import pytest
@@ -57,7 +59,7 @@ def test_entry_is_pinned_and_indexed():
     text = ENTRY.read_text()
     assert "ada214e928c87a88d4660bc778c1b2f14d3b54b17e76f4021e94e34c6723808d" in text      # the A6 entry
     assert "written before the check script exists" in text
-    assert ENTRY.name in (PREREG / "INDEX.md").read_text()
+    assert ENTRY.name in prereg_index().render()
 
 
 def test_record_shape_and_counts():

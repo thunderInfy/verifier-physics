@@ -13,10 +13,10 @@ entry add two different files, so they never conflict.
    ``- 2026-12-07 PIN `benchmark/artifacts/SEEN.jsonl` sha256 `<hex>`: <why>``. Write it exactly as you would have
    appended it to ARTIFACT_PREREG.md; the tests and tools parse it the same way. Further lines are allowed (indent
    them two spaces, as continuation lines were in the old file).
-3. Regenerate the index: `uv run python benchmark/prereg/index.py`, and commit the entry and INDEX.md together.
+3. Commit the entry file alone. There is no index file to regenerate or commit.
 
-INDEX.md merges with git's union driver (`.gitattributes`), so parallel branches that each add a row rebase cleanly.
-The test compares its rows to index.py's as a multiset (order free; missing, extra, duplicate or changed rows fail).
+The directory listing is the index: entries are the timestamped files, committed and never edited, in file-name order.
+To print the table, `uv run python benchmark/prereg/index.py --stdout` (INDEX.md is not tracked).
 
 Never edit, rename or delete an entry file once it is committed (tests/test_prereg_layout.py checks the git history:
 each entry has exactly one commit, the one that adds it). To correct an entry, add a new entry that says so

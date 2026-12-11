@@ -1,14 +1,15 @@
 """The IMEX stage 2 triage addendum prereg entry: every sha256 it writes equals the hash of the named file or folder on
 disk (folders by the listing rule of benchmark/imex_s2/make_triage_inputs.py, as INPUT_HASHES.json states it), the
-controls key's sha256 matches, no other hash appears, and INDEX.md lists the entry."""
+controls key's sha256 matches, no other hash appears, and the prereg index (benchmark/prereg/index.py) lists the entry."""
 import hashlib
 import json
 import re
 from pathlib import Path
 
+from conftest import prereg_index
+
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY = ROOT / "benchmark" / "prereg" / "20261209T125137Z-prereg-imex-s2-triage.md"
-INDEX = ROOT / "benchmark" / "prereg" / "INDEX.md"
 TRIAGE = ROOT / "benchmark" / "imex_s2" / "triage"
 KEY = ROOT / "benchmark" / "imex_s2" / "triage_controls_key.json"
 DOCS = ROOT / "benchmark" / "claims_r5" / "docs"
@@ -84,4 +85,4 @@ def test_no_other_hash_in_the_entry():
 def test_entry_is_indexed():
     first = _text().split("\n", 1)[0]
     assert first.startswith("- 2026-12-09 PREREG IMEX S2 TRIAGE ADDENDUM ")
-    assert f"| `{ENTRY.name}` | {first} |" in INDEX.read_text(encoding="utf-8")
+    assert f"| `{ENTRY.name}` | {first} |" in prereg_index().render()
