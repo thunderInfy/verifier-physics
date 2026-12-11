@@ -15,6 +15,9 @@ entry add two different files, so they never conflict.
    them two spaces, as continuation lines were in the old file).
 3. Regenerate the index: `uv run python benchmark/prereg/index.py`, and commit the entry and INDEX.md together.
 
+INDEX.md merges with git's union driver (`.gitattributes`), so parallel branches that each add a row rebase cleanly.
+The test compares its rows to index.py's as a multiset (order free; missing, extra, duplicate or changed rows fail).
+
 Never edit, rename or delete an entry file once it is committed (tests/test_prereg_layout.py checks the git history:
 each entry has exactly one commit, the one that adds it). To correct an entry, add a new entry that says so
 (a CORRECTION or AMEND line), as before.

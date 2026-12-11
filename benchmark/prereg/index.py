@@ -10,11 +10,17 @@ dated line read it through here, so an entry is found whichever of the two place
 
     uv run python benchmark/prereg/index.py           # rewrite INDEX.md
     uv run python benchmark/prereg/index.py --check   # exit 1 if INDEX.md is stale
+
+INDEX.md is merged with git's union driver (.gitattributes), so two branches that each add a row rebase without a
+conflict. The check therefore reads the rows as a multiset (`stale`): the header must be exact, row order is free,
+and a missing, extra, duplicate or changed row is stale. A row edited on both sides of a union merge comes out as two
+rows (old and new), which the check catches. index.py itself always writes the rows sorted.
 """
 from __future__ import annotations
 
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -102,7 +108,30 @@ def render(directory: Path | None = None) -> str:
     ]) + "\n"
 
 
+def stale(committed: str, expected: str | None = None) -> list[str]:
+    """What is wrong with `committed` (an INDEX.md text) against `expected` (default: render()); [] if current.
+
+    The header (every line up to and including the table's '|---|---|' line) must equal the generated one; the rows
+    after it are compared as a multiset, so their order does not matter but a missing, extra, duplicated or changed
+    row does (a changed row shows as one missing and one extra)."""
+    exp = (render() if expected is None else expected).splitlines()
+    cut = exp.index("|---|---|") + 1
+    got = committed.splitlines()
+    out = []
+    if got[:cut] != exp[:cut]:
+        out.append("the header differs from the generated one")
+    have, want = Counter(got[cut:]), Counter(exp[cut:])
+    for row in sorted((want - have).elements()):
+        out.append(f"missing or changed row: {row[:120]}")
+    for row in sorted((have - want).elements()):
+        out.append(("duplicate row: " if row in want else "extra or stale row: ") + row[:120])
+    return out
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--check"]:
-        sys.exit(0 if INDEX.read_text(encoding="utf-8") == render() else 1)
+        problems = stale(INDEX.read_text(encoding="utf-8"))
+        if problems:
+            print("\n".join(problems), file=sys.stderr)
+        sys.exit(1 if problems else 0)
     INDEX.write_text(render(), encoding="utf-8")
