@@ -1,0 +1,713 @@
+{
+ "toys": [
+  {
+   "id": "nt_construct_field",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "T1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "parse:namedtuple",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN"
+   },
+   "why": "The fields are the cons2prim values, read by name.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "nt_shorthand_construct",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "T2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "parse:namedtuple",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN"
+   },
+   "why": "`(; rho, v1, p)` is (rho = rho, ...).",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "nt_destructure",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "T3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "parse:namedtuple",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN"
+   },
+   "why": "`(; rho, v1, p) = nt` binds by name.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "nt_destructure_reordered",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "T4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "parse:namedtuple",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN"
+   },
+   "why": "Destructuring by name: the order of the names does not matter.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "nt_positional_destructure",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "T5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "parse:namedtuple",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN"
+   },
+   "why": "Positional destructuring iterates the values in construction order: rho, v1, p.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "nt_field_of_call",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "T6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "parse:namedtuple",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN"
+   },
+   "why": "A field of a call's NamedTuple result.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "nt_field_in_helper",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "T7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "parse:namedtuple",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN"
+   },
+   "why": "An untyped helper's parameter holds the NamedTuple; prim.p is its field.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "nt_run14_shape",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "T8",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "parse:namedtuple",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN"
+   },
+   "why": "Forward declaration, then the NamedTuple primitive state, read by field access in the flux.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "nt_flux_bug",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "T9",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "parse:namedtuple",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN"
+   },
+   "why": "f2 has the wrong sign of the pressure: consistency fails at uL = uR.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_wrong_field_name",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN"
+   },
+   "why": "The tuple has no field pres: Julia raises an error.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_wrong_field_destructure",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN"
+   },
+   "why": "Destructuring a field the tuple does not have: Julia raises an error.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_local_named_like_field",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "parse:namedtuple",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN"
+   },
+   "why": "A local named rho does not change prim_ll.rho: a field is read from its tuple.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_shorthand_takes_reassigned_local",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "parse:namedtuple",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN"
+   },
+   "why": "The shorthand takes the current value 2p: the flux's pressure is doubled, consistency fails.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_field_order_by_name",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "parse:namedtuple",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN"
+   },
+   "why": "Construction order p, v1, rho; read by field name, so the order does not matter.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_field_order_positional",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "parse:namedtuple",
+     "helper:math"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN"
+   },
+   "why": "Read as written: rho_ll gets p and p_ll gets rho; consistency fails.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_splat",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN"
+   },
+   "why": "A NamedTuple built from a splat is refused.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_splat_with_field",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M8",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN"
+   },
+   "why": "A NamedTuple built from a splat is refused.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_duplicate_field",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M9",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN"
+   },
+   "why": "Julia rejects a repeated field name.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_positional_index",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M10",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN"
+   },
+   "why": "Indexing a NamedTuple is not read.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_returns_namedtuple",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M11",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN"
+   },
+   "why": "The flux's result is a NamedTuple, not a vector of scalars.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_field_of_non_namedtuple_local",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M12",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN"
+   },
+   "why": "eq holds the equations, not a NamedTuple: the frozen reason 'field access .gamma' is kept.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_arith_on_namedtuple",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M13",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN"
+   },
+   "why": "Julia has no + for NamedTuples.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mut_destructure_non_namedtuple",
+   "rule": "A5 [parse:namedtuple]",
+   "entry": "M14",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN"
+   },
+   "why": "cons2prim returns an SVector: `(; rho, v1, p) = ` on it is not read (Julia: no field rho).",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  }
+ ]
+}
