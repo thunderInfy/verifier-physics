@@ -29,10 +29,15 @@ a2 = tripwire_v4.py + svector_ctor.py (A1 pre-pass, v4 reader, A2); a6 = tripwir
 | g4_rebound_after_use | B8 | VERIFIED | VERIFIED [ctor:SVector helper:math overload:package-math] | VERIFIED [ctor:SVector helper:math overload:package-math] | admitted |  | yes |
 | g4_passed_on_rebound | B9 | VERIFIED | VERIFIED [ctor:SVector helper:math overload:package-math] | VERIFIED [ctor:SVector helper:math overload:package-math] | admitted |  | yes |
 | g3_g4_callee_param_rebound | B10 | VERIFIED | VERIFIED [ctor:SVector helper:math overload:package-math] | VERIFIED [ctor:SVector helper:math overload:package-math] | admitted |  | yes |
+| g4_bare_local | B11 | VERIFIED | VERIFIED [ctor:SVector helper:math overload:package-math] | VERIFIED [ctor:SVector helper:math overload:package-math] | admitted |  | yes |
+| g4_rebound_and_qualified | B12 | UNKNOWN | UNKNOWN (external call: SVector (A2: a qualified X.SVector(...))) [helper:math overload:package-math] | UNKNOWN (external call: SVector (A2: a qualified X.SVector(...))) [helper:math overload:package-math] | refused |  | yes |
+| g4_rebound_typeassert | B13 | VERIFIED | VERIFIED [ctor:SVector helper:math overload:package-math] | VERIFIED [ctor:SVector helper:math overload:package-math] | admitted |  | yes |
+| g4_rebound_paren | B14 | VERIFIED | VERIFIED [ctor:SVector helper:math overload:package-math] | VERIFIED [ctor:SVector helper:math overload:package-math] | admitted |  | yes |
+| g4_rebound_namedtuple | B15 | ['VERIFIED', 'UNKNOWN'] | VERIFIED [ctor:SVector helper:math overload:package-math parse:namedtuple] | VERIFIED [ctor:SVector helper:math overload:package-math parse:namedtuple] | admitted |  | yes |
 | g4_float_arg | U1 | UNKNOWN | UNKNOWN (external call: pick) [overload:package-math] | UNKNOWN (external call: pick) [overload:package-math] | admitted |  | yes |
 | g4_untyped_index | U2 | UNKNOWN | UNKNOWN (unparsed: index that is not a literal or the orientation) [overload:package-math] | UNKNOWN (unparsed: index that is not a literal or the orientation) [overload:package-math] | admitted |  | yes |
 
-24 / 25 as expected.
+29 / 30 as expected.
 
 ## a2gap
 

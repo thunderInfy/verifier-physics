@@ -172,6 +172,21 @@ TOYS = [
         "UNKNOWN", "unparsed", "The rebinding two calls deep.", "refused", True, "VERIFIED", ARGERR),
     toy("g3_g4_callee_param_rebound", "B10", g3(*X5_FLUX, eq=[VEL_AT_REBOUND]),
         "UNKNOWN", "unparsed", "X5 with the callee's index parameter rebound.", "refused", True, "VERIFIED", ARGERR),
+    # amendment 20261211T213146Z: B11-B15
+    toy("g4_bare_local", "B11", g4(eq=[pick_body("    local i\n    return v[i]\n")]),
+        "UNKNOWN", "unparsed", "A bare local declaration of the index name: the reader keeps the value, Julia does not "
+        "load the method.", "refused", True, "VERIFIED", "load error"),
+    toy("g4_rebound_and_qualified", "B12",
+        g4(("    return SVector(f1, f2, f3)", "    return StaticArrays.SVector(f1, f2, f3)"),
+           eq=[pick_body("    i = i / 1\n    return v[i]\n")]),
+        "UNKNOWN", "external call", "(iii) and (viii) both fail; (iii) comes first in the order.", "refused", True,
+        "UNKNOWN", ARGERR),
+    toy("g4_rebound_typeassert", "B13", g4(eq=[pick_body("    i::Float64 = i / 1\n    return v[i]\n")]),
+        "UNKNOWN", "unparsed", "A typeassert target.", "refused", True, "VERIFIED", ARGERR),
+    toy("g4_rebound_paren", "B14", g4(eq=[pick_body("    (i) = i / 1\n    return v[i]\n")]),
+        "UNKNOWN", "unparsed", "A parenthesised target.", "refused", True, "VERIFIED", ARGERR),
+    toy("g4_rebound_namedtuple", "B15", g4(eq=[pick_body("    (; i) = (i = i / 1,)\n    return v[i]\n")]),
+        "UNKNOWN", "unparsed", "A named-tuple destructuring target.", "refused", True, ["VERIFIED", "UNKNOWN"], ARGERR),
     # reader-level
     toy("g4_float_arg", "U1", g4(*both("rho_ll = pick(prim_ll, orientation)", "rho_ll = pick(prim_ll, orientation / 1)")),
         "UNKNOWN", "external call", "A Float64 argument for an Integer parameter: no method (MethodError).", None,

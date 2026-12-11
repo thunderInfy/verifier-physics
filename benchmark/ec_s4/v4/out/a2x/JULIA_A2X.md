@@ -43,8 +43,13 @@ Julia and StaticArrays: 1.10.14 StaticArrays 1.9.26. Each toy in its own process
 | B8 | g4_rebound_after_use | reference | reference | 0.0	(0.08227222421620616, 0.9490275596733585, 0.248431796032 | yes |
 | B9 | g4_passed_on_rebound | ArgumentError | throws ArgumentError |  | yes |
 | B10 | g3_g4_callee_param_rebound | ArgumentError | throws ArgumentError |  | yes |
+| B11 | g4_bare_local | load error | load error ErrorException | syntax: local variable name "i" conflicts with an argument | yes |
+| B12 | g4_rebound_and_qualified | ArgumentError | throws ArgumentError |  | yes |
+| B13 | g4_rebound_typeassert | ArgumentError | throws ArgumentError |  | yes |
+| B14 | g4_rebound_paren | ArgumentError | throws ArgumentError |  | yes |
+| B15 | g4_rebound_namedtuple | ArgumentError | throws ArgumentError |  | yes |
 | U1 | g4_float_arg | MethodError | throws MethodError |  | yes |
 | U2 | g4_untyped_index | reference | reference | 0.0	(0.08227222421620616, 0.9490275596733585, 0.248431796032 | yes |
 
-25 of 25 as the entry says.
+30 of 30 as the entry says.
 

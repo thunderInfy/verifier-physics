@@ -81,7 +81,8 @@ def viii(g) -> bool:
 def checks(t, g, label="new", stack="a6"):
     e = t["expected"]
     if label == "main" and "main" in e:
-        return {"counted_vs_main_prediction": g["counted"] == e["main"]}
+        allowed = e["main"] if isinstance(e["main"], list) else [e["main"]]
+        return {"counted_vs_main_prediction": g["counted"] in allowed}
     c = R3.checks(t, g)
     if stack == "a2":          # no A3 in this stack: its state is not recorded
         c.pop("a3", None)

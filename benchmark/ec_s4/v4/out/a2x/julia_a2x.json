@@ -234,6 +234,46 @@
    "as_expected": true
   },
   {
+   "id": "g4_bare_local",
+   "entry": "B11",
+   "expected": "load error",
+   "got": "load error ErrorException",
+   "detail": "syntax: local variable name \"i\" conflicts with an argument",
+   "as_expected": true
+  },
+  {
+   "id": "g4_rebound_and_qualified",
+   "entry": "B12",
+   "expected": "ArgumentError",
+   "got": "throws ArgumentError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
+   "id": "g4_rebound_typeassert",
+   "entry": "B13",
+   "expected": "ArgumentError",
+   "got": "throws ArgumentError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
+   "id": "g4_rebound_paren",
+   "entry": "B14",
+   "expected": "ArgumentError",
+   "got": "throws ArgumentError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
+   "id": "g4_rebound_namedtuple",
+   "entry": "B15",
+   "expected": "ArgumentError",
+   "got": "throws ArgumentError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
    "id": "g4_float_arg",
    "entry": "U1",
    "expected": "MethodError",
