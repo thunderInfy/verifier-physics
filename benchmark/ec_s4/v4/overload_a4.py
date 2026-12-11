@@ -11,8 +11,10 @@ Two parts.
   20261211T134848Z) a local name assigned exactly once before the switch to a float literal, convert(T, literal) or
   T(literal), read as the exact value of its rounding (`_nb_threshold`); amendment 20261211T165642Z: an inline
   literal too is read at the value the comparison executes with (`_inline_threshold`), the comparison's type is read
-  from the argument types (`q_types`; another type refused) and recorded, and a body that rebinds an argument is
-  refused (`_rebinds`); the series side is
+  from the argument types (`q_types`; another type refused) and recorded; amendment 20261211T201116Z: the body is
+  read by an allowlist (`allowlist`, after every other rule: the definition, every statement and expression must be
+  what the A4 reading models, anything else refused with its node kind; it replaced the series-side blocklist, the
+  rebound-argument check and the threshold's scope scan); the series side's value is
   not read; the log side must be the exact formula (hypothesis H_L) or is a "wrong log branch" (admitted for the
   reading only; A4 then never returns VERIFIED / VERIFIED-UNDER). sqrt: M2 and M3 acceptances carry H_S ">= 0"; a guard
   decided on x > 0 only (`x <= 0`, `x > 0`) is new and carries H_S "> 0". Refusals keep the A3' reason text.
@@ -30,6 +32,7 @@ from __future__ import annotations
 import contextlib
 import hashlib
 import json
+import re
 from fractions import Fraction
 from pathlib import Path
 import sys
@@ -54,7 +57,6 @@ G0_REASON = ("G0: the key's claim is about floating-point behaviour; A4 reads a 
              "over R")
 SERIES_REASON = "series branch: no counterexample point where every helper call is in its log branch"
 MARGIN = 1 + Fraction(1, 2 ** 50)         # entry 7: q strictly above thr (1 + 2^-50) at a witness
-FORBIDDEN_NEAR = {"for", "while", "try", "innerfunction", "lambda", "comprehension"}
 DEFAULT_POSITIVE = {"euler": {"rho", "p", "G"}, "swe": {"h", "g"}, "burgers": set(), "advection": set()}
 READER_POSITIVE = {"rho", "p", "h", "G", "g"}
 Q_TEXT = {"f2": "((x - y)/(x + y))^2", "ratio_xy": "|x/y - 1|", "ratio_yx": "|y/x - 1|", "diff": "|x - y|"}
@@ -168,22 +170,6 @@ def _q_kind(t):
     raise Refuse("the switch quantity is not ((x - y)/(x + y))^2, |x/y - 1|, |y/x - 1| or |x - y|")
 
 
-def _check_near(stmts):
-    """Entry 4(a): the series side is not read for its value, but must hold no loop, try, nested function or
-    mutation."""
-    for s in stmts:
-        for nd in J.walk_nodes(s):
-            if nd.kind in FORBIDDEN_NEAR:
-                raise Refuse(f"series side has a {nd.kind}")
-            # an opassign node is (op, target, value): its target is args[1] (amendment 20261211T165642Z: reading
-            # args[0], the operator text, crashed on `s += ...` in the series side)
-            target = nd.args[0] if nd.kind == "assign" else nd.args[1] if nd.kind == "opassign" else None
-            if target is not None and PM._unparen(target).kind in ("index", "field"):
-                raise Refuse("series side assigns into an index or a field")
-            if nd.kind == "call" and nd.args[0].kind == "id" and nd.args[0].args[0].endswith("!"):
-                raise Refuse("series side calls a mutating function")
-
-
 def _value(stmts, env, x, y, tvars):
     """A straight path: assignments, then a return or a final expression -> its tree."""
     env = dict(env)
@@ -268,23 +254,16 @@ def _nb_threshold(fd, body, lead, nd, tvars):
         raise Refuse(f"{n} is a type parameter")
     admitted = [s for s in lead if s.kind == "assign" and PM._unparen(s.args[0]).kind == "id"
                 and PM._unparen(s.args[0]).args[0] == n]
+    # N1's scan: every other assignment / op-assignment of the name (its N4 scope scan, which looked for let, for,
+    # local/global/const, macro, closure parameter, nested function and try, is deleted by amendment 20261211T201116Z:
+    # the allowlist refuses every one of those kinds anywhere in the body)
     others = []
     for z in J.walk_nodes(body):
         k = z.kind
-        if k in ("innerfunction", "try"):
-            raise Refuse(f"the body holds a nested {'function' if k == 'innerfunction' else 'try'}, which the "
-                         f"parser does not open: a rebinding of {n} cannot be ruled out")
         if k == "assign" and n in _ids(z.args[0]) and not any(z is s for s in admitted):
             others.append(f"assignment at line {z.line}")
         elif k == "opassign" and n in _ids(z.args[1]):
             others.append(f"op-assignment at line {z.line}")
-        elif k == "let" and any((b.kind == "id" and b.args[0] == n)
-                                or (b.kind == "assign" and n in _ids(b.args[0])) for b in z.args[0]):
-            others.append(f"let binding at line {z.line}")
-        elif k in ("for", "comprehension", "local", "global", "const", "macrocall") and n in _ids(z.args):
-            others.append(f"{k} at line {z.line}")
-        elif k == "lambda" and n in _ids(z.args[0]):
-            others.append(f"closure parameter at line {z.line}")
     if not admitted:
         if others:
             raise Refuse(f"{n} is not assigned before the switch ({'; '.join(others)})")
@@ -322,7 +301,7 @@ def _nb_threshold(fd, body, lead, nd, tvars):
     types = "any" if conv is None else TYPES_PARAM if conv in tvars else conv
     return {"thr_name": n, "thr_text": lit.args[0], "value": val, "thr_assign": PM._txt(r),
             "thr_assign_where": f"{fd.file}:{a.line}", "thr_exact": exact_text(val), "thr_types": types,
-            "thr_literal_type": LIT_FORMAT[info["kind"]],
+            "thr_literal_type": LIT_FORMAT[info["kind"]], "stmt": a,
             "thr_types_set": ({LIT_FORMAT[info["kind"]]} if conv is None else {"Float64", "BigFloat"} if conv in tvars
                               else {conv})}
 
@@ -377,21 +356,123 @@ def types_text(ts):
     return s[0] if len(s) == 1 else ", ".join(s[:-1]) + " or " + s[-1]
 
 
-def _rebinds(body, n):
-    """Part 3: where the body rebinds the name n (an argument), or None."""
-    for z in J.walk_nodes(body):
-        if z.kind == "assign" and n in _ids(z.args[0]):
-            return f"assignment at line {z.line}"
-        if z.kind == "opassign" and n in _ids(z.args[1]):
-            return f"op-assignment at line {z.line}"
-        if z.kind == "let" and any((b.kind == "id" and b.args[0] == n)
-                                   or (b.kind == "assign" and n in _ids(b.args[0])) for b in z.args[0]):
-            return f"let binding at line {z.line}"
-        if z.kind in ("local", "global", "const"):
-            d = z.args[0]
-            if n in _ids(d.args[0] if d.kind == "assign" else d):
-                return f"{z.kind} declaration at line {z.line}"
-    return None
+# ------------------------------------------------------------------ amendment 20261211T201116Z: the body allowlist
+
+KNOWN_CALLS = ("log", "abs", "convert", "oftype", "zero", "one")
+DEF_MACROS = ("inline", "noinline")
+SCOPE_KINDS = ("let", "for", "while", "comprehension", "local", "global", "const", "macrocall", "lambda",
+               "innerfunction", "try")
+OUTSIDE = " is outside the A4 allowlist"
+
+
+def _outside(nd, what):
+    """Refuse a node the allowlist does not hold: the cause names its kind and line."""
+    raise Refuse(f"{nd.kind} at line {nd.line or '?'} ({what}){OUTSIDE}")
+
+
+def allowlist(src, fd, lead, qn, near, far, x, y, tvars, nb):
+    """Part 2 of the amendment: refuse the method unless its definition, every statement of the Lead and of both
+    sides, and the switch quantity lie in what the A4 reading models (the series side: what ec_pm._ev models and
+    what has no effect). Runs after every earlier rule of read_helper has admitted the body."""
+    if fd.rettype is not None:
+        raise Refuse(f"return type ::{fd.rettype} at line {fd.line} (the conversion of the value is not modelled)"
+                     f"{OUTSIDE}")
+    for m in fd.macros:
+        if m[0] not in DEF_MACROS:
+            raise Refuse(f"macro @{m[0]} on the definition at line {m[2]}{OUTSIDE}")
+    reserved = set(tvars) | set(FLOAT_TYPES) | set(KNOWN_CALLS)
+
+    def target(s, names):
+        t = PM._unparen(s.args[0])
+        if t.kind != "id":
+            _outside(s, f"assignment to {PM._txt(t)}, not a plain name")
+        n = t.args[0]
+        if n in (x, y):
+            raise Refuse(f"argument {n} is rebound in the body (assignment at line {s.line}){OUTSIDE}")
+        if n in reserved:
+            raise Refuse(f"assignment to {n} at line {s.line}, a name the reading calls or a type{OUTSIDE}")
+        if n in names:
+            raise Refuse(f"{n} assigned twice (line {s.line}; single assignment){OUTSIDE}")
+        return n
+
+    def expr(nd, names, series):
+        k, a = nd.kind, nd.args
+        if k == "paren":
+            return expr(a[0], names, series)
+        if k == "num":
+            try:
+                read_literal(a[0])
+            except ValueError as e:
+                return _outside(nd, f"literal {a[0]}: {e}")
+            return None
+        if k == "id":
+            if a[0] not in names and a[0] not in (x, y):
+                raise Refuse(f"id at line {nd.line or '?'} (name {a[0]} is not bound before line {nd.line or '?'})"
+                             f"{OUTSIDE}")
+            return None
+        if k == "unop" and a[0] in ("-", "+"):
+            return expr(a[1], names, series)
+        if k == "binop" and a[0] in ("+", "-", "*", "/"):
+            expr(a[1], names, series)
+            return expr(a[2], names, series)
+        if k == "binop" and a[0] == "^" and Scanner.int_literal(a[2]) is not None:
+            return expr(a[1], names, series)
+        if k == "binop" and a[0] == "//" and series and Scanner.int_literal(a[1]) is not None \
+                and Scanner.int_literal(a[2]) is not None:
+            if src.funcs.get("//"):
+                raise Refuse(f"// at line {nd.line or '?'}: the source defines a method of //{OUTSIDE}")
+            return None
+        if k == "macrocall" and series and a[0] == "evalpoly" and len(a[1]) >= 2:
+            if any(re.search(r"\bmacro\s+evalpoly\b", t) for t in src.texts.values()):
+                raise Refuse(f"@evalpoly at line {nd.line or '?'}: the source defines a macro evalpoly{OUTSIDE}")
+            for z in a[1]:
+                expr(z, names, series)
+            return None
+        if k == "call" and a[0].kind == "id" and not a[2] and not any(z.kind == "splat" for z in a[1]):
+            f, args = a[0].args[0], [PM._unparen(z) for z in a[1]]
+            if f not in KNOWN_CALLS:
+                raise Refuse(f"call to {f} at line {nd.line or '?'} (not in the A4 known-function list){OUTSIDE}")
+            if f == "abs" and (src.funcs.get("abs") or src.hidden_why("abs", helpers_too=True)):
+                j = PM.judge(src, "abs")
+                if not j.ok:
+                    raise Refuse(f"its abs is the package's abs, which is not abs: {j.detail}")
+            if f in ("log", "abs") and len(args) == 1:
+                return expr(args[0], names, series)
+            if f == "convert" and len(args) == 2 and args[0].kind == "id" and (args[0].args[0] in tvars
+                                                                              or args[0].args[0] == "Float64"):
+                return expr(args[1], names, series)
+            if f == "oftype" and len(args) == 2 and args[0].kind == "id" and (args[0].args[0] in names
+                                                                             or args[0].args[0] in (x, y)):
+                return expr(args[1], names, series)
+            if f in ("zero", "one") and len(args) == 1 and args[0].kind == "id" and (
+                    args[0].args[0] in names or args[0].args[0] in (x, y) or args[0].args[0] in tvars
+                    or args[0].args[0] in FLOAT_TYPES):
+                return None
+            return _outside(nd, f"{f} with these arguments")
+        return _outside(nd, PM._txt(nd) if k not in SCOPE_KINDS else "a scope, binding or effect")
+
+    lead_names = set()
+    for s in lead:
+        n = target(s, lead_names)
+        if nb is None or s is not nb["stmt"]:       # the threshold's own assignment: the threshold rule models it
+            expr(s.args[1], lead_names, False)
+        lead_names.add(n)
+    expr(qn, lead_names, False)
+    for side, series in ((near, True), (far, False)):
+        names = set(lead_names)
+        for k, s in enumerate(side):
+            if s.kind == "assign":
+                n = target(s, names)
+                expr(s.args[1], names, series)
+                names.add(n)
+            elif s.kind == "return" and s.args[0] is not None:
+                expr(s.args[0], names, series)
+                if k != len(side) - 1:
+                    raise Refuse(f"statement after a return at line {side[k + 1].line}{OUTSIDE}")
+            elif k == len(side) - 1 and s.kind not in ("return", "opassign"):
+                expr(s, names, series)
+            else:
+                _outside(s, "a statement" if s.kind not in SCOPE_KINDS else "a scope, binding or effect")
 
 
 def read_helper(src, fd, name):
@@ -495,7 +576,6 @@ def read_helper(src, fd, name):
         near, far, hyp_op = then_s, else_s, (">=" if op == "<" else ">")
     else:
         near, far, hyp_op = else_s, then_s, (">" if op == ">" else ">=")
-    _check_near(near)
     exact = exact_rf(name)
     try:
         nv = _value(near, env, x, y, tvars)
@@ -514,10 +594,9 @@ def read_helper(src, fd, name):
         hyp = (f"{Q_TEXT[qk]} {hyp_op} {n} ({n} = {nb['thr_assign']} at {nb['thr_assign_where']}; exactly "
                f"{nb['thr_exact']}, for T = {nb['thr_types']}; compared in {cmp_text})")
         extra = {k: nb[k] for k in NB_FIELDS}
-    for p in (x, y):        # amendment 20261211T165642Z part 3: _tree reads x, y as the call's arguments
-        where = _rebinds(body, p)
-        if where:
-            raise Refuse(f"argument {p} is rebound in the body ({where}): A4 reads {x}, {y} as the call's arguments")
+    # amendment 20261211T201116Z: the allowlist, after every rule above (it replaces the blocklist checks of entry
+    # 4(a), amendment 20261211T165642Z part 3 and amendment 20261211T134848Z N4)
+    allowlist(src, fd, stmts[:i], qn, near, far, x, y, tvars, nb)
     return {"kind": "a4_helper", "helper": name, "loc": fd.loc, "file": fd.file, "q": qk, "op": hyp_op,
             "thr": thr_text, "thr_value": str(thr), "thr_where": f"{fd.file}:{c.line or s.line}",
             "hypothesis": hyp, "exact": is_exact, "far": ft} | ev | extra

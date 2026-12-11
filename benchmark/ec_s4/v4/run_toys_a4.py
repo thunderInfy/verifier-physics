@@ -26,10 +26,12 @@ HERE = Path(__file__).resolve().parent
 EC = HERE.parent
 OUT = HERE / "out"
 SETS = {"a4": HERE / "toys" / "a4", "a4n": HERE / "toys" / "a4n", "a4v": HERE / "toys" / "a4v",
+        "a4l": HERE / "toys" / "a4l",
         "a2": HERE / "toys" / "a2",
         "a1": HERE / "toys" / "a1",
         "a5": HERE / "toys" / "a5", "a3prime": EC / "reader" / "toys" / "a3prime"}
 READERS = ("v4a4", "v4a2", "frozen")
+A4_SETS = ("a4", "a4n", "a4v", "a4l")      # toy sets with expectations of an A4 entry
 VERDICTS = ("VERIFIED", "VERIFIED-UNDER", "REFUTED", "UNKNOWN")
 PHYSICAL = ("hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common "
             "case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error "
@@ -180,7 +182,7 @@ def checks(t, g, frozen=None):
 def truth_of(w, t):
     """For the existing sets: EC when the set's own expectation is VERIFIED, not EC when REFUTED, else None (the
     expectation does not fix it)."""
-    if w in ("a4", "a4n", "a4v"):
+    if w in A4_SETS:
         return None
     return {"VERIFIED": "EC", "REFUTED": "not EC"}.get(t["expected"]["counted"])
 
@@ -193,7 +195,7 @@ def run_all(module_dir=None, readers=READERS, sets=tuple(SETS)):
     return {(rd, w): sub(rd, w, module_dir if rd == "v4a4" else None) for rd in readers for w in sets}
 
 
-def main(out: Path) -> int:
+def main(out: Path, d: Path | None = None) -> int:
     res = run_all()
     rows = {}
     L = ["# Reader v4 toys after A4 [overload:package-math] with discharge: expected vs got, and every change against "
@@ -209,7 +211,8 @@ def main(out: Path) -> int:
          "a loss.", ""]
     title = {"a4": "A4 toys (entry 20261211T103408Z)",
              "a4n": "A4 amendment toys, name-bound threshold (entry 20261211T134848Z)",
-             "a4v": "A4 amendment toys, executed threshold value (entry 20261211T165642Z)", "a2": "A2 toys",
+             "a4v": "A4 amendment toys, executed threshold value (entry 20261211T165642Z)",
+             "a4l": "A4 amendment toys, body allowlist (entry 20261211T201116Z)", "a2": "A2 toys",
              "a1": "A1 toys (rounds 1-3)",
              "a5": "A5 toys", "a3prime": "A3' toys (37)"}
     for w in SETS:
@@ -222,12 +225,12 @@ def main(out: Path) -> int:
             g, p, f = g4[t["id"]], pv[t["id"]], fr[t["id"]]
             row = {"id": t["id"], "entry": t.get("entry"), "expected": t["expected"], "truth": truth_of(w, t),
                    "v4a4": g, "previous_v4": p, "frozen": f}
-            if w in ("a4", "a4n", "a4v"):
+            if w in A4_SETS:
                 c = checks(t, g, f)
                 row["checks"], row["pass"] = c, all(c.values())
             out_rows.append(row)
         rows[w] = out_rows
-        if w in ("a4", "a4n", "a4v"):
+        if w in A4_SETS:
             L += [f"## {title[w]}", "",
                   "| toy | entry | expected | v4+A4 counted | A4 tags | label | discharged | previous v4 | frozen | "
                   "pass |", "|---|---|---|---|---|---|---|---|---|---|"]
@@ -273,7 +276,7 @@ def main(out: Path) -> int:
             L.append(f"- {x['id']} (tags only): {x['v4a4']['counted']}, added {add}" + (f", removed {rem}" if rem
                                                                                        else ""))
         L.append("")
-    d = out / "a4"
+    d = d or out / "a4"
     d.mkdir(parents=True, exist_ok=True)
     (d / "toys_a4.json").write_text(json.dumps(rows, indent=1, default=str) + "\n")
     (d / "TOYS_A4.md").write_text("\n".join(L) + "\n")
@@ -284,9 +287,10 @@ def main(out: Path) -> int:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--dir", help="write toys_a4.json and TOYS_A4.md here (default: OUT/a4)")
     ap.add_argument("--one", nargs="+", metavar="READER SET [MODULE_DIR]")
     a = ap.parse_args()
     if a.one:
         one(*a.one)
     else:
-        sys.exit(main(Path(a.out)))
+        sys.exit(main(Path(a.out), Path(a.dir) if a.dir else None))
