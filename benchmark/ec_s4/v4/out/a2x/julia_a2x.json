@@ -1,0 +1,245 @@
+{
+ "julia": "/home/quetictech/office-persist/julia/bin/julia",
+ "version": "1.10.14 StaticArrays 1.9.26",
+ "probes": [
+  {
+   "id": "C1",
+   "expr": "SVector(1.0, 2.0, 3.0)[1]",
+   "outcome": "value 1.0"
+  },
+  {
+   "id": "C2",
+   "expr": "SVector(1.0, 2.0, 3.0)[2]",
+   "outcome": "value 2.0"
+  },
+  {
+   "id": "C3",
+   "expr": "SVector(1.0, 2.0, 3.0)[1.0]",
+   "outcome": "throws ArgumentError"
+  },
+  {
+   "id": "C4",
+   "expr": "SVector(1.0, 2.0, 3.0)[true]",
+   "outcome": "throws ArgumentError"
+  },
+  {
+   "id": "C5",
+   "expr": "SVector(1.0, 2.0, 3.0)[4]",
+   "outcome": "throws BoundsError"
+  },
+  {
+   "id": "C6",
+   "expr": "SVector(1.0, 2.0, 3.0)[0]",
+   "outcome": "throws BoundsError"
+  },
+  {
+   "id": "C7",
+   "expr": "SVector(1.0, 2.0, 3.0)[1//1]",
+   "outcome": "throws ArgumentError"
+  },
+  {
+   "id": "C8",
+   "expr": "(1.0, 2.0, 3.0)[1.0]",
+   "outcome": "value 1.0"
+  },
+  {
+   "id": "C9",
+   "expr": "[1.0, 2.0, 3.0][1.0]",
+   "outcome": "throws ArgumentError"
+  }
+ ],
+ "toys": [
+  {
+   "id": "g3_two_calls",
+   "entry": "X1",
+   "expected": "reference",
+   "got": "reference",
+   "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+   "as_expected": true
+  },
+  {
+   "id": "g4_passed_on",
+   "entry": "X2",
+   "expected": "reference",
+   "got": "reference",
+   "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+   "as_expected": true
+  },
+  {
+   "id": "g4_index_arith",
+   "entry": "X3",
+   "expected": "reference",
+   "got": "reference",
+   "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+   "as_expected": true
+  },
+  {
+   "id": "g4_vector_rebound",
+   "entry": "X4",
+   "expected": "reference",
+   "got": "reference",
+   "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+   "as_expected": true
+  },
+  {
+   "id": "g3_g4_callee_param",
+   "entry": "X5",
+   "expected": "reference",
+   "got": "reference",
+   "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+   "as_expected": true
+  },
+  {
+   "id": "g3_wrong_component",
+   "entry": "W1",
+   "expected": "differs from the reference",
+   "got": "differs from the reference",
+   "detail": "16.568786831615416\t(1.206659288504357, 2.270182360211936, 4.364645266696409)",
+   "as_expected": true
+  },
+  {
+   "id": "g3_two_calls_wrong",
+   "entry": "W2",
+   "expected": "differs from the reference",
+   "got": "differs from the reference",
+   "detail": "16.568786831615416\t(1.206659288504357, 2.270182360211936, 4.364645266696409)",
+   "as_expected": true
+  },
+  {
+   "id": "g4_wrong_component",
+   "entry": "W3",
+   "expected": "differs from the reference",
+   "got": "differs from the reference",
+   "detail": "16.568786831615416\t(1.206659288504357, 2.270182360211936, 4.364645266696409)",
+   "as_expected": true
+  },
+  {
+   "id": "g4_swapped",
+   "entry": "W4",
+   "expected": "differs from the reference",
+   "got": "differs from the reference",
+   "detail": "0.15279367816945535\t(0.07118416185772423, 1.091053097853615, 0.28639060392294696)",
+   "as_expected": true
+  },
+  {
+   "id": "g4_passed_on_wrong",
+   "entry": "W5",
+   "expected": "differs from the reference",
+   "got": "differs from the reference",
+   "detail": "0.9342413985415515\t(0.005410106403333614, 0.9646914722659644, 0.2512093013138718)",
+   "as_expected": true
+  },
+  {
+   "id": "g3_orientation_2_in_1d",
+   "entry": "W6",
+   "expected": "BoundsError",
+   "got": "throws BoundsError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
+   "id": "g4_out_of_range",
+   "entry": "W7",
+   "expected": "BoundsError",
+   "got": "throws BoundsError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
+   "id": "g4_rebound_float",
+   "entry": "B1",
+   "expected": "ArgumentError",
+   "got": "throws ArgumentError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
+   "id": "g3_key_rebound_float",
+   "entry": "B2",
+   "expected": "ArgumentError",
+   "got": "throws ArgumentError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
+   "id": "g4_rebound_let",
+   "entry": "B3",
+   "expected": "ArgumentError",
+   "got": "throws ArgumentError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
+   "id": "g4_rebound_opassign",
+   "entry": "B4",
+   "expected": "ArgumentError",
+   "got": "throws ArgumentError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
+   "id": "g4_rebound_tuple",
+   "entry": "B5",
+   "expected": "ArgumentError",
+   "got": "throws ArgumentError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
+   "id": "g4_rebound_local",
+   "entry": "B6",
+   "expected": "load error",
+   "got": "load error ErrorException",
+   "detail": "syntax: local variable name \"i\" conflicts with an argument",
+   "as_expected": true
+  },
+  {
+   "id": "g4_rebound_int",
+   "entry": "B7",
+   "expected": "reference",
+   "got": "reference",
+   "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+   "as_expected": true
+  },
+  {
+   "id": "g4_rebound_after_use",
+   "entry": "B8",
+   "expected": "reference",
+   "got": "reference",
+   "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+   "as_expected": true
+  },
+  {
+   "id": "g4_passed_on_rebound",
+   "entry": "B9",
+   "expected": "ArgumentError",
+   "got": "throws ArgumentError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
+   "id": "g3_g4_callee_param_rebound",
+   "entry": "B10",
+   "expected": "ArgumentError",
+   "got": "throws ArgumentError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
+   "id": "g4_float_arg",
+   "entry": "U1",
+   "expected": "MethodError",
+   "got": "throws MethodError",
+   "detail": "",
+   "as_expected": true
+  },
+  {
+   "id": "g4_untyped_index",
+   "entry": "U2",
+   "expected": "reference",
+   "got": "reference",
+   "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+   "as_expected": true
+  }
+ ]
+}
