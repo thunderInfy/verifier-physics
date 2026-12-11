@@ -33,17 +33,17 @@ def test_expected_file_lists_every_theory_and_orbit():
 def test_degenerate_route_proposed_only_where_expected(name):
     th = _theory(name)
     got = sorted(c.args["evidence"] for c in orbit.propose(th, EVIDENCE)
-                 if build(c.kind, c.args, th, EVS).conclusion == "PhysVerify.HConstant.refutes")
+                 if build(c.kind, c.args, th, EVS).conclusion == "PhysVerify.OrbitExcluded.of_hconstant")
     assert got == (ORBITS if name == "inverse-cube-force" else [])
     if th.central_force:      # the statement the judge builds for any orbit candidate, proposed or not
         routes = {build("orbit_excluded", {"evidence": e}, th, EVS).conclusion for e in ORBITS}
-        assert routes == {"PhysVerify.HConstant.refutes" if name == "inverse-cube-force"
-                          else "PhysVerify.EccentricExcluded.refutes"}
+        assert routes == {"PhysVerify.OrbitExcluded.of_hconstant" if name == "inverse-cube-force"
+                          else "PhysVerify.OrbitExcluded.of_eccentric"}
 
 
 def test_inverse_cube_obligation_on_an_orbit_file():
     """The known answer, at the obligation level: on orbit-earth the judge asks Lean for b₁ < a₂ and h constant
-    on r > 0 for K/r³ under K > 0, concludes through HConstant.refutes, and says what is refuted and that the
+    on r > 0 for K/r³ under K > 0, concludes through OrbitExcluded.of_hconstant, and says what is refuted and that the
     radial equation is assumed with this f at every r > 0."""
     th = _theory("inverse-cube-force")
     (c,) = [c for c in orbit.propose(th, EVIDENCE) if c.args["evidence"] == "orbit-earth"]
@@ -51,7 +51,7 @@ def test_inverse_cube_obligation_on_an_orbit_file():
     ob = build(c.kind, c.args, th, EVS)
     assert ob.statement == ("(147830475000 : ℝ) < (151339500000 : ℝ) ∧ ∀ env : ℕ → ℝ, 0 < env 0 → "
                             "HConstant (.div (.var 0) (.powi (.var 1) (3))) 1 env")
-    assert ob.conclusion == "PhysVerify.HConstant.refutes" and ob.guarantee == "proven"
+    assert ob.conclusion == "PhysVerify.OrbitExcluded.of_hconstant" and ob.guarantee == "proven"
     assert ob.claim == ("force law f(r) = (K / (r)^(3)) admits no orbit with perihelion in [1.464e+11, 1.478e+11] "
                         "and aphelion in [1.513e+11, 1.529e+11]: h(r) = r³ f(r) is the same at every r > 0, so the "
                         "only orbits with a local min and a local max of r are circles, and the two boxes are "
@@ -68,7 +68,7 @@ def test_eccentric_obligation_where_h_is_not_constant(name):
     """h = K/r, h = GM r: the EccentricExcluded statement, its assumptions as before the degenerate route. A planner
     cannot make the judge state HConstant for Newtonian gravity: the route is the judge's, not in args."""
     ob = build("orbit_excluded", {"evidence": "orbit-earth"}, _theory(name), EVS)
-    assert ob.conclusion == "PhysVerify.EccentricExcluded.refutes" and ob.statement.startswith("∀ env")
+    assert ob.conclusion == "PhysVerify.OrbitExcluded.of_eccentric" and ob.statement.startswith("∀ env")
     assert "HConstant" not in ob.statement and "for every r > 0" not in ob.assumptions[0]
 
 

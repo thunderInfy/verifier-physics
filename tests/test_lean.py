@@ -49,12 +49,13 @@ def test_false_theories_refuted(name, tool):
 
 
 def test_inverse_cube_refuted_by_the_degenerate_route_only():
-    """Every orbit file refutes 1/r^3 through HConstant.refutes; no EccentricExcluded certificate is proposed."""
+    """Every orbit file refutes 1/r^3 through the HConstant route (OrbitExcluded.of_hconstant); no EccentricExcluded
+    certificate is proposed."""
     r = run("inverse-cube-force")
     orbits = sorted(e.id for e in EVIDENCE if e.extra.get("orbit"))
     hits = [f for f in r.findings if f.status == REFUTED]
     assert len(hits) == len(r.findings) == len(orbits)
-    assert all(f.certificate["conclusion"] == "PhysVerify.HConstant.refutes" for f in hits)
+    assert all(f.certificate["conclusion"] == "PhysVerify.OrbitExcluded.of_hconstant" for f in hits)
     assert sorted(f.evidence[0] for f in hits) == orbits
 
 
@@ -72,13 +73,40 @@ def test_degenerate_route_rejected_for_newton():
     generic = orbit._degenerate_candidate(ev, spec)
     r = run("newton-gravity", [generic, Candidate("orbit", "orbit_excluded", {"evidence": "orbit-earth"}, "sorry")])
     assert r.verdict == NOT_REFUTED and len(r.findings) == 2
-    assert {f.certificate["conclusion"] for f in r.findings} == {"PhysVerify.EccentricExcluded.refutes"}
+    assert {f.certificate["conclusion"] for f in r.findings} == {"PhysVerify.OrbitExcluded.of_eccentric"}
     rsym, f, (a1, b1, a2, b2), params, positive = spec
     hyps, _ = lt.bound_hyps(th, params)
     idx = lt.index(th)
     stmt = (f"{lt.real(b1)} < {lt.real(a2)} ∧ ∀ env : ℕ → ℝ, {hyps} → "
             f"HConstant {lt.expr(f, th)} {idx[rsym]} env")
     assert not check(stmt, generic.proof).ok
+
+
+# The meaning of orbit_excluded (registry amendment of 2026-12-11): one proposition, PhysVerify.OrbitExcluded, whose
+# meaning theorem names no route, and two route lemmas into it. Each is used by a closed statement here, so its axioms
+# are those Lean prints for the wrapper; the old meaning theorem's statement follows from the new one and a route.
+_ORBIT_HYPS = ("(∀ t, HasDerivAt r (v t) t) → (∀ t, HasDerivAt v (ℓ ^ 2 / r t ^ 3 - e.eval (Function.update env k "
+               "(r t))) t) → (∀ t, 0 < r t) → IsLocalMin r t₁ → IsLocalMax r t₂ → r t₁ ∈ Set.Icc a₁ b₁ → "
+               "r t₂ ∈ Set.Icc a₂ b₂ → False")
+_ORBIT_VARS = "∀ (e : Expr) (k : ℕ) (env : ℕ → ℝ) (a₁ b₁ a₂ b₂ : ℝ), "
+ORBIT_MEANING = [
+    ("meaning", _ORBIT_VARS + "OrbitExcluded e k env a₁ b₁ a₂ b₂ ↔ ∀ (r v : ℝ → ℝ) (ℓ t₁ t₂ : ℝ), " + _ORBIT_HYPS,
+     "intro e k env a₁ b₁ a₂ b₂\nexact OrbitExcluded.meaning"),
+    ("of_eccentric", _ORBIT_VARS + "EccentricExcluded e k env a₁ b₁ a₂ b₂ → OrbitExcluded e k env a₁ b₁ a₂ b₂",
+     "intro e k env a₁ b₁ a₂ b₂ hx\nexact OrbitExcluded.of_eccentric hx"),
+    ("of_hconstant", _ORBIT_VARS + "HConstant e k env → b₁ < a₂ → OrbitExcluded e k env a₁ b₁ a₂ b₂",
+     "intro e k env a₁ b₁ a₂ b₂ hc hsep\nexact OrbitExcluded.of_hconstant hc hsep"),
+    # the statement of the old meaning theorem, EccentricExcluded.refutes, from the route lemma and the new meaning
+    ("old_meaning_follows", _ORBIT_VARS + "EccentricExcluded e k env a₁ b₁ a₂ b₂ → ∀ (r v : ℝ → ℝ) (ℓ t₁ t₂ : ℝ), "
+     + _ORBIT_HYPS, "intro e k env a₁ b₁ a₂ b₂ hx\nexact OrbitExcluded.meaning.mp (OrbitExcluded.of_eccentric hx)"),
+]
+
+
+@pytest.mark.parametrize("name,stmt,proof", ORBIT_MEANING, ids=[n for n, _, _ in ORBIT_MEANING])
+def test_orbit_excluded_meaning_and_routes_use_standard_axioms(name, stmt, proof):
+    from physverify import lean_backend
+    res = lean_backend.check(stmt, proof)
+    assert res.ok and res.axioms <= lean_backend.STD_AXIOMS, (name, res.axioms, res.log[-2000:])
 
 
 def test_kepler_wrong_dimension_transcript_is_what_the_cli_prints_now(capsys):

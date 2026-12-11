@@ -148,4 +148,33 @@ theorem HConstant.refutes {e : Expr} {k : ℕ} {env : ℕ → ℝ} {a₁ b₁ a�
   simp only [Set.mem_Icc] at hr₁ hr₂
   linarith [hr₁.2, hr₂.1]
 
+/-- What the claim kind `orbit_excluded` says, as one proposition, whatever certificate shows it: no radial
+trajectory of the force law `e` (radius = var `k`), for any angular momentum `ℓ`, has a local minimum of `r`
+(perihelion) in `[a₁,b₁]` and a local maximum (aphelion) in `[a₂,b₂]`. The certificates are route lemmas into
+it (`OrbitExcluded.of_eccentric`, `OrbitExcluded.of_hconstant`); a new route adds a lemma and leaves this alone. -/
+def OrbitExcluded (e : Expr) (k : ℕ) (env : ℕ → ℝ) (a₁ b₁ a₂ b₂ : ℝ) : Prop :=
+  ∀ (r v : ℝ → ℝ) (ℓ t₁ t₂ : ℝ), (∀ t, HasDerivAt r (v t) t) →
+    (∀ t, HasDerivAt v (ℓ ^ 2 / r t ^ 3 - e.eval (Function.update env k (r t))) t) →
+    (∀ t, 0 < r t) → IsLocalMin r t₁ → IsLocalMax r t₂ → r t₁ ∈ Icc a₁ b₁ → r t₂ ∈ Icc a₂ b₂ → False
+
+/-- **The meaning of the claim kind `orbit_excluded`** (the registry's meaning theorem since 2026-12-11): it holds
+exactly when every radial trajectory `r'' = ℓ²/r³ − f(r)` with `r > 0`, a perihelion in `[a₁,b₁]` and an aphelion in
+`[a₂,b₂]` is impossible. No certificate route is named here. -/
+theorem OrbitExcluded.meaning {e : Expr} {k : ℕ} {env : ℕ → ℝ} {a₁ b₁ a₂ b₂ : ℝ} :
+    OrbitExcluded e k env a₁ b₁ a₂ b₂ ↔
+      ∀ (r v : ℝ → ℝ) (ℓ t₁ t₂ : ℝ), (∀ t, HasDerivAt r (v t) t) →
+        (∀ t, HasDerivAt v (ℓ ^ 2 / r t ^ 3 - e.eval (Function.update env k (r t))) t) →
+        (∀ t, 0 < r t) → IsLocalMin r t₁ → IsLocalMax r t₂ → r t₁ ∈ Icc a₁ b₁ → r t₂ ∈ Icc a₂ b₂ → False :=
+  Iff.rfl
+
+/-- Route 1 (strict): an `EccentricExcluded` certificate gives `OrbitExcluded`. -/
+theorem OrbitExcluded.of_eccentric {e : Expr} {k : ℕ} {env : ℕ → ℝ} {a₁ b₁ a₂ b₂ : ℝ}
+    (hx : EccentricExcluded e k env a₁ b₁ a₂ b₂) : OrbitExcluded e k env a₁ b₁ a₂ b₂ :=
+  fun _ _ _ _ _ hr hv hpos h₁ h₂ hr₁ hr₂ => hx.refutes hr hv hpos h₁ h₂ hr₁ hr₂
+
+/-- Route 2 (degenerate): `h` constant on `r > 0` and disjoint boxes (`b₁ < a₂`) give `OrbitExcluded`. -/
+theorem OrbitExcluded.of_hconstant {e : Expr} {k : ℕ} {env : ℕ → ℝ} {a₁ b₁ a₂ b₂ : ℝ}
+    (hc : HConstant e k env) (hsep : b₁ < a₂) : OrbitExcluded e k env a₁ b₁ a₂ b₂ :=
+  fun _ _ _ _ _ hr hv hpos h₁ h₂ hr₁ hr₂ => hc.refutes hsep hr hv hpos h₁ h₂ hr₁ hr₂
+
 end PhysVerify

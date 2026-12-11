@@ -21,7 +21,7 @@ proof fails, times out, or Lean is not installed, the result is `UNKNOWN` and th
 | Law against measured bounds | proven | `Bnd.*` interval lemmas |
 | Well-posedness of the equations of motion | proven theorem, checked on each box | `wellPosed_exists`, `wellPosed_unique` (Picard-Lindelöf) |
 | Trajectory against an observed position | validated numerics | Taylor enclosures replayed by the judge; uses well-posedness |
-| Orbit existence | proven | `EccentricExcluded.refutes`: if r³f(r) is smaller at aphelion than at perihelion, no orbit has both; `HConstant.refutes`: if r³f(r) is the same at every r > 0, no orbit has both in disjoint boxes |
+| Orbit existence | proven | `OrbitExcluded.meaning` (the meaning: no orbit has a perihelion and an aphelion in the boxes), reached by two routes: `OrbitExcluded.of_eccentric` (r³f(r) smaller at aphelion than at perihelion, `EccentricExcluded.refutes`) and `OrbitExcluded.of_hconstant` (r³f(r) the same at every r > 0 and disjoint boxes, `HConstant.refutes`) |
 
 A trajectory check that was tried and decided nothing is reported as `UNKNOWN` with the reason: the enclosure
 overlaps the observation, or the interval search did not close for 200 or 800 steps. The orbit check is
@@ -33,7 +33,10 @@ orbit file. For 1/r³ there is a shorter way to see it, a sign argument: with f 
 r'' = (ℓ² − c)/r³, which has one fixed sign for all r > 0, so r(t) is convex, concave or linear in t. It cannot have
 both a local min and a local max unless it is constant, and disjoint boxes rule that out. The Lean proof takes the
 equivalent route above: turning points force ℓ² = c, so r'' = 0. Its hypothesis is about every r > 0, because the orbit may leave the boxes, and it is an extra assumption
-the finding lists: the radial equation holds with this f at every radius. What is still not rejected: a force law
+the finding lists: the radial equation holds with this f at every radius. Both routes are certificates of one meaning,
+`PhysVerify.OrbitExcluded` (Orbit.lean), and the finding names the route lemma it went through (`via:`); since
+2026-12-11 the registry's meaning theorem for `orbit_excluded` is `OrbitExcluded.meaning`, which names no route (see
+docs/claim-kinds.md, "Amendments"). What is still not rejected: a force law
 whose h is constant only on part of (0, ∞), or whose h is not monotone between the boxes without being smaller at
 every aphelion (the energy condition below is the one extra check we found for that case; no theory here needs it).
 

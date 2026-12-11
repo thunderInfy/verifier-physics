@@ -86,7 +86,7 @@ def obligation(args, th: Theory, evidence: dict[str, Evidence]):
         ] + ([f"{ev.id}: hard bounds on {', '.join(sorted(params))}"] if params else []),
         evidence=[ev.id],
         statement=stmt,
-        conclusion="PhysVerify.HConstant.refutes" if degenerate else "PhysVerify.EccentricExcluded.refutes",
+        conclusion="PhysVerify.OrbitExcluded.of_hconstant" if degenerate else "PhysVerify.OrbitExcluded.of_eccentric",
     )
 
 

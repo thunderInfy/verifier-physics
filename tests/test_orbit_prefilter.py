@@ -19,19 +19,19 @@ def proposed(name):
 
 
 def routes(name):
-    """The route of each proposed candidate, by the statement the judge builds for it."""
+    """The route lemma of each proposed candidate (of_eccentric, of_hconstant), by the obligation the judge builds."""
     from physverify.obligations import build
     th = load_theory(ROOT / "theories" / f"{name}.json")
     evs = {e.id: e for e in EVIDENCE}
-    return [build(c.kind, c.args, th, evs).conclusion.split(".")[1] for c in proposed(name)]
+    return [build(c.kind, c.args, th, evs).conclusion.removeprefix("PhysVerify.OrbitExcluded.") for c in proposed(name)]
 
 
 def test_inverse_cube_never_proposed_for_eccentric_excluded_proposed_for_the_degenerate_route():
     # K/r^3: h = K at every radius, so h(aphelion) < h(perihelion) never holds. In floats r^3 * K / r^3
     # is not always exactly K, and 3 of the 9 orbits got past the filter (Lean then rejected them).
-    # The degenerate route (h the same at every r > 0, PhysVerify.HConstant.refutes) is proposed on every orbit.
+    # The degenerate route (h the same at every r > 0, PhysVerify.OrbitExcluded.of_hconstant) is proposed on every orbit.
     assert ORBITS
-    assert routes("inverse-cube-force") == ["HConstant"] * len(ORBITS)
+    assert routes("inverse-cube-force") == ["of_hconstant"] * len(ORBITS)
 
 
 def test_inverse_square_never_proposed():
@@ -39,13 +39,13 @@ def test_inverse_square_never_proposed():
 
 
 def test_inverse_fourth_proposed_on_every_orbit():
-    assert routes("inverse-fourth-force") == ["EccentricExcluded"] * len(ORBITS)
+    assert routes("inverse-fourth-force") == ["of_eccentric"] * len(ORBITS)
 
 
 @pytest.mark.parametrize("name", ["newton-gravity", "power-law-2.1", "inverse-fourth-force"])
 def test_degenerate_route_never_proposed_when_h_is_not_constant(name):
     """h = GM r, h ∝ r^0.9 (r^(-1/10) is not rational), h = K/r."""
-    assert "HConstant" not in routes(name)
+    assert "of_hconstant" not in routes(name)
     th = load_theory(ROOT / "theories" / f"{name}.json")
     assert not any(orbit._h_equal_at_box_radii(orbit._orbit_spec(th, ev)) for ev in ORBITS)
 
