@@ -56,8 +56,11 @@ def suite_fails_with(ident: str, target: str, tmp_path: Path, mutate: bool = Tru
     """Whether `target` (a file of tests/, or one test of it as `tests/<file>::<test>`) fails when the module of the
     mutant `ident` is imported with the mutant's line (with `mutate=False`: with its own source, through the same
     hook). The line is found by its text (the file may have changed since the sample was drawn); the test is
-    skipped if that text is no longer there exactly once."""
-    path, rec = ident.rsplit(":", 3)[0], ROWS[ident]
+    skipped if that text is no longer there exactly once. A hole whose line was rewritten since the run carries a
+    `resited` record: the same operator applied to the line that now carries the same logic, re-derived by hand
+    (see `test_resited_mutants_are_the_run_s_operator_on_the_current_line`); that mutant is applied instead."""
+    rec = HOLES.get(ident, {}).get("resited") or ROWS[ident]
+    path = rec["id"].rsplit(":", 3)[0]
     lines = (ROOT / path).read_text().split("\n")
     at = [n for n, line in enumerate(lines) if line.strip() == rec["orig"]]
     if len(at) != 1:
@@ -84,21 +87,60 @@ def test_the_mechanism_sees_a_killed_mutant_and_passes_without_one(tmp_path):
     assert not suite_fails_with(ident, "test_harten_class.py", tmp_path, mutate=False)
 
 
-# Holes whose mutated line is no longer in its file exactly once: the code was rewritten since the mutation run, so
-# the mutant cannot be applied and `suite_fails_with` skips them. Listed so a new drift fails here instead of
-# turning one more hole into a silent skip (tests/SKIPS.md). Found 2026-12-11.
-DRIFTED = {
-    "physverify/schemes/checks.py:428:87:const_plus1",
-    "physverify/schemes/limiters.py:619:60:cmp_ge_gt",
-    "physverify/schemes/ssp.py:628:12:cmp_eq_ne",
-}
+# Holes whose mutated line (the `resited` one if there is one) is no longer in its file exactly once: the code was
+# rewritten, so the mutant cannot be applied and `suite_fails_with` skips them. Listed so a new drift fails here
+# instead of turning one more hole into a silent skip (tests/SKIPS.md). On 2026-12-11 three closed holes were found
+# drifted (checks.py:428, limiters.py:619, ssp.py:628); each was re-derived on the current code as a `resited`
+# mutant in survivors_posthoc.json and is killed there by its closing test, so none is drifted now.
+DRIFTED: set[str] = set()
+
+
+def _current(ident: str) -> dict:
+    return HOLES.get(ident, {}).get("resited") or ROWS[ident]
 
 
 def test_the_holes_whose_line_moved_are_the_listed_ones():
     def count(ident):
-        path = ident.rsplit(":", 3)[0]
-        return sum(line.strip() == ROWS[ident]["orig"] for line in (ROOT / path).read_text().split("\n"))
+        rec = _current(ident)
+        return sum(line.strip() == rec["orig"] for line in (ROOT / rec["id"].rsplit(":", 3)[0]).read_text().split("\n"))
     assert {i for i in HOLES if count(i) != 1} == DRIFTED
+
+
+def _changed(a: str, b: str) -> tuple[str, str]:
+    """The parts of `a` and `b` between their common prefix and common suffix: the token a mutant replaced."""
+    p = next((k for k, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    s = 0
+    while s < min(len(a), len(b)) - p and a[-1 - s] == b[-1 - s]:
+        s += 1
+    return a[p:len(a) - s], b[p:len(b) - s]
+
+
+RESITED = {i: h["resited"] for i, h in HOLES.items() if "resited" in h}
+
+
+def test_resited_mutants_are_the_run_s_operator_on_the_current_line():
+    """A `resited` mutant is a site that tools/mutate.py itself draws in the current file, at the recorded line and
+    column, with the run's operator, and it makes the same token change as the run's mutant (e.g. `>=` -> `>`).
+    That the line carries the same logic as the run's line is a reading (its `how` and `rewritten_in`), not
+    something this test can decide."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import mutate
+    assert len(RESITED) == 3
+    for ident, r in RESITED.items():
+        path, line, col, op = r["id"].rsplit(":", 3)
+        assert op == ident.rsplit(":", 1)[1]
+        src = (ROOT / path).read_text()
+        site = next(s for s in mutate.sites(src) if mutate.mid(path, s) == r["id"])
+        assert src.split("\n")[int(line) - 1].strip() == r["orig"]
+        assert mutate.apply(src, site).split("\n")[int(line) - 1].strip() == r["mut"]
+        assert _changed(r["orig"], r["mut"]) == _changed(ROWS[ident]["orig"], ROWS[ident]["mut"])
+
+
+@pytest.mark.parametrize("ident", [pytest.param(i, id=HOLES[i]["slug"]) for i in RESITED])
+def test_resited_closing_test_passes_through_the_hook_without_the_mutant(ident, tmp_path):
+    """The other half of `test_closed_hole` for a resited hole: with the module at its new path imported through
+    the same hook but unmutated, the closing test passes, so the kill is the mutant's doing."""
+    assert not suite_fails_with(ident, CLOSED[ident]["closed_since"], tmp_path, mutate=False)
 
 
 def test_every_hole_has_its_test_here():

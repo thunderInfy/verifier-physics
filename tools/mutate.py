@@ -534,6 +534,9 @@ def read_jsonl(name: str) -> list[dict]:
 
 batch_of = lambda h: h.get("batch", 1)             # post-hoc readings: the seeded 40, then (batch 2) the other survivors
 batch_name = lambda h: "first batch" if batch_of(h) == 1 else "second batch"
+resited = lambda h: (f" Its line was rewritten in {h['resited']['rewritten_in']} ({h['resited']['how']}); the same operator, re-derived on "
+                     f"the current code as `{h['resited']['id']}` ({h['resited']['found']}), is the mutant its test applies now."
+                     if "resited" in h else "")
 on_main = lambda h: ("The line was no longer in the file on main when this was read." if h["line_on_main"] is None
                      else f"Line still on main when read (line {h['line_on_main']}).")
 
@@ -658,7 +661,8 @@ def cmd_report():
                          + (f" {on_main(h)}" if "line_on_main" in h else "")
                          + (f" Test: `{h['test']}` (runs " + ("that one test" if h.get("closed_since") else f"`tests/{h['test_file']}`")
                             + " with the mutant applied)." if h.get("test") else "")
-                         + (f" Caught since the run's commit by `{h['closed_since']}`." if h.get("closed_since") else ""))
+                         + (f" Caught since the run's commit by `{h['closed_since']}`." if h.get("closed_since") else "")
+                         + resited(h))
     if posthoc:
         names = {"equivalent": "(a) equivalent mutant", "dead": "(b) unreachable or dead code", "hole": "(c) real hole"}
         surv = [r["id"] for r in rows if r["outcome"] == "SURVIVED"]
@@ -713,7 +717,7 @@ def cmd_report():
             L += [f"- `{i}` ({posthoc[i]['kind']}; {batch_name(posthoc[i])}): {posthoc[i]['why']}"
                   + (f" {posthoc[i]['found_later']}" if posthoc[i].get("found_later") else "") + f" Test: `{posthoc[i]['test']}`."
                   + (f" CLOSED by `{posthoc[i]['closed_since']}`." if posthoc[i].get("closed_since") else " OPEN."
-                     + (f" {posthoc[i]['open_because']}" if posthoc[i].get("open_because") else "")) for i in holes]
+                     + (f" {posthoc[i]['open_because']}" if posthoc[i].get("open_because") else "")) + resited(posthoc[i]) for i in holes]
             closed = sum("closed_since" in posthoc[i] for i in holes)
             L += ["", f"Of the {len(done)} survivors read, {len(holes)} are holes of the run's commit. Closed by a test on the commit this file "
                   f"was generated on: {closed}. Still open: {len(holes) - closed}."]

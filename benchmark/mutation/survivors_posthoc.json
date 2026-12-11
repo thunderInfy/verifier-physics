@@ -259,7 +259,15 @@
   "slug": "checks-428-const_plus1",
   "test_file": "test_steady_smallnu.py",
   "test": "tests/test_mutation_holes.py::test_closed_hole[checks-428-const_plus1]",
-  "closed_since": "tests/test_steady_smallnu.py::test_mutation_entropy_production_only_near_lam_one_is_found"
+  "closed_since": "tests/test_steady_smallnu.py::test_mutation_entropy_production_only_near_lam_one_is_found",
+  "resited": {
+   "id": "physverify/schemes/checks.py:844:87:const_plus1",
+   "orig": "return [Fraction(1)] if \"lam\" not in P.variables(Q) else [Fraction(1, 2), Fraction(1), Fraction(1, 4), Fraction(2)]",
+   "mut": "return [Fraction(1)] if \"lam\" not in P.variables(Q) else [Fraction(1, 2), Fraction(2), Fraction(1, 4), Fraction(2)]",
+   "rewritten_in": "1d0690a2",
+   "how": "the lam grid moved into the helper _lams, which returns the same list",
+   "found": "2026-12-11"
+  }
  },
  "physverify/schemes/checks.py:564:31:bool_or_and": {
   "class": "hole",
@@ -621,7 +629,15 @@
   "slug": "limiters-619-cmp_ge_gt",
   "test_file": "test_univariate.py",
   "test": "tests/test_mutation_holes.py::test_closed_hole[limiters-619-cmp_ge_gt]",
-  "closed_since": "tests/test_univariate.py::test_mutation_limiters_zeroth_power_of_zero_is_one_in_the_exact_step"
+  "closed_since": "tests/test_univariate.py::test_mutation_limiters_zeroth_power_of_zero_is_one_in_the_exact_step",
+  "resited": {
+   "id": "physverify/schemes/replay.py:64:60:cmp_ge_gt",
+   "orig": "if k == \"powi\": return vals[0] ** e.q if vals[0] or e.q >= 0 else None",
+   "mut": "if k == \"powi\": return vals[0] ** e.q if vals[0] or e.q > 0 else None",
+   "rewritten_in": "e5929dc4",
+   "how": "the exact evaluator moved from limiters.py to replay.py, the same line",
+   "found": "2026-12-11"
+  }
  },
  "physverify/schemes/limiters.py:656:15:const_plus1": {
   "class": "hole",
@@ -805,7 +821,15 @@
   "slug": "ssp-628-cmp_eq_ne",
   "test_file": "test_narrowing.py",
   "test": "tests/test_mutation_holes.py::test_closed_hole[ssp-628-cmp_eq_ne]",
-  "closed_since": "tests/test_narrowing.py::test_mutation_each_property_is_judged_by_its_own_violation"
+  "closed_since": "tests/test_narrowing.py::test_mutation_each_property_is_judged_by_its_own_violation",
+  "resited": {
+   "id": "physverify/schemes/ssp.py:655:12:cmp_eq_ne",
+   "orig": "if prop == \"tvd\" and replay.total_variation(v) > replay.total_variation(u):",
+   "mut": "if prop != \"tvd\" and replay.total_variation(v) > replay.total_variation(u):",
+   "rewritten_in": "e5929dc4",
+   "how": "limiters.total_variation became replay.total_variation, the same test",
+   "found": "2026-12-11"
+  }
  },
  "physverify/schemes/ssp.py:682:21:const_plus1": {
   "class": "hole",
