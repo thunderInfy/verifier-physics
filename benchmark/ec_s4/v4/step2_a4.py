@@ -7,6 +7,7 @@ VERIFIED-UNDER is its own row and column everywhere.
     uv run python benchmark/ec_s4/v4/step2_a4.py r2 --batch A --out W/r2_A.jsonl   # mutation round 2 (B, C likewise)
     uv run python benchmark/ec_s4/v4/step2_a4.py r2-compare --work W         # per case, against the A2 state's rerun
     uv run python benchmark/ec_s4/v4/step2_a4.py frozen-toys                 # every flux* key of reader/toys/*.jl
+    uv run python benchmark/ec_s4/v4/step2_a4.py amend-diff                  # out/a4/amend_diff.json (vs A4's record)
     uv run python benchmark/ec_s4/v4/step2_a4.py report                      # out/STEP2_A4.md
 
 The toys (A4, A2, A1, A5, A3') are run by run_toys_a4.py and the mutation round by mutate_a4.py. Outputs go to
@@ -38,6 +39,11 @@ OUT4 = OUT / "a4"
 A3 = EC / "a3prime"
 A4_TAGS = ("overload:package-math:sqrt", "overload:package-math:ln_mean", "overload:package-math:inv_ln_mean")
 VERDICTS = ("VERIFIED", "VERIFIED-UNDER", "REFUTED", "UNKNOWN")
+# amendment 20261211T134848Z (name-bound threshold): A4's record before it, and the reporting rule of its part 5
+A4_RECORD = "0d517a2e75308acb3071f13e33270b0ccfe5a5fe"
+PHYSICAL = ("hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common "
+            "case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error "
+            "bound would be its own amendment)")
 
 
 def _key(x):
@@ -257,6 +263,83 @@ def frozen_toys():
     return 0
 
 
+# ------------------------------------------------------------------------------------------------ amendment diff
+
+def _git_json(rel):
+    cp = subprocess.run(["git", "show", f"{A4_RECORD}:{rel}"], cwd=EC.parent.parent, capture_output=True, text=True,
+                        check=True)
+    return json.loads(cp.stdout)
+
+
+def _heads(labels):
+    return [h["hypothesis"].split(" at every")[0] for h in labels or []]
+
+
+def _series_lost(state, frozen):
+    """Round-2 cases the frozen rerun refuted that are UNKNOWN 'series branch' in `state`."""
+    return sorted(i for i, (v, r) in state.items() if frozen[i][0] == "REFUTED" and v == "UNKNOWN"
+                  and "series branch" in (r or ""))
+
+
+def amend_diff():
+    """Every verdict, reason, tag or label of the rerun that differs from A4's record (commit A4_RECORD), per set,
+    and the round-2 REFUTED -> UNKNOWN 'series branch' losses before and after (amendment part 5(c), 8)."""
+    rel = "benchmark/ec_s4/v4/out/a4/"
+    res = {"a4_record": A4_RECORD}
+    old, new = _git_json(rel + "toys_a4.json"), json.loads((OUT4 / "toys_a4.json").read_text())
+    res["toys"] = {}
+    for w in old:
+        o = {x["id"]: x for x in old[w]}
+        ch = []
+        for x in new[w]:
+            a, b = o[x["id"]]["v4a4"], x["v4a4"]
+            if _key(a) != _key(b) or _heads(a["label"]) != _heads(b["label"]) \
+                    or sorted(a["counted_tags"]) != sorted(b["counted_tags"]):
+                ch.append({"id": x["id"], "truth": x["truth"], "a4": [a["counted"], a["counted_reason"]],
+                           "amended": [b["counted"], b["counted_reason"]], "label": _heads(b["label"]),
+                           "label_text": b["verdict_text"] if b["counted"] == "VERIFIED-UNDER" else None})
+        res["toys"][w] = ch
+    old, new = _git_json(rel + "frozen_toys.json"), json.loads((OUT4 / "frozen_toys.json").read_text())
+    o = {(x["file"], x["key"], x["reading"]): x["v4a4"] for x in old["rows"]}
+    res["frozen_toys"] = [{"file": x["file"], "key": x["key"], "reading": x["reading"],
+                           "a4": [o[k]["verdict"], o[k]["reason"]], "amended": [x["v4a4"]["verdict"],
+                                                                               x["v4a4"]["reason"]],
+                           "label": x["v4a4"].get("label")}
+                          for x in new["rows"] for k in [(x["file"], x["key"], x["reading"])]
+                          if (o[k]["verdict"], o[k]["reason"], o[k].get("label")) != (x["v4a4"]["verdict"],
+                                                                                     x["v4a4"]["reason"],
+                                                                                     x["v4a4"].get("label"))]
+    old, new = _git_json(rel + "c3.json"), json.loads((OUT4 / "c3.json").read_text())
+    o = {x["id"]: x["v4a4"] for x in old}
+    res["c3"] = [{"id": x["id"], "truth": x["truth"], "a4": list(_key(o[x["id"]])), "amended": list(_key(x["v4a4"])),
+                  "label": _heads(x["v4a4"]["label"])}
+                 for x in new if (_key(o[x["id"]]), _heads(o[x["id"]]["label"]))
+                 != (_key(x["v4a4"]), _heads(x["v4a4"]["label"]))]
+    old, new = _git_json(rel + "r2.json"), json.loads((OUT4 / "r2.json").read_text())
+    res["r2"], res["series_branch_lost"] = {}, {}
+    for b in ("A", "B", "C"):
+        frozen = {c["id"]: (c["verdict"], c["reason"]) for c in (json.loads(x) for x in (
+            A3 / "rerun" / "mutation" / f"cases_{b}.jsonl").read_text().splitlines())}
+        truth = {}
+        st = []
+        for rec in (old, new):
+            s = dict(frozen)
+            for c in rec[b]["changed_vs_previous_v4"]:
+                s[c["id"]] = tuple(c["v4a4"])
+                truth[c["id"]] = c["truth"]
+            st.append(s)
+        res["r2"][b] = [{"id": i, "truth": truth.get(i), "a4": list(st[0][i]), "amended": list(st[1][i])}
+                        for i in sorted(frozen) if st[0][i] != st[1][i]]
+        res["series_branch_lost"][b] = {"a4": len(_series_lost(st[0], frozen)),
+                                        "amended": len(_series_lost(st[1], frozen))}
+    (OUT4 / "amend_diff.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    for k in ("frozen_toys", "c3"):
+        print(k, len(res[k]))
+    print({w: len(v) for w, v in res["toys"].items()}, {b: len(v) for b, v in res["r2"].items()},
+          res["series_branch_lost"])
+    return 0
+
+
 # ------------------------------------------------------------------------------------------------ the report
 
 def _toy_false(rows, w):
@@ -300,6 +383,16 @@ def report(mutation=True):
     L.append(f"| A4 toys (new; truth = expectation) | {len(a4rows)} | "
              + " | ".join(str(v) for v in cnt(a4rows, lambda x: x["v4a4"]["counted"]))
              + f" | {fv} | {fvu} | {fr} | 0 | {ch} | {to} |")
+    a4nrows = toys.get("a4n") or []
+    if a4nrows:
+        e4n = [x["expected"]["counted"] for x in a4nrows]
+        g4n = [x["v4a4"]["counted"] for x in a4nrows]
+        L.append(f"| A4 amendment toys, name-bound threshold (truth = expectation) | {len(a4nrows)} | "
+                 + " | ".join(str(v) for v in cnt(a4nrows, lambda x: x["v4a4"]["counted"]))
+                 + f" | {sum(g == 'VERIFIED' != e for g, e in zip(g4n, e4n))} | "
+                 f"{sum(g == 'VERIFIED-UNDER' != e for g, e in zip(g4n, e4n))} | "
+                 f"{sum(g == 'REFUTED' != e for g, e in zip(g4n, e4n))} | 0 | "
+                 f"{sum(1 for x in a4nrows if _key(x['v4a4']) != _key(x['previous_v4']))} | - |")
     vu_lists = {}
     for w, title in (("a2", "A2 toys"), ("a1", "A1 toys (rounds 1-3)"), ("a5", "A5 toys"), ("a3prime", "A3' toys")):
         rows = toys[w]
@@ -334,7 +427,20 @@ def report(mutation=True):
                      f"{sum(x['tag_counts'].values())} A4 tags |")
     else:
         L.append("| mutation round 2 | not run in this report | | | | | | | | | | |")
-    L += ["", "Truth: A4 toys, their expectations (entry 20261211T103408Z); A2/A1/A5/A3' toys, their own entries' "
+    ad = json.loads((OUT4 / "amend_diff.json").read_text()) if (OUT4 / "amend_diff.json").exists() else None
+    lost = (ad or {}).get("series_branch_lost") or {}
+    L += ["", f"VERIFIED-UNDER (every count in this table and below): {PHYSICAL}.", "",
+          "Reading the VERIFIED column (reporting rule, amendment 20261211T134848Z part 5): v4's VERIFIED count is "
+          "never to be set beside the v3 (frozen reader) count without the VERIFIED-UNDER column next to it. The drop "
+          "of VERIFIED against v3 and against the previous v4 is a relabelling to VERIFIED-UNDER (the same reading, "
+          "now with its hypothesis stated), not a loss. The round-2 REFUTED -> UNKNOWN 'series branch' cases ARE a "
+          "loss of refutations (no false verdict): "
+          + (f"{sum(v['a4'] for v in lost.values())} in A4's record ("
+             + ", ".join(f"batch {b} {v['a4']}" for b, v in sorted(lost.items()))
+             + f"), {sum(v['amended'] for v in lost.values())} after the name-bound threshold amendment ("
+             + ", ".join(f"batch {b} {v['amended']}" for b, v in sorted(lost.items())) + ")."
+             if lost else "46 in A4's record (batch A 27, B 12, C 7)."), ""]
+    L += ["Truth: A4 toys, their expectations (entry 20261211T103408Z); A2/A1/A5/A3' toys, their own entries' "
           "expected verdicts (VERIFIED = EC, REFUTED = not EC; an expected UNKNOWN fixes no truth); C3, CASES.json; "
           "round 2, r2_truth labels (under_not_ec = a VERIFIED-UNDER on a not-EC case, counted as false unless "
           "explained). Previous v4 = the A2 state run now (toys, C3, frozen toy files) or the frozen rerun (round 2; "
@@ -364,6 +470,51 @@ def report(mutation=True):
         if x["v4a4"]["counted"] == "VERIFIED-UNDER":
             L.append(f"- {x['id']}: " + x["v4a4"]["verdict_text"][:1600])
     L.append("")
+    if a4nrows:
+        miss = [x for x in a4nrows if not x["pass"]]
+        L += ["## A4 amendment toys (name-bound threshold, entry 20261211T134848Z): expected vs got", "",
+              f"{len(a4nrows) - len(miss)} of {len(a4nrows)} as expected (table: out/a4/TOYS_A4.md). "
+              f"VERIFIED-UNDER: {PHYSICAL}."]
+        for x in miss:
+            g = x["v4a4"]
+            L.append(f"- MISS {x['id']} ({x['entry']}): expected {x['expected']['counted']}, got {g['counted']} "
+                     f"({g['counted_reason']}); failed checks: {', '.join(k for k, v in x['checks'].items() if not v)}.")
+        L += ["", "| toy | entry | expected | got (counted) | label (undischarged) | thr name, value, types | A4 refusal "
+              "(UNKNOWN) |", "|---|---|---|---|---|---|---|"]
+        for x in a4nrows:
+            g = x["v4a4"]
+            lab = "; ".join(h["hypothesis"].split(" at every")[0].split(" (")[0] for h in g["label"])
+            nb = "; ".join(f"{h.get('thr_name')} = {h.get('thr_assign')} at {h.get('thr_assign_where')}, "
+                           f"{h.get('thr_exact')}, T = {h.get('thr_types')}" for h in g["label"] if h.get("thr_name"))
+            ref = "; ".join(r["a4"] for r in g.get("a4_refusals") or [])[:300] if g["counted"] == "UNKNOWN" else ""
+            L.append(f"| {x['id']} | {x['entry']} | {x['expected']['counted']} | {g['counted']} | {lab} | {nb} | "
+                     f"{ref} |".replace("\n", " "))
+        L.append("")
+    if ad:
+        L += ["## The name-bound threshold amendment (entry 20261211T134848Z): every change against A4's record "
+              f"(commit {ad['a4_record'][:8]})", "",
+              f"VERIFIED-UNDER below: {PHYSICAL}.", ""]
+        for w, ch in ad["toys"].items():
+            L.append(f"- {w} toys: {len(ch)} changed (verdict, reason, tags or label)")
+            for x in ch:
+                L.append(f"  - {x['id']} (truth {x['truth']}): {x['a4'][0]} ({x['a4'][1]}) -> {x['amended'][0]} "
+                         f"({x['amended'][1]})" + (f"; label {x['label']}" if x["label"] else ""))
+        L.append(f"- frozen reader's toy files: {len(ad['frozen_toys'])} changed")
+        for x in ad["frozen_toys"]:
+            L.append(f"  - {x['file']} {x['key']} {x['reading']}: {x['a4'][0]} ({x['a4'][1]}) -> {x['amended'][0]} "
+                     f"({x['amended'][1]}); label {x['label']}")
+        L.append(f"- C3: {len(ad['c3'])} changed")
+        for x in ad["c3"]:
+            L.append(f"  - {x['id']} (truth {x['truth']}): {x['a4'][0]} ({x['a4'][1]}) -> {x['amended'][0]} "
+                     f"({x['amended'][1]})" + (f"; label {x['label']}" if x["label"] else ""))
+        for b, ch in ad["r2"].items():
+            L.append(f"- round 2 batch {b}: {len(ch)} changed; REFUTED -> UNKNOWN 'series branch' (a loss): "
+                     f"{ad['series_branch_lost'][b]['a4']} in A4's record, {ad['series_branch_lost'][b]['amended']} "
+                     "now")
+            for x in ch[:40]:
+                L.append(f"  - {x['id']} (truth {x['truth']}): {x['a4'][0]} ({x['a4'][1]}) -> {x['amended'][0]} "
+                         f"({x['amended'][1]})")
+        L.append("")
     # ---- changes on existing sets
     L += ["## Changes on existing toys and cases versus the previous v4 state", ""]
     for w in ("a2", "a1", "a5", "a3prime"):
@@ -403,16 +554,13 @@ def report(mutation=True):
           "H_L, e.g. `((x - y)/(x + y))^2 >= 1.0e-6 at every call ln_mean(x, y)`. Nothing else in those readings "
           "changed. Under L1 scoring these are 'partial', never covered: on these sets v4 with A4 has almost no plain "
           "VERIFIED left (the table's VERIFIED column).",
-          "- VERIFIED -> UNKNOWN 'operator overload: ln_mean' / 'package-level overload' (over-refusal, no false "
-          "verdict): a threshold that is a local name bound to a literal. The frozen reader's toy helper "
-          "(reader/toys/math_helpers.jl: `threshold = 1.0e-4`, `if u < threshold`) and the A3' toy "
-          "lnmean_promote_forward (`epsilon_f2 = convert(RealT, 1.0e-4)`, the form of the package the toys imitate) "
-          "are refused by entry 4(b) (thr must be a literal in the condition, as the brief fixed). M5 accepted both. "
-          "Affected: frozen toy files euler_2d.jl flux_chandrashekar (PRIMARY, S), euler_1d_muladd.jl and "
-          "euler_1d_fastmath.jl flux_ranocha (S); the euler_1d.jl keys stay UNKNOWN with this reason instead of A2's; "
-          "the A3' toy lnmean_promote_forward (VERIFIED -> UNKNOWN 'package-level overload'). We think the rule should "
-          "admit a name assigned once, before the branch, to a literal or to convert(T, literal) / oftype(x, literal), "
-          "reading thr as that literal with the assignment's line; that needs a dated entry, so it is not done here.",
+          "- Name-bound thresholds. In A4's record (commit 0d517a2e) a threshold given by a local name bound to a "
+          "literal was refused by entry 4(b): the frozen reader's toy helper (reader/toys/math_helpers.jl: "
+          "`threshold = 1.0e-4`, `if u < threshold`), the A3' toy lnmean_promote_forward (`epsilon_f2 = "
+          "convert(RealT, 1.0e-4)`) and C3 lm_ok_11 went from VERIFIED to UNKNOWN (over-refusal, no false verdict). "
+          "The amendment 20261211T134848Z admits a name assigned exactly once, before the switch, to a float literal, "
+          "convert(T, literal) or T(literal), at the exact value of its rounding; the label carries the name, the "
+          "literal, the exact value and both lines. Its effect on every set is the section above.",
           "- VERIFIED -> UNKNOWN 'G0' on the A2 toy g0_float_claim_float64 and the A1 toy g0_float_claim_untouched: "
           "claim 'float' and a series helper (A4 used), entry 7.",
           "- UNKNOWN -> VERIFIED-UNDER / VERIFIED / REFUTED (coverage): the A4 toys of entry 9; the A3' toys "
@@ -420,10 +568,12 @@ def report(mutation=True):
           "(G3 series cases; G1 sqrt_bad_0..2 with `x <= 0` / `x > 0` guards, which C3 expected refused under A3' "
           "because x = 0 is in sqrt's domain, and which A4 reads under H_S '> 0', discharged: every sqrt argument the "
           "reader evaluates is c > 0 times a monomial in positive atoms).",
-          "- REFUTED -> UNKNOWN 'series branch' (round 2: 27 + 12 + 7 not-EC cases): the reader's witness has a "
+          "- REFUTED -> UNKNOWN 'series branch' (round 2, not-EC cases: "
+          + (" + ".join(str(v["amended"]) for _, v in sorted(lost.items())) + " now, 27 + 12 + 7 in A4's record"
+             if lost else "27 + 12 + 7") + "): the reader's witness has a "
           "helper call on or near the diagonal (typically a consistency residual), and no candidate point gives a "
           "nonzero residual with every helper call strictly in its log branch. A refutation lost, not a false verdict "
-          "(entry 7); the cases are listed per batch above.",
+          "(entry 7); the cases are listed per batch above. This IS a loss and is counted as one (reporting rule).",
           "- A VERIFIED-UNDER on a case whose truth is not 'correct' / not EC: each is listed with the mechanical "
           "check of the L1 argument (step2_a4.py docstring): the label is H_L only, every A4 helper's log branch is "
           "the exact formula, and the reading with the exact helper is VERIFIED; a counterexample would need a helper "
@@ -444,7 +594,13 @@ def report(mutation=True):
           "-3/4 and 0.2546992185... both ways; the correct flux (L1) gives |residual| < 1e-60 at P in Julia.",
           "- The reader trees are unchanged (frozen 9f067313, v4 78c16a76); A4's judgment wraps two ec_pm functions "
           "only inside an A4 call (tested), so the A1/A2 harnesses, records and tests are unaffected. The v4 freeze "
-          "must pin overload_a4.py with the reader (entry 3).", ""]
+          "must pin overload_a4.py with the reader (entry 3).",
+          "- Amendment 20261211T134848Z (name-bound threshold): entry, toys and code committed in that order before "
+          "any run; the first run of its 24 toys gave 24 as expected. STEP 2 was rerun with the same harness on every "
+          "set; the comparison with A4's record reads the committed records at commit 0d517a2e (git show). The "
+          "toys X3 (op-assignment), X10 and X11 (argument and keyword default) are refused by part 4's shape and "
+          "argument rules before the threshold rule runs: they do not exercise N3/N4 (see the mutation survivors).",
+          ""]
     if mut:
         killed = [r for r in mut["mutants"] if r["killed"]]
         L += ["## Mutation round on A4 (overload_a4.py)", "",
@@ -460,7 +616,8 @@ def report(mutation=True):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("phase", choices=["c3", "r2", "r2-compare", "frozen-toys", "frozen-toys-one", "report"])
+    ap.add_argument("phase", choices=["c3", "r2", "r2-compare", "frozen-toys", "frozen-toys-one", "amend-diff",
+                                      "report"])
     ap.add_argument("--batch", choices=["A", "B", "C"])
     ap.add_argument("--out")
     ap.add_argument("--work")
@@ -475,5 +632,7 @@ if __name__ == "__main__":
         r2(a.batch, a.out)
     elif a.phase == "r2-compare":
         sys.exit(r2_compare(Path(a.work)))
+    elif a.phase == "amend-diff":
+        sys.exit(amend_diff())
     else:
         report()

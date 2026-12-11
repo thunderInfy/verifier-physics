@@ -2,6 +2,8 @@
 
 v4+A4 = overload_a4.py (the A3' tripwire, the A1 pre-pass, the v4 reader and A2 under A4's judgment, then A4); previous v4 = tripwire_v4.py + svector_ctor.py (the A2 state, run now); frozen = a3prime/tripwire_a3.py + a3prime/reader (tree 9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad). Expectations: the A4 toys from entry 20261211T103408Z; the A2, A1, A5 and A3' toys keep their own entries' expectations, which A4 is allowed to move (tightening): for them the table reports the change, not pass/fail. VERIFIED-UNDER is its own verdict. Regenerate: `uv run python benchmark/ec_s4/v4/run_toys_a4.py`.
 
+VERIFIED-UNDER (every count and row below; reporting rule, amendment 20261211T134848Z part 5): hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error bound would be its own amendment). The drop of VERIFIED against the previous v4 and the frozen reader is a relabelling to VERIFIED-UNDER, not a loss.
+
 ## A4 toys (entry 20261211T103408Z)
 
 | toy | entry | expected | v4+A4 counted | A4 tags | label | discharged | previous v4 | frozen | pass |
@@ -84,9 +86,56 @@ Verdict or reason different from the previous v4 state: 20 of 41; tags only: 5.
 - sqrt_wrong_flux_undischarged (tags only): REFUTED, added ['overload:package-math:sqrt']
 - lnmean_series_wrong_flux (tags only): REFUTED, added ['overload:package-math:ln_mean']
 
+## A4 amendment toys, name-bound threshold (entry 20261211T134848Z)
+
+| toy | entry | expected | v4+A4 counted | A4 tags | label | discharged | previous v4 | frozen | pass |
+|---|---|---|---|---|---|---|---|---|---|
+| thr_name_literal | P1 | VERIFIED-UNDER | VERIFIED-UNDER | ln_mean | ln_mean `((x - y)/(x + y))^2 >= threshold` |  | VERIFIED | VERIFIED | yes |
+| thr_name_convert_param | P2 | VERIFIED-UNDER | VERIFIED-UNDER | ln_mean | ln_mean `((x - y)/(x + y))^2 >= epsilon_f2` |  | VERIFIED | VERIFIED | yes |
+| thr_name_T_call_param | P3 | VERIFIED-UNDER | VERIFIED-UNDER | ln_mean | ln_mean `((x - y)/(x + y))^2 >= epsilon_f2` |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_float32_concrete | P4 | VERIFIED-UNDER | VERIFIED-UNDER | ln_mean | ln_mean `((x - y)/(x + y))^2 >= threshold` |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_f32_literal | P5 | VERIFIED-UNDER | VERIFIED-UNDER | ln_mean | ln_mean `((x - y)/(x + y))^2 >= threshold` |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_if_else_pair | P6 | VERIFIED-UNDER | VERIFIED-UNDER | inv_ln_mean ln_mean | inv_ln_mean `((x - y)/(x + y))^2 >= threshold`; ln_mean `((x - y)/(x + y))^2 >= threshold` |  | VERIFIED | VERIFIED | yes |
+| thr_name_wrong_flux | P7 | REFUTED | REFUTED | ln_mean |  |  | REFUTED | REFUTED | yes |
+| thr_name_wrong_log_branch | P8 | REFUTED | REFUTED | ln_mean |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_reassigned_in_branch | X1 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | VERIFIED | VERIFIED | yes |
+| thr_name_reassigned_before | X2 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_opassign | X3 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_assigned_after | X4 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_from_eps | X5 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_oftype | X6 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | VERIFIED | VERIFIED | yes |
+| thr_name_convert_typeof | X7 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_global_const | X8 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_global_plain | X9 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_argument_default | X10 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_keyword_default | X11 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_let_shadow | X12 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_field | X13 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_closure_assign | X14 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_inner_function | X15 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_int_literal | X16 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+
+24 / 24 as expected.
+
+- thr_name_wrong_flux: witness pass reader index None point {'G': '2/5', 'a': '1', 'g': '1', 'p_L': '31/8', 'p_R': '5/4', 'rho_L': '5/2', 'rho_R': '2', 'w1_L': '7/4', 'w1_R': '5/4'} residual {'check': 'tadmor', 'direction': 1, 'component': None}; calls in log branch: [True, True]
+- thr_name_wrong_log_branch: witness pass 1 index 1 point {'G': '2/5', 'a': '1', 'g': '1', 'p_L': '31/8', 'p_R': '5/4', 'rho_L': '5/2', 'rho_R': '2', 'w1_L': '7/4', 'w1_R': '5/4'} residual {'check': 'tadmor', 'direction': 1, 'component': None}; calls in log branch: [True, True]
+
+Verdict or reason different from the previous v4 state: 9 of 24; tags only: 1.
+
+- thr_name_literal (truth None): VERIFIED (None) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= threshold
+- thr_name_convert_param (truth None): VERIFIED (None) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= epsilon_f2
+- thr_name_T_call_param (truth None): UNKNOWN (operator overload: ln_mean) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= epsilon_f2
+- thr_name_float32_concrete (truth None): UNKNOWN (operator overload: ln_mean) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= threshold
+- thr_name_f32_literal (truth None): UNKNOWN (operator overload: ln_mean) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= threshold
+- thr_name_if_else_pair (truth None): VERIFIED (None) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= threshold; ((x - y)/(x + y))^2 >= threshold
+- thr_name_wrong_log_branch (truth None): UNKNOWN (operator overload: ln_mean) -> REFUTED (None)
+- thr_name_reassigned_in_branch (truth None): VERIFIED (None) -> UNKNOWN (operator overload: ln_mean)
+- thr_name_oftype (truth None): VERIFIED (None) -> UNKNOWN (operator overload: ln_mean)
+- thr_name_wrong_flux (tags only): REFUTED, added ['overload:package-math:ln_mean']
+
 ## A2 toys
 
-v4+A4 counted: {'VERIFIED': 0, 'VERIFIED-UNDER': 13, 'REFUTED': 3, 'UNKNOWN': 27} (of 43).
+v4+A4 counted: {'VERIFIED': 0, 'VERIFIED-UNDER': 13, 'REFUTED': 3, 'UNKNOWN': 27} (of 43); VERIFIED-UNDER: hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error bound would be its own amendment).
 
 Verdict or reason different from the previous v4 state: 14 of 43; tags only: 3.
 
@@ -110,7 +159,7 @@ Verdict or reason different from the previous v4 state: 14 of 43; tags only: 3.
 
 ## A1 toys (rounds 1-3)
 
-v4+A4 counted: {'VERIFIED': 0, 'VERIFIED-UNDER': 30, 'REFUTED': 3, 'UNKNOWN': 20} (of 53).
+v4+A4 counted: {'VERIFIED': 0, 'VERIFIED-UNDER': 30, 'REFUTED': 3, 'UNKNOWN': 20} (of 53); VERIFIED-UNDER: hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error bound would be its own amendment).
 
 Verdict or reason different from the previous v4 state: 31 of 53; tags only: 3.
 
@@ -151,7 +200,7 @@ Verdict or reason different from the previous v4 state: 31 of 53; tags only: 3.
 
 ## A5 toys
 
-v4+A4 counted: {'VERIFIED': 0, 'VERIFIED-UNDER': 10, 'REFUTED': 3, 'UNKNOWN': 10} (of 23).
+v4+A4 counted: {'VERIFIED': 0, 'VERIFIED-UNDER': 10, 'REFUTED': 3, 'UNKNOWN': 10} (of 23); VERIFIED-UNDER: hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error bound would be its own amendment).
 
 Verdict or reason different from the previous v4 state: 10 of 23; tags only: 3.
 
@@ -171,7 +220,7 @@ Verdict or reason different from the previous v4 state: 10 of 23; tags only: 3.
 
 ## A3' toys (37)
 
-v4+A4 counted: {'VERIFIED': 1, 'VERIFIED-UNDER': 15, 'REFUTED': 1, 'UNKNOWN': 20} (of 37).
+v4+A4 counted: {'VERIFIED': 1, 'VERIFIED-UNDER': 16, 'REFUTED': 1, 'UNKNOWN': 19} (of 37); VERIFIED-UNDER: hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error bound would be its own amendment).
 
 Verdict or reason different from the previous v4 state: 17 of 37; tags only: 1.
 
@@ -180,7 +229,7 @@ Verdict or reason different from the previous v4 state: 17 of 37; tags only: 1.
 - m2_float32_all_match (truth EC): VERIFIED (None) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= 1.0e-6
 - lnmean_wrong_series_coefficient (truth None): UNKNOWN (operator overload: ln_mean) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= 1.0e-6
 - lnmean_wide_switch (truth None): UNKNOWN (operator overload: ln_mean) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= 0.25
-- lnmean_promote_forward (truth EC): VERIFIED (None) -> UNKNOWN (package-level overload: inv_ln_mean at src/math.jl:22 (A3'-1: not accepted (operator overload: inv_ln_mean (inv_ln_mean(RealT, RealT) at src/math.jl:24 not reduced: A4: threshold not a literal (the series is no longer read as the log mean)))))
+- lnmean_promote_forward (truth EC): VERIFIED (None) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= epsilon_f2
 - log_package_forward (truth EC): VERIFIED (None) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= 1.0e-6
 - pref_default_selects_true_sqrt (truth EC): VERIFIED (None) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= 1.0e-6
 - c2_pref_bool_default (truth EC): VERIFIED (None) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= 1.0e-6

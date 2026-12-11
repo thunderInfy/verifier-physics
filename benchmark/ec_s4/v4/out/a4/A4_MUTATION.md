@@ -2,6 +2,8 @@
 
 17 of 23 mutants killed by the 41 A4 toys (killed: some toy's checks differ from the unmutated module's, or the run crashes). Survivors are gaps of the toy set, reported; no toy was added after this run.
 
+VERIFIED-UNDER in the changes below (reporting rule, amendment 20261211T134848Z part 5): hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error bound would be its own amendment).
+
 | mutant | breaks | killed by | verdict changes |
 |---|---|---|---|
 | series_kept | 4(e): the M5 series acceptance kept (the O(eps^k) preference on) | inv_lnmean_series, lnmean_and_sqrt_undischarged, lnmean_float_claim, lnmean_series, lnmean_series_le, lnmean_series_muladd, lnmean_series_reading_s, lnmean_series_wrong_flux, lnmean_two_methods, sqrt_and_lnmean | inv_lnmean_series: VERIFIED-UNDER -> VERIFIED; lnmean_and_sqrt_undischarged: VERIFIED-UNDER -> VERIFIED-UNDER; lnmean_float_claim: UNKNOWN -> VERIFIED; lnmean_series: VERIFIED-UNDER -> VERIFIED; lnmean_series_le: VERIFIED-UNDER -> VERIFIED; lnmean_series_muladd: VERIFIED-UNDER -> VERIFIED; lnmean_series_reading_s: VERIFIED-UNDER -> VERIFIED; lnmean_series_wrong_flux: REFUTED -> REFUTED; lnmean_two_methods: VERIFIED-UNDER -> VERIFIED-UNDER; sqrt_and_lnmean: VERIFIED-UNDER -> VERIFIED |

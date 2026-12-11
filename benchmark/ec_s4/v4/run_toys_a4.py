@@ -25,10 +25,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EC = HERE.parent
 OUT = HERE / "out"
-SETS = {"a4": HERE / "toys" / "a4", "a4n": HERE / "toys" / "a4n", "a2": HERE / "toys" / "a2", "a1": HERE / "toys" / "a1",
+SETS = {"a4": HERE / "toys" / "a4", "a4n": HERE / "toys" / "a4n", "a2": HERE / "toys" / "a2",
+        "a1": HERE / "toys" / "a1",
         "a5": HERE / "toys" / "a5", "a3prime": EC / "reader" / "toys" / "a3prime"}
 READERS = ("v4a4", "v4a2", "frozen")
 VERDICTS = ("VERIFIED", "VERIFIED-UNDER", "REFUTED", "UNKNOWN")
+PHYSICAL = ("hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common "
+            "case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error "
+            "bound would be its own amendment)")
 
 
 def load(toy_dir: Path):
@@ -194,9 +198,13 @@ def main(out: Path) -> int:
          "+ a3prime/reader (tree 9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad). Expectations: the A4 toys from entry "
          "20261211T103408Z; the A2, A1, A5 and A3' toys keep their own entries' expectations, which A4 is allowed to "
          "move (tightening): for them the table reports the change, not pass/fail. VERIFIED-UNDER is its own "
-         "verdict. Regenerate: `uv run python benchmark/ec_s4/v4/run_toys_a4.py`.", ""]
+         "verdict. Regenerate: `uv run python benchmark/ec_s4/v4/run_toys_a4.py`.", "",
+         f"VERIFIED-UNDER (every count and row below; reporting rule, amendment 20261211T134848Z part 5): {PHYSICAL}. "
+         "The drop of VERIFIED against the previous v4 and the frozen reader is a relabelling to VERIFIED-UNDER, not "
+         "a loss.", ""]
     title = {"a4": "A4 toys (entry 20261211T103408Z)",
-             "a4n": "A4 amendment toys, name-bound threshold (entry 20261211T134848Z)", "a2": "A2 toys", "a1": "A1 toys (rounds 1-3)",
+             "a4n": "A4 amendment toys, name-bound threshold (entry 20261211T134848Z)", "a2": "A2 toys",
+             "a1": "A1 toys (rounds 1-3)",
              "a5": "A5 toys", "a3prime": "A3' toys (37)"}
     for w in SETS:
         manifest = json.loads((SETS[w] / "MANIFEST.json").read_text())["toys"]
@@ -241,7 +249,8 @@ def main(out: Path) -> int:
             L.append("")
         else:
             cnt = {v: sum(1 for x in out_rows if x["v4a4"]["counted"] == v) for v in VERDICTS}
-            L += [f"## {title[w]}", "", f"v4+A4 counted: {cnt} (of {len(out_rows)}).", ""]
+            L += [f"## {title[w]}", "", f"v4+A4 counted: {cnt} (of {len(out_rows)}); VERIFIED-UNDER: {PHYSICAL}.",
+                  ""]
         moved = [x for x in out_rows if _vr(x["v4a4"]) != _vr(x["previous_v4"])]
         tagged = [x for x in out_rows if _vr(x["v4a4"]) == _vr(x["previous_v4"])
                   and sorted(x["v4a4"]["counted_tags"]) != sorted(x["previous_v4"]["counted_tags"])]

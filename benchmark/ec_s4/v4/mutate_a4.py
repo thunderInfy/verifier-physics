@@ -20,6 +20,9 @@ sys.path.insert(0, str(HERE))
 import run_toys_a4 as RT  # noqa: E402
 
 SRC = (HERE / "overload_a4.py").read_text(encoding="utf-8")
+PHYSICAL = ("hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common "
+            "case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error "
+            "bound would be its own amendment)")
 
 # (id, what it breaks, old text, new text): each old text occurs exactly once in overload_a4.py
 MUTANTS = [
@@ -140,6 +143,7 @@ def render(res):
          f"{sum(r['killed'] for r in out)} of {len(out)} mutants killed by the {len(base)} A4 toys (killed: some toy's "
          "checks differ from the unmutated module's, or the run crashes). Survivors are gaps of the toy set, "
          "reported; no toy was added after this run.", "",
+         f"VERIFIED-UNDER in the changes below (reporting rule, amendment 20261211T134848Z part 5): {PHYSICAL}.", "",
          "| mutant | breaks | killed by | verdict changes |", "|---|---|---|---|"]
     for r in out:
         ch = "; ".join(f"{t}: {' -> '.join(v['verdict'])}" for t, v in (r.get("changes") or {}).items())

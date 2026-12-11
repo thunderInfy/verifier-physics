@@ -4516,15 +4516,78 @@
   "property_reader_alone": false,
   "v4a4": {
    "crash": null,
-   "counted": "UNKNOWN",
-   "counted_reason": "package-level overload: inv_ln_mean at src/math.jl:22 (A3'-1: not accepted (operator overload: inv_ln_mean (inv_ln_mean(RealT, RealT) at src/math.jl:24 not reduced: A4: threshold not a literal (the series is no longer read as the log mean))))",
-   "reader": "UNKNOWN",
-   "reader_reason": "operator overload: ln_mean",
-   "tags": [],
-   "a4": "undecided",
-   "label": [],
-   "reader_label": [],
-   "helpers": {}
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a4": "verified-under",
+   "label": [
+    {
+     "kind": "ln_mean",
+     "function": "ln_mean",
+     "file": "src/math.jl",
+     "file_sha256": "bd6d5247b7706f0f38bf37179643182e001c348da7b379a5153bede3a0ab2240",
+     "where": "src/math.jl:3",
+     "hypothesis": "((x - y)/(x + y))^2 >= epsilon_f2 (epsilon_f2 = convert(RealT, 1.0e-4) at src/math.jl:4; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = Float64 or BigFloat (another T is not covered)) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'",
+     "thr": "1.0e-4",
+     "thr_where": "src/math.jl:6",
+     "calls": [
+      "ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered]",
+      "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered]",
+      "ln_mean(rho_L, rho_R)",
+      "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))...",
+      "ln_mean(rho_R, rho_L)",
+      "ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))..."
+     ],
+     "thr_name": "epsilon_f2",
+     "thr_assign": "convert(RealT, 1.0e-4)",
+     "thr_assign_where": "src/math.jl:4",
+     "thr_exact": "1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14",
+     "thr_types": "Float64 or BigFloat (another T is not covered)",
+     "thr_value": "7378697629483821/73786976294838206464"
+    }
+   ],
+   "reader_label": [
+    {
+     "kind": "ln_mean",
+     "function": "ln_mean",
+     "file": "src/math.jl",
+     "file_sha256": "bd6d5247b7706f0f38bf37179643182e001c348da7b379a5153bede3a0ab2240",
+     "where": "src/math.jl:3",
+     "hypothesis": "((x - y)/(x + y))^2 >= epsilon_f2 (epsilon_f2 = convert(RealT, 1.0e-4) at src/math.jl:4; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = Float64 or BigFloat (another T is not covered)) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'",
+     "thr": "1.0e-4",
+     "thr_where": "src/math.jl:6",
+     "calls": [
+      "ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered]",
+      "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered]",
+      "ln_mean(rho_L, rho_R)",
+      "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))...",
+      "ln_mean(rho_R, rho_L)",
+      "ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))..."
+     ],
+     "thr_name": "epsilon_f2",
+     "thr_assign": "convert(RealT, 1.0e-4)",
+     "thr_assign_where": "src/math.jl:4",
+     "thr_exact": "1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14",
+     "thr_types": "Float64 or BigFloat (another T is not covered)",
+     "thr_value": "7378697629483821/73786976294838206464"
+    }
+   ],
+   "helpers": {
+    "ln_mean": [
+     {
+      "exact": true,
+      "hypothesis": "((x - y)/(x + y))^2 >= epsilon_f2 (epsilon_f2 = convert(RealT, 1.0e-4) at src/math.jl:4; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = Float64 or BigFloat (another T is not covered))"
+     }
+    ]
+   }
   },
   "v4a2": {
    "crash": null,

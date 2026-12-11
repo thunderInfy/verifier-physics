@@ -25,7 +25,7 @@ V4_READER_TREE = "78c16a76ac4f0dfdb98f9e69ad3718a665a7e456"     # A4 does not ed
 NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
          "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
          "svector_ctor", "run_toys_a2", "make_toys_a2", "mutate_a2", "step2_a2", "overload_a4", "run_toys_a4",
-         "make_toys_a4", "mutate_a4", "step2_a4", "julia_point_a4")
+         "make_toys_a4", "mutate_a4", "step2_a4", "julia_point_a4", "make_toys_a4n", "mutate_a4n")
 ENTRIES = ([f"S{i}" for i in range(1, 11)] + [f"L{i}" for i in range(1, 24)] + [f"M{i}" for i in range(1, 9)])
 KW = dict(name="flux_toy", direction="orientation")
 TOYS = V4 / "toys" / "a4"
@@ -258,13 +258,13 @@ def _k(x):
 def test_step2_record_a4():
     out = V4 / "out" / "a4"
     toys = json.loads((out / "toys_a4.json").read_text())
-    assert {w: len(toys[w]) for w in toys} == {"a4": 41, "a2": 43, "a1": 53, "a5": 23, "a3prime": 37}
+    assert {w: len(toys[w]) for w in toys} == {"a4": 41, "a4n": 24, "a2": 43, "a1": 53, "a5": 23, "a3prime": 37}
     assert sorted(x["entry"] for x in toys["a4"] if not x["pass"]) == ["M6"]
     for w in toys:
         for x in toys[w]:
             g, p = x["v4a4"], x["previous_v4"]
             assert g["counted"] != "CRASH"
-            if w == "a4":
+            if w in ("a4", "a4n"):   # a4n: the amendment 20261211T134848Z, tested in test_ec_s4_v4_a4n.py
                 continue
             # existing toys: the truth their own entries fix is never contradicted
             if x["truth"] == "EC":

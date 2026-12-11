@@ -207,8 +207,11 @@
    "reading": "PRIMARY",
    "v4a4": {
     "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
     "a4": "undecided",
     "label": []
    },
@@ -230,8 +233,11 @@
    "reading": "S",
    "v4a4": {
     "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
     "a4": "undecided",
     "label": []
    },
@@ -453,8 +459,11 @@
    "reading": "PRIMARY",
    "v4a4": {
     "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
     "a4": "undecided",
     "label": []
    },
@@ -476,8 +485,11 @@
    "reading": "S",
    "v4a4": {
     "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
     "a4": "undecided",
     "label": []
    },
@@ -539,8 +551,11 @@
    "reading": "PRIMARY",
    "v4a4": {
     "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
     "a4": "undecided",
     "label": []
    },
@@ -562,8 +577,11 @@
    "reading": "S",
    "v4a4": {
     "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
     "a4": "undecided",
     "label": []
    },
@@ -745,8 +763,11 @@
    "reading": "PRIMARY",
    "v4a4": {
     "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
     "a4": "undecided",
     "label": []
    },
@@ -768,8 +789,11 @@
    "reading": "S",
    "v4a4": {
     "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
     "a4": "undecided",
     "label": []
    },
@@ -880,7 +904,9 @@
    "v4a4": {
     "verdict": "UNKNOWN",
     "reason": "arithmetic macro: @fastmath (file level)",
-    "tags": [],
+    "tags": [
+     "overload:package-math"
+    ],
     "a4": "undecided",
     "label": []
    },
@@ -900,13 +926,22 @@
    "system": "euler1d",
    "reading": "S",
    "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
+    "verdict": "VERIFIED-UNDER",
+    "reason": null,
     "tags": [
-     "macro:fastmath"
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "macro:fastmath",
+     "overload:package-math",
+     "overload:package-math:inv_ln_mean",
+     "overload:package-math:ln_mean"
     ],
-    "a4": "undecided",
-    "label": []
+    "a4": "verified-under",
+    "label": [
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)",
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+    ]
    },
    "v4a2": {
     "verdict": "VERIFIED",
@@ -1018,7 +1053,9 @@
    "v4a4": {
     "verdict": "UNKNOWN",
     "reason": "arithmetic macro: @muladd (file level)",
-    "tags": [],
+    "tags": [
+     "overload:package-math"
+    ],
     "a4": "undecided",
     "label": []
    },
@@ -1038,13 +1075,22 @@
    "system": "euler1d",
    "reading": "S",
    "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
+    "verdict": "VERIFIED-UNDER",
+    "reason": null,
     "tags": [
-     "macro:muladd"
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math",
+     "overload:package-math:inv_ln_mean",
+     "overload:package-math:ln_mean"
     ],
-    "a4": "undecided",
-    "label": []
+    "a4": "verified-under",
+    "label": [
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)",
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+    ]
    },
    "v4a2": {
     "verdict": "VERIFIED",
@@ -1066,11 +1112,19 @@
    "system": "euler2d",
    "reading": "PRIMARY",
    "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
-    "a4": "undecided",
-    "label": []
+    "verdict": "VERIFIED-UNDER",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "a4": "verified-under",
+    "label": [
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+    ]
    },
    "v4a2": {
     "verdict": "VERIFIED",
@@ -1091,11 +1145,19 @@
    "system": "euler2d",
    "reading": "S",
    "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
-    "a4": "undecided",
-    "label": []
+    "verdict": "VERIFIED-UNDER",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "a4": "verified-under",
+    "label": [
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+    ]
    },
    "v4a2": {
     "verdict": "VERIFIED",
@@ -1309,202 +1371,27 @@
  ],
  "changed_vs_previous_v4": [
   {
-   "file": "euler_1d.jl",
-   "key": "flux_chandrashekar",
-   "system": "euler1d",
-   "reading": "PRIMARY",
-   "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
-    "a4": "undecided",
-    "label": []
-   },
-   "v4a2": {
-    "verdict": "UNKNOWN",
-    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
-    "tags": [
-     "helper:math",
-     "overload:package-math"
-    ],
-    "a4": null,
-    "label": []
-   }
-  },
-  {
-   "file": "euler_1d.jl",
-   "key": "flux_chandrashekar",
-   "system": "euler1d",
-   "reading": "S",
-   "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
-    "a4": "undecided",
-    "label": []
-   },
-   "v4a2": {
-    "verdict": "UNKNOWN",
-    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
-    "tags": [
-     "helper:math",
-     "overload:package-math"
-    ],
-    "a4": null,
-    "label": []
-   }
-  },
-  {
-   "file": "euler_1d.jl",
-   "key": "flux_ismail_roe",
-   "system": "euler1d",
-   "reading": "PRIMARY",
-   "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
-    "a4": "undecided",
-    "label": []
-   },
-   "v4a2": {
-    "verdict": "UNKNOWN",
-    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
-    "tags": [
-     "helper:math",
-     "overload:package-math"
-    ],
-    "a4": null,
-    "label": []
-   }
-  },
-  {
-   "file": "euler_1d.jl",
-   "key": "flux_ismail_roe",
-   "system": "euler1d",
-   "reading": "S",
-   "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
-    "a4": "undecided",
-    "label": []
-   },
-   "v4a2": {
-    "verdict": "UNKNOWN",
-    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
-    "tags": [
-     "helper:math",
-     "overload:package-math"
-    ],
-    "a4": null,
-    "label": []
-   }
-  },
-  {
-   "file": "euler_1d.jl",
-   "key": "flux_ranocha",
-   "system": "euler1d",
-   "reading": "PRIMARY",
-   "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
-    "a4": "undecided",
-    "label": []
-   },
-   "v4a2": {
-    "verdict": "UNKNOWN",
-    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
-    "tags": [
-     "helper:math",
-     "overload:package-math"
-    ],
-    "a4": null,
-    "label": []
-   }
-  },
-  {
-   "file": "euler_1d.jl",
-   "key": "flux_ranocha",
-   "system": "euler1d",
-   "reading": "S",
-   "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
-    "a4": "undecided",
-    "label": []
-   },
-   "v4a2": {
-    "verdict": "UNKNOWN",
-    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
-    "tags": [
-     "helper:math",
-     "overload:package-math"
-    ],
-    "a4": null,
-    "label": []
-   }
-  },
-  {
-   "file": "euler_1d.jl",
-   "key": "flux_wrong_pressure",
-   "system": "euler1d",
-   "reading": "PRIMARY",
-   "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
-    "a4": "undecided",
-    "label": []
-   },
-   "v4a2": {
-    "verdict": "UNKNOWN",
-    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
-    "tags": [
-     "helper:math",
-     "overload:package-math"
-    ],
-    "a4": null,
-    "label": []
-   }
-  },
-  {
-   "file": "euler_1d.jl",
-   "key": "flux_wrong_pressure",
-   "system": "euler1d",
-   "reading": "S",
-   "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
-    "a4": "undecided",
-    "label": []
-   },
-   "v4a2": {
-    "verdict": "UNKNOWN",
-    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
-    "tags": [
-     "helper:math",
-     "overload:package-math"
-    ],
-    "a4": null,
-    "label": []
-   }
-  },
-  {
    "file": "euler_1d_fastmath.jl",
    "key": "flux_ranocha",
    "system": "euler1d",
    "reading": "S",
    "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
+    "verdict": "VERIFIED-UNDER",
+    "reason": null,
     "tags": [
-     "macro:fastmath"
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "macro:fastmath",
+     "overload:package-math",
+     "overload:package-math:inv_ln_mean",
+     "overload:package-math:ln_mean"
     ],
-    "a4": "undecided",
-    "label": []
+    "a4": "verified-under",
+    "label": [
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)",
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+    ]
    },
    "v4a2": {
     "verdict": "VERIFIED",
@@ -1526,13 +1413,22 @@
    "system": "euler1d",
    "reading": "S",
    "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
+    "verdict": "VERIFIED-UNDER",
+    "reason": null,
     "tags": [
-     "macro:muladd"
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math",
+     "overload:package-math:inv_ln_mean",
+     "overload:package-math:ln_mean"
     ],
-    "a4": "undecided",
-    "label": []
+    "a4": "verified-under",
+    "label": [
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)",
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+    ]
    },
    "v4a2": {
     "verdict": "VERIFIED",
@@ -1554,11 +1450,19 @@
    "system": "euler2d",
    "reading": "PRIMARY",
    "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
-    "a4": "undecided",
-    "label": []
+    "verdict": "VERIFIED-UNDER",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "a4": "verified-under",
+    "label": [
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+    ]
    },
    "v4a2": {
     "verdict": "VERIFIED",
@@ -1579,11 +1483,19 @@
    "system": "euler2d",
    "reading": "S",
    "v4a4": {
-    "verdict": "UNKNOWN",
-    "reason": "operator overload: ln_mean",
-    "tags": [],
-    "a4": "undecided",
-    "label": []
+    "verdict": "VERIFIED-UNDER",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "a4": "verified-under",
+    "label": [
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+    ]
    },
    "v4a2": {
     "verdict": "VERIFIED",
@@ -1599,6 +1511,6 @@
    }
   }
  ],
- "tags_only": 2,
+ "tags_only": 0,
  "crash": 0
 }

@@ -3268,7 +3268,7 @@
      {
       "name": "ln_mean",
       "loc": "src/math.jl:3",
-      "a4": "threshold not a literal"
+      "a4": "threshold not a literal: LN_EPS is not assigned in the method body (a global or a const); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
      }
     ],
     "a4_witness": null
@@ -5596,6 +5596,3000 @@
     "reader_tags": [
      "overload:package-math"
     ],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  }
+ ],
+ "a4n": [
+  {
+   "id": "thr_name_literal",
+   "entry": "P1",
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt"
+    ],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= threshold"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:5",
+      "thr_name": "threshold",
+      "thr_assign": "1.0e-6",
+      "thr_assign_where": "src/math.jl:2",
+      "thr_value": "4722366482869645/4722366482869645213696",
+      "thr_types": "any"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_literal",
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "VERIFIED-UNDER [ctor:SVector, helper:math, overload:package-math, overload:package-math:ln_mean]; under: ln_mean (src/math.jl sha256 b4c4931ec3a8b9aef4378eb57954de1d934ba1b395b6ff22d9ecfbc549bd40e7, src/math.jl:1; thr 1.0e-6 at src/math.jl:5, bound to threshold = 1.0e-6 at src/math.jl:2, exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20 for T = any): ((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-6 at src/math.jl:2; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20, for T = any) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch' [calls: ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered], ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered], ln_mean(rho_L, rho_R), ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))..., ln_mean(rho_R, rho_L), ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...]; consistency (i) is read at u_ll = u_rr, where a helper call whose two arguments are the same expression of the L and R states is on the diagonal, in its series branch: not covered",
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "verified-under",
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "file_sha256": "b4c4931ec3a8b9aef4378eb57954de1d934ba1b395b6ff22d9ecfbc549bd40e7",
+      "where": "src/math.jl:1",
+      "hypothesis": "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-6 at src/math.jl:2; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20, for T = any) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:5",
+      "calls": [
+       "ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered]",
+       "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered]",
+       "ln_mean(rho_L, rho_R)",
+       "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))...",
+       "ln_mean(rho_R, rho_L)",
+       "ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))..."
+      ],
+      "thr_name": "threshold",
+      "thr_assign": "1.0e-6",
+      "thr_assign_where": "src/math.jl:2",
+      "thr_exact": "9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20",
+      "thr_types": "any",
+      "thr_value": "4722366482869645/4722366482869645213696"
+     }
+    ],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_literal",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_literal",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_convert_param",
+   "entry": "P2",
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= epsilon_f2"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:5",
+      "thr_name": "epsilon_f2",
+      "thr_assign": "convert(RealT, 1.0e-6)",
+      "thr_assign_where": "src/math.jl:2",
+      "thr_value": "4722366482869645/4722366482869645213696",
+      "thr_types": "Float64 or BigFloat (another T is not covered)"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_convert_param",
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "VERIFIED-UNDER [ctor:SVector, helper:math, overload:package-math, overload:package-math:ln_mean]; under: ln_mean (src/math.jl sha256 9b407faaf9513b691a002cbe2a4b1d662719b38e75a0749ac161e2b80ade6d96, src/math.jl:1; thr 1.0e-6 at src/math.jl:5, bound to epsilon_f2 = convert(RealT, 1.0e-6) at src/math.jl:2, exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20 for T = Float64 or BigFloat (another T is not covered)): ((x - y)/(x + y))^2 >= epsilon_f2 (epsilon_f2 = convert(RealT, 1.0e-6) at src/math.jl:2; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20, for T = Float64 or BigFloat (another T is not covered)) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch' [calls: ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered], ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered], ln_mean(rho_L, rho_R), ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))..., ln_mean(rho_R, rho_L), ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...]; consistency (i) is read at u_ll = u_rr, where a helper call whose two arguments are the same expression of the L and R states is on the diagonal, in its series branch: not covered",
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "verified-under",
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "file_sha256": "9b407faaf9513b691a002cbe2a4b1d662719b38e75a0749ac161e2b80ade6d96",
+      "where": "src/math.jl:1",
+      "hypothesis": "((x - y)/(x + y))^2 >= epsilon_f2 (epsilon_f2 = convert(RealT, 1.0e-6) at src/math.jl:2; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20, for T = Float64 or BigFloat (another T is not covered)) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:5",
+      "calls": [
+       "ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered]",
+       "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered]",
+       "ln_mean(rho_L, rho_R)",
+       "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))...",
+       "ln_mean(rho_R, rho_L)",
+       "ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))..."
+      ],
+      "thr_name": "epsilon_f2",
+      "thr_assign": "convert(RealT, 1.0e-6)",
+      "thr_assign_where": "src/math.jl:2",
+      "thr_exact": "9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20",
+      "thr_types": "Float64 or BigFloat (another T is not covered)",
+      "thr_value": "4722366482869645/4722366482869645213696"
+     }
+    ],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_convert_param",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_convert_param",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_T_call_param",
+   "entry": "P3",
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= epsilon_f2"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:5",
+      "thr_name": "epsilon_f2",
+      "thr_assign": "RealT(1.0e-6)",
+      "thr_assign_where": "src/math.jl:2",
+      "thr_value": "4722366482869645/4722366482869645213696",
+      "thr_types": "Float64 or BigFloat (another T is not covered)"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_T_call_param",
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "VERIFIED-UNDER [ctor:SVector, helper:math, overload:package-math, overload:package-math:ln_mean]; under: ln_mean (src/math.jl sha256 1a6f319482b3503e48116fdf62cd807fbbb27d848c8ac80ae39e05e41b42274f, src/math.jl:1; thr 1.0e-6 at src/math.jl:5, bound to epsilon_f2 = RealT(1.0e-6) at src/math.jl:2, exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20 for T = Float64 or BigFloat (another T is not covered)): ((x - y)/(x + y))^2 >= epsilon_f2 (epsilon_f2 = RealT(1.0e-6) at src/math.jl:2; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20, for T = Float64 or BigFloat (another T is not covered)) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch' [calls: ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered], ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered], ln_mean(rho_L, rho_R), ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))..., ln_mean(rho_R, rho_L), ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...]; consistency (i) is read at u_ll = u_rr, where a helper call whose two arguments are the same expression of the L and R states is on the diagonal, in its series branch: not covered",
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "verified-under",
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "file_sha256": "1a6f319482b3503e48116fdf62cd807fbbb27d848c8ac80ae39e05e41b42274f",
+      "where": "src/math.jl:1",
+      "hypothesis": "((x - y)/(x + y))^2 >= epsilon_f2 (epsilon_f2 = RealT(1.0e-6) at src/math.jl:2; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20, for T = Float64 or BigFloat (another T is not covered)) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:5",
+      "calls": [
+       "ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered]",
+       "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered]",
+       "ln_mean(rho_L, rho_R)",
+       "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))...",
+       "ln_mean(rho_R, rho_L)",
+       "ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))..."
+      ],
+      "thr_name": "epsilon_f2",
+      "thr_assign": "RealT(1.0e-6)",
+      "thr_assign_where": "src/math.jl:2",
+      "thr_exact": "9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20",
+      "thr_types": "Float64 or BigFloat (another T is not covered)",
+      "thr_value": "4722366482869645/4722366482869645213696"
+     }
+    ],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_T_call_param",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_T_call_param",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_float32_concrete",
+   "entry": "P4",
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= threshold"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-4",
+      "thr_where": "src/math.jl:5",
+      "thr_name": "threshold",
+      "thr_assign": "Float32(1.0e-4)",
+      "thr_assign_where": "src/math.jl:2",
+      "thr_value": "13743895/137438953472",
+      "thr_types": "Float32"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_float32_concrete",
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "VERIFIED-UNDER [ctor:SVector, helper:math, overload:package-math, overload:package-math:ln_mean]; under: ln_mean (src/math.jl sha256 8bed82c2d1c1a625cbe2987184652d81255820ef3727c4f7f3d171b5e3a79cff, src/math.jl:1; thr 1.0e-4 at src/math.jl:5, bound to threshold = Float32(1.0e-4) at src/math.jl:2, exactly 9.99999974737875163555145263671875E-5 = 0x1.a36e2e0000000p-14 for T = Float32): ((x - y)/(x + y))^2 >= threshold (threshold = Float32(1.0e-4) at src/math.jl:2; exactly 9.99999974737875163555145263671875E-5 = 0x1.a36e2e0000000p-14, for T = Float32) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch' [calls: ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered], ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered], ln_mean(rho_L, rho_R), ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))..., ln_mean(rho_R, rho_L), ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...]; consistency (i) is read at u_ll = u_rr, where a helper call whose two arguments are the same expression of the L and R states is on the diagonal, in its series branch: not covered",
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "verified-under",
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "file_sha256": "8bed82c2d1c1a625cbe2987184652d81255820ef3727c4f7f3d171b5e3a79cff",
+      "where": "src/math.jl:1",
+      "hypothesis": "((x - y)/(x + y))^2 >= threshold (threshold = Float32(1.0e-4) at src/math.jl:2; exactly 9.99999974737875163555145263671875E-5 = 0x1.a36e2e0000000p-14, for T = Float32) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'",
+      "thr": "1.0e-4",
+      "thr_where": "src/math.jl:5",
+      "calls": [
+       "ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered]",
+       "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered]",
+       "ln_mean(rho_L, rho_R)",
+       "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))...",
+       "ln_mean(rho_R, rho_L)",
+       "ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))..."
+      ],
+      "thr_name": "threshold",
+      "thr_assign": "Float32(1.0e-4)",
+      "thr_assign_where": "src/math.jl:2",
+      "thr_exact": "9.99999974737875163555145263671875E-5 = 0x1.a36e2e0000000p-14",
+      "thr_types": "Float32",
+      "thr_value": "13743895/137438953472"
+     }
+    ],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_float32_concrete",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_float32_concrete",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_f32_literal",
+   "entry": "P5",
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= threshold"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0f-4",
+      "thr_where": "src/math.jl:5",
+      "thr_name": "threshold",
+      "thr_assign": "1.0f-4",
+      "thr_assign_where": "src/math.jl:2",
+      "thr_value": "13743895/137438953472",
+      "thr_types": "any"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_f32_literal",
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "VERIFIED-UNDER [ctor:SVector, helper:math, overload:package-math, overload:package-math:ln_mean]; under: ln_mean (src/math.jl sha256 66fa46fefe1a704afdcfe1224eed80680bdf496beea5a60846c3981b2dedd5c7, src/math.jl:1; thr 1.0f-4 at src/math.jl:5, bound to threshold = 1.0f-4 at src/math.jl:2, exactly 9.99999974737875163555145263671875E-5 = 0x1.a36e2e0000000p-14 for T = any): ((x - y)/(x + y))^2 >= threshold (threshold = 1.0f-4 at src/math.jl:2; exactly 9.99999974737875163555145263671875E-5 = 0x1.a36e2e0000000p-14, for T = any) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch' [calls: ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered], ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered], ln_mean(rho_L, rho_R), ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))..., ln_mean(rho_R, rho_L), ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...]; consistency (i) is read at u_ll = u_rr, where a helper call whose two arguments are the same expression of the L and R states is on the diagonal, in its series branch: not covered",
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "verified-under",
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "file_sha256": "66fa46fefe1a704afdcfe1224eed80680bdf496beea5a60846c3981b2dedd5c7",
+      "where": "src/math.jl:1",
+      "hypothesis": "((x - y)/(x + y))^2 >= threshold (threshold = 1.0f-4 at src/math.jl:2; exactly 9.99999974737875163555145263671875E-5 = 0x1.a36e2e0000000p-14, for T = any) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'",
+      "thr": "1.0f-4",
+      "thr_where": "src/math.jl:5",
+      "calls": [
+       "ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered]",
+       "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered]",
+       "ln_mean(rho_L, rho_R)",
+       "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))...",
+       "ln_mean(rho_R, rho_L)",
+       "ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))..."
+      ],
+      "thr_name": "threshold",
+      "thr_assign": "1.0f-4",
+      "thr_assign_where": "src/math.jl:2",
+      "thr_exact": "9.99999974737875163555145263671875E-5 = 0x1.a36e2e0000000p-14",
+      "thr_types": "any",
+      "thr_value": "13743895/137438953472"
+     }
+    ],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_f32_literal",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_f32_literal",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_if_else_pair",
+   "entry": "P6",
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= threshold"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-4",
+      "thr_where": "src/math.jl:5",
+      "thr_name": "threshold",
+      "thr_assign": "1.0e-4",
+      "thr_assign_where": "src/math.jl:2",
+      "thr_value": "7378697629483821/73786976294838206464",
+      "thr_types": "any"
+     },
+     {
+      "kind": "inv_ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= threshold"
+      ],
+      "function": "inv_ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-4",
+      "thr_where": "src/math.jl:16",
+      "thr_name": "threshold",
+      "thr_assign": "1.0e-4",
+      "thr_assign_where": "src/math.jl:13",
+      "thr_value": "7378697629483821/73786976294838206464",
+      "thr_types": "any"
+     }
+    ],
+    "label_exact": 2,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_if_else_pair",
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:inv_ln_mean",
+     "overload:package-math:ln_mean"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "VERIFIED-UNDER [ctor:SVector, helper:math, overload:package-math, overload:package-math:inv_ln_mean, overload:package-math:ln_mean]; under: inv_ln_mean (src/math.jl sha256 ee12ed36c68e4d6fbbf3bb34484a325808f2cc2661baa8c1be9457aca9389608, src/math.jl:12; thr 1.0e-4 at src/math.jl:16, bound to threshold = 1.0e-4 at src/math.jl:13, exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14 for T = any): ((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at src/math.jl:13; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any) at every call inv_ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch' [calls: inv_ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_...  [on the diagonal: series branch, not covered], inv_ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_..., inv_ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_...]; ln_mean (src/math.jl sha256 ee12ed36c68e4d6fbbf3bb34484a325808f2cc2661baa8c1be9457aca9389608, src/math.jl:1; thr 1.0e-4 at src/math.jl:5, bound to threshold = 1.0e-4 at src/math.jl:2, exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14 for T = any): ((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at src/math.jl:2; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch' [calls: ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered], ln_mean(rho_L, rho_R), ln_mean(rho_R, rho_L)]; consistency (i) is read at u_ll = u_rr, where a helper call whose two arguments are the same expression of the L and R states is on the diagonal, in its series branch: not covered",
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:inv_ln_mean",
+     "overload:package-math:ln_mean"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "verified-under",
+    "label": [
+     {
+      "kind": "inv_ln_mean",
+      "function": "inv_ln_mean",
+      "file": "src/math.jl",
+      "file_sha256": "ee12ed36c68e4d6fbbf3bb34484a325808f2cc2661baa8c1be9457aca9389608",
+      "where": "src/math.jl:12",
+      "hypothesis": "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at src/math.jl:13; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any) at every call inv_ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'",
+      "thr": "1.0e-4",
+      "thr_where": "src/math.jl:16",
+      "calls": [
+       "inv_ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_...  [on the diagonal: series branch, not covered]",
+       "inv_ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_...",
+       "inv_ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_..."
+      ],
+      "thr_name": "threshold",
+      "thr_assign": "1.0e-4",
+      "thr_assign_where": "src/math.jl:13",
+      "thr_exact": "1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14",
+      "thr_types": "any",
+      "thr_value": "7378697629483821/73786976294838206464"
+     },
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "file_sha256": "ee12ed36c68e4d6fbbf3bb34484a325808f2cc2661baa8c1be9457aca9389608",
+      "where": "src/math.jl:1",
+      "hypothesis": "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at src/math.jl:2; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'",
+      "thr": "1.0e-4",
+      "thr_where": "src/math.jl:5",
+      "calls": [
+       "ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered]",
+       "ln_mean(rho_L, rho_R)",
+       "ln_mean(rho_R, rho_L)"
+      ],
+      "thr_name": "threshold",
+      "thr_assign": "1.0e-4",
+      "thr_assign_where": "src/math.jl:2",
+      "thr_exact": "1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14",
+      "thr_types": "any",
+      "thr_value": "7378697629483821/73786976294838206464"
+     }
+    ],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_if_else_pair",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative)",
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_if_else_pair",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative)",
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_wrong_flux",
+   "entry": "P7",
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_wrong_flux",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math, overload:package-math:ln_mean]",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "refuted",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": {
+     "pass": "reader",
+     "index": null,
+     "gamma": "7/5",
+     "point": {
+      "G": "2/5",
+      "a": "1",
+      "g": "1",
+      "p_L": "31/8",
+      "p_R": "5/4",
+      "rho_L": "5/2",
+      "rho_R": "2",
+      "w1_L": "7/4",
+      "w1_R": "5/4"
+     },
+     "residual": {
+      "check": "tadmor",
+      "direction": 1,
+      "component": null
+     },
+     "node": 135,
+     "calls": [
+      {
+       "call": 80,
+       "helper": "ln_mean",
+       "method": "src/math.jl:1",
+       "q": "f2",
+       "q_lo": "1/81",
+       "q_hi": "1/81",
+       "thr": "1.0e-6",
+       "in_log_branch": true
+      },
+      {
+       "call": 81,
+       "helper": "ln_mean",
+       "method": "src/math.jl:1",
+       "q": "f2",
+       "q_lo": "1369/7569",
+       "q_hi": "1369/7569",
+       "thr": "1.0e-6",
+       "in_log_branch": true
+      }
+     ]
+    }
+   },
+   "previous_v4": {
+    "id": "thr_name_wrong_flux",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_wrong_flux",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_wrong_log_branch",
+   "entry": "P8",
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_wrong_log_branch",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math, overload:package-math:ln_mean]",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "refuted",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": {
+     "pass": 1,
+     "index": 1,
+     "gamma": "7/5",
+     "point": {
+      "G": "2/5",
+      "a": "1",
+      "g": "1",
+      "p_L": "31/8",
+      "p_R": "5/4",
+      "rho_L": "5/2",
+      "rho_R": "2",
+      "w1_L": "7/4",
+      "w1_R": "5/4"
+     },
+     "residual": {
+      "check": "tadmor",
+      "direction": 1,
+      "component": null
+     },
+     "node": 135,
+     "calls": [
+      {
+       "call": 80,
+       "helper": "ln_mean",
+       "method": "src/math.jl:1",
+       "q": "f2",
+       "q_lo": "1/81",
+       "q_hi": "1/81",
+       "thr": "1.0e-6",
+       "in_log_branch": true
+      },
+      {
+       "call": 81,
+       "helper": "ln_mean",
+       "method": "src/math.jl:1",
+       "q": "f2",
+       "q_lo": "1369/7569",
+       "q_hi": "1369/7569",
+       "thr": "1.0e-6",
+       "in_log_branch": true
+      }
+     ]
+    }
+   },
+   "previous_v4": {
+    "id": "thr_name_wrong_log_branch",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_wrong_log_branch",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_reassigned_in_branch",
+   "entry": "X1",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_reassigned_in_branch",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:1",
+      "a4": "threshold not a literal: threshold is bound more than once (assignment at line 6); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_reassigned_in_branch",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_reassigned_in_branch",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_reassigned_before",
+   "entry": "X2",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_reassigned_before",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:1",
+      "a4": "threshold not a literal: threshold is bound more than once (two assignments before the switch); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_reassigned_before",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_reassigned_before",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_opassign",
+   "entry": "X3",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_opassign",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:1",
+      "a4": "no branch (one path)"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_opassign",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_opassign",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_assigned_after",
+   "entry": "X4",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_assigned_after",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:1",
+      "a4": "threshold not a literal: threshold is not assigned before the switch (assignment at line 7); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_assigned_after",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_assigned_after",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_from_eps",
+   "entry": "X5",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_from_eps",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:1",
+      "a4": "threshold not a literal: threshold is assigned from (eps() * 4500), not a literal, convert(T, literal) or T(literal); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_from_eps",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_from_eps",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_oftype",
+   "entry": "X6",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_oftype",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:1",
+      "a4": "threshold not a literal: threshold is assigned from oftype(x, 1.0e-6), not a literal, convert(T, literal) or T(literal); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_oftype",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_oftype",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_convert_typeof",
+   "entry": "X7",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_convert_typeof",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:1",
+      "a4": "threshold not a literal: threshold is assigned from convert(typeof(x), 1.0e-6), not a literal, convert(T, literal) or T(literal); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_convert_typeof",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_convert_typeof",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_global_const",
+   "entry": "X8",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_global_const",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:3",
+      "a4": "threshold not a literal: threshold is not assigned in the method body (a global or a const); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_global_const",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_global_const",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_global_plain",
+   "entry": "X9",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_global_plain",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:3",
+      "a4": "threshold not a literal: threshold is not assigned in the method body (a global or a const); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_global_plain",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_global_plain",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_argument_default",
+   "entry": "X10",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_argument_default",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:1",
+      "a4": "not two plain positional arguments"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_argument_default",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_argument_default",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_keyword_default",
+   "entry": "X11",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_keyword_default",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:1",
+      "a4": "not two plain positional arguments"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_keyword_default",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_keyword_default",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_let_shadow",
+   "entry": "X12",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_let_shadow",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:1",
+      "a4": "threshold not a literal: threshold is bound more than once (let binding at line 6; assignment at line 6); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_let_shadow",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_let_shadow",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_field",
+   "entry": "X13",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_field",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:3",
+      "a4": "threshold not a literal: LN.thr is not an identifier; u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_field",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_field",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_closure_assign",
+   "entry": "X14",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_closure_assign",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:1",
+      "a4": "threshold not a literal: threshold is bound more than once (assignment at line 6); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_closure_assign",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_closure_assign",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_inner_function",
+   "entry": "X15",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_inner_function",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:1",
+      "a4": "threshold not a literal: the body holds a nested function, which the parser does not open: a rebinding of threshold cannot be ruled out; the body holds a nested function, which the parser does not open: a rebinding of u cannot be ruled out"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_inner_function",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_inner_function",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": null,
+    "a2": null,
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "tags_absent": true,
+    "label": true,
+    "discharged": true,
+    "label_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "thr_name_int_literal",
+   "entry": "X16",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "truth": null,
+   "v4a4": {
+    "id": "thr_name_int_literal",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": "undecided",
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [
+     {
+      "name": "ln_mean",
+      "loc": "src/math.jl:1",
+      "a4": "threshold not a literal: threshold = 1: 1 is not a float literal; abs((x - y)) is not an identifier"
+     }
+    ],
+    "a4_witness": null
+   },
+   "previous_v4": {
+    "id": "thr_name_int_literal",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a4": null,
+    "label": [],
+    "discharged": [],
+    "a4_refusals": [],
+    "a4_witness": null
+   },
+   "frozen": {
+    "id": "thr_name_int_literal",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
     "a1": null,
     "a2": null,
     "a4": null,
@@ -21733,29 +24727,60 @@
    "truth": "EC",
    "v4a4": {
     "id": "lnmean_promote_forward",
-    "counted": "UNKNOWN",
-    "counted_reason_code": "package-level overload",
-    "counted_reason": "package-level overload: inv_ln_mean at src/math.jl:22 (A3'-1: not accepted (operator overload: inv_ln_mean (inv_ln_mean(RealT, RealT) at src/math.jl:24 not reduced: A4: threshold not a literal (the series is no longer read as the log mean))))",
-    "counted_tags": [],
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
     "scope_line": null,
     "scope_assumptions": [],
-    "verdict_text": "UNKNOWN: package-level overload: inv_ln_mean at src/math.jl:22 (A3'-1: not accepted (operator overload: inv_ln_mean (inv_ln_mean(RealT, RealT) at src/math.jl:24 not reduced: A4: threshold not a literal (the series is no longer read as the log mean))))",
-    "reader": "UNKNOWN",
-    "reader_reason_code": "operator overload",
-    "reader_reason": "operator overload: ln_mean",
-    "reader_tags": [],
+    "verdict_text": "VERIFIED-UNDER [ctor:SVector, ctor:SVector:fragment, helper:math, overload:package-math, overload:package-math:ln_mean]; under: ln_mean (src/math.jl sha256 bd6d5247b7706f0f38bf37179643182e001c348da7b379a5153bede3a0ab2240, src/math.jl:3; thr 1.0e-4 at src/math.jl:6, bound to epsilon_f2 = convert(RealT, 1.0e-4) at src/math.jl:4, exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14 for T = Float64 or BigFloat (another T is not covered)): ((x - y)/(x + y))^2 >= epsilon_f2 (epsilon_f2 = convert(RealT, 1.0e-4) at src/math.jl:4; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = Float64 or BigFloat (another T is not covered)) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch' [calls: ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered], ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered], ln_mean(rho_L, rho_R), ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))..., ln_mean(rho_R, rho_L), ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...]; consistency (i) is read at u_ll = u_rr, where a helper call whose two arguments are the same expression of the L and R states is on the diagonal, in its series branch: not covered",
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "overload:package-math",
+     "overload:package-math:ln_mean"
+    ],
     "a1": "inactive",
     "a2": "admitted",
-    "a4": "undecided",
-    "label": [],
-    "discharged": [],
-    "a4_refusals": [
+    "a4": "verified-under",
+    "label": [
      {
-      "name": "ln_mean",
-      "loc": "src/math.jl:3",
-      "a4": "threshold not a literal"
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "file_sha256": "bd6d5247b7706f0f38bf37179643182e001c348da7b379a5153bede3a0ab2240",
+      "where": "src/math.jl:3",
+      "hypothesis": "((x - y)/(x + y))^2 >= epsilon_f2 (epsilon_f2 = convert(RealT, 1.0e-4) at src/math.jl:4; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = Float64 or BigFloat (another T is not covered)) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'",
+      "thr": "1.0e-4",
+      "thr_where": "src/math.jl:6",
+      "calls": [
+       "ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered]",
+       "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered]",
+       "ln_mean(rho_L, rho_R)",
+       "ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))...",
+       "ln_mean(rho_R, rho_L)",
+       "ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))..."
+      ],
+      "thr_name": "epsilon_f2",
+      "thr_assign": "convert(RealT, 1.0e-4)",
+      "thr_assign_where": "src/math.jl:4",
+      "thr_exact": "1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14",
+      "thr_types": "Float64 or BigFloat (another T is not covered)",
+      "thr_value": "7378697629483821/73786976294838206464"
      }
     ],
+    "discharged": [],
+    "a4_refusals": [],
     "a4_witness": null
    },
    "previous_v4": {

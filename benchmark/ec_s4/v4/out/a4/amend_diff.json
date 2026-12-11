@@ -1,0 +1,247 @@
+{
+ "a4_record": "0d517a2e75308acb3071f13e33270b0ccfe5a5fe",
+ "toys": {
+  "a4": [],
+  "a2": [],
+  "a1": [],
+  "a5": [],
+  "a3prime": [
+   {
+    "id": "lnmean_promote_forward",
+    "truth": "EC",
+    "a4": [
+     "UNKNOWN",
+     "package-level overload: inv_ln_mean at src/math.jl:22 (A3'-1: not accepted (operator overload: inv_ln_mean (inv_ln_mean(RealT, RealT) at src/math.jl:24 not reduced: A4: threshold not a literal (the series is no longer read as the log mean))))"
+    ],
+    "amended": [
+     "VERIFIED-UNDER",
+     null
+    ],
+    "label": [
+     "((x - y)/(x + y))^2 >= epsilon_f2 (epsilon_f2 = convert(RealT, 1.0e-4) at src/math.jl:4; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = Float64 or BigFloat (another T is not covered))"
+    ],
+    "label_text": "VERIFIED-UNDER [ctor:SVector, ctor:SVector:fragment, helper:math, overload:package-math, overload:package-math:ln_mean]; under: ln_mean (src/math.jl sha256 bd6d5247b7706f0f38bf37179643182e001c348da7b379a5153bede3a0ab2240, src/math.jl:3; thr 1.0e-4 at src/math.jl:6, bound to epsilon_f2 = convert(RealT, 1.0e-4) at src/math.jl:4, exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14 for T = Float64 or BigFloat (another T is not covered)): ((x - y)/(x + y))^2 >= epsilon_f2 (epsilon_f2 = convert(RealT, 1.0e-4) at src/math.jl:4; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = Float64 or BigFloat (another T is not covered)) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch' [calls: ln_mean(rho_L, rho_L)  [on the diagonal: series branch, not covered], ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...  [on the diagonal: series branch, not covered], ln_mean(rho_L, rho_R), ln_mean(((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L))))) - ((1/2 * (rho_L * w1_L)) * ((rho_L * w1_L) / rho_L))))), ((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R)))..., ln_mean(rho_R, rho_L), ln_mean(((1/2 * rho_R) / (((G + 1) - 1) * (((p_R / G) + (1/2 * (rho_R * (0 + (w1_R * w1_R))))) - ((1/2 * (rho_R * w1_R)) * ((rho_R * w1_R) / rho_R))))), ((1/2 * rho_L) / (((G + 1) - 1) * (((p_L / G) + (1/2 * (rho_L * (0 + (w1_L * w1_L)))...]; consistency (i) is read at u_ll = u_rr, where a helper call whose two arguments are the same expression of the L and R states is on the diagonal, in its series branch: not covered"
+   }
+  ]
+ },
+ "frozen_toys": [
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_chandrashekar",
+   "reading": "PRIMARY",
+   "a4": [
+    "UNKNOWN",
+    "operator overload: ln_mean"
+   ],
+   "amended": [
+    "UNKNOWN",
+    "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)"
+   ],
+   "label": []
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_chandrashekar",
+   "reading": "S",
+   "a4": [
+    "UNKNOWN",
+    "operator overload: ln_mean"
+   ],
+   "amended": [
+    "UNKNOWN",
+    "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)"
+   ],
+   "label": []
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ismail_roe",
+   "reading": "PRIMARY",
+   "a4": [
+    "UNKNOWN",
+    "operator overload: ln_mean"
+   ],
+   "amended": [
+    "UNKNOWN",
+    "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)"
+   ],
+   "label": []
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ismail_roe",
+   "reading": "S",
+   "a4": [
+    "UNKNOWN",
+    "operator overload: ln_mean"
+   ],
+   "amended": [
+    "UNKNOWN",
+    "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)"
+   ],
+   "label": []
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ranocha",
+   "reading": "PRIMARY",
+   "a4": [
+    "UNKNOWN",
+    "operator overload: ln_mean"
+   ],
+   "amended": [
+    "UNKNOWN",
+    "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)"
+   ],
+   "label": []
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ranocha",
+   "reading": "S",
+   "a4": [
+    "UNKNOWN",
+    "operator overload: ln_mean"
+   ],
+   "amended": [
+    "UNKNOWN",
+    "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)"
+   ],
+   "label": []
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_wrong_pressure",
+   "reading": "PRIMARY",
+   "a4": [
+    "UNKNOWN",
+    "operator overload: ln_mean"
+   ],
+   "amended": [
+    "UNKNOWN",
+    "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)"
+   ],
+   "label": []
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_wrong_pressure",
+   "reading": "S",
+   "a4": [
+    "UNKNOWN",
+    "operator overload: ln_mean"
+   ],
+   "amended": [
+    "UNKNOWN",
+    "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)"
+   ],
+   "label": []
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_ranocha",
+   "reading": "S",
+   "a4": [
+    "UNKNOWN",
+    "operator overload: ln_mean"
+   ],
+   "amended": [
+    "VERIFIED-UNDER",
+    null
+   ],
+   "label": [
+    "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)",
+    "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+   ]
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_ranocha",
+   "reading": "S",
+   "a4": [
+    "UNKNOWN",
+    "operator overload: ln_mean"
+   ],
+   "amended": [
+    "VERIFIED-UNDER",
+    null
+   ],
+   "label": [
+    "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)",
+    "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+   ]
+  },
+  {
+   "file": "euler_2d.jl",
+   "key": "flux_chandrashekar",
+   "reading": "PRIMARY",
+   "a4": [
+    "UNKNOWN",
+    "operator overload: ln_mean"
+   ],
+   "amended": [
+    "VERIFIED-UNDER",
+    null
+   ],
+   "label": [
+    "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+   ]
+  },
+  {
+   "file": "euler_2d.jl",
+   "key": "flux_chandrashekar",
+   "reading": "S",
+   "a4": [
+    "UNKNOWN",
+    "operator overload: ln_mean"
+   ],
+   "amended": [
+    "VERIFIED-UNDER",
+    null
+   ],
+   "label": [
+    "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+   ]
+  }
+ ],
+ "c3": [
+  {
+   "id": "lm_ok_11",
+   "truth": "correct",
+   "a4": [
+    "UNKNOWN",
+    "package-level overload: inv_ln_mean at src/math.jl:22 (A3'-1: not accepted (operator overload: inv_ln_mean (inv_ln_mean(RealT, RealT) at src/math.jl:24 not reduced: A4: threshold not a literal (the series is no longer read as the log mean))))",
+    "UNKNOWN",
+    "operator overload: ln_mean"
+   ],
+   "amended": [
+    "VERIFIED-UNDER",
+    null,
+    "VERIFIED-UNDER",
+    null
+   ],
+   "label": [
+    "((x - y)/(x + y))^2 >= epsilon_f2 (epsilon_f2 = convert(RealT, 1.0e-4) at src/math.jl:4; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = Float64 or BigFloat (another T is not covered))"
+   ]
+  }
+ ],
+ "r2": {
+  "A": [],
+  "B": [],
+  "C": []
+ },
+ "series_branch_lost": {
+  "A": {
+   "a4": 27,
+   "amended": 27
+  },
+  "B": {
+   "a4": 12,
+   "amended": 12
+  },
+  "C": {
+   "a4": 7,
+   "amended": 7
+  }
+ }
+}
