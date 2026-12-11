@@ -1,0 +1,146 @@
+# Skips, xfails and guarded asserts in tests/
+
+A green run that skipped a test is not evidence for what the test checks. This file lists every skip site of
+`tests/*.py`: calls of `pytest.skip`, `pytest.mark.skip`, `pytest.mark.skipif`, `pytest.importorskip`,
+`pytest.xfail` / `pytest.mark.xfail`, and `if ...: return` alone in a test body. `tests/test_skips_registered.py`
+reads the table below: a site missing from it fails, and so does a row whose site is gone. It matches rows by file
+and key (the function the site is in or decorates, or the name a module-level marker is assigned to); the line
+number is for the reader and is not checked.
+
+Classes:
+
+- **expected**: a tool or input that is absent by design in CI: Julia, Lean/lake, the route (b) scratch toolchain
+  under `/tmp/w0708` (bwrap, the pinned venv and sources), upstream clones under `/tmp/harvest` or
+  `office-persist`, or a C compiler. CI (`.github/workflows/tests.yml`) has none of these except a C compiler.
+- **other**: everything else. Each row says why it is kept.
+
+Most of the history rows are of one kind: "shallow clone only". CI checks out the full history (`fetch-depth: 0`),
+so these never skip there. In a full clone that lacks the commit, the shared helpers `assert_on_history` and
+`fail_unless_shallow` in `conftest.py` fail the test instead of skipping it.
+
+Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest -q -rs tests/
+--ignore=tests/test_lean.py`; CI on main at c525d574 reported 8748 passed, 90 skipped, 2 xfailed.
+
+## Registered sites
+
+| Site | Key | Class | Reason |
+|---|---|---|---|
+| `conftest.py:33` | `fail_unless_shallow` | other | The one shared history skip: fires only when `git rev-parse --is-shallow-repository` says true, and the test fails in a full clone. Never fires in CI. |
+| `test_adapters_r5_dev.py:80` | `test_expected_answer_passes_sandboxed_smoke` | expected | bwrap and the route (b) scratch toolchain `/tmp/w0708` (not in CI). |
+| `test_adapters_r5_dev.py:90` | `test_fixture_smoke_with_relative_src_passes` | expected | bwrap and `/tmp/w0708` (not in CI). |
+| `test_adapters_r5_smoke.py:137` | `test_smoke_python_fixture_pass_and_fail` | expected | bwrap and `/tmp/w0708` (not in CI). |
+| `test_adapters_r5_smoke.py:152` | `test_smoke_julia_fixture_pass_and_fail` | expected | Julia under `/tmp/w0708` and bwrap (not in CI). |
+| `test_adapters_r6.py:317` | `test_julia_fixture_old_fails_typed_new_passes` | expected | Julia, bwrap and `/tmp/w0708` (not in CI). |
+| `test_all_n.py:164` | `test_the_lean_file_checks_with_core_lean` | expected | No `lean` binary (CI has no Lean). |
+| `test_anuga_ct_r7.py:133` | `test_wheel_check_fresh_build_matches` | expected | The anuga wheel and record-commit clone in the scratch area (not in CI). |
+| `test_anuga_ct_r7.py:186` | `test_helpers_fresh_build_matches` | expected | The anuga scratch clone, gcc and gcov (the clone is not in CI). |
+| `test_anuga_ct_r7.py:240` | `test_harness_c_toy_reference_passes_and_every_mutant_fails` | expected | gcc (present in CI's ubuntu image, so it runs there). |
+| `test_anuga_ct_r7.py:247` | `test_mutation_demo_committed_matches` | expected | gcc (present in CI, so it runs there). |
+| `test_anuga_ct_r7_phase_a.py:171` | `test_phase_a_fresh_run_against_shipped_wheel` | expected | The anuga scratch venv and source, gcc and gcov (scratch not in CI). |
+| `test_anuga_ct_r7_phase_b.py:139` | `test_fresh_run_equals_report` | expected | The anuga scratch venv `/tmp/w0708/r7_anuga` (not in CI). |
+| `test_commits_on_history.py:184` | `test_a_missing_commit_fails_unless_listed` | other | Shallow clone only: there a missing object may be an unfetched old commit, so the check proves nothing. Never fires in CI. |
+| `test_commits_on_history.py:214` | `test_newly_scanned_types_are_judged_on_prose_only` | other | Shallow clone only, same reason. Never fires in CI. |
+| `test_convexity_assumption.py:79` | `test_a_non_convex_flux_is_not_verified_to_select_the_entropy_solution` | other | Strict xfail: pins a known open fault (docs/FAULTS.md, 2026-11-30: the entropy-solution claim checks no convexity of the flux; the fix waits for the next real Lean measurement). Strict, so it turns into a failure the day the fault is fixed and the mark must be removed. |
+| `test_ec_s4_differential.py:133` | `needs_julia` | expected | No Julia binary (CI has none). |
+| `test_ec_s4_heldout.py:216` | `test_registry_regenerates` | expected | The Julia General registry clone in `office-persist` (not in CI). |
+| `test_ec_s4_heldout.py:219` | `test_registry_regenerates` | expected | That clone exists but is not at the recorded commit: a local upstream clone, not part of the repo. |
+| `test_ec_s4_heldout.py:224` | `test_listings_regenerate` | expected | The held-out upstream clones in `office-persist` (not in CI). |
+| `test_ec_s4_run14.py:44` | `needs_julia` | expected | No Julia binary (CI has none). |
+| `test_ec_s4_run14.py:207` | `toy_run` | expected | No Julia binary (CI has none). |
+| `test_ec_s4_truth_d.py:35` | `needs_julia` | expected | No Julia binary (CI has none). |
+| `test_ec_s4_v4_a1_julia.py:118` | `test_rerun_matches_record` | expected | No Julia binary (CI has none). |
+| `test_ec_s4_v4_a4.py:213` | `test_named_point_P_julia` | expected | No Julia binary (CI has none). |
+| `test_ec_s4_v4_a6.py:277` | `test_julia_cross_check_live` | expected | No Julia binary (CI has none). |
+| `test_ec_s4_v4_a6_which.py:123` | `test_which_harness_sees_the_dead_method_of_the_toys` | expected | No Julia binary (CI has none). |
+| `test_exec_r2_manifest.py:89` | `test_python_adapter_rerun_matches_committed_output` | expected | The route (b) venv under `/tmp/w0708` and bwrap (not in CI). |
+| `test_exec_r2_manifest.py:94` | `test_python_adapter_rerun_matches_committed_output` | expected | The upstream source archive under `/tmp/w0708/src` (not in CI). |
+| `test_g1_member_r7.py:135` | `needs_r7` | expected | The round 7 Trixi.jl source tree (an upstream clone, not in CI). |
+| `test_g1_writers_r7.py:185` | `test_built_folders_match_record_and_are_blind` | expected | The built inputs need a Trixi.jl clone (not in CI). |
+| `test_g1_writers_r7.py:209` | `test_from_built_on_built_folders_gives_recorded_src` | expected | The same Trixi.jl-built inputs (not in CI). |
+| `test_imex_s2_harvest.py:210` | `test_reextraction_from_clones` | expected | The upstream clones of the imex_s2 repos (not in CI). |
+| `test_imex_s2_inputs.py:232` | `test_committed_inputs_rebuilt_from_the_clones_at_the_record_commit` | expected | The upstream clones at the record commits (not in CI). |
+| `test_iv_rounding.py:1430` | `test_assumption_line_counts_what_the_tests_check` | other | Fires only when tests of the file are deselected (it counts what the whole file ran). A full run, as in CI, never skips it. |
+| `test_kernel.py:280` | `test_c_differential` | expected | A C compiler `cc` (present in CI, so it runs there). |
+| `test_kernel.py:305` | `test_c_differential_catches_a_misordered_printer` | expected | A C compiler `cc` (present in CI). |
+| `test_lean.py:698` | `needs_lean` | expected | No Lean/lake; `test_lean.py` is outside the CI command anyway. |
+| `test_lean.py:1061` | `test_harten_builds_and_instances_use_standard_axioms` | expected | Runs `lake build`, which needs a local Mathlib build. |
+| `test_lean.py:1223` | `test_a_proof_text_cannot_change_a_later_statement` | expected | No `lean` binary. |
+| `test_loader_v2.py:159` | `test_real_pygimli_v2_record_refused_by_round1_guards_with_stage_times_read` | expected | The pyGIMLi upstream clone under `/tmp/harvest/clones` (not in CI). |
+| `test_loader_v2.py:162` | `test_real_pygimli_v2_record_refused_by_round1_guards_with_stage_times_read` | expected | The record commit is not in that upstream clone (an external repo, not this one's history). |
+| `test_loader_v2.py:692` | `test_round1_typed_items_same_values_on_the_clone` | expected | The RootedTrees.jl upstream clone (not in CI). |
+| `test_loader_v2.py:695` | `test_round1_typed_items_same_values_on_the_clone` | expected | The record commit is not in that upstream clone. |
+| `test_loader_v2.py:1012` | `test_r56_real_pygimli_record_still_refused_by_round1_g3_with_g8_resolved` | expected | The pyGIMLi upstream clone (not in CI). |
+| `test_loader_v2.py:1015` | `test_r56_real_pygimli_record_still_refused_by_round1_g3_with_g8_resolved` | expected | The record commit is not in that upstream clone. |
+| `test_mutation_holes.py:64` | `suite_fails_with` | other | The mutated line is no longer in its file exactly once, so the mutant cannot be applied. Kept because the code was rewritten on purpose and the mutant no longer exists. Since 2026-12-11 the set of such holes is pinned by `test_the_holes_whose_line_moved_are_the_listed_ones`: three closed holes now (checks.py:428, limiters.py:619, ssp.py:628), and any new drift fails there. |
+| `test_mutation_holes.py:131` | `test_hole` | other | Strict xfail with `raises=StillOpen`: one per open mutation hole (one now), so a hole that gets closed fails until it moves to `closed_since`. |
+| `test_mutation_tool.py:152` | `test_the_plan_was_committed_before_the_results` | other | Shallow clone only. Never fires in CI. |
+| `test_outside_heldout.py:74` | `test_stored_verdicts_are_what_the_checker_gives_now` | other | Skips whenever `physverify/` or `lean/` differ from the held-out pin, which is the normal state on main (so it skips in CI). By design: the verdicts belong to the pin, and `test_heldout_record_is_intact` checks them by sha256. Rescoring with today's checker would test something else. |
+| `test_paper_numbers.py:1855` | `test_every_commit_the_paper_names_is_an_ancestor_of_head` | other | Shallow clone only. Never fires in CI. |
+| `test_paper_numbers.py:3151` | `test_outside_set_two_was_scored_at_a_pin_with_a_kind_added_after_its_freeze` | other | Shallow clone only. Until 2026-12-11 it also skipped when commit 63337e1 was missing; that case now fails (`assert_on_history`). |
+| `test_paper_numbers.py:3780` | `test_the_timeline_is_the_record` | other | Shallow clone only. Never fires in CI. |
+| `test_population_r4.py:153` | `julia` | expected | The pinned Julia binary (not in CI). |
+| `test_prereg_layout.py:125` | `_require_history` | other | Shallow clone only (the add-once history of `benchmark/prereg/`). Never fires in CI. |
+| `test_probe_g1_member_r7.py:231` | `fake_run` | expected | The probe's Julia (not in CI). |
+| `test_r4_exactnum.py:31` | `test_exactnum_negative_checks` | expected | Route (b) Julia (not in CI). |
+| `test_r4_iib_muladd.py:30` | `test_form_muladd_checks` | expected | Route (b) Julia (not in CI). |
+| `test_run_r5.py:766` | `test_dev_halfheun_probe` | expected | bwrap, `/tmp/w0708` and the worktree venv (not in CI). |
+| `test_s13_amend_c.py:61` | `_line_commit` | other | Shallow clone only; the test fails in a full clone (`pytest.fail` right after). |
+| `test_s13_amend_d.py:67` | `_line_commit` | other | Shallow clone only; fails in a full clone. |
+| `test_s13_pin_population.py:91` | `_line_commit` | other | Shallow clone only; fails in a full clone. |
+| `test_stepmap_julia.py:122` | `test_julia_fixtures` | expected | Route (b) Julia (not in CI). |
+| `test_stepmap_julia.py:136` | `test_julia_mutant_list_regenerates` | expected | Julia and the pinned ClimaTimeSteppers source under `/tmp/w0708` (not in CI). |
+| `test_stepmap_layer2.py:64` | `test_pygimli_order3_consistent_with_1_on_forced` | expected | The route (b) venv and pyGIMLi source under `/tmp/w0708` (not in CI). |
+| `test_stepmap_population.py:136` | `test_rerun_is_byte_identical` | expected | The upstream clones and Julia (not in CI). |
+| `test_stepmap_soundness.py:149` | `test_mutant_list_regenerates` | expected | The pinned pyGIMLi and MOOSE sources under `/tmp/w0708` (not in CI). |
+| `test_venv_py_freeze_r7.py:17` | `live` | expected | `/tmp/w0708/venv-py` (not in CI). |
+
+## Converted on 2026-12-11: these now fail where they used to skip
+
+What each of these depends on is on main: a tracked file, a declared dependency, or a commit of main's history
+(which CI fetches). "History" rows now call `assert_on_history` / `fail_unless_shallow`, so they skip only in a
+shallow clone.
+
+| Was | Depends on | Now |
+|---|---|---|
+| `conftest.py` `scored_tree`: skip if git cannot run or SCORED_COMMIT is missing | history | `assert_on_history(SCORED_COMMIT)` |
+| `test_policy_dev_round2.py` `_at_scored_commit`: same two skips | history | `assert_on_history` |
+| `test_differential.py` `test_the_full_preregistration_is_added_before_the_first_full_results`: skip if `git log` finds no add | history | `fail_unless_shallow` |
+| `test_differential.py` `_kinds_at`: skip if `git show` fails | history | `assert_on_history` + assert |
+| `test_differential.py` two live-solver tests: skip if z3 / cvc5 not importable | dev dependency group (`uv sync` installs it) | assert importable |
+| `test_differential_fix1.py` `test_the_preregistration_is_committed_before_any_code_change_of_the_branch`: bare `return` when no commit adds PREREG_FIX1.md | history | `fail_unless_shallow` |
+| `test_empty_set_sweep.py` `now`, `test_empty_set_sweep_v4.py` `now` and `test_the_empty_stencil_and_stages_of_the_new_kinds_at_the_v4_pin`: skip without the pin | history | `assert_on_history` |
+| `test_frozen_pin_layer_b.py` `needs_history` (skipif on `cat-file`) | history | fixture calling `assert_on_history` |
+| `test_irk_recheck_agreement.py`, `test_ls_recheck_agreement.py`: skip if `git show` of the old file fails | history | `show_on_history` |
+| `test_measure_lean_carry.py` `test_the_measured_run_has_a_twin_on_main`: skip without 0830584 | history | `assert_on_history` |
+| `test_run_later.py` `needs_pin`, `scored`, `test_lean_key_at_the_pin_is_the_stores_key`: skip without the pin commits | history | fixture / `assert_on_history` |
+| `test_run_later.py` `test_the_types_of_the_bound_keys`: skip if docs/spec-format.md has no `### 3.1 CFL keys` | tracked file | assert the section is there |
+| `test_spec_format_doc.py`, `test_reconstruction_spec_format_doc.py` (4 sites): skip without the pin | history | `_require_pin` -> `assert_on_history` |
+| `test_soundness_amendments.py` `test_apply_without_sentences...`: skip if the dev pin's checker commit is missing | history | `assert_on_history` + assert the file is there |
+| `test_soundness_amendments.py` `test_results_dev_amended_page_is_what_the_script_writes`: skip if RESULTS_dev_amended.md is absent | tracked file | assert |
+| `test_dev_pin.py`: skip if DEV_PIN.md is not committed | tracked file | assert |
+| `test_dev_p.py` `needs_verdicts` (2 tests): skipif the dev verdict files are absent | tracked files | marker removed; `test_the_dev_verdict_files_are_committed` |
+| `test_anuga_ct_r7_step4.py` `test_controls_generator_check`: skip if CONTROLS_R7.json is absent | tracked file | assert |
+| `test_anuga_ct_r7_phase_b.py`: two skipifs on `have_history()`, and `test_generator_check` quietly running `--no-git` without it | history | `_history` fixture (`fail_unless_shallow`); `--check` always with git |
+| `test_anuga_ct_r7.py` `test_wheel_check_git_tree`: skipif no git | git (the repo cannot be checked out without it) | marker removed |
+| `test_exec_spike.py` `test_results_json_population`: bare `return` if results.json is absent | tracked file | assert |
+| `test_imex_s2_reconcile.py` `test_real_outputs`: skip without the triage outputs; RECONCILED.{json,md} compared only if present | tracked files | assert all are there |
+| `test_claims_r5_docs.py` two skipifs on the docs bundles | tracked files | assert |
+| `test_name_in_code_invariance.py`: skip per collected record with no `name_in_code` (18 of 31) | data | parametrized over the 13 records that have one; counts pinned by `test_some_committed_records_have_a_name_in_code` |
+| `test_replay.py`: skip if `ssp.method_K` does not support a parametrized method | module in the repo | no guard (all three are supported) |
+| `test_stencil_box_tvd.py`: skip if a shift leaves -3..3 | the parametrization | assert (it never fired) |
+
+## Guarded asserts and branches reviewed, not skips
+
+The meta-test does not read these (they are ordinary branches); they were checked by hand on 2026-12-11.
+
+- `test_p2_crossfamily_step3.py`: checked an entry's index row only if the untracked `benchmark/prereg/INDEX.md`
+  existed, so CI never ran it. **Fixed separately** (another branch); not touched here.
+- `test_r4_report_rules.py` `test_round3_report_regenerates_byte_identical`: compares HANDCHECK.md only when the run's
+  source trees under `/tmp/w0708/h3` exist (it quotes their lines). Expected: an upstream tree, not in CI.
+- `test_outside_v3_scores.py` `test_specs_and_sensitivity_equal_the_translation_commit_which_precedes_the_first_run`:
+  compares trees of the recorded pre-rebase commit only if that commit is in the clone. Kept: it is by definition
+  not on main's history (a rebase replaced it); the translation commit on main is checked unconditionally above it.
+- `test_collected_outputs.py`, `test_extracted_outputs.py` (`if escapes.exists()`), `test_run_later.py`
+  (`if rule_file.is_file() ...`): if/else with asserts on both sides, not skips.
+- `test_exact_decimals.py` `test_no_pinned_spec_has_a_json_float`: `continue` on absent spec files, but the count of
+  specs read is pinned (`seen == 27`), so a missing file fails.
