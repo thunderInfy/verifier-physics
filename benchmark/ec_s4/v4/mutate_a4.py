@@ -4,6 +4,8 @@ differ from the unmutated module's (or the run crashes); a mutant no toy kills i
 means. No toy is added after the results.
 
     uv run python benchmark/ec_s4/v4/mutate_a4.py      # out/a4/A4_MUTATION.md, out/a4/a4_mutation.json
+    uv run python benchmark/ec_s4/v4/mutate_a4.py --out DIR [SET ...]   # amendment 20261211T201116Z part 6(a):
+        DIR/a4_mutation.json (set a4) or DIR/a4_mutation_all.json (the sets given)
 """
 from __future__ import annotations
 
@@ -49,7 +51,10 @@ MUTANTS = [
     ("q_list_open", "4(c): any switch quantity read as Q1",
      'raise Refuse("the switch quantity is not ((x - y)/(x + y))^2, |x/y - 1|, |y/x - 1| or |x - y|")',
      'return "f2"'),
-    ("near_check_off", "4(a): loops etc. on the series side admitted", "if nd.kind in FORBIDDEN_NEAR:", "if False:"),
+    # near_check_off: its anchor (`if nd.kind in FORBIDDEN_NEAR:`) was deleted by amendment 20261211T201116Z, which
+    # moved the rule into the allowlist; re-pointed there (that entry, part 6(a)): the series side not walked
+    ("near_check_off", "4(a): loops etc. on the series side admitted",
+     "    for side, series in ((near, True), (far, False)):", "    for side, series in ((far, False),):"),
     ("hd_dropped", "6: the domain hypothesis H_D dropped", "for b in sorted(used - stated):",
      "for b in sorted(set()):"),
     ("discharge_always", "6: every H_S call discharged", "(dis if pos <= stated else und).append(",
@@ -94,23 +99,30 @@ def mutate(dirpath: Path, old: str, new: str):
     (dirpath / "overload_a4.py").write_text(SRC.replace(old, new), encoding="utf-8")
 
 
-def run(module_dir=None):
-    try:
-        rows = RT.sub("v4a4", "a4", module_dir)
-    except subprocess.CalledProcessError as e:
-        return None, (e.stderr or "")[-1500:]
-    man = {t["id"]: t for t in json.loads((RT.SETS["a4"] / "MANIFEST.json").read_text())["toys"]}
-    return {g["id"]: RT.checks(man[g["id"]], g, None) | {"_verdict": g["counted"]} for g in rows}, None
+def run(module_dir=None, sets=("a4",)):
+    got = {}
+    for w in sets:
+        try:
+            rows = RT.sub("v4a4", w, module_dir)
+        except subprocess.CalledProcessError as e:
+            return None, (e.stderr or "")[-1500:]
+        man = {t["id"]: t for t in json.loads((RT.SETS[w] / "MANIFEST.json").read_text())["toys"]}
+        for g in rows:      # one set (as designed): the toy id; several (amendment 20261211T201116Z): set/id
+            got[g["id"] if sets == ("a4",) else f"{w}/{g['id']}"] = RT.checks(man[g["id"]], g, None) \
+                | {"_verdict": g["counted"]}
+    return got, None
 
 
-def main():
-    base, err = run()
+def main(sets=("a4",), out_dir=None, name="a4_mutation"):
+    global OUT
+    OUT = Path(out_dir) if out_dir else OUT
+    base, err = run(sets=sets)
     assert base is not None, err
     out = []
     for mid, breaks, old, new in MUTANTS:
         with tempfile.TemporaryDirectory() as tmp:
             mutate(Path(tmp), old, new)
-            got, err = run(tmp)
+            got, err = run(tmp, sets=sets)
         if got is None:
             out.append({"id": mid, "breaks": breaks, "killed": True, "by": ["crash"], "crash": err})
             print(mid, "killed (crash)", flush=True)
@@ -122,25 +134,26 @@ def main():
                                 for t in by},
                     "meaning": MEANING.get(mid, "") if not by else ""})
         print(mid, "killed by" if by else "SURVIVES", by, flush=True)
-    res = {"toys": len(base), "baseline_failed_checks": {t: sorted(k for k, v in c.items() if v is False)
+    res = {"toys": len(base), "sets": list(sets), "baseline_failed_checks": {t: sorted(k for k, v in c.items() if v is False)
                                                          for t, c in base.items()
                                                          if any(v is False for v in c.values())},
            "mutants": out}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "a4_mutation.json").write_text(json.dumps(res, indent=1) + "\n")
-    render(res)
+    (OUT / f"{name}.json").write_text(json.dumps(res, indent=1) + "\n")
+    render(res, name)
 
 
-def render(res):
+def render(res, name="a4_mutation"):
     """out/a4/A4_MUTATION.md from the record (`--render`: from out/a4/a4_mutation.json, the meanings re-read)."""
     out = res["mutants"]
     for r in out:
         if not r["killed"]:
             r["meaning"] = MEANING.get(r["id"], "")
-    (OUT / "a4_mutation.json").write_text(json.dumps(res, indent=1) + "\n")
+    (OUT / f"{name}.json").write_text(json.dumps(res, indent=1) + "\n")
     base = range(res["toys"])
     L = ["# A4 mutation round (overload_a4.py)", "",
-         f"{sum(r['killed'] for r in out)} of {len(out)} mutants killed by the {len(base)} A4 toys (killed: some toy's "
+         f"{sum(r['killed'] for r in out)} of {len(out)} mutants killed by the {len(base)} toys of the sets "
+         f"{', '.join(res.get('sets') or ['a4'])} (killed: some toy's "
          "checks differ from the unmutated module's, or the run crashes). Survivors are gaps of the toy set, "
          "reported; no toy was added after this run.", "",
          f"VERIFIED-UNDER in the changes below (reporting rule, amendment 20261211T134848Z part 5): {PHYSICAL}.", "",
@@ -149,12 +162,16 @@ def render(res):
         ch = "; ".join(f"{t}: {' -> '.join(v['verdict'])}" for t, v in (r.get("changes") or {}).items())
         L.append(f"| {r['id']} | {r['breaks']} | {', '.join(r['by']) if r['killed'] else 'SURVIVES'} | {ch} |")
     L += ["", "Survivors:"] + [f"- {r['id']}: {r['meaning']}" for r in out if not r["killed"]]
-    (OUT / "A4_MUTATION.md").write_text("\n".join(L) + "\n")
+    (OUT / f"{name.upper()}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--render"]:
         render(json.loads((OUT / "a4_mutation.json").read_text()))
+    elif sys.argv[1:2] == ["--out"]:
+        # amendment 20261211T201116Z part 6(a): `--out DIR [SET ...]` (default set a4; the name says which)
+        ss = tuple(sys.argv[3:]) or ("a4",)
+        main(ss, sys.argv[2], "a4_mutation" if ss == ("a4",) else "a4_mutation_all")
     else:
         main()

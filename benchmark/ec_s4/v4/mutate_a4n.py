@@ -7,6 +7,8 @@ added after the results.
     uv run python benchmark/ec_s4/v4/mutate_a4n.py      # out/a4/A4N_MUTATION.md, out/a4/a4n_mutation.json
     uv run python benchmark/ec_s4/v4/mutate_a4n.py --rerun-a4v   # the same 10 mutants on the A4, a4n and a4v toys
         (amendment 20261211T165642Z part 7): out/a4/A4N_MUTATION_R2.md, out/a4/a4n_mutation_R2.json
+    uv run python benchmark/ec_s4/v4/mutate_a4n.py --rerun-a4l DIR   # the same 10 mutants on the A4, a4n, a4v and a4l
+        toys (amendment 20261211T201116Z part 6(b)): DIR/A4N_MUTATION_R3.md, DIR/a4n_mutation_R3.json
 """
 from __future__ import annotations
 
@@ -40,11 +42,13 @@ MUTANTS = [
        '        lit = J.Node("num", [_tree(r, {}, "\\0x", "\\0y", tvars)[1]])\n')]),
     ("nb_type_open", "N2: convert / T() with any type admitted",
      [("if conv not in tvars and conv not in FLOAT_TYPES:", "if False:")]),
+    # nb_scope_off: its anchors (the N4 scope scan) were deleted by amendment 20261211T201116Z, whose allowlist
+    # refuses those kinds; re-pointed there (that entry, part 6(b)): the scope-forming kinds admitted, not looked into
     ("nb_scope_off", "N4: let, for, comprehension, local/global/const, macro, closure parameter, nested function and "
                      "try not looked at",
-     [('if k in ("innerfunction", "try"):', "if False:"), ('elif k == "let" and', "elif False and"),
-      ('elif k in ("for", "comprehension", "local", "global", "const", "macrocall") and', "elif False and"),
-      ('elif k == "lambda" and', "elif False and")]),
+     [('    """Refuse a node the allowlist does not hold: the cause names its kind and line."""\n',
+       '    """Refuse a node the allowlist does not hold: the cause names its kind and line."""\n'
+       '    if nd.kind in SCOPE_KINDS:\n        return None\n')]),
     ("nb_param_off", "N3: an argument or keyword name admitted",
      [("if n in {p.name for p in fd.params} | {p.name for p in fd.kwparams}:", "if False:")]),
     ("nb_value_decimal", "3: the hypothesis value read as the decimal text, not its rounding",
@@ -96,7 +100,9 @@ def run(module_dir=None, sets=SETS):
     return got, None
 
 
-def main(sets=SETS, suffix=""):
+def main(sets=SETS, suffix="", out_dir=None):
+    global OUT
+    OUT = Path(out_dir) if out_dir else OUT
     base, err = run(sets=sets)
     assert base is not None, err
     out = []
@@ -130,7 +136,8 @@ def render(res, suffix=""):
         if not r["killed"]:
             r["meaning"] = MEANING.get(r["id"], "")
     (OUT / f"a4n_mutation{suffix}.json").write_text(json.dumps(res, indent=1) + "\n")
-    rerun = (["Rerun (amendment 20261211T165642Z part 7): the same 10 mutants on the sets "
+    rerun = ([("Rerun (amendment 20261211T201116Z part 6(b); nb_scope_off re-pointed to the allowlist)"
+               if suffix == "_R3" else "Rerun (amendment 20261211T165642Z part 7)") + ": the same 10 mutants on the sets "
               + ", ".join(res["sets"]) + "; the first round's record is A4N_MUTATION.md.", ""] if suffix else [])
     L = ["# A4 amendment mutation round (name-bound threshold, entry 20261211T134848Z)", ""] + rerun + [
          f"{sum(r['killed'] for r in out)} of {len(out)} mutants killed by the {res['toys']} toys of the A4 and "
@@ -151,6 +158,8 @@ if __name__ == "__main__":
         render(json.loads((OUT / "a4n_mutation.json").read_text()))
     elif sys.argv[1:] == ["--rerun-a4v"]:
         main(sets=("a4", "a4n", "a4v"), suffix="_R2")
+    elif sys.argv[1:2] == ["--rerun-a4l"] and len(sys.argv) == 3:
+        main(sets=("a4", "a4n", "a4v", "a4l"), suffix="_R3", out_dir=sys.argv[2])
     elif sys.argv[1:]:
         sys.exit(f"unknown arguments {sys.argv[1:]}")
     else:

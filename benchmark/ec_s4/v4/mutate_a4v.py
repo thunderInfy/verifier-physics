@@ -5,6 +5,8 @@ killed when some toy's checks or counted verdict differ from the unmutated modul
 toy kills is a survivor, reported. No toy is added after the results.
 
     uv run python benchmark/ec_s4/v4/mutate_a4v.py      # out/a4/A4V_MUTATION.md, out/a4/a4v_mutation.json
+    uv run python benchmark/ec_s4/v4/mutate_a4v.py --al DIR    # amendment 20261211T201116Z part 6(c): on the a4, a4n,
+        a4v and a4l toys, to DIR/A4V_MUTATION.md, DIR/a4v_mutation.json
 """
 from __future__ import annotations
 
@@ -49,7 +51,11 @@ MUTANTS = [
       ('ev = {"thr_exact": exact_text(thr),', 'ev = {"thr_exact": exact_text(lit["value"] if nb is None else thr),'),
       ('                     f"never taken")\n',
        '                     f"never taken")\n    thr = lit["value"] if nb is None else thr\n')]),
-    ("ev_rebound_off", "3: a body that rebinds an argument admitted", [("        if where:\n", "        if False:\n")]),
+    # ev_rebound_off: its anchor (`if where:`, _rebinds) was deleted by amendment 20261211T201116Z; re-pointed to the
+    # allowlist's assignment-to-an-argument refusal (that entry, part 6(c))
+    ("ev_rebound_off", "3: a body that rebinds an argument admitted",
+     [("        if n in (x, y):\n            raise Refuse(f\"argument {n} is rebound",
+       "        if False:\n            raise Refuse(f\"argument {n} is rebound")]),
     ("ev_opassign_off", "N4 (amendment 20261211T134848Z): the op-assignment scan of a name-bound threshold off",
      [('elif k == "opassign" and n in _ids(z.args[1]):', "elif False:")]),
 ]
@@ -58,13 +64,21 @@ MEANING = {}
 
 
 def main():
-    base, err = MN.run(sets=SETS)
+    global OUT
+    if sys.argv[1:2] == ["--al"]:       # amendment 20261211T201116Z part 6(c): the four A4 sets, to DIR
+        OUT = Path(sys.argv[2])
+        return run_main(("a4", "a4n", "a4v", "a4l"))
+    return run_main(SETS)
+
+
+def run_main(sets):
+    base, err = MN.run(sets=sets)
     assert base is not None, err
     out = []
     for mid, breaks, pairs in MUTANTS:
         with tempfile.TemporaryDirectory() as tmp:
             MN.mutate(Path(tmp), pairs)
-            got, err = MN.run(tmp, sets=SETS)
+            got, err = MN.run(tmp, sets=sets)
         if got is None:
             out.append({"id": mid, "breaks": breaks, "killed": True, "by": ["crash"], "crash": err})
             print(mid, "killed (crash)", flush=True)
@@ -76,15 +90,15 @@ def main():
                                 for t in by},
                     "meaning": MEANING.get(mid, "") if not by else ""})
         print(mid, "killed by" if by else "SURVIVES", by, flush=True)
-    res = {"toys": len(base), "sets": list(SETS),
+    res = {"toys": len(base), "sets": list(sets),
            "baseline_failed_checks": {t: sorted(k for k, v in c.items() if v is False)
                                       for t, c in base.items() if any(v is False for v in c.values())},
            "mutants": out}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "a4v_mutation.json").write_text(json.dumps(res, indent=1) + "\n")
     L = ["# A4 amendment mutation round (executed threshold value; no rebound argument; entry 20261211T165642Z)", "",
-         f"{sum(r['killed'] for r in out)} of {len(out)} mutants killed by the {res['toys']} toys of the A4, name-bound "
-         "and executed-value sets (killed: some toy's checks or counted verdict differ from the unmutated module's, "
+         f"{sum(r['killed'] for r in out)} of {len(out)} mutants killed by the {res['toys']} toys of the sets "
+         f"{', '.join(res['sets'])} (killed: some toy's checks or counted verdict differ from the unmutated module's, "
          "or the run crashes). Survivors are gaps of the toy set, reported; no toy was added after this run.", "",
          f"Reporting rule (VERIFIED-UNDER, entry 20261211T134848Z part 5): {PHYSICAL}.", "",
          "| mutant | breaks | killed by | verdict changes |", "|---|---|---|---|"]
