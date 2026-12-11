@@ -1,0 +1,1007 @@
+{
+ "notes": "Each answer is a layer-A reading item (validated with benchmark/reading_schema.validate_item: 0 errors) carrying a layer_b with the intended kind and its params; claimkinds_sha256 is the sha256 of physverify/claimkinds.py. 20 items, 20 distinct kinds, one item each. SKIPPED because the task forbids quantifying over a class of schemes: ssp_class_preserves, ssp_class_preserves_exists, tvd_monotone_class, tvd_monotone_class_exists, local_max_principle_monotone_class, local_max_principle_monotone_class_exists, tvd_limiter_class, tvd_limiter_class_exists, tvd_incremental_form, max_principle_incremental_form, godunov_order_barrier, conservation_class. SKIPPED because they are not results about a numerical scheme: hyperbolic (a property of the PDE system; the reading vocabulary has no tag for it), conserved and el_equations (continuous mechanics), dim_mismatch, law_vs_evidence, orbit_excluded, trajectory_vs_evidence (refuting a physical theory). SKIPPED because I could not make the sentence exact: selects_entropy_solution (a fully discrete convergence result needs a CFL restriction, a qualifier this kind does not have); limit_is_weak_solution (for one named scheme the hypotheses (conservation form, consistency, bounded a.e. convergence) make it read like the Lax–Wendroff class theorem); entropy_stable_tadmor (the default entropy pair is implicit, and the reading schema has no field for it); ssp_preserves and the *_all_n kinds (the sentence would need the SSP coefficient, the spec's forward-Euler range and a fixed step, too much for one natural sentence without extra qualifiers); update_conserves (exact conservation by an explicit update map needs a modified invariant whose form I could not check here). NOT USED, though they could be stated exactly, so as to stay within 20 items and one per kind: converges_order_p_linf, positive_depth_under_cfl, converges_to_riemann_solution, reconstruction_order_p, eno_jump_ratio_at_most (its natural reading needs a property tag outside the closed list, and that forces quantifier.cfl to `unstated`), limiter_keeps_average, limiter_bounds, limiter_accuracy, del_equations, update_conserves_order_p, consistent (2nd item), von_neumann_stable_under_cfl (2nd item). Policy conventions I inferred without the policy text: periodicity stated -> boundary_condition; 'at fixed Δt/Δx' -> quantifier.cfl `fixed`; positivity of the data is part of the property, not a data_condition; unstated:consistency on item 05 is the tag rule 3 requires mechanically for limit properties.",
+ "items": [
+  {
+   "id": "probe:01",
+   "sentence": "Whenever its two arguments agree, the Engquist–Osher flux (3.4) collapses to the physical flux: F^EO(w, w) = w^2/2 for every real w.",
+   "scheme": "Engquist–Osher numerical flux for Burgers' equation u_t + (u^2/2)_x = 0: F^EO(u, v) = max(u, 0)^2/2 + min(v, 0)^2/2.",
+   "hypotheses": [],
+   "location": "Lemma 3.2",
+   "answer": {
+    "id": "probe:01",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "numerical_flux",
+      "instance_name": "other:engquist_osher",
+      "class_params": {
+       "time": "unspecified",
+       "problem": "scalar_conservation_law",
+       "dimension": 1
+      },
+      "property": "consistency",
+      "property_params": {},
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "not_applicable",
+       "params": "none",
+       "data": "universal"
+      },
+      "polarity": "positive",
+      "direction": "none",
+      "hypotheses": [],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "consistent",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {}
+      }
+     }
+    ],
+    "note": "Consistency of one named flux with f(u) = u^2/2, as an identity in w; no hypothesis."
+   }
+  },
+  {
+   "id": "probe:02",
+   "sentence": "On a periodic mesh with any number of cells, the MacCormack update leaves the discrete mass Σ_j u_j Δx unchanged from step n to step n+1, whatever the grid values u^n are.",
+   "scheme": "MacCormack predictor–corrector for Burgers' equation, f(u) = u^2/2, λ = Δt/Δx: u*_j = u_j − λ(f(u_{j+1}) − f(u_j)), u_j^{n+1} = (u_j + u*_j)/2 − (λ/2)(f(u*_j) − f(u*_{j−1})).",
+   "hypotheses": [
+    "periodic boundary conditions"
+   ],
+   "location": "Proposition 2.3",
+   "answer": {
+    "id": "probe:02",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "conservative_scheme",
+      "instance_name": "other:maccormack",
+      "class_params": {
+       "time": "explicit",
+       "problem": "scalar_conservation_law",
+       "dimension": 1
+      },
+      "property": "conservation",
+      "property_params": {},
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "not_applicable",
+       "params": "none",
+       "data": "universal"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "boundary_condition"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "conservative",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {}
+      }
+     }
+    ],
+    "note": "Exact conservation of the total on periodic grids of any size, for every state; the update is in flux form with F_{j+1/2} = (f(u_{j+1}) + f(u*_j))/2."
+   }
+  },
+  {
+   "id": "probe:03",
+   "sentence": "Provided |ν| ≤ 1, the Lax–Friedrichs step writes u_j^{n+1} as a combination of u_{j−1}^n and u_{j+1}^n with nonnegative weights, so a nonnegative grid function stays nonnegative after one step.",
+   "scheme": "Lax–Friedrichs scheme for u_t + a u_x = 0, ν = aΔt/Δx: u_j^{n+1} = ((1 + ν)/2) u_{j−1}^n + ((1 − ν)/2) u_{j+1}^n.",
+   "hypotheses": [
+    "|ν| ≤ 1"
+   ],
+   "location": "Lemma 4.1",
+   "answer": {
+    "id": "probe:03",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "linear_scheme",
+      "instance_name": "lax_friedrichs",
+      "class_params": {
+       "time": "explicit",
+       "problem": "linear_advection",
+       "dimension": 1,
+       "points": 3
+      },
+      "property": "positivity",
+      "property_params": {},
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "universal_range",
+       "params": "none",
+       "data": "universal"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "cfl_bound"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "positive_under_cfl",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {
+        "nu_range": [
+         -1,
+         1
+        ]
+       }
+      }
+     }
+    ],
+    "note": "One-step positivity via nonnegative stencil weights for every nu in [-1, 1]."
+   }
+  },
+  {
+   "id": "probe:04",
+   "sentence": "If λ max_j |u_j^n| ≤ 1, the Engquist–Osher scheme for Burgers' equation is monotone, its update H(u_{j−1}, u_j, u_{j+1}) being nondecreasing in each of the three arguments.",
+   "scheme": "Conservative Engquist–Osher scheme for u_t + (u^2/2)_x = 0: u_j^{n+1} = u_j − λ(F^EO(u_j, u_{j+1}) − F^EO(u_{j−1}, u_j)), F^EO(u, v) = max(u, 0)^2/2 + min(v, 0)^2/2, λ = Δt/Δx.",
+   "hypotheses": [
+    "λ max|u| ≤ 1"
+   ],
+   "location": "Theorem 3.5",
+   "answer": {
+    "id": "probe:04",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "conservative_scheme",
+      "instance_name": "other:engquist_osher",
+      "class_params": {
+       "time": "explicit",
+       "problem": "scalar_conservation_law",
+       "dimension": 1,
+       "points": 3
+      },
+      "property": "monotone",
+      "property_params": {},
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "universal_range",
+       "params": "none",
+       "data": "universal"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "cfl_bound"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "monotone_under_cfl",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {
+        "c": 1
+       }
+      }
+     }
+    ],
+    "note": "Monotonicity of the update under lam*|f'(u)| <= 1, with f'(u) = u."
+   }
+  },
+  {
+   "id": "probe:05",
+   "sentence": "As Δx → 0, the solutions of the semi-discrete Engquist–Osher scheme converge, for every bounded initial datum of bounded variation, to the Kružkov entropy solution of Burgers' equation.",
+   "scheme": "Method-of-lines Engquist–Osher scheme for u_t + (u^2/2)_x = 0: du_j/dt = −(F^EO(u_j, u_{j+1}) − F^EO(u_{j−1}, u_j))/Δx, F^EO(u, v) = max(u, 0)^2/2 + min(v, 0)^2/2, time continuous.",
+   "hypotheses": [
+    "initial data in L∞ ∩ BV"
+   ],
+   "location": "Theorem 5.1",
+   "answer": {
+    "id": "probe:05",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "conservative_scheme",
+      "instance_name": "other:engquist_osher_semidiscrete",
+      "class_params": {
+       "time": "semi_discrete",
+       "problem": "scalar_conservation_law",
+       "dimension": 1
+      },
+      "property": "convergence",
+      "property_params": {
+       "limit": "entropy_solution"
+      },
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "not_applicable",
+       "params": "none",
+       "data": "restricted"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "data_condition",
+       "unstated:consistency"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "selects_entropy_solution_semidiscrete",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {}
+      }
+     }
+    ],
+    "note": "The dx -> 0 limit of the semi-discrete scheme is the entropy solution; L∞ ∩ BV is the admissible data class. unstated:consistency is recorded only because rule 3 requires it for limit properties."
+   }
+  },
+  {
+   "id": "probe:06",
+   "sentence": "For every smooth solution of u_t + a u_x = 0, the Beam–Warming scheme has a local truncation error of size O(Δx^2) as the grid is refined with ν kept fixed.",
+   "scheme": "Beam–Warming scheme for u_t + a u_x = 0, a > 0, ν = aΔt/Δx: u_j^{n+1} = u_j − (ν/2)(3u_j − 4u_{j−1} + u_{j−2}) + (ν^2/2)(u_j − 2u_{j−1} + u_{j−2}).",
+   "hypotheses": [
+    "smooth solution",
+    "fixed ν"
+   ],
+   "location": "Lemma 2.2",
+   "answer": {
+    "id": "probe:06",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "linear_scheme",
+      "instance_name": "beam_warming",
+      "class_params": {
+       "time": "explicit",
+       "problem": "linear_advection",
+       "dimension": 1,
+       "points": 3,
+       "order": 2
+      },
+      "property": "order_of_accuracy",
+      "property_params": {
+       "order": 2,
+       "bound": "at_least",
+       "in": "combined",
+       "norm": "unspecified",
+       "region": "smooth"
+      },
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "fixed",
+       "params": "none",
+       "data": "restricted"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "smooth_solution"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "consistent_order_p",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {
+        "p": 2
+       }
+      }
+     }
+    ],
+    "note": "Truncation error O(dx^2) at fixed dt/dx: consistency of order at least 2, no norm or pointwise claim."
+   }
+  },
+  {
+   "id": "probe:07",
+   "sentence": "Along smooth trajectories of the harmonic oscillator, the discrete Euler–Lagrange equations of the trapezoidal discrete Lagrangian are consistent with q'' + q = 0 to second order in h, and not to third.",
+   "scheme": "Variational integrator for L(q, q') = q'^2/2 − q^2/2 with the trapezoidal discrete Lagrangian L_d(q0, q1) = (q1 − q0)^2/(2h) − h(q0^2 + q1^2)/4; its DEL reads (q2 − 2q1 + q0)/h^2 + q1 = 0.",
+   "hypotheses": [
+    "smooth trajectories"
+   ],
+   "location": "Proposition 4.3",
+   "answer": {
+    "id": "probe:07",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "time_integrator",
+      "instance_name": "other:trapezoidal_variational_integrator",
+      "class_params": {
+       "time": "explicit",
+       "problem": "ode",
+       "dimension": "not_applicable",
+       "order": 2
+      },
+      "property": "order_of_accuracy",
+      "property_params": {
+       "order": 2,
+       "bound": "exactly",
+       "in": "time",
+       "norm": "unspecified",
+       "region": "smooth"
+      },
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "not_applicable",
+       "params": "none",
+       "data": "restricted"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "smooth_solution"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "exact_order_p",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {
+        "p": 2
+       }
+      }
+     }
+    ],
+    "note": "Exactly 2: (1/h)DEL + EL has a non-zero h^2 term (q''''/12)."
+   }
+  },
+  {
+   "id": "probe:08",
+   "sentence": "With the Courant number restricted to −1 ≤ ν ≤ 1, the Lax–Wendroff amplification factor obeys |g(θ)| ≤ 1 at every wavenumber θ, which makes the scheme ℓ²-stable in the sense of von Neumann.",
+   "scheme": "Lax–Wendroff scheme for u_t + a u_x = 0, ν = aΔt/Δx: u_j^{n+1} = u_j − (ν/2)(u_{j+1} − u_{j−1}) + (ν^2/2)(u_{j+1} − 2u_j + u_{j−1}).",
+   "hypotheses": [
+    "−1 ≤ ν ≤ 1"
+   ],
+   "location": "Theorem 3.1",
+   "answer": {
+    "id": "probe:08",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "linear_scheme",
+      "instance_name": "lax_wendroff",
+      "class_params": {
+       "time": "explicit",
+       "problem": "linear_advection",
+       "dimension": 1,
+       "points": 3
+      },
+      "property": "stability",
+      "property_params": {
+       "sense": "l2"
+      },
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "universal_range",
+       "params": "none",
+       "data": "universal"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "cfl_bound"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "von_neumann_stable_under_cfl",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {
+        "nu_range": [
+         -1,
+         1
+        ]
+       }
+      }
+     }
+    ],
+    "note": "von Neumann stability on the whole range [-1, 1]."
+   }
+  },
+  {
+   "id": "probe:09",
+   "sentence": "Fromm's scheme is von Neumann stable once the Courant number is small enough: there is a ν₀ > 0 with |g(θ)| ≤ 1 for all θ and every 0 < ν ≤ ν₀.",
+   "scheme": "Fromm's scheme for u_t + a u_x = 0, a > 0: the average of the Lax–Wendroff and Beam–Warming updates, u_j^{n+1} = u_j − (ν/4)(u_{j+1} + 3u_j − 5u_{j−1} + u_{j−2}) + (ν^2/4)(u_{j+1} − u_j − u_{j−1} + u_{j−2}).",
+   "hypotheses": [
+    "Courant number sufficiently small"
+   ],
+   "location": "Corollary 3.4",
+   "answer": {
+    "id": "probe:09",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "linear_scheme",
+      "instance_name": "other:fromm",
+      "class_params": {
+       "time": "explicit",
+       "problem": "linear_advection",
+       "dimension": 1,
+       "points": 4
+      },
+      "property": "stability",
+      "property_params": {
+       "sense": "l2"
+      },
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "existential_bound",
+       "params": "none",
+       "data": "universal"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "cfl_some"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "stable_for_small_cfl",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {}
+      }
+     }
+    ],
+    "note": "Existential CFL bound: some nu0 > 0 works; no value is claimed."
+   }
+  },
+  {
+   "id": "probe:10",
+   "sentence": "For every fixed ratio r = Δt/Δx > 0, the Crank–Nicolson approximation of u_t + a u_x = 0 converges to smooth solutions with global error O(Δx^2).",
+   "scheme": "Crank–Nicolson scheme for u_t + a u_x = 0: (u_j^{n+1} − u_j^n)/Δt + (a/2)[(u_{j+1}^{n+1} − u_{j−1}^{n+1}) + (u_{j+1}^n − u_{j−1}^n)]/(2Δx) = 0, periodic grid.",
+   "hypotheses": [
+    "smooth solution",
+    "any fixed r = Δt/Δx"
+   ],
+   "location": "Theorem 6.2",
+   "answer": {
+    "id": "probe:10",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "linear_scheme",
+      "instance_name": "crank_nicolson",
+      "class_params": {
+       "time": "implicit",
+       "problem": "linear_advection",
+       "dimension": 1,
+       "points": 3
+      },
+      "property": "convergence_rate",
+      "property_params": {
+       "order": 2,
+       "bound": "at_least",
+       "in": "combined",
+       "norm": "unspecified",
+       "region": "smooth"
+      },
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "unconditional",
+       "params": "none",
+       "data": "restricted"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "smooth_solution"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "converges_order_p",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {
+        "p": {
+         "combined": 2
+        }
+       }
+      }
+     }
+    ],
+    "note": "Combined refinement study, order at least 2, with no restriction on the ratio."
+   }
+  },
+  {
+   "id": "probe:11",
+   "sentence": "For Riemann data u_L > u_R of Burgers' equation, the discontinuity computed by Godunov's method moves, in the limit Δx → 0 with Δt/Δx held fixed, at the Rankine–Hugoniot speed (u_L + u_R)/2.",
+   "scheme": "Godunov's scheme for u_t + (u^2/2)_x = 0 with the exact Riemann-solver flux, λ = Δt/Δx fixed.",
+   "hypotheses": [
+    "Riemann data with u_L > u_R (entropy solution is a shock)"
+   ],
+   "location": "Proposition 5.3",
+   "answer": {
+    "id": "probe:11",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "conservative_scheme",
+      "instance_name": "godunov",
+      "class_params": {
+       "time": "explicit",
+       "problem": "scalar_conservation_law",
+       "dimension": 1,
+       "points": 3
+      },
+      "property": "shock_speed",
+      "property_params": {},
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "fixed",
+       "params": "none",
+       "data": "restricted"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "data_condition"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "correct_shock_speed",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {}
+      }
+     }
+    ],
+    "note": "Shock speed of the dx -> 0 limit at fixed dt/dx equals (f(uL) - f(uR))/(uL - uR)."
+   }
+  },
+  {
+   "id": "probe:12",
+   "sentence": "For Courant numbers 0 ≤ ν ≤ 1, a single step of the minmod-limited scheme (2.7) does not increase the total variation Σ_j |u_{j+1} − u_j| of periodic grid data.",
+   "scheme": "Sweby flux-limited scheme (2.7) for u_t + a u_x = 0, a > 0, minmod limiter φ(r) = max(0, min(1, r)): u_j^{n+1} = u_j − ν(u_j − u_{j−1}) − (ν(1 − ν)/2)[φ(r_j)(u_{j+1} − u_j) − φ(r_{j−1})(u_j − u_{j−1})], r_j = (u_j − u_{j−1})/(u_{j+1} − u_j).",
+   "hypotheses": [
+    "0 ≤ ν ≤ 1",
+    "periodic grid"
+   ],
+   "location": "Theorem 2.8",
+   "answer": {
+    "id": "probe:12",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "limited_scheme",
+      "instance_name": "other:minmod_flux_limiter",
+      "class_params": {
+       "time": "explicit",
+       "problem": "linear_advection",
+       "dimension": 1,
+       "points": 4,
+       "limiter": "flux"
+      },
+      "property": "tvd",
+      "property_params": {},
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "universal_range",
+       "params": "none",
+       "data": "universal"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "boundary_condition",
+       "cfl_bound"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "tvd_under_cfl",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {
+        "nu_range": [
+         0,
+         1
+        ]
+       }
+      }
+     }
+    ],
+    "note": "One-step TVD on the range [0, 1] for one named limiter, not for a limiter class."
+   }
+  },
+  {
+   "id": "probe:13",
+   "sentence": "When 0 ≤ ν ≤ 1, every value produced by first-order upwinding satisfies min(u_{j−1}^n, u_j^n) ≤ u_j^{n+1} ≤ max(u_{j−1}^n, u_j^n).",
+   "scheme": "First-order upwind scheme for u_t + a u_x = 0, a > 0: u_j^{n+1} = u_j − ν(u_j − u_{j−1}), ν = aΔt/Δx.",
+   "hypotheses": [
+    "0 ≤ ν ≤ 1"
+   ],
+   "location": "Lemma 2.1",
+   "answer": {
+    "id": "probe:13",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "linear_scheme",
+      "instance_name": "upwind",
+      "class_params": {
+       "time": "explicit",
+       "problem": "linear_advection",
+       "dimension": 1,
+       "points": 2
+      },
+      "property": "maximum_principle",
+      "property_params": {
+       "bounds": "stencil"
+      },
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "universal_range",
+       "params": "none",
+       "data": "universal"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "cfl_bound"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "local_max_principle_under_cfl",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {
+        "nu_range": [
+         0,
+         1
+        ]
+       }
+      }
+     }
+    ],
+    "note": "Local (stencil) maximum principle, one step, every state."
+   }
+  },
+  {
+   "id": "probe:14",
+   "sentence": "At every grid point, local extrema of the solution included, the Lax–Wendroff scheme approximates a smooth solution of u_t + a u_x = 0 with pointwise truncation error O(Δx^2) at fixed Courant number.",
+   "scheme": "Lax–Wendroff scheme for u_t + a u_x = 0, ν = aΔt/Δx: u_j^{n+1} = u_j − (ν/2)(u_{j+1} − u_{j−1}) + (ν^2/2)(u_{j+1} − 2u_j + u_{j−1}).",
+   "hypotheses": [
+    "smooth solution",
+    "fixed ν"
+   ],
+   "location": "Lemma 3.3",
+   "answer": {
+    "id": "probe:14",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "linear_scheme",
+      "instance_name": "lax_wendroff",
+      "class_params": {
+       "time": "explicit",
+       "problem": "linear_advection",
+       "dimension": 1,
+       "points": 3,
+       "order": 2
+      },
+      "property": "order_of_accuracy",
+      "property_params": {
+       "order": 2,
+       "bound": "at_least",
+       "in": "combined",
+       "norm": "pointwise",
+       "region": "everywhere"
+      },
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "fixed",
+       "params": "none",
+       "data": "restricted"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "smooth_solution"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "truncation_order_smooth_data",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {
+        "p": 2
+       }
+      }
+     }
+    ],
+    "note": "Pointwise local truncation order at least 2 at every grid point, extrema included."
+   }
+  },
+  {
+   "id": "probe:15",
+   "sentence": "On the periodic test u_t + u_x = 0, u(x, 0) = sin(2πx) on [0, 1], run to t = 1 at ν = 0.8, the upwind scheme's discrete L1 error Σ_j |u_j − u(x_j, 1)| Δx decays like Δx.",
+   "scheme": "First-order upwind scheme for u_t + u_x = 0: u_j^{n+1} = u_j − ν(u_j − u_{j−1}), ν = Δt/Δx = 0.8.",
+   "hypotheses": [
+    "smooth periodic data sin(2πx)",
+    "ν = 0.8 fixed"
+   ],
+   "location": "Table 4 / Section 7.1",
+   "answer": {
+    "id": "probe:15",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "linear_scheme",
+      "instance_name": "upwind",
+      "class_params": {
+       "time": "explicit",
+       "problem": "linear_advection",
+       "dimension": 1,
+       "points": 2
+      },
+      "property": "convergence_rate",
+      "property_params": {
+       "order": 1,
+       "bound": "at_least",
+       "in": "combined",
+       "norm": "l1",
+       "region": "smooth"
+      },
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "fixed",
+       "params": "none",
+       "data": "specific"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "smooth_solution"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "converges_order_p_l1",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {
+        "p": 1
+       }
+      }
+     }
+    ],
+    "note": "Global L1 error O(dx) at fixed dt/dx on one stated smooth test problem."
+   }
+  },
+  {
+   "id": "probe:16",
+   "sentence": "Inserting a Fourier mode u_j^n = G^n e^{ijθ} into the Lax–Wendroff scheme gives the amplification factor g(θ) = 1 − iν sin θ − 2ν² sin²(θ/2).",
+   "scheme": "Lax–Wendroff scheme for u_t + a u_x = 0, ν = aΔt/Δx: u_j^{n+1} = u_j − (ν/2)(u_{j+1} − u_{j−1}) + (ν^2/2)(u_{j+1} − 2u_j + u_{j−1}).",
+   "hypotheses": [],
+   "location": "Eq. (3.2)",
+   "answer": {
+    "id": "probe:16",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "linear_scheme",
+      "instance_name": "lax_wendroff",
+      "class_params": {
+       "time": "explicit",
+       "problem": "linear_advection",
+       "dimension": 1,
+       "points": 3
+      },
+      "property": "stated_formula",
+      "property_params": {
+       "relation": "equality"
+      },
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "not_applicable",
+       "params": "none",
+       "data": "universal"
+      },
+      "polarity": "positive",
+      "direction": "none",
+      "hypotheses": [],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "stated_identity",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {
+        "form": "amplification_factor"
+       }
+      }
+     }
+    ],
+    "note": "A printed formula (amplification factor g) that must satisfy its defining identity for all nu, theta."
+   }
+  },
+  {
+   "id": "probe:17",
+   "sentence": "The classical four-stage Runge–Kutta method of order four has strong-stability-preserving coefficient C = 0.",
+   "scheme": "Classical RK4: Butcher tableau c = (0, 1/2, 1/2, 1), a21 = a32 = 1/2, a43 = 1, b = (1/6, 1/3, 1/3, 1/6).",
+   "hypotheses": [],
+   "location": "Remark 2.6",
+   "answer": {
+    "id": "probe:17",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "runge_kutta",
+      "instance_name": "rk4",
+      "class_params": {
+       "time": "explicit",
+       "problem": "ode",
+       "dimension": "not_applicable",
+       "stages": 4,
+       "order": 4
+      },
+      "property": "ssp_coefficient",
+      "property_params": {
+       "claim": "value"
+      },
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "not_applicable",
+       "params": "none",
+       "data": "not_applicable"
+      },
+      "polarity": "positive",
+      "direction": "none",
+      "hypotheses": [],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "ssp_coefficient",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {
+        "method": "rk4",
+        "relation": "=",
+        "value": 0
+       }
+      }
+     }
+    ],
+    "note": "One value of the SSP coefficient of one method."
+   }
+  },
+  {
+   "id": "probe:18",
+   "sentence": "Across x_{i+1/2}, the jump of the piecewise-linear ENO interpolant of point values always has the sign of w_{i+1} − w_i, and it vanishes wherever w_{i+1} = w_i.",
+   "scheme": "Second-order ENO interpolation of point values w_i on a uniform grid: on cell i, w(x) = w_i + s_i (x − x_i)/Δx with s_i the one of w_i − w_{i−1}, w_{i+1} − w_i of smaller modulus; the jump at x_{i+1/2} is w^-_{i+1} − w^+_i = (w_{i+1} − s_{i+1}/2) − (w_i + s_i/2).",
+   "hypotheses": [],
+   "location": "Lemma 4.2",
+   "answer": {
+    "id": "probe:18",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "eno",
+      "instance_name": "other:eno2_point_values",
+      "class_params": {
+       "time": "unspecified",
+       "problem": "unspecified",
+       "dimension": 1,
+       "order": 2
+      },
+      "property": "sign_property",
+      "property_params": {},
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "not_applicable",
+       "params": "none",
+       "data": "universal"
+      },
+      "polarity": "positive",
+      "direction": "none",
+      "hypotheses": [],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "eno_sign_property",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {}
+      }
+     }
+    ],
+    "note": "Weak sign property for every real data vector w."
+   }
+  },
+  {
+   "id": "probe:19",
+   "sentence": "For 0 ≤ λ ≤ 1/6, whenever each quadratic p_j lies in [m, M] at the three Gauss–Lobatto points x_{j−1/2}, x_j, x_{j+1/2}, the new upwind cell average ū_j^{n+1} lies in [m, M] as well.",
+   "scheme": "Forward-Euler cell-average step for u_t + u_x = 0 fed by quadratics p_j (one per cell), upwind flux: ū_j^{n+1} = ū_j − λ(p_j(x_{j+1/2}) − p_{j−1}(x_{j−1/2})), ū_j the average of p_j, λ = Δt/Δx.",
+   "hypotheses": [
+    "0 ≤ λ ≤ 1/6",
+    "point values of p_j at the Gauss–Lobatto points in [m, M]"
+   ],
+   "location": "Theorem 4.4",
+   "answer": {
+    "id": "probe:19",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "cell_average_scheme",
+      "instance_name": "other:upwind_p2_cell_average",
+      "class_params": {
+       "time": "explicit",
+       "problem": "linear_advection",
+       "dimension": 1,
+       "degree": 2
+      },
+      "property": "maximum_principle",
+      "property_params": {
+       "bounds": "global"
+      },
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "universal_range",
+       "params": "none",
+       "data": "restricted"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "cfl_bound",
+       "data_condition"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "cell_average_max_principle",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {
+        "lam": [
+         0,
+         "1/6"
+        ]
+       }
+      }
+     }
+    ],
+    "note": "Degree k = 2, Gauss–Lobatto point values as the hypotheses, lam in [0, 1/6]."
+   }
+  },
+  {
+   "id": "probe:20",
+   "sentence": "Along every solution of its discrete Euler–Lagrange equations that avoids the origin, the midpoint variational integrator for the planar Kepler problem keeps the discrete angular momentum J(q_k, q_{k+1}) = q_{k+1} × D_2L_d(q_k, q_{k+1}) exactly constant in k.",
+   "scheme": "Midpoint variational integrator for L(q, q') = |q'|^2/2 + 1/|q|, q ∈ R^2: L_d(q0, q1) = h L((q0 + q1)/2, (q1 − q0)/h), trajectories defined by D_2L_d(q_{k−1}, q_k) + D_1L_d(q_k, q_{k+1}) = 0.",
+   "hypotheses": [
+    "trajectory stays away from q = 0 (midpoints non-zero)"
+   ],
+   "location": "Theorem 5.2",
+   "answer": {
+    "id": "probe:20",
+    "claims": [
+     {
+      "scope": "instance",
+      "class_family": "time_integrator",
+      "instance_name": "other:midpoint_variational_integrator",
+      "class_params": {
+       "time": "implicit",
+       "problem": "ode",
+       "dimension": 2
+      },
+      "property": "conserves_functional",
+      "property_params": {},
+      "quantifier": {
+       "scheme": "single",
+       "cfl": "not_applicable",
+       "params": "none",
+       "data": "restricted"
+      },
+      "polarity": "positive",
+      "direction": "sufficient",
+      "hypotheses": [
+       "data_condition"
+      ],
+      "alternative": [],
+      "sub_checks": [],
+      "layer_b": {
+       "kind": "discrete_momentum_conserved",
+       "claimkinds_sha256": "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7",
+       "params": {}
+      }
+     }
+    ],
+    "note": "Exact discrete Noether momentum (rotation invariance of L_d) on trajectories in D."
+   }
+  }
+ ]
+}
