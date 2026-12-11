@@ -1,0 +1,1587 @@
+{
+ "toys": [
+  {
+   "id": "plain",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted"
+   },
+   "why": "Constructor in cons2prim and the flux, StaticArrays imported: read and tagged.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "curly_n",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted"
+   },
+   "why": "SVector{3} with three arguments.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "curly_n_float64",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted"
+   },
+   "why": "SVector{3, Float64}: T = Float64.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "curly_n_float32",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted"
+   },
+   "why": "SVector{3, Float32}: over R Float32(x) is read as x (claim reals).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "using_selective",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted"
+   },
+   "why": "`using StaticArrays: SVector`.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "import_selective",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted"
+   },
+   "why": "`import StaticArrays: SVector`.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "literal_index_local",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted"
+   },
+   "why": "A local SVector indexed by literals.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "literal_index_callee",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T8",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted"
+   },
+   "why": "cons2prim's SVector indexed by literals.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "wrong_flux",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T9",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "REFUTED",
+    "a2": "admitted"
+   },
+   "why": "f2 has the wrong sign of the pressure.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "swapped_return",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T10",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "REFUTED",
+    "a2": "admitted"
+   },
+   "why": "Components returned in the order f1, f3, f2: decided as written.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "swapped_cons2prim",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T11",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "REFUTED",
+    "a2": "admitted"
+   },
+   "why": "cons2prim returns (rho, p, v1); the flux destructures rho, v1, p: as written, consistency fails.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "muladd_and_svector",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T12",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a2": "admitted"
+   },
+   "why": "A1 and A2 on one key: both tagged.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "muladd_and_svector_wrong",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T13",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a2": "admitted"
+   },
+   "why": "T12 with the wrong f2.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "fragment",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T14",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted"
+   },
+   "why": "No module, no using or import: the fragment rule.",
+   "files": [
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "not_used",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T15",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "inactive"
+   },
+   "why": "No read function applies SVector: A2 inactive, the shadow in extra.jl does not matter.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "reading_s",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "T16",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "S",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted"
+   },
+   "why": "T1 under reading S.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "shadow_method_other_arity",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "A same-source SVector method of arity 1 in a file the key never reads: refused (i).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "shadow_method_same_arity",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a2": "refused"
+   },
+   "why": "A same-source SVector method of the calls' arity in flux.jl: the frozen reason.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "shadow_struct",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a2": "refused"
+   },
+   "why": "A same-source struct SVector: refused (i), or the reader's own reason.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "shadow_binding",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "A binding `const SVector = ...`: refused (i).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ext_shadow",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "StaticArrays.SVector(x::Foo) defined in ext/: refused (i).",
+   "files": [
+    "ext/ToyExt.jl",
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "type_ctor_shadow",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "A `(::Type{SVector})(...)` method: refused (i).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "splat",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a2": "refused"
+   },
+   "why": "SVector of a splat: the frozen reason (unparsed).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "curly_n_mismatch",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M8",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "SVector{2} with three arguments (a DimensionMismatch in Julia): refused (iv).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "curly_n_not_literal",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M9",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "SVector{n} with n not a literal: refused (iv).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "qualified",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M10",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "A qualified StaticArrays.SVector: refused (iii).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "nonliteral_index_local",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M11",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "A local SVector indexed by the orientation: refused (vi).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "nonliteral_index_callee",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M12",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted"
+   },
+   "why": "The stated gap of (vi): cons2prim's SVector indexed by the orientation in the caller is not followed; the frozen C3 reading (Julia's, orientation = 1) stands.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "no_import",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M13",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "No using/import of StaticArrays in a module: refused (ii).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "import_module_only",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M14",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "`import StaticArrays` binds the module only: refused (ii).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "using_other_name",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M15",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "`using StaticArrays: SMatrix` does not bind SVector: refused (ii).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "using_renamed",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M16",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "`SVector as SV` leaves SVector unbound: refused (ii).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "other_module_svector",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M17",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "SVector imported from another module: refused (i).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "t_integer",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M18",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "T = Int (an InexactError in Julia for non-integers): refused (iv).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "t_expression",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M19",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "T an expression: refused (iv).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ctor_as_value",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M20",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a2": "refused"
+   },
+   "why": "SVector named inside convert: the reader's reason, or (vii).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "index_out_of_range",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M21",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a2": "admitted"
+   },
+   "why": "w[4] of a 3-vector: the frozen reason (unparsed); A2 admits the literal index.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "svector_macro",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M22",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a2": "admitted"
+   },
+   "why": "@SVector is a macro, not the constructor: the frozen reason (unparsed).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "g0_float_claim_float64",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M23",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "float"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted"
+   },
+   "why": "T = Float64 under a float claim: G0 not relevant.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "g0_float_claim_float32",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M24",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "float"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "G0",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "G0",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "admitted"
+   },
+   "why": "T = Float32 under a float claim: G0.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "fragment_with_using_other",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M25",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "A fragment that shows its imports (LinearAlgebra only): (ii) applies, refused.",
+   "files": [
+    "src/deps.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "fragment_shadow",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M26",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused"
+   },
+   "why": "A fragment with an SVector method: refused (i).",
+   "files": [
+    "src/equations.jl",
+    "src/extra.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "muladd_svector_no_import",
+   "rule": "A2 [ctor:SVector]",
+   "entry": "M27",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a2": "refused"
+   },
+   "why": "A1 rewrites, the reader decides, A2 refuses (ii).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  }
+ ]
+}
