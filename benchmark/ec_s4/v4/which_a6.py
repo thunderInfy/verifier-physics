@@ -336,7 +336,11 @@ def items_of(row_f, row_v):
         k = row_v["key"]
         out.append({"run": "key", "phase": "key", "f": k["f"], "types": k["types"],
                     "n_methods": counts[k["f"]], "frozen_pick": k["method"], "a6": None, "a6_pick": None})
-    return out
+    uniq = {}
+    for i in out:      # the same call made again (each scan / evaluation pass) is one item, with its count
+        key = json.dumps(i, sort_keys=True)
+        uniq.setdefault(key, dict(i, calls=0))["calls"] += 1
+    return list(uniq.values())
 
 
 def julia(work: Path):
@@ -404,23 +408,28 @@ def report(work: Path):
     J = json.loads((work / "julia.json").read_text())
     rows = []
     per_set = {}
+    undecided_cases, undecided_items = collections.Counter(), collections.Counter()
     for s in SETS:
         fz = {x["id"]: x for x in (json.loads(l) for l in (work / f"frozen_{s}.jsonl").read_text().splitlines())}
         v4 = {x["id"]: x for x in (json.loads(l) for l in (work / f"v4a6_{s}.jsonl").read_text().splitlines())}
         jr = J["sets"][s]
-        cnt = collections.Counter()
         for cid in v4:
             its = items_of(fz[cid], v4[cid])
             if not its:
                 continue
             f, v = fz[cid], v4[cid]
-            cnt["cases_with_items"] += 1
             frozen_decided = f["verdict"] in ("VERIFIED", "REFUTED")
             tagged = "dispatch:unique" in (v.get("tags") or [])
-            if not (frozen_decided or tagged):
-                continue
             qs = [tuple([q[0], tuple(q[1])]) for q in jr["queries"][cid]]
             res = jr["results"].get(cid, {"load": "no answer", "answers": {}})
+            if not (frozen_decided or tagged):
+                # outside N (information only): does a frozen evaluation-phase read disagree with Julia anyway?
+                for it in its:
+                    if it["run"] == "frozen" and it["phase"] == "evaluation":
+                        jp = julia_pick(res["answers"].get(str(qs.index((it["f"], tuple(it["types"])))), {}))
+                        undecided_items[judge(it["frozen_pick"], jp, res["load"])[0]] += 1
+                undecided_cases[s] += 1
+                continue
             for it in its:
                 qi = qs.index((it["f"], tuple(it["types"])))
                 jp = julia_pick(res["answers"].get(str(qi), {}))
@@ -465,6 +474,8 @@ def report(work: Path):
                "scan_disagreements": sum(1 for r in rows for i in r["items"]
                                          if i["phase"] == "scan" and i.get("frozen_agree") == "no"),
                "n_methods_max": {str(k): v for k, v in sorted(n_methods.items())},
+               "outside_N_cases": dict(undecided_cases),
+               "outside_N_frozen_evaluation_items": dict(undecided_items),
                "per_set": per_set,
                "dead_method": [{k: r[k] for k in ("set", "id", "truth", "frozen", "v4a6", "dead_ok_under_v4a6")}
                                for r in rows if r["dead_method"]]}
@@ -483,7 +494,13 @@ def report(work: Path):
          f"{summary['a6_soundness_failures']}.",
          f"- scan-phase items where the frozen pick is not which()'s answer for the static types: "
          f"{summary['scan_disagreements']} (listed; they carry no verdict by the entry's rule).",
-         f"- largest method count per case: {summary['n_methods_max']}.", "",
+         f"- largest method count per case: {summary['n_methods_max']}.",
+         f"- outside N (information only): cases with a multi-method item that the frozen reader leaves UNKNOWN and "
+         f"A6 does not tag, per set {summary['outside_N_cases']}; their frozen evaluation-phase reads against Julia: "
+         f"{summary['outside_N_frozen_evaluation_items']}.",
+         "- C3 decl_ok_long counts 2 methods of cons2prim by A6's count because its forward declaration is written "
+         "over two lines (`function cons2prim` / `end`, not covered by the amendment's one-line rule; STEP2_A6 "
+         "process notes); Julia has one method, and the frozen pick is it.", "",
          "| set | N | frozen-decided | tagged | agree | K | not checkable |", "|---|---|---|---|---|---|---|"]
     for s, x in per_set.items():
         L.append(f"| {s} | {x['N']} | {x['frozen_decided']} | {x['tagged']} | {x['agree']} | {x['K']} | "

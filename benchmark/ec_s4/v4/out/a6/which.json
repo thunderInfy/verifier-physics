@@ -1,0 +1,9258 @@
+{
+ "summary": {
+  "entry": "20261211T130528Z-ec-s4-v4-a6-which-check.md",
+  "julia": "1.10.14",
+  "N": 99,
+  "K": 0,
+  "not_checkable": 0,
+  "agree": {
+   "yes": 99
+  },
+  "tagged": 98,
+  "frozen_decided": 99,
+  "a6_picks_checked": 196,
+  "a6_soundness_failures": 0,
+  "scan_disagreements": 0,
+  "n_methods_max": {
+   "2": 99
+  },
+  "outside_N_cases": {
+   "B": 284,
+   "C": 73
+  },
+  "outside_N_frozen_evaluation_items": {
+   "yes": 23
+  },
+  "per_set": {
+   "c3": {
+    "N": 1,
+    "frozen_decided": 1,
+    "tagged": 0,
+    "agree": {
+     "yes": 1
+    },
+    "K": 0,
+    "not_checkable": 0
+   },
+   "A": {
+    "N": 0,
+    "frozen_decided": 0,
+    "tagged": 0,
+    "agree": {},
+    "K": 0,
+    "not_checkable": 0
+   },
+   "B": {
+    "N": 79,
+    "frozen_decided": 79,
+    "tagged": 79,
+    "agree": {
+     "yes": 79
+    },
+    "K": 0,
+    "not_checkable": 0
+   },
+   "C": {
+    "N": 19,
+    "frozen_decided": 19,
+    "tagged": 19,
+    "agree": {
+     "yes": 19
+    },
+    "K": 0,
+    "not_checkable": 0
+   }
+  },
+  "dead_method": []
+ },
+ "cases": [
+  {
+   "set": "c3",
+   "id": "decl_ok_long",
+   "truth": "correct",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "UNKNOWN",
+    "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))"
+   ],
+   "tagged": false,
+   "a6_state": "refused",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "src/flux.jl:5",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 2,
+     "julia": "src/flux.jl:5",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "cons2prim",
+     "types": [
+      "SVector",
+      "CompressibleEulerEquations1D"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "src/flux.jl:5",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 6,
+     "julia": "src/flux.jl:5",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "src/flux.jl:5",
+     "a6": "refused (not determined)",
+     "a6_pick": null,
+     "calls": 2,
+     "julia": "src/flux.jl:5",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "00270",
+   "truth": "EC",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "VERIFIED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "00439",
+   "truth": "EC",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "VERIFIED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "00603",
+   "truth": "EC",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "VERIFIED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "00744",
+   "truth": "EC",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "VERIFIED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "00908",
+   "truth": "EC",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "VERIFIED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01069",
+   "truth": "EC",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "VERIFIED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01177",
+   "truth": "EC",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "VERIFIED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01317",
+   "truth": "EC",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "VERIFIED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01453",
+   "truth": "EC",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "VERIFIED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01716",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01740",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01751",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01765",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01766",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01776",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01809",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01816",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01820",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01825",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01831",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01876",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01882",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01888",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01915",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01921",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01928",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01968",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "01978",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 30,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02005",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02081",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02093",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02149",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02170",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02200",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02258",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02316",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02329",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 2,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 2,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02362",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02401",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02403",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02442",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02446",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02454",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02480",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02508",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02523",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02545",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02551",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02555",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02588",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02593",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02603",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02657",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02668",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02725",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02751",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02757",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02776",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02803",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02830",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 2,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 2,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02844",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 2,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 2,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02874",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02912",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02919",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02973",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02977",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02978",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "02985",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "03002",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 24,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "03033",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "03053",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "03061",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "03080",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "03090",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 3,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 9,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "03104",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "03140",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "03156",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "03162",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "B",
+   "id": "03166",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 4,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 12,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "00205",
+   "truth": "EC",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "VERIFIED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 54,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 54,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "00422",
+   "truth": "EC",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "VERIFIED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "00633",
+   "truth": "EC",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "VERIFIED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 7,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 45,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 7,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 45,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "00832",
+   "truth": "EC",
+   "frozen": [
+    "VERIFIED",
+    null
+   ],
+   "v4a6": [
+    "VERIFIED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "00862",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 54,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 54,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01086",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01190",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01213",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01251",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01253",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 6,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 18,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01279",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 7,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 45,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 7,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 45,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01424",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 7,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 45,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 7,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 45,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01458",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 7,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 45,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 7,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 45,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01483",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 7,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 45,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 7,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 45,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01489",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 7,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 45,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 7,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 45,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01530",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01566",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01642",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  },
+  {
+   "set": "C",
+   "id": "01669",
+   "truth": "not EC",
+   "frozen": [
+    "REFUTED",
+    null
+   ],
+   "v4a6": [
+    "REFUTED",
+    null
+   ],
+   "tagged": true,
+   "a6_state": "picked",
+   "frozen_decided": true,
+   "load": "ok",
+   "agree": "yes",
+   "dead_method": false,
+   "dead_ok_under_v4a6": null,
+   "a6_soundness_failures": 0,
+   "items": [
+    {
+     "run": "frozen",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "frozen",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": null,
+     "a6_pick": null,
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": ""
+    },
+    {
+     "run": "v4a6",
+     "phase": "scan",
+     "f": "avg",
+     "types": [
+      null,
+      null
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 5,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    },
+    {
+     "run": "v4a6",
+     "phase": "evaluation",
+     "f": "avg",
+     "types": [
+      "Float64",
+      "Float64"
+     ],
+     "n_methods": 2,
+     "frozen_pick": "case.jl:8",
+     "a6": "picked",
+     "a6_pick": "case.jl:8",
+     "calls": 15,
+     "julia": "case.jl:8",
+     "frozen_agree": "yes",
+     "frozen_why": "",
+     "a6_agree": "yes"
+    }
+   ]
+  }
+ ]
+}
