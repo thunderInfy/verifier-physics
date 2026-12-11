@@ -2275,6 +2275,37 @@ def set3_layer_b() -> dict:
     return out
 
 
+P2_BASELINE_REPORT = ROOT / "benchmark" / "p2_baseline" / "eval" / "report.txt"
+P2_BASELINE_RESULT = ROOT / "benchmark" / "prereg" / "20261211T081307Z-paper2-nonmodel-baseline-result.md"
+
+
+def p2_baseline() -> dict:
+    """The rule-based (non-model) baseline of the workshop paper (benchmark/p2_baseline): its competence floor R6 as
+    report.txt prints it (rate A: of the dev sentences the primary reader stated in full or in part, how many the
+    frozen baseline states at least in part; the floor), read from the report whose sha256 the result entry names,
+    and the sentence id of the entry's one-word trap ("conservative"), checked against the report's per-sentence row
+    (baseline in full with the kind `conservative`, primary reader none)."""
+    entry = P2_BASELINE_RESULT.read_text(encoding="utf-8")
+    report = P2_BASELINE_REPORT.read_text(encoding="utf-8")
+    digest = hashlib.sha256(report.encode("utf-8")).hexdigest()
+    assert f"`benchmark/p2_baseline/eval/report.txt` ({digest}," in entry, "report.txt is not the one the entry pins"
+    m = re.search(r"^R6 \(as printed at freeze\): rate A (\d+)/(\d+) = ([\d.]+)% on dev, floor (\d+)% .*: NOT MET\.",
+                  report, re.M)
+    assert m, "no R6 line in report.txt"
+    stated, of, rate, floor = m.groups()
+    assert f"{100 * int(stated) / int(of):.1f}" == rate and int(stated) / int(of) < int(floor) / 100
+    assert f"R6 is not met (rate A {stated}/{of} = {rate}% on dev, under the {floor}% floor" in entry
+    t = re.search(r"The description-language trap in one word\. The source's \"conservative\" in (\S+) means an "
+                  r"entropy is conserved, while our registry's `conservative` means flux form", entry)
+    assert t, "no trap sentence in the result entry"
+    ident = t.group(1)
+    row = [ln for ln in report.splitlines() if re.match(rf"\d \| {re.escape(ident)} \|", ln)]
+    assert len(row) == 1, ident
+    cells = [c.strip() for c in row[0].split("|")]
+    assert (cells[3], cells[5], cells[6]) == ("in full", "conservative", "none"), cells
+    return {"rate A: stated": stated, "rate A: of": of, "rate A": rate, "floor": floor, "trap id": ident}
+
+
 LW_TV_TEX = HERE / "lw_tv_figure.tex"
 
 
@@ -4712,6 +4743,11 @@ NUMBERS = {
     "ssp54.halfulps": ("ssp54_source", "printed: max half-ulps"),
     "ssp54.halfulps.about": ("ssp54_source", "printed: max half-ulps, rounded"),
     "ssp54.shift": ("ssp54_source", "printed: shift, half-widths"),
+    # the rule-based (non-model) baseline of the workshop paper: its R6 floor and the "conservative" sentence
+    "p2base.stated": ("p2_baseline", "rate A: stated"),
+    "p2base.of": ("p2_baseline", "rate A: of"),
+    "p2base.floor": ("p2_baseline", "floor", "{}\\%"),
+    "p2base.trap.id": ("p2_baseline", "trap id", lambda v: _tex(v).replace("\\_", "\\_\\allowbreak{}")),
 }
 NUMBERS_TEX = HERE / "numbers.tex"
 

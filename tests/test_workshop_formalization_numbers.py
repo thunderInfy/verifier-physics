@@ -58,3 +58,24 @@ def test_no_number_is_typed_into_a_macro_by_hand():
     text = (PAPER / "main.tex").read_text(encoding="utf-8").split("\\begin{document}", 1)[1]
     for key in re.findall(r"\\r[nv]\{([^}]*)\}", text):
         assert re.fullmatch(r"[A-Za-z0-9.]+", key) and re.search(r"[A-Za-z]", key), f"not a key: {key!r}"
+
+
+def test_rule_baseline_is_reported_from_its_result_in_the_appendix():
+    # The rule-based (non-model) baseline (benchmark/p2_baseline): the paper no longer says there is none; its R6
+    # numbers and the "conservative" sentence id come from numbers.tex (paper_numbers.py::p2_baseline reads the
+    # report.txt the result entry pins), and the paragraph is in the appendix, not the body.
+    flat = " ".join((PAPER / "main.tex").read_text(encoding="utf-8").split())
+    assert "no non-model baseline" not in flat and "or non-model baseline" not in flat
+    assert ("a rule-based (non-model) baseline was built but is too weak to separate the language's limit from "
+            "reader error.") in flat
+    assert "Missing: a baseline strong enough to compare against (the rule baseline is underpowered)" in flat
+    body, appendix = flat.split("\\appendix", 1)
+    assert "there is no human baseline, and the non-model one" in appendix
+    assert "\\ref{app:rulebaseline}" in appendix
+    para = appendix.split("\\label{app:rulebaseline}", 1)[1].split("\\subsection", 1)[0]
+    keys = ("p2base.of", "p2base.stated", "p2base.floor", "p2base.trap.id")
+    for key in keys:
+        assert "\\rn{" + key + "}" in para and key not in body, key
+    v = dict(re.match(r"\\pnset\{([^}]+)\}\{(.*)\}\{", line).groups() for line in _lines(PAPER / "numbers.tex"))
+    assert int(v["p2base.stated"]) / int(v["p2base.of"]) < int(v["p2base.floor"].removesuffix("\\%")) / 100
+    assert v["p2base.trap.id"].replace("\\_\\allowbreak{}", "_") == "ranocha_etal_2020_rrk_entropy:03"

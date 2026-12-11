@@ -934,7 +934,11 @@ scorers were automated sessions of one model family, and no specialist checked a
 (paragraph ``Who collected, read and scored'' in Section~\ref{sec:intro}). The narrowing rule was written after
 the verdicts of outside set 2 were seen, and the quantifiers of that set were marked afterwards, with the verdicts
 in view (Section~\ref{sec:posthoc}). And the development rerun, in which none of the fields the pipeline decided as
-printed was right, is development, not a result (Section~\ref{sec:devrerun}).
+printed was right, is development, not a result (Section~\ref{sec:devrerun}). There is no human baseline, and the
+rule-based (non-model) reader preregistered as one is too weak to compare against: of the \rn{p2base.of} development
+sentences the primary reader stated, it states \rn{p2base.stated}, under its preregistered floor of
+\rn{p2base.floor} (a threshold the team chose, not calibrated). In \code{\rn{p2base.trap.id}} it typed the source's
+``conservative'' (an entropy is conserved) as our flux-form kind \code{conservative}, which the reader had refused.\repro{paper_numbers.py::p2_baseline}
 
 % ====================================================================================================
 \section{Limitations and what is trusted}\label{sec:trust}

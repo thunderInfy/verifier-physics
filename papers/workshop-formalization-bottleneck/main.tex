@@ -74,7 +74,8 @@ it) and gap-induced mistranslations (a gap forces a nearby, wrong reading). The 
 (gaps plus reader misses: an upper bound on gaps). If this holds beyond these sets, a richer claim language would help more than better readers. No failure we can locate traces to a checker verdict, but
 the preregistered set decided \rn{v4.r1.printed} of \rn{v4.fields} fields as printed, so the checker is untested on
 published claims.
-Limits: one model family read, no specialist checked readings, no non-model baseline.
+Limits: one model family read, no specialist checked readings; a rule-based (non-model) baseline was built but
+is too weak to separate the language's limit from reader error.
 \end{abstract}
 
 % ====================================================================================================
@@ -304,8 +305,8 @@ number \rn{v4.r1.special.wrong} scored field and \rn{printed.body.literal} unsco
 among the unstated sentences would add to them. If this pattern holds beyond these sets, a richer claim language would help more than better readers, as would
 translators that say when a gap forces them to narrow. Agreement is no proxy for correctness: readers of one family agree more
 than independent readers would, and two pipelines verified the same narrowing (Appendix~\ref{app:protocol}). This
-is a scoped reading, not a measurement of the checker on published claims. Missing: a non-model baseline, other
-model families and specialist readers.\label{body:end}
+is a scoped reading, not a measurement of the checker on published claims. Missing: a baseline strong enough to
+compare against (the rule baseline is underpowered), other model families and specialist readers.\label{body:end}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
@@ -360,7 +361,8 @@ fields of sets 2 and 3 decided on special cases come from \rn{blind.special.read
 it says ``every'' or ``some''). \emph{Blind} means a brief saying which files not to open, not a barrier; a breach is
 known only if a session reported it or a log showed it. The reading policy (rules for a structured reading) was
 written from the sentences of sets 1 and 2. In set 4, X includes claims such as ``robust''. No specialist read a
-sentence, checked a reading or checked an expected answer; there is no human or non-model baseline.
+sentence, checked a reading or checked an expected answer; there is no human baseline, and the non-model one is too
+weak to compare against (Appendix~\ref{app:rulebaseline}).
 
 \paragraph{Scoring rules.} Under the narrowing rule, for a ``some'' sentence only a \V{} stands. The rule was written
 after the verdicts of set 2 were seen, and that set's quantifiers were marked afterwards with the verdicts in view;
@@ -384,6 +386,18 @@ under the rounding test. Each verdict was rerun exactly; the causes were sorted 
 Amendments written after these data leave \rn{devrerun.amended.decided} decided: zero wrong because zero answered,
 no evidence for new sentences. In the rerun both pipelines verified the same narrowing (Table~\ref{tab:errors}, dev
 quantifier loss), so requiring two pipelines to agree misses errors both share.
+
+\subsection{The rule (non-model) baseline}\label{app:rulebaseline}
+
+The baseline was preregistered (\code{benchmark/prereg/}, code and outputs in \code{benchmark/p2\_baseline/}): a
+translator of rules written in a clean room from the development sentences only, frozen before its one run on the
+outside sets, its claims typed by the frozen layer B. Of the \rn{p2base.of} development sentences the primary reader
+stated in full or in part, it states \rn{p2base.stated} at least in part, below the preregistered floor of
+\rn{p2base.floor} (a threshold the team chose, not calibrated). As preregistered, it is underpowered, and we make no
+claim on whether the language or the reader limits what is stated. In \code{\rn{p2base.trap.id}} the source's
+``conservative'' means that an entropy is conserved, while the registry's \code{conservative} means flux form; the
+rule baseline typed it as the registry's kind and the reader refused it. This is why typing a claim is not keyword
+matching: the word is the same, the property is not.
 
 \subsection{Reading-policy rounds}\label{app:policy}
 
