@@ -1,0 +1,15 @@
+Within-family reference pairs (measure (a), (b)); no model call; exposed ids left out.
+outcome rule: benchmark/p2_baseline/score.py; layer-A readings typed by the frozen layer B (sha256 52ebb6cfff259f2d20139ff9bea90b59c428263413bd6f09a6864f9f2a53cdcf).
+
+set 1: set1_A1 vs set1_A2: same outcome 12/13 (Wilson 95% 0.6669-0.9863); same stated-or-not 12/13; same kinds where both state 0/0
+    table (rows set1_A1, columns set1_A2, order in full / in part / none): 0 0 0; 0 0 1; 0 0 12
+set 2: set2_A1 vs set2_A2: same outcome 16/18 (Wilson 95% 0.672-0.969); same stated-or-not 16/18; same kinds where both state 1/1
+    table (rows set2_A1, columns set2_A2, order in full / in part / none): 0 0 0; 0 1 0; 0 2 15
+set 3: set3_A1 vs set3_A2: same outcome 11/12 (Wilson 95% 0.6461-0.9851); same stated-or-not 11/12; same kinds where both state 0/0
+    table (rows set3_A1, columns set3_A2, order in full / in part / none): 0 0 0; 0 0 0; 0 1 11
+set 3: v3_r1 vs v3_r2: same outcome 68/69 (Wilson 95% 0.9224-0.9974); same stated-or-not 69/69; same kinds where both state 1/1
+    table (rows v3_r1, columns v3_r2, order in full / in part / none): 0 0 0; 1 0 0; 0 0 68
+set 3: set3_A1 vs v3_r1: same outcome 66/69 (Wilson 95% 0.8798-0.9851); same stated-or-not 66/69; same kinds where both state 0/0
+    table (rows set3_A1, columns v3_r1, order in full / in part / none): 0 0 0; 0 0 2; 0 1 66
+set 4: v4_r1 vs v4_r2: same outcome 81/82 (Wilson 95% 0.9341-0.9978); same stated-or-not 81/82; same kinds where both state 3/3
+    table (rows v4_r1, columns v4_r2, order in full / in part / none): 3 0 0; 0 0 1; 0 0 78
