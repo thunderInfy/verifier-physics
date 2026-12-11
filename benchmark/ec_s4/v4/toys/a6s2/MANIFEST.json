@@ -1,0 +1,103 @@
+{
+ "toys": [
+  {
+   "id": "key_abstract_state",
+   "rule": "A6 single-method amendment 20261211T230653Z",
+   "entry": "S13",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason_contains": "external call: cons2prim (ambiguous dispatch: 1 method may apply: cons2prim(u::SVector",
+    "tags": [],
+    "tags_absent": [
+     "dispatch:unique",
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "base:evalpoly",
+     "base:sum-static"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a6": "refused"
+   },
+   "main": "UNKNOWN",
+   "julia": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u::SVector, equations::CompressibleEulerEquations1D)",
+    "load": "ok"
+   },
+   "why": "The key declares its states AbstractVector; cons2prim(u::SVector, ...) for E1D and E2D: in the scan SVector is below AbstractVector, maybe (over-refusal).",
+   "kills": "subtype_param_yes",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "shadowed_tabled_name",
+   "rule": "A6 single-method amendment 20261211T230653Z",
+   "entry": "S14",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason_contains": "external call: axis_weight (A6: no applicable method shown: the only method axis_weight(o::OrientationKind)",
+    "tags": [],
+    "tags_absent": [
+     "dispatch:unique",
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "base:evalpoly",
+     "base:sum-static"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a6": "refused"
+   },
+   "main": "UNKNOWN",
+   "julia": {
+    "f": "axis_weight",
+    "types": [
+     "Int"
+    ],
+    "pick": "error",
+    "load": "ok"
+   },
+   "why": "The package's own `abstract type Integer <: OrientationKind`: the frozen resolve follows the source, A6's chain reads Integer from its table and says no.",
+   "kills": "single_no_as_yes",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  }
+ ]
+}
