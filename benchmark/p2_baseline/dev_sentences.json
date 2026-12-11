@@ -1,0 +1,2590 @@
+[
+ {
+  "id": "jiang_shu_1995_weno:01",
+  "sentence": "It was shown by Liu et al. that WENO schemes constructed from the r th order (in L1 norm) ENO schemes are (r+1) th order accurate.",
+  "scheme": {
+   "definition": "Finite difference WENO scheme of Liu, Osher and Chan in the flux (point-value) form: du_j/dt = L(u), L = -(1/Δx)(f^_{j+1/2} - f^_{j-1/2}) (2.2); split flux f = f^+ + f^- (2.4), e.g. global Lax-Friedrichs f^±(u) = (1/2)(f(u) ± αu), α = max|f'(u)| (2.5); f^_{j+1/2} = sum_{k=0}^{r-1} ω_k q^r_k(f_{j+k-r+1}, ..., f_{j+k}) (2.10), q^r_k(g_0,...,g_{r-1}) = sum_l a^r_{k,l} g_l (2.8) with the coefficients of Table 1; weights ω_k = α_k/(α_0+...+α_{r-1}) (2.15), α_k = C^r_k/(ε + IS_k)^p (2.16), optimal weights C^r_k of Table 2 (r=3: 1/10, 6/10, 3/10), ε > 0 (10^-6 in the tests), p = 2 in the tests; original smoothness measurement IS_k = sum_{l=1}^{r-1} sum_{i=1}^{r-l} (f[j+k+i-r, l])^2/(r-l) (2.18) with f[.,l] the l-th undivided difference. Time stepping: third order TVD Runge-Kutta RK-3 (1.3) or classical RK-4 (1.4).",
+   "location": "eqs. (2.2), (2.4)-(2.5), (2.8), (2.10), (2.15)-(2.16), (2.18), Tables 1-2, pp. 3-6; RK (1.3)-(1.4), p. 3"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Order holds in smooth monotone regions of f(u(x)), i.e. f' ≠ 0 (Taylor expansion (2.21)-(2.22))",
+    "location": "p. 7, eqs. (2.21)-(2.22); summary item 2, p. 8"
+   },
+   {
+    "hypothesis": "At critical points of f(u(x)) the r = 3 scheme of Liu et al. is only 3rd order accurate",
+    "location": "p. 7, after eq. (2.25)"
+   },
+   {
+    "hypothesis": "Order measured as truncation error of the spatial operator for smooth solutions; ε treated as negligible in the expansion",
+    "location": "pp. 6-7, (2.17)-(2.22)"
+   }
+  ],
+  "location": "p. i (pdf p. 1), Abstract"
+ },
+ {
+  "id": "jiang_shu_1995_weno:02",
+  "sentence": "We propose a new way of measuring the smoothness of a numerical solution, emulating the idea of minimizing the total variation of the approximation, which results in a 5th order WENO scheme for the case r = 3, instead of the 4th order with the original smoothness measurement by Liu et al.",
+  "scheme": {
+   "definition": "WENO scheme (2.2), (2.10), (2.15)-(2.16) with r = 3 and the new smoothness measurement IS_k = sum_{l=1}^{r-1} ∫_{x_{j-1/2}}^{x_{j+1/2}} h^{2l-1} (q_k^(l))^2 dx (3.1); for r = 3: IS_0 = (13/12)(f_{j-2} - 2f_{j-1} + f_j)^2 + (1/4)(f_{j-2} - 4f_{j-1} + 3f_j)^2 (3.2), IS_1 = (13/12)(f_{j-1} - 2f_j + f_{j+1})^2 + (1/4)(f_{j-1} - f_{j+1})^2 (3.3), IS_2 = (13/12)(f_j - 2f_{j+1} + f_{j+2})^2 + (1/4)(3f_j - 4f_{j+1} + f_{j+2})^2 (3.4); optimal weights C^3_k = 1/10, 6/10, 3/10; ε = 10^-6 and p = 2 in the tests. Compared with the r = 3 scheme of Liu et al. using IS_k from (2.18)/(2.20).",
+   "location": "eqs. (3.1)-(3.4), pp. 8-9; weights (2.15)-(2.16), p. 6; Table 2, p. 6"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Smooth regions with f' ≠ 0: IS_k = (f'h)^2(1 + O(h^2)) (3.8), giving (2.17) and 5th order",
+    "location": "p. 9, eq. (3.8)"
+   },
+   {
+    "hypothesis": "The source additionally claims 5th order at critical points (f' = 0) from (3.9)",
+    "location": "p. 9, eq. (3.9)"
+   },
+   {
+    "hypothesis": "Original measurement gives 4th order (r+1) only in smooth monotone regions",
+    "location": "p. 7, (2.22)"
+   },
+   {
+    "hypothesis": "ε treated as negligible in the order analysis",
+    "location": "pp. 6-9"
+   }
+  ],
+  "location": "p. i (pdf p. 1), Abstract"
+ },
+ {
+  "id": "jiang_shu_1995_weno:03",
+  "sentence": "We also prove that, for conservation laws with smooth solutions, all WENO schemes are convergent.",
+  "scheme": {
+   "definition": "WENO schemes (2.2), (2.10), (2.15)-(2.16) with smoothness measurement (2.18) or (3.1), any r ≥ 2, with a smooth flux splitting (e.g. global Lax-Friedrichs (2.5)), time-discretized by Runge-Kutta methods.",
+   "location": "pp. 3-9; Section 6, pp. 14-15"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Scalar conservation laws (m = 1)",
+    "location": "Theorem 6.1, p. 15"
+   },
+   {
+    "hypothesis": "Exact solution v and df/dv, g have r + [(d+1)/2] + q_0 + 2 continuous derivatives in the domain of dependence",
+    "location": "Theorem 6.1, p. 15"
+   },
+   {
+    "hypothesis": "Smooth flux splitting (e.g. global Lax-Friedrichs)",
+    "location": "Theorem 6.1, p. 15; p. 14"
+   },
+   {
+    "hypothesis": "n-th order Runge-Kutta time stepping with n ≥ max(r, 3)",
+    "location": "Theorem 6.1, p. 15; p. 15 (3rd or higher order RK)"
+   },
+   {
+    "hypothesis": "Appropriately chosen CFL number (Table 5: r=2: 1.625 (n=3), 1.745 (n=4); r=3: 1.434, 1.731)",
+    "location": "Theorem 6.1 and Table 5, p. 15"
+   }
+  ],
+  "location": "p. i (pdf p. 1), Abstract"
+ },
+ {
+  "id": "jiang_shu_1995_weno:04",
+  "sentence": "For the initial value problem of (1.1) with m = 1 (i.e., scalar conservation laws), ∀ (x0, t0) ∈ R^d × R+, if the exact solution v and df/dv, g have r + [(d+1)/2] + q0 + 2 continuous derivatives in the domain of dependence of (x0, t0) as defined in [18], the WENO schemes using a smooth flux splitting and a n th order Runge-Kutta scheme (n ≥ max(r, 3)) satisfy u(x0, t0; Δx) = v(x0, t0) + O(Δx^r) (6.5) for appropriately chosen CFL number.",
+  "scheme": {
+   "definition": "WENO schemes with spatial operator L = L(f_{j-r}, ..., f_{j+r-1}) (6.1) built from (2.2), (2.10), (2.15), (2.16) and (2.18) or (3.1), r ≥ 2 the L1 order of the base ENO scheme, smooth flux splitting (e.g. global Lax-Friedrichs (2.5)), time-discretized by an n-th order Runge-Kutta method; ε > 0 in (2.16) makes L infinitely differentiable.",
+   "location": "eq. (6.1), p. 14; (2.2), (2.10), (2.15)-(2.18), pp. 3-6; (3.1), p. 8"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Scalar (m = 1), d space dimensions, forcing term g allowed",
+    "location": "Theorem 6.1, p. 15; (1.1), p. 1"
+   },
+   {
+    "hypothesis": "v and df/dv, g have r + [(d+1)/2] + q0 + 2 continuous derivatives in the domain of dependence; q0 a small constant integer from Strang [18]",
+    "location": "Theorem 6.1, p. 15"
+   },
+   {
+    "hypothesis": "Smooth flux splitting",
+    "location": "Theorem 6.1, p. 15"
+   },
+   {
+    "hypothesis": "Runge-Kutta of order n ≥ max(r, 3)",
+    "location": "Theorem 6.1, p. 15"
+   },
+   {
+    "hypothesis": "Appropriately chosen (fixed) CFL number, examples in Table 5",
+    "location": "p. 15, Table 5"
+   }
+  ],
+  "location": "p. 15 (pdf p. 16), Theorem 6.1"
+ },
+ {
+  "id": "jiang_shu_1995_weno:05",
+  "sentence": "With the new smooth measurement, which is based on minimizing the L2 norm of the derivatives of the interpolation polynomials, the WENO schemes formulated from the r th order ENO schemes can be made (2r-1) th order accurate in smooth regions of the flux function (in spatial variables), at least for r = 2, 3.",
+  "scheme": {
+   "definition": "WENO scheme (2.2), (2.10), (2.15)-(2.16) with the new smoothness measurement (3.1) (for r = 2 identical to (2.18), i.e. IS_k = (f[j+k-1, 1])^2 (2.19); for r = 3 given by (3.2)-(3.4)); optimal weights C^r_k of Table 2; ε > 0 (10^-6 in tests), p = 2.",
+   "location": "eqs. (3.1)-(3.4), pp. 8-9; (2.19), p. 6; Table 2, p. 6"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Smooth regions; for r = 3 the 5th order derivation uses f' ≠ 0 ((3.8))",
+    "location": "p. 9, eq. (3.8)"
+   },
+   {
+    "hypothesis": "The source also asserts 5th order at critical points via (3.9)",
+    "location": "p. 9, eq. (3.9)"
+   },
+   {
+    "hypothesis": "For r = 2 the optimal 3rd order is reached in smooth monotone regions ('in most smooth regions')",
+    "location": "p. 7, after (2.22)"
+   },
+   {
+    "hypothesis": "ε treated as negligible in the order analysis",
+    "location": "pp. 6-9"
+   }
+  ],
+  "location": "p. 37 (pdf p. 38), Section 9 Conclusion"
+ },
+ {
+  "id": "jiang_shu_1995_weno:06",
+  "sentence": "However, at discontinuities, all WENO schemes are just r th accurate (r is the order of the base ENO scheme).",
+  "scheme": {
+   "definition": "WENO schemes (2.2), (2.10), (2.15)-(2.16) with smoothness measurement (2.18) or (3.1), base ENO order r, p = 2, ε > 0.",
+   "location": "pp. 3-9"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Near a discontinuity at least one candidate stencil is smooth; IS = O(h^2) on smooth stencils (2.26) and O(1) on non-smooth ones (2.27), so non-smooth stencils get weight O(h^{2p}) (2.28)",
+    "location": "pp. 7-8, eqs. (2.26)-(2.28)"
+   }
+  ],
+  "location": "p. 37 (pdf p. 38), Section 9 Conclusion"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:01",
+  "sentence": "We construct uniformly high order accurate schemes satisfying a strict maximum principle for scalar conservation laws.",
+  "scheme": {
+   "definition": "Finite volume (e.g. WENO) or DG cell-average scheme (2.1): ū^{n+1}_j = ū^n_j − λ[h(u^-_{j+1/2}, u^+_{j+1/2}) − h(u^-_{j−1/2}, u^+_{j−1/2})], λ = Δt/Δx, with u^+_{j−1/2} = p_j(x_{j−1/2}), u^-_{j+1/2} = p_j(x_{j+1/2}) for a degree-k polynomial p_j (reconstructed or DG) with cell average ū^n_j; Lax-Friedrichs flux h(u,v) = ½[f(u)+f(v)−a(v−u)], a = max|f'(u)| (2.2); p_j replaced by p̃_j(x) = θ(p_j(x) − ū^n_j) + ū^n_j, θ = min{|(M − ū^n_j)/(M_j − ū^n_j)|, |(m − ū^n_j)/(m_j − ū^n_j)|, 1} (2.8), with M_j, m_j the max/min of p_j over I_j (2.9) or over the Gauss-Lobatto points S_j (2.11); revised scheme (2.10); time stepping by Euler forward or SSP Runge-Kutta (2.12) / SSP multistep (2.13) with the limiter applied at every stage or step. 2D: same limiter on rectangular meshes (Sect. 3, (3.8)-(3.10)).",
+   "location": "eqs. (2.1)-(2.2) p. 5-6; (2.8)-(2.11) pp. 9-10; (2.12)-(2.13) p. 12; Sects. 2.3-2.4 pp. 12-13; Sect. 3"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "CFL condition λa ≤ min_α ŵ_α (2.6) for Euler forward (1/6 for k = 2, 3; 1/12 for k = 4, 5, Table 2.1); for SSP methods Δt ≤ c Δt_0 with c the SSP CFL coefficient; in 2D a1λ1 + a2λ2 ≤ min_α ŵ_α",
+    "location": "Theorem 2.2 p. 7; Sect. 2.2 p. 12; Sect. 3.1 p. 18"
+   },
+   {
+    "hypothesis": "Initial cell averages in [m, M], m and M the min and max of u0 (1.3); monotone (Lax-Friedrichs) flux",
+    "location": "p. 2, (1.3); p. 6; Remark 2.8 p. 11"
+   },
+   {
+    "hypothesis": "Accuracy: p_j is a (k+1)-th order accurate approximation of a smooth solution; (2.1) is (k+1)-th order accurate",
+    "location": "Lemma 2.4 p. 9; Theorem 2.5 p. 10"
+   }
+  ],
+  "location": "p. 1, Abstract, sentence 1"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:02",
+  "sentence": "Strong stability preserving (SSP) high order time discretizations will keep the maximum principle.",
+  "scheme": {
+   "definition": "Cell-average scheme (2.1) with the limiter (2.8) and (2.11) (revised scheme (2.10)) as the Euler forward step, advanced in time by an SSP method, e.g. third order SSP Runge-Kutta (2.12): u^(1) = u^n + ΔtF(u^n), u^(2) = ¾u^n + ¼(u^(1) + ΔtF(u^(1))), u^{n+1} = ⅓u^n + ⅔(u^(2) + ΔtF(u^(2))), or third order SSP multistep (2.13): u^{n+1} = 16/27(u^n + 3ΔtF(u^n)) + 11/27(u^{n−3} + 12/11 ΔtF(u^{n−3})); limiter used at each stage or step.",
+   "location": "eqs. (2.12)-(2.13), p. 12; p. 13"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Euler forward step satisfies the maximum principle under Δt ≤ Δt_0 (here CFL (2.6) with the limiter); the SSP method then needs Δt ≤ cΔt_0 (c = 1 for (2.12), c = 1/3 for (2.13))",
+    "location": "Sect. 2.2, p. 12"
+   },
+   {
+    "hypothesis": "Limiter applied in each Runge-Kutta stage or each multistep step",
+    "location": "p. 13"
+   }
+  ],
+  "location": "p. 1, Abstract, sentence 3"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:03",
+  "sentence": "We also show that the same limiter can preserve the maximum principle for DG or finite volume schemes solving two-dimensional incompressible Euler equations in the vorticity stream-function formulation, or any passive convection equation with an incompressible velocity field.",
+  "scheme": {
+   "definition": "DG method of Liu and Shu [15] for ω_t + (uω)_x + (vω)_y = 0 with ψ from a continuous Q^k Poisson solve, ⟨u,v⟩ = ⟨−ψ_y, ψ_x⟩, P^k DG for ω; Lax-Friedrichs flux h(ω^-, ω^+, u·n) = ½[u·n(ω^+ + ω^-) − a(ω^+ − ω^-)] (4.5); cell-average scheme with Euler forward (4.6), edge integrals by k-point Gauss quadrature (4.7); DG polynomial pre-processed by the limiter of Sect. 3.2 ((3.8)-(3.10)) with L = k.",
+   "location": "eqs. (4.4)-(4.7), pp. 23-25; Sect. 3.2 p. 18"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "CFL a1λ1 + a2λ2 ≤ ½ min_α ŵ_α",
+    "location": "Theorem 4.3, p. 28"
+   },
+   {
+    "hypothesis": "ω̄^n_ij ∈ [m, M] and ω_ij(x,y) ∈ [m, M] on S_ij (after the limiter)",
+    "location": "Theorem 4.3, p. 28"
+   },
+   {
+    "hypothesis": "Rectangular mesh; integrals computed exactly; for passive convection, velocity pre-processed to be piecewise polynomial, normal-continuous and divergence-free so the quadratures are exact",
+    "location": "p. 23; p. 24; Remark 4.5, p. 29"
+   }
+  ],
+  "location": "p. 1, Abstract, sentence 5"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:04",
+  "sentence": "If u^n_j ∈ [m, M], ∀j, then u^{n+1}_j ∈ [m, M].",
+  "scheme": {
+   "definition": "First order Lax-Friedrichs scheme u^{n+1}_j = u^n_j − λ[h(u^n_j, u^n_{j+1}) − h(u^n_{j−1}, u^n_j)] (2.3) with h(u,v) = ½[f(u)+f(v)−a(v−u)], a = max|f'(u)| (2.2).",
+   "location": "eqs. (2.2)-(2.3), p. 6"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "CFL condition λa ≤ 1, a = max|f'(u)|",
+    "location": "Lemma 2.1, p. 6"
+   }
+  ],
+  "location": "p. 6, Sect. 2.1, Lemma 2.1"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:05",
+  "sentence": "If all the values v̂_α (α = 0, ..., N+1) and ū^n_j are in the range [m, M], then ū^{n+1}_j ∈ [m, M] under the CFL condition λa ≤ min_α ŵ_α. (2.6)",
+  "scheme": {
+   "definition": "Finite volume or DG cell-average scheme (2.1) with the Lax-Friedrichs flux (2.2), associated with approximation polynomials p_j(x) of degree k; v̂_α = p_j(x̂^α_j) at the N Gauss-Lobatto points S_j (2.4) of I_j (N the smallest integer with 2N − 3 ≥ k), v̂_0 = u^-_{j−1/2}, v̂_{N+1} = u^+_{j+1/2}; ŵ_α the Gauss-Lobatto weights on [−½, ½].",
+   "location": "eqs. (2.1), (2.2), (2.4), (2.5), pp. 5-7; Theorem 2.2 p. 7"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "p_j has degree k with cell average ū^n_j; N-point Gauss-Lobatto rule with 2N − 3 ≥ k so (2.5) is exact",
+    "location": "pp. 6-7"
+   }
+  ],
+  "location": "p. 7, Sect. 2.1, Theorem 2.2"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:06",
+  "sentence": "Assume ū^n_j ∈ [m, M], then (2.8)-(2.9) gives a (k+1)-th order accurate limiter.",
+  "scheme": {
+   "definition": "Limiter p̃_j(x) = θ(p_j(x) − ū^n_j) + ū^n_j, θ = min{|(M − ū^n_j)/(M_j − ū^n_j)|, |(m − ū^n_j)/(m_j − ū^n_j)|, 1} (2.8), M_j = max_{x∈I_j} p_j(x), m_j = min_{x∈I_j} p_j(x) (2.9).",
+   "location": "eqs. (2.8)-(2.9), p. 9"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "p_j(x) is a degree-k approximation with error O(Δx^{k+1}) to a (smooth) solution whose values lie in [m, M]",
+    "location": "proof of Lemma 2.4, p. 9; also p. 30 ('the limiter (1.4) does not destroy accuracy only if the polynomial p(x) is a (k+1)-th accurate approximation')"
+   }
+  ],
+  "location": "p. 9, Sect. 2.1, Lemma 2.4"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:07",
+  "sentence": "If (2.1) is (k + 1)-th order accurate for smooth solutions and ū^n_j ∈ [m, M], then the revised scheme (2.8), (2.11) and (2.10) is also (k + 1)-th order accurate and satisfies the maximum principle ū^{n+1}_j ∈ [m, M], under the CFL condition (2.6).",
+  "scheme": {
+   "definition": "Revised scheme (2.10): ū^{n+1}_j = ū^n_j − λ[h(ũ^-_{j+1/2}, ũ^+_{j+1/2}) − h(ũ^-_{j−1/2}, ũ^+_{j−1/2})] with ũ^+_{j−1/2} = p̃_j(x_{j−1/2}), ũ^-_{j+1/2} = p̃_j(x_{j+1/2}), p̃_j from (2.8) with M_j = max_{x∈S_j} p_j(x), m_j = min_{x∈S_j} p_j(x) over the Gauss-Lobatto points (2.11); Lax-Friedrichs flux (2.2); Euler forward.",
+   "location": "eqs. (2.8), (2.10), (2.11), pp. 9-10"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "p_j has degree k; m and M from (1.3)",
+    "location": "Theorem 2.5, p. 10"
+   },
+   {
+    "hypothesis": "CFL λa ≤ min_α ŵ_α (2.6) (Table 2.1)",
+    "location": "p. 7, p. 11"
+   },
+   {
+    "hypothesis": "ū^n_j ∈ [m, M] for all j",
+    "location": "p. 9 ('For all j, assume ū^n_j ∈ [m, M]')"
+   }
+  ],
+  "location": "pp. 10-11, Sect. 2.1, Theorem 2.5"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:08",
+  "sentence": "Assume ω_{j−1}, ω_j, ω_{j+1} ∈ [m, M], then m − λ[h(m, m, u_j) − h(m, m, u_{j−1})] ≤ ω^{n+1}_j ≤ M − λ[h(M, M, u_j) − h(M, M, u_{j−1})] under the CFL condition aλ ≤ ½.",
+  "scheme": {
+   "definition": "'One dimensional first order Lax-Friedrichs' scheme ω^{n+1}_j = ω_j − λ[h(ω_j, ω_{j+1}, u_j) − h(ω_{j−1}, ω_j, u_{j−1})] (4.13) with h(ω^-, ω^+, u·n) = ½[u·n(ω^+ + ω^-) − a(ω^+ − ω^-)] (4.5).",
+   "location": "eqs. (4.5) p. 24 and (4.13) p. 26"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "u_{j−1}, u_j ∈ [−a, a]",
+    "location": "Lemma 4.1, p. 26"
+   }
+  ],
+  "location": "p. 26, Sect. 4.2, Lemma 4.1"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:09",
+  "sentence": "Under the CFL condition a1λ1 + a2λ2 ≤ ½ min_{α=1,...,N} ŵ_α, we have [1 − ((a1λ1 + a2λ2)/a1)(u_{i+1/2,β} − u_{i−1/2,β})] m ≤ H^x_{i,β} ≤ [1 − ((a1λ1 + a2λ2)/a1)(u_{i+1/2,β} − u_{i−1/2,β})] M, (4.14) [1 − ((a1λ1 + a2λ2)/a2)(v_{β,j+1/2} − v_{β,j−1/2})] m ≤ H^y_{β,j} ≤ [1 − ((a1λ1 + a2λ2)/a2)(v_{β,j+1/2} − v_{β,j−1/2})] M. (4.15)",
+  "scheme": {
+   "definition": "Formal one dimensional schemes H^x_{i,β} = ω̄_{i,β} − ((a1λ1 + a2λ2)/a1)[h(ω^-_{i+1/2,β}, ω^+_{i+1/2,β}, u_{i+1/2,β}) − h(ω^-_{i−1/2,β}, ω^+_{i−1/2,β}, u_{i−1/2,β})] (4.11) and H^y_{β,j} analogously (4.12), from the decomposition (4.10) of the DG cell-average scheme (4.7) with flux (4.5).",
+   "location": "eqs. (4.7), (4.10)-(4.12), pp. 25-26"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "DG polynomials pre-processed by the limiter of Sect. 3.2, so the values ω_ij at the tensor points S_ij (3.10) and the neighbouring edge values are in [m, M]",
+    "location": "p. 25 ('Now let us assume ...'); proof of Lemma 4.2, p. 27"
+   },
+   {
+    "hypothesis": "a1, a2 bound |u|, |v| (not restated in Sect. 4; Lemma 4.1 uses u ∈ [−a, a])",
+    "location": "Lemma 4.1 p. 26; cf. (3.2) p. 15"
+   }
+  ],
+  "location": "p. 27, Sect. 4.2, Lemma 4.2"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:10",
+  "sentence": "Then the scheme (4.7) satisfies the maximum principle ω̄^{n+1}_ij ∈ [m, M] under the CFL condition a1λ1 + a2λ2 ≤ ½ min_{α=1,...,N} ŵ_α.",
+  "scheme": {
+   "definition": "Cell-average DG scheme with Euler forward for the vorticity equation (4.7): ω̄^{n+1}_ij = ω̄_ij − λ1 Σ_β w_β[h(ω^-_{i+1/2,β}, ω^+_{i+1/2,β}, u_{i+1/2,β}) − h(ω^-_{i−1/2,β}, ω^+_{i−1/2,β}, u_{i−1/2,β})] − λ2 Σ_β w_β[h(ω^-_{β,j+1/2}, ω^+_{β,j+1/2}, v_{β,j+1/2}) − h(ω^-_{β,j−1/2}, ω^+_{β,j−1/2}, v_{β,j−1/2})], k-point Gauss quadrature (exact), flux (4.5), velocity u_h = ⟨−∂ψ_h/∂y, ∂ψ_h/∂x⟩ from continuous Q^k stream function, P^k DG for ω, rectangular mesh.",
+   "location": "eqs. (4.4)-(4.7), pp. 23-25"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "ω̄^n_ij ∈ [m, M] and the DG polynomial ω_ij(x,y) is already processed by the limiter in Sect. 3.2 with L = k, so ω_ij(x,y) ∈ [m, M] for all (x,y) ∈ S_ij (3.10)",
+    "location": "Theorem 4.3, p. 28"
+   },
+   {
+    "hypothesis": "Integrals in (4.6) computed exactly; u_h divergence-free with continuous normal component",
+    "location": "pp. 23-24"
+   }
+  ],
+  "location": "p. 28, Sect. 4.2, Theorem 4.3"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:11",
+  "sentence": "In this paper, we have established a general framework to construct arbitrarily high order accurate maximum-principle-satisfying schemes for scalar conservation laws.",
+  "scheme": {
+   "definition": "As in item 01: finite volume or DG scheme (2.1)/(2.10) with Lax-Friedrichs flux (2.2), linear scaling limiter (2.8) with (2.9) or (2.11), Euler forward or SSP time discretization (2.12)/(2.13), limiter at every stage; 2D rectangular version Sect. 3.",
+   "location": "pp. 5-13, Sect. 3"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "CFL (2.6) (times the SSP coefficient for SSP methods); initial cell averages in [m, M]",
+    "location": "Theorem 2.2 p. 7; Sect. 2.2 p. 12"
+   },
+   {
+    "hypothesis": "Accuracy for smooth solutions, p_j (k+1)-th order accurate",
+    "location": "Lemma 2.4 p. 9; Theorem 2.5 p. 10"
+   }
+  ],
+  "location": "p. 52, Sect. 7 Concluding remarks, sentence 1"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:12",
+  "sentence": "We prove that SSP time discretization can maintain the cell averages in [m, M] as long as the values of the approximation polynomials at certain quadrature points are in [m, M], which can be enforced by the simplified linear scaling limiter.",
+  "scheme": {
+   "definition": "Cell-average scheme (2.1) with Lax-Friedrichs flux (2.2), SSP time discretization (2.12)/(2.13); quadrature points = Gauss-Lobatto points S_j (2.4) (2D: S_ij (3.10)); simplified linear scaling limiter (2.8) with (2.11).",
+   "location": "pp. 5-12; (3.10) p. 19"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "CFL λa ≤ min_α ŵ_α (2.6) for each Euler step, Δt ≤ cΔt_0 for the SSP method",
+    "location": "Theorem 2.2 p. 7; Sect. 2.2 p. 12"
+   },
+   {
+    "hypothesis": "Cell averages ū^n_j ∈ [m, M] (needed for the limiter)",
+    "location": "p. 9"
+   }
+  ],
+  "location": "p. 52, Sect. 7 Concluding remarks, sentence 5"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:13",
+  "sentence": "With the addition of the limiter in this paper, which involves small additional computational cost, to the DG scheme or the finite volume scheme (e.g. ENO and WENO), then the numerical solutions will satisfy the maximum principle under suitable CFL condition.",
+  "scheme": {
+   "definition": "DG or finite volume (ENO/WENO; for WENO the degree-4 Hermite polynomial of Sect. 2.4) scheme (2.1) with the limiter (2.8) and (2.11), Lax-Friedrichs (or other monotone) flux, Euler forward or SSP time stepping with the limiter at each stage; 2D rectangular version (3.8)-(3.10).",
+   "location": "Sects. 2.3-2.4 pp. 12-14; Sect. 3; Remark 2.8 p. 11"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "CFL (2.6) (1D), a1λ1 + a2λ2 ≤ min_α ŵ_α (2D), λa ≤ 1/12 for fifth order WENO",
+    "location": "p. 7; p. 18; p. 14"
+   },
+   {
+    "hypothesis": "Initial cell averages in [m, M]",
+    "location": "p. 9"
+   }
+  ],
+  "location": "p. 52, Sect. 7 Concluding remarks, sentence 7"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:14",
+  "sentence": "We also show that the same result holds for the DG or finite volume schemes solving the two dimensional incompressible Euler equations in the vorticity stream-function formulation [15].",
+  "scheme": {
+   "definition": "DG scheme (4.4)-(4.7) of Liu and Shu [15] with flux (4.5) and the limiter of Sect. 3.2; no finite volume scheme for this problem is defined in the paper.",
+   "location": "Sect. 4, pp. 22-29"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "CFL a1λ1 + a2λ2 ≤ ½ min_α ŵ_α; limiter applied; exact quadrature; divergence-free u_h",
+    "location": "Theorem 4.3, p. 28"
+   }
+  ],
+  "location": "p. 52, Sect. 7 Concluding remarks, sentence 8"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:15",
+  "sentence": "The result is also valid for any passive convection equation with divergence-free velocity coefficients.",
+  "scheme": {
+   "definition": "DG scheme (4.7) for ω_t + (uω)_x + (vω)_y = 0 with given velocity (u, v), u_x + v_y = 0, flux (4.5), limiter of Sect. 3.2.",
+   "location": "Sect. 4.2; Remark 4.5, p. 29"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Quadratures exact for the integrands; velocity pre-processed to be piecewise polynomial, continuous in the normal component across cell boundaries and divergence-free",
+    "location": "Remark 4.5, pp. 29-30"
+   },
+   {
+    "hypothesis": "CFL a1λ1 + a2λ2 ≤ ½ min_α ŵ_α; limiter applied",
+    "location": "Theorem 4.3, p. 28"
+   }
+  ],
+  "location": "pp. 52-53, Sect. 7 Concluding remarks, sentence 9"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:16",
+  "sentence": "We clearly observe strict maximum principle preserving in all these tests.",
+  "scheme": {
+   "definition": "Fifth order finite volume WENO scheme (Sect. 2.4, 3.3) and DG scheme with the limiter, SSP Runge-Kutta or multistep time stepping, as used in Sects. 5-6.",
+   "location": "Sects. 5-6, pp. 30-52"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Test problems of Sects. 5-6 (linear, Burgers, traffic flow, 2D incompressible Euler) with the time steps used there",
+    "location": "Sects. 5-6"
+   }
+  ],
+  "location": "p. 53, Sect. 7 Concluding remarks, sentence 11"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:17",
+  "sentence": "The SSP multi-step time discretization gives us genuine high order accuracy.",
+  "scheme": {
+   "definition": "Fifth order finite volume WENO (and DG) scheme with the limiter (2.8), (2.11), advanced by the third order SSP multistep method (2.13), limiter at each step.",
+   "location": "(2.13) p. 12; Sect. 5.1 p. 30"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Smooth solutions; Δt = O(Δx^{5/3}) in the accuracy tests",
+    "location": "Example 5.1, p. 30"
+   }
+  ],
+  "location": "p. 53, Sect. 7 Concluding remarks, sentence 12"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:18",
+  "sentence": "The accuracy for the SSP Runge-Kutta time discretization may however degenerate on a fine mesh, similar to the phenomenon discussed in [1] in the context of boundary conditions.",
+  "scheme": {
+   "definition": "Fifth order finite volume WENO (and DG) scheme with the limiter (2.8), (2.11) applied at each stage of the third order SSP Runge-Kutta method (2.12).",
+   "location": "(2.12) p. 12; Sect. 5.1 p. 30"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Smooth solutions, fine meshes",
+    "location": "Example 5.1, pp. 30-31"
+   }
+  ],
+  "location": "p. 53, Sect. 7 Concluding remarks, sentence 13"
+ },
+ {
+  "id": "zhang_shu_2011_survey:01",
+  "sentence": "In Zhang & Shu (2010b), genuinely high order accurate finite volume and discontinuous Galerkin schemes satisfying a strict maximum principle for scalar conservation laws were developed.",
+  "scheme": {
+   "definition": "Finite volume or DG cell-average scheme (2.4): u^{n+1}_j = u^n_j − λ[f̂(u^-_{j+1/2}, u^+_{j+1/2}) − f̂(u^-_{j−1/2}, u^+_{j−1/2})] with a monotone flux f̂, degree-k polynomials p_j (k ≥ 1) with cell average u^n_j; linear scaling limiter p̃_j = θ(p_j − u^n_j) + u^n_j, θ = min{|(M − u^n_j)/(M_j − u^n_j)|, |(m − u^n_j)/(m_j − u^n_j)|, 1} (2.9) with M_j, m_j over I_j (2.10) or over the Gauss-Lobatto points S_j (2.12); revised scheme (2.11); SSP Runge-Kutta or multistep time stepping with the limiter at each stage/step; 2D rectangular (2.13)-(2.18) and triangular (2.19)-(2.20) versions.",
+   "location": "eqs. (2.4)-(2.12) pp. 5-8; Sect. 2(a.4) p. 9; Sect. 2(b) pp. 10-14"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "CFL λa ≤ ŵ1 (2.7) (1D), λ1a1 + λ2a2 ≤ ŵ1 (2.16) (rectangles), a(Δt/|K|)Σ l^i_K ≤ (2/3)ŵ1 (triangles); SSP coefficient for SSP methods",
+    "location": "Theorems 1, 3, 4, pp. 6, 12, 14; p. 9"
+   },
+   {
+    "hypothesis": "Cell averages in [m, M]; accuracy for smooth solutions",
+    "location": "p. 6; Lemma 1, p. 7"
+   }
+  ],
+  "location": "p. 1, Abstract, sentence 1"
+ },
+ {
+  "id": "zhang_shu_2011_survey:02",
+  "sentence": "The main advantages of such schemes are their provable high order accuracy and their easiness for generalization to multi-dimensions for arbitrarily high order schemes on structured and unstructured meshes.",
+  "scheme": {
+   "definition": "As in item 01.",
+   "location": "Sect. 2, pp. 4-14"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Accuracy for smooth solutions; p_j a (k+1)-th order accurate approximation",
+    "location": "Lemma 1, p. 7"
+   }
+  ],
+  "location": "p. 1, Abstract, sentence 2"
+ },
+ {
+  "id": "zhang_shu_2011_survey:03",
+  "sentence": "The same idea can be used to construct high order schemes preserving the positivity of certain physical quantities, such as density and pressure for compressible Euler equations, water height for shallow water equations, and density for Vlasov-Boltzmann transport equations.",
+  "scheme": {
+   "definition": "Euler: cell-average scheme (3.4) with a positivity preserving flux and the limiter (3.5)-(3.7); shallow water and Vlasov-Boltzmann schemes are not defined here (cited to Xing et al. (2010) and Cheng et al. (2010), Sect. 4(b)-(c), p. 20).",
+   "location": "Sect. 3 pp. 14-18; Sect. 4(b)-(c) p. 20"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "CFL λ‖(|u| + c)‖_∞ ≤ ŵ1 α0; cell averages in G",
+    "location": "Theorem 5, p. 15"
+   }
+  ],
+  "location": "p. 1, Abstract, sentence 3"
+ },
+ {
+  "id": "zhang_shu_2011_survey:04",
+  "sentence": "If u^-_{j−1/2}, u^+_{j+1/2} and p_j(x̂^α_j) (α = 1, ..., N) are all in the range [m, M], then u^{n+1}_j ∈ [m, M] under the CFL condition λa ≤ ŵ1. (2.7)",
+  "scheme": {
+   "definition": "Finite volume or DG cell-average scheme (2.4) with a monotone flux f̂ (Lipschitz, nondecreasing in the first, nonincreasing in the second argument, consistent) that gives a monotone first order scheme (2.2) under αλ ≤ 1, α = max|f'(u)| (2.3); polynomials p_j of degree k with u^n_j = (1/Δx)∫_{I_j} p_j, u^+_{j−1/2} = p_j(x_{j−1/2}), u^-_{j+1/2} = p_j(x_{j+1/2}); x̂^α_j the N Gauss-Lobatto points (2.5), N the smallest integer with 2N − 3 ≥ k; ŵ1 the first Gauss-Lobatto weight.",
+   "location": "eqs. (2.2)-(2.6), pp. 4-6"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "f̂ corresponds to a monotone scheme (2.2) under the CFL condition (2.3); 'a' in (2.7) is the α = max|f'(u)| of (2.3)",
+    "location": "p. 6"
+   }
+  ],
+  "location": "p. 6, Sect. 2(a.2), Theorem 1"
+ },
+ {
+  "id": "zhang_shu_2011_survey:05",
+  "sentence": "Assume u^n_j ∈ [m, M], then (2.9)-(2.10) gives a (k + 1)-th order accurate limiter.",
+  "scheme": {
+   "definition": "Limiter p̃_j(x) = θ(p_j(x) − u^n_j) + u^n_j, θ = min{|(M − u^n_j)/(M_j − u^n_j)|, |(m − u^n_j)/(m_j − u^n_j)|, 1} (2.9), M_j = max_{x∈I_j} p_j(x), m_j = min_{x∈I_j} p_j(x) (2.10).",
+   "location": "eqs. (2.9)-(2.10), p. 7"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "p_j approximates a smooth solution (with values in [m, M]) with error O(Δx^{k+1})",
+    "location": "proof of Lemma 1, pp. 7-8"
+   }
+  ],
+  "location": "p. 7, Sect. 2(a.3), Lemma 1"
+ },
+ {
+  "id": "zhang_shu_2011_survey:06",
+  "sentence": "Assuming periodic or zero boundary conditions, then the numerical solution of (2.11) satisfies Σ_j |u^{n+1}_j − m| = Σ_j |u^n_j − m|, Σ_j |u^{n+1}_j − M| = Σ_j |u^n_j − M|.",
+  "scheme": {
+   "definition": "Revised scheme (2.11): u^{n+1}_j = u^n_j − λ[f̂(ũ^-_{j+1/2}, ũ^+_{j+1/2}) − f̂(ũ^-_{j−1/2}, ũ^+_{j−1/2})] with ũ from the limiter (2.9) and (2.10) (or (2.12)), monotone flux f̂.",
+   "location": "eqs. (2.9)-(2.12), pp. 7-8"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "The numerical solution is maximum-principle-satisfying: u^n_j, u^{n+1}_j ∈ [m, M] (needs the CFL condition (2.7) of Theorem 1)",
+    "location": "proof of Theorem 2, p. 9; Theorem 1, p. 6"
+   },
+   {
+    "hypothesis": "Periodic or zero boundary conditions, so that Σ_j u^{n+1}_j = Σ_j u^n_j",
+    "location": "Theorem 2 and proof, p. 9"
+   }
+  ],
+  "location": "p. 9, Sect. 2(a.3), Theorem 2"
+ },
+ {
+  "id": "zhang_shu_2011_survey:07",
+  "sentence": "If u^±_{β,j±1/2}, u^±_{i±1/2,β} ∈ [m, M] and p_ij(x, y) ∈ [m, M] (for any (x, y) ∈ S_ij), then u^{n+1}_j ∈ [m, M] under the CFL condition λ1a1 + λ2a2 ≤ ŵ1. (2.16)",
+  "scheme": {
+   "definition": "2D finite volume or DG cell-average scheme on a uniform rectangular mesh (2.13): u^{n+1}_ij = u^n_ij − λ1 Σ_{β=1}^L w_β[f̂(u^-_{i+1/2,β}, u^+_{i+1/2,β}) − f̂(u^-_{i−1/2,β}, u^+_{i−1/2,β})] − λ2 Σ_β w_β[ĝ(u^-_{β,j+1/2}, u^+_{β,j+1/2}) − ĝ(u^-_{β,j−1/2}, u^+_{β,j−1/2})], monotone fluxes f̂, ĝ, L-point Gauss quadrature exact for degree k, polynomials p_ij of degree k; S_ij = (S^x_i ⊗ Ŝ^y_j) ∪ (Ŝ^x_i ⊗ S^y_j) (2.14) (Gauss x Gauss-Lobatto); a1 = max|f'(u)|, a2 = max|g'(u)|.",
+   "location": "eqs. (2.13)-(2.15), pp. 10-11"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Gauss-Lobatto rule with N smallest such that 2N − 3 ≥ k; decomposition (2.15) of the cell average",
+    "location": "p. 10-11"
+   }
+  ],
+  "location": "pp. 11-12, Sect. 2(b.1), Theorem 3"
+ },
+ {
+  "id": "zhang_shu_2011_survey:08",
+  "sentence": "For the scheme (2.19) with the polynomial p_K(x, y) (either reconstruction or DG polynomial) of degree k to satisfy the maximum principle m ≤ u^{n+1}_K ≤ M, a sufficient condition is that each p_K(x, y) satisfies p_K(x, y) ∈ [m, M], ∀(x, y) ∈ S^k_K where S^k_K is defined in (2.20), under the CFL condition a(Δt/|K|) Σ_{i=1}^3 l^i_K ≤ (2/3)ŵ1.",
+  "scheme": {
+   "definition": "Triangular-mesh cell-average scheme (2.19): u^{n+1}_K = u^n_K − (Δt/|K|) Σ_{i=1}^3 Σ_{β=1}^{k+1} F̂(u^{int(K)}_{i,β}, u^{ext(K)}_{i,β}, ν_i) w_β l^i_K with a monotone, conservative, consistent flux F̂ and (k+1)-point Gauss quadrature on edges; S^k_K (2.20) the image of Gauss x Gauss-Lobatto points mapped to the triangle in barycentric coordinates; a = max|⟨f'(u), g'(u)⟩|; ŵ1 the first weight of the N-point Gauss-Lobatto rule.",
+   "location": "eqs. (2.19)-(2.20), pp. 13-14"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Positive-weight quadrature on K containing all edge Gauss points (constructed in Zhang et al. (2011))",
+    "location": "p. 13"
+   }
+  ],
+  "location": "p. 14, Sect. 2(b.2), Theorem 4"
+ },
+ {
+  "id": "zhang_shu_2011_survey:09",
+  "sentence": "For a finite volume scheme or the scheme satisfied by the cell averages of a DG method (3.4), if q_j(x̂^α_j) ∈ G for all j and α, then w^{n+1}_j ∈ G under the CFL condition λ‖(|u| + c)‖_∞ ≤ ŵ1 α0.",
+  "scheme": {
+   "definition": "Scheme (3.4): w^{n+1}_j = w^n_j − λ[f̂(w^-_{j+1/2}, w^+_{j+1/2}) − f̂(w^-_{j−1/2}, w^+_{j−1/2})] for the 1D Euler equations (3.1), f̂ positivity preserving under λ‖(|u| + c)‖_∞ ≤ α0 (3.3); degree-k polynomial vector q_j with cell average w^n_j; G = {ρ > 0, p > 0}; x̂^α_j Gauss-Lobatto points.",
+   "location": "eqs. (3.1)-(3.4), pp. 14-15"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "f̂ positivity preserving under (3.3) (Lax-Friedrichs with α0 = 1)",
+    "location": "p. 15"
+   }
+  ],
+  "location": "p. 15, Sect. 3(a.1), Theorem 5"
+ },
+ {
+  "id": "zhang_shu_2011_survey:10",
+  "sentence": "For a finite volume scheme or the scheme satisfied by the cell averages of a DG method (3.9) on a rectangle, if q_ij(x, y) ∈ G for all i, j and (x, y) ∈ S_ij defined in (2.14), then w^{n+1}_ij ∈ G under the CFL condition λ1a1 + λ2a2 ≤ ŵ1.",
+  "scheme": {
+   "definition": "2D Euler cell-average scheme on a rectangular mesh (3.9): w^{n+1}_ij = w^n_ij − λ1 Σ_β w_β[f̂(w^-_{i+1/2,β}, w^+_{i+1/2,β}) − f̂(w^-_{i−1/2,β}, w^+_{i−1/2,β})] − λ2 Σ_β w_β[ĝ(w^-_{β,j+1/2}, w^+_{β,j+1/2}) − ĝ(w^-_{β,j−1/2}, w^+_{β,j−1/2})] 'with the same notions as in §2'; a1 = ‖(|u| + c)‖_∞, a2 = ‖(|v| + c)‖_∞; S_ij from (2.14).",
+   "location": "eq. (3.9) and p. 17"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "f̂, ĝ positivity preserving fluxes (1D: under λ‖(|u| + c)‖_∞ ≤ α0, (3.3))",
+    "location": "pp. 14-15"
+   }
+  ],
+  "location": "p. 17, Sect. 3(a.3), Theorem 6"
+ },
+ {
+  "id": "zhang_shu_2011_survey:11",
+  "sentence": "For a finite volume scheme or the scheme satisfied by the cell averages of a DG method (3.10) on a triangle, if q_K(x, y) ∈ G for all K and (x, y) ∈ S^k_K defined in (2.20), then w^{n+1}_K ∈ G under the CFL condition a(Δt/|K|) Σ_{i=1}^3 l^i_K ≤ (2/3)ŵ1.",
+  "scheme": {
+   "definition": "Triangular-mesh Euler cell-average scheme (3.10): w^{n+1}_K = w^n_K − (Δt/|K|) Σ_{i=1}^3 Σ_{β=1}^{k+1} F̂(w^{int(K)}_{i,β}, w^{ext(K)}_{i,β}, ν_i) w_β l^i_K; a = ‖(|⟨u, v⟩| + c)‖_∞; S^k_K from (2.20).",
+   "location": "eq. (3.10) and p. 17"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "F̂ positivity preserving flux",
+    "location": "pp. 14-15"
+   }
+  ],
+  "location": "p. 17, Sect. 3(a.3), Theorem 7"
+ },
+ {
+  "id": "zhang_shu_2011_survey:12",
+  "sentence": "For a finite volume scheme or the scheme satisfied by the cell averages of a DG method (4.4) solving (4.1) on a triangle, if ω^n_K(x, y) ∈ [m, M], ∀(x, y) ∈ S^k_K defined in (2.20), then ω^{n+1}_K ∈ [m, M] under the CFL condition a(Δt/|K|) Σ_{i=1}^3 l^i_K ≤ (2/3)ŵ1.",
+  "scheme": {
+   "definition": "Cell-average DG scheme (4.4) of Liu & Shu (2000) for ω_t + (uω)_x + (vω)_y = 0 on triangles: ω̄^{n+1}_K = ω̄^n_K − (Δt/|K|) Σ_{i=1}^3 Σ_{β=1}^{k+1} h(ω^{int(K)}_{i,β}, ω^{ext(K)}_{i,β}, u_β·ν_i) w_β l^i_K; velocity ⟨u, v⟩ = ⟨−ψ_y, ψ_x⟩ from a continuous finite element stream function (normal component continuous); S^k_K from (2.20).",
+   "location": "eqs. (4.1)-(4.4), pp. 18-19"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Quadrature rules exact for the velocity field; velocity divergence-free with continuous normal component",
+    "location": "pp. 18-19; Remark 2, p. 19"
+   }
+  ],
+  "location": "p. 19, Sect. 4(a.1), Theorem 8"
+ },
+ {
+  "id": "zhang_shu_2011_survey:13",
+  "sentence": "For the scheme (2.4), if p_j(x*_j), u^±_{j±1/2}, u^±_{j∓1/2} ∈ [m, M] then u^{n+1}_j ∈ [m, M] under the CFL condition λa ≤ ŵ1.",
+  "scheme": {
+   "definition": "Scheme (2.4) with monotone flux, polynomial p_j of degree k; x*_j a point in I_j with p_j(x*_j) = (1/(1 − 2ŵ1)) Σ_{α=2}^{N−1} ŵ_α p_j(x̂^α_j), equivalently p_j(x*_j) = (u^n_j − ŵ1 u^+_{j−1/2} − ŵ_N u^-_{j+1/2})/(1 − 2ŵ1).",
+   "location": "p. 22, eq. (5.1)"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Monotone flux giving a monotone scheme under (2.3); x*_j exists by the mean value theorem (needs N ≥ 3, i.e. interior Gauss-Lobatto points)",
+    "location": "p. 6; p. 22"
+   }
+  ],
+  "location": "p. 22, Sect. 5(a), Theorem 9"
+ },
+ {
+  "id": "zhang_shu_2011_survey:14",
+  "sentence": "If p_ij(x*_i, y*_j), u^±_{β,j±1/2}, u^±_{i±1/2,β}, u^±_{β,j∓1/2}, u^±_{i∓1/2,β} ∈ [m, M], then u^{n+1}_ij ∈ [m, M] under the CFL condition λ1a1 + λ2a2 ≤ ŵ1.",
+  "scheme": {
+   "definition": "Scheme (2.13) on rectangles; (x*_i, y*_j) a point in the (i, j) cell with p_ij(x*_i, y*_j) = [u^n_ij − Σ_{β=1}^L w_β ŵ1 (μ1(u^-_{i+1/2,β} + u^+_{i−1/2,β}) + μ2(u^-_{β,j+1/2} + u^+_{β,j−1/2}))]/(1 − 2ŵ1) (5.3), μ1 = λ1a1/(λ1a1 + λ2a2), μ2 = λ2a2/(λ1a1 + λ2a2).",
+   "location": "eqs. (2.13), (2.15), (5.3), pp. 10-11, 23"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Theorem 10, sentence 1: such a point (x*_i, y*_j) exists",
+    "location": "p. 23"
+   },
+   {
+    "hypothesis": "Monotone fluxes; a1 = max|f'(u)|, a2 = max|g'(u)|",
+    "location": "pp. 10-11"
+   }
+  ],
+  "location": "p. 23, Sect. 5(a), Theorem 10"
+ },
+ {
+  "id": "zhang_shu_2011_survey:15",
+  "sentence": "If p_K(x*_K, y*_K), u^{int(K)}_{i,β}, u^{ext(K)}_{i,β} ∈ [m, M], then u^{n+1}_K ∈ [m, M] under the CFL condition a(Δt/|K|) Σ_{i=1}^3 l^i_K ≤ (2/3)ŵ1.",
+  "scheme": {
+   "definition": "Triangular scheme (2.19); (x*_K, y*_K) a point in K with p_K(x*_K, y*_K) = [u^n_K − Σ_{i=1}^3 Σ_{β=1}^{k+1} (2/3) w_β ŵ1 u^{int(K)}_{i,β}]/(1 − 2ŵ1).",
+   "location": "eq. (2.19) p. 13; Theorem 11, p. 23"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Theorem 11, sentence 1: such a point exists",
+    "location": "p. 23"
+   },
+   {
+    "hypothesis": "Positive quadrature (2.20) on K with edge Gauss points as nodes, each with weight (2/3) w_β ŵ1 (Zhang et al. (2011))",
+    "location": "pp. 13-14"
+   }
+  ],
+  "location": "p. 23, Sect. 5(a), Theorem 11"
+ },
+ {
+  "id": "tadmor_1987_viscosity:01",
+  "sentence": "These entropy conservative schemes enjoy second-order accuracy: moreover, they can be interpreted as piecewise linear finite element methods, and hence can be formulated on various mesh configurations.",
+  "scheme": {
+   "definition": "Entropy conservative scheme (4.9): d/dt[u(v_ν(t))] = −(1/Δx)[g*_{ν+1/2} − g*_{ν−1/2}], g*_{ν+1/2} = ∫_0^1 g(v_{ν+1/2}(ξ)) dξ, with v_{ν+1/2}(ξ) = v_ν + ξΔv_{ν+1/2}, Δv_{ν+1/2} = v_{ν+1} − v_ν (4.6), (4.6b); v = U_u(u) entropy variables, g(v) = f(u(v)). The scan of (4.9) is partly illegible, but (4.6)/(4.6b) are readable and the same flux is restated in tadmor_2003_acta eq. (5.2), p. 471 (on [−1/2, 1/2] about the midpoint).",
+   "location": "(4.6), (4.6b) p. 96; (4.9) p. 96 (partly illegible in scan)"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "System of conservation laws with convex entropy function U; entropy variables v = U_u(u)",
+    "location": "Section 2, pp. 92-93"
+   },
+   {
+    "hypothesis": "Second-order accuracy in the sense of local truncation error for smooth functions, uniform mesh Δx",
+    "location": "p. 97"
+   },
+   {
+    "hypothesis": "Finite element interpretation via the weak form (4.11) with C0 hat functions and second-order mass lumping, neglecting quadratic error terms",
+    "location": "pp. 97-98"
+   }
+  ],
+  "location": "p. 91, Abstract"
+ },
+ {
+  "id": "tadmor_1987_viscosity:02",
+  "sentence": "We then show that conservative schemes are entropy stable, if and—for three-point schemes—only if they contain more viscosity than that present in the above-mentioned entropy conservative ones.",
+  "scheme": {
+   "definition": "Conservative (essentially three-point) schemes in viscosity form (5.4): d/dt[u(v_ν(t))] = −(1/(2Δx))[g(v_{ν+1}) − g(v_{ν−1})] + (1/(2Δx))[Q_{ν+1/2}Δv_{ν+1/2} − Q_{ν−1/2}Δv_{ν−1/2}]. The scan of (5.4) is partly illegible; the readable fragments and prose ('numerical viscosity coefficient matrix Q_{ν+1/2}', p. 99) match the restatement in tadmor_2003_acta eq. (5.1), p. 471. Reference: entropy conservative scheme (4.9) with viscosity Q*_{ν+1/2} = ∫_0^1 (2ξ − 1) B(v_{ν+1/2}(ξ)) dξ (5.3b), B = g_v. 'Contains more viscosity': Δv^T_{ν+1/2} Q^{(2)}_{ν+1/2} Δv_{ν+1/2} ≤ Δv^T_{ν+1/2} Q^{(1)}_{ν+1/2} Δv_{ν+1/2} (5.7a); (5.7a) is garbled in the scan and was read via tadmor_2003_acta (5.6).",
+   "location": "(5.3b) p. 98; (5.4) p. 99; (5.7a) p. 99"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Hyperbolic system with convex entropy pair (U, F), entropy variables v = U_u(u)",
+    "location": "Section 2, pp. 92-93"
+   },
+   {
+    "hypothesis": "Semi-discrete conservative scheme with Lipschitz continuous consistent numerical flux (3.3)",
+    "location": "p. 94"
+   },
+   {
+    "hypothesis": "Scheme admits the viscosity form (5.4), i.e. is essentially three-point (Lemma 5.1)",
+    "location": "p. 99"
+   },
+   {
+    "hypothesis": "Entropy stability = cell entropy inequality (3.6a) with consistent numerical entropy flux; 'only if' for three-point schemes",
+    "location": "p. 94; Theorem 5.2(ii), p. 101"
+   }
+  ],
+  "location": "p. 91, Abstract"
+ },
+ {
+  "id": "tadmor_1987_viscosity:03",
+  "sentence": "The consistent conservative scheme (4.3) can be written in the viscous form (5.4) if and only if it is an essentially three-point scheme.",
+  "scheme": {
+   "definition": "Conservative scheme in entropy variables (4.3a): d/dt[u(v_ν(t))] = −(1/Δx)[g_{ν+1/2} − g_{ν−1/2}], numerical flux g_{ν+1/2} = g(v_{ν−p+1}, ..., v_{ν+p}) (4.3b), consistent g(w, ..., w) = g(w) (4.3c). Essentially three-point: g(v_{ν−p+1}, ..., v_ν = w, v_{ν+1} = w, ..., v_{ν+p}) = g(w) (5.6). Viscous form (5.4) as in tadmor_1987_viscosity:02. Formulas (4.3) and (5.6) are partly garbled in the scan; read from the readable fragments and tadmor_2003_acta p. 471.",
+   "location": "(4.3) p. 95; (5.4)-(5.6) p. 99; Appendix (a.1)-(a.7) p. 102"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Consistent conservative scheme with Lipschitz continuous numerical flux",
+    "location": "(3.3), p. 94"
+   }
+  ],
+  "location": "p. 99, Lemma 5.1 (proof in Appendix, p. 102)"
+ },
+ {
+  "id": "tadmor_1987_viscosity:04",
+  "sentence": "(i) A conservative scheme which contains more numerical viscosity than that present in the entropy conservative one is entropy stable.",
+  "scheme": {
+   "definition": "Conservative scheme in viscosity form (5.4), compared with the entropy conservative scheme (5.3) (viscosity Q*_{ν+1/2} = ∫_0^1 (2ξ − 1)B(v_{ν+1/2}(ξ)) dξ); D_{ν+1/2} = Q_{ν+1/2} − Q*_{ν+1/2} (5.8); scheme rewritten as (5.9). (5.4), (5.8), (5.9) are partly garbled in the scan; same forms as tadmor_2003_acta (5.1), (5.4)-(5.5).",
+   "location": "(5.3) p. 98; (5.4) p. 99; (5.8)-(5.9) p. 100"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "More viscosity in the sense (5.7a) (quadratic form in Δv); (5.7b)/(5.7c) are sufficient",
+    "location": "p. 99"
+   },
+   {
+    "hypothesis": "Essentially three-point (viscosity form (5.4)); semi-discrete; convex entropy",
+    "location": "pp. 92-99"
+   }
+  ],
+  "location": "p. 100, Theorem 5.2 (Entropy stability), part (i)"
+ },
+ {
+  "id": "tadmor_1987_viscosity:05",
+  "sentence": "In the case of three-point schemes the converse also holds, namely, (ii) A three-point conservative scheme which is entropy stable contains more numerical viscosity than that present in the entropy conservative one.",
+  "scheme": {
+   "definition": "Three-point (p = 1) conservative scheme in viscosity form (5.4), compared with the entropy conservative scheme (5.3), as in tadmor_1987_viscosity:04.",
+   "location": "pp. 99-101"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Three-point scheme; entropy stable means it satisfies a consistent cell entropy inequality with a two-point numerical entropy flux",
+    "location": "proof, p. 101"
+   },
+   {
+    "hypothesis": "Convex entropy; semi-discrete",
+    "location": "Sections 2-3"
+   }
+  ],
+  "location": "p. 101, Theorem 5.2 (Entropy stability), part (ii)"
+ },
+ {
+  "id": "tadmor_1987_viscosity:06",
+  "sentence": "Conservative schemes containing more viscosity than an entropy stable scheme are also entropy stable.",
+  "scheme": {
+   "definition": "Conservative (essentially three-point) schemes in viscosity form (5.4) with viscosity coefficients Q^{(1)}, Q^{(2)} compared via (5.7a); partly garbled in scan, same form as tadmor_2003_acta (5.1).",
+   "location": "(5.4), (5.7) p. 99"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Viscosity form (5.4) w.r.t. the same entropy variables; 'more viscosity' in the sense (5.7)",
+    "location": "p. 99"
+   },
+   {
+    "hypothesis": "Systems of conservation laws with convex entropy; semi-discrete",
+    "location": "p. 101"
+   }
+  ],
+  "location": "p. 101, Theorem 5.3 (Entropy stability by comparison)"
+ },
+ {
+  "id": "heoc_1986_eno3:01",
+  "sentence": "We present an hierarchy of uniformly high order accurate schemes which generalizes Godunov's scheme and its second order accurate MUSCL extension to arbitrary order of accuracy.",
+  "scheme": {
+   "definition": "ENO schemes (1.10) Ē_h(τ)w̄ = A_h·E(τ)·R(·; w̄), carried out as (1.14): (i) reconstruction v_h(x, t_n + 0) = R(x; v^n), a piecewise polynomial of degree r - 1 with R(x; w̄) = w(x) + e(x)h^r + O(h^{r+1}) where w is smooth (1.9a), conservation of cell averages (1.9b), and TV(R) ≤ TV(w) + O(h^r) (1.9c); (ii) exact (or approximate) solution in the small v_h(·, t) = E(t - t_n)v_h(·, t_n + 0); (iii) cell averaging v_j^{n+1} = cell average of v_h(·, t_{n+1} - 0). Equivalent conservation form v_j^{n+1} = v_j^n - λ(f̄_{j+1/2} - f̄_{j-1/2}) with f̄_{j+1/2} = (1/τ)∫_0^τ f(v_h(x_{j+1/2}, t_n + η)) dη (1.16). R is built by ENO interpolation via the primitive function (RP, (3.8)) or by deconvolution (RD, (3.18)); r = 1 gives Godunov's scheme (1.11), r = 2 the MUSCL-type schemes (1.12).",
+   "location": "eqs. (1.9)-(1.16), pp. 4-7 (printed); Section 3, printed pp. 16-23"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Accuracy is in the sense of local truncation error of cell averages, O(h^{r+1}) away from discontinuities and points where e(x) fails to be Lipschitz continuous (1.8b), (1.17c).",
+    "location": "printed pp. 7-8"
+   },
+   {
+    "hypothesis": "u smooth and the numerical approximation assumed to converge; then 'we expect the cumulative error to be O(h^r)' (1.18a).",
+    "location": "printed p. 8"
+   },
+   {
+    "hypothesis": "Where e(x) is not Lipschitz (local extrema for MUSCL-type schemes, roots of higher derivatives for higher order) the pointwise error is only O(h^{r-1}); '\"r-th order accurate\"' in quotes means r-th order in L1 but (r - 1)-th in the maximum norm; RP with m = r and RD with m = r - 1 are of this kind, RD with m = r is r-th order pointwise.",
+    "location": "Remark (1.2), printed pp. 8-9; Remark (3.1), printed p. 23"
+   },
+   {
+    "hypothesis": "h small enough that at least r + 1 points of smoothness separate discontinuities.",
+    "location": "printed pp. 10, 14"
+   }
+  ],
+  "location": "pdf p. 2, Abstract"
+ },
+ {
+  "id": "heoc_1986_eno3:02",
+  "sentence": "The reconstruction algorithm is derived from a new interpolation technique that when applied to piecewise smooth data gives high-order accuracy whenever the function is smooth but avoids a Gibbs phenomenon at discontinuities.",
+  "scheme": {
+   "definition": "ENO interpolation H_m(x; w): H_m(x_j; w) = w(x_j) (3.1a), H_m = q_{m,j+1/2} on [x_j, x_{j+1}] (3.1b), q_{m,j+1/2} the m-th degree polynomial interpolating w at x_i, i_m(j) ≤ i ≤ i_m(j) + m, with 1 - m ≤ i_m(j) - j ≤ 0 (3.2); the stencil grows from i_1(j) = j (3.4a) by adding the left or right neighbour, whichever gives the (k+1)-th divided difference smaller in absolute value (3.4b). Used for reconstruction via the primitive function (3.6)-(3.8) or via deconvolution (3.11)-(3.18).",
+   "location": "eqs. (3.1)-(3.4), printed pp. 16-18"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "(3.5a) derivatives of H_m approximate those of w to O(h^{m+1-k}) wherever w is smooth; (3.5b) TV(H_m(·; w)) ≤ TV(w) + O(h^{m+1}). Shown in [16], not in this paper.",
+    "location": "printed p. 18"
+   },
+   {
+    "hypothesis": "Avoiding a Gibbs phenomenon means no O(1) spurious oscillations proportional to the jump; O(h^r) oscillations may still occur in smooth parts.",
+    "location": "printed p. 4"
+   },
+   {
+    "hypothesis": "For h sufficiently small, at least r + 1 points of smoothness separate discontinuities; when discontinuities are about to collide there are not enough points and large spurious oscillations may occur (system case).",
+    "location": "printed pp. 10, 14"
+   }
+  ],
+  "location": "pdf p. 2, Abstract"
+ },
+ {
+  "id": "heoc_1986_eno3:03",
+  "sentence": "Unlike standard finite difference methods this procedure uses an adaptive stencil of grid points and consequently the resulting schemes are highly nonlinear.",
+  "scheme": {
+   "definition": "ENO schemes (1.10)/(1.14) with reconstruction from the adaptive-stencil ENO interpolation (3.1)-(3.4) (stencil chosen by comparing absolute values of divided differences of the data, (3.4b)); the RD variant also uses the min mod function (3.16).",
+   "location": "eqs. (1.10), (1.14), printed pp. 4-6; (3.1)-(3.4), (3.16), printed pp. 16-21"
+  },
+  "hypotheses": [],
+  "location": "pdf p. 2, Abstract"
+ },
+ {
+  "id": "osher_tadmor_1985_convergence:01",
+  "sentence": "The existence of a cell entropy inequality is discussed and such an equality for all entropies is shown to imply that the scheme is an E scheme on monotone (actually more general) data, hence at most only first order accurate in general.",
+  "scheme": {
+   "definition": "Two-level explicit scheme (1.1) v_v(t+k) = H(v_{v-p},...,v_{v+p}; f, λ), λ = k/Δx, for u_t + f(u)_x = 0 (1.2), assumed (Assumption 1.1) to have (i) Lax-Wendroff conservative form (1.3) with a Lipschitz continuous numerical flux h_{v+1/2} = h(v_{v-p+1},...,v_{v+p}; f, λ) consistent with f, h(w,...,w; f, λ) = f(w), and (ii) incremental form (1.4) H = v_v + C^+_{v+1/2} Δv_{v+1/2} - C^-_{v-1/2} Δv_{v-1/2}. For the necessity result (Theorem 7.3) the scheme is replaced by its semi-discrete limit dv_v/dt + (h_{v+1/2} - h_{v-1/2})/Δx = 0 (7.11a), with h allowed to depend on Δx (7.11b). E-flux: condition (i) on p. 45, s^+_{v+1/2}·[h_{v+1/2} - f(v)] ≤ 0 for v between the grid values (partly illegible in scan); p. 45 says the corresponding schemes are 'exactly those having more numerical viscosity than that of Godunov's scheme'.",
+   "location": "eqs. (1.1)-(1.4), pp. 5-6; (7.11), pp. 48-49; E-flux condition, p. 45"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "The cell entropy inequality (7.12a) holds for all consistent numerical entropy pairs (U,F) (7.12b).",
+    "location": "Theorem 7.3, p. 50"
+   },
+   {
+    "hypothesis": "Semi-discrete approximation (7.11), obtained from (1.1) by the limit Δt → 0.",
+    "location": "pp. 48-49"
+   },
+   {
+    "hypothesis": "The conclusion is for separating intervals (7.13) of separated data; a monotone profile is the canonical example.",
+    "location": "p. 49"
+   },
+   {
+    "hypothesis": "First-order limitation: the E-condition keeps the modified numerical viscosity away from that of Lax-Wendroff, so (3.4) fails; 'The proof follows along the lines of [18]'.",
+    "location": "p. 51"
+   }
+  ],
+  "location": "p. i, Abstract"
+ },
+ {
+  "id": "osher_tadmor_1985_convergence:02",
+  "sentence": "Convergence for TVD-SOR schemes approximating convex or concave conservation laws is shown by enforcing a single discrete entropy inequality.",
+  "scheme": {
+   "definition": "SOR-TVD schemes of Section 8: the piecewise constant viscosity modification of Theorem 4.7 applied to a 3-point upwind E-type scheme, with Q^SOR_{v+1/2} = Q_{v+1/2}(f) + Δg_{v+1/2}/Δv_{v+1/2} (8.1b), flux correction (8.1c), the choice of λ^2(a^2)_{v+1/2} in (8.9) / (8.13) involving Max|f''| over I_{v+1/2}, numerical flux modification h_{v+1/2} = ½[g_v + g_{v+1} - s_{v+1/2}|g_{v+1} - g_v|] (8.10b) and scheme (8.10c) (most displays illegible in scan). Single entropy pair U(v) = v^2/2, F(v) = ∫^v w f'(w) dw (p. 52).",
+   "location": "Section 8, pp. 52-61"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "f strictly convex ('the genuinely nonlinear case where f is, say, strictly convex').",
+    "location": "p. 52; Theorem 8.5, p. 61"
+   },
+   {
+    "hypothesis": "Q_{v+1/2}(f) is an upwind E-type viscosity.",
+    "location": "Theorems 8.4-8.5, pp. 59, 61"
+   },
+   {
+    "hypothesis": "CFL condition λ·Max|f'(v)| ≤ 1/3 (8.11).",
+    "location": "Theorem 8.4, p. 59; Theorem 8.5, p. 61"
+   },
+   {
+    "hypothesis": "The step from TVD plus the single quadratic entropy inequality to convergence uses [14,5] (Lax; DiPerna).",
+    "location": "p. 52"
+   }
+  ],
+  "location": "p. i, Abstract"
+ },
+ {
+  "id": "osher_tadmor_1985_convergence:05",
+  "sentence": "The difference scheme (4.3), (4.14) is SOR-TVD under the CFL-like condition (4.15)",
+  "scheme": {
+   "definition": "Scheme (4.3) (flux correction g_v = s_v·Min(...) and modified flux, see Theorem 4.3) with the piecewise constant viscosity modification (4.14), Q^SOR_{v+1/2} = Q_{v+1/2}(f) + Δg_{v+1/2}/Δv_{v+1/2} (as restated in (8.1b), p. 52; (4.14) itself partly illegible in scan).",
+   "location": "eqs. (4.3), (4.14), pp. 17, 21; (8.1b), p. 52"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "CFL-like condition (4.15): illegible in scan (a bound on the 3-point viscosity; Remark 4.8 says it can be improved to (4.12)).",
+    "location": "p. 21; Remark 4.8, p. 22"
+   },
+   {
+    "hypothesis": "The underlying 3-point scheme satisfies (4.1).",
+    "location": "p. 16"
+   }
+  ],
+  "location": "p. 21, Theorem 4.7 (Piecewise constant viscosity modification)"
+ },
+ {
+  "id": "osher_tadmor_1985_convergence:09",
+  "sentence": "Then the numerical flux, h, is an E-flux in any separating interval.",
+  "scheme": {
+   "definition": "Semi-discrete approximation dv_v/dt + (h_{v+1/2} - h_{v-1/2})/Δx = 0 (7.11a) with numerical flux h_{v+1/2} = h(v_{v-p+1},...,v_{v+p}; f, λ → 0, Δx) (7.11b). E-flux: condition (i), p. 45.",
+   "location": "eqs. (7.11), pp. 48-49; p. 45"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "The cell entropy inequality (7.12a) holds for all consistent numerical entropy pairs (U, F) (7.12b).",
+    "location": "Theorem 7.3, p. 50"
+   },
+   {
+    "hypothesis": "Separating interval: all grid values in the stencil lie on one side or the other of I_{j+1/2} (7.13); monotone data are separated.",
+    "location": "p. 49"
+   }
+  ],
+  "location": "p. 50, Theorem 7.3 (E-flux is necessary for cell entropy inequality)"
+ },
+ {
+  "id": "harten_1982_highres:01",
+  "sentence": "This paper presents a class of new explicit second order accurate finite difference schemes for the computation of weak solutions of hyperbolic conservation laws.",
+  "scheme": {
+   "definition": "Scalar: a 3-point first order TVNI scheme with numerical flux f_{j+1/2} = ½[f(v_j) + f(v_{j+1}) - (1/λ) Q(ν_{j+1/2}) Δ_{j+1/2}v] (3.1a), ν = λ ā_{j+1/2}, ā_{j+1/2} = [f(v_{j+1}) - f(v_j)]/Δ_{j+1/2}v (3.1b), applied to the modified flux values f(v_i) + (1/λ) g_i (3.8a), giving the 5-point flux ½[f(v_j) + f(v_{j+1}) + (1/λ)(g_j + g_{j+1} - Q(ν_{j+1/2} + γ_{j+1/2}) Δ_{j+1/2}v)] (3.8d), γ_{j+1/2} = (g_{j+1} - g_j)/Δ_{j+1/2}v (3.8c), with g_i = s_{i+1/2} max[0, min(|g̃_{i+1/2}|, g̃_{i-1/2} s_{i+1/2})] (3.11a), g̃_{i+1/2} = ½[Q(ν_{i+1/2}) - (ν_{i+1/2})^2] Δ_{i+1/2}v (3.11b), s_{i+1/2} = sign(g̃_{i+1/2}) (3.11c). Systems: the field-by-field extension (4.8) using Roe-type averaged eigenvectors. Formulas partly garbled in the scan.",
+   "location": "eqs. (3.1), (3.8), (3.11), pp. 12-16; (4.8), p. 24"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Second order in the sense of the flux condition (3.6), f̃_{j+1/2} - f^{LW}_{j+1/2} = O(Δ^2) for smooth solutions; (3.6) 'is only a necessary condition for second order accuracy', sufficient if the O(Δ^2) coefficient is differentiable except at finitely many points.",
+    "location": "p. 14; Remark (2), p. 20"
+   },
+   {
+    "hypothesis": "The scheme 'may degenerate locally to O(Δ^2) truncation error' where s_{j+1/2} is discontinuous, i.e. where Q(ν) - ν^2 = 0 or u_x = 0; 'truncation error ... O(Δ^3), except possibly where u_x = 0'.",
+    "location": "Remark (2), p. 20; p. 32"
+   },
+   {
+    "hypothesis": "Q Lipschitz continuous.",
+    "location": "Lemmas 3.2, 4.1, pp. 15, 25"
+   }
+  ],
+  "location": "p. iv, Abstract"
+ },
+ {
+  "id": "harten_1982_highres:02",
+  "sentence": "(i) A monotone scheme is TVNI.",
+  "scheme": {
+   "definition": "Explicit (2k+1)-point scheme in conservation form v_j^{n+1} = H(v_{j-k},...,v_{j+k}) = v_j - λ[f(v_{j-k+1},...,v_{j+k}) - f(v_{j-k},...,v_{j+k-1})] (2.3a) with consistent numerical flux (1.4c); monotone: H is a monotone nondecreasing function of each of its 2k+1 arguments; TVNI: TV(L·v) ≤ TV(v) for all v of bounded total variation (2.4).",
+   "location": "eqs. (2.3)-(2.4) and definitions, pp. 5-6"
+  },
+  "hypotheses": [],
+  "location": "p. 6, Theorem 2.1 (i)"
+ },
+ {
+  "id": "harten_1982_highres:03",
+  "sentence": "(ii) A TVNI scheme is monotonicity preserving.",
+  "scheme": {
+   "definition": "Explicit (2k+1)-point scheme in conservation form (2.3); TVNI as in (2.4); monotonicity preserving: if v is a monotone mesh function so is L·v.",
+   "location": "eqs. (2.3)-(2.4) and definitions, pp. 5-6"
+  },
+  "hypotheses": [],
+  "location": "p. 6, Theorem 2.1 (ii)"
+ },
+ {
+  "id": "harten_1982_highres:04",
+  "sentence": "Let the coefficients C in (2.9c) satisfy the inequalities C_{-,j+1/2} ≥ 0, C_{+,j+1/2} ≥ 0 (2.10a) C_{-,j+1/2} + C_{+,j+1/2} ≤ 1 (2.10b) then the scheme (2.9) is TVNI.",
+  "scheme": {
+   "definition": "(L·v)_j = v_j + C_{+,j+1/2} Δ_{j+1/2}v - C_{-,j-1/2} Δ_{j-1/2}v (2.9b), with C_{+,j+1/2} = C_+(v_{j-1}, v_j, v_{j+1}, v_{j+2}), C_{-,j-1/2} = C_-(v_{j-2}, v_{j-1}, v_j, v_{j+1}) (2.9c), Δ_{j+1/2}v = v_{j+1} - v_j (2.5).",
+   "location": "eqs. (2.5), (2.9), pp. 6, 9"
+  },
+  "hypotheses": [],
+  "location": "p. 10, Lemma 2.2"
+ },
+ {
+  "id": "harten_1982_highres:05",
+  "sentence": "Let Q(x) in (3.1a) satisfy the inequalities |x| ≤ Q(x) ≤ 1 for 0 ≤ |x| ≤ μ, (3.2) then the finite-difference scheme (1.4) with (3.1) is TVNI under the CFL-like restriction λ max_j |ā_{j+1/2}| ≤ μ (3.3)",
+  "scheme": {
+   "definition": "3-point conservative scheme (1.4) with numerical flux f_{j+1/2} = ½[f(v_j) + f(v_{j+1}) - (1/λ) Q(λ ā_{j+1/2}) Δ_{j+1/2}v] (3.1a), ā_{j+1/2} = [f(v_{j+1}) - f(v_j)]/Δ_{j+1/2}v if Δ_{j+1/2}v ≠ 0, a(v_j) otherwise (3.1b); Q is the coefficient of numerical viscosity.",
+   "location": "eq. (3.1), p. 12"
+  },
+  "hypotheses": [],
+  "location": "p. 12, Lemma 3.1"
+ },
+ {
+  "id": "harten_1982_highres:06",
+  "sentence": "Suppose Q(x) is Lipschitz continuous and g_j satisfies (3.9a) (3.9b) then the numerical flux (3.8) satisfies (3.6)",
+  "scheme": {
+   "definition": "Modified 5-point flux (3.8): f̃_{j+1/2} = ½[f(v_j) + f(v_{j+1}) + (1/λ)(g_j + g_{j+1} - Q(ν_{j+1/2} + γ_{j+1/2}) Δ_{j+1/2}v)] (3.8d), γ_{j+1/2} = (g_{j+1} - g_j)/Δ_{j+1/2}v (3.8c). Second-order condition (3.6): f̃_{j+1/2} - f^{LW}_{j+1/2} = O(Δ^2) for all smooth solutions, f^{LW} the Lax-Wendroff flux (3.6a) with Q(x) = x^2.",
+   "location": "eqs. (3.6), (3.8), pp. 13-15"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "(3.9a): g_j + g_{j+1} = [Q(ν_{j+1/2}) - (ν_{j+1/2})^2] Δ_{j+1/2}v + O(Δ^2); (3.9b): γ_{j+1/2} Δ_{j+1/2}v = g_{j+1} - g_j = O(Δ^2) (OCR partly garbled).",
+    "location": "p. 15"
+   }
+  ],
+  "location": "p. 15, Lemma 3.2"
+ },
+ {
+  "id": "harten_1982_highres:08",
+  "sentence": "Suppose Q(x) satisfies (3.2) and g_j is defined by (3.11), then the finite-difference scheme (1.4) with the numerical flux (3.8) is TVNI under the CFL restriction (3.3).",
+  "scheme": {
+   "definition": "5-point scheme (1.4) with modified numerical flux (3.8d) and g_j from (3.11) (see Lemmas 3.2-3.3).",
+   "location": "eqs. (3.8), (3.11), pp. 14-16"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "(3.2): |x| ≤ Q(x) ≤ 1 for 0 ≤ |x| ≤ μ; (3.3): λ max_j |ā_{j+1/2}| ≤ μ.",
+    "location": "p. 12"
+   }
+  ],
+  "location": "p. 18, Lemma 3.4"
+ },
+ {
+  "id": "harten_1982_highres:10",
+  "sentence": "Suppose Q^k(x) satisfies (3.2) for all k, and that A(u) = A = constant, then the scheme (4.8) is TVNI under the CFL restriction λ max_k |a^k| ≤ μ = min_k μ_k (4.13) where μ_k are the restrictions in (3.2).",
+  "scheme": {
+   "definition": "System scheme (4.8) (see Lemma 4.1) in the constant coefficient case; TV of a vector mesh function defined by (4.12), TV(v) = Σ_j Σ_k |α^k_{j+1/2}|.",
+   "location": "eqs. (4.8), (4.12), pp. 24-25"
+  },
+  "hypotheses": [],
+  "location": "pp. 25-26, Lemma 4.2"
+ },
+ {
+  "id": "harten_1982_highres:11",
+  "sentence": "The scheme (4.8) in the constant coefficient case is convergent under the restriction (4.13) for all initial data of bounded total variation, and is second order accurate.",
+  "scheme": {
+   "definition": "System scheme (4.8) with A(u) = A constant (see Lemmas 4.1-4.2).",
+   "location": "eqs. (4.8), (4.13), pp. 24-26"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Q^k satisfy (3.2) (and are Lipschitz, Lemma 4.1).",
+    "location": "Lemmas 4.1-4.2, p. 25"
+   },
+   {
+    "hypothesis": "Convergence argument: TVNI gives convergent subsequences, and in the constant coefficient case the solution is unique.",
+    "location": "Remark (1), p. 19"
+   },
+   {
+    "hypothesis": "Second order in the sense of (3.6), possibly degenerating locally where u_x = 0.",
+    "location": "Remark (2), p. 20"
+   }
+  ],
+  "location": "p. 26, Corollary 4.3"
+ },
+ {
+  "id": "harten_1982_highres:12",
+  "sentence": "Solutions of the upstream differencing scheme (5.1), under the CFL restriction λ max_{u∈Ω} |a(u)| ≤ 1, Ω = range of initial data, (5.2) have the monotonicity property stated at the beginning of Section 2.",
+  "scheme": {
+   "definition": "Scheme (3.5) with Q(x) = |x|: v_j^{n+1} = v_j - (ν_{j+1/2})^- Δ_{j+1/2}v^n - (ν_{j-1/2})^+ Δ_{j-1/2}v^n (5.1a), ν^- = min(ν, 0), ν^+ = max(ν, 0) (5.1b), ν_{j+1/2} = λ ā_{j+1/2}; a generalization of the Courant-Isaacson-Rees upstream scheme.",
+   "location": "eq. (5.1), p. 30"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Monotonicity property (Section 2): (i) no new local extrema in x; (ii) local minima nondecreasing, local maxima nonincreasing.",
+    "location": "p. 5"
+   }
+  ],
+  "location": "p. 31, Lemma 5.1"
+ },
+ {
+  "id": "mfa_oslo_notes:01",
+  "sentence": "Then the following estimate holds: (2.10) E^{n+1} = E^n + (∆x/2) Σ_j (U^{n+1}_j − U^n_j)^2.",
+  "scheme": {
+   "definition": "Central scheme (2.7): (U^{n+1}_j − U^n_j)/∆t + a(U^n_{j+1} − U^n_{j−1})/(2∆x) = 0 for the linear transport equation U_t + aU_x = 0 (2.2), constant a; discrete energy (2.9): E^n = (1/2)∆x Σ_j (U^n_j)^2.",
+   "location": "eq. (2.7), p. 13; energy (2.9), p. 14"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Let U^n_j be the solutions computed with the central scheme (2.7).",
+    "location": "p. 14, Lemma 2.3"
+   },
+   {
+    "hypothesis": "zero or periodic boundary conditions (used in the proof; 'a variant of the lemma holds for more general boundary conditions')",
+    "location": "p. 15, proof of Lemma 2.3 and following paragraph"
+   }
+  ],
+  "location": "p. 14, Sec. 2.2.5, Lemma 2.3"
+ },
+ {
+  "id": "mfa_oslo_notes:02",
+  "sentence": "Consequently, the energy grows at every time step for any choice of ∆x, ∆t.",
+  "scheme": {
+   "definition": "Central scheme (2.7): (U^{n+1}_j − U^n_j)/∆t + a(U^n_{j+1} − U^n_{j−1})/(2∆x) = 0 for U_t + aU_x = 0 (2.2); discrete energy (2.9): E^n = (1/2)∆x Σ_j (U^n_j)^2.",
+   "location": "eq. (2.7), p. 13; energy (2.9), p. 14"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Let U^n_j be the solutions computed with the central scheme (2.7).",
+    "location": "p. 14, Lemma 2.3"
+   },
+   {
+    "hypothesis": "zero or periodic boundary conditions (used in the proof)",
+    "location": "p. 15, proof of Lemma 2.3"
+   }
+  ],
+  "location": "p. 14, Sec. 2.2.5, Lemma 2.3"
+ },
+ {
+  "id": "mfa_oslo_notes:03",
+  "sentence": "Then solutions computed with the upwind scheme (2.17) satisfy the energy estimate (2.19) E^{n+1} ⩽ E^n, where the energy is defined as in (2.9).",
+  "scheme": {
+   "definition": "Upwind scheme (2.17): (U^{n+1}_j − U^n_j)/∆t + a(U^n_{j+1} − U^n_{j−1})/(2∆x) = (|a|/(2∆x))(U^n_{j+1} − 2U^n_j + U^n_{j−1}), equivalently (2.16): (U^{n+1}_j − U^n_j)/∆t + a+(U^n_j − U^n_{j−1})/∆x + a−(U^n_{j+1} − U^n_j)/∆x = 0 with a+ = max{a,0}, a− = min{a,0}, for U_t + aU_x = 0 (2.2); energy (2.9): E^n = (1/2)∆x Σ_j (U^n_j)^2.",
+   "location": "eqs. (2.16)-(2.17), p. 15; (2.9), p. 14"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Let the mesh parameters satisfy the condition (2.18) |a| ∆t/∆x ⩽ 1.",
+    "location": "p. 16, Lemma 2.4"
+   },
+   {
+    "hypothesis": "zero or periodic boundary conditions (used in the proof)",
+    "location": "p. 17, proof of Lemma 2.4"
+   }
+  ],
+  "location": "p. 16, Sec. 2.4, Lemma 2.4"
+ },
+ {
+  "id": "mfa_oslo_notes:04",
+  "sentence": "The upwind scheme is thus conditionally stable.",
+  "scheme": {
+   "definition": "Upwind scheme (2.17)/(2.16) for U_t + aU_x = 0 (2.2), as above; stability measured by the energy (2.9) E^n = (1/2)∆x Σ_j (U^n_j)^2.",
+   "location": "eqs. (2.16)-(2.17), p. 15; (2.9), p. 14"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "the condition is the CFL condition (2.18) |a| ∆t/∆x ⩽ 1",
+    "location": "p. 16, Lemma 2.4"
+   },
+   {
+    "hypothesis": "zero or periodic boundary conditions (used in the proof)",
+    "location": "p. 17, proof of Lemma 2.4"
+   }
+  ],
+  "location": "p. 16, Sec. 2.4, Lemma 2.4"
+ },
+ {
+  "id": "mfa_oslo_notes:05",
+  "sentence": "Then solutions computed with the upwind scheme (2.17) satisfy the stability estimates (2.26) ‖U^{n+1}‖_{L1} ⩽ ‖U^n‖_{L1}, ‖U^{n+1}‖_{L∞} ⩽ ‖U^n‖_{L∞} ∀ n = 0, 1, 2, ..., where ‖U‖_{L1} = ∆x Σ_{j∈Z} |U_j| and ‖U‖_{L∞} = sup_{j∈N} |U_j|.",
+  "scheme": {
+   "definition": "Upwind scheme (2.17)/(2.16) for U_t + aU_x = 0 (2.2): with ν = ∆t/∆x, U^{n+1}_j = U^n_{j+1}(−νa−) + U^n_j(1 − ν|a|) + U^n_{j−1}νa+.",
+   "location": "eqs. (2.16)-(2.17), p. 15; rewritten form in the proof, p. 18"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Assume that the CFL condition (2.18) |a|∆t/∆x ⩽ 1 is satisfied.",
+    "location": "p. 18, Lemma 2.5"
+   }
+  ],
+  "location": "p. 18, Sec. 2.4, Lemma 2.5"
+ },
+ {
+  "id": "mfa_oslo_notes:06",
+  "sentence": "Then (4.39) is conservative if and only if there exists a function F^n_{j+1/2} = F(U^n_{j−p+1}, ..., U^n_{j+p}) such that (4.39) can be written in the finite volume form (4.14).",
+  "scheme": {
+   "definition": "Generic (2p+1)-point scheme (4.39): U^{n+1}_j = H(U^n_{j−p}, ..., U^n_{j+p}); conservative (Definition 4.4): ignoring boundary conditions, Σ_j U^{n+1}_j = Σ_j U^n_j for all n (4.40); finite volume form (4.14): U^{n+1}_j = U^n_j − (∆t/∆x)(F^n_{j+1/2} − F^n_{j−1/2}).",
+   "location": "eq. (4.39) and Definition 4.4 (4.40), p. 48; (4.14), p. 40"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Assume that H(0, ..., 0) = 0.",
+    "location": "p. 48, Theorem 4.5"
+   },
+   {
+    "hypothesis": "boundary conditions ignored (whole-line grid)",
+    "location": "p. 48, Definition 4.4"
+   }
+  ],
+  "location": "p. 48, Sec. 4.4.1, Theorem 4.5"
+ },
+ {
+  "id": "mfa_oslo_notes:07",
+  "sentence": "Then the method (4.14) is monotone if and only if (4.44) a ↦ F(a,b) is non-decreasing for fixed b, b ↦ F(a,b) is non-increasing for fixed a, and the following CFL-type condition holds: (4.45) |∂F/∂a (v,w)| + |∂F/∂b (u,v)| ⩽ ∆x/∆t ∀ u,v,w.",
+  "scheme": {
+   "definition": "Finite volume scheme (4.14): U^{n+1}_j = U^n_j − (∆t/∆x)(F(U^n_j,U^n_{j+1}) − F(U^n_{j−1},U^n_j)) with a two-point flux F = F(a,b); monotone (Definition 4.7): the update function H of (4.39) is non-decreasing in each of its arguments.",
+   "location": "(4.14), p. 40; Definition 4.7, p. 50"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Consider the finite volume scheme (4.14) with a locally Lipschitz continuous two-point flux F = F(a,b).",
+    "location": "p. 50, Lemma 4.8"
+   }
+  ],
+  "location": "p. 50, Sec. 4.4.3, Lemma 4.8"
+ },
+ {
+  "id": "mfa_oslo_notes:08",
+  "sentence": "Then the solutions satisfy (4.47) min(U^n_{j−1}, U^n_j, U^n_{j+1}) ⩽ U^{n+1}_j ⩽ max(U^n_{j−1}, U^n_j, U^n_{j+1}) for all n,j.",
+  "scheme": {
+   "definition": "Three-point scheme (4.46): U^{n+1}_j = H(U^n_{j−1}, U^n_j, U^n_{j+1}), the finite volume scheme (4.14) written in update form; consistency gives H(U,U,U) = U; monotone: H non-decreasing in each of its three arguments.",
+   "location": "(4.46), p. 51; (4.14), p. 40; Definition 4.7, p. 50"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Let U^n_j be the approximate solutions generated by a three-point consistent monotone scheme of the form (4.46).",
+    "location": "p. 51, Lemma 4.9"
+   }
+  ],
+  "location": "p. 51, Sec. 4.5.1, Lemma 4.9"
+ },
+ {
+  "id": "mfa_oslo_notes:09",
+  "sentence": "In particular, we have (4.48) min_i U^0_i ⩽ U^n_j ⩽ max_i U^0_i for all n,j.",
+  "scheme": {
+   "definition": "Three-point consistent monotone scheme (4.46): U^{n+1}_j = H(U^n_{j−1}, U^n_j, U^n_{j+1}), H(U,U,U) = U, H non-decreasing in each argument.",
+   "location": "(4.46), p. 51; Definition 4.7, p. 50"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Let U^n_j be the approximate solutions generated by a three-point consistent monotone scheme of the form (4.46).",
+    "location": "p. 51, Lemma 4.9"
+   }
+  ],
+  "location": "p. 51, Sec. 4.5.1, Lemma 4.9"
+ },
+ {
+  "id": "mfa_oslo_notes:10",
+  "sentence": "Then U satisfies the discrete entropy inequality (4.50) |U^{n+1}_j − k| − |U^n_j − k| + (∆t/∆x)(Q^n_{j+1/2} − Q^n_{j−1/2}) ⩽ 0 for all n,j.",
+  "scheme": {
+   "definition": "Consistent, conservative, monotone three-point scheme (4.46)/(4.14): U^{n+1}_j = H(U^n_{j−1},U^n_j,U^n_{j+1}) = U^n_j − (∆t/∆x)(F(U^n_j,U^n_{j+1}) − F(U^n_{j−1},U^n_j)); Crandall–Majda numerical entropy flux (4.49): Q^n_{j+1/2} = F(U^n_j ∨ k, U^n_{j+1} ∨ k) − F(U^n_j ∧ k, U^n_{j+1} ∧ k), for a constant k ∈ R, a∨b = max(a,b), a∧b = min(a,b).",
+   "location": "(4.46), p. 51; (4.49), p. 51; (4.14), p. 40"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Let U^n_j be an approximate solution computed by a consistent, conservative and monotone three-point scheme (4.46).",
+    "location": "p. 52, Lemma 4.10"
+   },
+   {
+    "hypothesis": "k ∈ R an arbitrary constant",
+    "location": "p. 51, before (4.49)"
+   }
+  ],
+  "location": "p. 52, Sec. 4.5.2, Lemma 4.10 (Crandall–Majda)"
+ },
+ {
+  "id": "mfa_oslo_notes:11",
+  "sentence": "In particular, if U0 ∈ L1(R) then (4.51) Σ_j |U^n_j| ∆x ⩽ ‖U0‖_{L1(R)} ∀ n ∈ N.",
+  "scheme": {
+   "definition": "Consistent, conservative, monotone three-point scheme (4.46)/(4.14) with initial cell averages (4.4): U^0_j = (1/∆x) ∫_{C_j} U0(x) dx.",
+   "location": "(4.46), p. 51; (4.14), p. 40; (4.4), p. 38"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Let U^n_j be an approximate solution computed by a consistent, conservative and monotone three-point scheme (4.46).",
+    "location": "p. 52, Lemma 4.10"
+   }
+  ],
+  "location": "p. 52, Sec. 4.5.2, Lemma 4.10 (Crandall–Majda)"
+ },
+ {
+  "id": "mfa_oslo_notes:12",
+  "sentence": "(i) If the coefficients satisfy (4.57) C^n_{j+1/2}, D^n_{j+1/2} ⩾ 0 and C^n_{j+1/2} + D^n_{j+1/2} ⩽ 1 for all n,j then solutions computed with (4.55) are TVD, i.e. they satisfy (4.58) Σ_j |U^{n+1}_{j+1} − U^{n+1}_j| ⩽ Σ_j |U^n_{j+1} − U^n_j| for all n.",
+  "scheme": {
+   "definition": "Incremental form (4.55): U^{n+1}_j = U^n_j + C^n_{j+1/2}(U^n_{j+1} − U^n_j) − D^n_{j−1/2}(U^n_j − U^n_{j−1}); for the finite volume scheme (4.14) the coefficients are (4.56): C^n_{j+1/2} = (∆t/∆x)(f(U^n_j) − F^n_{j+1/2})/(U^n_{j+1} − U^n_j), D^n_{j+1/2} = (∆t/∆x)(f(U^n_{j+1}) − F^n_{j+1/2})/(U^n_{j+1} − U^n_j).",
+   "location": "(4.55)-(4.56), p. 53"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Consider the scheme (4.55).",
+    "location": "p. 53, Lemma 4.12"
+   }
+  ],
+  "location": "p. 53, Sec. 4.5.3, Lemma 4.12 (Harten's Lemma) (i)"
+ },
+ {
+  "id": "mfa_oslo_notes:13",
+  "sentence": "(ii) If the coefficients satisfy (4.59) C^n_{j+1/2}, D^n_{j+1/2} ⩾ 0 and C^n_{j+1/2} + D^n_{j−1/2} ⩽ 1 for all n,j then ‖U^{n+1}‖_{L∞} ⩽ ‖U^n‖_{L∞} for all n.",
+  "scheme": {
+   "definition": "Incremental form (4.55): U^{n+1}_j = U^n_j + C^n_{j+1/2}(U^n_{j+1} − U^n_j) − D^n_{j−1/2}(U^n_j − U^n_{j−1}).",
+   "location": "(4.55)-(4.56), p. 53"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Consider the scheme (4.55).",
+    "location": "p. 53, Lemma 4.12"
+   }
+  ],
+  "location": "p. 53, Sec. 4.5.3, Lemma 4.12 (Harten's Lemma) (ii)"
+ },
+ {
+  "id": "mfa_oslo_notes:14",
+  "sentence": "Any consistent and conservative monotone three-point finite volume scheme (4.14) is TVD under the CFL condition (4.45), i.e., it satisfies (4.58).",
+  "scheme": {
+   "definition": "Finite volume scheme (4.14): U^{n+1}_j = U^n_j − (∆t/∆x)(F(U^n_j,U^n_{j+1}) − F(U^n_{j−1},U^n_j)), consistent F(U,U) = f(U) (4.43), monotone (Definition 4.7: update H non-decreasing in each argument); TVD means (4.58) Σ_j |U^{n+1}_{j+1} − U^{n+1}_j| ⩽ Σ_j |U^n_{j+1} − U^n_j|.",
+   "location": "(4.14), p. 40; Definition 4.6, p. 49; Definition 4.7, p. 50; (4.58), p. 53"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "CFL condition (4.45): |∂F/∂a(v,w)| + |∂F/∂b(u,v)| ⩽ ∆x/∆t for all u,v,w",
+    "location": "p. 50, Lemma 4.8; p. 53, Lemma 4.13"
+   },
+   {
+    "hypothesis": "Lipschitz numerical flux (used in the proof)",
+    "location": "p. 54, proof of Lemma 4.13"
+   }
+  ],
+  "location": "p. 53, Sec. 4.5.3, Lemma 4.13"
+ },
+ {
+  "id": "mfa_oslo_notes:15",
+  "sentence": "Then {U^n_j} satisfies the time continuity property (4.60) Σ_{j∈Z} |U^n_j − U^m_j| ∆x ⩽ |t_n − t_m| C_F ‖U0‖_{TV(R)} where C_F is the Lipschitz constant of F.",
+  "scheme": {
+   "definition": "Consistent, conservative, monotone finite volume scheme (4.14) (the statement says '(4.1)', evidently meaning (4.14)): U^{n+1}_j = U^n_j − (∆t/∆x)(F(U^n_j,U^n_{j+1}) − F(U^n_{j−1},U^n_j)), with U^0_j the cell averages (4.4).",
+   "location": "(4.14), p. 40; (4.4), p. 38"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Let {U^n_j} be computed with a consistent and conservative monotone scheme (4.1) with a Lipschitz continuous numerical flux function F = F(a,b).",
+    "location": "p. 54, Lemma 4.14"
+   }
+  ],
+  "location": "p. 54, Sec. 4.5.4, Lemma 4.14"
+ },
+ {
+  "id": "mfa_oslo_notes:16",
+  "sentence": "Then U is a weak solution of (4.1), with initial data U0.",
+  "scheme": {
+   "definition": "Conservative and consistent finite volume scheme (4.14): U^{n+1}_j = U^n_j − (∆t/∆x)(F^n_{j+1/2} − F^n_{j−1/2}) with a differentiable (or Lipschitz) numerical flux F, F(U,...,U) = f(U), initial cell averages (4.4); U^{∆x}(x,t) = U^n_j on [x_{j−1/2}, x_{j+1/2}) × [t^n, t^{n+1}) (4.61).",
+   "location": "(4.14), p. 40; (4.4), p. 38; (4.61), p. 55"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Let U^n_j be approximate solutions of (4.1), computed by a conservative and consistent finite volume scheme (4.14) with a differentiable (or Lipschitz) numerical flux function F, where U^0_j is given by (4.4).",
+    "location": "p. 55, Theorem 4.15"
+   },
+   {
+    "hypothesis": "Assume that U0 ∈ L∞(R) and that the approximating functions U^{∆x} are uniformly bounded, ‖U^{∆x}‖_{L∞(R×R+)} ⩽ C for all ∆x > 0 (4.62), and converge in L1_loc(R × R+) as ∆x, ∆t → 0 to some function U.",
+    "location": "p. 55, Theorem 4.15"
+   }
+  ],
+  "location": "p. 55, Sec. 4.6, Theorem 4.15 (Lax–Wendroff)"
+ },
+ {
+  "id": "mfa_oslo_notes:17",
+  "sentence": "Then U = lim_{∆x→0} U^{∆x} is the entropy solution of (3.4).",
+  "scheme": {
+   "definition": "Conservative and consistent finite volume scheme (4.14) with Lipschitz numerical flux F, satisfying the discrete entropy inequality (4.50) with the Crandall–Majda entropy flux (4.49): Q^n_{j+1/2} = F(U^n_j ∨ k, U^n_{j+1} ∨ k) − F(U^n_j ∧ k, U^n_{j+1} ∧ k).",
+   "location": "(4.14), p. 40; (4.49), p. 51; (4.50), p. 52"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Assume that the conditions of the Lax–Wendroff theorem hold (conservative consistent scheme with Lipschitz flux, U0 ∈ L∞, U^{∆x} uniformly bounded and convergent in L1_loc)",
+    "location": "p. 56, Lemma 4.16; p. 55, Theorem 4.15"
+   },
+   {
+    "hypothesis": "and in addition that the discrete entropy inequality (4.50) holds (for all k ∈ R)",
+    "location": "p. 56, Lemma 4.16"
+   }
+  ],
+  "location": "p. 56, Sec. 4.6, Lemma 4.16"
+ },
+ {
+  "id": "mfa_oslo_notes:18",
+  "sentence": "Then U^{∆x} → U in L1(R × [0,T]) as ∆x, ∆t → 0 for any T > 0, where U is the entropy solution of (3.4)",
+  "scheme": {
+   "definition": "Consistent, conservative and monotone finite volume method (4.14) with a locally Lipschitz flux F for U_t + f(U)_x = 0 (4.1); U^{∆x}(x,t) = ((t^{n+1} − t)/∆t)U^n_j + ((t − t^n)/∆t)U^{n+1}_j for x ∈ C_j, t ∈ [t^n, t^{n+1}).",
+   "location": "(4.14), p. 40; Definitions 4.4, 4.6, 4.7, pp. 48-50; Theorem 4.19, p. 57"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Consider the scalar conservation law (4.1) with f ∈ C1(R) and U0 ∈ BV(R) (with ‖U‖_BV = ‖U‖_L1 + ‖U‖_TV, p. 57).",
+    "location": "p. 57, Theorem 4.19"
+   },
+   {
+    "hypothesis": "Consider a consistent, conservative and monotone finite volume method (4.14) with a locally Lipschitz continuous flux F.",
+    "location": "p. 57, Theorem 4.19"
+   },
+   {
+    "hypothesis": "Assume, in addition to the CFL condition (4.45), that there is some c > 0 such that (4.67) ∆t/∆x ⩾ c.",
+    "location": "p. 57, Theorem 4.19 (the page-marked file prints '>' , source mfa_oslo_notes prints '⩾')"
+   }
+  ],
+  "location": "p. 57, Sec. 4.6, Theorem 4.19"
+ },
+ {
+  "id": "mfa_oslo_notes:19",
+  "sentence": "Then the scheme is at least first-order accurate.",
+  "scheme": {
+   "definition": "Consistent and conservative three-point finite volume method (4.14)/(4.46): U^{n+1}_j = H(U^n_{j−1},U^n_j,U^n_{j+1}) = U^n_j − (∆t/∆x)(F(U^n_j,U^n_{j+1}) − F(U^n_{j−1},U^n_j)); order of accuracy (Definition 5.1): with ∆t/∆x ≡ λ fixed, truncation error T^n_j = U(x_j,t^{n+1}) − H(U(x_{j−1},t^n), U(x_j,t^n), U(x_{j+1},t^n)) (5.5), q-th order if q is the largest integer with T^n_j = O(∆t^{q+1}) for all j,n as ∆t → 0 (5.6).",
+   "location": "(4.14), p. 40; (4.46), p. 51; Definition 5.1, p. 61"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Assume that the exact solution U(x,t) of the scalar conservation law is C2, and that a consistent and conservative three-point finite volume method has a C2 update function H.",
+    "location": "p. 61, Lemma 5.2"
+   },
+   {
+    "hypothesis": "∆t/∆x ≡ λ for some constant λ > 0",
+    "location": "p. 61, Definition 5.1"
+   }
+  ],
+  "location": "p. 61, Sec. 5.1, Lemma 5.2"
+ },
+ {
+  "id": "mfa_oslo_notes:20",
+  "sentence": "If the discrete differential operator L is such that the forward Euler method (5.44) is TVD, then the Runge–Kutta method (5.47) is TVD.",
+  "scheme": {
+   "definition": "Semi-discrete scheme (5.43) dU/dt = L(U), L(U)_j = −(1/∆x)(F_{j+1/2} − F_{j−1/2}); forward Euler (5.44): U^{n+1} = U^n + ∆t L(U^n); TVD (5.45): TV(U^{n+1}) ⩽ TV(U^n) for all n; second-order SSP Runge–Kutta (5.47): U* = U^n + ∆t L(U^n), U** = U* + ∆t L(U*), U^{n+1} = (1/2)(U^n + U**).",
+   "location": "(5.43)-(5.45), p. 75; (5.47), p. 76"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "forward Euler (5.44) is TVD (with the same time step ∆t, for any input vector)",
+    "location": "p. 76, Lemma 5.10"
+   }
+  ],
+  "location": "p. 76, Sec. 5.8.1, Lemma 5.10"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:01",
+  "sentence": "We design arbitrarily high-order accurate entropy stable schemes for systems of conservation laws.",
+  "scheme": {
+   "definition": "TeCNO schemes: semidiscrete conservative scheme d/dt u_i = -(1/Δx)(F_{i+1/2} - F_{i-1/2}) (1.6) with flux F^k_{i+1/2} = ~F^{2p}_{i+1/2} - (1/2) D_{i+1/2} ⟨⟨v⟩⟩_{i+1/2} (3.8), p = k/2 (k even) or (k+1)/2 (k odd); ~F^{2p}_{i+1/2} = sum_{r=1}^{p} α^p_r sum_{s=0}^{r-1} ~F(u_{i-s}, u_{i-s+r}) (2.20) (e.g. ~F^4 = (4/3)~F(u_i,u_{i+1}) - (1/6)(~F(u_{i-1},u_{i+1}) + ~F(u_i,u_{i+2})) (2.22)), built from a consistent two-point entropy conservative flux satisfying [[v]]^T ~F = [[ψ]] (2.2); D_{i+1/2} = R Λ R^T (3.4)/(3.9) with R eigenvectors of ∂_u f and Λ Roe-type diag(|λ_1|,...,|λ_m|) (3.5) or Rusanov-type max|λ| I (3.6); ⟨⟨v⟩⟩_{i+1/2} = v^-_{i+1} - v^+_i from a k-th order ENO reconstruction of the scaled entropy variables w^±_i = R^T_{i±1/2} v_i (Sec. 3.5). v = ∂_u E for a convex entropy E with entropy flux Q, ψ = v^T f - Q.",
+   "location": "eqs. (1.6) p. 545, (2.2) p. 547, (2.20), (2.22) p. 550, (3.4)-(3.6) pp. 551-552, (3.8)-(3.9) p. 552, Sec. 3.5 pp. 555-556"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "The system has a convex entropy E with entropy flux Q",
+    "location": "p. 544, Sec. 1"
+   },
+   {
+    "hypothesis": "Accuracy for smooth solutions, proven order (k-1) for k-th order ENO reconstruction",
+    "location": "Theorem 4.1 and Remark 4.2, p. 556"
+   },
+   {
+    "hypothesis": "Entropy stability is for the semidiscrete scheme (1.6): discrete entropy inequality (3.11)",
+    "location": "Theorem 4.1, p. 556; (3.11) p. 552"
+   }
+  ],
+  "location": "p. 544, Abstract"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:02",
+  "sentence": "Then the scheme with numerical flux ~F_{i+1/2} is second-order accurate and entropy conservative—solutions computed by the scheme satisfy the discrete entropy equality (2.1) with numerical entropy flux (2.3) ~Q_{i+1/2} = v_{i+1/2}^T ~F_{i+1/2} − ψ_{i+1/2}.",
+  "scheme": {
+   "definition": "Semidiscrete conservative scheme d/dt u_i = -(1/Δx)(~F_{i+1/2} - ~F_{i-1/2}) (1.6) with a consistent two-point flux ~F_{i+1/2} satisfying [[v]]^T_{i+1/2} ~F_{i+1/2} = [[ψ]]_{i+1/2} (2.2), where [[a]]_{i+1/2} = a_{i+1} - a_i and the bar (average) a_{i+1/2} = (a_i + a_{i+1})/2 (the overbar on v and ψ in (2.3) is lost in the text layer).",
+   "location": "eqs. (1.6) p. 545, (2.1)-(2.3) p. 547"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "~F_{i+1/2} is a consistent numerical flux satisfying (2.2)",
+    "location": "Theorem 2.1, p. 547"
+   },
+   {
+    "hypothesis": "Existence of a convex entropy pair (E, Q), entropy variables v, potential ψ = v^T f - Q",
+    "location": "pp. 544, 547"
+   }
+  ],
+  "location": "p. 547, Theorem 2.1 (Tadmor [30])"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:03",
+  "sentence": "Then the finite difference scheme with flux ~F^{2p} is (i) 2pth-order accurate, in the sense that for sufficiently smooth solutions u we have (1/Δx)(~F^{2p}(u_{i−p+1},...,u_{i+p}) − ~F^{2p}(u_{i−p},...,u_{i+p−1})) = ∂_x f(u_i) + O(Δx^{2p}); (ii) entropy conservative—it satisfies the discrete entropy identity d/dt E(u_i(t)) + (1/Δx)(~Q^{2p}_{i+1/2} − ~Q^{2p}_{i−1/2}) = 0, where (2.21) ~Q^{2p}_{i+1/2} = sum_{r=1}^{p} α^p_r sum_{s=0}^{r−1} ~Q(u_{i−s}, u_{i−s+r}).",
+  "scheme": {
+   "definition": "Semidiscrete scheme (1.6) with flux ~F^{2p}_{i+1/2} = sum_{r=1}^{p} α^p_r sum_{s=0}^{r-1} ~F(u_{i-s}, u_{i-s+r}) (2.20), ~F a two-point entropy conservative flux satisfying (2.2); examples p = 2: α = (4/3, -1/6) (2.22); p = 3: α = (3/2, -3/10, 1/30) (2.23).",
+   "location": "eqs. (2.20)-(2.23), p. 550"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "α^p_1, ..., α^p_p solve the p linear equations 2 sum_{r=1}^{p} r α^p_r = 1, sum_{i=1}^{p} i^{2s-1} α^p_r = 0 (s = 2, ..., p) (as printed)",
+    "location": "Theorem 2.2, p. 550"
+   },
+   {
+    "hypothesis": "~F is a consistent two-point flux satisfying (2.2)",
+    "location": "pp. 547, 550"
+   },
+   {
+    "hypothesis": "Sufficiently smooth solutions u (for (i))",
+    "location": "Theorem 2.2(i), p. 550"
+   }
+  ],
+  "location": "p. 550, Theorem 2.2 (see [19, Theorem 4.4])"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:04",
+  "sentence": "The scheme with flux (3.2) is entropy stable—its solutions satisfy (3.3) d/dt E(u_i) + (1/Δx)(^Q_{i+1/2} − ^Q_{i−1/2}) = −(1/(4Δx))([[v]]^T_{i+1/2} D_{i+1/2} [[v]]_{i+1/2} + [[v]]^T_{i−1/2} D_{i−1/2} [[v]]_{i−1/2}) ≤ 0, where ^Q_{i+1/2} = ~Q_{i+1/2} + (1/2) v^T_{i+1/2} D_{i+1/2} [[v]]_{i+1/2} and ~Q_{i+1/2} is the numerical entropy flux function of the flux ~F_{i+1/2}.",
+  "scheme": {
+   "definition": "Semidiscrete scheme (1.6) with first-order entropy stable flux F_{i+1/2} = ~F_{i+1/2} - (1/2) D_{i+1/2} [[v]]_{i+1/2} (3.2), ~F the second-order entropy conservative flux satisfying (2.2), D any symmetric positive definite matrix; v_{i+1/2} in ^Q denotes the interface average (overbar lost in the text layer).",
+   "location": "eq. (3.2), p. 551; (2.2), (2.3) p. 547"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "D_{i+1/2} symmetric positive definite",
+    "location": "p. 551, after (3.2)"
+   },
+   {
+    "hypothesis": "~F consistent and satisfies (2.2)",
+    "location": "p. 551, Sec. 3.1"
+   }
+  ],
+  "location": "p. 551, Lemma 3.1 (Tadmor [30])"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:05",
+  "sentence": "Then the scheme with numerical flux (3.8) is entropy stable—its computed solutions satisfy the entropy dissipation estimate (3.11) d/dt E(u_i) + (1/Δx)(^Q^k_{i+1/2} − ^Q^k_{i−1/2}) ≤ 0, where the numerical entropy flux function ^Q^k is defined as ^Q^k_{i+1/2} = ~Q^{2p}_{i+1/2} − (1/2) v^T_{i+1/2} D_{i+1/2} ⟨⟨v⟩⟩_{i+1/2} and ~Q^{2p} is defined in (2.21).",
+  "scheme": {
+   "definition": "Semidiscrete scheme (1.6) with flux F^k_{i+1/2} = ~F^{2p}_{i+1/2} - (1/2) D_{i+1/2} ⟨⟨v⟩⟩_{i+1/2} (3.8), ⟨⟨v⟩⟩_{i+1/2} = v^-_{i+1} - v^+_i (3.7) from a piecewise polynomial reconstruction v_i(x) of the entropy variables, ~F^{2p} from (2.20).",
+   "location": "eqs. (3.7)-(3.8), p. 552; (2.20) p. 550"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "R_{i+1/2} nonsingular, Λ_{i+1/2} nonnegative diagonal, D_{i+1/2} = R Λ R^T (3.9)",
+    "location": "Lemma 3.2, p. 552"
+   },
+   {
+    "hypothesis": "The reconstruction satisfies ⟨⟨v⟩⟩_{i+1/2} = (R^T_{i+1/2})^{-1} B_{i+1/2} R^T_{i+1/2} [[v]]_{i+1/2} with a diagonal B_{i+1/2} ≥ 0 (3.10)",
+    "location": "Lemma 3.2, p. 552"
+   },
+   {
+    "hypothesis": "~F^{2p} entropy conservative (Theorem 2.2(ii))",
+    "location": "pp. 550, 553"
+   }
+  ],
+  "location": "p. 552, Lemma 3.2"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:06",
+  "sentence": "Then the reconstruction satisfies the sign property: (3.17) sign(ω^−_{i+1} − ω^+_i) = sign(ω_{i+1} − ω_i).",
+  "scheme": {
+   "definition": "k-th order ENO reconstruction of point values ω_i: select a stencil {x_{i-r_i}, ..., x_{i-1-r_i+k}} with left shift r_i ∈ {0, ..., k-1} determined from the undivided differences, interpolate, and evaluate at the cell interfaces to get ω^+_i, ω^-_{i+1} (Harten et al. [13]).",
+   "location": "Sec. 3.5, p. 555; defined in Harten, Engquist, Osher, Chakravarthy [13] as cited on p. 555"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "k ∈ N; ω^+_i, ω^-_{i+1} are the left and right values at x_{i+1/2} from a k-th order ENO reconstruction of the point values ω_i of a function ω",
+    "location": "Theorem 3.4, p. 555"
+   }
+  ],
+  "location": "p. 555, Theorem 3.4 (Fjordholm, Mishra, and Tadmor [10])"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:07",
+  "sentence": "Furthermore, we have (3.18) (ω^−_{i+1} − ω^+_i)/(ω_{i+1} − ω_i) ≤ C_k for a constant C_k that only depends on k.",
+  "scheme": {
+   "definition": "k-th order ENO reconstruction of point values ω_i as in Sec. 3.5 (Harten et al. [13]).",
+   "location": "Sec. 3.5, p. 555"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "k ∈ N; values from a k-th order ENO reconstruction of the point values ω_i",
+    "location": "Theorem 3.4, p. 555"
+   }
+  ],
+  "location": "p. 555, Theorem 3.4 (Fjordholm, Mishra, and Tadmor [10])"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:08",
+  "sentence": "The reconstructed values ~w^±_i satisfy the sign property (3.12).",
+  "scheme": {
+   "definition": "ENO reconstruction in scaled entropy variables: w^±_i = R^T_{i±1/2} v_i; for each cell define μ^i_i = w^-_i, ν^i_i = w^+_i and extend with the jumps δ_{j+1/2} = ⟨⟨w⟩⟩_{j+1/2}; choose the ENO stencil from these differences; p_i, q_i the interpolants of μ^i, ν^i; ~w^-_i = p_i(x_{i-1/2}), ~w^+_i = q_i(x_{i+1/2}); v^±_i = (R^T_{i±1/2})^{-1} ~w^±_i.",
+   "location": "Sec. 3.3 and 3.5, pp. 553-556"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Theorem 3.4 (ENO sign property) holds",
+    "location": "proof of Corollary 3.5, p. 556"
+   }
+  ],
+  "location": "p. 556, Corollary 3.5"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:09",
+  "sentence": "Then the finite difference scheme with numerical flux (3.8) is (i) (k − 1)th-order accurate for smooth solutions, (ii) entropy stable—computed solutions satisfy the discrete entropy inequality (3.11).",
+  "scheme": {
+   "definition": "TeCNO scheme: (1.6) with flux (3.8) F^k_{i+1/2} = ~F^{2p}_{i+1/2} - (1/2) D_{i+1/2} ⟨⟨v⟩⟩_{i+1/2}, ~F^{2p} from (2.20), 2p = k (k even) or k+1 (k odd), D = RΛR^T (3.9), ⟨⟨v⟩⟩ from the k-th order ENO reconstruction of scaled entropy variables (Sec. 3.5).",
+   "location": "Theorem 4.1, p. 556; (3.8)-(3.9) p. 552; Sec. 3.5 pp. 555-556"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "k ≥ 1; 2p = k (k even) or 2p = k+1 (k odd); ~F^{2p} defined by (2.20)",
+    "location": "Theorem 4.1, p. 556"
+   },
+   {
+    "hypothesis": "⟨⟨v⟩⟩ from the k-th order ENO reconstruction procedure of Sec. 3.5",
+    "location": "Theorem 4.1, p. 556"
+   },
+   {
+    "hypothesis": "R_{i+1/2} nonsingular, Λ_{i+1/2} ≥ 0 diagonal (Lemma 3.2)",
+    "location": "p. 552"
+   },
+   {
+    "hypothesis": "Smooth solutions for (i)",
+    "location": "Theorem 4.1(i), p. 556"
+   }
+  ],
+  "location": "p. 556, Theorem 4.1"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:10",
+  "sentence": "Then uΔx ⇀ u (up to a subsequence) in L2([0,T],L2(R)) as Δx → 0, where u is the unique weak solution of the linear system.",
+  "scheme": {
+   "definition": "TeCNO scheme (1.6), (3.8) for f(u) = Au with the two-point entropy conservative flux ~F_{i+1/2} = (1/2)(Au_i + Au_{i+1}) (2.9) (entropy E = (1/2)u^T S u, v = Su), high-order flux ~F^{2p} from (2.20), ENO-reconstructed diffusion; uΔx(x,t) = u_i(t) for x ∈ I_i. In the proof (A symmetric) the diffusion is D = (a/2)I with Δx/(2Δt) ≤ a ≤ Δx/Δt, giving (4.1) F = ~F^{2k} - (a/2)⟨⟨u⟩⟩ with componentwise ENO reconstruction of u.",
+   "location": "Theorem 4.3 and proof, pp. 557-558; (2.9) p. 548"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Linear system f(u) = Au with constant m×m matrix A",
+    "location": "Theorem 4.3, p. 557"
+   },
+   {
+    "hypothesis": "There is a symmetric positive definite S with SA symmetric",
+    "location": "Theorem 4.3, p. 557"
+   },
+   {
+    "hypothesis": "Scheme with flux (3.8) based on the two-point flux (2.9)",
+    "location": "Theorem 4.3, p. 557"
+   },
+   {
+    "hypothesis": "Proof given for symmetric A and Lax-Friedrichs-type diffusion D = (a/2)I",
+    "location": "proof, p. 557"
+   }
+  ],
+  "location": "p. 557, Theorem 4.3"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:11",
+  "sentence": "Then, the following L∞ estimate holds: (4.5) a < u_i(T) < b ∀ i ∈ Z, T ≥ 0.",
+  "scheme": {
+   "definition": "TeCNO scheme (1.6), (3.8) for a scalar conservation law, built with the convex entropy E(u) = -log(b - u) - log(u - a) (4.4) (entropy variables and entropy conservative flux associated with this entropy).",
+   "location": "Lemma 4.4, p. 558; (3.8) p. 552"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Scalar conservation law (1.1) with initial data a < u_0(x) < b for all x ∈ R",
+    "location": "Lemma 4.4, p. 558"
+   },
+   {
+    "hypothesis": "TeCNO flux (3.8) associated with the entropy (4.4)",
+    "location": "Lemma 4.4, p. 558"
+   }
+  ],
+  "location": "p. 558, Lemma 4.4"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:12",
+  "sentence": "The TeCNO scheme (6.4), (6.5) is (i) kth-order accurate for smooth solutions, (ii) entropy stable—computed solutions satisfy (6.9) d/dt E(u_{i,j}) + (1/Δx)(^Q^{x,2p}_{i+1/2,j} − ^Q^{x,2p}_{i−1/2,j}) + (1/Δy)(^Q^{y,2p}_{i,j+1/2} − ^Q^{y,2p}_{i−1/2,j}) ≤ 0 with ^Q^{x,2p}_{i+1/2,j} = ~Q^{x,2p}_{i+1/2,j} − (1/2) v^T_{i+1/2,j} ^D^x_{i+1/2,j} ⟨⟨v⟩⟩_{i+1/2,j}, ^Q^{y,2p}_{i,j+1/2} = ~Q^{y,2p}_{i,j+1/2} − (1/2) v^T_{i,j+1/2} ^D^y_{i,j+1/2} ⟨⟨v⟩⟩_{i,j+1/2}.",
+  "scheme": {
+   "definition": "Two-dimensional semidiscrete TeCNO scheme on a Cartesian mesh: d/dt u_{i,j} + (1/Δx)(F_{i+1/2,j} - F_{i-1/2,j}) + (1/Δy)(G_{i,j+1/2} - G_{i,j-1/2}) = 0 (6.4), F_{i+1/2,j} = ~F^{2p}_{i+1/2,j} - (1/2) D^x_{i+1/2,j} ⟨⟨v⟩⟩_{i+1/2,j}, G_{i,j+1/2} = ~G^{2p}_{i,j+1/2} - (1/2) D^y_{i,j+1/2} ⟨⟨v⟩⟩_{i,j+1/2} (6.5); ~F^{2p}, ~G^{2p} from (6.8) with the α of (2.20); ENO reconstruction of entropy variables dimension by dimension along R^x, R^y (Sec. 6.2.2); 2p = k or k+1.",
+   "location": "eqs. (6.4)-(6.5) p. 565, (6.8) and Sec. 6.2.2 p. 566"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Convex entropy E with entropy fluxes Q^x, Q^y satisfying (6.2)",
+    "location": "p. 564"
+   },
+   {
+    "hypothesis": "Two-point entropy conservative fluxes satisfying (6.6); ENO reconstruction dimension by dimension",
+    "location": "pp. 565-566"
+   },
+   {
+    "hypothesis": "Integer k ≥ 1, 2p = k (k even) or k+1 (k odd)",
+    "location": "p. 566"
+   }
+  ],
+  "location": "p. 566, Theorem 6.1"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:13",
+  "sentence": "The schemes do not involve any tuning parameters and are (i) arbitrarily high-order accurate for smooth solutions of (1.1), (ii) entropy stable—they satisfy a discrete entropy inequality (3.11), (iii) essentially nonoscillatory near discontinuities.",
+  "scheme": {
+   "definition": "TeCNO schemes (1.6), (3.8) with ENO-reconstructed scaled entropy variables (Sec. 3.5) and ~F^{2p} from (2.20).",
+   "location": "pp. 545-556"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Smooth solutions for accuracy; proven order k-1 for k-th order reconstruction",
+    "location": "Theorem 4.1, p. 556"
+   },
+   {
+    "hypothesis": "Semidiscrete entropy inequality (3.11)",
+    "location": "Theorem 4.1, p. 556"
+   }
+  ],
+  "location": "p. 570, Section 7 Conclusions"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:14",
+  "sentence": "Entropy stability implies that the approximate solutions are bounded in Lp for some p.",
+  "scheme": {
+   "definition": "TeCNO schemes (1.6), (3.8), entropy stable in the sense of (3.11).",
+   "location": "pp. 552-556"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Summing (3.11) over i (periodic or no-inflow boundaries) gives a discrete version of the entropy bound (1.5)",
+    "location": "pp. 545-546"
+   },
+   {
+    "hypothesis": "E convex",
+    "location": "p. 544"
+   }
+  ],
+  "location": "p. 570, Section 7 Conclusions"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:15",
+  "sentence": "Entropy stability follows as a consequence of the sign property of the ENO reconstruction, shown in a recent paper [10].",
+  "scheme": {
+   "definition": "TeCNO schemes (1.6), (3.8) with ENO reconstruction in scaled entropy variables (Sec. 3.5).",
+   "location": "pp. 552-556"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "D = RΛR^T with R nonsingular, Λ ≥ 0 diagonal",
+    "location": "Lemma 3.2, p. 552"
+   },
+   {
+    "hypothesis": "Entropy conservative ~F^{2p}",
+    "location": "Theorem 2.2(ii), p. 550"
+   }
+  ],
+  "location": "pp. 570-571, Section 7 Conclusions"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:16",
+  "sentence": "We also prove that the TeCNO schemes converge for linear symmetrizable systems.",
+  "scheme": {
+   "definition": "TeCNO scheme (1.6), (3.8) for f(u) = Au with two-point flux (2.9) and ENO-reconstructed diffusion.",
+   "location": "Theorem 4.3, p. 557"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Constant-coefficient linear system with symmetric positive definite S such that SA is symmetric",
+    "location": "Theorem 4.3, p. 557"
+   },
+   {
+    "hypothesis": "Convergence is weak in L2([0,T], L2(R)), up to a subsequence, as Δx → 0",
+    "location": "Theorem 4.3, p. 557"
+   },
+   {
+    "hypothesis": "Two-point flux (2.9)",
+    "location": "Theorem 4.3, p. 557"
+   }
+  ],
+  "location": "p. 571, Section 7 Conclusions"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:17",
+  "sentence": "The main difference between TeCNO schemes and other existing very-high-order schemes lies in the fact that the TeCNO are rigorously proved to be stable.",
+  "scheme": {
+   "definition": "TeCNO schemes (1.6), (3.8); compared with other very-high-order schemes (ENO, WENO, DG) as surveyed on pp. 545-546.",
+   "location": "pp. 545-556"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "'Stable' means entropy stable (semidiscrete discrete entropy inequality), giving an a priori Lp estimate",
+    "location": "pp. 546, 556"
+   },
+   {
+    "hypothesis": "Context: systems of conservation laws",
+    "location": "p. 546"
+   }
+  ],
+  "location": "p. 571, Section 7 Conclusions"
+ },
+ {
+  "id": "tadmor_2003_acta:01",
+  "sentence": "The new families of entropy-conservative schemes offer two main advantages, namely, (i) their numerical fluxes admit an explicit, closed-form expression, and (ii) by a proper choice of their path of integration in phase space, we can distinguish between different families of waves within the same computational cell; in particular, entropy stability can be enforced on rarefactions while keeping the sharp resolution of shock discontinuities.",
+  "scheme": {
+   "definition": "Semi-discrete conservative scheme d/dt u_ν(t) = −(1/Δx_ν)[g*_{ν+1/2} − g*_{ν−1/2}] with g*_{ν+1/2} = Σ_{j=1}^N [ψ(v^{j+1}_{ν+1/2}) − ψ(v^j_{ν+1/2})] / ⟨ℓ^j_{ν+1/2}, Δv_{ν+1/2}⟩ · ℓ^j_{ν+1/2} (6.3), where {r^j} are N linearly independent vectors, {ℓ^j} the dual set ⟨ℓ^j, r^k⟩ = δ_jk, and the path is v^1 = v_ν, v^{j+1} = v^j + ⟨ℓ^j, Δv_{ν+1/2}⟩ r^j (6.1); ψ is the entropy flux potential, v = U_u(u) the entropy variables. Entropy-stable versions add viscosity amplitudes q^{j+1/2}_{ν+1/2} along each subpath, (6.10), (6.12).",
+   "location": "Section 6, eqs. (6.1)-(6.3), p. 483; (6.10) p. 486; (6.12) p. 487"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "System (2.1) with smooth flux, equipped with a convex entropy U; entropy variables v = U_u(u)",
+    "location": "Section 2, p. 456"
+   },
+   {
+    "hypothesis": "{r^j} arbitrary set of N linearly independent N-vectors with dual set {ℓ^j}",
+    "location": "p. 483"
+   },
+   {
+    "hypothesis": "For part (ii): path chosen along the (approximate) Riemann solution / eigen-directions; analysis carried out in the symmetric case B(v) = A(u)",
+    "location": "pp. 487-488"
+   }
+  ],
+  "location": "p. 451, Abstract"
+ },
+ {
+  "id": "tadmor_2003_acta:02",
+  "sentence": "Here, spatial entropy dissipation is balanced by the entropy production due to time discretization with a sufficiently small time-step, satisfying a suitable CFL condition.",
+  "scheme": {
+   "definition": "Fully discrete schemes u^{n+1}_ν = u^n_ν − (Δt/Δx_ν)[f_{ν+1/2}(u^{n+1/2}) − f_{ν−1/2}(u^{n+1/2})] (p. 454); in the explicit (forward Euler) case u^{n+1}_ν = u^n_ν − (Δt/Δx)[g_{ν+1/2}(v^n) − g_{ν−1/2}(v^n)] (7.12), with essentially three-point flux g_{ν+1/2} = ½[f(u_ν) + f(u_{ν+1})] − ½ Q_{ν+1/2} Δv_{ν+1/2} (7.2) and dissipation matrix D_{ν+1/2} = Q_{ν+1/2} − Q*_{ν+1/2} (7.3).",
+   "location": "p. 454; Section 7, eqs. (7.1)-(7.3), pp. 488-489; (7.12), p. 490"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Explicit (forward Euler) time discretization of an essentially three-point semi-discrete scheme",
+    "location": "Example 7.2, p. 490"
+   },
+   {
+    "hypothesis": "D_{ν+1/2} sufficiently large that K^3 (Δt/Δx)^2 (B~_{ν+1/2} + D_{ν+1/2})^2 ≤ (Δt/Δx) D_{ν+1/2} (7.19); e.g. modified Lax-Friedrichs with (Δt/Δx) max|λ(A~)| ≤ (√2 − 1)/2 as printed, or upwind (7.21) with (Δt/Δx) max|λ(A~)| ≤ 1/4 (symmetric case)",
+    "location": "(7.19), p. 492"
+   },
+   {
+    "hypothesis": "H bounded as in (5.26), K the condition-number bound",
+    "location": "p. 476; (7.16), p. 491"
+   }
+  ],
+  "location": "p. 452, Abstract"
+ },
+ {
+  "id": "tadmor_2003_acta:03",
+  "sentence": "We prove entropy stability under optimal CFL conditions.",
+  "scheme": {
+   "definition": "Fully discrete schemes in viscosity form u^{n+1}_ν = u^n_ν − (Δt/(2Δx))[f(u^n_{ν+1}) − f(u^n_{ν−1})] + (Δt/(2Δx))[P_{ν+1/2}(u^n_{ν+1} − u^n_ν) − P_{ν−1/2}(u^n_ν − u^n_{ν−1})] (8.1), analysed by the homotopy approach; examples: modified Lax-Friedrichs (P = (Δx/(2Δt)) I), upwind (8.11) with P = sup_s |A(u^n_{ν+1/2}(s))|.",
+   "location": "Section 8, (8.1) p. 494; Examples 8.3-8.4, pp. 498-499"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "CFL condition (8.8) (scalar) or (8.10) (symmetric systems, quadratic entropy)",
+    "location": "pp. 496-498"
+   },
+   {
+    "hypothesis": "First-order (essentially three-point) schemes; scalar equations or symmetric systems with U = |u|^2/2",
+    "location": "pp. 495-500"
+   }
+  ],
+  "location": "p. 452, Abstract"
+ },
+ {
+  "id": "tadmor_2003_acta:04",
+  "sentence": "The conservative scheme (3.5) is entropy-stable (respectively, entropy-conservative) if, and for three-point schemes (p = 1) only if, ⟨Δv_{ν+1/2}, g_{ν+1/2}⟩ ≤ Δψ_{ν+1/2}, (3.10) and, respectively, ⟨Δv_{ν+1/2}, g_{ν+1/2}⟩ = Δψ_{ν+1/2}. (3.11)",
+  "scheme": {
+   "definition": "d/dt u_ν(t) = −(1/Δx_ν)[g_{ν+1/2} − g_{ν−1/2}], u_ν(t) = u(v_ν(t)) (3.5), with numerical flux g_{ν+1/2} = g(v_{ν−p+1}, ..., v_{ν+p}) := f(u(v_{ν−p+1}), ..., u(v_{ν+p})) (3.6), consistent: g(v, ..., v) = g(v) ≡ f(u(v)) (3.7); f is Lipschitz-continuous and consistent (3.2). Entropy-stable means d/dt U(u_ν) + (1/Δx_ν)[F_{ν+1/2} − F_{ν−1/2}] ≤ 0 (3.3) with consistent numerical entropy flux (3.4); equality = entropy-conservative. Δψ_{ν+1/2} := ψ(v_{ν+1}) − ψ(v_ν), ψ the entropy flux potential (2.9).",
+   "location": "eqs. (3.1)-(3.7), pp. 463-464"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Hyperbolic system (2.1) with smooth flux and a convex entropy pair (U, F); entropy variables v = U_u(u)",
+    "location": "Section 2, pp. 456-457"
+   },
+   {
+    "hypothesis": "Semi-discrete (continuous in time) scheme; Lipschitz-continuous consistent numerical flux with 2p-point stencil",
+    "location": "(3.2), p. 463"
+   },
+   {
+    "hypothesis": "'Only if' part restricted to three-point schemes (p = 1)",
+    "location": "Theorem 3.1, p. 464"
+   }
+  ],
+  "location": "p. 464, Theorem 3.1 (Tadmor 1987b, Theorem 5.2)"
+ },
+ {
+  "id": "tadmor_2003_acta:05",
+  "sentence": "The conservative scheme (4.7) and (4.3) is entropy-stable, if – and for three-point schemes (p = 1) only if – it contains more viscosity than the entropy-conservative one (4.6), that is, Q*_{ν+1/2} ≤ Q_{ν+1/2}. (4.8)",
+  "scheme": {
+   "definition": "Scalar scheme in viscosity form d/dt u_ν(t) = −(1/(2Δx_ν))[f(u_{ν+1}) − f(u_{ν−1})] + (1/(2Δx_ν))[Q_{ν+1/2}Δv_{ν+1/2} − Q_{ν−1/2}Δv_{ν−1/2}] (4.3), with Q_{ν+1/2} = [f(u_ν) + f(u_{ν+1}) − 2g_{ν+1/2}]/Δv_{ν+1/2} (4.2), Δv_{ν+1/2} := v_{ν+1} − v_ν ≠ 0. Entropy-conservative reference: g*_{ν+1/2} = Δψ_{ν+1/2}/Δv_{ν+1/2} = ∫_{−1/2}^{1/2} g(v_{ν+1/2}(ξ)) dξ (4.4), with viscosity Q*_{ν+1/2} = ∫_{−1/2}^{1/2} 2ξ g'(v_{ν+1/2}(ξ)) dξ (4.6), scheme (4.7).",
+   "location": "Section 4, eqs. (4.1)-(4.7), pp. 464-465"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Scalar conservation law; convex entropy U with entropy variable v = U'(u)",
+    "location": "Section 4, p. 464"
+   },
+   {
+    "hypothesis": "Semi-discrete scheme; Δv_{ν+1/2} ≠ 0 in the definition of Q",
+    "location": "(4.2), p. 464"
+   },
+   {
+    "hypothesis": "'Only if' for three-point schemes p = 1",
+    "location": "Corollary 4.1, p. 465"
+   }
+  ],
+  "location": "pp. 465-466, Corollary 4.1 (Tadmor 1987b, Theorem 5.1)"
+ },
+ {
+  "id": "tadmor_2003_acta:06",
+  "sentence": "Then these schemes are second-order accurate, in the sense that their local truncation error is of the order O[|x_{ν+1} − x_ν|^2 + |x_ν − x_{ν−1}|^2 + |x_{ν+1} − 2x_ν + x_{ν−1}|].",
+  "scheme": {
+   "definition": "Conservative schemes (4.3): d/dt u_ν(t) = −(1/(2Δx_ν))[f(u_{ν+1}) − f(u_{ν−1})] + (1/(2Δx_ν))[Q_{ν+1/2}Δv_{ν+1/2} − Q_{ν−1/2}Δv_{ν−1/2}] on a possibly variable mesh, Δx_ν := ½(x_{ν+1} − x_{ν−1}).",
+   "location": "(4.3), p. 465; mesh definition p. 463"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "The viscosity coefficient Q_{ν+1/2} is such that Q_{ν+1/2}/Δv_{ν+1/2} is Lipschitz-continuous",
+    "location": "Lemma 4.5, p. 468"
+   },
+   {
+    "hypothesis": "Local truncation error, i.e. smooth solutions",
+    "location": "Lemma 4.5, p. 468"
+   }
+  ],
+  "location": "p. 468, Lemma 4.5"
+ },
+ {
+  "id": "tadmor_2003_acta:07",
+  "sentence": "The conservative scheme (5.1) is entropy-stable if – and for three-point schemes (p = 1) only if – it contains more viscosity than the entropy-conservative one (5.4), (5.5), that is, ⟨Δv_{ν+1/2}, Q*_{ν+1/2}Δv_{ν+1/2}⟩ ≤ ⟨Δv_{ν+1/2}, Q_{ν+1/2}Δv_{ν+1/2}⟩. (5.6)",
+  "scheme": {
+   "definition": "Essentially three-point scheme for systems in viscosity form d/dt u_ν(t) = −(1/(2Δx_ν))[f(u_{ν+1}) − f(u_{ν−1})] + (1/(2Δx_ν))[Q_{ν+1/2}Δv_{ν+1/2} − Q_{ν−1/2}Δv_{ν−1/2}] (5.1), i.e. numerical flux ½[f(u_ν) + f(u_{ν+1})] − ½Q_{ν+1/2}(v_{ν+1} − v_ν). Reference: entropy-conservative scheme (5.4) with g*_{ν+1/2} = ∫_{−1/2}^{1/2} g(v_{ν+1/2}(ξ)) dξ (5.2) and viscosity matrix Q*_{ν+1/2} = ∫_{−1/2}^{1/2} 2ξ B(v_{ν+1/2}(ξ)) dξ, B(v) = g_v(v) (5.5).",
+   "location": "(5.1) p. 471; (5.2) p. 471; (5.4)-(5.5) p. 472"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "System (2.1) with convex entropy U; entropy variables v = U_u(u)",
+    "location": "Section 2"
+   },
+   {
+    "hypothesis": "Essentially three-point scheme (admits viscosity form (5.1))",
+    "location": "p. 471"
+   },
+   {
+    "hypothesis": "Semi-discrete; 'only if' for three-point schemes p = 1",
+    "location": "Corollary 5.1, p. 472"
+   }
+  ],
+  "location": "p. 472, Corollary 5.1"
+ },
+ {
+  "id": "tadmor_2003_acta:08",
+  "sentence": "The conservative scheme d/dt u_ν(t) = −(1/(2Δx_ν))[f(u_{ν+1}) − f(u_{ν−1})] + (1/(2Δx_ν))[Q_{ν+1/2}Δv_{ν+1/2} − Q_{ν−1/2}Δv_{ν−1/2}] (5.22) is entropy-stable if the eigenvalues of (the symmetric part of) its viscosity coefficient matrix, Re Q_{ν+1/2}, satisfy min_λ λ[Re Q_{ν+1/2}] ≥ C_{ν+1/2}·|Δv_{ν+1/2}|. (5.23)",
+  "scheme": {
+   "definition": "Scheme (5.22) as in the sentence (essentially three-point viscosity form in entropy variables). C_{ν+1/2} is the constant in the cubic bound |⟨Δv_{ν+1/2}, Q*_{ν+1/2}Δv_{ν+1/2}⟩| ≤ C_{ν+1/2}·|Δv_{ν+1/2}|^3 (5.21) for the entropy-conservative viscosity (5.5).",
+   "location": "(5.22) p. 476; (5.21) p. 475"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "System (2.1) with convex entropy; entropy variables; semi-discrete",
+    "location": "Sections 2-5"
+   },
+   {
+    "hypothesis": "C_{ν+1/2} as in (5.21) (bound on the entropy-conservative viscosity, derived via the eigen-expansion (5.19)-(5.20))",
+    "location": "p. 475"
+   }
+  ],
+  "location": "p. 476, Theorem 5.3"
+ },
+ {
+  "id": "tadmor_2003_acta:09",
+  "sentence": "The scheme is entropy-stable if the eigenvalues of its viscosity coefficient matrix λ(P_{ν+1/2}) satisfy min_λ λ[P_{ν+1/2}] ≥ γ_{ν+1/2}|Δu_{ν+1/2}|. (5.27)",
+  "scheme": {
+   "definition": "Conservative scheme in standard form d/dt u_ν(t) = −(1/(2Δx_ν))[f(u_{ν+1}) − f(u_{ν−1})] + (1/(2Δx_ν))[P_{ν+1/2}Δu_{ν+1/2} − P_{ν−1/2}Δu_{ν−1/2}] (5.24), with numerical viscosity P_{ν+1/2} essentially H-symmetric: ||P_{ν+1/2}H_{ν+1/2} − H_{ν+1/2}P^T_{ν+1/2}|| ≤ δ_{ν+1/2}|Δu_{ν+1/2}| (5.25), H_{ν+1/2} = ∫_{−1/2}^{1/2} H(v_{ν+1/2}(ξ)) dξ + O(|Δu_{ν+1/2}|), 0 < (1/K) I_N ≤ H_{ν+1/2} ≤ K I_N (5.26), H = U_uu^{−1}.",
+   "location": "(5.24)-(5.26), p. 476"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Consider the conservative difference scheme (5.24) with numerical viscosity coefficient P_{ν+1/2}, which is essentially H-symmetric (5.25), (5.26).",
+    "location": "Theorem 5.4, p. 476"
+   },
+   {
+    "hypothesis": "γ_{ν+1/2} is a suitably large constant depending on (5.21), (5.25), (5.26) for which γ_{ν+1/2} ≥ K(C_{ν+1/2} + δ_{ν+1/2}) (5.28)",
+    "location": "p. 477"
+   },
+   {
+    "hypothesis": "System with convex entropy; semi-discrete",
+    "location": "Sections 2-5"
+   }
+  ],
+  "location": "pp. 476-477, Theorem 5.4"
+ },
+ {
+  "id": "tadmor_2003_acta:10",
+  "sentence": "The conservative Roe-type scheme (5.24), (5.33), (5.34) is entropy-stable, provided that its viscosity function p(·) satisfies p(ã_k) ≥ KC_{ν+1/2}·|Δu_{ν+1/2}|, ã_k := λ_k[Ã_{ν+1/2}]. (5.35)",
+  "scheme": {
+   "definition": "Scheme (5.24) with P_{ν+1/2} = p(Ã_{ν+1/2}) (5.33), p(Ã_{ν+1/2}) = R_{ν+1/2}·diag(p(ã_1), ..., p(ã_N))·R^{−1}_{ν+1/2} (5.34), where Ã_{ν+1/2} is a Lipschitz-continuous Roe matrix with Δf_{ν+1/2} = Ã_{ν+1/2}Δu_{ν+1/2} (5.30) and complete real eigensystem, taken as Ã_{ν+1/2} = B_{ν+1/2}·H^{−1}_{ν+1/2} (5.31) with cell averages B_{ν+1/2} = ∫_{−1/2}^{1/2} B(v_{ν+1/2}(ξ)) dξ, H_{ν+1/2} = ∫_{−1/2}^{1/2} H(v_{ν+1/2}(ξ)) dξ (5.32).",
+   "location": "Example 5.6, (5.30)-(5.34), pp. 477-478"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Roe matrix (5.31)-(5.32); with this choice P is H-symmetric so (5.25) holds with δ = 0",
+    "location": "p. 478"
+   },
+   {
+    "hypothesis": "H bounds (5.26) with constant K; C_{ν+1/2} from (5.21)",
+    "location": "pp. 475-476"
+   },
+   {
+    "hypothesis": "Semi-discrete; system with convex entropy",
+    "location": "Sections 2-5"
+   }
+  ],
+  "location": "p. 478, Theorem 5.7"
+ },
+ {
+  "id": "tadmor_2003_acta:11",
+  "sentence": "The conservative Roe-type scheme (5.24), (5.33), (5.34) is entropy-stable if its viscosity function, p(·), satisfies p(ã_k) ≥ (1/6)[Δa_k(u_ν) + ε_k|ã_k| + (1 + |ã_k|/ε_k) Const |Δu_{ν+1/2}|^2]. (5.40)",
+  "scheme": {
+   "definition": "Roe-type scheme (5.24), (5.33), (5.34) as in Example 5.6 (P_{ν+1/2} = p(Ã_{ν+1/2}) via the spectral decomposition of the Roe matrix Ã_{ν+1/2}); Δa_k(u_ν) = λ_k(A(u_{ν+1})) − λ_k(A(u_ν)).",
+   "location": "(5.24) p. 476; (5.30)-(5.34) pp. 477-478; p. 479"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Here ε_k > 0 are arbitrary parameters at our disposal.",
+    "location": "p. 480"
+   },
+   {
+    "hypothesis": "Eigensystem of the Roe matrix within O(|Δu|^2) of that of the mid-value Jacobian A(ξ = 0): |r̃_k − r_k(ξ=0)| + |ã_k − a_k(ξ=0)| ≤ Const|Δu_{ν+1/2}|^2 (5.39) / (A.4)",
+    "location": "p. 479; Appendix (A.4), p. 508"
+   },
+   {
+    "hypothesis": "H bounds (5.26); semi-discrete; system with convex entropy",
+    "location": "p. 476"
+   }
+  ],
+  "location": "pp. 479-480, Theorem 5.9 (proof in Appendix, pp. 507-512)"
+ },
+ {
+  "id": "tadmor_2003_acta:12",
+  "sentence": "The conservative scheme d/dt u_ν(t) = −(1/Δx_ν)[g*_{ν+1/2} − g*_{ν−1/2}], with a numerical flux g*_{ν+1/2} given by g*_{ν+1/2} = Σ_{j=1}^N [ψ(v^{j+1}_{ν+1/2}) − ψ(v^j_{ν+1/2})]/⟨ℓ^j_{ν+1/2}, Δv_{ν+1/2}⟩ · ℓ^j_{ν+1/2}, (6.3) is an entropy-conservative approximation consistent with (2.5).",
+  "scheme": {
+   "definition": "As in the sentence; {r^j_{ν+1/2}} an arbitrary set of N linearly independent N-vectors, {ℓ^j_{ν+1/2}} the dual set ⟨ℓ^j, r^k⟩ = δ_jk; intermediate states v^1 = v_ν, v^{j+1} = v^j + ⟨ℓ^j, Δv_{ν+1/2}⟩ r^j (6.1), so v^{N+1} = v_{ν+1} (6.2); ψ the entropy flux potential.",
+   "location": "(6.1)-(6.3), pp. 482-483"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Here, ψ is the entropy flux potential associated with the conserved entropy pair (U, F).",
+    "location": "p. 483"
+   },
+   {
+    "hypothesis": "{r^j} linearly independent with dual {ℓ^j}; quantities in (6.3) well defined by (6.6)",
+    "location": "pp. 483-484"
+   },
+   {
+    "hypothesis": "System with convex entropy; entropy variables; semi-discrete",
+    "location": "Section 2"
+   }
+  ],
+  "location": "p. 483, Theorem 6.1"
+ },
+ {
+  "id": "tadmor_2003_acta:13",
+  "sentence": "Then we have the following entropy-conservative scheme: d/dt u_ν(t) = −(1/(2Δx_ν))[Σ_{j=1}^N ⟨f(u^j_{ν+1/2}) + f(u^{j+1}_{ν+1/2}), r^j_{ν+1/2}⟩ℓ^j_{ν+1/2} − Σ_{j=1}^N ⟨f(u^j_{ν−1/2}) + f(u^{j+1}_{ν−1/2}), r^j_{ν−1/2}⟩ℓ^j_{ν−1/2}] + (1/(2Δx_ν))[Σ_{j=1}^N ⟨r^j_{ν+1/2}, Q^{j+1/2,*}_{ν+1/2} r^j_{ν+1/2}⟩⟨ℓ^j_{ν+1/2}, Δv_{ν+1/2}⟩ℓ^j_{ν+1/2} − Σ_{j=1}^N ⟨r^j_{ν−1/2}, Q^{j+1/2,*}_{ν−1/2} r^j_{ν−1/2}⟩⟨ℓ^j_{ν−1/2}, Δv_{ν−1/2}⟩ℓ^j_{ν−1/2}], Q^{j+1/2,*}_{ν+1/2} := ∫_{−1/2}^{1/2} 2ξ B(v^{j+1/2}_{ν+1/2}(ξ)) dξ. (6.8)",
+  "scheme": {
+   "definition": "As in the sentence; u^j_{ν+1/2} := u(v^j_{ν+1/2}) along the path (6.1); v^{j+1/2}_{ν+1/2}(ξ) := ½(v^j + v^{j+1}) + ξ⟨ℓ^j, Δv_{ν+1/2}⟩ r^j, −½ ≤ ξ ≤ ½ (6.4), the straight subpath between consecutive intermediate states; B = g_v.",
+   "location": "(6.4) p. 484; (6.8) p. 485"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Given a complete path in phase space, {u^j_{ν+1/2} := u(v^j_{ν+1/2})}_{j=1}^{N+1}, associated with left and right orthogonal sets ⟨ℓ^j_{ν+1/2}, r^k_{ν+1/2}⟩ = δ_jk, where r^j_{ν+1/2} is in the direction of v^{j+1}_{ν+1/2} − v^j_{ν+1/2}.",
+    "location": "Corollary 6.2, p. 485"
+   },
+   {
+    "hypothesis": "System with convex entropy; semi-discrete",
+    "location": "Section 2"
+   }
+  ],
+  "location": "p. 485, Corollary 6.2"
+ },
+ {
+  "id": "tadmor_2003_acta:14",
+  "sentence": "The semi-discrete scheme d/dt u_ν(t) = −(1/(2Δx_ν))[Σ_{j=1}^N ⟨f(u^j_{ν+1/2}) + f(u^{j+1}_{ν+1/2}), r^j_{ν+1/2}⟩ℓ^j_{ν+1/2} − ⟨f(u^j_{ν−1/2}) + f(u^{j+1}_{ν−1/2}), r^j_{ν−1/2}⟩ℓ^j_{ν−1/2}] + (1/(2Δx_ν))[Σ_{j=1}^N q^{j+1/2}_{ν+1/2}⟨ℓ^j_{ν+1/2}, Δv_{ν+1/2}⟩ℓ^j_{ν+1/2} − Σ_{j=1}^N q^{j+1/2}_{ν−1/2}⟨ℓ^j_{ν−1/2}, Δv_{ν−1/2}⟩ℓ^j_{ν−1/2}], (6.10) is entropy-stable if it contains more numerical viscosity than the entropy-conservative one in the sense that (6.9) holds.",
+  "scheme": {
+   "definition": "As in the sentence (6.10), with viscosity amplitudes q^{j+1/2}_{ν+1/2} along each subpath of the path (6.1); comparison condition (6.9): ⟨r^j_{ν+1/2}, Q^{j+1/2,*}_{ν+1/2} r^j_{ν+1/2}⟩ ≤ q^{j+1/2}_{ν+1/2}, with Q^{j+1/2,*} from (6.8).",
+   "location": "(6.9) p. 485; (6.10) p. 486"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "(6.9) holds for every j and every cell",
+    "location": "p. 485"
+   },
+   {
+    "hypothesis": "Path and dual bases as in Corollary 6.2; system with convex entropy; semi-discrete",
+    "location": "p. 485"
+   }
+  ],
+  "location": "p. 486, Theorem 6.3"
+ },
+ {
+  "id": "tadmor_2003_acta:15",
+  "sentence": "The difference scheme (6.10), (6.12) is a second-order accurate entropy-stable approximation of (2.1).",
+  "scheme": {
+   "definition": "Scheme (6.10) with viscosity amplitude along the j-wave q^{j+1/2}_{ν+1/2} = ∫_{−1/2}^{1/2} (¼ − ξ^2) ⟨∇_u a_j(u^{j+1/2}_{ν+1/2}(ξ)), r^j_{ν+1/2}⟩^+ dξ (6.12), path breakpoints u^j_{ν+1/2} along the (approximate) Riemann solution, w_k ∼ r^k the normalized eigensystem of A.",
+   "location": "(6.10) p. 486; (6.11)-(6.12) p. 487"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Symmetric case where entropy and conservative variables coincide, B(v) = A(u)",
+    "location": "p. 487"
+   },
+   {
+    "hypothesis": "Subpaths chosen along the eigensystem of A at the Riemann-solution breakpoints (Lax 1957), so all but one term of (6.11) vanish to higher order in |Δu|",
+    "location": "p. 487"
+   }
+  ],
+  "location": "p. 488, Corollary 6.4"
+ },
+ {
+  "id": "tadmor_2003_acta:16",
+  "sentence": "No artificial dissipation is added in shocks and, in particular, it has the desirable property of keeping the sharpness of shock profiles.",
+  "scheme": {
+   "definition": "Scheme (6.10), (6.12) as in tadmor_2003_acta:15.",
+   "location": "pp. 486-487"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Symmetric case B(v) = A(u); path along the (approximate) Riemann solution",
+    "location": "p. 487"
+   }
+  ],
+  "location": "p. 488, Corollary 6.4"
+ },
+ {
+  "id": "tadmor_2003_acta:17",
+  "sentence": "The following Lax–Wendroff-type difference scheme is a second-order accurate entropy-stable approximation of (2.1): d/dt u_ν(t) = −(1/(2Δx_ν))[Σ_{j=1}^N ⟨f(u^j_{ν+1/2}) + f(u^{j+1}_{ν+1/2}), r^j_{ν+1/2}⟩ℓ^j_{ν+1/2} − ⟨f(u^j_{ν−1/2}) + f(u^{j+1}_{ν−1/2}), r^j_{ν−1/2}⟩ℓ^j_{ν−1/2}] + (1/(8Δx_ν))[Σ_{j=1}^N [a_j(u^{j+1}_{ν+1/2}) − a_j(u^j_{ν+1/2})]^+ ℓ^j_{ν+1/2} − Σ_{j=1}^N [a_j(u^{j+1}_{ν−1/2}) − a_j(u^j_{ν−1/2})]^+ ℓ^j_{ν−1/2}]. (6.14)",
+  "scheme": {
+   "definition": "As in the sentence (6.14); obtained from (6.10), (6.12) via the upper bound ∫(¼ − ξ^2)⟨∇_u a_j(u(ξ)), r^j⟩^+ dξ ≤ ¼[a_j(u^{j+1}_{ν+1/2}) − a_j(u^j_{ν+1/2})]^+ ⟨ℓ^j_{ν+1/2}, Δv_{ν+1/2}⟩ (6.13) (as printed).",
+   "location": "(6.13)-(6.14), p. 488"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Path connecting u^j and u^{j+1} chosen along the (approximate) Riemann solution, so the integrand of (6.12) does not change sign",
+    "location": "p. 488"
+   },
+   {
+    "hypothesis": "Symmetric case B = A as in the derivation of (6.12)",
+    "location": "p. 487"
+   }
+  ],
+  "location": "p. 488, Corollary 6.5"
+ },
+ {
+  "id": "tadmor_2003_acta:18",
+  "sentence": "No artificial dissipation is added in shocks and in particular, it has the desirable property of keeping the sharpness of shock profiles.",
+  "scheme": {
+   "definition": "Lax–Wendroff-type scheme (6.14), as in tadmor_2003_acta:17.",
+   "location": "p. 488"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Path along the (approximate) Riemann solution; symmetric case",
+    "location": "pp. 487-488"
+   }
+  ],
+  "location": "p. 488, Corollary 6.5"
+ },
+ {
+  "id": "tadmor_2003_acta:19",
+  "sentence": "The Crank–Nicolson scheme (7.22), (7.23) is entropy-stable (and, respectively, entropy-conservative), if and only if the semi-discrete scheme associated with the numerical flux g(·) is entropy-stable (respectively, entropy-conservative).",
+  "scheme": {
+   "definition": "v^{n+1/2} := ∫_{−1/2}^{1/2} v(½(u^n + u^{n+1}) + ξΔu^{n+1/2}) dξ, Δu^{n+1/2} = u^{n+1} − u^n (7.22); u^{n+1}_ν = u^n_ν − (Δt/Δx)[g_{ν+1/2}(v^{n+1/2}) − g_{ν−1/2}(v^{n+1/2})] (7.23), where g is the essentially three-point numerical flux of the semi-discrete scheme (7.1)-(7.2).",
+   "location": "(7.1)-(7.2) pp. 488-489; (7.22)-(7.23) p. 494"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Entropy-weighted mid-value (7.22) (not the arithmetic mean, except in the symmetric case)",
+    "location": "p. 494"
+   },
+   {
+    "hypothesis": "System with convex entropy; implicit system (7.23) solvable",
+    "location": "Section 7"
+   }
+  ],
+  "location": "p. 494, Corollary 7.4"
+ },
+ {
+  "id": "tadmor_2003_acta:20",
+  "sentence": "Then the following cell entropy inequality holds: U(u^{n+1}_ν) ≤ ½(U(u^{n+1}_{ν+1/2}) + U(u^{n+1}_{ν−1/2})) ≤ U(u^n_ν) − (Δt/Δx)[F(u^n_{ν+1}) − F(u^n_{ν−1})] + (Δt/(2Δx))[∫_0^1 ⟨U'(u^n_{ν+1/2}(s)), p_{ν+1/2}(u^n_{ν+1} − u^n_ν)⟩ ds − ∫_0^1 ⟨U'(u^n_{ν−1/2}(s)), p_{ν−1/2}(u^n_ν − u^n_{ν−1})⟩ ds].",
+  "scheme": {
+   "definition": "Fully discrete scalar scheme u^{n+1}_ν = u^n_ν − (Δt/(2Δx))[f(u^n_{ν+1}) − f(u^n_{ν−1})] + (Δt/(2Δx))[P_{ν+1/2}(u^n_{ν+1} − u^n_ν) − P_{ν−1/2}(u^n_ν − u^n_{ν−1})] (8.1) (scalar P = p), decomposed as u^{n+1}_ν = (u^{n+1}_{ν+1/2} + u^{n+1}_{ν−1/2})/2 with u^{n+1}_{ν+1/2} := u^n_ν − (Δt/Δx)[f(u^n_{ν+1}) − f(u^n_ν)] + (Δt/Δx)P_{ν+1/2}(u^n_{ν+1} − u^n_ν) and u^{n+1}_{ν−1/2} analogous; u^n_{ν+1/2}(s) := u^n_ν + s(u^n_{ν+1} − u^n_ν), u^n_{ν+1/2}(r, s) := u^n_ν + s(1 − r)(u^n_{ν+1} − u^n_ν) (8.4).",
+   "location": "(8.1) p. 494; decomposition p. 494; (8.4) p. 495"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Consider the fully discrete scalar scheme (8.1) and assume the CFL condition (Δt/Δx)|a(u^n_{ν+1/2}(s))| ≤ (Δt/Δx)p_{ν+1/2} ≤ I − (Δt/Δx)|a(u^n_{ν+1/2}(r, s))| (8.8) is fulfilled. (I printed for the scalar 1.)",
+    "location": "Corollary 8.1, pp. 496-497"
+   },
+   {
+    "hypothesis": "Any convex entropy pair (U, F) of the scalar law; a = f'",
+    "location": "Section 8, pp. 494-496"
+   }
+  ],
+  "location": "pp. 496-497, Corollary 8.1"
+ },
+ {
+  "id": "tadmor_2003_acta:21",
+  "sentence": "Then the following cell entropy inequality holds for the quadratic entropy pair U(u) = |u|^2/2, F(u) = ∫^u f(w)dw − ⟨u, f(u)⟩: U(u^{n+1}_ν) ≤ ½(U(u^{n+1}_{ν+1/2}) + U(u^{n+1}_{ν−1/2})) ≤ U(u^n_ν) − (Δt/(2Δx))(F(u^n_{ν+1}) − F(u^n_{ν−1})) + (Δt/(2Δx))(∫_0^1 ⟨U'(v^n_{ν+1/2}(s)), P_{ν+1/2}(u^n_{ν+1} − u^n_ν)⟩ ds − ∫_0^1 ⟨U'(u^n_{ν−1/2}(s)), P_{ν−1/2}(u^n_ν − u^n_{ν−1})⟩ ds).",
+  "scheme": {
+   "definition": "Fully discrete scheme (8.1) for a symmetric system, u^{n+1}_ν = u^n_ν − (Δt/(2Δx))[f(u^n_{ν+1}) − f(u^n_{ν−1})] + (Δt/(2Δx))[P_{ν+1/2}(u^n_{ν+1} − u^n_ν) − P_{ν−1/2}(u^n_ν − u^n_{ν−1})], with the left/right decomposition and homotopy variables (8.4) as in Corollary 8.1; |A| defined by spectral decomposition (footnote 5).",
+   "location": "(8.1) p. 494; pp. 497-498"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Consider the fully discrete scheme (8.1) consistent with the symmetric system (2.1) and assume the CFL condition (Δt/Δx)|A(u^n_{ν+1/2}(s))| ≤ (Δt/Δx)P_{ν+1/2} ≤ I − (Δt/Δx)|A(u^n_{ν+1/2}(r, s))| (8.10) is fulfilled.",
+    "location": "Corollary 8.2, p. 498"
+   },
+   {
+    "hypothesis": "Symmetric system (A = f_u symmetric), quadratic entropy only; C(s) = P − A(u(s)) symmetric",
+    "location": "p. 497"
+   }
+  ],
+  "location": "p. 498, Corollary 8.2"
+ },
+ {
+  "id": "tadmor_2003_acta:22",
+  "sentence": "The resulting five-point scheme (9.5), (9.6), (9.7) is entropy-conservative, and it is of (at least) third-order accuracy provided Q**(v, v, v) = B(v).",
+  "scheme": {
+   "definition": "d/dt u_ν(t) = −(1/Δx_ν)[g**_{ν+1/2} − g**_{ν−1/2}] (9.5), g**_{ν+1/2} = g(v_{ν−1}, v_ν, v_{ν+1}, v_{ν+2}) = ∫_{−1/2}^{1/2} g(v_{ν+1/2}(ξ)) dξ − (1/12)[Q**_{ν+3/2}(v_{ν+2} − v_{ν+1}) − Q**_{ν−1/2}(v_ν − v_{ν−1})] (9.6), where Q**_{ν+1/2} = Q**(v_{ν−1}, v_ν, v_{ν+1}) (9.7) is a secondary viscosity coefficient.",
+   "location": "(9.5)-(9.7), p. 502"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Q**(v, v, v) = B(v) (for the accuracy part)",
+    "location": "p. 502"
+   },
+   {
+    "hypothesis": "System with convex entropy; entropy variables; semi-discrete",
+    "location": "Section 2"
+   }
+  ],
+  "location": "p. 502, Theorem 9.1 (LeFloch and Rohde 2000, Section 3)"
+ },
+ {
+  "id": "tadmor_2003_acta:23",
+  "sentence": "Then we have ⟨Δv_{ν+1/2}, Q_{ν+1/2}Δv_{ν+1/2}⟩ ≥ Σ_{k=1}^N [p(ã_k) − Const|Δv_{ν+1/2}|^2] ∫_{−1/2}^{1/2} |⟨r_k(ξ), Δv_{ν+1/2}⟩|^2 dξ. (A.5)",
+  "scheme": {
+   "definition": "Roe-type scheme d/dt u_ν(t) = −(1/(2Δx_ν))[f(u_{ν+1}) − f(u_{ν−1})] + (1/(2Δx_ν))[p_{ν+1/2}Δu_{ν+1/2} − p_{ν−1/2}Δu_{ν−1/2}], p_{ν+1/2} = p(Ã_{ν+1/2}) (A.1), rewritten in entropy variables (A.2) with Q_{ν+1/2} = ∫_{−1/2}^{1/2} p(Ã_{ν+1/2}) H(ξ) dξ, H(ξ) ≡ H(v_{ν+1/2}(ξ)) (A.3).",
+   "location": "Appendix, (A.1)-(A.3), pp. 507-508"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Let {r̃_k, ã_k} be the eigensystem of Ã_{ν+1/2}, and assume that |r̃_k − r_k(ξ=0)| + |ã_k − a_k(ξ=0)| ≤ Const|Δv_{ν+1/2}|^2. (A.4)",
+    "location": "Lemma A1, p. 508"
+   },
+   {
+    "hypothesis": "H(ξ) ≤ K·I_N (5.26); orthonormal system {H^{−1/2}(ξ) r_k(ξ)} (5.18)",
+    "location": "pp. 475, 510"
+   }
+  ],
+  "location": "p. 508, Lemma A1"
+ },
+ {
+  "id": "tadmor_2003_acta:24",
+  "sentence": "Then, for arbitrary ε_k > 0, we have ⟨Δv_{ν+1/2}, Q*_{ν+1/2}Δv_{ν+1/2}⟩ ≤ Σ_{k=1}^N (1/6)[Δa_k(u_ν) + ε_k|ã_k| + (1 + |ã_k|/ε_k) Const |Δv_{ν+1/2}|^2] × ∫_{−1/2}^{1/2} |⟨r_k(ξ), Δv_{ν+1/2}⟩|^2 dξ. (A.14)",
+  "scheme": {
+   "definition": "Entropy-conservative scheme (5.2), (5.3) (straight-path flux g*_{ν+1/2} = ∫_{−1/2}^{1/2} g(v_{ν+1/2}(ξ)) dξ) with viscosity matrix Q*_{ν+1/2} = ∫_{−1/2}^{1/2} 2ξB(v_{ν+1/2}(ξ)) dξ (5.5); Δa_k(u_ν) ≡ a_k(u_{ν+1}) − a_k(u_ν), a_k = λ_k(A(u)).",
+   "location": "(5.2)-(5.5), pp. 471-472; Lemma A2, p. 510"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Let Q*_{ν+1/2} be the viscosity matrix associated with the entropy-conservative scheme (5.2), (5.3). Let Δa_k(u_ν) ≡ a_k(u_{ν+1}) − a_k(u_ν) denote the jump of the kth eigenvalue, λ_k(A(u)), from the state on the left, u_ν, to its right neighbour u_{ν+1}.",
+    "location": "Lemma A2, p. 510"
+   },
+   {
+    "hypothesis": "Roe-matrix eigensystem closeness (A.4) (used in the proof to replace a_k(0) by ã_k); H bounds (5.26)",
+    "location": "pp. 508, 511"
+   }
+  ],
+  "location": "p. 510, Lemma A2"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:01",
+  "sentence": "In this paper, a new fifth-order weighted essentially non-oscillatory scheme is developed.",
+  "scheme": {
+   "definition": "WENO5M: df/dx|_{x_j} ≈ (f^_{j+1/2} - f^_{j-1/2})/Δx (48a), f^_{j±1/2} = sum_{k=0}^{2} ω^(M)_k f^k_{j±1/2} (48b), with candidate fluxes f^0_{j+1/2} = (1/6)(2f_{j-2} - 7f_{j-1} + 11f_j), f^1_{j+1/2} = (1/6)(-f_{j-1} + 5f_j + 2f_{j+1}), f^2_{j+1/2} = (1/6)(2f_j + 5f_{j+1} - f_{j+2}) (15); mapped weights ω^(M)_k = α*_k / sum_i α*_i (46), α*_k = g_k(ω^(JS)_k) (44), g_k(ω) = ω(ω̄_k + ω̄_k^2 - 3ω̄_k ω + ω^2)/(ω̄_k^2 + ω(1 - 2ω̄_k)) (43); ω^(JS)_k = α_k/sum_i α_i, α_k = ω̄_k/(ε + β_k)^p (30), ideal weights ω̄ = 1/10, 6/10, 3/10 (21), smoothness indicators β_k (37); ε = 10^-40 in the tests. Time stepping in tests: third order Runge-Kutta (52).",
+   "location": "eqs. (15) p. 548, (21) p. 549, (30) p. 551, (37) p. 552, (43) p. 555, (44), (46) p. 556, (48) p. 557, (52) p. 558"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Smooth solutions; fifth order also near critical points where f' = 0 (first-order critical points)",
+    "location": "p. 557, after (47)"
+   },
+   {
+    "hypothesis": "Order analysis with ε = 0 (ε assumed 0 in the analysis)",
+    "location": "p. 551, Sec. 4.1; p. 565, Sec. 6"
+   },
+   {
+    "hypothesis": "For higher-order critical points (n_CP = r-1 = 2 for r = 3, i.e. f' = f'' = 0) the mapping is ineffective and the rate is 2",
+    "location": "p. 565, Sec. 6; Table 10, p. 566"
+   }
+  ],
+  "location": "p. 542, Abstract"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:02",
+  "sentence": "Necessary and sufficient conditions on the weights for fifth-order convergence are derived; one more condition than previously published is found.",
+  "scheme": {
+   "definition": "Class of fifth-order WENO schemes on the three candidate stencils of Fig. 3: f^_{j±1/2} = sum_{k=0}^{2} ω_k f^k_{j±1/2} (12), (22), candidate fluxes (15), ideal weights ω̄ = 1/10, 6/10, 3/10 (21), derivative approximated by (f^_{j+1/2} - f^_{j-1/2})/Δx (6). Conditions (29): sum_k (ω_k - ω̄_k) = O(Δx^6) (29a); (3ω^(+)_1 - 3ω^(-)_1 - ω^(+)_2 + ω^(-)_2 + ω^(+)_3 - ω^(-)_3) = O(Δx^3) (29b, as printed); ω_k - ω̄_k = O(Δx^2) (29c).",
+   "location": "eqs. (6) p. 545, (12) p. 547, (15) p. 548, (21) p. 549, (26)-(29) p. 550"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Smooth f; Taylor expansions of the candidate fluxes (16)-(17)",
+    "location": "p. 548"
+   },
+   {
+    "hypothesis": "Conditions apply to the + and - interface weights; the previous (Jiang-Shu) conditions correspond to (29a) and (29c) only",
+    "location": "p. 550"
+   }
+  ],
+  "location": "p. 542, Abstract"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:03",
+  "sentence": "A detailed analysis reveals that the version of this scheme implemented by Jiang and Shu [G.-S. Jiang, C.-W. Shu, Efficient implementation of weighted ENO schemes, J. Comput. Phys. 126 (1996) 202–228] is, in general, only third-order accurate at critical points.",
+  "scheme": {
+   "definition": "WENO5 of Jiang and Shu: df/dx|_{x_j} = (f^_{j+1/2} - f^_{j-1/2})/Δx (41a), f^_{j±1/2} = sum_{k=0}^{2} ω^(JS)_k f^k_{j±1/2} (41b), candidate fluxes (15), ω^(JS)_k = α_k / sum_i α_i, α_k = ω̄_k/(ε + β_k)^p (30), ideal weights 1/10, 6/10, 3/10 (21), β_0 = (13/12)(f_{j-2} - 2f_{j-1} + f_j)^2 + (1/4)(f_{j-2} - 4f_{j-1} + 3f_j)^2, β_1 = (13/12)(f_{j-1} - 2f_j + f_{j+1})^2 + (1/4)(f_{j+1} - f_{j-1})^2, β_2 = (13/12)(f_j - 2f_{j+1} + f_{j+2})^2 + (1/4)(3f_j - 4f_{j+1} + f_{j+2})^2 (37); Jiang-Shu recommend ε = 10^-6.",
+   "location": "eqs. (15) p. 548, (21) p. 549, (30) p. 551, (37) p. 552, (41) p. 553"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Critical points where f' = 0 and f''' ≠ 0 (f' = O(Δx) near them)",
+    "location": "p. 552, Sec. 4.2; p. 543"
+   },
+   {
+    "hypothesis": "ε assumed 0 in the analysis (ε small relative to β_k); with larger ε the weights approach the ideal ones and the order changes",
+    "location": "p. 551 Sec. 4.1; pp. 552-555 Sec. 4.3, Table 3"
+   }
+  ],
+  "location": "p. 542, Abstract"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:04",
+  "sentence": "The magnitude of ε, a parameter which keeps the weights bounded, and the level of grid resolution are shown to determine the order of the scheme in a non-trivial way.",
+  "scheme": {
+   "definition": "WENO5 of Jiang and Shu, (41) with weights (30) and indicators (37), parameter ε > 0 in α_k = ω̄_k/(ε + β_k)^p.",
+   "location": "eqs. (30) p. 551, (37) p. 552, (40)-(41) pp. 553"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Smooth solution with critical points (f' = 0, f''' ≠ 0); comparison over ε ∈ {10^-40, 10^-15, 10^-6} and grids Δx from 10^-3 down",
+    "location": "pp. 553-555, Sec. 4.5, Tables 2-3; pp. 559-561, Tables 7-8, Fig. 7"
+   }
+  ],
+  "location": "p. 542, Abstract"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:05",
+  "sentence": "A simple modification of the original scheme is found to be sufficient to give optimal order convergence even near critical points.",
+  "scheme": {
+   "definition": "WENO5M (48): Jiang-Shu weights ω^(JS)_k (30), (37) mapped by g_k(ω) = ω(ω̄_k + ω̄_k^2 - 3ω̄_k ω + ω^2)/(ω̄_k^2 + ω(1 - 2ω̄_k)) (43), α*_k = g_k(ω^(JS)_k) (44), ω^(M)_k = α*_k / sum_i α*_i (46); candidate fluxes (15).",
+   "location": "eqs. (43) p. 555, (44), (46) p. 556, (48) p. 557"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Critical points where f' = 0 (with f'' ≠ 0, i.e. n_CP = 1); for n_CP = r-1 the mapping is ineffective",
+    "location": "p. 557, after (47); p. 565, Sec. 6"
+   },
+   {
+    "hypothesis": "Analysis with ε = 0; holds even for very small ε (10^-40 in tests)",
+    "location": "p. 557; p. 566"
+   },
+   {
+    "hypothesis": "Smooth solution",
+    "location": "p. 556-557"
+   }
+  ],
+  "location": "p. 542, Abstract"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:06",
+  "sentence": "It has been shown that the previously published constraints for fifth-order accurate WENO schemes are incomplete.",
+  "scheme": {
+   "definition": "Class of fifth-order WENO schemes on the three candidate stencils (12), (15), (21); previously published constraints are sum ω_k = 1 and ω_k = ω̄_k + O(Δx^2) (Jiang-Shu (2.14) with r = 3), i.e. (29a) and (29c) only.",
+   "location": "eqs. (12) p. 547, (15) p. 548, (21) p. 549, (29) p. 550"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Smooth solution; accuracy judged on the flux difference (f^_{j+1/2} - f^_{j-1/2})/Δx rather than on each flux",
+    "location": "pp. 549-550"
+   }
+  ],
+  "location": "p. 566, Section 7 Conclusion"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:07",
+  "sentence": "The extensions to higher orders are similarly afflicted near critical points.",
+  "scheme": {
+   "definition": "Higher-order WENO schemes ((2r-1)th order from r-th order ENO stencils, up to 11th order) with Jiang-Shu-type weights; not defined in this source; outlined in Balsara and Shu [9] as cited on pp. 543 and 565.",
+   "location": "not defined in this source; defined in D. Balsara, C.-W. Shu [9] as cited on p. 565"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Taylor analysis under the assumption ε = 0, r ≤ 6",
+    "location": "p. 565, Sec. 6, eq. (60)"
+   },
+   {
+    "hypothesis": "Near critical points of order n_CP ≥ 1",
+    "location": "p. 565, Table 10 p. 566"
+   }
+  ],
+  "location": "p. 566, Section 7 Conclusion"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:08",
+  "sentence": "Former algorithms for finding these weights do not satisfy this incomplete set of criteria in the neighborhood of critical points and, in the worst case, result in (r − 1)th order convergence for smooth flows.",
+  "scheme": {
+   "definition": "WENO schemes with Jiang-Shu weights (30) and indicators of the form (35)/(37) and their higher-order extensions (r up to 6, Balsara-Shu [9], not defined in this source).",
+   "location": "eqs. (30) p. 551, (35)-(37) pp. 551-552; higher orders as cited on p. 565"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "ε = 0 in the analysis",
+    "location": "p. 551; p. 565"
+   },
+   {
+    "hypothesis": "Worst case is a critical point of order n_CP = r-1; rate formula (60) for r ≤ 6",
+    "location": "p. 565, eq. (60); Table 10, p. 566"
+   },
+   {
+    "hypothesis": "Smooth flow",
+    "location": "p. 566"
+   }
+  ],
+  "location": "p. 566, Section 7 Conclusion"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:09",
+  "sentence": "A correction is given which achieves the full (2r − 1)th order accuracy in the neighborhood of critical points where f' = 0, even for very small ε.",
+  "scheme": {
+   "definition": "Mapped WENO: weights ω^(JS)_k mapped by g_k (43), α*_k = g_k(ω^(JS)_k) (44), normalized (46), applied once or twice (Sec. 6); for r = 3 this is WENO5M (48).",
+   "location": "eqs. (43)-(48), pp. 555-557; Sec. 6, p. 565"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Critical points with 1 ≤ n_CP < r-1; for n_CP = r-1 the mappings are ineffective",
+    "location": "p. 565, Sec. 6"
+   },
+   {
+    "hypothesis": "One or two applications of the mapping (Table 10)",
+    "location": "p. 565; Table 10, p. 566"
+   },
+   {
+    "hypothesis": "ε = 0 analysis; ε = 10^-40 in the tests",
+    "location": "pp. 556-557, 565"
+   }
+  ],
+  "location": "p. 566, Section 7 Conclusion"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:10",
+  "sentence": "Lastly, while it is clear that the improvement described here allows true fifth-order convergence rates and consequent high accuracy to be realized when approximating smooth solutions, the improvement in accuracy is more modest when flows with embedded discontinuities are considered.",
+  "scheme": {
+   "definition": "WENO5M (48) with mapped weights (43)-(46), compared with WENO5 (41).",
+   "location": "eqs. (41) p. 553, (43)-(48) pp. 555-557"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Smooth solutions, critical points at most first order (n_CP = 1)",
+    "location": "p. 557; Sec. 6 p. 565"
+   },
+   {
+    "hypothesis": "ε = 0 analysis (10^-40 in tests)",
+    "location": "pp. 556-557"
+   },
+   {
+    "hypothesis": "For flows with discontinuities both schemes converge at roughly first order or less; WENO5M has about 10% less L1 error on the Sod problem",
+    "location": "pp. 564-565, Table 9"
+   }
+  ],
+  "location": "p. 566, Section 7 Conclusion"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:11",
+  "sentence": "However, in both cases the rate of convergence dramatically drops to no more than first order.",
+  "scheme": {
+   "definition": "WENO5 (41) and WENO5M (48) applied to flows with embedded discontinuities (Euler equations, Roe flux, third order RK (52)).",
+   "location": "eqs. (41) p. 553, (48) p. 557, (52) p. 558; Sec. 5.7, p. 564"
+  },
+  "hypotheses": [
+   {
+    "hypothesis": "Flows with embedded discontinuities (shocks, contacts); L1 norm",
+    "location": "pp. 564-565, Table 9"
+   }
+  ],
+  "location": "p. 566, Section 7 Conclusion"
+ },
+ {
+  "id": "borges_costa_don_2006_wenoz:01",
+  "sentence": "Through the novel use of higher order information already present in the framework of the classical scheme, new smoothness indicators are devised and we obtain a new WENO scheme with less dissipation than the classical WENO of Jiang and Shu [2], with the same computational cost, and a slightly better performance than the improved mapped version of Henrick et al [3].",
+  "scheme": "1D scalar u_t + f(u)_x = 0, conservative finite difference (Sec. 2, eqs. (2)-(3)): du_i/dt = -(1/dx)(h_{i+1/2} - h_{i-1/2}) (our text extraction of eq. (3) shows no leading minus sign; we take it as lost in extraction, since eq. (2) reads du_i/dt = -df/dx), with f(x) = (1/dx) int_{x-dx/2}^{x+dx/2} h(xi) dxi. Reconstruction (eqs. (4)-(5)): vhat_{i+1/2} = sum_{k=0}^2 omega_k fhat_k(x_{i+1/2}), fhat_k(x_{i+1/2}) = sum_{j=0}^2 c_{kj} f_{i-k+j}. Classical (WENO-JS) weights (eq. (6)): omega_k = alpha_k / sum_l alpha_l, alpha_k = d_k/(beta_k + eps)^p, p = 2, d_0 = 3/10, d_1 = 3/5, d_2 = 1/10; beta_0 = 13/12 (f_{i-2} - 2f_{i-1} + f_i)^2 + 1/4 (f_{i-2} - 4f_{i-1} + 3f_i)^2, beta_1 = 13/12 (f_{i-1} - 2f_i + f_{i+1})^2 + 1/4 (f_{i-1} - f_{i+1})^2, beta_2 = 13/12 (f_i - 2f_{i+1} + f_{i+2})^2 + 1/4 (3f_i - 4f_{i+1} + f_{i+2})^2 (eqs. (8)-(10)). WENO-M: omega mapped by g_k(omega) = omega (d_k + d_k^2 - 3 d_k omega + omega^2)/(d_k^2 + omega(1 - 2 d_k)) (eq. (14)). WENO-Z (Sec. 3): tau_5 = max(|beta_0 - beta_2|, eps) (eq. (18)); beta^Z_k = (beta_k + eps)/(beta_k + tau_5) (eq. (20)); omega^Z_k = alpha^Z_k / sum_l alpha^Z_l, alpha^Z_k = d_k / beta^Z_k (p = 1) (eq. (21)). Time integration for the tests is not printed in the part we sampled.",
+  "hypotheses": [
+   {
+    "hypothesis": "comparison made by numerical experiments: linear advection of a discontinuous function (Fig. 4), 1D Euler shock-density wave interaction and interacting blast waves (Sec. 4)",
+    "location": "Sec. 4; Conclusions"
+   },
+   {
+    "hypothesis": "scalar 1D analysis; systems and multi-D said to 'present no extra complexity'",
+    "location": "Sec. 2, first paragraph"
+   }
+  ],
+  "location": "Abstract, sentence 2 (p. 1)"
+ },
+ {
+  "id": "borges_costa_don_2006_wenoz:02",
+  "sentence": "We show that the enhancements of the new scheme come from its ability to assign substantially larger weights to discontinuous stencils than the previous versions of WENO.",
+  "scheme": "WENO-Z weights of eqs. (18)-(21), compared with WENO-JS (eq. (6), p = 2) and WENO-M (eq. (14)); see item 01 for all formulas.",
+  "hypotheses": [
+   {
+    "hypothesis": "shock located in stencil S_2 only, S_0 and S_1 smooth, so beta_2 > beta_k for k = 0, 1",
+    "location": "Sec. 3, before eq. (24)"
+   },
+   {
+    "hypothesis": "eps = 0 in the analysis",
+    "location": "Sec. 3, after Remark 2"
+   }
+  ],
+  "location": "Abstract, sentence 3 (p. 1)"
+ },
+ {
+  "id": "borges_costa_don_2006_wenoz:03",
+  "sentence": "A set of new smoothness indicators was devised, resulting in a less dissipative approximation near discontinuities.",
+  "scheme": "WENO-Z, eqs. (18)-(21); see item 01.",
+  "hypotheses": [
+   {
+    "hypothesis": "evidence from the Sec. 4 numerical experiments (advection, shock-density wave, blast waves)",
+    "location": "Sec. 5, sentence 3"
+   }
+  ],
+  "location": "Sec. 5 Conclusions, sentence 2 (pp. 13-14)"
+ },
+ {
+  "id": "borges_costa_don_2006_wenoz:04",
+  "sentence": "Nevertheless, it inherits the same theoretical deficiency of the classical WENO at critical points, no relevant influence at problems with shocks have been found.",
+  "scheme": "WENO-Z, eqs. (18)-(21); see item 01. Sufficient condition for fifth order (eq. (12)): omega^{+-}_k = d_k + O(dx^3). Taylor expansions (eqs. (15)-(17)): beta_0 = v'^2 dx^2 + (13/12 v''^2 - 2/3 v' v''') dx^4 - (13/6 v'' v''' - 1/2 v' v'''') dx^5 + O(dx^6); beta_1 = v'^2 dx^2 + (13/12 v''^2 + 1/3 v' v''') dx^4 + O(dx^6); beta_2 = v'^2 dx^2 + (13/12 v''^2 - 2/3 v' v''') dx^4 + (13/6 v'' v''' - 1/2 v' v'''') dx^5 + O(dx^6).",
+  "hypotheses": [
+   {
+    "hypothesis": "critical point: v'(x_i) = 0",
+    "location": "Sec. 2, paragraph after eq. (14)"
+   },
+   {
+    "hypothesis": "eps = 0",
+    "location": "Sec. 3, after Remark 2"
+   }
+  ],
+  "location": "Sec. 5 Conclusions, sentence 6 (p. 14)"
+ }
+]
