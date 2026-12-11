@@ -2333,26 +2333,39 @@ def _lw_tv_tex(t: dict | None = None) -> str:
     return "\n".join(out) + "\n"
 
 
-# the commit of main with the measured run's key: the run at d8689dd (2026-12-02) was made at the head of a work branch
-# that was rebased onto main before the merge, so d8689dd is in no public ref (tests: OFF_HISTORY); its twin is the
-# commit where the key begins on the rebased history (measure_lean.commit_with_key on the store's key). If the merge
-# rebases again, set this to commit_with_key's answer then and regenerate numbers.tex. Earlier: 41167ab was its own
-# twin (the run before it, at 991f974, was made on a work branch; its twin is 0830584: docs/lean-certificates.md).
-# 2026-12-10: the run at 91f73b8 (the orbit check's degenerate route) was also made on a work branch, whose key began
-# at b609dd9; the branch was rebased onto main at its merge (91f73b8 -> 4746c9f, b609dd9 -> 97d3ec6, same key), so
-# the twin is 97d3ec6
-MAIN_MEASURED_TWIN = "97d3ec670c7f275b486a72a9f356cdb8c5b6aa99"
-
-
-def _measured_twin(ml) -> str:
-    """MAIN_MEASURED_TWIN, after checking (where the history has that commit) that its Lean key, the git tree id
-    of every key path with the toolchain and the Mathlib revision, is the key that the store of the measured run
-    records. In a checkout without the commit the id is returned unchecked; a test repeats the comparison and
-    skips there."""
+# The TWIN of the measured run (numbers.tex: lean.main.twin). Definition: with K the Lean key that the measured run's
+# store records (MAIN_MEASURED_STORE["key"]: the git tree id of every key path, the toolchain, the Mathlib rev), the
+# twin is the commit T on HEAD's first-parent history where K begins: lean_key(T) == K and T's first parent, if it
+# has one, has another key. It is measure_lean.commit_with_key(K, "HEAD"). It is computed, never pinned: the measured
+# run is made on a work branch, and the merge gate rebases the branch, which gives T a new id but keeps its trees, so
+# the twin is found again after the rebase and no file has to be edited for it (until 2026-12-11 the id was pinned
+# here, MAIN_MEASURED_TWIN, and rewritten on every rebase). The measured commit itself (lean.main.measured.commit)
+# stays the run's own commit, off the history once rebased (tests/test_paper_numbers.py, OFF_HISTORY).
+def measured_twin(ml=None) -> str:
+    """The twin (definition above), checked: it exists, is an ancestor of HEAD, has the store's key, and its first
+    parent (if any) has another. Raises, naming what is missing, where the history is shallow or absent, or where no
+    commit of HEAD's first-parent history has the key; it never returns an unchecked id."""
+    ml = ml or _measure_lean()
     key = ml.load_store(MAIN_MEASURED_STORE)["key"]
-    if _git_ok("cat-file", "-e", MAIN_MEASURED_TWIN + "^{commit}"):
-        assert ml.lean_key(MAIN_MEASURED_TWIN) == key, "the twin on main no longer has the measured run's key"
-    return MAIN_MEASURED_TWIN
+    if not _git_ok("rev-parse", "--git-dir"):
+        raise RuntimeError("the twin of the measured Lean run needs the git history: this is no git checkout")
+    if _git_out("rev-parse", "--is-shallow-repository") != "false":
+        raise RuntimeError("the twin of the measured Lean run needs the full history: this clone is shallow "
+                           "(CI checks out with fetch-depth: 0)")
+    twin = ml.commit_with_key(key, "HEAD")
+    if twin is None:
+        raise RuntimeError(f"no commit on HEAD's first-parent history has the Lean key of {MAIN_MEASURED_STORE.name} "
+                           f"(key digest {ml.key_digest(key)}): the key paths changed since that run without a new store")
+    assert _git_ok("merge-base", "--is-ancestor", twin, "HEAD"), twin
+    assert ml.lean_key(twin) == key, twin
+    parent = _git_out("rev-list", "--max-count=1", "--skip=1", "--first-parent", twin)
+    if parent:
+        try:
+            before = ml.lean_key(parent, tuple(key["trees"]))
+        except subprocess.CalledProcessError:       # a key path not there yet: another key
+            before = None
+        assert before != key, f"the key does not begin at {twin[:7]}: its parent {parent[:7]} has it too"
+    return twin
 
 
 def lean_current() -> dict:
@@ -2383,8 +2396,8 @@ def lean_current() -> dict:
         out[f"{name}: measured commit"] = carried.get("measured_commit", store["file_commit"])[:7]
         if name == "main":
             # the commit of main whose key paths have the tree ids the measured run recorded: the run's own commit
-            # was on a work branch and is in no public ref (MAIN_MEASURED_TWIN)
-            out["main: twin on main"] = _measured_twin(ml)[:7]
+            # was on a work branch and is in no public ref (measured_twin)
+            out["main: twin on main"] = measured_twin(ml)[:7]
         # "carried from": the store of that measured run (the paper prints it as the run's file). For a store carried
         # more than once it is the store the chain of carries starts at, not the last link (`carried["from"]`)
         out[f"{name}: carried from"] = (carried["measured_store"][len("lean_measured_"):-len(".json")] if carried

@@ -1817,9 +1817,10 @@ def test_trust_section_says_which_searches_are_replayed_today():
 
 
 OFF_HISTORY = {"0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down",
-               "91f73b8": "the commit of the Lean run that the store on main is carried from: a work branch, rebased "
-                          "at its merge (to 4746c9f; its twin on main, where the key begins: "
-                          "paper_numbers.MAIN_MEASURED_TWIN)"}
+               # the measured run's own commit (lean.main.measured.commit), made on a work branch that the merge gate
+               # rebases; its twin on main is computed (paper_numbers.measured_twin), so a rebase edits nothing here
+               "91f73b8": "the commit of the Lean run that the store on main is carried from: a work-branch commit, "
+                          "off main after the merge's rebase; its twin on main is paper_numbers.measured_twin()"}
 
 
 def test_every_commit_the_paper_names_is_an_ancestor_of_head():
@@ -2574,7 +2575,7 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     lc = _out("lean_current")
     # (2026-12-02: the run at d8689dd was made on a work branch rebased before its merge, so the measured commit is
     # off the history again and the twin is another commit, as for 991f974 and 0830584)
-    assert (lc["main: measured commit"], lc["main: twin on main"]) == ("91f73b8", "97d3ec6")
+    # (2026-12-11: the twin is computed, paper_numbers.measured_twin; test_the_measured_lean_run_has_a_twin_on_main)
     assert lc["main: measured commit"] in OFF_HISTORY and lc["main: twin on main"] not in OFF_HISTORY
     # (pass 6: the row names the commit of main with the same key; test_the_measured_lean_run_has_a_twin_on_main.
     # Since 2026-12-02 the row names the measured commit, off main, and the twin it is carried to)
@@ -2833,17 +2834,36 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     store records (the git tree id of every key path, the toolchain, the Mathlib revision) is the key of that commit,
     computed here with measure_lean.lean_key. Since 2026-12-01 the run of that row (41167ab) was made at a commit of
     main, so the twin is the measured commit itself; the run before it (991f974) was made on a work branch and its
-    twin, 0830584, is still named in docs/lean-certificates.md. Skipped where the history does not hold the commit
-    (a shallow checkout)."""
+    twin, 0830584, is still named in docs/lean-certificates.md.
+
+    Since 2026-12-11 the twin is not pinned: it is computed (paper_numbers.measured_twin, whose comment defines it)
+    and checked here as a property: it exists, is an ancestor of HEAD, has the key the measured run's store records,
+    and its first parent has another key; numbers.tex prints that commit. A rebase moves its id and nothing here.
+    Without the history (a shallow clone, no git) or with no commit carrying the key, this FAILS, saying which; it
+    does not skip (CI checks out the full history, fetch-depth 0 in .github/workflows/tests.yml)."""
+    import subprocess
     pn = _paper_numbers()
+    assert _git("rev-parse", "--is-shallow-repository").stdout.strip() == "false", \
+        "shallow clone (or no git): the twin of the measured Lean run is computed from the full history"
+    ml = _measure_lean()
+    store = json.loads(pn.MAIN_MEASURED_STORE.read_text())
+    twin = ml.commit_with_key(store["key"], "HEAD")
+    assert twin is not None, (f"no commit on HEAD's first-parent history has the Lean key of "
+                              f"{pn.MAIN_MEASURED_STORE.name}: the key paths changed without a new store")
+    assert pn.measured_twin(ml) == twin
+    assert _git("merge-base", "--is-ancestor", twin, "HEAD").returncode == 0
+    assert ml.lean_key(twin) == store["key"]
+    parent = _git("rev-list", "--max-count=1", "--skip=1", "--first-parent", twin).stdout.strip()
+    if parent:
+        try:
+            assert ml.lean_key(parent, tuple(store["key"]["trees"])) != store["key"], "the key begins before the twin"
+        except subprocess.CalledProcessError:
+            pass                                    # a key path not there yet at the parent: another key
     out = _out("lean_current")
-    # since 2026-12-02 the run is that at d8689dd, the head of the branch that added the incremental-form kinds and
-    # the all-n layer. The branch was rebased onto main before its merge, so d8689dd is in no public ref; the twin is
-    # the commit where the run's key begins on the rebased history (measure_lean.commit_with_key; the store's key is
-    # content, so the rebase keeps it)
-    assert out["main: twin on main"] == pn.MAIN_MEASURED_TWIN[:7] == "97d3ec6"
-    assert out["main: measured commit"] == "91f73b8" and out["main: measured commit"] in OFF_HISTORY
-    assert out["main: twin on main"] not in OFF_HISTORY
+    # the run is made at the head of a work branch that the merge gate rebases, so its commit is in no public ref
+    # (OFF_HISTORY); the twin is the commit where the run's key begins on the rebased history
+    assert out["main: twin on main"] == twin[:7] and out["main: twin on main"] not in OFF_HISTORY
+    assert out["main: measured commit"] == store["file_commit"][:7] and out["main: measured commit"] in OFF_HISTORY
     tex = " ".join(_tex_sources()["main.tex"].split())
     # (2026-12-02) the row follows the rule of the carried stores: measured at the run's commit, carried to its twin,
     # theorem texts identical, not re-run; it says what the run added (the incremental-form kinds, the all-n layer)
@@ -2865,25 +2885,30 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     # the last collect, which may be a later commit with the same key (2026-12-10: the run at 91f73b8 recorded its
     # specs at the next commit, after ingest; the key check is below)
     assert "\\pnset{lean.main.measured.commit}{%s}" % st["file_commit"][:7] in nums
-    assert "\\pnset{lean.main.twin}{%s}" % pn.MAIN_MEASURED_TWIN[:7] in nums
+    assert "\\pnset{lean.main.twin}{%s}" % twin[:7] in nums           # what is printed is the computed twin
     assert (acc, len(used)) == (686, 686) and "\\pnset{lean.main.accepted}{686}" in nums
     assert {"tvd_incremental_form", "max_principle_incremental_form", "tvd_under_cfl_all_n"} <= set(
         st["registry"]["theorems"])
     assert "not in the public history" not in tex and "a work-branch commit that is not in the public history; after" not in tex
     docs = (ROOT / "docs" / "lean-certificates.md").read_text()
     assert "Its twin on main is `0830584`" in docs and "at commit `41167ab` of main" in docs
-    if _git("cat-file", "-e", pn.MAIN_MEASURED_TWIN + "^{commit}").returncode != 0:
-        pytest.skip(f"commit {pn.MAIN_MEASURED_TWIN[:7]} is not in this checkout (shallow, or no git): its key cannot be computed")
-    ml = _measure_lean()
-    store = json.loads(pn.MAIN_MEASURED_STORE.read_text())
-    assert store["file_commit"].startswith(out["main: measured commit"])
-    # `commit` and `file_commit` are commits of the work branch, rebased away at the merge (5c1b97e -> 16aa1e8,
-    # 91f73b8 -> 4746c9f): their keys can be read only in a clone that still has them (not CI); the twin's below
+    # `commit` and `file_commit` are commits of the work branch, rebased away at the merge: their keys can be read
+    # only in a clone that still has them (not CI); the twin's is checked above
     if all(_git("cat-file", "-e", store[k] + "^{commit}").returncode == 0 for k in ("commit", "file_commit")):
         assert ml.lean_key(store["commit"]) == ml.lean_key(store["file_commit"]) == store["key"]
-    assert ml.lean_key(pn.MAIN_MEASURED_TWIN) == store["key"]
-    assert ml.commit_with_key(store["key"], pn.MAIN_MEASURED_TWIN) == pn.MAIN_MEASURED_TWIN    # where the key begins
-    assert _git("merge-base", "--is-ancestor", pn.MAIN_MEASURED_TWIN, "HEAD").returncode == 0
+
+
+def test_the_twin_fails_loudly_where_no_commit_has_the_key(tmp_path, monkeypatch):
+    """paper_numbers.measured_twin with a store whose key no commit has (one tree id changed): it raises and says so,
+    it does not return an id."""
+    pn = _paper_numbers()
+    store = json.loads(pn.MAIN_MEASURED_STORE.read_text())
+    store["key"]["trees"]["lean"] = "0" * 40
+    fake = tmp_path / pn.MAIN_MEASURED_STORE.name
+    fake.write_text(json.dumps(store))
+    monkeypatch.setattr(pn, "MAIN_MEASURED_STORE", fake)
+    with pytest.raises(RuntimeError, match="no commit on HEAD's first-parent history has the Lean key"):
+        pn.measured_twin()
 
 
 def test_the_v4_pin_lean_run_keeps_its_row():
