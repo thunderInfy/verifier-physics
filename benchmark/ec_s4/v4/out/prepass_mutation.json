@@ -1,0 +1,1120 @@
+{
+ "baseline_failures": {},
+ "mutants": [
+  {
+   "id": "shadow_macro_off",
+   "breaks": "(i) a same-source `macro muladd` not seen",
+   "killed": true,
+   "failing_toys": {
+    "M2": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "shadow_binding_off",
+   "breaks": "(i) a binding `muladd = ...` not seen",
+   "killed": true,
+   "failing_toys": {
+    "M10": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "shadow_method_off",
+   "breaks": "(i) a same-source method of muladd not seen",
+   "killed": true,
+   "failing_toys": {
+    "M1": [
+     [
+      "a1",
+      "reader_reason_code"
+     ],
+     "UNKNOWN"
+    ],
+    "M15": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "shadow_src_only",
+   "breaks": "(i) ext/ not checked for shadowing",
+   "killed": true,
+   "failing_toys": {
+    "M15": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "import_always",
+   "breaks": "(ii) the import condition always holds",
+   "killed": true,
+   "failing_toys": {
+    "M3": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M4": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "import_module_counts",
+   "breaks": "(ii) plain `import MuladdMacro` accepted",
+   "killed": true,
+   "failing_toys": {
+    "M4": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "nested_any_ok",
+   "breaks": "(iii) any nested macro admitted",
+   "killed": true,
+   "failing_toys": {
+    "M5": [
+     [
+      "a1",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ],
+    "M6": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "nested_annotations_refused",
+   "breaks": "(iii) the annotations refused too (over-strict)",
+   "killed": true,
+   "failing_toys": {
+    "T1": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T2": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T3": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T5": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T6": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T7": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T8": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T9": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T11": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T12": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T13": [
+     [
+      "a1"
+     ],
+     "VERIFIED"
+    ],
+    "T14": [
+     [
+      "a1"
+     ],
+     "VERIFIED"
+    ],
+    "T15": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "M7": [
+     [
+      "a1",
+      "counted_reason_code",
+      "reader_reason_code"
+     ],
+     "UNKNOWN"
+    ],
+    "M8": [
+     [
+      "a1"
+     ],
+     "VERIFIED"
+    ],
+    "M14": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "qualified_ok",
+   "breaks": "a qualified X.@muladd not refused",
+   "killed": true,
+   "failing_toys": {
+    "M11": [
+     [
+      "a1",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "arg_count_any",
+   "breaks": "explicit muladd with any argument count rewritten",
+   "killed": true,
+   "failing_toys": {
+    "M9": [
+     [
+      "crash"
+     ],
+     "IndexError: list index out of range"
+    ]
+   }
+  },
+  {
+   "id": "splat_ok",
+   "breaks": "a splat or keyword in muladd's arguments not refused",
+   "killed": false,
+   "failing_toys": {}
+  },
+  {
+   "id": "op_swap",
+   "breaks": "muladd(a, b, c) rewritten as (a) + (b) * (c)",
+   "killed": true,
+   "failing_toys": {
+    "T5": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T8": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T9": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "M14": [
+     [
+      "counted",
+      "reader"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "sign_flip",
+   "breaks": "muladd(a, b, c) rewritten as a*b - c",
+   "killed": true,
+   "failing_toys": {
+    "T5": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T8": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T9": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T12": [
+     [
+      "counted",
+      "reader"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "first_arg_negated",
+   "breaks": "muladd(a, b, c) rewritten as (-a)*b + c",
+   "killed": true,
+   "failing_toys": {
+    "T5": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T8": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T9": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ]
+   }
+  },
+  {
+   "id": "call_not_rewritten",
+   "breaks": "explicit muladd calls in a scope left as written",
+   "killed": true,
+   "failing_toys": {
+    "*": [
+     [
+      "crash"
+     ],
+     " line 164, in <module>\n    one(sys.argv[2])\n  File \"/home/quetictech/dev/office/worktrees/w1214/benchmark/ec_s4/v4/mutate_prepass.py\", line 98, in one\n    import muladd_prepass as P  # noqa: PLC0415\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/a1-mut-pem5csd5/muladd_prepass.py\", line 263\n    calls.append({\"file\": path, \"line\": t.line, \"last_line\": toks[c].line})\nIndentationError: unexpected indent\n"
+    ]
+   }
+  },
+  {
+   "id": "begin_kept",
+   "breaks": "`begin` / `end` of a statement-level @muladd begin kept",
+   "killed": true,
+   "failing_toys": {
+    "T1": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T2": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T5": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T6": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T7": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T8": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T9": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T11": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T12": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T13": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T15": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "M14": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "macro_kept",
+   "breaks": "the @muladd token itself not deleted",
+   "killed": true,
+   "failing_toys": {
+    "T3": [
+     [
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T4": [
+     [
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T10": [
+     [
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T15": [
+     [
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "refusal_ignored",
+   "breaks": "a refusal recorded but the rewrite used anyway",
+   "killed": true,
+   "failing_toys": {
+    "M1": [
+     [
+      "a1",
+      "reader_reason_code"
+     ],
+     "UNKNOWN"
+    ],
+    "M2": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M3": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M4": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M5": [
+     [
+      "a1",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ],
+    "M6": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M9": [
+     [
+      "a1",
+      "counted_reason_code",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ],
+    "M10": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M11": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M15": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M16": [
+     [
+      "a1",
+      "counted_reason_code",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "never_active",
+   "breaks": "the pre-pass never active",
+   "killed": true,
+   "failing_toys": {
+    "T1": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T2": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T3": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T4": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T5": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T6": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T7": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T8": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T9": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T10": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T11": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T12": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T13": [
+     [
+      "a1"
+     ],
+     "VERIFIED"
+    ],
+    "T14": [
+     [
+      "a1"
+     ],
+     "VERIFIED"
+    ],
+    "T15": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "M1": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M2": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M3": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M4": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M5": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M6": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M7": [
+     [
+      "a1",
+      "counted_reason_code",
+      "reader_reason_code"
+     ],
+     "UNKNOWN"
+    ],
+    "M8": [
+     [
+      "a1"
+     ],
+     "VERIFIED"
+    ],
+    "M9": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M10": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M11": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M14": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "M15": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M16": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "tag_never",
+   "breaks": "[macro:muladd] never added",
+   "killed": true,
+   "failing_toys": {
+    "T1": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T2": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T3": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T4": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T5": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T6": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T7": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T8": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T9": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T10": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T11": [
+     [
+      "tags"
+     ],
+     "REFUTED"
+    ],
+    "T12": [
+     [
+      "tags"
+     ],
+     "REFUTED"
+    ],
+    "T13": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T15": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "M7": [
+     [
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code"
+     ],
+     "VERIFIED"
+    ],
+    "M14": [
+     [
+      "tags"
+     ],
+     "REFUTED"
+    ]
+   }
+  },
+  {
+   "id": "tag_always",
+   "breaks": "[macro:muladd] on every rewritten source's verdict",
+   "killed": true,
+   "failing_toys": {
+    "T14": [
+     [
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M8": [
+     [
+      "counted",
+      "reader",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "tag_key_only",
+   "breaks": "only the key's method counted as read (helpers, reached methods not)",
+   "killed": false,
+   "failing_toys": {}
+  },
+  {
+   "id": "tag_first_line_only",
+   "breaks": "a function counted only by its first line (not its body)",
+   "killed": true,
+   "failing_toys": {
+    "T4": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T10": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "g0_off",
+   "breaks": "G0 not applied",
+   "killed": true,
+   "failing_toys": {
+    "M7": [
+     [
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "g0_untouched_too",
+   "breaks": "G0 applied whether or not the reading touches a scope",
+   "killed": true,
+   "failing_toys": {
+    "M8": [
+     [
+      "counted",
+      "reader"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "scope_one_token",
+   "breaks": "an expression-level scope cut to its first token",
+   "killed": false,
+   "failing_toys": {}
+  },
+  {
+   "id": "calls_everywhere",
+   "breaks": "explicit muladd calls rewritten in every active file, inside a scope or not",
+   "killed": false,
+   "failing_toys": {}
+  }
+ ]
+}

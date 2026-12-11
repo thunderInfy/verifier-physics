@@ -1,0 +1,8 @@
+--- a/src/flux.jl
++++ b/src/flux.jl
+@@ -1,4 +1,4 @@
+-@muladd @inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)
++        @inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)
+     rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)
+     rho_rr, v1_rr, p_rr = cons2prim(u_rr, equations)
+     beta_ll = 0.5 * rho_ll / p_ll

@@ -1,4 +1,2632 @@
 {
+ "a1": [
+  {
+   "id": "file_wrapper",
+   "entry": "T1",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "file_wrapper",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "file_wrapper",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "block_wrapper_with_defs",
+   "entry": "T2",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "block_wrapper_with_defs",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "block_wrapper_with_defs",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (block level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (block level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (block level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "function_level",
+   "entry": "T3",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "function_level",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "function_level",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (function level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (function level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (function level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "expression_level",
+   "entry": "T4",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "expression_level",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "expression_level",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (expression level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (expression level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (expression level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "explicit_in_scope",
+   "entry": "T5",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "explicit_in_scope",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "explicit_in_scope",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "all_files_wrapped",
+   "entry": "T6",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "all_files_wrapped",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "all_files_wrapped",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "using_selective",
+   "entry": "T7",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "using_selective",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "using_selective",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "negative_third_arg_correct",
+   "entry": "T8",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "negative_third_arg_correct",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "negative_third_arg_correct",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "nested_explicit",
+   "entry": "T9",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "nested_explicit",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "nested_explicit",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "statement_block_in_body",
+   "entry": "T10",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "statement_block_in_body",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "statement_block_in_body",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (expression level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (expression level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (expression level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "wrong_flux_wrapper",
+   "entry": "T11",
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "wrong_flux_wrapper",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "wrong_flux_wrapper",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "wrong_sign_explicit",
+   "entry": "T12",
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "wrong_sign_explicit",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "wrong_sign_explicit",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "reading_s",
+   "entry": "T13",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "reading_s",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "reading_s",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "key_outside_scope",
+   "entry": "T14",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "helper:math"
+    ],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "key_outside_scope",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": false,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "key_outside_scope",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "nested_muladd_macro",
+   "entry": "T15",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "nested_muladd_macro",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "nested_muladd_macro",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "shadow_function",
+   "entry": "M1",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "v4": {
+    "id": "shadow_function",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: muladd at src/math.jl:10 (A3'-1: not accepted (operator overload: muladd (muladd(unannotated, unannotated, unannotated) at src/math.jl:10 not reduced: ((a * b) + c) is none of the A3' reductions)))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: package-level overload: muladd at src/math.jl:10 (A3'-1: not accepted (operator overload: muladd (muladd(unannotated, unannotated, unannotated) at src/math.jl:10 not reduced: ((a * b) + c) is none of the A3' reductions)))",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(i) a same-source method of muladd at src/math.jl"
+    ]
+   },
+   "frozen": {
+    "id": "shadow_function",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: muladd at src/math.jl:10 (A3'-1: not accepted (operator overload: muladd (muladd(unannotated, unannotated, unannotated) at src/math.jl:10 not reduced: ((a * b) + c) is none of the A3' reductions)))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: package-level overload: muladd at src/math.jl:10 (A3'-1: not accepted (operator overload: muladd (muladd(unannotated, unannotated, unannotated) at src/math.jl:10 not reduced: ((a * b) + c) is none of the A3' reductions)))",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "shadow_macro",
+   "entry": "M2",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "v4": {
+    "id": "shadow_macro",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(i) a same-source macro named muladd at src/ToyPkg.jl:9"
+    ]
+   },
+   "frozen": {
+    "id": "shadow_macro",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "no_import",
+   "entry": "M3",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "v4": {
+    "id": "no_import",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(ii) no `using MuladdMacro` or `using|import MuladdMacro: @muladd` in src/"
+    ]
+   },
+   "frozen": {
+    "id": "no_import",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "import_module_only",
+   "entry": "M4",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "v4": {
+    "id": "import_module_only",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(ii) no `using MuladdMacro` or `using|import MuladdMacro: @muladd` in src/"
+    ]
+   },
+   "frozen": {
+    "id": "import_module_only",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "nested_fastmath",
+   "entry": "M5",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "v4": {
+    "id": "nested_fastmath",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(iii) @fastmath inside a @muladd scope at src/flux.jl:17"
+    ]
+   },
+   "frozen": {
+    "id": "nested_fastmath",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "nested_macro_in_unread_function",
+   "entry": "M6",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "v4": {
+    "id": "nested_macro_in_unread_function",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(iii) @show inside a @muladd scope at src/flux.jl:23"
+    ]
+   },
+   "frozen": {
+    "id": "nested_macro_in_unread_function",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g0_float_claim",
+   "entry": "M7",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "G0",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "G0",
+    "tags": [],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "g0_float_claim",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "G0",
+    "counted_reason": "G0: the key's claim is about floating-point behaviour; A1 [macro:muladd] does not hold there",
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, macro:muladd, overload:package-math]: G0: the key's claim is about floating-point behaviour; A1 [macro:muladd] does not hold there; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "G0",
+    "reader_reason": "G0: the key's claim is about floating-point behaviour; A1 [macro:muladd] does not hold there",
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "g0_float_claim",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g0_float_claim_untouched",
+   "entry": "M8",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "helper:math"
+    ],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "g0_float_claim_untouched",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": false,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "g0_float_claim_untouched",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "muladd_two_args",
+   "entry": "M9",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "v4": {
+    "id": "muladd_two_args",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(syntax) explicit muladd call with 2 arguments (A1 reads muladd(a, b, c)) at src/flux.jl:18"
+    ]
+   },
+   "frozen": {
+    "id": "muladd_two_args",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "muladd_local_variable",
+   "entry": "M10",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "v4": {
+    "id": "muladd_local_variable",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(i) a binding muladd = ... at src/flux.jl:6"
+    ]
+   },
+   "frozen": {
+    "id": "muladd_local_variable",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "qualified_macro",
+   "entry": "M11",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "v4": {
+    "id": "qualified_macro",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: key method not found uniquely",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: unparsed: key method not found uniquely",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: key method not found uniquely",
+    "reader_tags": [],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(syntax) a qualified @muladd (X.@muladd) at src/flux.jl:1"
+    ]
+   },
+   "frozen": {
+    "id": "qualified_macro",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: key method not found uniquely",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: unparsed: key method not found uniquely",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: key method not found uniquely",
+    "reader_tags": [],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "mention_only",
+   "entry": "M12",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "helper:math"
+    ],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a1": "inactive"
+   },
+   "v4": {
+    "id": "mention_only",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "mention_only",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "explicit_outside_scope_no_macro",
+   "entry": "M13",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "helper:math",
+     "fn:muladd"
+    ],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a1": "inactive"
+   },
+   "v4": {
+    "id": "explicit_outside_scope_no_macro",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "fn:muladd",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [fn:muladd, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "fn:muladd",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "explicit_outside_scope_no_macro",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "fn:muladd",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [fn:muladd, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "fn:muladd",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "args_permuted",
+   "entry": "M14",
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "v4": {
+    "id": "args_permuted",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": {
+    "id": "args_permuted",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "ext_shadow",
+   "entry": "M15",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "v4": {
+    "id": "ext_shadow",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(i) a same-source method of muladd at ext/ToyExt.jl"
+    ]
+   },
+   "frozen": {
+    "id": "ext_shadow",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "splat_args",
+   "entry": "M16",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "v4": {
+    "id": "splat_args",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(syntax) explicit muladd call with `...` in the arguments (A1 reads muladd(a, b, c)) at src/flux.jl:19"
+    ]
+   },
+   "frozen": {
+    "id": "splat_args",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": null,
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  }
+ ],
  "a5": [
   {
    "id": "nt_construct_field",
@@ -41,7 +2669,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "nt_construct_field",
@@ -62,7 +2693,35 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "nt_construct_field",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math, parse:namedtuple]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "recheck_ok": true
    },
    "checks": {
     "counted": true,
@@ -117,7 +2776,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "nt_shorthand_construct",
@@ -138,7 +2800,35 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "nt_shorthand_construct",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math, parse:namedtuple]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "recheck_ok": true
    },
    "checks": {
     "counted": true,
@@ -193,7 +2883,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "nt_destructure",
@@ -208,7 +2901,35 @@
     "reader_reason_code": "unparsed",
     "reader_reason": "unparsed: flux_toy: line 2: named tuple",
     "reader_tags": [],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "nt_destructure",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math, parse:namedtuple]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "recheck_ok": true
    },
    "checks": {
     "counted": true,
@@ -263,7 +2984,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "nt_destructure_reordered",
@@ -278,7 +3002,35 @@
     "reader_reason_code": "unparsed",
     "reader_reason": "unparsed: flux_toy: line 2: named tuple",
     "reader_tags": [],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "nt_destructure_reordered",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math, parse:namedtuple]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "recheck_ok": true
    },
    "checks": {
     "counted": true,
@@ -333,7 +3085,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "nt_positional_destructure",
@@ -354,7 +3109,35 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "nt_positional_destructure",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math, parse:namedtuple]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "recheck_ok": true
    },
    "checks": {
     "counted": true,
@@ -409,7 +3192,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "nt_field_of_call",
@@ -430,7 +3216,35 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "nt_field_of_call",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math, parse:namedtuple]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "recheck_ok": true
    },
    "checks": {
     "counted": true,
@@ -485,7 +3299,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "nt_field_in_helper",
@@ -506,7 +3323,35 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "nt_field_in_helper",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math, parse:namedtuple]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "recheck_ok": true
    },
    "checks": {
     "counted": true,
@@ -561,7 +3406,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "nt_run14_shape",
@@ -582,7 +3430,35 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "nt_run14_shape",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math, parse:namedtuple]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "recheck_ok": true
    },
    "checks": {
     "counted": true,
@@ -637,7 +3513,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "nt_flux_bug",
@@ -658,7 +3537,35 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "nt_flux_bug",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [helper:math, overload:package-math, parse:namedtuple]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "recheck_ok": true
    },
    "checks": {
     "counted": true,
@@ -706,7 +3613,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_wrong_field_name",
@@ -726,6 +3636,32 @@
     "reader_reason": "unparsed: field access .rho",
     "reader_tags": [
      "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_wrong_field_name",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: named tuple has no field pres",
+    "counted_tags": [
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math, parse:namedtuple]: unparsed: named tuple has no field pres; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: named tuple has no field pres",
+    "reader_tags": [
+     "overload:package-math",
+     "parse:namedtuple"
     ],
     "recheck_ok": null
    },
@@ -773,7 +3709,10 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_wrong_field_destructure",
@@ -788,6 +3727,30 @@
     "reader_reason_code": "unparsed",
     "reader_reason": "unparsed: flux_toy: line 2: named tuple",
     "reader_tags": [],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_wrong_field_destructure",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "counted_reason": "external call: global p",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: external call: global p; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason": "external call: global p",
+    "reader_tags": [
+     "overload:package-math"
+    ],
     "recheck_ok": null
    },
    "checks": {
@@ -843,7 +3806,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_local_named_like_field",
@@ -864,7 +3830,35 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_local_named_like_field",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math, parse:namedtuple]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "recheck_ok": true
    },
    "checks": {
     "counted": true,
@@ -919,7 +3913,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_shorthand_takes_reassigned_local",
@@ -940,7 +3937,35 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_shorthand_takes_reassigned_local",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [helper:math, overload:package-math, parse:namedtuple]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "recheck_ok": true
    },
    "checks": {
     "counted": true,
@@ -995,7 +4020,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_field_order_by_name",
@@ -1016,7 +4044,35 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_field_order_by_name",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math, parse:namedtuple]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "recheck_ok": true
    },
    "checks": {
     "counted": true,
@@ -1071,7 +4127,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_field_order_positional",
@@ -1092,7 +4151,35 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_field_order_positional",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [helper:math, overload:package-math, parse:namedtuple]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "recheck_ok": true
    },
    "checks": {
     "counted": true,
@@ -1138,7 +4225,10 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_splat",
@@ -1153,6 +4243,30 @@
     "reader_reason_code": "unparsed",
     "reader_reason": "unparsed: flux_toy: line 2: named tuple",
     "reader_tags": [],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_splat",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: splat",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: unparsed: splat; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: splat",
+    "reader_tags": [
+     "overload:package-math"
+    ],
     "recheck_ok": null
    },
    "checks": {
@@ -1199,7 +4313,10 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_splat_with_field",
@@ -1214,6 +4331,30 @@
     "reader_reason_code": "unparsed",
     "reader_reason": "unparsed: flux_toy: line 4: named tuple",
     "reader_tags": [],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_splat_with_field",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: splat",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: unparsed: splat; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: splat",
+    "reader_tags": [
+     "overload:package-math"
+    ],
     "recheck_ok": null
    },
    "checks": {
@@ -1260,7 +4401,10 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_duplicate_field",
@@ -1278,6 +4422,30 @@
     "reader": "UNKNOWN",
     "reader_reason_code": "unparsed",
     "reader_reason": "unparsed: field access .rho",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_duplicate_field",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: primitive_state: line 9: named tuple with a repeated field name",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: unparsed: primitive_state: line 9: named tuple with a repeated field name; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: primitive_state: line 9: named tuple with a repeated field name",
     "reader_tags": [
      "overload:package-math"
     ],
@@ -1329,7 +4497,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_positional_index",
@@ -1349,6 +4520,32 @@
     "reader_reason": "unparsed: field access .v1",
     "reader_tags": [
      "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_positional_index",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: index out of range or not a vector",
+    "counted_tags": [
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math, parse:namedtuple]: unparsed: index out of range or not a vector; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: index out of range or not a vector",
+    "reader_tags": [
+     "overload:package-math",
+     "parse:namedtuple"
     ],
     "recheck_ok": null
    },
@@ -1400,7 +4597,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_returns_namedtuple",
@@ -1420,6 +4620,34 @@
     "reader_reason": "unparsed: field access .rho",
     "reader_tags": [
      "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_returns_namedtuple",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: the method does not return a vector of scalars",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math, parse:namedtuple]: unparsed: the method does not return a vector of scalars; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: the method does not return a vector of scalars",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
     ],
     "recheck_ok": null
    },
@@ -1471,7 +4699,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_field_of_non_namedtuple_local",
@@ -1491,6 +4722,34 @@
     "reader_reason": "unparsed: field access .rho",
     "reader_tags": [
      "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_field_of_non_namedtuple_local",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: field access .gamma",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math, parse:namedtuple]: unparsed: field access .gamma; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: field access .gamma",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
     ],
     "recheck_ok": null
    },
@@ -1540,7 +4799,10 @@
      "overload:package-math",
      "parse:namedtuple"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_arith_on_namedtuple",
@@ -1560,6 +4822,32 @@
     "reader_reason": "unparsed: field access .rho",
     "reader_tags": [
      "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_arith_on_namedtuple",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: operator + on these operands",
+    "counted_tags": [
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math, parse:namedtuple]: unparsed: operator + on these operands; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: operator + on these operands",
+    "reader_tags": [
+     "overload:package-math",
+     "parse:namedtuple"
     ],
     "recheck_ok": null
    },
@@ -1607,7 +4895,10 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
     "id": "mut_destructure_non_namedtuple",
@@ -1622,6 +4913,30 @@
     "reader_reason_code": "unparsed",
     "reader_reason": "unparsed: flux_toy: line 2: named tuple",
     "reader_tags": [],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
+    "id": "mut_destructure_non_namedtuple",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: named tuple destructuring of a value that is not a NamedTuple",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: unparsed: named tuple destructuring of a value that is not a NamedTuple; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: named tuple destructuring of a value that is not a NamedTuple",
+    "reader_tags": [
+     "overload:package-math"
+    ],
     "recheck_ok": null
    },
    "checks": {
@@ -1680,9 +4995,40 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "sqrt_nan_intrinsic",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+     "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "sqrt_nan_intrinsic",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -1756,9 +5102,38 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "sqrt_nan_real_only",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "sqrt_nan_real_only",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -1821,9 +5196,34 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "sqrt_off_by_factor",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (1.01 * Base.sqrt(x)) is none of the A3' reductions)))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (1.01 * Base.sqrt(x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: sqrt",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "sqrt_off_by_factor",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -1882,9 +5282,34 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "sqrt_plus_epsilon",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + 1.0e-14) is none of the A3' reductions)))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + 1.0e-14) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: sqrt",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "sqrt_plus_epsilon",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -1943,9 +5368,34 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "sqrt_guard_wrong_side",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > zero(x)` is not decided on x >= 0 (sqrt's domain))))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > zero(x)` is not decided on x >= 0 (sqrt's domain)))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: sqrt",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "sqrt_guard_wrong_side",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -2004,9 +5454,34 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "sqrt_wrong_intrinsic",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "type-specialised dispatch",
+    "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "sqrt_wrong_intrinsic",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -2065,9 +5540,34 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "m2_f32_intrinsic_in_float64_method",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 returns Float32; the ccall's return type is Float64)))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 returns Float32; the ccall's return type is Float64))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: sqrt",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "m2_f32_intrinsic_in_float64_method",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -2126,9 +5626,34 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "m2_return_type_mismatch",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the ccall's return type is Float32)))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the ccall's return type is Float32))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: sqrt",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "m2_return_type_mismatch",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -2187,9 +5712,34 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "m2_argument_type_mismatch",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are (tuple))))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are (tuple)))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: sqrt",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "m2_argument_type_mismatch",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -2248,9 +5798,34 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "m2_method_type_mismatch",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float32) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Float32)))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float32) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Float32))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: sqrt",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "m2_method_type_mismatch",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -2322,9 +5897,40 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "m2_float32_all_match",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+     "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "m2_float32_all_match",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -2389,9 +5995,34 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "m2_return_annotation_mismatch",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the method's return type is Float32)))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the method's return type is Float32))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: sqrt",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "m2_return_annotation_mismatch",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -2446,9 +6077,30 @@
     "reader_reason_code": "operator overload",
     "reader_reason": "operator overload: ln_mean",
     "reader_tags": [],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "lnmean_named_but_arithmetic",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "lnmean_named_but_arithmetic",
     "counted": "UNKNOWN",
     "counted_reason_code": "operator overload",
@@ -2499,9 +6151,30 @@
     "reader_reason_code": "operator overload",
     "reader_reason": "operator overload: ln_mean",
     "reader_tags": [],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "lnmean_wrong_series_coefficient",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "lnmean_wrong_series_coefficient",
     "counted": "UNKNOWN",
     "counted_reason_code": "operator overload",
@@ -2552,9 +6225,30 @@
     "reader_reason_code": "operator overload",
     "reader_reason": "operator overload: ln_mean",
     "reader_tags": [],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "lnmean_wide_switch",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "lnmean_wide_switch",
     "counted": "UNKNOWN",
     "counted_reason_code": "operator overload",
@@ -2605,9 +6299,30 @@
     "reader_reason_code": "operator overload",
     "reader_reason": "operator overload: ln_mean",
     "reader_tags": [],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "lnmean_no_diagonal_branch",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: ln_mean",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: operator overload: ln_mean",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: ln_mean",
+    "reader_tags": [],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "lnmean_no_diagonal_branch",
     "counted": "UNKNOWN",
     "counted_reason_code": "operator overload",
@@ -2666,9 +6381,36 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "lnmean_exact_with_diagonal",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "lnmean_exact_with_diagonal",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -2740,9 +6482,39 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "lnmean_promote_forward",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative)",
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-17 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-17 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "lnmean_promote_forward",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -2815,9 +6587,38 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "log_package_forward",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "log_package_forward",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -2876,9 +6677,30 @@
     "reader_reason_code": "operator overload",
     "reader_reason": "operator overload: log",
     "reader_tags": [],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "log_package_wrong_in_helper",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: (2 * Base.log(x)) is none of the A3' reductions)))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: (2 * Base.log(x)) is none of the A3' reductions)))",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: log",
+    "reader_tags": [],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "log_package_wrong_in_helper",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -2944,9 +6766,39 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "pref_default_selects_true_sqrt",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "under the package default preferences: sqrt=sqrt_NaN"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: sqrt=sqrt_NaN",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "pref_default_selects_true_sqrt",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -3011,9 +6863,35 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "pref_default_selects_wrong_sqrt",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: sqrt at src/math.jl:13 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "under the package default preferences: sqrt=sqrt_fast"
+    ],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:13 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions))); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: sqrt=sqrt_fast",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: sqrt",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "pref_default_selects_wrong_sqrt",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -3073,9 +6951,34 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "pref_not_static",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_PREFERENCE_SQRT is not a preference constant with a static default))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_PREFERENCE_SQRT is not a preference constant with a static default)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: sqrt (inside @static if not decided: _PREFERENCE_SQRT is not a preference constant with a static default (src/math.jl:10))",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "pref_not_static",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -3145,9 +7048,39 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "c2_pref_bool_default",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "under the package default preferences: fast_sqrt=false"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); under the package default preferences: fast_sqrt=false",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "c2_pref_bool_default",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -3222,9 +7155,39 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "c2_log_intrinsic_in_helper",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "trusts LLVM intrinsic llvm.log.f64 = IEEE log"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.log.f64 = IEEE log",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "c2_log_intrinsic_in_helper",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -3288,9 +7251,34 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "float64_only_with_wrong_generic",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "type-specialised dispatch",
+    "reader_reason": "type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "float64_only_with_wrong_generic",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -3360,9 +7348,39 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "float64_only_single_method",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "float64_only_single_method",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -3439,9 +7457,40 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "ext_device_override",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": "covers CPU dispatch; extension overrides in ext/ToyGPUExt.jl are not read",
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+     "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; covers CPU dispatch; extension overrides in ext/ToyGPUExt.jl are not read; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "ext_device_override",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -3509,9 +7558,37 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "ext_cpu_override_wrong",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt ((2.0 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10; sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Float32) at src/math.jl:12))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+     "trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt",
+     "trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt"
+    ],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt ((2.0 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10; sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Float32) at src/math.jl:12)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative); trusts LLVM intrinsic llvm.sqrt.f32 = IEEE sqrt; trusts LLVM intrinsic llvm.sqrt.f64 = IEEE sqrt",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "ext_cpu_override_wrong",
     "counted": "UNKNOWN",
     "counted_reason_code": "package-level overload",
@@ -3581,9 +7658,38 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "decl_with_methods",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "decl_with_methods",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -3648,9 +7754,36 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "decl_without_methods",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "counted_reason": "external call: cons2prim",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: external call: cons2prim; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason": "external call: cons2prim",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "decl_without_methods",
     "counted": "UNKNOWN",
     "counted_reason_code": "external call",
@@ -3719,9 +7852,38 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "struct_nextline_ctor",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "struct_nextline_ctor",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -3792,9 +7954,38 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "struct_nextline_ctor_wrong",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "struct_nextline_ctor_wrong",
     "counted": "REFUTED",
     "counted_reason_code": null,
@@ -3865,9 +8056,38 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "struct_nextline_no_ctor",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "struct_nextline_no_ctor",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -3938,9 +8158,38 @@
      "helper:math",
      "overload:package-math"
     ],
-    "recheck_ok": true
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "unused_shadow_max",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "unused_shadow_max",
     "counted": "VERIFIED",
     "counted_reason_code": null,
@@ -4005,9 +8254,36 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "used_shadow_max",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: max",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: max",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "used_shadow_max",
     "counted": "UNKNOWN",
     "counted_reason_code": "operator overload",
@@ -4070,9 +8346,36 @@
     "reader_tags": [
      "overload:package-math"
     ],
-    "recheck_ok": null
+    "recheck_ok": null,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
    },
    "frozen": {
+    "id": "qualified_max_unused",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "operator overload",
+    "counted_reason": "operator overload: max",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: operator overload: max; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "operator overload",
+    "reader_reason": "operator overload: max",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": null,
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "previous_v4": {
     "id": "qualified_max_unused",
     "counted": "UNKNOWN",
     "counted_reason_code": "operator overload",

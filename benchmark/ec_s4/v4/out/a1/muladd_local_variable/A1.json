@@ -1,0 +1,19 @@
+{
+ "state": "refused",
+ "refused": [
+  {
+   "cond": "i",
+   "where": "src/flux.jl:6",
+   "why": "a binding muladd = ..."
+  }
+ ],
+ "scopes": [
+  {
+   "file": "src/flux.jl",
+   "line": 1,
+   "last_line": 24,
+   "form": "file"
+  }
+ ],
+ "calls": []
+}
