@@ -1,0 +1,375 @@
+[
+ {
+  "id": "key_abstract_state",
+  "entry": "S13",
+  "expected": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "reader": "UNKNOWN",
+   "reader_reason_code": "external call",
+   "reader_reason_contains": "external call: cons2prim (ambiguous dispatch: 1 method may apply: cons2prim(u::SVector",
+   "tags": [],
+   "tags_absent": [
+    "dispatch:unique",
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "base:evalpoly",
+    "base:sum-static"
+   ],
+   "scope_line": false,
+   "scope_assumptions": null,
+   "frozen": "UNKNOWN",
+   "a6": "refused"
+  },
+  "main_expected": "UNKNOWN",
+  "julia": {
+   "f": "cons2prim",
+   "types": [
+    "SVector",
+    "CompressibleEulerEquations1D"
+   ],
+   "pick": "src/equations.jl|@inline function cons2prim(u::SVector, equations::CompressibleEulerEquations1D)",
+   "load": "ok"
+  },
+  "v4a6": {
+   "id": "key_abstract_state",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (ambiguous dispatch: 1 method may apply: cons2prim(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "scope_line": null,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: external call: cons2prim (ambiguous dispatch: 1 method may apply: cons2prim(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason_code": "external call",
+   "reader_reason": "external call: cons2prim (ambiguous dispatch: 1 method may apply: cons2prim(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5)",
+   "reader_tags": [
+    "overload:package-math"
+   ],
+   "a1": "inactive",
+   "a2": "admitted",
+   "a3": "inactive",
+   "a3_touched": null,
+   "a6": "refused",
+   "a6_decisions": [
+    {
+     "f": "cons2prim",
+     "phase": "scan",
+     "types": [
+      "AbstractVector",
+      "CompressibleEulerEquations1D"
+     ],
+     "frozen": {
+      "method": null,
+      "count": 0
+     },
+     "methods": [
+      {
+       "method": "cons2prim(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5",
+       "loc": "src/equations.jl:5",
+       "status": "maybe",
+       "why": "SVector is below AbstractVector"
+      },
+      {
+       "method": "cons2prim(u::SVector, equations::CompressibleEulerEquations2D) at src/equations.jl:16",
+       "loc": "src/equations.jl:16",
+       "status": "no",
+       "why": "CompressibleEulerEquations1D and CompressibleEulerEquations2D are disjoint"
+      }
+     ],
+     "outcome": "refused",
+     "kind": "ambiguous",
+     "detail": "ambiguous dispatch: 1 method may apply: cons2prim(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5",
+     "count": 1
+    },
+    {
+     "f": "cons2prim",
+     "phase": "scan",
+     "types": [
+      "AbstractVector",
+      "CompressibleEulerEquations1D"
+     ],
+     "frozen": {
+      "method": null,
+      "count": 0
+     },
+     "methods": [
+      {
+       "method": "cons2prim(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5",
+       "loc": "src/equations.jl:5",
+       "status": "maybe",
+       "why": "SVector is below AbstractVector"
+      },
+      {
+       "method": "cons2prim(u::SVector, equations::CompressibleEulerEquations2D) at src/equations.jl:16",
+       "loc": "src/equations.jl:16",
+       "status": "no",
+       "why": "CompressibleEulerEquations1D and CompressibleEulerEquations2D are disjoint"
+      }
+     ],
+     "outcome": "refused",
+     "kind": "ambiguous",
+     "detail": "ambiguous dispatch: 1 method may apply: cons2prim(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5",
+     "count": 1
+    }
+   ],
+   "a6_deferred": [],
+   "a6_single_yes": []
+  },
+  "main_v4": {
+   "id": "key_abstract_state",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "scope_line": null,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: external call: cons2prim; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason_code": "external call",
+   "reader_reason": "external call: cons2prim",
+   "reader_tags": [
+    "overload:package-math"
+   ],
+   "a1": "inactive",
+   "a2": "admitted",
+   "a3": "inactive",
+   "a3_touched": null,
+   "a6": null,
+   "a6_decisions": [],
+   "a6_deferred": []
+  },
+  "frozen": {
+   "id": "key_abstract_state",
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "scope_line": null,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: external call: cons2prim; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason_code": "external call",
+   "reader_reason": "external call: cons2prim",
+   "reader_tags": [
+    "overload:package-math"
+   ],
+   "a1": null,
+   "a2": null,
+   "a2_failures": [],
+   "a3": null,
+   "a3_touched": null,
+   "a3_g0": null,
+   "a3_rewritten": [],
+   "a3_left": [],
+   "a3_failures": []
+  },
+  "checks": {
+   "counted": true,
+   "counted_reason_code": true,
+   "reader": true,
+   "reader_reason_code": true,
+   "tags": true,
+   "scope_line": true,
+   "scope_assumptions": true,
+   "tags_absent": true,
+   "a6": true,
+   "reader_reason_text": true
+  },
+  "pass": true,
+  "frozen_as_expected": true,
+  "v4a6_verdict_is_main_expected": true
+ },
+ {
+  "id": "shadowed_tabled_name",
+  "entry": "S14",
+  "expected": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "reader": "UNKNOWN",
+   "reader_reason_code": "external call",
+   "reader_reason_contains": "external call: axis_weight (A6: no applicable method shown: the only method axis_weight(o::OrientationKind)",
+   "tags": [],
+   "tags_absent": [
+    "dispatch:unique",
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "base:evalpoly",
+    "base:sum-static"
+   ],
+   "scope_line": false,
+   "scope_assumptions": null,
+   "frozen": "UNKNOWN",
+   "a6": "refused"
+  },
+  "main_expected": "UNKNOWN",
+  "julia": {
+   "f": "axis_weight",
+   "types": [
+    "Int"
+   ],
+   "pick": "error",
+   "load": "ok"
+  },
+  "v4a6": {
+   "id": "shadowed_tabled_name",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: axis_weight (A6: no applicable method shown: the only method axis_weight(o::OrientationKind) at src/equations.jl:14 is no: Integer and OrientationKind are disjoint)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "scope_line": null,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: external call: axis_weight (A6: no applicable method shown: the only method axis_weight(o::OrientationKind) at src/equations.jl:14 is no: Integer and OrientationKind are disjoint); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason_code": "external call",
+   "reader_reason": "external call: axis_weight (A6: no applicable method shown: the only method axis_weight(o::OrientationKind) at src/equations.jl:14 is no: Integer and OrientationKind are disjoint)",
+   "reader_tags": [
+    "overload:package-math"
+   ],
+   "a1": "inactive",
+   "a2": "admitted",
+   "a3": "inactive",
+   "a3_touched": null,
+   "a6": "refused",
+   "a6_decisions": [
+    {
+     "f": "axis_weight",
+     "phase": "scan",
+     "types": [
+      "Integer"
+     ],
+     "frozen": {
+      "method": "src/equations.jl:14",
+      "count": 1
+     },
+     "methods": [
+      {
+       "method": "axis_weight(o::OrientationKind) at src/equations.jl:14",
+       "loc": "src/equations.jl:14",
+       "status": "no",
+       "why": "Integer and OrientationKind are disjoint"
+      }
+     ],
+     "outcome": "refused",
+     "kind": "single",
+     "count": 0,
+     "detail": "A6: no applicable method shown: the only method axis_weight(o::OrientationKind) at src/equations.jl:14 is no: Integer and OrientationKind are disjoint"
+    }
+   ],
+   "a6_deferred": [],
+   "a6_single_yes": [
+    {
+     "f": "cons2prim",
+     "phase": "scan",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "method": "src/equations.jl:5",
+     "why": "untyped; CompressibleEulerEquations1D <: CompressibleEulerEquations1D"
+    },
+    {
+     "f": "cons2prim",
+     "phase": "scan",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "method": "src/equations.jl:5",
+     "why": "untyped; CompressibleEulerEquations1D <: CompressibleEulerEquations1D"
+    }
+   ]
+  },
+  "main_v4": {
+   "id": "shadowed_tabled_name",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: axis_weight",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "scope_line": null,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: external call: axis_weight; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason_code": "external call",
+   "reader_reason": "external call: axis_weight",
+   "reader_tags": [
+    "overload:package-math"
+   ],
+   "a1": "inactive",
+   "a2": "admitted",
+   "a3": "inactive",
+   "a3_touched": null,
+   "a6": null,
+   "a6_decisions": [],
+   "a6_deferred": []
+  },
+  "frozen": {
+   "id": "shadowed_tabled_name",
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: axis_weight",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "scope_line": null,
+   "scope_assumptions": [
+    "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+   ],
+   "verdict_text": "UNKNOWN [overload:package-math]: external call: axis_weight; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+   "reader": "UNKNOWN",
+   "reader_reason_code": "external call",
+   "reader_reason": "external call: axis_weight",
+   "reader_tags": [
+    "overload:package-math"
+   ],
+   "a1": null,
+   "a2": null,
+   "a2_failures": [],
+   "a3": null,
+   "a3_touched": null,
+   "a3_g0": null,
+   "a3_rewritten": [],
+   "a3_left": [],
+   "a3_failures": []
+  },
+  "checks": {
+   "counted": true,
+   "counted_reason_code": true,
+   "reader": true,
+   "reader_reason_code": true,
+   "tags": true,
+   "scope_line": true,
+   "scope_assumptions": true,
+   "tags_absent": true,
+   "a6": true,
+   "reader_reason_text": true
+  },
+  "pass": true,
+  "frozen_as_expected": true,
+  "v4a6_verdict_is_main_expected": true
+ }
+]

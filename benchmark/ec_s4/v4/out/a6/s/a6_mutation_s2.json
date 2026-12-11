@@ -1,0 +1,828 @@
+{
+ "toys": {
+  "a6": 33,
+  "a6r2": 16,
+  "a6s": 12,
+  "a6s2": 2
+ },
+ "base_failing_toys": [
+  "a6:macro_method",
+  "a6:sibling_abstract",
+  "a6:single_method_narrowed",
+  "a6r2:abstract_declared_below",
+  "a6r2:float_specific_declared",
+  "a6r2:two_line_declaration"
+ ],
+ "killed": 39,
+ "crash_kills": 0,
+ "equivalent": 1,
+ "open": 0,
+ "mutants": [
+  {
+   "id": "c1_off",
+   "breaks": "(c1) an import / using of the name not seen",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:imported_name"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:imported_name"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "c2_ext_off",
+   "breaks": "(c2) ext/ methods neither counted nor failing",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:ext_method"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:ext_method"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "c2_unindexed_off",
+   "breaks": "(c2) unindexed src/ definitions neither counted nor failing",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6s:two_line_declaration_qualified"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6s:two_line_declaration_qualified"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "c2_qualified_off",
+   "breaks": "(c2) a qualified / parenthesised / alias definition at an indexed line accepted",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:qualified_definition"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:qualified_definition"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "c2_interpolated_off",
+   "breaks": "(c2) a definition with an interpolated or unreadable name accepted",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:interpolated_quote"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:interpolated_quote"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "c3_off",
+   "breaks": "(c3) a macro definition in the source not seen",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:macro_definition"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:macro_definition"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "c4_off",
+   "breaks": "(c4) eval / @eval not seen",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:eval_other_name"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:eval_other_name"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "c5_off",
+   "breaks": "(c5) a non-annotation macro call naming the function not seen",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:macro_call_names"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:macro_call_names"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "fails_ignored",
+   "breaks": "c1-c5 recorded but the call decided anyway",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:ext_method",
+    "a6:imported_name",
+    "a6r2:eval_other_name",
+    "a6r2:interpolated_quote",
+    "a6r2:macro_call_names",
+    "a6r2:macro_definition",
+    "a6r2:qualified_definition",
+    "a6s:two_line_declaration_qualified"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:ext_method",
+    "a6:imported_name",
+    "a6r2:eval_other_name",
+    "a6r2:interpolated_quote",
+    "a6r2:macro_call_names",
+    "a6r2:macro_definition",
+    "a6r2:qualified_definition",
+    "a6s:two_line_declaration_qualified"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "count_indexed_only",
+   "breaks": "scope: only indexed src/ methods counted (ext/ and unindexed ones do not bring a call into scope)",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:ext_method"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:ext_method"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "single_method_in_scope",
+   "breaks": "scope: a function with one method also in scope",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:float_specialised",
+    "a6s2:shadowed_tabled_name",
+    "a6s:abstract_param_applies",
+    "a6s:bounded_where_applies",
+    "a6s:diagonal_where",
+    "a6s:float64_single",
+    "a6s:k1_bounded_float32",
+    "a6s:k1_narrowed",
+    "a6s:no_method_single",
+    "a6s:state_typed_single",
+    "a6s:two_line_declaration_single",
+    "a6s:unknown_argument_single"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:float_specialised",
+    "a6s2:shadowed_tabled_name",
+    "a6s:abstract_param_applies",
+    "a6s:bounded_where_applies",
+    "a6s:diagonal_where",
+    "a6s:float64_single",
+    "a6s:k1_bounded_float32",
+    "a6s:k1_narrowed",
+    "a6s:no_method_single",
+    "a6s:state_typed_single",
+    "a6s:two_line_declaration_single",
+    "a6s:unknown_argument_single"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "bare_declaration_counted",
+   "breaks": "amendment 20261211T110315Z reverted: `function f end` counted as a method",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:one_line_declaration",
+    "a6r2:two_line_declaration",
+    "a6s:two_line_declaration_single",
+    "a6s:two_line_declaration_two_methods"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:one_line_declaration",
+    "a6r2:two_line_declaration",
+    "a6s:two_line_declaration_single",
+    "a6s:two_line_declaration_two_methods"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "macro_made_trusted",
+   "breaks": "a method made by a macro judged by its parsed signature",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:interpolated_signature"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:interpolated_signature"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "maybe_as_yes",
+   "breaks": "a position judged maybe read as yes",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:bounded_type_parameter",
+    "a6:single_method_narrowed",
+    "a6r2:abstract_declared_below",
+    "a6r2:diagonal_variable",
+    "a6r2:float_specific_declared",
+    "a6r2:unknown_argument",
+    "a6s2:key_abstract_state",
+    "a6s:diagonal_where",
+    "a6s:float64_single",
+    "a6s:k1_bounded_float32",
+    "a6s:k1_narrowed",
+    "a6s:state_typed_single",
+    "a6s:unknown_argument_single"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:bounded_type_parameter",
+    "a6:single_method_narrowed",
+    "a6r2:abstract_declared_below",
+    "a6r2:diagonal_variable",
+    "a6r2:float_specific_declared",
+    "a6r2:unknown_argument",
+    "a6s2:key_abstract_state",
+    "a6s:diagonal_where",
+    "a6s:float64_single",
+    "a6s:k1_bounded_float32",
+    "a6s:k1_narrowed",
+    "a6s:state_typed_single",
+    "a6s:unknown_argument_single"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "maybe_as_no",
+   "breaks": "maybe methods ignored: one yes beside maybes is picked",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:narrowed_type_parameter",
+    "a6r2:interpolated_signature",
+    "a6r2:unknown_supertype_chain"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:narrowed_type_parameter",
+    "a6r2:interpolated_signature",
+    "a6r2:unknown_supertype_chain"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "most_specific_restored",
+   "breaks": "several applicable: the frozen resolve's most specific pick read",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:default_argument",
+    "a6:narrowed_type_parameter",
+    "a6:two_applicable",
+    "a6:untyped_fallback",
+    "a6:vararg",
+    "a6r2:interpolated_signature",
+    "a6r2:unknown_supertype_chain"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:default_argument",
+    "a6:narrowed_type_parameter",
+    "a6:two_applicable",
+    "a6:untyped_fallback",
+    "a6:vararg",
+    "a6r2:interpolated_signature",
+    "a6r2:unknown_supertype_chain"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "defaults_ignored",
+   "breaks": "a default-argument method applies only with every argument given (the frozen rule)",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:default_argument"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:default_argument"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "vararg_ignored",
+   "breaks": "a vararg parameter read as one positional parameter (the frozen rule)",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:vararg"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:vararg"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "not_read_check_off",
+   "breaks": "the one applicable method read even with keyword / default / vararg parameters",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:keyword_method"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:keyword_method"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "keywords_read",
+   "breaks": "a method with keyword parameters counted as plain",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:keyword_method"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:keyword_method"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "curly_bare",
+   "breaks": "a parameter type with {...} judged by its bare name (the frozen rule)",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:bounded_type_parameter",
+    "a6:single_method_narrowed",
+    "a6s:k1_bounded_float32",
+    "a6s:k1_narrowed"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:bounded_type_parameter",
+    "a6:single_method_narrowed",
+    "a6s:k1_bounded_float32",
+    "a6s:k1_narrowed"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "bounded_param_free",
+   "breaks": "a bounded type variable inside braces read as free",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:bounded_type_parameter",
+    "a6s:k1_bounded_float32"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:bounded_type_parameter",
+    "a6s:k1_bounded_float32"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "bounded_var_yes",
+   "breaks": "a parameter typed by a bounded type variable read as yes",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:bounded_variable_disjoint"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:bounded_variable_disjoint"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "diagonal_ignored",
+   "breaks": "a type variable used in two places read as unconstrained",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:diagonal_variable"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:diagonal_variable"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "float_specific_yes",
+   "breaks": "a float-specific parameter type read as yes for a real scalar",
+   "origin": "round 1",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [],
+   "status": "equivalent",
+   "site": "dispatch_unique.bare_rel, `if t == \"Float64\" and bare in FLOAT_SPECIFIC:`",
+   "argument": "the line matters only for an argument of reader type Float64: in the scan an argument has a known type only as a declared parameter of a function reached through a call that was not maybe, so a Float64 one needs an earlier Float64 argument, which no key provides (states, orientation / normal, equations); and the evaluation runs only after a scan with no reason, where a float-specific parameter met an unknown argument (maybe) and refused (entry 20261211T230653Z, part 3)"
+  },
+  {
+   "id": "int64_alias_dropped",
+   "breaks": "Int no longer matches Int64",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:int_literal_int64"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:int_literal_int64"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "unknown_arg_yes",
+   "breaks": "an argument of unknown type matches any parameter type",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:abstract_declared_below",
+    "a6r2:float_specific_declared",
+    "a6r2:unknown_argument",
+    "a6s:state_typed_single",
+    "a6s:unknown_argument_single"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:abstract_declared_below",
+    "a6r2:float_specific_declared",
+    "a6r2:unknown_argument",
+    "a6s:state_typed_single",
+    "a6s:unknown_argument_single"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "subtype_param_yes",
+   "breaks": "a parameter type below the argument's declared type read as yes",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6s2:key_abstract_state"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6s2:key_abstract_state"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "unknown_chain_disjoint",
+   "breaks": "an unknown supertype chain read as disjoint",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:unknown_supertype_chain"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:unknown_supertype_chain"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "r2_deferral_off",
+   "breaks": "A6 also decides calls R2 refuses (Float-type-specialised dispatch)",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:float_specialised"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:float_specialised"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "no_method_frozen",
+   "breaks": "no applicable method: the frozen resolve's answer used",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:no_method"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:no_method"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "tag_on_unknown",
+   "breaks": "the tag also on an UNKNOWN with a pick",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:float_specific_declared",
+    "a6r2:picked_then_unknown"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:float_specific_declared",
+    "a6r2:picked_then_unknown"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "tag_without_pick",
+   "breaks": "the tag on every decided verdict, with or without a pick",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6s:abstract_param_applies",
+    "a6s:bounded_where_applies",
+    "a6s:two_line_declaration_single"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6s:abstract_param_applies",
+    "a6s:bounded_where_applies",
+    "a6s:two_line_declaration_single"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "no_tag",
+   "breaks": "the tag never added",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6:evalpoly",
+    "a6:float_claim",
+    "a6:fragment",
+    "a6:free_type_parameter",
+    "a6:int_literal_int64",
+    "a6:muladd",
+    "a6:other_arity",
+    "a6:other_dimension_swapped",
+    "a6:reading_s",
+    "a6:scalar_helper",
+    "a6:split_files",
+    "a6:two_dims",
+    "a6:two_dims_swapped_1d",
+    "a6r2:bounded_variable_disjoint",
+    "a6r2:one_line_declaration",
+    "a6s:two_line_declaration_two_methods"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:evalpoly",
+    "a6:float_claim",
+    "a6:fragment",
+    "a6:free_type_parameter",
+    "a6:int_literal_int64",
+    "a6:muladd",
+    "a6:other_arity",
+    "a6:other_dimension_swapped",
+    "a6:reading_s",
+    "a6:scalar_helper",
+    "a6:split_files",
+    "a6:two_dims",
+    "a6:two_dims_swapped_1d",
+    "a6r2:bounded_variable_disjoint",
+    "a6r2:one_line_declaration",
+    "a6s:two_line_declaration_two_methods"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "reason_not_rewritten",
+   "breaks": "the reason text of an A6 refusal left as the frozen text",
+   "origin": "round 1",
+   "killed": true,
+   "killed_by": [
+    "a6r2:diagonal_variable",
+    "a6r2:eval_other_name",
+    "a6r2:interpolated_quote",
+    "a6r2:interpolated_signature",
+    "a6r2:macro_call_names",
+    "a6r2:macro_definition",
+    "a6r2:no_method",
+    "a6r2:qualified_definition",
+    "a6r2:unknown_argument",
+    "a6r2:unknown_supertype_chain",
+    "a6s2:key_abstract_state",
+    "a6s2:shadowed_tabled_name",
+    "a6s:diagonal_where",
+    "a6s:float64_single",
+    "a6s:k1_bounded_float32",
+    "a6s:k1_narrowed",
+    "a6s:state_typed_single",
+    "a6s:two_line_declaration_qualified",
+    "a6s:unknown_argument_single"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:diagonal_variable",
+    "a6r2:eval_other_name",
+    "a6r2:interpolated_quote",
+    "a6r2:interpolated_signature",
+    "a6r2:macro_call_names",
+    "a6r2:macro_definition",
+    "a6r2:no_method",
+    "a6r2:qualified_definition",
+    "a6r2:unknown_argument",
+    "a6r2:unknown_supertype_chain",
+    "a6s2:key_abstract_state",
+    "a6s2:shadowed_tabled_name",
+    "a6s:diagonal_where",
+    "a6s:float64_single",
+    "a6s:k1_bounded_float32",
+    "a6s:k1_narrowed",
+    "a6s:state_typed_single",
+    "a6s:two_line_declaration_qualified",
+    "a6s:unknown_argument_single"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "single_check_dropped",
+   "breaks": "N1: a function's only method read whatever A6's rule says (the code before the entry)",
+   "origin": "new",
+   "killed": true,
+   "killed_by": [
+    "a6:single_method_narrowed",
+    "a6r2:abstract_declared_below",
+    "a6r2:float_specific_declared",
+    "a6s2:shadowed_tabled_name",
+    "a6s:diagonal_where",
+    "a6s:float64_single",
+    "a6s:k1_bounded_float32",
+    "a6s:k1_narrowed",
+    "a6s:state_typed_single",
+    "a6s:unknown_argument_single"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:single_method_narrowed",
+    "a6r2:abstract_declared_below",
+    "a6r2:float_specific_declared",
+    "a6s2:shadowed_tabled_name",
+    "a6s:diagonal_where",
+    "a6s:float64_single",
+    "a6s:k1_bounded_float32",
+    "a6s:k1_narrowed",
+    "a6s:state_typed_single",
+    "a6s:unknown_argument_single"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "single_maybe_as_yes",
+   "breaks": "N2: a single method judged maybe read as yes",
+   "origin": "new",
+   "killed": true,
+   "killed_by": [
+    "a6:single_method_narrowed",
+    "a6r2:abstract_declared_below",
+    "a6r2:float_specific_declared",
+    "a6s:diagonal_where",
+    "a6s:float64_single",
+    "a6s:k1_bounded_float32",
+    "a6s:k1_narrowed",
+    "a6s:state_typed_single",
+    "a6s:unknown_argument_single"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6:single_method_narrowed",
+    "a6r2:abstract_declared_below",
+    "a6r2:float_specific_declared",
+    "a6s:diagonal_where",
+    "a6s:float64_single",
+    "a6s:k1_bounded_float32",
+    "a6s:k1_narrowed",
+    "a6s:state_typed_single",
+    "a6s:unknown_argument_single"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "single_no_as_yes",
+   "breaks": "N3: a single method judged no read as yes",
+   "origin": "new",
+   "killed": true,
+   "killed_by": [
+    "a6s2:shadowed_tabled_name"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6s2:shadowed_tabled_name"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "bare_declaration_pattern_restored",
+   "breaks": "N4: the one-line `function f end` pattern in place of the parser's record",
+   "origin": "new",
+   "killed": true,
+   "killed_by": [
+    "a6r2:two_line_declaration",
+    "a6s:two_line_declaration_single",
+    "a6s:two_line_declaration_two_methods"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6r2:two_line_declaration",
+    "a6s:two_line_declaration_single",
+    "a6s:two_line_declaration_two_methods"
+   ],
+   "status": "killed"
+  },
+  {
+   "id": "single_frozen_pick_ignored",
+   "breaks": "N5: A6 judges a single method also where the frozen resolve found none",
+   "origin": "new",
+   "killed": true,
+   "killed_by": [
+    "a6s:no_method_single"
+   ],
+   "crash": null,
+   "crashed_toys": [],
+   "killed_by_check": [
+    "a6s:no_method_single"
+   ],
+   "status": "killed"
+  }
+ ]
+}

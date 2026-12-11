@@ -1,0 +1,77 @@
+{
+ "julia": "1.10.14",
+ "toys": [
+  {
+   "id": "key_abstract_state",
+   "entry": "S13",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      "AbstractVector",
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "error: no unique matching method found for the specified argument types"
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u::SVector, equations::CompressibleEulerEquations1D)",
+    "julia": "src/equations.jl:5",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_as_expected": true
+  },
+  {
+   "id": "shadowed_tabled_name",
+   "entry": "S14",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "axis_weight",
+     "types": [
+      "Integer"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "src/equations.jl:14"
+    },
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "single-yes",
+     "a6_method": "src/equations.jl:5",
+     "julia": "src/equations.jl:5",
+     "agree": true
+    }
+   ],
+   "expected": {
+    "f": "axis_weight",
+    "types": [
+     "Int"
+    ],
+    "pick": "error",
+    "julia": "error: no unique matching method found for the specified argument types",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_as_expected": true
+  }
+ ]
+}
