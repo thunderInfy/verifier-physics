@@ -217,6 +217,15 @@ def frozen_toys():
 
 # ------------------------------------------------------------------------------------------------ the report
 
+MEANING = {
+    "failure_order_off": "source-wide failures ((i), (ii)) are already listed before the per-application ones, so "
+                         "the sort only matters when one key has two per-application failures of different codes "
+                         "found out of the (iii)-(vii) order (e.g. a non-literal index before a qualified call in "
+                         "the same function). No toy has two such failures, so the reason code of that case is "
+                         "untested; either order gives UNKNOWN, only the code differs.",
+}
+
+
 def report():
     toys = json.loads((OUT2 / "toys_a2.json").read_text())
     c3rows = json.loads((OUT2 / "c3.json").read_text())
@@ -295,6 +304,15 @@ def report():
                  f"{x['tag_counts']}.")
         for y in x["changed_vs_previous_v4"][:20]:
             L.append(f"  - {y['id']} (truth {y['truth']}): {y['previous_v4'][0]} -> {y['v4a2'][0]} ({y['v4a2'][1]})")
+    L += ["", "Explanation of every decided -> UNKNOWN on an existing toy or case (none is a false verdict; each is "
+          "condition (ii)): the frozen toy file euler_1d.jl is `module ToyEuler1D` with no `using StaticArrays`, so "
+          "it shows its imports and SVector is not bound in it (in Julia every flux of that module would throw "
+          "UndefVarError); its decided keys (flux_chandrashekar, flux_ismail_roe, flux_ranocha, flux_wrong_pressure, "
+          "PRIMARY and S) become UNKNOWN 'external call'. The C3 case pref_ok_5 has a src/Toy.jl `module Toy` (for "
+          "a preference constant) and no StaticArrays import: the same. The frozen reader's own tests on "
+          "euler_1d.jl run on the reader modules, which A2 does not touch, and still pass. Whether a module without "
+          "the import should refuse (as the plan's A2 scope says) or be read as a fragment is the team's call; the "
+          "code follows the entry.", ""]
     # ---- the fragment rule
     fr_c3 = c["fragment_tag_on_decided"]
     fr_r2 = sum(r2s[b]["tag_counts"].get(FRAG, 0) for b in r2s)
@@ -312,7 +330,7 @@ def report():
           "Survivors are toy gaps, reported, not closed by toys added after the run:"]
     for r in mut["mutants"]:
         if not r["killed"]:
-            L.append(f"- {r['id']} ({r['breaks']}): {r.get('meaning', '')}")
+            L.append(f"- {r['id']} ({r['breaks']}): {MEANING.get(r['id'], '')}")
     L += ["", "## Process notes", "",
           "- The A2 toys were run once on the committed code; T11 (swapped_cons2prim) missed its expectation and is "
           "reported as a miss, not re-expected (see above). No code change was made after the first toy run.",
