@@ -22,7 +22,7 @@ LONG = HERE.parent / "scheme-claims"
 LONG_NUMBERS = LONG / "numbers.tex"
 NUMBERS = HERE / "numbers.tex"
 # Generated files of the long paper that this paper \input's, copied unchanged.
-COPIED = ("rusanov_excerpt.tex", "farkas_identity.tex")
+COPIED = ("farkas_identity.tex",)
 
 USE_RE = re.compile(r"\\r[nv]\{([^}]+)\}")
 COMMENT_RE = re.compile(r"(?<!\\)%.*")  # a TeX comment; \% is a percent sign
