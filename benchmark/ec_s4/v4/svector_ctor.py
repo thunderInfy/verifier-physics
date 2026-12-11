@@ -6,7 +6,7 @@ check. A2 does not change that reading: it runs after the A1 pre-pass and the v4
 unchanged; the reader tree benchmark/ec_s4/v4/reader is not edited) and
 
 * inactive: no function the reading read applies SVector -> the result unchanged;
-* refused: some condition (i)-(vii) of the entry fails -> a VERIFIED / REFUTED becomes UNKNOWN with the code of the
+* refused: some condition (i)-(viii) of the entries fails ((viii): amendment 20261211T212426Z, a rebound index name) -> a VERIFIED / REFUTED becomes UNKNOWN with the code of the
   first failure ("external call" or "unparsed"); an UNKNOWN keeps the reader's verdict and reason;
 * admitted: every condition holds -> [ctor:SVector] (and [ctor:SVector:fragment] under the fragment rule) on a
   VERIFIED / REFUTED verdict; with claim "float" and an element type T in {Float32, Float16, BigFloat}, UNKNOWN "G0".
@@ -38,9 +38,10 @@ G0_T = {"Float32", "Float16", "BigFloat"}
 G0_REASON = ("G0: the key's claim is about floating-point behaviour; A2 [ctor:SVector] with element type T converts "
              "there")
 SHADOW, IMPORT, QUALIFIED, CURLY, ARGS, INDEX, VALUE = "i", "ii", "iii", "iv", "v", "vi", "vii"
+REBOUND = "viii"      # amendment 20261211T212426Z: a rebound index name
 CODE = {SHADOW: "external call", IMPORT: "external call", QUALIFIED: "external call", CURLY: "unparsed",
-        ARGS: "unparsed", INDEX: "unparsed", VALUE: "unparsed"}
-ORDER = [SHADOW, IMPORT, QUALIFIED, CURLY, ARGS, INDEX, VALUE]
+        ARGS: "unparsed", INDEX: "unparsed", VALUE: "unparsed", REBOUND: "unparsed"}
+ORDER = [SHADOW, IMPORT, QUALIFIED, CURLY, ARGS, INDEX, VALUE, REBOUND]
 INT_LITERAL = re.compile(r"^[0-9]+$")
 
 
@@ -185,6 +186,42 @@ def is_app(nd):
     return nd.kind == "call" and ctor_form(nd.args[0]) is not None
 
 
+def _targets(lhs):
+    """The names an assignment target binds: a name, also inside a tuple, parenthesised, typeassert or named-tuple
+    target (an index or field target binds no name)."""
+    if lhs.kind == "id":
+        return [lhs.args[0]]
+    if lhs.kind in ("paren", "typeassert"):
+        return _targets(lhs.args[0])
+    if lhs.kind == "tuple":
+        return [n for x in lhs.args[0] for n in _targets(x)]
+    if lhs.kind == "ntuple":
+        return [n for n, _ in lhs.args[0] if n is not None]
+    return []
+
+
+def rebound_indexes(fd, nodes):
+    """(viii): a name used as a non-literal index `x[n]` (any x) that the body binds anywhere: an assignment or
+    op-assignment target (a `let` binding and `local n = ...` are assignments too), or a bare `local` / `global` /
+    `const` declaration. The reader admits a non-literal index only as an Integer-typed parameter (C3), which holds
+    an Int at entry; a rebinding is the one way it can hold anything else (a Float64 index: Julia throws)."""
+    index_names = {ix.args[0] for nd in nodes if nd.kind == "index" for ix in nd.args[1] if ix.kind == "id"}
+    bound = {}
+    for nd in nodes:
+        names = []
+        if nd.kind == "assign":
+            names = _targets(nd.args[0])
+        elif nd.kind == "opassign":
+            names = _targets(nd.args[1])
+        elif nd.kind in ("local", "global", "const") and nd.args[0].kind == "id":
+            names = [nd.args[0].args[0]]
+        for n in names:
+            if n in index_names and n not in bound:
+                bound[n] = (nd.kind, f"{fd.file}:{nd.line or fd.line}")
+    return [_fail(REBOUND, f"index name {n} rebound in the body ({what} at {where})", where)
+            for n, (what, where) in sorted(bound.items())]
+
+
 def analyse(fd):
     """The SVector applications in one read function and the per-application failures (iii)-(vii)."""
     where0 = fd.loc
@@ -238,6 +275,7 @@ def analyse(fd):
             continue
         if (nd.kind == "id" and nd.args[0] == NAME) or (nd.kind == "field" and nd.args[1] == NAME):
             fails.append(_fail(VALUE, "SVector named other than as a constructor call", f"{fd.file}:{nd.line}"))
+    fails += rebound_indexes(fd, nodes)
     return apps, fails
 
 
