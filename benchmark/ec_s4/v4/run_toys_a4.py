@@ -25,7 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EC = HERE.parent
 OUT = HERE / "out"
-SETS = {"a4": HERE / "toys" / "a4", "a2": HERE / "toys" / "a2", "a1": HERE / "toys" / "a1",
+SETS = {"a4": HERE / "toys" / "a4", "a4n": HERE / "toys" / "a4n", "a2": HERE / "toys" / "a2", "a1": HERE / "toys" / "a1",
         "a5": HERE / "toys" / "a5", "a3prime": EC / "reader" / "toys" / "a3prime"}
 READERS = ("v4a4", "v4a2", "frozen")
 VERDICTS = ("VERIFIED", "VERIFIED-UNDER", "REFUTED", "UNKNOWN")
@@ -125,7 +125,8 @@ def _match(h, e):
         return False
     if not all(s in h["hypothesis"] for s in e.get("text") or []):
         return False
-    for f in ("function", "thr", "thr_where"):
+    for f in ("function", "thr", "thr_where", "thr_name", "thr_assign", "thr_assign_where", "thr_value",
+              "thr_types"):     # the last five: amendment 20261211T134848Z, compared when the expectation names them
         if e.get(f) is not None and h.get(f) != e[f]:
             return False
     if e.get("file") is not None and e["file"] not in (h.get("file") or ""):
@@ -170,7 +171,7 @@ def checks(t, g, frozen=None):
 def truth_of(w, t):
     """For the existing sets: EC when the set's own expectation is VERIFIED, not EC when REFUTED, else None (the
     expectation does not fix it)."""
-    if w == "a4":
+    if w in ("a4", "a4n"):
         return None
     return {"VERIFIED": "EC", "REFUTED": "not EC"}.get(t["expected"]["counted"])
 
@@ -194,7 +195,8 @@ def main(out: Path) -> int:
          "20261211T103408Z; the A2, A1, A5 and A3' toys keep their own entries' expectations, which A4 is allowed to "
          "move (tightening): for them the table reports the change, not pass/fail. VERIFIED-UNDER is its own "
          "verdict. Regenerate: `uv run python benchmark/ec_s4/v4/run_toys_a4.py`.", ""]
-    title = {"a4": "A4 toys (entry 20261211T103408Z)", "a2": "A2 toys", "a1": "A1 toys (rounds 1-3)",
+    title = {"a4": "A4 toys (entry 20261211T103408Z)",
+             "a4n": "A4 amendment toys, name-bound threshold (entry 20261211T134848Z)", "a2": "A2 toys", "a1": "A1 toys (rounds 1-3)",
              "a5": "A5 toys", "a3prime": "A3' toys (37)"}
     for w in SETS:
         manifest = json.loads((SETS[w] / "MANIFEST.json").read_text())["toys"]
@@ -206,12 +208,12 @@ def main(out: Path) -> int:
             g, p, f = g4[t["id"]], pv[t["id"]], fr[t["id"]]
             row = {"id": t["id"], "entry": t.get("entry"), "expected": t["expected"], "truth": truth_of(w, t),
                    "v4a4": g, "previous_v4": p, "frozen": f}
-            if w == "a4":
+            if w in ("a4", "a4n"):
                 c = checks(t, g, f)
                 row["checks"], row["pass"] = c, all(c.values())
             out_rows.append(row)
         rows[w] = out_rows
-        if w == "a4":
+        if w in ("a4", "a4n"):
             L += [f"## {title[w]}", "",
                   "| toy | entry | expected | v4+A4 counted | A4 tags | label | discharged | previous v4 | frozen | "
                   "pass |", "|---|---|---|---|---|---|---|---|---|---|"]

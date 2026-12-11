@@ -7,7 +7,9 @@ Two parts.
   `_helper_method` (ln_mean / inv_ln_mean) and `_reduce_method` (math names; only sqrt changes), for the duration of
   one call (`judgment()`, a context manager; never at import). The reader tree benchmark/ec_s4/v4/reader is not
   edited. Helpers: A3' M4 and M5-exact (an `x == y` branch) as before; every other body, including one M5 accepts by
-  its series, is read by A4: one switch `q op thr` with q in a closed list, thr a positive literal; the series side is
+  its series, is read by A4: one switch `q op thr` with q in a closed list, thr a positive literal or (amendment
+  20261211T134848Z) a local name assigned exactly once before the switch to a float literal, convert(T, literal) or
+  T(literal), read as the exact value of its rounding (`_nb_threshold`); the series side is
   not read; the log side must be the exact formula (hypothesis H_L) or is a "wrong log branch" (admitted for the
   reading only; A4 then never returns VERIFIED / VERIFIED-UNDER). sqrt: M2 and M3 acceptances carry H_S ">= 0"; a guard
   decided on x > 0 only (`x <= 0`, `x > 0`) is new and carries H_S "> 0". Refusals keep the A3' reason text.
@@ -198,6 +200,118 @@ def _ends_in_return(blk):
     return bool(st) and st[-1].kind == "return"
 
 
+# ------------------------------------------------------------------ amendment 20261211T134848Z: a name-bound thr
+
+FLOAT_FORMATS = {"Float64": (53, -1022, 1023), "Float32": (24, -126, 127), "Float16": (11, -14, 15)}
+FLOAT_TYPES = ("Float64", "Float32", "Float16", "BigFloat")
+TYPES_PARAM = "Float64 or BigFloat (another T is not covered)"
+NB_FIELDS = ("thr_name", "thr_assign", "thr_assign_where", "thr_exact", "thr_types")
+
+
+def round_float(v: Fraction, fmt: str) -> Fraction:
+    """v rounded to nearest, ties to even, in the binary format (normal range only; else Refuse)."""
+    p, emin, emax = FLOAT_FORMATS[fmt]
+    if v == 0:
+        return Fraction(0)
+    a = abs(v)
+    e = a.numerator.bit_length() - a.denominator.bit_length()
+    if Fraction(2) ** e > a:
+        e -= 1
+    elif Fraction(2) ** (e + 1) <= a:
+        e += 1
+    scaled = a * Fraction(2) ** (p - 1 - e)
+    n = scaled.numerator // scaled.denominator
+    rem = scaled - n
+    if rem > Fraction(1, 2) or (rem == Fraction(1, 2) and n % 2 == 1):
+        n += 1
+    r = Fraction(n) * Fraction(2) ** (e - (p - 1))
+    if e < emin or r >= Fraction(2) ** (emax + 1):
+        raise Refuse(f"threshold value {v} is subnormal or not finite in {fmt}")
+    return r if v > 0 else -r
+
+
+def exact_text(v: Fraction) -> str:
+    """An exact decimal and the hex float of a binary value."""
+    import decimal  # noqa: PLC0415
+    with decimal.localcontext() as ctx:
+        ctx.prec = 2000
+        d = decimal.Decimal(v.numerator) / decimal.Decimal(v.denominator)
+        assert d.as_integer_ratio() == (v.numerator, v.denominator)        # exact (a power-of-2 denominator)
+        s = format(d.normalize(), "E") if d else "0"
+    return f"{s} = {float(v).hex()}"
+
+
+def _ids(nd):
+    return {z.args[0] for z in J.walk_nodes(nd) if z.kind == "id"}
+
+
+def _nb_threshold(fd, body, lead, nd, tvars):
+    """Amendment part 2: the record of a name-bound threshold `nd`, or Refuse(cause)."""
+    if nd.kind != "id":
+        raise Refuse(f"{PM._txt(nd)} is not an identifier")
+    n = nd.args[0]
+    if n in {p.name for p in fd.params} | {p.name for p in fd.kwparams}:
+        raise Refuse(f"{n} is an argument or a keyword")
+    if n in tvars:
+        raise Refuse(f"{n} is a type parameter")
+    admitted = [s for s in lead if s.kind == "assign" and PM._unparen(s.args[0]).kind == "id"
+                and PM._unparen(s.args[0]).args[0] == n]
+    others = []
+    for z in J.walk_nodes(body):
+        k = z.kind
+        if k in ("innerfunction", "try"):
+            raise Refuse(f"the body holds a nested {'function' if k == 'innerfunction' else 'try'}, which the "
+                         f"parser does not open: a rebinding of {n} cannot be ruled out")
+        if k == "assign" and n in _ids(z.args[0]) and not any(z is s for s in admitted):
+            others.append(f"assignment at line {z.line}")
+        elif k == "opassign" and n in _ids(z.args[1]):
+            others.append(f"op-assignment at line {z.line}")
+        elif k == "let" and any((b.kind == "id" and b.args[0] == n)
+                                or (b.kind == "assign" and n in _ids(b.args[0])) for b in z.args[0]):
+            others.append(f"let binding at line {z.line}")
+        elif k in ("for", "comprehension", "local", "global", "const", "macrocall") and n in _ids(z.args):
+            others.append(f"{k} at line {z.line}")
+        elif k == "lambda" and n in _ids(z.args[0]):
+            others.append(f"closure parameter at line {z.line}")
+    if not admitted:
+        if others:
+            raise Refuse(f"{n} is not assigned before the switch ({'; '.join(others)})")
+        raise Refuse(f"{n} is not assigned in the method body (a global or a const)")
+    if len(admitted) > 1 or others:
+        raise Refuse(f"{n} is bound more than once ({'; '.join(others) or 'two assignments before the switch'})")
+    (a,) = admitted
+    r = PM._unparen(a.args[1])
+    conv = None
+    if r.kind == "num":
+        lit = r
+    elif r.kind == "call" and not r.args[2] and r.args[0].kind == "id":
+        f, args = r.args[0].args[0], [PM._unparen(z) for z in r.args[1]]
+        if f == "convert" and len(args) == 2 and args[0].kind == "id":
+            conv, lit = args[0].args[0], args[1]
+        elif f != "convert" and len(args) == 1:
+            conv, lit = f, args[0]
+        else:
+            raise Refuse(f"{n} is assigned from {PM._txt(r)}, not a literal, convert(T, literal) or T(literal)")
+        if conv not in tvars and conv not in FLOAT_TYPES:
+            raise Refuse(f"{n} = {PM._txt(r)}: {conv} is neither a type parameter nor a concrete float type")
+        if lit.kind != "num":
+            raise Refuse(f"{n} = {PM._txt(r)}: the converted value is not a literal")
+    else:
+        raise Refuse(f"{n} is assigned from {PM._txt(r)}, not a literal, convert(T, literal) or T(literal)")
+    try:
+        v, info = read_literal(lit.args[0])
+    except ValueError as e:
+        raise Refuse(f"{n} = {PM._txt(r)}: literal {lit.args[0]} ({e})")
+    if info["kind"] not in ("float64", "float32"):
+        raise Refuse(f"{n} = {PM._txt(r)}: {lit.args[0]} is not a float literal")
+    val = round_float(v, "Float64" if info["kind"] == "float64" else "Float32")
+    if conv in ("Float32", "Float16"):
+        val = round_float(val, conv)
+    types = "any" if conv is None else TYPES_PARAM if conv in tvars else conv
+    return {"thr_name": n, "thr_text": lit.args[0], "value": val, "thr_assign": PM._txt(r),
+            "thr_assign_where": f"{fd.file}:{a.line}", "thr_exact": exact_text(val), "thr_types": types}
+
+
 def read_helper(src, fd, name):
     """Entry 4 for one number method: the A4 record, or Refuse."""
     if len(fd.params) != 2 or any(p.vararg or p.default is not None or p.name is None for p in fd.params) \
@@ -256,19 +370,36 @@ def read_helper(src, fd, name):
     if op not in ("<", "<=", ">", ">="):
         raise Refuse(f"comparison {op}")
     lhs, rhs = (PM._unparen(z) for z in c.args[1])
+    nb = None
     if rhs.kind == "num" and lhs.kind != "num":
         qn, tn = lhs, rhs
     elif lhs.kind == "num" and rhs.kind != "num":
         qn, tn = rhs, lhs
         op = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}[op]
     else:
-        raise Refuse("threshold not a literal")
-    thr = read_literal(tn.args[0])[0]
+        # amendment 20261211T134848Z: a local name assigned once, before the switch, to a float literal
+        found, why = [], []
+        for side, z in (("rhs", rhs), ("lhs", lhs)):
+            try:
+                found.append((side, _nb_threshold(fd, body, stmts[:i], z, tvars)))
+            except Refuse as e:
+                why.append(str(e))
+        if len(found) != 1:
+            raise Refuse("threshold not a literal" + (": threshold ambiguous (both sides)" if found else
+                                                      ": " + "; ".join(why)))
+        side, nb = found[0]
+        if side == "rhs":
+            qn, tn = lhs, rhs
+        else:
+            qn, tn = rhs, lhs
+            op = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}[op]
+    thr_text = tn.args[0] if nb is None else nb["thr_text"]
+    thr = read_literal(tn.args[0])[0] if nb is None else nb["value"]
     if thr <= 0:
-        raise Refuse(f"threshold {tn.args[0]} is not > 0")
+        raise Refuse(f"threshold {thr_text} is not > 0")
     qk = _q_kind(_tree(qn, env, x, y, tvars))
     if qk == "f2" and thr >= 1:
-        raise Refuse(f"((x - y)/(x + y))^2 < 1 for positive x, y: threshold {tn.args[0]} >= 1, the log branch is "
+        raise Refuse(f"((x - y)/(x + y))^2 < 1 for positive x, y: threshold {thr_text} >= 1, the log branch is "
                      f"never taken")
     # q op thr; the side where q is small (it holds the diagonal) is the series side
     if op in ("<", "<="):
@@ -287,9 +418,15 @@ def read_helper(src, fd, name):
     ft = _value(far, env, x, y, tvars)
     is_exact = rf_equal(tree_rf(ft), exact)
     hyp = f"{Q_TEXT[qk]} {hyp_op} {tn.args[0]}"
+    extra = {}
+    if nb is not None:
+        n = nb["thr_name"]
+        hyp = (f"{Q_TEXT[qk]} {hyp_op} {n} ({n} = {nb['thr_assign']} at {nb['thr_assign_where']}; exactly "
+               f"{nb['thr_exact']}, for T = {nb['thr_types']})")
+        extra = {k: nb[k] for k in NB_FIELDS}
     return {"kind": "a4_helper", "helper": name, "loc": fd.loc, "file": fd.file, "q": qk, "op": hyp_op,
-            "thr": tn.args[0], "thr_value": str(thr), "thr_where": f"{fd.file}:{c.line or s.line}",
-            "hypothesis": hyp, "exact": is_exact, "far": ft}
+            "thr": thr_text, "thr_value": str(thr), "thr_where": f"{fd.file}:{c.line or s.line}",
+            "hypothesis": hyp, "exact": is_exact, "far": ft} | extra
 
 
 def _decide_gt0(c, params):
@@ -688,7 +825,8 @@ def hypotheses(cert, read, kind, domain, helpers, sqrts):
                           "where": h["loc"], "hypothesis": f"{h['hypothesis']} at every call {name}(x, y) of the "
                                                            f"reading (x, y its two arguments); the series branch "
                                                            f"(the other side) is UNKNOWN 'series branch'",
-                          "thr": h["thr"], "thr_where": h["thr_where"], "calls": calls})
+                          "thr": h["thr"], "thr_where": h["thr_where"], "calls": calls}
+                         | {k: h[k] for k in NB_FIELDS + ("thr_value",) if k in h and "thr_name" in h})
     if sqrts:
         op = ">" if any(s["op"] == ">" for s in sqrts) else ">="
         files = sorted({s["file"] for s in sqrts})
@@ -823,6 +961,9 @@ def label_text(items):
             s = f"{h['function']} ({h['file']} sha256 {h['file_sha256']}, {h['where']}"
             if h.get("thr") is not None:
                 s += f"; thr {h['thr']} at {h['thr_where']}"
+                if h.get("thr_name"):
+                    s += (f", bound to {h['thr_name']} = {h['thr_assign']} at {h['thr_assign_where']}, exactly "
+                          f"{h['thr_exact']} for T = {h['thr_types']}")
             s += f"): {h['hypothesis']}"
         if h.get("calls"):
             s += " [calls: " + ", ".join(h["calls"]) + "]"
