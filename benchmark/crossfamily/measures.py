@@ -31,6 +31,9 @@ reader). Every layer-A reading is typed by the same frozen layer B (`typed`), on
 A secondary typing (the non-model baseline's layer B, 221fc121...) repeats every comparison in its own rows,
 pinned false, never in a headline.
 Exposed ids (the 10 eval sentences the reading policy quotes) are left out of (a)-(d) and reported in their own row.
+STEP 1 (entry 20261211T144559Z-p2-cross-family-reader-step1-pilot.md): files under `void/` or `limit/` (a session
+ended by the Codex plan's usage limit) are kept and listed, never used (`excluded`, `kept_not_measured`); no measure
+accepts set "dev" (`eval_set`): the pilot's statuses appear only in `dev_pilot_row`, labelled DEV_LABEL.
 
     uv run python -I benchmark/crossfamily/measures.py within          # writes within_family.txt (no model call)
     uv run python -I benchmark/crossfamily/measures.py within --check  # exit 1 if it differs
@@ -102,12 +105,42 @@ def session_check(s: str, rerun: bool = False, root: Path = S.ROOT) -> dict:
 def output_path(s: str, root: Path = S.ROOT) -> tuple[Path | None, bool]:
     """(path of the output used, whether it is the re-run's). The first session's output is used if it is usable;
     otherwise (no output file, a failed manifest check, VOID) the one mechanical re-run's, if usable; otherwise None:
-    the set is not read and every id is missing. Both sessions are kept in the repository either way."""
+    the set is not read and every id is missing. Both sessions are kept in the repository either way. A path under
+    an EXCLUDED folder (`void/`, `limit/`) is never used."""
     for rerun in (False, True):
         c = session_check(s, rerun, root)
         if c["usable"]:
-            return root / c["path"], rerun
+            p = root / c["path"]
+            assert not excluded(p, root), f"{c['path']}: under an excluded folder"
+            return p, rerun
     return None, False
+
+
+# STEP 1 entry (20261211T144559Z-p2-cross-family-reader-step1-pilot.md): folders whose files are kept and recorded but never measured, anywhere under a
+# set's out/ folder. `void/`: STEP 0. `limit/`: the partial output of a session that ended because the Codex plan's
+# usage limit was hit (not a mechanical failure; it does not spend the set's one re-run; the same command is rerun
+# after the reset).
+EXCLUDED = ("void", "limit")
+LIMIT_LABEL = "usage limit hit: partial output kept, never measured; not a mechanical failure"
+
+
+def excluded(path: Path, root: Path = S.ROOT) -> bool:
+    """True iff `path` lies under a `void/` or `limit/` folder (relative to root)."""
+    return any(part in EXCLUDED for part in path.relative_to(root).parts[:-1])
+
+
+def kept_not_measured(s: str, root: Path = S.ROOT) -> dict[str, list[str]]:
+    """folder name ("void", "limit") -> the files under set s's out/ folder in such a folder, recorded only."""
+    base = root / S.out_dir(s)
+    out = {k: [] for k in EXCLUDED}
+    if base.is_dir():
+        for p in sorted(base.rglob("*")):
+            if p.is_file():
+                for k in EXCLUDED:
+                    if k in p.relative_to(base).parts[:-1]:
+                        out[k].append(p.relative_to(root).as_posix())
+                        break
+    return out
 
 
 def classify(obj, ids: list[str]) -> dict:
@@ -169,7 +202,8 @@ def load_output(s: str, root: Path = S.ROOT) -> dict:
     assert not S.schema().validate_file(readings), "the valid items fail the validator"
     counts = Counter(c["status"].values())
     return {"set": s, "path": str(path.relative_to(root)) if path else None, "rerun": rerun,
-            "present": path is not None, "sessions": sessions, "parse_error": parse_error, "file_errors": c["file_errors"], "status": c["status"],
+            "present": path is not None, "sessions": sessions, "kept_not_measured": kept_not_measured(s, root),
+            "parse_error": parse_error, "file_errors": c["file_errors"], "status": c["status"],
             "counts": {k: counts.get(k, 0) for k in ("valid", "invalid", "missing")},
             "invalid": c["invalid"], "duplicate": c["duplicate"], "extra": c["extra"], "readings": readings}
 
@@ -302,9 +336,30 @@ def reference_readers(secondary: bool = False) -> dict:
     return out
 
 
+DEV_LABEL = "dev pilot, plumbing only; not a measure"
+
+
+def eval_set(s: str) -> str:
+    """Every measure takes eval sets only (STEP 1 entry, team addition c): the dev pilot's statuses appear only in
+    `dev_pilot_row`, never in a measure, headline or summary."""
+    if s not in S.EVAL_SETS:
+        raise ValueError(f"set {s!r} is not an eval set; the dev pilot is plumbing only, never measured")
+    return s
+
+
+def dev_pilot_row(root: Path = S.ROOT) -> dict:
+    """The dev pilot's own row: its session check and status counts only (no outcome, no agreement), labelled
+    DEV_LABEL, pinned false."""
+    o = load_output("dev", root)
+    return {"kind": "dev pilot", "set": "dev", "pinned": False, "label": DEV_LABEL, "caveat": CAVEAT,
+            "path": o["path"], "manifest_errors": o["sessions"][0]["manifest_errors"], "counts": o["counts"],
+            "duplicate": len(o["duplicate"]), "extra": len(o["extra"]), "file_errors": o["file_errors"]}
+
+
 def pinned(s: str, ref: str) -> bool:
     """True iff the reader `ref` has a clean-room manifest whose prompt_sha256 equals the prompt of set s's
     cross-family session (sets 3, 4 against the re-read r1/r2 and r1/r2). Computed from the files, not asserted."""
+    eval_set(s)
     m = REF_MANIFEST.get(ref)
     return m is not None and json.loads(S.read_text(m))["prompt_sha256"] == S.sha256_text(S.prompt(s))
 
@@ -354,6 +409,8 @@ def cross_report(cross: dict[str, tuple[dict, dict]]) -> list[dict]:
                          layer B (ruling O1); pinned false, labelled SECONDARY_LABEL (and the unpinned label).
     Only pinned rows may appear in a headline, abstract or summary sentence; pinned rows of sets 3 and 4 are shown
     side by side, never summed; unpinned rows are never pooled with each other or with pinned rows."""
+    for s in cross:
+        eval_set(s)
     ids = S.set_ids()
     ex = set(S.exposed())
     rows = []
@@ -394,6 +451,7 @@ def report_text(rows: list[dict]) -> str:
     as every block's footer. Nothing is added across rows."""
     out = []
     for r in rows:
+        eval_set(r["set"])                  # a dev pilot row prints only through dev_pilot_text
         if r["kind"] == "session":
             out.append(f"set {r['set']} session [pinned: {str(r['pinned']).lower()}; {r['label']}]: "
                        f"items {r['items']}, status {r['status']}, outcomes {r['outcomes']}, "
@@ -407,6 +465,14 @@ def report_text(rows: list[dict]) -> str:
                        f"(c') {r['c2_in_part_primary_none']}; (d) {len(r['d_both_none'])}")
         out.append(f"    measured difference: {r['caveat']}")
     return "\n".join(out) + "\n"
+
+
+def dev_pilot_text(r: dict) -> str:
+    """The dev pilot row as text, on its own, under DEV_LABEL."""
+    assert r["kind"] == "dev pilot" and r["label"] == DEV_LABEL
+    return (f"dev [{r['label']}; pinned: false]: {r['path']}, manifest errors {r['manifest_errors']}, "
+            f"status {r['counts']}, duplicate {r['duplicate']}, extra {r['extra']}, "
+            f"file errors {len(r['file_errors'] or [])}\n    measured difference: {r['caveat']}\n")
 
 
 def within_text() -> str:

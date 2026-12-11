@@ -17,6 +17,7 @@ import measures as M  # noqa: E402
 import staging as S  # noqa: E402
 
 ENTRY = "benchmark/prereg/20261211T110633Z-p2-cross-family-reader-step0.md"
+MEASURES_STEP0_SHA256 = "944802021fb4b8c5f65c087bdaedae119517aca53d609b54f70dbe2949b2d46c"
 
 
 @pytest.fixture(scope="module")
@@ -135,7 +136,7 @@ def test_within_family_file_is_current():
 
 
 # STEP 0's guard was `assert not (S.HERE / "out").exists()` ("no output before the pilot"). The STEP 1 dev pilot
-# (office worker w1237, commit 70b17b8a, cherry-picked unchanged) is now recorded, so the guard becomes: until the
+# (office worker w1237; its output cherry-picked unchanged onto this branch) is now recorded, so the guard becomes: until the
 # STEP 3 eval sessions, out/ holds only dev/ with the pilot's two files, byte for byte (disclosed in the STEP 1 entry).
 PILOT_FILES = {
     "readings.json": "a4314d18a0ba5b0575ba2e35e178cc08dfd9baedbeee9a9ab6c9faf32050ba4e",
@@ -348,6 +349,52 @@ def test_void_session_is_kept_reported_and_not_measured(tmp_path, ids):
     assert not M.session_check("2", False, tmp_path)["usable"]
 
 
+def test_limit_and_void_folders_are_kept_and_never_measured(tmp_path, ids):
+    """STEP 1 rule: a session ended by the Codex usage limit keeps its partial output under out/set<N>/limit/; it
+    is listed, never used, and does not count as the set's re-run. void/ likewise."""
+    good = {"policy_sha256": S.PINS[S.POLICY], "reader": "reader", "items": [_reason(i) for i in ids["4"]]}
+    # a complete-looking output with a correct manifest, but under limit/ and void/: never used
+    for k in ("limit", "void"):
+        _write(tmp_path, f"{S.out_dir('4')}/{k}/readings.json", good)
+        _write(tmp_path, f"{S.out_dir('4')}/{k}/readings.json.clean.json", {})
+    o = M.load_output("4", tmp_path)
+    assert not o["present"] and o["path"] is None and o["counts"]["missing"] == 84
+    assert o["kept_not_measured"] == {k: [f"{S.out_dir('4')}/{k}/readings.json",
+                                          f"{S.out_dir('4')}/{k}/readings.json.clean.json"] for k in ("void", "limit")}
+    # the same command rerun after the reset writes the normal path: that output is used, not a re-run
+    _session(tmp_path, "4", good)
+    o = M.load_output("4", tmp_path)
+    assert o["path"] == S.save_as("4") and not o["rerun"] and o["counts"]["valid"] == 84
+    assert len(o["kept_not_measured"]["limit"]) == 2
+    assert M.excluded(tmp_path / S.out_dir("4") / "limit" / "readings.json", tmp_path)
+    assert M.excluded(tmp_path / S.out_dir("4") / "rerun" / "limit" / "readings.json", tmp_path)
+    assert not M.excluded(tmp_path / S.save_as("4", rerun=True), tmp_path)
+    assert M.EXCLUDED == ("void", "limit")
+
+
+def test_no_measure_accepts_the_dev_set(tmp_path, ids):
+    """STEP 1, team addition c: dev statuses only in their own row, labelled, never in a measure."""
+    with pytest.raises(ValueError):
+        M.eval_set("dev")
+    with pytest.raises(ValueError):
+        M.pinned("dev", "v4_r1")
+    dev = {"policy_sha256": S.PINS[S.POLICY], "reader": "reader", "items": [_reason(i) for i in ids["dev"]]}
+    _session(tmp_path, "dev", dev)
+    o = M.load_output("dev", tmp_path)
+    cross = {"dev": (o["readings"], o["status"])}
+    with pytest.raises(ValueError):
+        M.cross_report(cross)
+    row = M.dev_pilot_row(tmp_path)
+    assert row["label"] == M.DEV_LABEL == "dev pilot, plumbing only; not a measure" and row["pinned"] is False
+    assert row["counts"] == {"valid": 138, "invalid": 0, "missing": 0} and "outcomes" not in row
+    with pytest.raises(ValueError):
+        M.report_text([row])
+    assert M.dev_pilot_text(row).startswith("dev [dev pilot, plumbing only; not a measure; pinned: false]")
+    # the eval report never shows a dev row
+    rows = _fake_rows(tmp_path, ids)
+    assert all(r["set"] in S.EVAL_SETS for r in rows) and M.DEV_LABEL not in M.report_text(rows)
+
+
 # ------------------------------------------------------------------ the secondary typing (ruling O1)
 
 def test_secondary_layer_b_is_the_baselines_and_types_apart():
@@ -373,8 +420,12 @@ def test_entry_states_the_rulings_and_labels():
               S.PINS[S.LAYER_B_SECONDARY], "never summed", "HEADLINE", "VOID"):
         assert s in text, s
     assert "OPEN" not in text
-    for code in ("benchmark/crossfamily/staging.py", "benchmark/crossfamily/measures.py"):
-        assert f"`{code}` {S.file_sha(code)}" in text, code
+    # staging.py is frozen (STEP 1 entry): still the STEP 0 bytes. measures.py changed in STEP 1 (the limit/
+    # exclusion and the dev guard, disclosed there): the STEP 0 entry keeps its STEP 0 sha256 and the STEP 1 entry
+    # pins the current one (tests/test_p2_crossfamily_step1.py).
+    code = "benchmark/crossfamily/staging.py"
+    assert f"`{code}` {S.file_sha(code)}" in text, code
+    assert f"`benchmark/crossfamily/measures.py` {MEASURES_STEP0_SHA256}" in text
     assert text.count("family plus CLI") == text.count('never "family plus CLI" alone') == 1
     for o in ("O1", "O2", "O3", "O4", "O5", "O6"):
         assert f"{o} " in text
