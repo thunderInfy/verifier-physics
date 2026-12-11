@@ -4808,10 +4808,65 @@ def _numbers_differing(text: str, compute=None) -> tuple[dict, list]:
     return {k: (recorded[k][0], v) for k, v in now.items() if v != recorded[k][0]}, ran
 
 
+# The keys whose printed value is a commit id or date that a rebase can move with no value moving: the twin and
+# data.commit are read from the git history (`_measured_twin`, `data_commit`), so the merge gate's rebase gives
+# them new ids; the measured commit, the store it was carried from and its date come with the Lean store on main
+# and are listed so that one command brings every id line of a landed Lean run up to date.
+# `paper_numbers.py --refresh-ids` rewrites only these lines, and the inputs hash of lean_replay if it moved (seconds,
+# or ~2.5 min with lean_replay, not the ~20 min of --write-table); it refuses if a value would change.
+ID_KEYS = ("lean.main.measured.commit", "lean.main.carried.from", "lean.main.twin", "lean.main.date", "data.commit")
+
+
+def _refresh_ids(text: str, compute=None, hash_inputs=None) -> tuple[str, dict]:
+    """numbers.tex (`text`) with the lines of ID_KEYS computed again as --write-table computes them, every other
+    value line as recorded. Runs only the functions that give ID_KEYS, and a function of HASHED whose inputs no
+    longer hash as recorded (lean_replay, ~2.5 min: any edit under physverify/ or of this file moves its hash; its
+    inputs line then gets the new hash, the values sha256 stays). Raises RefreshRefused, naming the keys, if any
+    other key of the functions it ran would print another value. `compute(fn)` runs a function (default
+    ALL[fn]()), `hash_inputs(fn)` hashes its inputs (default `_inputs_sha256`). Returns (the new text,
+    {KEY: (recorded, now)} for the id keys that moved, plus "inputs FN" for a hash refreshed). Raises ValueError
+    if `text` is not a file `_numbers_tex` writes."""
+    compute = compute or (lambda fn: ALL[fn]())
+    hash_inputs = hash_inputs or _inputs_sha256
+    recorded = {k: (v, fn) for k, v, fn in _PNSET.findall(text)}
+    inputs = {fn: h for fn, h, _ in _INPUTS.findall(text)}
+    if list(recorded) != list(NUMBERS) or text != _numbers_tex(numbers=recorded, inputs=inputs):
+        raise ValueError("numbers.tex is not what paper_numbers.py writes for NUMBERS (edited by hand, or a key "
+                         "added?): run --write-table")
+    now_inputs = {fn: hash_inputs(fn) for fn in inputs}     # before the functions run, as _numbers_tex hashes
+    fns = dict.fromkeys([NUMBERS[k][0] for k in ID_KEYS] + [fn for fn in inputs if now_inputs[fn] != inputs[fn]])
+    outputs = {fn: compute(fn) for fn in fns}
+    now = {k: _value(k, outputs[fn]) for k, (fn, *_) in NUMBERS.items() if fn in outputs}
+    moved = {k: (recorded[k][0], v) for k, v in now.items() if v != recorded[k][0]}
+    values = {k: d for k, d in moved.items() if k not in ID_KEYS}
+    if values:
+        raise RefreshRefused("value lines would change, so this is no id refresh (run --write-table): "
+                             + "; ".join(f"{k}: {a!r} -> {b!r}" for k, (a, b) in values.items()))
+    new = {k: ((moved[k][1], fn) if k in moved else (v, fn)) for k, (v, fn) in recorded.items()}
+    moved.update({f"inputs {fn}": (inputs[fn], now_inputs[fn]) for fn in inputs if now_inputs[fn] != inputs[fn]})
+    return _numbers_tex(numbers=new, inputs=now_inputs), moved
+
+
 ALL = {k: f for k, f in list(globals().items())
        if callable(f) and not k.startswith("_") and getattr(f, "__module__", "") == __name__}
 
+
+class RefreshRefused(ValueError):
+    """A value line of numbers.tex would change: --write-table is needed, not an id refresh. (Defined after ALL,
+    which would otherwise take the class for a number function.)"""
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--refresh-ids"]:
+        try:
+            text, moved = _refresh_ids(NUMBERS_TEX.read_text())
+        except RefreshRefused as e:
+            sys.exit(f"refused: {e}")
+        NUMBERS_TEX.write_text(text)
+        for k, (a, b) in moved.items():
+            print(f"{k}: {a} -> {b}")
+        print(f"numbers.tex: {len(moved)} line(s) refreshed, no value moved")
+        sys.exit(0)
     if sys.argv[1:] == ["--write-table"]:
         CLAIM_KINDS_TEX.write_text(_claim_kinds_tex())
         outside = outside_dev()

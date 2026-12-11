@@ -216,6 +216,62 @@ def test_numbers_check_recomputes_when_an_input_changes(tmp_path):
         copy._numbers_differing(text, compute)
 
 
+def test_refresh_ids_rewrites_only_id_lines(monkeypatch):
+    """`paper_numbers.py --refresh-ids` (`_refresh_ids`): on numbers.tex as it is, a no-op; with one id line stale
+    (data.commit, as after the merge gate's rebase) or the twin stale, it fixes exactly that line; with a value line
+    stale (one of the functions it runs, lean_current) it refuses, naming the key; a lean_replay input hash that
+    moved makes it run lean_replay and record the new hash only, and a lean_replay value that would move is
+    refused. lean_replay is stubbed with its recorded values (it takes minutes)."""
+    pn = _paper_numbers()
+    text = (PAPER / "numbers.tex").read_text()
+    recorded = {k: (v, fn) for k, v, fn in pn._PNSET.findall(text)}
+    inputs = {fn: h for fn, h, _ in pn._INPUTS.findall(text)}
+    replay = {k: v for k, (v, fn) in recorded.items() if fn == "lean_replay"}
+    # lean_replay's keys read their own name from the stub's output (same keys, same order, same function)
+    monkeypatch.setattr(pn, "NUMBERS", {k: ((fn, k) if fn == "lean_replay" else (fn, *rest))
+                                        for k, (fn, *rest) in pn.NUMBERS.items()})
+    ran = []
+
+    def compute(fn, replay_values=None):
+        ran.append(fn)
+        return dict(replay_values or replay) if fn == "lean_replay" else _out(fn)
+
+    same = lambda fn: inputs[fn]                 # inputs hash as recorded (the real tree may differ until refreshed)
+    assert set(pn.ID_KEYS) <= set(pn.NUMBERS)
+    assert {pn.NUMBERS[k][0] for k in pn.ID_KEYS} == {"lean_current", "data_commit"}
+    new, moved = pn._refresh_ids(text, compute, same)
+    assert ran == ["lean_current", "data_commit"]
+    assert (new, moved) == (text, {}), moved     # the current tree: nothing to do (test_numbers_tex_is_... agrees)
+
+    for key in ("data.commit", "lean.main.twin"):
+        line = pn._pnset(key, recorded[key][0], recorded[key][1])
+        stale = text.replace(line, pn._pnset(key, "0000000", recorded[key][1]))
+        assert stale != text
+        new, moved = pn._refresh_ids(stale, compute, same)
+        assert new == text and moved == {key: ("0000000", recorded[key][0])}
+
+    key = "lean.main.theorems"
+    line = pn._pnset(key, recorded[key][0], "lean_current")
+    stale = text.replace(line, pn._pnset(key, "685", "lean_current"))
+    stale = stale.replace(pn._pnset("data.commit", recorded["data.commit"][0], "data_commit"),
+                          pn._pnset("data.commit", "0000000", "data_commit"))
+    with pytest.raises(pn.RefreshRefused, match=r"lean\.main\.theorems"):
+        pn._refresh_ids(stale, compute, same)
+
+    ran.clear()
+    moved_hash = lambda fn: "f" * 64
+    new, moved = pn._refresh_ids(text, compute, moved_hash)
+    assert "lean_replay" in ran and moved == {"inputs lean_replay": (inputs["lean_replay"], "f" * 64)}
+    assert new == text.replace(f"% inputs lean_replay {inputs['lean_replay']}", f"% inputs lean_replay {'f' * 64}")
+    if replay:
+        k0 = next(iter(replay))
+        bad = lambda fn: compute(fn, {**replay, k0: replay[k0] + "0"})
+        with pytest.raises(pn.RefreshRefused, match=re.escape(k0)):
+            pn._refresh_ids(text, bad, moved_hash)
+    with pytest.raises(ValueError):              # not a file _numbers_tex writes
+        pn._refresh_ids(text.replace(line, line + "\n"), compute, same)
+
+
 def test_a_prereg_entry_moves_no_number(tmp_path):
     """A commit that adds only an entry file under benchmark/prereg/ needs no change to numbers.tex: (1) no file
     under benchmark/ is in the input hash numbers.tex still records (lean_replay's, paper_numbers.HASHED), so no
