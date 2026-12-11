@@ -2163,4 +2163,12 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   preregistration" instead, with no other change: `docs/claim-kinds.md` changes from sha256
   `0e21b1244f89d5f94a3d0039fb80e4d868def00e0feda853345003eb62fcd89c` to `docs/claim-kinds.md` (sha256
   `fdde7f58388dc35bf96ae95bbb580627ba473d2b87003f4816fd938666ba34e4`). The registry and the table do not change.
+- 2026-12-11, after the line above and before the edit it declares, wording only. The `orbit_excluded` record in
+  the section "Amendments" of `docs/claim-kinds.md` gains one plain-English sentence saying what `OrbitExcluded`
+  states (read from lean/PhysVerify/Orbit.lean, which does not change) and a closing paragraph with the counts of
+  the Lean run of the dated RECORD entry of 2026-12-11 on the same change (the Lean key moved; 686 of 686 theorems
+  accepted; every theorem status and every claim, check and status of the 131 specs equal to the run before it).
+  No other text changes: `docs/claim-kinds.md` changes from sha256
+  `fdde7f58388dc35bf96ae95bbb580627ba473d2b87003f4816fd938666ba34e4` to `docs/claim-kinds.md` (sha256
+  `6ed3679235333c6b37cbb68dbf16e0e101eb01b29eb73146e3831c050bfee9b6`). The registry and the table do not change.
 <!-- later-readings-followup:end -->
