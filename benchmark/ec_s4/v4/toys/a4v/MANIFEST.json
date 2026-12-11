@@ -1,0 +1,758 @@
+{
+ "entry": "20261211T165642Z-ec-s4-v4-a4-amendment-executed-threshold.md",
+ "toys": [
+  {
+   "id": "thr_lit_bigfloat_sliver",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "V1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt"
+    ],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-4",
+      "thr_where": "src/math.jl:4",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-4 (Float64 literal; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14; compared in BigFloat)"
+      ],
+      "thr_value": "7378697629483821/73786976294838206464",
+      "thr_exact": "1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14",
+      "thr_literal_type": "Float64",
+      "thr_q_types": "BigFloat",
+      "thr_cmp": "BigFloat"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "sliver_point": {
+     "x": "101/99",
+     "y": "1",
+     "q": "1/10000"
+    }
+   },
+   "why": "BigFloat q against the Float64 literal 1.0e-4: compared exactly with fl64(1.0e-4), above 1/10000; the sliver point x = 101/99, y = 1 (q = 1/10000) is outside the label's region and in the code's series branch.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_lit_f64_untyped",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "V2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt"
+    ],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-4",
+      "thr_where": "src/math.jl:4",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-4 (Float64 literal; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14; compared in Float64 or BigFloat)"
+      ],
+      "thr_value": "7378697629483821/73786976294838206464",
+      "thr_exact": "1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14",
+      "thr_literal_type": "Float64",
+      "thr_q_types": "Float16, Float32, Float64 or BigFloat",
+      "thr_cmp": "Float64 or BigFloat"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Unannotated helper, Float64 literal: V = fl64(1.0e-4).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_lit_f32_untyped",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "V3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt"
+    ],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0f-4",
+      "thr_where": "src/math.jl:4",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0f-4 (Float32 literal; exactly 9.99999974737875163555145263671875E-5 = 0x1.a36e2e0000000p-14; compared in Float32, Float64 or BigFloat)"
+      ],
+      "thr_value": "13743895/137438953472",
+      "thr_exact": "9.99999974737875163555145263671875E-5 = 0x1.a36e2e0000000p-14",
+      "thr_literal_type": "Float32",
+      "thr_q_types": "Float16, Float32, Float64 or BigFloat",
+      "thr_cmp": "Float32, Float64 or BigFloat"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Unannotated helper, Float32 literal: V = fl32(1.0e-4).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_lit_all_float32",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "V4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt"
+    ],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0f-4",
+      "thr_where": "src/math.jl:4",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0f-4 (Float32 literal; exactly 9.99999974737875163555145263671875E-5 = 0x1.a36e2e0000000p-14; compared in Float32)"
+      ],
+      "thr_value": "13743895/137438953472",
+      "thr_exact": "9.99999974737875163555145263671875E-5 = 0x1.a36e2e0000000p-14",
+      "thr_literal_type": "Float32",
+      "thr_q_types": "Float32",
+      "thr_cmp": "Float32"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Both sides Float32: the comparison is done in Float32 at fl32(1.0e-4).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_lit_f64_float32_args",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "V5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt"
+    ],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-4",
+      "thr_where": "src/math.jl:4",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-4 (Float64 literal; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14; compared in Float64)"
+      ],
+      "thr_value": "7378697629483821/73786976294838206464",
+      "thr_exact": "1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14",
+      "thr_literal_type": "Float64",
+      "thr_q_types": "Float32",
+      "thr_cmp": "Float64"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Float32 q against a Float64 literal: q is promoted, the literal keeps fl64(1.0e-4) (not fl32).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_lit_exact_half",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "V6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt"
+    ],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "0.5",
+      "thr_where": "src/math.jl:4",
+      "text": [
+       "((x - y)/(x + y))^2 >= 0.5 (Float64 literal; exactly 5E-1 = 0x1.0000000000000p-1; compared in Float64 or BigFloat)"
+      ],
+      "thr_value": "1/2",
+      "thr_exact": "5E-1 = 0x1.0000000000000p-1",
+      "thr_literal_type": "Float64",
+      "thr_q_types": "Float16, Float32, Float64 or BigFloat",
+      "thr_cmp": "Float64 or BigFloat"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "A literal exact in binary: V = 1/2, as the decimal.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_lit_int_diff",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "V7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt"
+    ],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1",
+      "thr_where": "src/math.jl:2",
+      "text": [
+       "|x - y| >= 1 (Int64 literal; exactly 1E+0 = 0x1.0000000000000p+0; compared in Float16, Float32, Float64 or BigFloat)"
+      ],
+      "thr_value": "1",
+      "thr_exact": "1E+0 = 0x1.0000000000000p+0",
+      "thr_literal_type": "Int64",
+      "thr_q_types": "Float16, Float32, Float64 or BigFloat",
+      "thr_cmp": "Float16, Float32, Float64 or BigFloat"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "An integer literal against |x - y|: compared exactly, V = 1.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_name_cmp",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "V8",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt"
+    ],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "text": [
+       "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-6 at src/math.jl:2; exactly",
+       "compared in Float64 or BigFloat)"
+      ],
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:5",
+      "thr_name": "threshold",
+      "thr_assign": "1.0e-6",
+      "thr_assign_where": "src/math.jl:2",
+      "thr_value": "4722366482869645/4722366482869645213696",
+      "thr_types": "any",
+      "thr_literal_type": "Float64",
+      "thr_cmp": "Float64 or BigFloat",
+      "thr_q_types": "Float16, Float32, Float64 or BigFloat"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "The amendment's P1: the name-bound record gains the comparison type.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_lit_rounds_to_one",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "W1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "never taken"
+   },
+   "why": "The literal is the Float64 1.0: f2 < 1, the log branch is never taken.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_type_unreadable",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "W2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "cannot be read"
+   },
+   "why": "A package number type: its promotion and `<` cannot be read.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_name_foo_call",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "W3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "neither a type parameter nor a concrete float type"
+   },
+   "why": "Foo is neither a type parameter nor a float type (closes nb_type_open).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_name_global_decl",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "W4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "global at line"
+   },
+   "why": "`global threshold` in the series side makes the name the module's global (closes nb_scope_off).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_name_is_argument",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "W5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "is an argument"
+   },
+   "why": "The threshold name is an argument (closes nb_param_off).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_name_opassign_series",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "W6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "op-assignment at line"
+   },
+   "why": "An op-assignment of the name on the series side.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "arg_rebound_before_switch",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "W7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "argument y is rebound"
+   },
+   "why": "The helper rebinds its argument y: its log branch is the log mean of (x, 2y).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "arg_rebound_after_q",
+   "rule": "A4 amendment: executed threshold value",
+   "entry": "W8",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "argument y is rebound"
+   },
+   "why": "y rebound after q, before the switch: the log branch uses 2y.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  }
+ ]
+}
