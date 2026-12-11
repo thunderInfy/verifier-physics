@@ -72,6 +72,8 @@ OFF_HISTORY = {
     "ff34f79": ("papers/scheme-claims/lean_measured_ff34f79.json commit and file_commit: the Lean run of orbit_excluded's "
                 "one-proposition meaning (2026-12-11), on a work branch that the merge gate rebases; its twin on main "
                 "is computed (paper_numbers.measured_twin)"),
+    "7048634": ("benchmark/p2_baseline/O1_REPRODUCTION.md: the Paper 2 baseline's O1 scorer as committed on its work "
+                "branch before its first run; rebased to 86dee0c on main (the report names both)"),
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a
