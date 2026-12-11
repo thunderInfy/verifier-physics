@@ -319,3 +319,34 @@ def test_toy_record_a6():
     run1 = json.loads((V4 / "out" / "a6" / "run1" / "toys_a6.json").read_text())
     moved = sorted(x["id"] for w in run1 if w != "a6" for x in run1[w] if _k(x["v4a6"]) != _k(x["main_v4"]))
     assert moved == ["decl_with_methods", "nt_run14_shape"]
+
+
+def test_mutation_record_a6():
+    m = json.loads((V4 / "out" / "a6" / "a6_mutation.json").read_text())
+    assert m["toys"] == 33 and m["base_failing_toys"] == ["a6:macro_method", "a6:sibling_abstract"]
+    assert len(m["mutants"]) == 35 and sum(r["killed"] for r in m["mutants"]) == 18
+    # reported in out/a6/A6_MUTATION.md and out/STEP2_A6.md; not hidden by new toys after the run
+    assert sorted(r["id"] for r in m["mutants"] if not r["killed"]) == sorted([
+        "c2_unindexed_off", "c2_qualified_off", "c2_interpolated_off", "c3_off", "c4_off", "c5_off",
+        "bare_declaration_counted", "macro_made_trusted", "bounded_var_yes", "diagonal_ignored",
+        "float_specific_yes", "unknown_arg_yes", "subtype_param_yes", "unknown_chain_disjoint", "no_method_frozen",
+        "tag_on_unknown", "reason_not_rewritten"])
+    killed = {r["id"] for r in m["mutants"] if r["killed"]}
+    assert {"most_specific_restored", "defaults_ignored", "vararg_ignored", "curly_bare", "maybe_as_yes",
+            "maybe_as_no", "c1_off", "c2_ext_off", "fails_ignored", "int64_alias_dropped"} <= killed
+
+
+def test_step2_record_a6():
+    out = V4 / "out" / "a6"
+    ft = json.loads((out / "frozen_toys.json").read_text())
+    assert len(ft["rows"]) == 58 and ft["changed_vs_main_v4"] == [] and ft["tags_only"] == [] and ft["crash"] == 0
+    c3 = json.loads((out / "c3.json").read_text())
+    assert len(c3) == 189 and not any(x["v4a6"].get("crash") for x in c3)
+    moved = [x for x in c3 if _k(x["v4a6"]) != _k(x["v4a3"])]
+    assert [(x["id"], x["truth"], x["v4a3"]["counted"], x["v4a6"]["counted"]) for x in moved] == [
+        ("decl_ok_long", "correct", "VERIFIED", "UNKNOWN")]
+    for x in c3:
+        if x["truth"] != "correct":
+            assert x["v4a6"]["counted"] != "VERIFIED", x["id"]
+        else:
+            assert x["v4a6"]["counted"] != "REFUTED", x["id"]

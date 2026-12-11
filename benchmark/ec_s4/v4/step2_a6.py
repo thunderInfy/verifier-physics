@@ -218,6 +218,44 @@ def frozen_toys():
 
 # ------------------------------------------------------------------------------------------------ the report
 
+POST_RUN = {     # written after the mutation round ran
+    "c2_unindexed_off": "M10's unindexed definition sits in a source macro: c3 also fails there, and the frozen D7 "
+                        "('a definition the reader did not index') refuses before dispatch, so c2 alone is not "
+                        "exercised (M10 is the toy whose a6 state was a miss).",
+    "c4_off": "M11's `@eval cons2prim(...)` is also a non-annotation macro call naming the function (c5); c4 and c5 "
+              "guard the same toy.",
+    "macro_made_trusted": "the only macro-made method in a toy (M11, under @eval) is refused by c4 / c5 first.",
+    "float_specific_yes": "the only float-specific parameter in a toy (M3's half(Float64)) is beside half(Real), so "
+                          "R2 fires and A6 defers before judging applicability.",
+    "unknown_arg_yes": "no toy has a call where an argument of unknown type is the only thing that separates the "
+                       "methods: where it is unknown (the state u in the scan), every method leaves it untyped or "
+                       "another method is applicable anyway (M1, M12).",
+    "tag_on_unknown": "the only toy with an A6 pick and an UNKNOWN verdict is T6 (a miss: the reader refuses a field "
+                      "read through an abstract-typed parameter), and its manifest does not list the A6 tag as "
+                      "absent, so the extra tag changes no check.",
+}
+NOTES = [
+    "- Order: entry (+INDEX) -> toys and expectations -> dispatch_unique.py and run_toys_a6.py (committed before any "
+    "toy ran; smoke-tested only on throwaway variants in /tmp) -> first toy run -> amendment 20261211T110315Z (bare "
+    "declarations) -> code change -> rerun (the result of record) -> Julia cross-check -> STEP 2 and mutation "
+    "harnesses (committed before they ran) -> results -> tests.",
+    "- The first toy run (out/a6/run1/) over-refused two existing toys whose truth is VERIFIED because a bare "
+    "`function f end` was counted as a method. The amendment was written after seeing that and before the change.",
+    "- The amendment covers the one-line form only. C3 case decl_ok_long (truth correct) writes the declaration "
+    "over two lines (`function cons2prim` / `end`) and is still over-refused: VERIFIED on main, UNKNOWN with A6. "
+    "This is a coverage loss, not a false verdict. It is reported here and not fixed after the results; the fix "
+    "would be to use ec_jl.index_file's own record of bare declarations instead of a line pattern.",
+    "- The entry expected a tag-only change on the frozen toy file burgers_1d.jl (flux_ec, normal direction, which "
+    "calls flux_ec(u_ll, u_rr, 1, equation)). It did not occur: the frozen-toy-file harness, as in the A3 STEP 2, "
+    "passes no direction, so the two-method key is 'key method not found uniquely' before any dispatch.",
+    "- A6 toy misses (reported, not re-expected): T6 sibling_abstract (A6 picked the right method, the one Julia "
+    "picks; the reader then refuses `equations.gamma` read through a parameter declared with an abstract type, as "
+    "the frozen reader does) and M10 macro_method (UNKNOWN as expected, but the frozen D7 refuses first, so A6 is "
+    "inactive, not refused).",
+    "- The mutation survivors are toy gaps (several are conditions guarded twice on the same toy); no toy was "
+    "added after the run.",
+]
+
 def report():
     toys = json.loads((OUT6 / "toys_a6.json").read_text())
     run1 = json.loads((OUT6 / "run1" / "toys_a6.json").read_text())
@@ -350,7 +388,9 @@ def report():
             L.append(f"- {r['id']} ({r['breaks']}): {r.get('meaning', '')}")
     if not [r for r in ms if not r["killed"]]:
         L.append("- none.")
-    L += ["", "## Process notes", ""] + mut.get("notes_for_report", []) + [""]
+    L += ["", "Survivors not predicted before the run (mutate_a6.MEANING), explained after it:"]
+    L += [f"- {k}: {v}" for k, v in POST_RUN.items() if any(r["id"] == k and not r["killed"] for r in ms)]
+    L += ["", "## Process notes", ""] + NOTES + [""]
     (OUT / "STEP2_A6.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

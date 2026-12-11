@@ -1,0 +1,326 @@
+{
+ "toys": 33,
+ "base_failing_toys": [
+  "a6:macro_method",
+  "a6:sibling_abstract"
+ ],
+ "mutants": [
+  {
+   "id": "c1_off",
+   "breaks": "(c1) an import / using of the name not seen",
+   "killed": true,
+   "killed_by": [
+    "a6:imported_name"
+   ],
+   "crash": null
+  },
+  {
+   "id": "c2_ext_off",
+   "breaks": "(c2) ext/ methods neither counted nor failing",
+   "killed": true,
+   "killed_by": [
+    "a6:ext_method"
+   ],
+   "crash": null
+  },
+  {
+   "id": "c2_unindexed_off",
+   "breaks": "(c2) unindexed src/ definitions neither counted nor failing",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "(not predicted before the run)"
+  },
+  {
+   "id": "c2_qualified_off",
+   "breaks": "(c2) a qualified / parenthesised / alias definition at an indexed line accepted",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "no toy has a qualified, parenthesised or alias definition of a several-method function in src/ at a line the reader indexed (M9's qualified definition is in ext/)."
+  },
+  {
+   "id": "c2_interpolated_off",
+   "breaks": "(c2) a definition with an interpolated or unreadable name accepted",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "no toy has an interpolated definition (`@eval $f(...) = ...`); M11 uses @eval with a plain name, which c4 refuses anyway."
+  },
+  {
+   "id": "c3_off",
+   "breaks": "(c3) a macro definition in the source not seen",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "M10's macro body also holds an unindexed definition (c2), and the frozen D7 refuses it first, so c3 alone is not exercised."
+  },
+  {
+   "id": "c4_off",
+   "breaks": "(c4) eval / @eval not seen",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "(not predicted before the run)"
+  },
+  {
+   "id": "c5_off",
+   "breaks": "(c5) a non-annotation macro call naming the function not seen",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "M11 is also caught by c4 (eval); no toy calls a non-annotation macro naming the function without eval."
+  },
+  {
+   "id": "fails_ignored",
+   "breaks": "c1-c5 recorded but the call decided anyway",
+   "killed": true,
+   "killed_by": [
+    "a6:ext_method",
+    "a6:imported_name"
+   ],
+   "crash": null
+  },
+  {
+   "id": "count_indexed_only",
+   "breaks": "scope: only indexed src/ methods counted (ext/ and unindexed ones do not bring a call into scope)",
+   "killed": true,
+   "killed_by": [
+    "a6:ext_method"
+   ],
+   "crash": null
+  },
+  {
+   "id": "single_method_in_scope",
+   "breaks": "scope: a function with one method also in scope",
+   "killed": true,
+   "killed_by": [
+    "a6:float_specialised",
+    "a6:single_method_narrowed"
+   ],
+   "crash": null
+  },
+  {
+   "id": "bare_declaration_counted",
+   "breaks": "amendment 20261211T110315Z reverted: `function f end` counted as a method",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "no A6 toy has a forward declaration; the existing A5 toy T8 and A3' toy decl_with_methods (first run, out/a6/run1/) are where it shows."
+  },
+  {
+   "id": "macro_made_trusted",
+   "breaks": "a method made by a macro judged by its parsed signature",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "(not predicted before the run)"
+  },
+  {
+   "id": "maybe_as_yes",
+   "breaks": "a position judged maybe read as yes",
+   "killed": true,
+   "killed_by": [
+    "a6:bounded_type_parameter"
+   ],
+   "crash": null
+  },
+  {
+   "id": "maybe_as_no",
+   "breaks": "maybe methods ignored: one yes beside maybes is picked",
+   "killed": true,
+   "killed_by": [
+    "a6:narrowed_type_parameter"
+   ],
+   "crash": null
+  },
+  {
+   "id": "most_specific_restored",
+   "breaks": "several applicable: the frozen resolve's most specific pick read",
+   "killed": true,
+   "killed_by": [
+    "a6:abstract_declared_argument",
+    "a6:default_argument",
+    "a6:narrowed_type_parameter",
+    "a6:two_applicable",
+    "a6:untyped_fallback",
+    "a6:vararg"
+   ],
+   "crash": null
+  },
+  {
+   "id": "defaults_ignored",
+   "breaks": "a default-argument method applies only with every argument given (the frozen rule)",
+   "killed": true,
+   "killed_by": [
+    "a6:default_argument"
+   ],
+   "crash": null
+  },
+  {
+   "id": "vararg_ignored",
+   "breaks": "a vararg parameter read as one positional parameter (the frozen rule)",
+   "killed": true,
+   "killed_by": [
+    "a6:vararg"
+   ],
+   "crash": null
+  },
+  {
+   "id": "not_read_check_off",
+   "breaks": "the one applicable method read even with keyword / default / vararg parameters",
+   "killed": true,
+   "killed_by": [
+    "a6:keyword_method"
+   ],
+   "crash": null
+  },
+  {
+   "id": "keywords_read",
+   "breaks": "a method with keyword parameters counted as plain",
+   "killed": true,
+   "killed_by": [
+    "a6:keyword_method"
+   ],
+   "crash": null
+  },
+  {
+   "id": "curly_bare",
+   "breaks": "a parameter type with {...} judged by its bare name (the frozen rule)",
+   "killed": true,
+   "killed_by": [
+    "a6:bounded_type_parameter"
+   ],
+   "crash": null
+  },
+  {
+   "id": "bounded_param_free",
+   "breaks": "a bounded type variable inside braces read as free",
+   "killed": true,
+   "killed_by": [
+    "a6:bounded_type_parameter"
+   ],
+   "crash": null
+  },
+  {
+   "id": "bounded_var_yes",
+   "breaks": "a parameter typed by a bounded type variable read as yes",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "no toy has a parameter typed by a bare bounded type variable (`x::T where T <: Real`); M5 has its bounded variable inside braces."
+  },
+  {
+   "id": "diagonal_ignored",
+   "breaks": "a type variable used in two places read as unconstrained",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "no toy has a type variable used in two parameters."
+  },
+  {
+   "id": "float_specific_yes",
+   "breaks": "a float-specific parameter type read as yes for a real scalar",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "(not predicted before the run)"
+  },
+  {
+   "id": "int64_alias_dropped",
+   "breaks": "Int no longer matches Int64",
+   "killed": true,
+   "killed_by": [
+    "a6:int_literal_int64"
+   ],
+   "crash": null
+  },
+  {
+   "id": "unknown_arg_yes",
+   "breaks": "an argument of unknown type matches any parameter type",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "(not predicted before the run)"
+  },
+  {
+   "id": "subtype_param_yes",
+   "breaks": "a parameter type below the argument's declared type read as yes",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "M13 (velocity(u::SVector) beside velocity(u::AbstractVector)) has a yes beside it, so turning the maybe into yes still leaves two applicable methods."
+  },
+  {
+   "id": "unknown_chain_disjoint",
+   "breaks": "an unknown supertype chain read as disjoint",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "no toy has a parameter type whose supertype chain is unknown (an external type)."
+  },
+  {
+   "id": "r2_deferral_off",
+   "breaks": "A6 also decides calls R2 refuses (Float-type-specialised dispatch)",
+   "killed": true,
+   "killed_by": [
+    "a6:float_specialised"
+   ],
+   "crash": null
+  },
+  {
+   "id": "no_method_frozen",
+   "breaks": "no applicable method: the frozen resolve's answer used",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "no toy has a call where every method is 'no' while the frozen resolve picks one."
+  },
+  {
+   "id": "tag_on_unknown",
+   "breaks": "the tag also on an UNKNOWN with a pick",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "(not predicted before the run)"
+  },
+  {
+   "id": "tag_without_pick",
+   "breaks": "the tag on every decided verdict, with or without a pick",
+   "killed": true,
+   "killed_by": [
+    "a6:single_method_narrowed"
+   ],
+   "crash": null
+  },
+  {
+   "id": "no_tag",
+   "breaks": "the tag never added",
+   "killed": true,
+   "killed_by": [
+    "a6:evalpoly",
+    "a6:float_claim",
+    "a6:fragment",
+    "a6:free_type_parameter",
+    "a6:int_literal_int64",
+    "a6:muladd",
+    "a6:other_arity",
+    "a6:other_dimension_swapped",
+    "a6:reading_s",
+    "a6:scalar_helper",
+    "a6:split_files",
+    "a6:two_dims",
+    "a6:two_dims_swapped_1d"
+   ],
+   "crash": null
+  },
+  {
+   "id": "reason_not_rewritten",
+   "breaks": "the reason text of an A6 refusal left as the frozen text",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "the toys fix the reason code only ('external call'), not its text; the text is checked by the record tests, not by the toys."
+  }
+ ]
+}
