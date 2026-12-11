@@ -78,8 +78,8 @@ Params gives where each layer reads a parameter (see `params` in the module docs
 
 ## Amendments
 
-Changes of a kind's meaning theorem, newest first. An edit of `physverify/claimkinds.py` is declared first in
-`benchmark/READING_POLICY_PREREG.md` (section 11, follow-up lines); this list says what the change means.
+Changes of a kind's meaning theorem, newest first. An edit of `physverify/claimkinds.py` is declared first in the
+reading-policy preregistration (its section 11, follow-up lines); this list says what the change means.
 
 - **2026-12-11, `orbit_excluded`: one meaning, two certificate routes.** Old meaning theorem:
   `EccentricExcluded.refutes`. New: `OrbitExcluded.meaning` (lean/PhysVerify/Orbit.lean). Since 2026-12-10 the judge
