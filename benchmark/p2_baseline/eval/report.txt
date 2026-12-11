@@ -1,0 +1,431 @@
+STEP 4 RESULT REPORT: the frozen translator's one run on the 286 eval sentences, typed by layer B and scored by score.py
+
+inputs checked by sha256 (every pinned file the run and this scoring read):
+  benchmark/p2_baseline/translator.py 4ddf9edcc223d667beb30ec2f002ae1c9505d7fef2c8ef4c89e8cad657f83559
+  benchmark/p2_baseline/score.py cf880864e4a70b537981a28025ca98210d2b8fc6fb5ad7055e2880a320dcbaf7
+  benchmark/reading_layer_b.py cff9d2fdd5a709d3c2180fa85ee0945f9fdd5ea60c2f2d74f3a2b9359dc6c071
+  benchmark/reading_schema.py 6756b159c59e0a780f0fc76906ce4df6db7a08e98f3aacc7085ff40072aaabd5
+  benchmark/p2_baseline/make_dev_view.py 19465eea6f7261338b8e67c5d59e7b5ccbd7c462da4121509a3ad466d0ab9e2c
+  benchmark/p2_baseline/eval/eval_sentences.json b8c29bd3611ba11b903d60cfa3f4b254ad9c2a93d1bb60936c5f42329d1f6ba4
+  benchmark/p2_baseline/eval/readings.json 78fee53bdeb733a19e5e61251663c95470d7285b775dcbe774ce57a8fd307c00
+  benchmark/p2_baseline/eval/refusals.json 0b52072f18ad64b58d24c408f0c85e113d289e6b5e9921fcf1eb177881e7a82e
+  benchmark/outside/heldout_readings.json a71269709f29ca6a2ca522caa88b8bf7003eb8907019d8965e1ae1c2eed27474
+  benchmark/outside/dev_readings.json b54c2618d6d5763be2f3c167f27d79996351b43d061b273c8676ae8d13c945d7
+  benchmark/outside_v2/readings.json 314ad1f1236f11ae49a493e8dfa5967042298f6f3b8928692c693a320f31a27c
+  benchmark/outside_v3/readings.json 7e103cfe4ed37f215ffebeada99893917e7affb0a210c2ed2974399f9ae1e37d
+  benchmark/later_readings/readings_v4_r1.json 446763a54ff4b910b497d6173d933a468b03276307e7a51b525d396f93bfe494
+  benchmark/outside/items.jsonl 93f64efe131d30d978f5afc7723e9fa15bf39aba004ab23343afc7c10d201ade
+  benchmark/outside_v2/items.jsonl df9b49aaff107752a728313039f165dfb1338c77da70e082b55d2314cd1b7f05
+  benchmark/outside_v3/items.jsonl 2a2731446ba19be9ccf98878a20041673eed881e3b2d37aeb23a3d82cd1c4933
+  benchmark/outside_v4/items.jsonl e09abaa11040790acd7d8678ff837d5d57badfcc22045ce684db0e2cda34d897
+read, not pinned by an entry (sha256 printed): benchmark/later_readings/layer_b_v4_r1.json 82576290b86ed53d692f9b3b8c3597d646d7650ce4776fcad1551a9829d60e4d, benchmark/outside/run_dev.py fca57409afa6b37005febe57324418b2782dc7ab8bbce305766a8f5a2162acbf, benchmark/outside/heldout_verdicts.json cfc13cf04d3107529887a6a9f29a993880d362c44bf1889eceb55bf6a40afb86, benchmark/p2_baseline/freeze_run.py a8ace5e441b17a7e063daaaf8d37625257077986e236b0ad465dccb4f3959744
+O2 sidecar checks on eval: 0 errors
+baseline claims on eval: 53; refusal entries: 242
+
+PER-SET OUTCOMES (score.py; 'stated' = at least one claim layer B types). Correctness is not in these counts: no specialist; the only correctness check is the team's C2 (not yet done).
+  [all ids]
+  set 1 (42): baseline in full 2, in part 0, none 40 | primary in full 0, in part 3, none 39 | same outcome 37/42 (agreement, not correctness)
+  set 2 (91): baseline in full 1, in part 0, none 90 | primary in full 0, in part 11, none 80 | same outcome 80/91 (agreement, not correctness)
+  set 3 (69): baseline in full 2, in part 0, none 67 | primary in full 0, in part 2, none 67 | same outcome 65/69 (agreement, not correctness)
+  set 4 (84): baseline in full 4, in part 0, none 80 | primary in full 3, in part 1, none 80 | same outcome 80/84 (agreement, not correctness)
+  [exposed excluded]
+  set 1 (38): baseline in full 2, in part 0, none 36 | primary in full 0, in part 2, none 36 | same outcome 34/38 (agreement, not correctness)
+  set 2 (87): baseline in full 1, in part 0, none 86 | primary in full 0, in part 8, none 79 | same outcome 79/87 (agreement, not correctness)
+  set 3 (69): baseline in full 2, in part 0, none 67 | primary in full 0, in part 2, none 67 | same outcome 65/69 (agreement, not correctness)
+  set 4 (82): baseline in full 4, in part 0, none 78 | primary in full 3, in part 1, none 78 | same outcome 78/82 (agreement, not correctness)
+  [exposed and R2 near-dups excluded]
+  set 1 (36): baseline in full 2, in part 0, none 34 | primary in full 0, in part 2, none 34 | same outcome 32/36 (agreement, not correctness)
+  set 2 (87): baseline in full 1, in part 0, none 86 | primary in full 0, in part 8, none 79 | same outcome 79/87 (agreement, not correctness)
+  set 3 (69): baseline in full 2, in part 0, none 67 | primary in full 0, in part 2, none 67 | same outcome 65/69 (agreement, not correctness)
+  set 4 (82): baseline in full 4, in part 0, none 78 | primary in full 3, in part 1, none 78 | same outcome 78/82 (agreement, not correctness)
+  set 4: the layer-A format has no narrowing field, so 'in full' on set 4 is an upper bound for baseline and r1 alike; r1's O1 count (3 in full, 1 in part) differs from the paper's v4.r1.stated (3, a spec run) by definition (O1_REPRODUCTION.md).
+
+REFUSAL FAMILIES per set (each its own row, never summed; counts of refusal entries, all ids / exposed excluded)
+  set 1:
+    whole class-of-schemes 10 / 8
+    whole no-kind          1 / 1
+    whole unparsed         23 / 21
+    whole out-of-scope     4 / 4
+    part  class-of-schemes 0 / 0
+    part  no-kind          0 / 0
+    part  unparsed         0 / 0
+    part  out-of-scope     0 / 0
+  set 2:
+    whole class-of-schemes 24 / 21
+    whole no-kind          4 / 4
+    whole unparsed         41 / 41
+    whole out-of-scope     6 / 6
+    part  class-of-schemes 0 / 0
+    part  no-kind          0 / 0
+    part  unparsed         0 / 0
+    part  out-of-scope     0 / 0
+  set 3:
+    whole class-of-schemes 14 / 14
+    whole no-kind          1 / 1
+    whole unparsed         32 / 32
+    whole out-of-scope     8 / 8
+    part  class-of-schemes 0 / 0
+    part  no-kind          1 / 1
+    part  unparsed         0 / 0
+    part  out-of-scope     0 / 0
+  set 4:
+    whole class-of-schemes 13 / 13
+    whole no-kind          8 / 8
+    whole unparsed         45 / 43
+    whole out-of-scope     4 / 4
+    part  class-of-schemes 0 / 0
+    part  no-kind          2 / 2
+    part  unparsed         0 / 0
+    part  out-of-scope     1 / 1
+OUR OMISSIONS (gaps in our registry and layer B; never summed with class-of-schemes), per set, all ids / exposed excluded:
+  set 1: translator no-kind 1 / 1; claims layer B leaves untyped (R1a; the eval analogue of kind-unreachable-under-frozen-layer-B, not adjudicated): class_kind_missing 0 / 0, claim-kind-missing 2 / 2
+  set 2: translator no-kind 4 / 4; claims layer B leaves untyped (R1a; the eval analogue of kind-unreachable-under-frozen-layer-B, not adjudicated): class_kind_missing 18 / 16, claim-kind-missing 2 / 2
+  set 3: translator no-kind 2 / 2; claims layer B leaves untyped (R1a; the eval analogue of kind-unreachable-under-frozen-layer-B, not adjudicated): class_kind_missing 10 / 10, claim-kind-missing 2 / 2
+  set 4: translator no-kind 10 / 10; claims layer B leaves untyped (R1a; the eval analogue of kind-unreachable-under-frozen-layer-B, not adjudicated): class_kind_missing 9 / 9, claim-kind-missing 1 / 1
+  layer-B kinds of the baseline's eval claims: class_kind_missing 37, claim-kind-missing 7, ssp_preserves 4, conservative 2, tvd_incremental_form 2, stated_identity 1
+
+R6 (as printed at freeze): rate A 8/31 = 25.8% on dev, floor 50% (a judgment threshold chosen by the team, not calibrated): NOT MET. The baseline is UNDERPOWERED; as preregistered, NO language-versus-reader claim is made, and reading (a) cannot hold. Rate B (probe) 0/15.
+
+READING (b) CANDIDATES under C2 (exposed excluded): sentences the baseline states (in full or in part) that the primary reader stated none of: 6 (set 1 2, set 2 0, set 3 2, set 4 2)
+  set 1 gottlieb_shu_tadmor_2001_ssp:02 [-]: baseline in full
+    sentence: If the forward Euler method (2.3) is strongly stable under the CFL restriction (2.4), ‖u^n + ΔtL(u^n)‖ ≤ ‖u^n‖, then the Runge–Kutta method (2.9) with β_{i,k} ≥ 0 is SSP, ‖u^{n+1}‖ ≤ ‖u^n‖, provided the following CFL restriction (2.6) is fulfilled: Δt ≤ cΔt_FE, c = min_{i,k} α_{i,k}/β_{i,k}. (2.10)
+    claim: kind ssp_preserves; {"class_family": "runge_kutta", "direction": "sufficient", "hypotheses": ["cfl_bound", "premise:ssp"], "instance_name": "unnamed", "polarity": "positive", "property": "ssp", "property_params": {}, "quantifier": {"cfl": "universal_range", "data": "universal", "params": "none", "scheme": "single"}, "scope": "instance"}; quote: is SSP, ‖u^{n+1}‖ ≤ ‖u^n‖,  provided the following CFL restriction (2.6) is fulfilled
+  set 1 gottlieb_shu_tadmor_2001_ssp:03 [-]: baseline in full
+    sentence: If the forward Euler method combined with the spatial discretization L in (2.3) is strongly stable under the CFL restriction (2.4), ‖u^n + ΔtL(u^n)‖ ≤ ‖u^n‖, and if Euler’s method solved backward in time in combination with the spatial discretization L̃ in (2.11) is also strongly stable under the CFL restriction (2.4), ‖u^n − ΔtL̃(u^n)‖ ≤ ‖u^n‖, then the Runge–Kutta method (2.9) is SSP, ‖u^{n+1}‖ ≤ ‖u^n‖, under the CFL restriction (2.6), Δt ≤ cΔt_FE, c = min_{i,k} α_{i,k}/|β_{i,k}|, (2.13) provided β_{i,k}L is replaced by β_{i,k}L̃ whenever β_{i,k} is negative.
+    claim: kind ssp_preserves; {"class_family": "runge_kutta", "direction": "sufficient", "hypotheses": ["cfl_bound", "premise:ssp"], "instance_name": "unnamed", "polarity": "positive", "property": "ssp", "property_params": {}, "quantifier": {"cfl": "universal_range", "data": "universal", "params": "none", "scheme": "single"}, "scope": "instance"}; quote: is SSP, ‖u^{n+1}‖ ≤ ‖u^n‖,  under the CFL restriction (2.6), Δt ≤ cΔt_FE, c = min_{i,k} α_{i,k}/|β_{i,k}|, (2.13) provided β_{i,k}L is replaced by β_{i,k}L̃ whenever β_{i,k} is negative.
+  set 3 ranocha_etal_2020_rrk_entropy:03 [-]: baseline in full
+    sentence: The method defined by (1.5a) & (2.1), where γn is a root of (2.4), is conservative.
+    claim: kind conservative; {"class_family": "conservative_scheme", "direction": "none", "hypotheses": [], "instance_name": "unnamed", "polarity": "positive", "property": "conservation", "property_params": {}, "quantifier": {"cfl": "not_applicable", "data": "universal", "params": "none", "scheme": "single"}, "scope": "instance"}; quote: is a root of (2.4), is conservative.
+  set 3 osher_chakravarthy_1983_entropy:06 [-]: baseline in full
+    sentence: Approximation (2.8) is at most first accurate at nonsonic critical points of u. (A sonic point u is one such that f'(u) = 0.)
+    claim: kind stated_identity; {"class_family": "general_scheme", "direction": "none", "hypotheses": [], "instance_name": "unnamed", "polarity": "positive", "property": "stated_formula", "property_params": {"relation": "equality"}, "quantifier": {"cfl": "not_applicable", "data": "universal", "params": "none", "scheme": "single"}, "scope": "instance"}; quote: is at most first accurate at nonsonic critical points of u. (A sonic point u is one such that f'(u) = 0.)
+  set 4 chandrashekar_2019_dg_notes:04 [-]: baseline in full
+    sentence: If a scheme can be written as ūn+1i = ūni + Cni+ 1/2 ∆+ ūni − Dni− 1/2 ∆− ūni . Assume that boundary conditions are periodic or compactly supported. If Ci+ 1/2 ≥ 0, Di+ 1/2 ≥ 0, Ci+ 1/2 + Di+ 1/2 ≤ 1 then the scheme is TVD TV(un+1h ) ≤ TV(unh ) where the total variation is defined as TV(uh ) = Σ_i |∆+ ūi |
+    claim: kind tvd_incremental_form; {"class_family": "incremental_form_scheme", "direction": "sufficient", "hypotheses": ["boundary_condition", "unstated:cfl"], "instance_name": null, "polarity": "positive", "property": "tvd", "property_params": {}, "quantifier": {"cfl": "unstated", "data": "universal", "params": "none", "scheme": "universal"}, "scope": "class"}; quote: is TVD TV(un+1h ) ≤ TV(unh ) where the total variation is defined as TV(uh ) = Σ_i |∆+ ūi |
+  set 4 tadmor_1983_numerical_viscosity:03 [-]: baseline in full
+    sentence: The scheme (2.1) has a total variation non-increasing provided its numerical viscosity coefficient, Qν+1/2 , satisfies λ|∆fν+1/2/∆vν+1/2| ≤ Qν+1/2 ≤ 1.
+    claim: kind tvd_incremental_form; {"class_family": "viscosity_form_scheme", "direction": "sufficient", "hypotheses": ["coefficient_condition", "unstated:cfl"], "instance_name": null, "polarity": "positive", "property": "tvd", "property_params": {}, "quantifier": {"cfl": "unstated", "data": "universal", "params": "none", "scheme": "universal"}, "scope": "class"}; quote: has a total variation non-increasing  provided its numerical viscosity coefficient, Qν+1/2 , satisfies λ|∆fν+1/2/∆vν+1/2| ≤ Qν+1/2 ≤ 1.
+TYPING-VERSION CHECK (reported only; R4a's typed file stands): r1's set 4 readings re-typed by the layer B that typed the baseline give a different kind on 3 items:
+  chandrashekar_2019_dg_notes:04: layer_b_v4_r1.json ['class_kind_missing'] -> frozen layer B ['tvd_incremental_form']; r1 outcome none -> in full; a reading (b) candidate above
+  tadmor_1983_numerical_viscosity:03: layer_b_v4_r1.json ['class_kind_missing'] -> frozen layer B ['tvd_incremental_form']; r1 outcome none -> in full; a reading (b) candidate above
+  tadmor_1983_numerical_viscosity:04: layer_b_v4_r1.json ['class_kind_missing'] -> frozen layer B ['max_principle_incremental_form']; r1 outcome none -> in full
+  reading (b) candidates of set 4 that r1 states under the frozen layer B: 2 (chandrashekar_2019_dg_notes:04, tadmor_1983_numerical_viscosity:03)
+baseline-stated sentences the primary reader also stated (exposed excluded): 3
+  set 2 barsukow_uzh_notes:06: baseline in full ['conservative'] / primary in part ['conservative']
+  set 4 spiteri_ruuth_2002_ssp:04: baseline in full ['ssp_preserves'] / primary in full ['ssp_class_preserves']
+  set 4 spiteri_ruuth_2002_ssp:05: baseline in full ['ssp_preserves'] / primary in full ['ssp_class_preserves']
+
+MODEL-FREE CLASS COUNT (sentences with a class-of-schemes refusal; exposed excluded). A POOR proxy for the reader's class scope, NOT a standalone measure of the language gap: on dev the same refusal caught 7/44 of the primary reader's class sentences and flagged 20 the reader did not tag (freeze entry; freeze relabel entry item 2).
+  sets 1-3: baseline class-of-schemes 43 of 194 | primary reader class tag 88 | both 20 | dev recall 7/44, dev false flags 20
+    set 1: baseline class 8, reader tag 20, both 3
+    set 2: baseline class 21, reader tag 38, both 10
+    set 3: baseline class 14, reader tag 30, both 7
+    baseline class, reader not: shu1997_icase_notes:01, gottlieb_shu_1998_tvdrk:07, gottlieb_shu_1998_tvdrk:08, gottlieb_shu_tadmor_2001_ssp:01, zhang_shu_2010_euler_positivity:04, ketcheson_2019_relaxation_rk:15, kurganov_tadmor_2000_central:01, kurganov_tadmor_2000_central:03, kurganov_tadmor_2000_central:04, chandrashekar_2013_kep_es:04, chandrashekar_2013_kep_es:06, chandrashekar_2013_kep_es:08, chandrashekar_2013_kep_es:09, chandrashekar_2013_kep_es:15, chen_shu_2017_esdg:08, cockburn_shu_2001_rkdg_review:02, jiang_shu_1993_dg_cell_entropy:03, osher_chakravarthy_1983_entropy:01, osher_chakravarthy_1983_entropy:02, yee_1989_tvd_tm:09, perthame_shu_1993_positivity:02, yang_xiong_qiu_xu_2014_mpp_fv:07, yang_xiong_qiu_xu_2014_mpp_fv:08
+    reader class, baseline not: shu1997_icase_notes:02 [unparsed], shu1997_icase_notes:03 [unparsed], shu1997_icase_notes:04 [unparsed], shu1997_icase_notes:05 [unparsed], gottlieb_shu_1998_tvdrk:02 [unparsed], gottlieb_shu_1998_tvdrk:03 [unparsed], gottlieb_shu_1998_tvdrk:06 [unparsed], gottlieb_shu_tadmor_2001_ssp:02 [in full], gottlieb_shu_tadmor_2001_ssp:03 [in full], gottlieb_shu_tadmor_2001_ssp:04 [claims, none typed], gottlieb_shu_tadmor_2001_ssp:10 [unparsed], gottlieb_shu_tadmor_2001_ssp:11 [unparsed], gottlieb_shu_tadmor_2001_ssp:14 [unparsed], gottlieb_shu_tadmor_2001_ssp:15 [unparsed], gottlieb_shu_tadmor_2001_ssp:16 [unparsed], gottlieb_shu_tadmor_2001_ssp:17 [unparsed], gottlieb_shu_tadmor_2001_ssp:18 [unparsed], hu_adams_shu_2013_pp_flux_limiter:02 [out-of-scope], hu_adams_shu_2013_pp_flux_limiter:06 [out-of-scope], ketcheson_2019_relaxation_rk:01 [unparsed], ketcheson_2019_relaxation_rk:03 [unparsed], ketcheson_2019_relaxation_rk:04 [unparsed], ketcheson_2019_relaxation_rk:05 [unparsed], ketcheson_2019_relaxation_rk:06 [no-kind], ketcheson_2019_relaxation_rk:07 [unparsed], ketcheson_2019_relaxation_rk:09 [unparsed], ketcheson_2019_relaxation_rk:10 [unparsed], chandrashekar_2013_kep_es:02 [claims, none typed], chen_shu_2017_esdg:02 [unparsed], chen_shu_2017_esdg:04 [unparsed], chen_shu_2017_esdg:05 [unparsed], chen_shu_2017_esdg:06 [claims, none typed], chen_shu_2017_esdg:07 [unparsed], chen_shu_2017_esdg:10 [unparsed], chen_shu_2017_esdg:13 [unparsed], cockburn_shu_2001_rkdg_review:03 [claims, none typed], cockburn_shu_2001_rkdg_review:04 [unparsed], cockburn_shu_2001_rkdg_review:05 [unparsed], cockburn_shu_2001_rkdg_review:06 [no-kind], barsukow_uzh_notes:02 [unparsed], barsukow_uzh_notes:03 [unparsed], barsukow_uzh_notes:04 [claims, none typed], barsukow_uzh_notes:05 [unparsed], barsukow_uzh_notes:08 [unparsed], barsukow_uzh_notes:11 [unparsed], jiang_shu_1993_dg_cell_entropy:01 [unparsed], jiang_shu_1993_dg_cell_entropy:02 [unparsed], ranocha_etal_2020_rrk_entropy:01 [unparsed], ranocha_etal_2020_rrk_entropy:03 [in full], ranocha_etal_2020_rrk_entropy:04 [unparsed], ranocha_etal_2020_rrk_entropy:05 [unparsed], ranocha_etal_2020_rrk_entropy:06 [unparsed], ranocha_etal_2020_rrk_entropy:07 [claims, none typed], ranocha_etal_2020_rrk_entropy:08 [unparsed], ranocha_etal_2020_rrk_entropy:09 [unparsed], ranocha_etal_2020_rrk_entropy:10 [no-kind], ranocha_etal_2020_rrk_entropy:11 [claims, none typed], ranocha_etal_2020_rrk_entropy:12 [unparsed], ranocha_etal_2020_rrk_entropy:13 [unparsed], osher_chakravarthy_1983_entropy:05 [unparsed], osher_chakravarthy_1983_entropy:06 [in full], perthame_shu_1993_positivity:01 [unparsed], perthame_shu_1993_positivity:03 [unparsed], perthame_shu_1993_positivity:05 [unparsed], perthame_shu_1993_positivity:06 [unparsed], perthame_shu_1993_positivity:07 [unparsed], shu_am257_notes:01 [unparsed], shu_am257_notes:06 [claims, none typed]
+    without the R2 near-dups: baseline class 41
+  set 4 (r1 scope class; reported apart): baseline class-of-schemes 13 of 82 | primary reader class tag 63 | both 11 | dev recall 7/44, dev false flags 20
+    set 4: baseline class 13, reader tag 63, both 11
+    baseline class, reader not: spiteri_ruuth_2002_ssp:01, guermond_etal_2018_convex_limiting:01
+    reader class, baseline not: nessyahu_tadmor_1990_central:01 [claims, none typed], nessyahu_tadmor_1990_central:05 [no-kind], nessyahu_tadmor_1990_central:06 [unparsed], spiteri_ruuth_2002_ssp:04 [in full], spiteri_ruuth_2002_ssp:05 [in full], spiteri_ruuth_2002_ssp:06 [unparsed], spiteri_ruuth_2002_ssp:07 [unparsed], spiteri_ruuth_2002_ssp:08 [unparsed], spiteri_ruuth_2002_ssp:09 [unparsed], spiteri_ruuth_2002_ssp:10 [out-of-scope], ranocha_2018_ec_fluxes:02 [unparsed], ranocha_2018_ec_fluxes:03 [unparsed], ranocha_2018_ec_fluxes:05 [unparsed], ranocha_2018_ec_fluxes:06 [unparsed], ranocha_2018_ec_fluxes:07 [no-kind], ranocha_2018_ec_fluxes:09 [unparsed], zhang_xia_shu_2012_triangles:01 [claims, none typed], zhang_xia_shu_2012_triangles:02 [unparsed], zhang_xia_shu_2012_triangles:03 [unparsed], zhang_xia_shu_2012_triangles:04 [unparsed], zhang_xia_shu_2012_triangles:05 [unparsed], zhang_xia_shu_2012_triangles:06 [unparsed], zhang_xia_shu_2012_triangles:07 [claims, none typed], zhang_xia_shu_2012_triangles:08 [unparsed], zhang_xia_shu_2012_triangles:13 [unparsed], chandrashekar_2019_dg_notes:01 [unparsed], chandrashekar_2019_dg_notes:02 [no-kind], chandrashekar_2019_dg_notes:03 [claims, none typed], chandrashekar_2019_dg_notes:04 [in full], chandrashekar_2019_dg_notes:05 [claims, none typed], chandrashekar_2019_dg_notes:06 [no-kind], chandrashekar_2019_dg_notes:07 [claims, none typed], shi_hu_shu_2002_negative_weights:01 [out-of-scope], tadmor_1983_numerical_viscosity:01 [claims, none typed], tadmor_1983_numerical_viscosity:02 [unparsed], tadmor_1983_numerical_viscosity:03 [in full], tadmor_1983_numerical_viscosity:04 [unparsed], tadmor_1983_numerical_viscosity:09 [unparsed], suresh_huynh_1997_mp:03 [unparsed], droniou_2008_fv_notes:04 [unparsed], droniou_2008_fv_notes:05 [unparsed], droniou_2008_fv_notes:06 [unparsed], droniou_2008_fv_notes:07 [unparsed], droniou_2008_fv_notes:08 [unparsed], droniou_2008_fv_notes:09 [unparsed], droniou_2008_fv_notes:10 [no-kind], droniou_2008_fv_notes:11 [unparsed], guermond_etal_2018_convex_limiting:02 [claims, none typed], guermond_etal_2018_convex_limiting:04 [no-kind], guermond_etal_2018_convex_limiting:06 [unparsed], guermond_etal_2018_convex_limiting:07 [unparsed], guermond_etal_2018_convex_limiting:08 [unparsed]
+    without the R2 near-dups: baseline class 13
+
+EXCLUDED: the 10 exposed ids (R2b), run and shown, left out of the floor, readings (a)/(b) and the class count
+  set 1 gottlieb_shu_1998_tvdrk:04 [R2b-exposed]: baseline none [] refusals: whole unparsed (condition-untagged) | primary in part ['positive_under_cfl'] | reader class tag no
+  set 1 gottlieb_shu_1998_tvdrk:09 [R2b-exposed]: baseline none [] refusals: whole class-of-schemes (class-quantifier) | primary none [] | reader class tag yes
+  set 1 gottlieb_shu_tadmor_2001_ssp:12 [R2b-exposed]: baseline none [] refusals: whole unparsed (negation) | primary none [] | reader class tag yes
+  set 1 zhang_shu_2010_euler_positivity:01 [R2b-exposed]: baseline none [] refusals: whole class-of-schemes (construction-T5) | primary none [] | reader class tag no
+  set 2 barsukow_uzh_notes:01 [R2b-exposed]: baseline none [] refusals: whole class-of-schemes (generic-bare-subject) | primary in part ['consistent_order_p', 'von_neumann_stable_under_cfl'] | reader class tag no
+  set 2 barsukow_uzh_notes:13 [R2b-exposed]: baseline none [] | primary in part ['consistent_order_p', 'stable_for_small_cfl'] | reader class tag no
+  set 2 barsukow_uzh_notes:14 [R2b-exposed]: baseline none [] refusals: whole class-of-schemes (class-indefinite-subject) | primary none [] | reader class tag yes
+  set 2 kurganov_tadmor_2000_central:07 [R2b-exposed]: baseline none [] refusals: whole class-of-schemes (generic-plural-subject) | primary in part ['tvd_under_cfl'] | reader class tag no
+  set 4 zhang_xia_shu_2012_triangles:10 [R2b-exposed,R2-near-dup]: baseline none [] refusals: whole unparsed (named-member) | primary none [] | reader class tag yes
+  set 4 zhang_xia_shu_2012_triangles:12 [R2b-exposed,R2-near-dup]: baseline none [] refusals: whole unparsed (unresolved-reference) | primary none [] | reader class tag no
+  excluded totals: baseline in full 0, in part 0, none 10; class-of-schemes 5; would-be (b) candidates 0
+
+PER-SENTENCE TABLE: set | id | flags | baseline outcome | baseline refusals (scope reason (rule)) | baseline kinds | primary outcome | primary in-part conditions | primary kinds | same outcome | reader class tag
+1 | shu1997_icase_notes:01 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | no
+1 | shu1997_icase_notes:02 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+1 | shu1997_icase_notes:03 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+1 | shu1997_icase_notes:04 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+1 | shu1997_icase_notes:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+1 | gottlieb_shu_1998_tvdrk:01 | - | none | whole out-of-scope (N2-numerical-experiments) | - | none | - | - | yes | no
+1 | gottlieb_shu_1998_tvdrk:02 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+1 | gottlieb_shu_1998_tvdrk:03 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+1 | gottlieb_shu_1998_tvdrk:04 | R2b-exposed | none | whole unparsed (condition-untagged) | - | in part | unformalised component; narrowing | positive_under_cfl | no | no
+1 | gottlieb_shu_1998_tvdrk:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+1 | gottlieb_shu_1998_tvdrk:06 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+1 | gottlieb_shu_1998_tvdrk:07 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | no
+1 | gottlieb_shu_1998_tvdrk:08 | - | none | whole class-of-schemes (generic-bare-subject) | - | none | - | - | yes | no
+1 | gottlieb_shu_1998_tvdrk:09 | R2b-exposed | none | whole class-of-schemes (class-quantifier) | - | none | - | - | yes | yes
+1 | gottlieb_shu_tadmor_2001_ssp:01 | - | none | whole class-of-schemes (class-demonstrative) | - | none | - | - | yes | no
+1 | gottlieb_shu_tadmor_2001_ssp:02 | - | in full | - | ssp_preserves | none | - | - | no | yes
+1 | gottlieb_shu_tadmor_2001_ssp:03 | - | in full | - | ssp_preserves | none | - | - | no | yes
+1 | gottlieb_shu_tadmor_2001_ssp:04 | - | none | - | - | none | - | - | yes | yes
+1 | gottlieb_shu_tadmor_2001_ssp:05 | - | none | whole class-of-schemes (class-demonstrative) | - | none | - | - | yes | yes
+1 | gottlieb_shu_tadmor_2001_ssp:06 | - | none | whole no-kind (property-without-kind:stated_formula) | - | in part | unformalised component; narrowing | positive_under_cfl | no | no
+1 | gottlieb_shu_tadmor_2001_ssp:07 | - | none | - | - | none | - | - | yes | no
+1 | gottlieb_shu_tadmor_2001_ssp:08 | - | none | whole unparsed (condition-untagged) | - | in part | unformalised component; narrowing | positive_under_cfl | no | no
+1 | gottlieb_shu_tadmor_2001_ssp:09 | - | none | whole unparsed (ssp-coefficient) | - | none | - | - | yes | no
+1 | gottlieb_shu_tadmor_2001_ssp:10 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+1 | gottlieb_shu_tadmor_2001_ssp:11 | - | none | whole unparsed (negation) | - | none | - | - | yes | yes
+1 | gottlieb_shu_tadmor_2001_ssp:12 | R2b-exposed | none | whole unparsed (negation) | - | none | - | - | yes | yes
+1 | gottlieb_shu_tadmor_2001_ssp:13 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | yes
+1 | gottlieb_shu_tadmor_2001_ssp:14 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+1 | gottlieb_shu_tadmor_2001_ssp:15 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+1 | gottlieb_shu_tadmor_2001_ssp:16 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+1 | gottlieb_shu_tadmor_2001_ssp:17 | - | none | whole unparsed (negation) | - | none | - | - | yes | yes
+1 | gottlieb_shu_tadmor_2001_ssp:18 | - | none | whole unparsed (negation) | - | none | - | - | yes | yes
+1 | gottlieb_shu_tadmor_2001_ssp:19 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+1 | zhang_shu_2010_euler_positivity:01 | R2b-exposed | none | whole class-of-schemes (construction-T5) | - | none | - | - | yes | no
+1 | zhang_shu_2010_euler_positivity:02 | - | none | whole out-of-scope (N5-high-order-only) | - | none | - | - | yes | no
+1 | zhang_shu_2010_euler_positivity:03 | R2-near-dup | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | yes
+1 | zhang_shu_2010_euler_positivity:04 | R2-near-dup | none | whole class-of-schemes (class-indefinite-subject) | - | none | - | - | yes | no
+1 | zhang_shu_2010_euler_positivity:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+1 | zhang_shu_2010_euler_positivity:06 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+1 | zhang_shu_2010_euler_positivity:07 | - | none | whole out-of-scope (N1-evaluative) | - | none | - | - | yes | no
+1 | zhang_shu_2010_euler_positivity:08 | - | none | whole out-of-scope (N1-evaluative) | - | none | - | - | yes | no
+1 | zhang_shu_2010_euler_positivity:09 | - | none | whole unparsed (named-member) | - | none | - | - | yes | no
+2 | hu_adams_shu_2013_pp_flux_limiter:01 | - | none | whole class-of-schemes (construction-T5) | - | none | - | - | yes | yes
+2 | hu_adams_shu_2013_pp_flux_limiter:02 | - | none | whole out-of-scope (N3-hedge) | - | none | - | - | yes | yes
+2 | hu_adams_shu_2013_pp_flux_limiter:03 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+2 | hu_adams_shu_2013_pp_flux_limiter:04 | - | none | whole out-of-scope (N2-numerical-experiments) | - | none | - | - | yes | no
+2 | hu_adams_shu_2013_pp_flux_limiter:05 | - | none | whole class-of-schemes (class-quantifier) | - | none | - | - | yes | yes
+2 | hu_adams_shu_2013_pp_flux_limiter:06 | - | none | whole out-of-scope (N3-hedge) | - | none | - | - | yes | yes
+2 | hu_adams_shu_2013_pp_flux_limiter:07 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+2 | ketcheson_2019_relaxation_rk:01 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+2 | ketcheson_2019_relaxation_rk:02 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | yes
+2 | ketcheson_2019_relaxation_rk:03 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+2 | ketcheson_2019_relaxation_rk:04 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | ketcheson_2019_relaxation_rk:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | ketcheson_2019_relaxation_rk:06 | - | none | whole no-kind (property-without-kind:stated_formula) | - | none | - | - | yes | yes
+2 | ketcheson_2019_relaxation_rk:07 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+2 | ketcheson_2019_relaxation_rk:08 | - | none | whole class-of-schemes (generic-bare-subject) | - | none | - | - | yes | yes
+2 | ketcheson_2019_relaxation_rk:09 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | ketcheson_2019_relaxation_rk:10 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | ketcheson_2019_relaxation_rk:11 | - | none | whole class-of-schemes (generic-bare-subject) | - | none | - | - | yes | yes
+2 | ketcheson_2019_relaxation_rk:12 | - | none | whole out-of-scope (N3-hedge) | - | none | - | - | yes | no
+2 | ketcheson_2019_relaxation_rk:13 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | yes
+2 | ketcheson_2019_relaxation_rk:14 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+2 | ketcheson_2019_relaxation_rk:15 | - | none | whole class-of-schemes (class-quantifier) | - | none | - | - | yes | no
+2 | kurganov_tadmor_2000_central:01 | - | none | whole class-of-schemes (class-demonstrative) | - | none | - | - | yes | no
+2 | kurganov_tadmor_2000_central:02 | - | none | whole out-of-scope (N1-evaluative) | - | none | - | - | yes | no
+2 | kurganov_tadmor_2000_central:03 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | no
+2 | kurganov_tadmor_2000_central:04 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | no
+2 | kurganov_tadmor_2000_central:05 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+2 | kurganov_tadmor_2000_central:06 | - | none | - | - | none | - | - | yes | no
+2 | kurganov_tadmor_2000_central:07 | R2b-exposed | none | whole class-of-schemes (generic-plural-subject) | - | in part | relation other than same; narrowing | tvd_under_cfl | no | no
+2 | kurganov_tadmor_2000_central:08 | - | none | whole no-kind (property-without-kind:stated_formula) | - | none | - | - | yes | no
+2 | kurganov_tadmor_2000_central:09 | - | none | - | - | none | - | - | yes | no
+2 | kurganov_tadmor_2000_central:10 | - | none | - | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:01 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:02 | - | none | - | - | none | - | - | yes | yes
+2 | chandrashekar_2013_kep_es:03 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:04 | - | none | whole class-of-schemes (generic-bare-subject) | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:05 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:06 | - | none | whole class-of-schemes (construction-T5) | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:07 | - | none | - | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:08 | - | none | whole class-of-schemes (class-demonstrative) | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:09 | - | none | whole class-of-schemes (construction-T5) | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:10 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:11 | - | none | - | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:12 | - | none | whole unparsed (negation) | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:13 | - | none | - | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:14 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+2 | chandrashekar_2013_kep_es:15 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | no
+2 | guermond_popov_2016_invariant_domains:01 | - | none | whole unparsed (condition-untagged) | - | in part | narrowing | positive_under_cfl | no | no
+2 | guermond_popov_2016_invariant_domains:02 | - | none | whole unparsed (no-property-word) | - | in part | narrowing | positive_under_cfl | no | no
+2 | guermond_popov_2016_invariant_domains:03 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+2 | guermond_popov_2016_invariant_domains:04 | - | none | - | - | in part | unformalised component; narrowing | consistent_order_p | no | no
+2 | guermond_popov_2016_invariant_domains:05 | - | none | whole unparsed (condition-untagged) | - | in part | narrowing | local_max_principle_under_cfl | no | no
+2 | guermond_popov_2016_invariant_domains:06 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+2 | guermond_popov_2016_invariant_domains:07 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+2 | chen_shu_2017_esdg:01 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | yes
+2 | chen_shu_2017_esdg:02 | - | none | whole unparsed (unresolved-reference) | - | none | - | - | yes | yes
+2 | chen_shu_2017_esdg:03 | - | none | whole class-of-schemes (construction-T5) | - | none | - | - | yes | yes
+2 | chen_shu_2017_esdg:04 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | chen_shu_2017_esdg:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | chen_shu_2017_esdg:06 | - | none | - | - | none | - | - | yes | yes
+2 | chen_shu_2017_esdg:07 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | chen_shu_2017_esdg:08 | - | none | whole class-of-schemes (generic-bare-subject) | - | in part | narrowing | entropy_stable_tadmor | no | no
+2 | chen_shu_2017_esdg:09 | - | none | whole unparsed (negation) | - | in part | narrowing | entropy_stable_tadmor | no | no
+2 | chen_shu_2017_esdg:10 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | chen_shu_2017_esdg:11 | - | none | whole unparsed (negation) | - | none | - | - | yes | no
+2 | chen_shu_2017_esdg:12 | - | none | whole unparsed (negation) | - | none | - | - | yes | no
+2 | chen_shu_2017_esdg:13 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | chen_shu_2017_esdg:14 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+2 | chen_shu_2017_esdg:15 | - | none | - | - | none | - | - | yes | no
+2 | cockburn_shu_2001_rkdg_review:01 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+2 | cockburn_shu_2001_rkdg_review:02 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | no
+2 | cockburn_shu_2001_rkdg_review:03 | - | none | - | - | none | - | - | yes | yes
+2 | cockburn_shu_2001_rkdg_review:04 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | cockburn_shu_2001_rkdg_review:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | cockburn_shu_2001_rkdg_review:06 | - | none | whole no-kind (property-without-kind:stated_formula) | - | none | - | - | yes | yes
+2 | cockburn_shu_2001_rkdg_review:07 | - | none | whole out-of-scope (N1-evaluative) | - | none | - | - | yes | no
+2 | barsukow_uzh_notes:01 | R2b-exposed | none | whole class-of-schemes (generic-bare-subject) | - | in part | narrowing | consistent_order_p,von_neumann_stable_under_cfl | no | no
+2 | barsukow_uzh_notes:02 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | barsukow_uzh_notes:03 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | barsukow_uzh_notes:04 | - | none | - | - | none | - | - | yes | yes
+2 | barsukow_uzh_notes:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | barsukow_uzh_notes:06 | - | in full | - | conservative | in part | narrowing | conservative | no | no
+2 | barsukow_uzh_notes:07 | - | none | - | - | none | - | - | yes | no
+2 | barsukow_uzh_notes:08 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | barsukow_uzh_notes:09 | - | none | whole class-of-schemes (class-indefinite-subject) | - | none | - | - | yes | yes
+2 | barsukow_uzh_notes:10 | - | none | whole no-kind (property-without-kind:e_scheme) | - | none | - | - | yes | no
+2 | barsukow_uzh_notes:11 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+2 | barsukow_uzh_notes:12 | - | none | - | - | in part | narrowing | consistent_order_p,stable_for_small_cfl | no | no
+2 | barsukow_uzh_notes:13 | R2b-exposed | none | - | - | in part | narrowing | consistent_order_p,stable_for_small_cfl | no | no
+2 | barsukow_uzh_notes:14 | R2b-exposed | none | whole class-of-schemes (class-indefinite-subject) | - | none | - | - | yes | yes
+2 | barsukow_uzh_notes:15 | - | none | whole class-of-schemes (class-indefinite-subject) | - | none | - | - | yes | yes
+3 | jiang_shu_1993_dg_cell_entropy:01 | - | none | whole unparsed (no-subject) | - | none | - | - | yes | yes
+3 | jiang_shu_1993_dg_cell_entropy:02 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+3 | jiang_shu_1993_dg_cell_entropy:03 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | no
+3 | shu_osher_1988_eno2:01 | - | none | whole out-of-scope (N1-evaluative) | - | none | - | - | yes | no
+3 | shu_osher_1988_eno2:02 | - | none | whole out-of-scope (N3-hedge) | - | none | - | - | yes | no
+3 | ranocha_etal_2020_rrk_entropy:01 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+3 | ranocha_etal_2020_rrk_entropy:02 | - | none | whole out-of-scope (N1-evaluative) | - | none | - | - | yes | no
+3 | ranocha_etal_2020_rrk_entropy:03 | - | in full | - | conservative | none | - | - | no | yes
+3 | ranocha_etal_2020_rrk_entropy:04 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+3 | ranocha_etal_2020_rrk_entropy:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+3 | ranocha_etal_2020_rrk_entropy:06 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+3 | ranocha_etal_2020_rrk_entropy:07 | - | none | - | - | none | - | - | yes | yes
+3 | ranocha_etal_2020_rrk_entropy:08 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+3 | ranocha_etal_2020_rrk_entropy:09 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+3 | ranocha_etal_2020_rrk_entropy:10 | - | none | whole no-kind (property-without-kind:stated_formula) | - | none | - | - | yes | yes
+3 | ranocha_etal_2020_rrk_entropy:11 | - | none | - | - | none | - | - | yes | yes
+3 | ranocha_etal_2020_rrk_entropy:12 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+3 | ranocha_etal_2020_rrk_entropy:13 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+3 | ranocha_etal_2020_rrk_entropy:14 | - | none | whole unparsed (named-member) | - | none | - | - | yes | no
+3 | ranocha_etal_2020_rrk_entropy:15 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+3 | osher_chakravarthy_1983_entropy:01 | - | none | whole class-of-schemes (construction-T5) | - | none | - | - | yes | no
+3 | osher_chakravarthy_1983_entropy:02 | - | none | whole class-of-schemes (construction-T5) | - | none | - | - | yes | no
+3 | osher_chakravarthy_1983_entropy:03 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+3 | osher_chakravarthy_1983_entropy:04 | - | none | - | - | none | - | - | yes | no
+3 | osher_chakravarthy_1983_entropy:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+3 | osher_chakravarthy_1983_entropy:06 | - | in full | - | stated_identity | none | - | - | no | yes
+3 | osher_chakravarthy_1983_entropy:07 | - | none | - | - | none | - | - | yes | no
+3 | osher_chakravarthy_1983_entropy:08 | - | none | - | - | none | - | - | yes | no
+3 | osher_chakravarthy_1983_entropy:09 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+3 | osher_chakravarthy_1983_entropy:10 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+3 | osher_chakravarthy_1983_entropy:11 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+3 | osher_chakravarthy_1983_entropy:12 | - | none | - | - | none | - | - | yes | no
+3 | osher_chakravarthy_1983_entropy:13 | - | none | - | - | none | - | - | yes | no
+3 | yee_1989_tvd_tm:01 | - | none | whole out-of-scope (N1-evaluative) | - | none | - | - | yes | no
+3 | yee_1989_tvd_tm:02 | - | none | whole unparsed (negation) | - | none | - | - | yes | no
+3 | yee_1989_tvd_tm:03 | - | none | whole unparsed (negation) | - | none | - | - | yes | no
+3 | yee_1989_tvd_tm:04 | - | none | whole out-of-scope (prose-history) | - | none | - | - | yes | no
+3 | yee_1989_tvd_tm:05 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+3 | yee_1989_tvd_tm:06 | - | none | whole out-of-scope (N1-evaluative) | - | none | - | - | yes | no
+3 | yee_1989_tvd_tm:07 | - | none | whole out-of-scope (N1-evaluative) | - | none | - | - | yes | no
+3 | yee_1989_tvd_tm:08 | - | none | - | - | none | - | - | yes | no
+3 | yee_1989_tvd_tm:09 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | no
+3 | yee_1989_tvd_tm:10 | - | none | whole out-of-scope (N1-evaluative) | - | none | - | - | yes | no
+3 | perthame_shu_1993_positivity:01 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+3 | perthame_shu_1993_positivity:02 | - | none | whole class-of-schemes (generic-bare-subject) | - | none | - | - | yes | no
+3 | perthame_shu_1993_positivity:03 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+3 | perthame_shu_1993_positivity:04 | - | none | - | - | none | - | - | yes | no
+3 | perthame_shu_1993_positivity:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+3 | perthame_shu_1993_positivity:06 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+3 | perthame_shu_1993_positivity:07 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+3 | shu_am257_notes:01 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+3 | shu_am257_notes:02 | - | none | - | - | in part | unformalised component; narrowing; states_sentence false | tvd_monotone_class | no | no
+3 | shu_am257_notes:03 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | yes
+3 | shu_am257_notes:04 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | yes
+3 | shu_am257_notes:05 | - | none | whole class-of-schemes (class-indefinite-subject) | - | none | - | - | yes | yes
+3 | shu_am257_notes:06 | - | none | part no-kind (property-without-kind:monotonicity_preserving) | - | none | - | - | yes | yes
+3 | shu_am257_notes:07 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | yes
+3 | shu_am257_notes:08 | - | none | whole class-of-schemes (generic-bare-subject) | - | none | - | - | yes | yes
+3 | shu_am257_notes:09 | - | none | whole unparsed (condition-untagged) | - | in part | narrowing; states_sentence false | tvd_monotone_class | no | no
+3 | shu_am257_notes:10 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | yes
+3 | shu_am257_notes:11 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | yes
+3 | yang_xiong_qiu_xu_2014_mpp_fv:01 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+3 | yang_xiong_qiu_xu_2014_mpp_fv:02 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+3 | yang_xiong_qiu_xu_2014_mpp_fv:03 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+3 | yang_xiong_qiu_xu_2014_mpp_fv:04 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+3 | yang_xiong_qiu_xu_2014_mpp_fv:05 | - | none | - | - | none | - | - | yes | no
+3 | yang_xiong_qiu_xu_2014_mpp_fv:06 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+3 | yang_xiong_qiu_xu_2014_mpp_fv:07 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | no
+3 | yang_xiong_qiu_xu_2014_mpp_fv:08 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | no
+4 | nessyahu_tadmor_1990_central:01 | - | none | - | - | none | - | - | yes | yes
+4 | nessyahu_tadmor_1990_central:02 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | yes
+4 | nessyahu_tadmor_1990_central:03 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | yes
+4 | nessyahu_tadmor_1990_central:04 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | yes
+4 | nessyahu_tadmor_1990_central:05 | - | none | whole no-kind (property-without-kind:stated_formula) | - | none | - | - | yes | yes
+4 | nessyahu_tadmor_1990_central:06 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | spiteri_ruuth_2002_ssp:01 | - | none | whole class-of-schemes (generic-plural-subject) | - | none | - | - | yes | no
+4 | spiteri_ruuth_2002_ssp:02 | - | none | whole class-of-schemes (class-indefinite-subject) | - | none | - | - | yes | yes
+4 | spiteri_ruuth_2002_ssp:03 | - | none | whole class-of-schemes (construction-T5) | - | none | - | - | yes | yes
+4 | spiteri_ruuth_2002_ssp:04 | - | in full | - | ssp_preserves | in full | - | ssp_class_preserves | yes | yes
+4 | spiteri_ruuth_2002_ssp:05 | - | in full | - | ssp_preserves | in full | - | ssp_class_preserves | yes | yes
+4 | spiteri_ruuth_2002_ssp:06 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | spiteri_ruuth_2002_ssp:07 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | spiteri_ruuth_2002_ssp:08 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | spiteri_ruuth_2002_ssp:09 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+4 | spiteri_ruuth_2002_ssp:10 | - | none | whole out-of-scope (N1-evaluative) | - | none | - | - | yes | yes
+4 | ranocha_2018_ec_fluxes:01 | - | none | - | - | none | - | - | yes | no
+4 | ranocha_2018_ec_fluxes:02 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+4 | ranocha_2018_ec_fluxes:03 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | ranocha_2018_ec_fluxes:04 | - | none | - | - | none | - | - | yes | no
+4 | ranocha_2018_ec_fluxes:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | ranocha_2018_ec_fluxes:06 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | ranocha_2018_ec_fluxes:07 | - | none | whole no-kind (property-without-kind:stated_formula) | - | none | - | - | yes | yes
+4 | ranocha_2018_ec_fluxes:08 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | no
+4 | ranocha_2018_ec_fluxes:09 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | zhang_xia_shu_2012_triangles:01 | - | none | part out-of-scope (N5-high-order-only) | - | none | - | - | yes | yes
+4 | zhang_xia_shu_2012_triangles:02 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | zhang_xia_shu_2012_triangles:03 | - | none | whole unparsed (named-member) | - | none | - | - | yes | yes
+4 | zhang_xia_shu_2012_triangles:04 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | zhang_xia_shu_2012_triangles:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | zhang_xia_shu_2012_triangles:06 | - | none | whole unparsed (sufficient-condition-form) | - | in full | - | cell_average_max_principle | no | yes
+4 | zhang_xia_shu_2012_triangles:07 | - | none | - | - | none | - | - | yes | yes
+4 | zhang_xia_shu_2012_triangles:08 | - | none | whole unparsed (sufficient-condition-form) | - | none | - | - | yes | yes
+4 | zhang_xia_shu_2012_triangles:09 | - | none | whole class-of-schemes (class-quantifier) | - | none | - | - | yes | yes
+4 | zhang_xia_shu_2012_triangles:10 | R2b-exposed,R2-near-dup | none | whole unparsed (named-member) | - | none | - | - | yes | yes
+4 | zhang_xia_shu_2012_triangles:11 | - | none | whole unparsed (unresolved-reference) | - | none | - | - | yes | no
+4 | zhang_xia_shu_2012_triangles:12 | R2b-exposed,R2-near-dup | none | whole unparsed (unresolved-reference) | - | none | - | - | yes | no
+4 | zhang_xia_shu_2012_triangles:13 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | zhang_xia_shu_2012_triangles:14 | - | none | whole unparsed (unresolved-reference) | - | none | - | - | yes | no
+4 | zhang_xia_shu_2012_triangles:15 | - | none | whole out-of-scope (N1-evaluative) | - | none | - | - | yes | no
+4 | chandrashekar_2019_dg_notes:01 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | chandrashekar_2019_dg_notes:02 | - | none | whole no-kind (property-without-kind:stated_formula) | - | none | - | - | yes | yes
+4 | chandrashekar_2019_dg_notes:03 | - | none | - | - | in part | claim without a kind | ssp_coefficient | no | yes
+4 | chandrashekar_2019_dg_notes:04 | - | in full | - | tvd_incremental_form | none | - | - | no | yes
+4 | chandrashekar_2019_dg_notes:05 | - | none | - | - | none | - | - | yes | yes
+4 | chandrashekar_2019_dg_notes:06 | - | none | whole no-kind (property-without-kind:stated_formula) | - | none | - | - | yes | yes
+4 | chandrashekar_2019_dg_notes:07 | - | none | part no-kind (property-without-kind:tvb) | - | none | - | - | yes | yes
+4 | shi_hu_shu_2002_negative_weights:01 | - | none | whole out-of-scope (N3-hedge) | - | none | - | - | yes | yes
+4 | shi_hu_shu_2002_negative_weights:02 | - | none | whole class-of-schemes (generic-bare-subject) | - | none | - | - | yes | yes
+4 | tadmor_1983_numerical_viscosity:01 | - | none | - | - | none | - | - | yes | yes
+4 | tadmor_1983_numerical_viscosity:02 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+4 | tadmor_1983_numerical_viscosity:03 | - | in full | - | tvd_incremental_form | none | - | - | no | yes
+4 | tadmor_1983_numerical_viscosity:04 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+4 | tadmor_1983_numerical_viscosity:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+4 | tadmor_1983_numerical_viscosity:06 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+4 | tadmor_1983_numerical_viscosity:07 | - | none | whole class-of-schemes (class-indefinite-subject) | - | none | - | - | yes | yes
+4 | tadmor_1983_numerical_viscosity:08 | - | none | whole class-of-schemes (class-indefinite-subject) | - | none | - | - | yes | yes
+4 | tadmor_1983_numerical_viscosity:09 | - | none | whole unparsed (no-property-word) | - | none | - | - | yes | yes
+4 | suresh_huynh_1997_mp:01 | - | none | whole class-of-schemes (construction-T5) | - | none | - | - | yes | yes
+4 | suresh_huynh_1997_mp:02 | - | none | whole class-of-schemes (class-demonstrative) | - | none | - | - | yes | yes
+4 | suresh_huynh_1997_mp:03 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | droniou_2008_fv_notes:01 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+4 | droniou_2008_fv_notes:02 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+4 | droniou_2008_fv_notes:03 | - | none | whole no-kind (property-without-kind:stated_formula) | - | none | - | - | yes | no
+4 | droniou_2008_fv_notes:04 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | droniou_2008_fv_notes:05 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | droniou_2008_fv_notes:06 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | droniou_2008_fv_notes:07 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | droniou_2008_fv_notes:08 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | droniou_2008_fv_notes:09 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | droniou_2008_fv_notes:10 | - | none | whole no-kind (property-without-kind:stated_formula) | - | none | - | - | yes | yes
+4 | droniou_2008_fv_notes:11 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | droniou_2008_fv_notes:12 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+4 | guermond_etal_2018_convex_limiting:01 | - | none | whole class-of-schemes (class-indefinite-subject) | - | none | - | - | yes | no
+4 | guermond_etal_2018_convex_limiting:02 | - | none | part no-kind (property-without-kind:invariant_domain) | - | none | - | - | yes | yes
+4 | guermond_etal_2018_convex_limiting:03 | - | none | whole no-kind (property-without-kind:invariant_domain) | - | none | - | - | yes | no
+4 | guermond_etal_2018_convex_limiting:04 | - | none | whole no-kind (property-without-kind:invariant_domain) | - | none | - | - | yes | yes
+4 | guermond_etal_2018_convex_limiting:05 | - | none | whole out-of-scope (N2-numerical-experiments) | - | none | - | - | yes | no
+4 | guermond_etal_2018_convex_limiting:06 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | guermond_etal_2018_convex_limiting:07 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | guermond_etal_2018_convex_limiting:08 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | yes
+4 | guermond_etal_2018_convex_limiting:09 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+4 | guermond_etal_2018_convex_limiting:10 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
+4 | guermond_etal_2018_convex_limiting:11 | - | none | whole unparsed (condition-untagged) | - | none | - | - | yes | no
