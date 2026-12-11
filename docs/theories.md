@@ -29,7 +29,10 @@ deliberately weak. It has two routes. `EccentricExcluded` needs h(r) = r³f(r) s
 aphelion than at every admissible perihelion. The constant-h route (since 2026-12-10, `HConstant.refutes`) covers the
 borderline case the strict inequality cannot: if h is the same at every r > 0, turning points force ℓ² = h, so
 r'' = 0, r' is constant and 0 at the perihelion, and r is constant; a 1/r³ force (h = K) is refuted that way on every
-orbit file. Its hypothesis is about every r > 0, because the orbit may leave the boxes, and it is an extra assumption
+orbit file. For 1/r³ there is a shorter way to see it, a sign argument: with f = c/r³ the radial equation is
+r'' = (ℓ² − c)/r³, which has one fixed sign for all r > 0, so r(t) is convex, concave or linear in t. It cannot have
+both a local min and a local max unless it is constant, and disjoint boxes rule that out. The Lean proof takes the
+equivalent route above: turning points force ℓ² = c, so r'' = 0. Its hypothesis is about every r > 0, because the orbit may leave the boxes, and it is an extra assumption
 the finding lists: the radial equation holds with this f at every radius. What is still not rejected: a force law
 whose h is constant only on part of (0, ∞), or whose h is not monotone between the boxes without being smaller at
 every aphelion (the energy condition below is the one extra check we found for that case; no theory here needs it).
