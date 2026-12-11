@@ -334,6 +334,10 @@ def report():
           "- The 12 A3 mutation survivors are toy gaps (no toy exercises that check alone), reported here and not "
           "closed by toys added after the run. The entry's mutation plan listed the kinds of mutant only, not their "
           "number; the 37 were written before the round ran, and so were the survivor explanations in mutate_a3.py.",
+          "- mutate_a3.py was corrected once after its first run: it checked the A2-mutant rows (svector_ctor alone, "
+          "no A3 state) against the gap toys' expected A3 state, so the 4 gap toys counted as failing in the "
+          "unmutated base. Kills are differences against that base and that check was constant, so no kill could "
+          "change; the round was rerun after the fix and gave the same killed / survived list for all 69 mutants.",
           "- The record tests (tests/test_ec_s4_v4_a3.py) pin these results; three expectations of the unit "
           "tests (not of the entry) were corrected after their first run: a two-clause generator and a `let` body "
           "are refused by an earlier check than the test assumed, and the line-keeping test's closing line.", ""]

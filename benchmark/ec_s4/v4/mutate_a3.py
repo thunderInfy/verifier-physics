@@ -155,7 +155,9 @@ def run_set(reader, which, module_dir):
     rows = RT.sub(reader, which, module_dir)
     manifest = json.loads((RT.SETS[which] / "MANIFEST.json").read_text())["toys"]
     g = {x["id"]: x for x in rows}
-    return {f"{which}:{t['id']}": RT.checks(t, g[t["id"]]) for t in manifest}
+    # v4a2 (svector_ctor alone) reports no A3 state, so its rows are checked by run_toys_a2.checks (no a3 fields)
+    chk = RT.checks if reader == "v4a3" else RT.RT.checks
+    return {f"{which}:{t['id']}": chk(t, g[t["id"]]) for t in manifest}
 
 
 def round_(td, name, src_path, mutants, reader, sets):

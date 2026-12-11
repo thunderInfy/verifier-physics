@@ -60,7 +60,7 @@ Survivors:
 - outermost_first: equivalent on these toys: an outer application whose body still holds an inner generator is refused (its body has `for`), so the inner one is rewritten first either way; for a sum of evalpolys (T14) both orders give the same text.
 - g0_untouched: every float-claim toy (M10, M11, M25) has A3 touching the reading; none has a float claim with A3 rewriting only an unread function.
 
-## svector_ctor.py (mutate_a2.MUTANTS) on the 47 A2 + gap toys (unmutated failing toys: a2:swapped_cons2prim, a2gap:orientation_index_call_result, a2gap:orientation_index_through_parameter, a2gap:swapped_rho_p_cons2prim, a2gap:two_a2_failures)
+## svector_ctor.py (mutate_a2.MUTANTS) on the 47 A2 + gap toys (unmutated failing toys: a2:swapped_cons2prim)
 
 | mutant | breaks | killed | by toys |
 |---|---|---|---|

@@ -428,11 +428,7 @@
  ],
  "a2_toys": 47,
  "a2_base_failing_toys": [
-  "a2:swapped_cons2prim",
-  "a2gap:orientation_index_call_result",
-  "a2gap:orientation_index_through_parameter",
-  "a2gap:swapped_rho_p_cons2prim",
-  "a2gap:two_a2_failures"
+  "a2:swapped_cons2prim"
  ],
  "a2_mutants": [
   {
