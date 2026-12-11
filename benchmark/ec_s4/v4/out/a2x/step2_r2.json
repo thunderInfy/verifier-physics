@@ -1,0 +1,79 @@
+{
+ "A": {
+  "cases": 3326,
+  "outcomes": {
+   "ok": 2278,
+   "unknown_ok": 972,
+   "unknown_ec": 70,
+   "undecided": 6
+  },
+  "tag_counts": {
+   "dispatch:unique": 0,
+   "base:evalpoly": 0,
+   "base:sum-static": 0,
+   "ctor:SVector": 2127,
+   "ctor:SVector:fragment": 2127
+  },
+  "main_tag_counts": {
+   "dispatch:unique": 0,
+   "base:evalpoly": 0,
+   "base:sum-static": 0,
+   "ctor:SVector": 2127,
+   "ctor:SVector:fragment": 2127
+  },
+  "tag_counts_equal_main": true,
+  "viii_reasons": 0,
+  "changed_vs_main": []
+ },
+ "B": {
+  "cases": 1975,
+  "outcomes": {
+   "ok": 1345,
+   "unknown_ec": 13,
+   "unknown_ok": 617
+  },
+  "tag_counts": {
+   "dispatch:unique": 79,
+   "base:evalpoly": 0,
+   "base:sum-static": 0,
+   "ctor:SVector": 1345,
+   "ctor:SVector:fragment": 1345
+  },
+  "main_tag_counts": {
+   "dispatch:unique": 79,
+   "base:evalpoly": 0,
+   "base:sum-static": 0,
+   "ctor:SVector": 1345,
+   "ctor:SVector:fragment": 1345
+  },
+  "tag_counts_equal_main": true,
+  "viii_reasons": 0,
+  "changed_vs_main": []
+ },
+ "C": {
+  "cases": 1703,
+  "outcomes": {
+   "ok": 1236,
+   "unknown_ok": 434,
+   "unknown_ec": 32,
+   "undecided": 1
+  },
+  "tag_counts": {
+   "dispatch:unique": 19,
+   "base:evalpoly": 0,
+   "base:sum-static": 0,
+   "ctor:SVector": 1204,
+   "ctor:SVector:fragment": 1204
+  },
+  "main_tag_counts": {
+   "dispatch:unique": 19,
+   "base:evalpoly": 0,
+   "base:sum-static": 0,
+   "ctor:SVector": 1204,
+   "ctor:SVector:fragment": 1204
+  },
+  "tag_counts_equal_main": true,
+  "viii_reasons": 0,
+  "changed_vs_main": []
+ }
+}
