@@ -141,7 +141,37 @@ def _cell(f):
            + (f" [{', '.join(f['tags'])}]" if f.get("tags") else "") + f" a6 {f.get('a6')}"
 
 
-NOTES: list[str] = []      # written after the runs, from the lists above
+NOTES = [      # written after the runs, from the lists above
+    "- No false VERIFIED, false REFUTED or crash of v4+A6 after the change on any set (toys, C3, frozen toy files, "
+    "round 2 A/B/C). Every verdict change is either a tightening (VERIFIED -> UNKNOWN) or the R1 fix (UNKNOWN -> "
+    "VERIFIED on a two-line forward declaration, truth VERIFIED / correct).",
+    "- Tightenings (VERIFIED -> UNKNOWN), 8 items: A6 K1 single_method_narrowed and S1, S2 (main's false VERIFIED, "
+    "Julia: no method for E1D{Float64}; the fix); S3 diagonal_where, S6 unknown_argument_single, S7 state_typed_single, "
+    "S8 float64_single (over-refusals by the rule: Julia does pick these methods for Float64 states, but the reading "
+    "cannot show it: a diagonal variable, a scan argument of unknown type, a float-specific parameter); and the frozen "
+    "toy file euler_1d_fastmath.jl, flux_ranocha under reading S: its only cons2prim carries @fastmath, a macro "
+    "outside A6's list, so A6 calls the method macro-made, maybe (an over-refusal; @fastmath makes no method).",
+    "- The R1 fix (UNKNOWN -> VERIFIED), 4 items: round-2 R1 two_line_declaration (its manifest pinned the "
+    "over-refusal, so it is now a reported miss of that manifest), S10, S11, and C3 decl_ok_long (truth correct; "
+    "the over-refusal STEP2_A6.md reported). All four have a forward declaration `function cons2prim` / `end` that "
+    "Julia loads as a function with 0 methods.",
+    "- Reason or A6-state changes with the verdict unchanged (UNKNOWN both sides), 8 items: a6 "
+    "abstract_declared_argument (M13) and round-2 R11 float_specific_declared, R13 abstract_declared_below are now "
+    "refused one call earlier, at a single method whose argument the scan does not know (cons2prim(u::AbstractVector), "
+    "kinetic_of(v::Float64)); R11 and R13 thereby lose their pinned reason text and no longer kill the round-1 "
+    "mutants float_specific_yes and subtype_param_yes (closed by amendment 20261211T230653Z: S13 kills "
+    "subtype_param_yes, float_specific_yes is argued equivalent). A3 toys same_source_evalpoly, same_source_sum, "
+    "base_sum_method: a same-source evalpoly / sum with one method on a package type Foo, called with an argument the "
+    "scan does not know, refused at that call instead of at the field read further on. The frozen toy file "
+    "euler_1d_fastmath.jl's three other rows: already UNKNOWN for @fastmath; A6 now also refuses the macro-made "
+    "cons2prim, so the a6 state is refused.",
+    "- Round 2 A/B/C: no change at all (cases, outcomes and [dispatch:unique] counts equal). Its generated cases "
+    "use untyped helper parameters, so every single-method call there is yes and read as before.",
+    "- Predictions of entry 20261211T223154Z that did not hold: the A3' toy float64_only_single_method was predicted to "
+    "become UNKNOWN; it does not change, because its single Float64 method is of sqrt, a math name (ec_pm.PM_NAMES), "
+    "outside A6's scope. S12's Julia load (see the RECORD entry). The frozen-file tightening and the a3 reason changes "
+    "were not predicted.",
+]
 
 
 def report(res):

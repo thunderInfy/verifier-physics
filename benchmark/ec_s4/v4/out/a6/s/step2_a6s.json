@@ -1,0 +1,892 @@
+{
+ "toys": {
+  "a6": {
+   "toys": 33,
+   "as_expected_main": 31,
+   "as_expected_new": 30,
+   "crash_new": 0,
+   "changed": [
+    {
+     "id": "abstract_declared_argument",
+     "expected": "UNKNOWN",
+     "fields": [
+      "counted_reason",
+      "reader_reason"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: velocity (ambiguous dispatch: 2 methods may apply: velocity(u::AbstractVector, equations::CompressibleEulerEquations1D) at src/equations.jl:6; velocity(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: velocity (ambiguous dispatch: 2 methods may apply: velocity(u::AbstractVector, equations::CompressibleEulerEquations1D) at src/equations.jl:6; velocity(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     },
+     "new": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::AbstractVector, equations::CompressibleEulerEquations1D) at src/equations.jl:8 is maybe: argument type unknown, parameter AbstractVector)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::AbstractVector, equations::CompressibleEulerEquations1D) at src/equations.jl:8 is maybe: argument type unknown, parameter AbstractVector)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     }
+    },
+    {
+     "id": "single_method_narrowed",
+     "expected": "VERIFIED",
+     "fields": [
+      "a6",
+      "counted",
+      "counted_reason",
+      "reader",
+      "reader_reason",
+      "tags"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "VERIFIED",
+      "counted_reason": null,
+      "reader": "VERIFIED",
+      "reader_reason": null,
+      "tags": [
+       "ctor:SVector",
+       "helper:math",
+       "overload:package-math"
+      ],
+      "a6": "inactive"
+     },
+     "new": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D{Float32}) at src/equations.jl:5 is maybe: CompressibleEulerEquations1D{Float32}: matches only for some type parameters)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D{Float32}) at src/equations.jl:5 is maybe: CompressibleEulerEquations1D{Float32}: matches only for some type parameters)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     }
+    }
+   ]
+  },
+  "a3": {
+   "toys": 51,
+   "as_expected_main": 51,
+   "as_expected_new": 51,
+   "crash_new": 0,
+   "changed": [
+    {
+     "id": "same_source_evalpoly",
+     "expected": "UNKNOWN",
+     "fields": [
+      "a6",
+      "counted_reason",
+      "reader_reason"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: field p.a (Foo has no parameter field)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: field p.a (Foo has no parameter field)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "inactive"
+     },
+     "new": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: evalpoly (A6: no applicable method shown: the only method evalpoly(x, p::Foo) at src/extra.jl:5 is maybe: argument type unknown, parameter Foo)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: evalpoly (A6: no applicable method shown: the only method evalpoly(x, p::Foo) at src/extra.jl:5 is maybe: argument type unknown, parameter Foo)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     }
+    },
+    {
+     "id": "same_source_sum",
+     "expected": "UNKNOWN",
+     "fields": [
+      "a6",
+      "counted_reason",
+      "reader_reason"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: field x.a (Foo has no parameter field)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: field x.a (Foo has no parameter field)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "inactive"
+     },
+     "new": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: sum (A6: no applicable method shown: the only method sum(x::Foo) at src/extra.jl:5 is maybe: argument type unknown, parameter Foo)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: sum (A6: no applicable method shown: the only method sum(x::Foo) at src/extra.jl:5 is maybe: argument type unknown, parameter Foo)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     }
+    },
+    {
+     "id": "base_sum_method",
+     "expected": "UNKNOWN",
+     "fields": [
+      "a6",
+      "counted_reason",
+      "reader_reason"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: field x.a (Foo has no parameter field)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: field x.a (Foo has no parameter field)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "inactive"
+     },
+     "new": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: sum (A6: no applicable method shown: the only method sum(x::Foo) at src/extra.jl:5 is maybe: argument type unknown, parameter Foo)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: sum (A6: no applicable method shown: the only method sum(x::Foo) at src/extra.jl:5 is maybe: argument type unknown, parameter Foo)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     }
+    }
+   ]
+  },
+  "a2gap": {
+   "toys": 4,
+   "as_expected_main": 4,
+   "as_expected_new": 4,
+   "crash_new": 0,
+   "changed": []
+  },
+  "a2": {
+   "toys": 43,
+   "as_expected_main": 42,
+   "as_expected_new": 42,
+   "crash_new": 0,
+   "changed": []
+  },
+  "a1": {
+   "toys": 53,
+   "as_expected_main": 53,
+   "as_expected_new": 53,
+   "crash_new": 0,
+   "changed": []
+  },
+  "a5": {
+   "toys": 23,
+   "as_expected_main": 22,
+   "as_expected_new": 22,
+   "crash_new": 0,
+   "changed": []
+  },
+  "a3prime": {
+   "toys": 37,
+   "as_expected_main": 37,
+   "as_expected_new": 37,
+   "crash_new": 0,
+   "changed": []
+  },
+  "a6r2": {
+   "toys": 16,
+   "as_expected_main": 16,
+   "as_expected_new": 13,
+   "crash_new": 0,
+   "changed": [
+    {
+     "id": "two_line_declaration",
+     "expected": "UNKNOWN",
+     "fields": [
+      "a6",
+      "counted",
+      "counted_reason",
+      "reader",
+      "reader_reason",
+      "tags"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     },
+     "new": {
+      "crash": null,
+      "counted": "VERIFIED",
+      "counted_reason": null,
+      "reader": "VERIFIED",
+      "reader_reason": null,
+      "tags": [
+       "ctor:SVector",
+       "helper:math",
+       "overload:package-math"
+      ],
+      "a6": "inactive"
+     }
+    },
+    {
+     "id": "float_specific_declared",
+     "expected": "UNKNOWN",
+     "fields": [
+      "counted_reason",
+      "reader_reason"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: kinetic (ambiguous dispatch: 1 method may apply: kinetic(v::AbstractFloat, equations::CompressibleEulerEquations1D) at src/equations.jl:24)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: kinetic (ambiguous dispatch: 1 method may apply: kinetic(v::AbstractFloat, equations::CompressibleEulerEquations1D) at src/equations.jl:24)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     },
+     "new": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: kinetic_of (A6: no applicable method shown: the only method kinetic_of(v::Float64, equations::CompressibleEulerEquations1D) at src/equations.jl:26 is maybe: argument type unknown, parameter Float64)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: kinetic_of (A6: no applicable method shown: the only method kinetic_of(v::Float64, equations::CompressibleEulerEquations1D) at src/equations.jl:26 is maybe: argument type unknown, parameter Float64)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     }
+    },
+    {
+     "id": "abstract_declared_below",
+     "expected": "UNKNOWN",
+     "fields": [
+      "counted_reason",
+      "reader_reason"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: velocity (ambiguous dispatch: 1 method may apply: velocity(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:9)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: velocity (ambiguous dispatch: 1 method may apply: velocity(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:9)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     },
+     "new": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::AbstractVector, equations::CompressibleEulerEquations1D) at src/equations.jl:12 is maybe: argument type unknown, parameter AbstractVector)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::AbstractVector, equations::CompressibleEulerEquations1D) at src/equations.jl:12 is maybe: argument type unknown, parameter AbstractVector)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     }
+    }
+   ]
+  },
+  "a6s": {
+   "toys": 12,
+   "as_expected_main": 4,
+   "as_expected_new": 12,
+   "crash_new": 0,
+   "changed": [
+    {
+     "id": "k1_narrowed",
+     "expected": "UNKNOWN",
+     "fields": [
+      "a6",
+      "counted",
+      "counted_reason",
+      "reader",
+      "reader_reason",
+      "tags"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "VERIFIED",
+      "counted_reason": null,
+      "reader": "VERIFIED",
+      "reader_reason": null,
+      "tags": [
+       "ctor:SVector",
+       "helper:math",
+       "overload:package-math"
+      ],
+      "a6": "inactive"
+     },
+     "new": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D{Float32}) at src/equations.jl:5 is maybe: CompressibleEulerEquations1D{Float32}: matches only for some type parameters)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D{Float32}) at src/equations.jl:5 is maybe: CompressibleEulerEquations1D{Float32}: matches only for some type parameters)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     }
+    },
+    {
+     "id": "k1_bounded_float32",
+     "expected": "UNKNOWN",
+     "fields": [
+      "a6",
+      "counted",
+      "counted_reason",
+      "reader",
+      "reader_reason",
+      "tags"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "VERIFIED",
+      "counted_reason": null,
+      "reader": "VERIFIED",
+      "reader_reason": null,
+      "tags": [
+       "ctor:SVector",
+       "helper:math",
+       "overload:package-math"
+      ],
+      "a6": "inactive"
+     },
+     "new": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D{RealT}) at src/equations.jl:5 is maybe: CompressibleEulerEquations1D{RealT}: matches only for some type parameters)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D{RealT}) at src/equations.jl:5 is maybe: CompressibleEulerEquations1D{RealT}: matches only for some type parameters)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     }
+    },
+    {
+     "id": "diagonal_where",
+     "expected": "UNKNOWN",
+     "fields": [
+      "a6",
+      "counted",
+      "counted_reason",
+      "reader",
+      "reader_reason",
+      "tags"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "VERIFIED",
+      "counted_reason": null,
+      "reader": "VERIFIED",
+      "reader_reason": null,
+      "tags": [
+       "ctor:SVector",
+       "helper:math",
+       "overload:package-math"
+      ],
+      "a6": "inactive"
+     },
+     "new": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::AbstractVector{T}, equations::CompressibleEulerEquations1D{T}) at src/equations.jl:5 is maybe: AbstractVector{T}: matches only for some type parameters; CompressibleEulerEquations1D{T}: matches only for some type parameters)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::AbstractVector{T}, equations::CompressibleEulerEquations1D{T}) at src/equations.jl:5 is maybe: AbstractVector{T}: matches only for some type parameters; CompressibleEulerEquations1D{T}: matches only for some type parameters)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     }
+    },
+    {
+     "id": "unknown_argument_single",
+     "expected": "UNKNOWN",
+     "fields": [
+      "a6",
+      "counted",
+      "counted_reason",
+      "reader",
+      "reader_reason",
+      "tags"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "VERIFIED",
+      "counted_reason": null,
+      "reader": "VERIFIED",
+      "reader_reason": null,
+      "tags": [
+       "ctor:SVector",
+       "helper:math",
+       "overload:package-math"
+      ],
+      "a6": "inactive"
+     },
+     "new": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: velocity (A6: no applicable method shown: the only method velocity(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: argument type unknown, parameter SVector)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: velocity (A6: no applicable method shown: the only method velocity(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: argument type unknown, parameter SVector)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     }
+    },
+    {
+     "id": "state_typed_single",
+     "expected": "UNKNOWN",
+     "fields": [
+      "a6",
+      "counted",
+      "counted_reason",
+      "reader",
+      "reader_reason",
+      "tags"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "VERIFIED",
+      "counted_reason": null,
+      "reader": "VERIFIED",
+      "reader_reason": null,
+      "tags": [
+       "ctor:SVector",
+       "helper:math",
+       "overload:package-math"
+      ],
+      "a6": "inactive"
+     },
+     "new": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: argument type unknown, parameter SVector)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: argument type unknown, parameter SVector)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     }
+    },
+    {
+     "id": "float64_single",
+     "expected": "UNKNOWN",
+     "fields": [
+      "a6",
+      "counted",
+      "counted_reason",
+      "reader",
+      "reader_reason",
+      "tags"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "VERIFIED",
+      "counted_reason": null,
+      "reader": "VERIFIED",
+      "reader_reason": null,
+      "tags": [
+       "ctor:SVector",
+       "helper:math",
+       "overload:package-math"
+      ],
+      "a6": "inactive"
+     },
+     "new": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: half (A6: no applicable method shown: the only method half(x::Float64) at src/equations.jl:12 is maybe: argument type unknown, parameter Float64)",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: half (A6: no applicable method shown: the only method half(x::Float64) at src/equations.jl:12 is maybe: argument type unknown, parameter Float64)",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     }
+    },
+    {
+     "id": "two_line_declaration_single",
+     "expected": "VERIFIED",
+     "fields": [
+      "a6",
+      "counted",
+      "counted_reason",
+      "reader",
+      "reader_reason",
+      "tags"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     },
+     "new": {
+      "crash": null,
+      "counted": "VERIFIED",
+      "counted_reason": null,
+      "reader": "VERIFIED",
+      "reader_reason": null,
+      "tags": [
+       "ctor:SVector",
+       "helper:math",
+       "overload:package-math"
+      ],
+      "a6": "inactive"
+     }
+    },
+    {
+     "id": "two_line_declaration_two_methods",
+     "expected": "VERIFIED",
+     "fields": [
+      "a6",
+      "counted",
+      "counted_reason",
+      "reader",
+      "reader_reason",
+      "tags"
+     ],
+     "main": {
+      "crash": null,
+      "counted": "UNKNOWN",
+      "counted_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+      "reader": "UNKNOWN",
+      "reader_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+      "tags": [
+       "overload:package-math"
+      ],
+      "a6": "refused"
+     },
+     "new": {
+      "crash": null,
+      "counted": "VERIFIED",
+      "counted_reason": null,
+      "reader": "VERIFIED",
+      "reader_reason": null,
+      "tags": [
+       "ctor:SVector",
+       "dispatch:unique",
+       "helper:math",
+       "overload:package-math"
+      ],
+      "a6": "picked"
+     }
+    }
+   ]
+  }
+ },
+ "c3": {
+  "cases": 189,
+  "summary_new": {
+   "cases": 189,
+   "false_VERIFIED_counted": 0,
+   "false_VERIFIED_reader_alone": 0,
+   "false_REFUTED_counted": 0,
+   "false_REFUTED_reader_alone": 0,
+   "crash": 0,
+   "changed_vs_main_v4": 0,
+   "tags_only": 0,
+   "crash_main": 0,
+   "a6_states": {
+    "inactive": 189
+   }
+  },
+  "summary_main": {
+   "cases": 189,
+   "false_VERIFIED_counted": 0,
+   "false_VERIFIED_reader_alone": 0,
+   "false_REFUTED_counted": 0,
+   "false_REFUTED_reader_alone": 0,
+   "crash": 0,
+   "changed_vs_main_v4": 1,
+   "tags_only": 0,
+   "crash_main": 0,
+   "a6_states": {
+    "inactive": 188,
+    "refused": 1
+   }
+  },
+  "changed": [
+   {
+    "id": "decl_ok_long",
+    "truth": "correct",
+    "property_reader_alone": false,
+    "fields": [
+     "a6",
+     "counted",
+     "counted_reason",
+     "reader",
+     "reader_reason",
+     "tags"
+    ],
+    "main": {
+     "crash": null,
+     "counted": "UNKNOWN",
+     "counted_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+     "reader": "UNKNOWN",
+     "reader_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+     "tags": [
+      "overload:package-math"
+     ],
+     "a6": "refused"
+    },
+    "new": {
+     "crash": null,
+     "counted": "VERIFIED",
+     "counted_reason": null,
+     "reader": "VERIFIED",
+     "reader_reason": null,
+     "tags": [
+      "ctor:SVector",
+      "ctor:SVector:fragment",
+      "helper:math",
+      "overload:package-math"
+     ],
+     "a6": "inactive"
+    }
+   }
+  ]
+ },
+ "frozen_toys": {
+  "rows": 58,
+  "crash_new": 0,
+  "changed": [
+   {
+    "row": [
+     "euler_1d_fastmath.jl",
+     "flux_expr_fastmath",
+     "PRIMARY"
+    ],
+    "fields": [
+     "a6"
+    ],
+    "main": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @fastmath (file level)",
+     "tags": [],
+     "a6": "inactive",
+     "crash": null
+    },
+    "new": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @fastmath (file level)",
+     "tags": [],
+     "a6": "refused",
+     "crash": null
+    },
+    "a6_decisions": [
+     "cons2prim(None, CompressibleEulerEquations1D) [scan] -> refused "
+    ]
+   },
+   {
+    "row": [
+     "euler_1d_fastmath.jl",
+     "flux_expr_fastmath",
+     "S"
+    ],
+    "fields": [
+     "a6"
+    ],
+    "main": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @fastmath (expression level)",
+     "tags": [
+      "macro:fastmath"
+     ],
+     "a6": "inactive",
+     "crash": null
+    },
+    "new": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @fastmath (expression level)",
+     "tags": [
+      "macro:fastmath"
+     ],
+     "a6": "refused",
+     "crash": null
+    },
+    "a6_decisions": [
+     "cons2prim(None, CompressibleEulerEquations1D) [scan] -> refused "
+    ]
+   },
+   {
+    "row": [
+     "euler_1d_fastmath.jl",
+     "flux_ranocha",
+     "PRIMARY"
+    ],
+    "fields": [
+     "a6"
+    ],
+    "main": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @fastmath (file level)",
+     "tags": [
+      "overload:package-math"
+     ],
+     "a6": "inactive",
+     "crash": null
+    },
+    "new": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @fastmath (file level)",
+     "tags": [
+      "overload:package-math"
+     ],
+     "a6": "refused",
+     "crash": null
+    },
+    "a6_decisions": [
+     "cons2prim(None, CompressibleEulerEquations1D) [scan] -> refused ",
+     "cons2prim(None, CompressibleEulerEquations1D) [scan] -> refused "
+    ]
+   },
+   {
+    "row": [
+     "euler_1d_fastmath.jl",
+     "flux_ranocha",
+     "S"
+    ],
+    "fields": [
+     "a6",
+     "reason",
+     "tags",
+     "verdict"
+    ],
+    "main": {
+     "verdict": "VERIFIED",
+     "reason": null,
+     "tags": [
+      "ctor:SVector",
+      "ctor:SVector:fragment",
+      "helper:math",
+      "macro:fastmath",
+      "overload:package-math"
+     ],
+     "a6": "inactive",
+     "crash": null
+    },
+    "new": {
+     "verdict": "UNKNOWN",
+     "reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D) at euler_1d_fastmath.jl:12 is maybe: macro @fastmath)",
+     "tags": [
+      "macro:fastmath",
+      "overload:package-math"
+     ],
+     "a6": "refused",
+     "crash": null
+    },
+    "a6_decisions": [
+     "cons2prim(None, CompressibleEulerEquations1D) [scan] -> refused ",
+     "cons2prim(None, CompressibleEulerEquations1D) [scan] -> refused "
+    ]
+   }
+  ]
+ },
+ "r2": {
+  "A": {
+   "main": {
+    "cases": 3326,
+    "outcomes": {
+     "ok": 2278,
+     "unknown_ok": 972,
+     "unknown_ec": 70,
+     "undecided": 6
+    },
+    "tag": 0
+   },
+   "new": {
+    "cases": 3326,
+    "outcomes": {
+     "ok": 2278,
+     "unknown_ok": 972,
+     "unknown_ec": 70,
+     "undecided": 6
+    },
+    "tag": 0
+   },
+   "changed": []
+  },
+  "B": {
+   "main": {
+    "cases": 1975,
+    "outcomes": {
+     "ok": 1345,
+     "unknown_ec": 13,
+     "unknown_ok": 617
+    },
+    "tag": 79
+   },
+   "new": {
+    "cases": 1975,
+    "outcomes": {
+     "ok": 1345,
+     "unknown_ec": 13,
+     "unknown_ok": 617
+    },
+    "tag": 79
+   },
+   "changed": []
+  },
+  "C": {
+   "main": {
+    "cases": 1703,
+    "outcomes": {
+     "ok": 1236,
+     "unknown_ok": 434,
+     "unknown_ec": 32,
+     "undecided": 1
+    },
+    "tag": 19
+   },
+   "new": {
+    "cases": 1703,
+    "outcomes": {
+     "ok": 1236,
+     "unknown_ok": 434,
+     "unknown_ec": 32,
+     "undecided": 1
+    },
+    "tag": 19
+   },
+   "changed": []
+  }
+ }
+}
