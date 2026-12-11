@@ -14,7 +14,9 @@ Two parts.
   from the argument types (`q_types`; another type refused) and recorded; amendment 20261211T201116Z: the body is
   read by an allowlist (`allowlist`, after every other rule: the definition, every statement and expression must be
   what the A4 reading models, anything else refused with its node kind; it replaced the series-side blocklist, the
-  rebound-argument check and the threshold's scope scan); the series side's value is
+  rebound-argument check and the threshold's scope scan); amendment 20261211T220131Z: a type with no rank in the
+  comparison-type computation, and an inline threshold that is not a literal node, are refused, not a crash
+  (`_rank`, `_inline_threshold`); the series side's value is
   not read; the log side must be the exact formula (hypothesis H_L) or is a "wrong log branch" (admitted for the
   reading only; A4 then never returns VERIFIED / VERIFIED-UNDER). sqrt: M2 and M3 acceptances carry H_S ">= 0"; a guard
   decided on x > 0 only (`x <= 0`, `x > 0`) is new and carries H_S "> 0". Refusals keep the A3' reason text.
@@ -206,6 +208,14 @@ READ_AS_UNANNOTATED = (None, "Any", "Number", "Real", "AbstractFloat")
 RANK = {"Int64": 0, "Float16": 1, "Float32": 2, "Float64": 3, "BigFloat": 4}
 
 
+def _rank(t):
+    """Amendment 20261211T220131Z part 1(a): the rank of a type in the comparison-type computation; a type with no
+    rank is refused (UNKNOWN, cause named), not a crash."""
+    if t not in RANK:
+        raise Refuse(f"the comparison type {t} has no rank: its promotion with the switch quantity is not read")
+    return RANK[t]
+
+
 def round_float(v: Fraction, fmt: str) -> Fraction:
     """v rounded to nearest, ties to even, in the binary format (normal range only; else Refuse)."""
     p, emin, emax = FLOAT_FORMATS[fmt]
@@ -311,6 +321,8 @@ def _nb_threshold(fd, body, lead, nd, tvars):
 def _inline_threshold(tn):
     """Part 2(b): an inline literal threshold at the value the comparison executes with (a Float64 literal at its
     Float64 rounding, a Float32 one at its Float32 rounding, an integer exactly), and its type."""
+    if tn.kind != "num":       # amendment 20261211T220131Z part 1(b): refused, not a crash (read_literal of a node)
+        raise Refuse(f"threshold {PM._txt(tn)} is not a literal")
     try:
         v, info = read_literal(tn.args[0])
     except ValueError as e:
@@ -348,11 +360,11 @@ def q_types(fd, qtree):
         k = read_literal(c)[1]["kind"]
         if k in LIT_FORMAT:
             lits.add(LIT_FORMAT[k])
-    return {max((a, b, *lits), key=RANK.get) for a in per[0] for b in per[1]}
+    return {max((a, b, *lits), key=_rank) for a in per[0] for b in per[1]}
 
 
 def types_text(ts):
-    s = sorted(ts, key=RANK.get)
+    s = sorted(ts, key=_rank)
     return s[0] if len(s) == 1 else ", ".join(s[:-1]) + " or " + s[-1]
 
 
@@ -565,7 +577,7 @@ def read_helper(src, fd, name):
     qk = _q_kind(qtree)
     qtypes = q_types(fd, qtree)
     ttypes = {lit["ltype"]} if nb is None else nb["thr_types_set"]
-    cmp_text = types_text({max(a, b, key=RANK.get) for a in qtypes for b in ttypes})
+    cmp_text = types_text({max(a, b, key=_rank) for a in qtypes for b in ttypes})
     ev = {"thr_exact": exact_text(thr), "thr_literal_type": lit["ltype"] if nb is None else nb["thr_literal_type"],
           "thr_q_types": types_text(qtypes), "thr_cmp": cmp_text}
     if qk == "f2" and thr >= 1:

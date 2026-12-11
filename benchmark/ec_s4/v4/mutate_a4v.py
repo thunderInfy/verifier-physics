@@ -7,6 +7,8 @@ toy kills is a survivor, reported. No toy is added after the results.
     uv run python benchmark/ec_s4/v4/mutate_a4v.py      # out/a4/A4V_MUTATION.md, out/a4/a4v_mutation.json
     uv run python benchmark/ec_s4/v4/mutate_a4v.py --al DIR    # amendment 20261211T201116Z part 6(c): on the a4, a4n,
         a4v and a4l toys, to DIR/A4V_MUTATION.md, DIR/a4v_mutation.json
+    uv run python benchmark/ec_s4/v4/mutate_a4v.py --sv DIR    # amendment 20261211T220131Z part 4(b): ... and the a4s
+        toys
 """
 from __future__ import annotations
 
@@ -68,6 +70,9 @@ def main():
     if sys.argv[1:2] == ["--al"]:       # amendment 20261211T201116Z part 6(c): the four A4 sets, to DIR
         OUT = Path(sys.argv[2])
         return run_main(("a4", "a4n", "a4v", "a4l"))
+    if sys.argv[1:2] == ["--sv"]:       # amendment 20261211T220131Z part 4(b): the five A4 sets, to DIR
+        OUT = Path(sys.argv[2])
+        return run_main(("a4", "a4n", "a4v", "a4l", "a4s"))
     return run_main(SETS)
 
 

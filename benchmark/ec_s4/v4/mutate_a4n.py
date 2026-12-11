@@ -9,6 +9,8 @@ added after the results.
         (amendment 20261211T165642Z part 7): out/a4/A4N_MUTATION_R2.md, out/a4/a4n_mutation_R2.json
     uv run python benchmark/ec_s4/v4/mutate_a4n.py --rerun-a4l DIR   # the same 10 mutants on the A4, a4n, a4v and a4l
         toys (amendment 20261211T201116Z part 6(b)): DIR/A4N_MUTATION_R3.md, DIR/a4n_mutation_R3.json
+    uv run python benchmark/ec_s4/v4/mutate_a4n.py --rerun-a4s DIR   # ... and the a4s toys (amendment
+        20261211T220131Z part 4(b)): DIR/A4N_MUTATION_R4.md, DIR/a4n_mutation_R4.json
 """
 from __future__ import annotations
 
@@ -136,8 +138,9 @@ def render(res, suffix=""):
         if not r["killed"]:
             r["meaning"] = MEANING.get(r["id"], "")
     (OUT / f"a4n_mutation{suffix}.json").write_text(json.dumps(res, indent=1) + "\n")
-    rerun = ([("Rerun (amendment 20261211T201116Z part 6(b); nb_scope_off re-pointed to the allowlist)"
-               if suffix == "_R3" else "Rerun (amendment 20261211T165642Z part 7)") + ": the same 10 mutants on the sets "
+    rerun = ([{"_R4": "Rerun (amendment 20261211T220131Z part 4(b); an unranked type refused, not a crash)",
+               "_R3": "Rerun (amendment 20261211T201116Z part 6(b); nb_scope_off re-pointed to the allowlist)"}.get(
+                  suffix, "Rerun (amendment 20261211T165642Z part 7)") + ": the same 10 mutants on the sets "
               + ", ".join(res["sets"]) + "; the first round's record is A4N_MUTATION.md.", ""] if suffix else [])
     L = ["# A4 amendment mutation round (name-bound threshold, entry 20261211T134848Z)", ""] + rerun + [
          f"{sum(r['killed'] for r in out)} of {len(out)} mutants killed by the {res['toys']} toys of the A4 and "
@@ -160,6 +163,9 @@ if __name__ == "__main__":
         main(sets=("a4", "a4n", "a4v"), suffix="_R2")
     elif sys.argv[1:2] == ["--rerun-a4l"] and len(sys.argv) == 3:
         main(sets=("a4", "a4n", "a4v", "a4l"), suffix="_R3", out_dir=sys.argv[2])
+    elif sys.argv[1:2] == ["--rerun-a4s"] and len(sys.argv) == 3:
+        # amendment 20261211T220131Z part 4(b): the five A4 sets, to DIR/A4N_MUTATION_R4.md, DIR/a4n_mutation_R4.json
+        main(sets=("a4", "a4n", "a4v", "a4l", "a4s"), suffix="_R4", out_dir=sys.argv[2])
     elif sys.argv[1:]:
         sys.exit(f"unknown arguments {sys.argv[1:]}")
     else:

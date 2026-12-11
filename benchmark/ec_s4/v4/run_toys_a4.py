@@ -26,12 +26,12 @@ HERE = Path(__file__).resolve().parent
 EC = HERE.parent
 OUT = HERE / "out"
 SETS = {"a4": HERE / "toys" / "a4", "a4n": HERE / "toys" / "a4n", "a4v": HERE / "toys" / "a4v",
-        "a4l": HERE / "toys" / "a4l",
+        "a4l": HERE / "toys" / "a4l", "a4s": HERE / "toys" / "a4s",
         "a2": HERE / "toys" / "a2",
         "a1": HERE / "toys" / "a1",
         "a5": HERE / "toys" / "a5", "a3prime": EC / "reader" / "toys" / "a3prime"}
 READERS = ("v4a4", "v4a2", "frozen")
-A4_SETS = ("a4", "a4n", "a4v", "a4l")      # toy sets with expectations of an A4 entry
+A4_SETS = ("a4", "a4n", "a4v", "a4l", "a4s")      # toy sets with expectations of an A4 entry
 VERDICTS = ("VERIFIED", "VERIFIED-UNDER", "REFUTED", "UNKNOWN")
 PHYSICAL = ("hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common "
             "case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error "
@@ -85,7 +85,10 @@ def run_one(TW, check, combine, toy_dir: Path, t: dict, mode: str, A4=None) -> d
            "a1": (r.get("a1") or {}).get("state"), "a2": (r.get("a2") or {}).get("state"),
            "a4": (r.get("a4") or {}).get("state"), "label": got.get("label") or [],
            "discharged": got.get("discharged") or [], "a4_refusals": a4.get("refusals") or [],
-           "a4_witness": {kk: vv for kk, vv in (a4.get("witness") or {}).items() if kk != "enclosure"} or None}
+           "a4_witness": {kk: vv for kk, vv in (a4.get("witness") or {}).items() if kk != "enclosure"} or None,
+           # amendment 20261211T220131Z: the A3' refusal text the certificate keeps (read by the a3_refusal check)
+           "a3_refusals": [j.get("detail") or "" for j in ((r["certificate"].get("static") or {})
+                                                            .get("package_math_refused") or [])]}
     pt = (t.get("expected") or {}).get("point")
     if pt and A4 is not None:
         row["point_check"] = point_check(A4, r, pt)
@@ -161,6 +164,8 @@ def checks(t, g, frozen=None):
     }
     if e.get("a4_refusal"):     # amendment 20261211T165642Z: a substring of the A4 refusal cause
         c["a4_refusal"] = any(e["a4_refusal"] in r["a4"] for r in g.get("a4_refusals") or [])
+    if e.get("a3_refusal"):     # amendment 20261211T220131Z: a substring of the A3' refusal text the record keeps
+        c["a3_refusal"] = any(e["a3_refusal"] in d for d in g.get("a3_refusals") or [])
     if e.get("label_exact") is not None:
         c["label_exact"] = len(g["label"]) == e["label_exact"]
     if frozen is not None:
@@ -212,7 +217,8 @@ def main(out: Path, d: Path | None = None) -> int:
     title = {"a4": "A4 toys (entry 20261211T103408Z)",
              "a4n": "A4 amendment toys, name-bound threshold (entry 20261211T134848Z)",
              "a4v": "A4 amendment toys, executed threshold value (entry 20261211T165642Z)",
-             "a4l": "A4 amendment toys, body allowlist (entry 20261211T201116Z)", "a2": "A2 toys",
+             "a4l": "A4 amendment toys, body allowlist (entry 20261211T201116Z)",
+             "a4s": "A4 amendment toys, mutation survivors closed (entry 20261211T220131Z)", "a2": "A2 toys",
              "a1": "A1 toys (rounds 1-3)",
              "a5": "A5 toys", "a3prime": "A3' toys (37)"}
     for w in SETS:

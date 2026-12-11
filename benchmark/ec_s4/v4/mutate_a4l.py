@@ -5,6 +5,7 @@ or counted verdict differ from the unmutated module's (or the run crashes); a mu
 reported. No toy is added after the results.
 
     uv run python benchmark/ec_s4/v4/mutate_a4l.py      # out/a4/al/A4L_MUTATION.md, out/a4/al/a4l_mutation.json
+    uv run python benchmark/ec_s4/v4/mutate_a4l.py --out DIR    # amendment 20261211T220131Z: with the a4s toys, to DIR
 """
 from __future__ import annotations
 
@@ -43,14 +44,14 @@ MEANING = {"al_defmacro_open": "no toy puts a macro other than @inline on a help
                                "entry part 6(d))"}
 
 
-def main():
-    base, err = MN.run(sets=SETS)
+def main(sets=SETS):
+    base, err = MN.run(sets=sets)
     assert base is not None, err
     out = []
     for mid, breaks, pairs in MUTANTS:
         with tempfile.TemporaryDirectory() as tmp:
             MN.mutate(Path(tmp), pairs)
-            got, err = MN.run(tmp, sets=SETS)
+            got, err = MN.run(tmp, sets=sets)
         if got is None:
             out.append({"id": mid, "breaks": breaks, "killed": True, "by": ["crash"], "crash": err})
             print(mid, "killed (crash)", flush=True)
@@ -62,7 +63,7 @@ def main():
                                 for t in by},
                     "meaning": MEANING.get(mid, "") if not by else ""})
         print(mid, "killed by" if by else "SURVIVES", by, flush=True)
-    res = {"toys": len(base), "sets": list(SETS),
+    res = {"toys": len(base), "sets": list(sets),
            "baseline_failed_checks": {t: sorted(k for k, v in c.items() if v is False)
                                       for t, c in base.items() if any(v is False for v in c.values())},
            "mutants": out}
@@ -70,7 +71,7 @@ def main():
     (OUT / "a4l_mutation.json").write_text(json.dumps(res, indent=1) + "\n")
     L = ["# A4 amendment mutation round (body allowlist; entry 20261211T201116Z part 6(d))", "",
          f"{sum(r['killed'] for r in out)} of {len(out)} mutants killed by the {res['toys']} toys of the sets "
-         f"{', '.join(SETS)} (killed: some toy's checks or counted verdict differ from the unmutated module's, or the "
+         f"{', '.join(sets)} (killed: some toy's checks or counted verdict differ from the unmutated module's, or the "
          "run crashes). Survivors are gaps of the toy set, reported; no toy was added after this run.", "",
          f"Reporting rule (VERIFIED-UNDER, entry 20261211T134848Z part 5): {PHYSICAL}.", "",
          "| mutant | breaks | killed by | verdict changes |", "|---|---|---|---|"]
@@ -84,4 +85,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["--out"] and len(sys.argv) == 3:
+        # amendment 20261211T220131Z part 4(b): the five A4 sets (with a4s), to DIR/a4l_mutation.json
+        OUT = Path(sys.argv[2])
+        main(SETS + ("a4s",))
+    elif sys.argv[1:]:
+        sys.exit(f"unknown arguments {sys.argv[1:]}")
+    else:
+        main()

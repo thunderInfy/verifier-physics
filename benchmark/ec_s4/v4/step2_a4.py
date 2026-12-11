@@ -17,6 +17,10 @@ out/a4; its runs use benchmark/ec_s4/v4/out/a4/al, the earlier records stay as w
     uv run python benchmark/ec_s4/v4/step2_a4.py --out4 DIR al-diff          # DIR/al_diff.json (vs 07fdab64)
     uv run python benchmark/ec_s4/v4/step2_a4.py --out4 DIR a4l-main         # DIR/a4l_on_main.json, Julia check
     uv run python benchmark/ec_s4/v4/step2_a4.py --out4 DIR al-report        # DIR/RESULTS_AL.md
+Amendment 20261211T220131Z (survivors closed; an unranked type refused): the same phases to out/a4/sv, and
+    uv run python benchmark/ec_s4/v4/step2_a4.py --out4 DIR sv-diff          # DIR/sv_diff.json (vs out/a4/al at 9dbe9905)
+    uv run python benchmark/ec_s4/v4/step2_a4.py --out4 DIR a4s-main         # DIR/a4s_on_main.json, Julia check
+    uv run python benchmark/ec_s4/v4/step2_a4.py --out4 DIR sv-report        # DIR/RESULTS_SV.md
 
 The toys (A4, A2, A1, A5, A3') are run by run_toys_a4.py and the mutation round by mutate_a4.py. Outputs go to
 benchmark/ec_s4/v4/out/a4/ and out/STEP2_A4.md; no file of an earlier step is written. Previous v4 on round 2: the A2
@@ -869,8 +873,10 @@ def _refusals(x):
     return sorted(r["a4"] for r in x.get("a4_refusals") or [])
 
 
-def al_diff():
-    rel = "benchmark/ec_s4/v4/out/a4/"
+def al_diff(record=AL_RECORD, rel="benchmark/ec_s4/v4/out/a4/", name="al_diff.json"):
+    """The rerun in OUT4 against the record at `record` (the records under `rel` there); amendment 20261211T220131Z
+    calls it with its own record and directory (sv-diff)."""
+    AL_RECORD = record      # noqa: N806  (the record every comparison below reads)
     res = {"record": AL_RECORD, "toys": {}, "a4_refusal_changed": {}, "label_text_changed": {}, "coverage_loss": []}
     old, new = _git_json(rel + "toys_a4.json", AL_RECORD), json.loads((OUT4 / "toys_a4.json").read_text())
     for w in new:
@@ -929,7 +935,7 @@ def al_diff():
             res["series_branch_lost"][b] = {"record": len(_series_lost(st[0], frozen)),
                                             "now": len(_series_lost(st[1], frozen))}
             res["r2_tag_counts"] = {b: [old[b]["tag_counts"], new[b]["tag_counts"]] for b in ("A", "B", "C")}
-    (OUT4 / "al_diff.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    (OUT4 / name).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print({w: len(v) for w, v in res["toys"].items()}, "refusal causes", {w: len(v) for w, v in
                                                                           res["a4_refusal_changed"].items()},
           "frozen", len(res["frozen_toys"]), "c3", len(res["c3"]),
@@ -1122,10 +1128,195 @@ def al_report():
     return 0
 
 
+# ------------------------------------------------------------------------------------------------ amendment 4: survivors
+# amendment 20261211T220131Z (mutation survivors closed; an unranked type refused, not a crash): every phase writes to
+# out/a4/sv/ (--out4); the earlier records (out/a4/, out/a4/al/) are kept as written. sv-diff compares the rerun with
+# the allowlist amendment's record (out/a4/al/ at SV_RECORD); a4s-main runs the new toys with overload_a4.py as it is
+# there, then the Julia check of part 5; sv-report writes out/a4/sv/RESULTS_SV.md.
+
+SV_RECORD = "9dbe990532fc14ad5d8196402946f0a98704f373"
+SV_ENTRY = "benchmark/prereg/20261211T220131Z-ec-s4-v4-a4-amendment-survivors-rank-refusal.md"
+SV_TOYS = {"narrow_domain_no_allowance": ("Y1", "narrow_unused"),
+           "switch_not_in_q_list": ("Y2", "q_list_open, refusal_text_replaced"),
+           "region_series_branch_witness": ("Y3", "region_check_off"),
+           "margin_boundary_witness": ("Y4", "margin_off, region_check_off"),
+           "mpmath_disagrees": ("Y5", "mpmath_check_off"),
+           "package_macro_on_definition": ("Y6", "al_defmacro_open")}
+
+
+def sv_diff():
+    return al_diff(SV_RECORD, "benchmark/ec_s4/v4/out/a4/al/", "sv_diff.json")
+
+
+def a4s_main():
+    """The new toys run with overload_a4.py as it is at SV_RECORD (main when the entry was written), for the record; not
+    an expectation. Then the Julia check of part 5 on the toys' own code."""
+    import tempfile  # noqa: PLC0415
+    sys.path.insert(0, str(HERE))
+    import run_toys_a4 as RT  # noqa: PLC0415
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "overload_a4.py").write_text(_git_show("benchmark/ec_s4/v4/overload_a4.py", SV_RECORD),
+                                                 encoding="utf-8")
+        rows = RT.sub("v4a4", "a4s", tmp)
+    man = {t["id"]: t for t in json.loads((RT.SETS["a4s"] / "MANIFEST.json").read_text())["toys"]}
+    out = {"record": SV_RECORD,
+           "rows": [{"id": g["id"], "counted": g["counted"], "counted_reason": g["counted_reason"],
+                     "reader": g["reader"], "label": [h["hypothesis"].split(" at every")[0] for h in g["label"]],
+                     "a4_refusals": _refusals(g), "a3_refusals": g.get("a3_refusals") or [],
+                     "checks": RT.checks(man[g["id"]], g, None)} for g in rows]}
+    OUT4.mkdir(parents=True, exist_ok=True)
+    (OUT4 / "a4s_on_main.json").write_text(json.dumps(out, indent=1) + "\n")
+    for x in out["rows"]:
+        print(x["id"], x["counted"], x["label"], all(x["checks"].values()))
+    import julia_survivors_a4s as JS  # noqa: PLC0415
+    js = JS.run()
+    js = {k: v for k, v in js.items() if k != "julia"} | {"ran": js.get("julia") is not None}
+    (OUT4 / "julia_survivors_a4s.json").write_text(json.dumps(js, indent=1) + "\n")
+    print(json.dumps(js, indent=1))
+    return 0
+
+
+def _mutation_section(name, title):
+    m = json.loads((OUT4 / name).read_text())
+    killed = [r for r in m["mutants"] if r["killed"]]
+    crash = [r["id"] for r in m["mutants"] if r.get("by") == ["crash"]]
+    L = [f"## {title}", "", f"{len(killed)} of {len(m['mutants'])} mutants killed by the {m['toys']} toys of the sets "
+         f"{', '.join(m.get('sets') or ['a4'])}; crash kills {len(crash)}.", "",
+         "| mutant | breaks | killed by | verdict changes |", "|---|---|---|---|"]
+    for r in m["mutants"]:
+        by = ", ".join(r["by"]) if r["killed"] else "SURVIVES"
+        ch = "; ".join(f"{t}: {' -> '.join(v['verdict'])}" for t, v in (r.get("changes") or {}).items())
+        L.append(f"| {r['id']} | {r['breaks']} | {by[:400]} | {ch[:300]} |")
+    surv = [r for r in m["mutants"] if not r["killed"]]
+    L += ["", "Survivors: " + ("; ".join(f"{r['id']} ({r.get('meaning') or 'no toy distinguishes it'})"
+                                          for r in surv) if surv else "none") + ".",
+          "Killed by a crash, not a toy check: " + (", ".join(crash) or "none") + ".", ""]
+    return L, m
+
+
+def sv_report():
+    """out/a4/sv/RESULTS_SV.md: the result section of amendment 20261211T220131Z (a new file; the entry is not
+    edited)."""
+    toys = json.loads((OUT4 / "toys_a4.json").read_text())
+    c3s = c3_summary(json.loads((OUT4 / "c3.json").read_text()))
+    ft = json.loads((OUT4 / "frozen_toys.json").read_text())
+    r2s = json.loads((OUT4 / "r2.json").read_text()) if (OUT4 / "r2.json").exists() else None
+    ad = json.loads((OUT4 / "sv_diff.json").read_text())
+    main = {x["id"]: x for x in json.loads((OUT4 / "a4s_on_main.json").read_text())["rows"]}
+    js = json.loads((OUT4 / "julia_survivors_a4s.json").read_text())
+    false_main = [i for i, x in main.items() if x["counted"] != "UNKNOWN"
+                  and x["counted"] != next(t for t in toys["a4s"] if t["id"] == i)["expected"]["counted"]]
+    L = [f"main wrong on a new toy: {'yes' if false_main else 'no'}", "",
+         "# Results: A4 amendment 20261211T220131Z (mutation survivors closed; an unranked type refused, not a crash)",
+         "",
+         f"Entry: {SV_ENTRY} (not edited; this file is its result section). Every record named here is in "
+         "benchmark/ec_s4/v4/out/a4/sv/; the earlier records (out/a4/, out/a4/al/, out/STEP2_A4.md) are kept as "
+         f"written. 'record' / 'main' = commit {SV_RECORD[:8]} (main after the allowlist amendment). Regenerate: "
+         "step2_a4.py --out4 benchmark/ec_s4/v4/out/a4/sv sv-report.", "",
+         f"VERIFIED-UNDER (every count and row below; reporting rule, amendment 20261211T134848Z part 5): {PHYSICAL}.",
+         "", "## STEP 2 bars (v4+A4 with the fix)", "",
+         "| set | cases | VERIFIED | VERIFIED-UNDER | REFUTED | UNKNOWN | false VERIFIED | false VERIFIED-UNDER | "
+         "false REFUTED | crash | verdict/reason/tag/label changed vs record |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for w in ("a4", "a4n", "a4v", "a4l", "a4s"):
+        rows = toys[w]
+        e = [x["expected"]["counted"] for x in rows]
+        g = [x["v4a4"]["counted"] for x in rows]
+        cnt = _set_counts(rows, lambda x: x["v4a4"]["counted"])
+        nch = len(ad["toys"].get(w, [])) if w in ad["toys"] else "new set"
+        L.append(f"| {w} toys (truth = expectation; {sum(x['pass'] for x in rows)}/{len(rows)} as expected) | "
+                 f"{len(rows)} | " + " | ".join(str(cnt[v]) for v in VERDICTS)
+                 + f" | {sum(a == 'VERIFIED' != b for a, b in zip(g, e))} | "
+                 f"{sum(a == 'VERIFIED-UNDER' != b for a, b in zip(g, e))} | "
+                 f"{sum(a == 'REFUTED' != b for a, b in zip(g, e))} | 0 | {nch} |")
+    for w in ("a2", "a1", "a5", "a3prime"):
+        rows = toys[w]
+        f1, f2, vu = _toy_false(rows, w)
+        cnt = _set_counts(rows, lambda x: x["v4a4"]["counted"])
+        L.append(f"| {w} toys | {len(rows)} | " + " | ".join(str(cnt[v]) for v in VERDICTS)
+                 + f" | {f1} | 0 (VERIFIED-UNDER on a toy whose truth is not EC: {len(vu)}) | {f2} | 0 | "
+                 f"{len(ad['toys'][w])} |")
+    cnt = _set_counts(ft["rows"], lambda x: x["v4a4"]["verdict"])
+    L.append(f"| frozen reader's toy files | {len(ft['rows'])} | " + " | ".join(str(cnt[v]) for v in VERDICTS)
+             + f" | - | - | - | {ft['crash']} | {len(ad['frozen_toys'])} |")
+    c = c3s["counts"]
+    L.append(f"| C3 (counted; reader alone) | {c['cases']} | " + " | ".join(str(c["verdicts"][v]) for v in VERDICTS)
+             + f" | {c['false_VERIFIED_counted']}; {c['false_VERIFIED_reader_alone']} | {c['false_VERIFIED_UNDER']} "
+             f"(VERIFIED-UNDER on a case whose truth is not 'correct': {c['verified_under_on_not_correct']}, each with "
+             f"the L1 argument checked) | {c['false_REFUTED_counted']}; {c['false_REFUTED_reader_alone']} | "
+             f"{c['crash']} | {len(ad['c3'])} |")
+    if r2s:
+        for b in ("A", "B", "C"):
+            x = r2s[b]
+            o, tv = x["outcomes"], x["truth_x_verdict"]
+            vs = [sum(v for k, v in tv.items() if k.endswith(f" / {vv}")) for vv in VERDICTS]
+            L.append(f"| round 2, batch {b} | {x['cases']} | " + " | ".join(str(v) for v in vs)
+                     + f" | {o.get('false_verified', 0)} | {o.get('under_not_ec', 0)} | {o.get('false_refuted', 0)} | "
+                     f"{o.get('crash', 0)} | {len((ad.get('r2') or {}).get(b, []))} |")
+    else:
+        L.append("| round 2 | NOT RUN in this report | | | | | | | | | |")
+    lost = ad.get("series_branch_lost") or {}
+    L += ["", "Round-2 REFUTED -> UNKNOWN 'series branch' (a loss of refutations, not a false verdict, unchanged rule): "
+          + ", ".join(f"batch {b} {v['record']} in the record, {v['now']} now" for b, v in sorted(lost.items())) + ".",
+          "", "## Every change against the record (sv_diff.json)", ""]
+    for w, ch in ad["toys"].items():
+        L.append(f"- {w} toys: {len(ch)} verdict/reason/tag/label-head changes; label text changed on "
+                 f"{ad['label_text_changed'][w]}; A4 refusal cause changed on {len(ad['a4_refusal_changed'][w])}")
+        for x in ch:
+            L.append(f"  - {x['id']} (truth {x['truth']}): {x['record'][0]} ({x['record'][1]}) -> {x['now'][0]} "
+                     f"({x['now'][1]})")
+        for x in ad["a4_refusal_changed"][w]:
+            L.append(f"  - A4 cause, {x['id']}: {' | '.join(x['record'])[:300]} -> {' | '.join(x['now'])[:300]}")
+    L.append(f"- frozen reader's toy files: {len(ad['frozen_toys'])} changes")
+    for x in ad["frozen_toys"]:
+        L.append(f"  - {x['file']} {x['key']} {x['reading']}: {x['record']} -> {x['now']}")
+    L.append(f"- C3: {len(ad['c3'])} changes")
+    for x in ad["c3"]:
+        L.append(f"  - {x['id']} (truth {x['truth']}): {x['record'][:2]} -> {x['now'][:2]}")
+    for b, ch in (ad.get("r2") or {}).items():
+        L.append(f"- round 2 batch {b}: {len(ch)} changes")
+        for x in ch[:40]:
+            L.append(f"  - {x['id']} (truth {x['truth']}): {x['record']} -> {x['now']}")
+    L += [f"- Coverage loss (VERIFIED or VERIFIED-UNDER -> UNKNOWN on a case or an earlier toy): "
+          f"{len(ad['coverage_loss'])}"] + [f"  - {x['set']}/{x['id']} ({x['record']} in the record)"
+                                            for x in ad["coverage_loss"]]
+    L += ["", "## The survivor toys (Y1-Y6): expected vs got, and main", "",
+          "| toy | entry | closes | expected | got | A4 refusal cause (UNKNOWN) / label (VERIFIED-UNDER) | pass | main "
+          "(record) | Julia (part 5) |", "|---|---|---|---|---|---|---|---|---|"]
+    jc = {v["toy"]: (k, v) for k, v in (js.get("checks") or {}).items()}
+    for x in toys["a4s"]:
+        g = x["v4a4"]
+        what = ("; ".join(r["a4"] for r in g.get("a4_refusals") or [])[:200] or g["counted_reason"]
+                if g["counted"] == "UNKNOWN"
+                else "; ".join(h["hypothesis"].split(" at every")[0] for h in g["label"])[:200])
+        ok = "yes" if x["pass"] else "NO: " + ", ".join(k for k, v in x["checks"].items() if not v)
+        m = main.get(x["id"]) or {}
+        jj = "refusal-only" if x.get("julia") in (None, "refusal-only", "none") else ""
+        if x["id"] in jc:
+            k, v = jc[x["id"]]
+            jj = f"{k}: " + ", ".join(f"{a} {b}" for a, b in v.items() if a != "toy")
+        L.append(f"| {x['id']} | {x['entry']} | {SV_TOYS[x['id']][1]} | {x['expected']['counted']} | {g['counted']} | "
+                 f"{what} | {ok} | {m.get('counted')} | {jj} |".replace("\n", " "))
+    L.append("")
+    for name, title in (("a4_mutation_all.json", "A4's own round (mutate_a4.py) on the sets a4, a4n, a4v, a4l, a4s"),
+                        ("a4n_mutation_R4.json", "The name-bound round (mutate_a4n.py --rerun-a4s)"),
+                        ("a4v_mutation.json", "The executed-value round (mutate_a4v.py --sv)"),
+                        ("a4l_mutation.json", "The allowlist round (mutate_a4l.py --out)")):
+        if not (OUT4 / name).exists():
+            L += [f"## {title}", "", "not run", ""]
+            continue
+        L += _mutation_section(name, title)[0]
+    L += ["## Equivalents table", "", "| site | mutant | why no input separates it |", "|---|---|---|",
+          "| (none) | | every survivor of the allowlist amendment is killed by a toy check (entry part 3) |", ""]
+    (OUT4 / "RESULTS_SV.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+    return 0
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("phase", choices=["c3", "r2", "r2-compare", "frozen-toys", "frozen-toys-one", "amend-diff",
-                                      "amend2-diff", "a4v-main", "report", "al-diff", "a4l-main", "al-report"])
+                                      "amend2-diff", "a4v-main", "report", "al-diff", "a4l-main", "al-report",
+                                      "sv-diff", "a4s-main", "sv-report"])
     ap.add_argument("--batch", choices=["A", "B", "C"])
     ap.add_argument("--out")
     ap.add_argument("--work")
@@ -1135,6 +1326,12 @@ if __name__ == "__main__":
         OUT4 = Path(a.out4).resolve()
     if a.phase == "al-diff":
         sys.exit(al_diff())
+    if a.phase == "sv-diff":
+        sys.exit(sv_diff())
+    if a.phase == "a4s-main":
+        sys.exit(a4s_main())
+    if a.phase == "sv-report":
+        sys.exit(sv_report())
     if a.phase == "a4l-main":
         sys.exit(a4l_main())
     if a.phase == "al-report":
