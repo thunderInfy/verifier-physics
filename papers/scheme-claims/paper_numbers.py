@@ -31,8 +31,8 @@ MAIN_MEASURED_STORE = HERE / "lean_measured_ff34f79.json"   # the run whose reco
 # No number may be the id of a commit made on the branch that changes it. The merge gate rebases a branch onto
 # main, after which the ids of its commits do not exist; a rebase keeps contents, so what must follow the code is
 # tied to it by git tree ids. Hence: a carried MAIN_STORE is named after its Lean key (measure_lean.carried_path),
-# lean_current() gives no commit for it, and data_commit() asks the history about the store of the run that was
-# measured, not about the carried copy, whose last change is the carry itself.
+# lean_current() gives no commit for it, and no number is a commit read from the history at the head of a branch
+# (the twin of the measured run and the last data commit were, until 2026-12-11; see measured_twin).
 
 
 def _with(name: str, **claims) -> dict:
@@ -2333,14 +2333,15 @@ def _lw_tv_tex(t: dict | None = None) -> str:
     return "\n".join(out) + "\n"
 
 
-# The TWIN of the measured run (numbers.tex: lean.main.twin). Definition: with K the Lean key that the measured run's
-# store records (MAIN_MEASURED_STORE["key"]: the git tree id of every key path, the toolchain, the Mathlib rev), the
-# twin is the commit T on HEAD's first-parent history where K begins: lean_key(T) == K and T's first parent, if it
-# has one, has another key. It is measure_lean.commit_with_key(K, "HEAD"). It is computed, never pinned: the measured
-# run is made on a work branch, and the merge gate rebases the branch, which gives T a new id but keeps its trees, so
-# the twin is found again after the rebase and no file has to be edited for it (until 2026-12-11 the id was pinned
-# here, MAIN_MEASURED_TWIN, and rewritten on every rebase). The measured commit itself (lean.main.measured.commit)
-# stays the run's own commit, off the history once rebased (tests/test_paper_numbers.py, OFF_HISTORY).
+# The TWIN of the measured run. Definition: with K the Lean key that the measured run's store records
+# (MAIN_MEASURED_STORE["key"]: the git tree id of every key path, the toolchain, the Mathlib rev), the twin is the
+# commit T on HEAD's first-parent history where K begins: lean_key(T) == K and T's first parent, if it has one, has
+# another key. It is measure_lean.commit_with_key(K, "HEAD"). The measured run is made on a work branch, and the
+# merge gate rebases the branch, which gives T a new id but keeps its trees. Since 2026-12-11 the paper prints no
+# twin (numbers.tex had it as lean.main.twin, an id that moved with every rebase): lean_current runs this as a
+# check only, with the check the paper states (measured_key_is_heads). The measured commit itself
+# (lean.main.measured.commit) stays the run's own commit, off the history once rebased (tests/test_paper_numbers.py,
+# OFF_HISTORY).
 def measured_twin(ml=None) -> str:
     """The twin (definition above), checked: it exists, is an ancestor of HEAD, has the store's key, and its first
     parent (if any) has another. Raises, naming what is missing, where the history is shallow or absent, or where no
@@ -2366,6 +2367,18 @@ def measured_twin(ml=None) -> str:
             before = None
         assert before != key, f"the key does not begin at {twin[:7]}: its parent {parent[:7]} has it too"
     return twin
+
+
+def measured_key_is_heads(ml=None) -> None:
+    """What Appendix A says of the run of the fourth row of the table of Lean runs: its Lean key (the store of that
+    run, MAIN_MEASURED_STORE) equals the key of the commit being read (HEAD), so its records are carried to this
+    code with no commit named. Raises where they differ (the key paths changed after that run: carry the store and
+    reword the row)."""
+    ml = ml or _measure_lean()
+    key = ml.load_store(MAIN_MEASURED_STORE)["key"]
+    if ml.lean_key("HEAD", tuple(key["trees"])) != key:
+        raise RuntimeError(f"the Lean key of {MAIN_MEASURED_STORE.name} is not HEAD's: the key paths changed since "
+                           "that run, and the paper says the run's key is that of the commit it was built from")
 
 
 def lean_current() -> dict:
@@ -2395,9 +2408,10 @@ def lean_current() -> dict:
         carried = store.get("carried", {})
         out[f"{name}: measured commit"] = carried.get("measured_commit", store["file_commit"])[:7]
         if name == "main":
-            # the commit of main whose key paths have the tree ids the measured run recorded: the run's own commit
-            # was on a work branch and is in no public ref (measured_twin)
-            out["main: twin on main"] = measured_twin(ml)[:7]
+            # the run's own commit was on a work branch and is in no public ref: what the paper says instead is
+            # checked here (its key is HEAD's; a commit of HEAD's history where that key begins exists), no id given
+            measured_key_is_heads(ml)
+            measured_twin(ml)
         # "carried from": the store of that measured run (the paper prints it as the run's file). For a store carried
         # more than once it is the store the chain of carries starts at, not the last link (`carried["from"]`)
         out[f"{name}: carried from"] = (carried["measured_store"][len("lean_measured_"):-len(".json")] if carried
@@ -2830,25 +2844,10 @@ def reading_policy_round2() -> dict:
                 f"{whole[0][1]} of {whole[0][2]}"}
 
 
-# the benchmark records and measured Lean runs the numbers read; Appendix A names the last commit that changed them
-# Of bench v3 only the files the numbers read (items, readings, verdicts, sensitivity rules), not its scorer or the
-# rendered V3_RESULTS.md: a rendering change does not move a number.
-V3_DATA = tuple(f"benchmark/outside_v3/{f}" for f in ("items.jsonl", "readings.json", "readings_a2.json",
-                                                      "verdicts_new.json", "verdicts_old.json",
-                                                      "verdicts_new_rerun.json", "SENSITIVITY.json"))
-DATA = ("benchmark/scheme-claims", "benchmark/outside", "benchmark/outside_v2", *V3_DATA,
-        str(PAPER_STORE.relative_to(ROOT)), str(MAIN_MEASURED_STORE.relative_to(ROOT)))
-
-
-def data_commit() -> dict:
-    """The last commit that changed the data files the numbers read (DATA; git log, nothing is run). Not HEAD,
-    which every commit moves: this one moves only when a benchmark record or a measured run changes. Of the Lean
-    store on main, DATA has the store of the run that was measured (MAIN_MEASURED_STORE), not the carried copy
-    (MAIN_STORE): the copy is written on the branch that changes the code, so its last change would be a commit
-    of that branch, whose id the rebase of the merge gate replaces (see the note at MAIN_STORE)."""
-    git = subprocess.run(["git", "log", "-1", "--format=%H", "--", *DATA], cwd=ROOT, capture_output=True, text=True,
-                         check=True)
-    return {"commit": git.stdout.strip()[:7]}
+# (until 2026-12-11 data_commit() gave numbers.tex the last commit that changed the data files the numbers read,
+# DATA, and Appendix A printed it. A branch that changes those files has that commit rebased away by the merge
+# gate, so the id moved with every such merge; Appendix A now names no data commit and says what is checked:
+# test_numbers_tex_is_what_paper_numbers_gives_now recomputes the numbers from the files at the commit read.)
 
 
 def gate() -> dict:
@@ -4314,7 +4313,6 @@ NUMBERS = {
     "lean.pin.timeout": ("lean_current", "b2cafbe: timeout status"),
     "lean.main.measured.commit": ("lean_current", "main: measured commit"),
     "lean.main.carried.from": ("lean_current", "main: carried from"),
-    "lean.main.twin": ("lean_current", "main: twin on main"),
     "lean.main.machine": ("lean_current", "main: machine", "a {}"),
     "lean.main.specs": ("lean_current", "main: specs"),
     "lean.main.theorems": ("lean_current", "main: theorems"),
@@ -4714,8 +4712,6 @@ NUMBERS = {
     "ssp54.halfulps": ("ssp54_source", "printed: max half-ulps"),
     "ssp54.halfulps.about": ("ssp54_source", "printed: max half-ulps, rounded"),
     "ssp54.shift": ("ssp54_source", "printed: shift, half-widths"),
-    # where they come from
-    "data.commit": ("data_commit", "commit"),
 }
 NUMBERS_TEX = HERE / "numbers.tex"
 
@@ -4821,13 +4817,13 @@ def _numbers_differing(text: str, compute=None) -> tuple[dict, list]:
     return {k: (recorded[k][0], v) for k, v in now.items() if v != recorded[k][0]}, ran
 
 
-# The keys whose printed value is a commit id or date that a rebase can move with no value moving: the twin and
-# data.commit are read from the git history (`_measured_twin`, `data_commit`), so the merge gate's rebase gives
-# them new ids; the measured commit, the store it was carried from and its date come with the Lean store on main
-# and are listed so that one command brings every id line of a landed Lean run up to date.
+# The id lines of a landed Lean run: the measured commit, the store it was carried from and its date come with the
+# Lean store on main, and are listed so that one command brings every id line of a new run up to date. No key
+# printed is read from the git history at the head of a branch any more (until 2026-12-11 lean.main.twin and
+# data.commit were, and the merge gate's rebase gave them new ids; measured_twin is now a check only).
 # `paper_numbers.py --refresh-ids` rewrites only these lines, and the inputs hash of lean_replay if it moved (seconds,
 # or ~2.5 min with lean_replay, not the ~20 min of --write-table); it refuses if a value would change.
-ID_KEYS = ("lean.main.measured.commit", "lean.main.carried.from", "lean.main.twin", "lean.main.date", "data.commit")
+ID_KEYS = ("lean.main.measured.commit", "lean.main.carried.from", "lean.main.date")
 
 
 def _refresh_ids(text: str, compute=None, hash_inputs=None) -> tuple[str, dict]:

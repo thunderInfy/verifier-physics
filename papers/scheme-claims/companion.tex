@@ -109,8 +109,9 @@ checker returns.
 by the checker of current main from the benchmark records and the measured Lean runs (the files under
 \code{benchmark/scheme-claims/}, \code{benchmark/outside/} and \code{benchmark/outside\_v2/}, the items,
 readings, verdict files and sensitivity rules of \code{benchmark/outside\_v3/}, and two Lean stores, the first
-and the fourth row of Table~\ref{tab:leanruns}) as of commit \code{\rn{data.commit}}, the last commit that changed
-them. More files are read and are not in that list: the second and third rows of that table and the last (the
+and the fourth row of Table~\ref{tab:leanruns}) as they are at the commit the PDF was built from; no data commit
+is named: \code{tests/test\_paper\_numbers.py} computes every number again from these files and fails if one
+differs from the printed value (for the Lean replay, if a file it reads no longer has the recorded hash). More files are read and are not in that list: the second and third rows of that table and the last (the
 fourth row's records, carried), the fourth set's pin file \code{benchmark/later\_readings/V4\_PIN.md}, the freeze record of
 \code{benchmark/outside\_v4/}, and for the trust section and the reading policy the records under
 \code{benchmark/mutation/} and \code{benchmark/policy\_dev/} and two test files
@@ -161,7 +162,8 @@ commit & date & what was run & result \\ \midrule
   \rn{lean.v4pin.accepted} of \rn{lean.v4pin.theorems} accepted; \rn{lean.v4pin.registry} meaning theorems
   accepted \\ \addlinespace
 \code{\rn{lean.main.measured.commit}} & \rn{lean.main.date} & measured at this commit, of a work branch, not
-  on main; carried to main at \code{\rn{lean.main.twin}}; theorem texts identical; not re-run. After the row
+  on main; carried to main, not re-run: the build checks that this run's Lean key equals the key of the main
+  commit the PDF was built from, so no carrying commit is named. Theorem texts identical. After the row
   above, the two incremental-form kinds and the all-$n$ layer were added: \rn{lean.main.specs} specs & \rn{lean.main.accepted} of
   \rn{lean.main.theorems} accepted; \rn{lean.main.registry} meaning theorems accepted \\ \addlinespace
 current main (no commit) & not run & carried from the row above
@@ -280,10 +282,10 @@ only.\repro{tests/test_paper_numbers.py::test_lean_measurement_covers_every_mean
 Five are of the kinds added last: the two incremental-form meanings and three of the layer's four names; the
 fourth, \code{ssp\_preserves\_all\_n}, has a gloss and no Lean lemma.
 The run of the fourth row was made at commit \code{\rn{lean.main.measured.commit}}, the commit the row names, the
-head of a work branch that was rebased onto main before its merge, so that commit is not on main. It is carried to
-main at \code{\rn{lean.main.twin}}, the commit where the key the run's store file records begins (the git tree ids
-of the paths the theorem files depend on, the Lean toolchain and the Mathlib revision); theorem texts identical;
-not re-run.\repro{tests/test_paper_numbers.py::test_the_measured_lean_run_has_a_twin_on_main} All five rows are of one machine (\rn{lean.main.machine}). The store for current main is the fifth row. It is
+head of a work branch that was rebased onto main before its merge, so that commit is not on main. It is carried to main, not re-run: the build checks that the key the run's store
+file records (the git tree ids of the paths the theorem files depend on, the Lean toolchain and the Mathlib
+revision) equals the key of the main commit the PDF was built from, so no carrying commit is named; theorem texts
+identical.\repro{tests/test_paper_numbers.py::test_the_measured_lean_run_has_a_twin_on_main} All five rows are of one machine (\rn{lean.main.machine}). The store for current main is the fifth row. It is
 carried to the code at hand and named after no commit: its key is the git tree ids of the paths the theorem files
 depend on, as they are at the commit being
 read.\repro{tests/test_paper_numbers.py::test_the_store_on_main_is_carried_to_the_code_at_hand} Where a later section speaks of ``the run measured on main'', it
