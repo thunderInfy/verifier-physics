@@ -1,0 +1,8 @@
+--- a/src/math.jl
++++ b/src/math.jl
+@@ -7,4 +7,4 @@
+     return (x - y) / log(x / y)
+ end
+ 
+-@muladd @inline avg(x, y) = 0.5 * x + 0.5 * y
++        @inline avg(x, y) = 0.5 * x + 0.5 * y

@@ -10,6 +10,8 @@ reported with what it means. The toys are not changed for this round.
     uv run python benchmark/ec_s4/v4/mutate_prepass.py      # writes out/PREPASS_MUTATION.md and out/prepass_mutation.json
     uv run python benchmark/ec_s4/v4/mutate_prepass.py --round2   # entry 20261211T073233Z: the same mutants on the
         38 toys, plus the toys table (v4 and frozen); writes out/PREPASS_MUTATION_R2.md and out/prepass_mutation_r2.json
+    uv run python benchmark/ec_s4/v4/mutate_prepass.py --round3   # entry 20261211T083105Z: the 27 plus four r3_*
+        mutants on the 53 toys; writes out/PREPASS_MUTATION_R3.md and out/prepass_mutation_r3.json
     uv run python benchmark/ec_s4/v4/mutate_prepass.py --one DIR   (internal: run the toys with DIR/muladd_prepass.py)
 """
 from __future__ import annotations
@@ -92,6 +94,20 @@ MUTANTS = [
      'for j in sorted(inside):', 'for j in range(len(toks)):'),
 ]
 
+# round 3 (entry 20261211T083105Z, 9): the 27 above plus these four
+MUTANTS_R3 = MUTANTS + [
+    ("r3_scope_first_line", "a statement-end scope cut at its first newline",
+     '            e = J.stmt_end(toks, k)\n',
+     '            e = next(j for j in range(k, len(toks)) if toks[j].kind in ("nl", "eof"))\n'),
+    ("r3_scope_first_end", "a statement-end scope cut just past the first `end` keyword",
+     '            e = J.stmt_end(toks, k)\n',
+     '            e = next(j + 1 for j in range(k, len(toks)) if toks[j].kind == "kw" and toks[j].text == "end")\n'),
+    ("r3_continuation_off", "rule (b) removed: a trailing operator does not continue past a blank or comment line",
+     '            e = continued(toks, e)\n', ''),
+    ("r3_guard_off", "rule (a)'s check removed (annotation-prefixed function scope not checked against its `end`)",
+     '    if e < J.match_end(toks, f):', '    if False:'),
+]
+
 
 def one(d: str):
     sys.path.insert(0, str(HERE))
@@ -158,22 +174,33 @@ def toys_table() -> tuple[list, list]:
     return rows, L
 
 
-def main(round2: bool = False) -> int:
+def main(round2: bool = False, round3: bool = False) -> int:
     text = SRC.read_text()
     base = run(mutated(text, "TAG = ", "TAG = "))
-    toy_rows, toy_lines = toys_table() if round2 else ([], [])
+    toy_rows, toy_lines = toys_table() if (round2 or round3) else ([], [])
     rows = []
-    for mid, what, old, new in MUTANTS:
+    for mid, what, old, new in (MUTANTS_R3 if round3 else MUTANTS):
         f = run(mutated(text, old, new))
         rows.append({"id": mid, "breaks": what, "killed": bool(f), "failing_toys": f})
         print(mid, "killed" if f else "SURVIVED", sorted(f)[:8])
-    res = {"baseline_failures": base, "mutants": rows} | ({"toys": toy_rows} if round2 else {})
+    res = {"baseline_failures": base, "mutants": rows} | ({"toys": toy_rows} if (round2 or round3) else {})
     OUT.mkdir(parents=True, exist_ok=True)
-    stem = "prepass_mutation_r2" if round2 else "prepass_mutation"
+    stem = "prepass_mutation_r3" if round3 else "prepass_mutation_r2" if round2 else "prepass_mutation"
     (OUT / f"{stem}.json").write_text(json.dumps(res, indent=1) + "\n")
     n = sum(r["killed"] for r in rows)
     ntoys = len(json.loads((HERE / "toys" / "a1" / "MANIFEST.json").read_text())["toys"])
-    if round2:
+    if round3:
+        L = ["# A1 pre-pass mutation round 3 (entry 20261211T083105Z)", "",
+             "The 27 mutants of rounds 1 and 2 plus four for round 3 (r3_*), on muladd_prepass.py after rules (a) "
+             f"and (b) of the round-3 entry, run on the {ntoys} A1 toys (rounds 1-2's 38 plus T19-T29 and M21-M24, "
+             "written with their expectations in entry 20261211T083105Z before the code change). Killed = some toy "
+             "fails a check of run_toys_v4.checks (verdict, reason code, tags, absent tags, pre-pass state) or the "
+             "run crashes. Rounds 1 and 2 are in PREPASS_MUTATION.md and PREPASS_MUTATION_R2.md. Regenerate: `uv run "
+             "python benchmark/ec_s4/v4/mutate_prepass.py --round3`.", "",
+             f"## The {ntoys} A1 toys, unmutated pre-pass (v4) and frozen reader", "", *toy_lines, "",
+             f"{sum(x['pass'] for x in toy_rows)} / {len(toy_rows)} as expected (the frozen reader's expected "
+             "verdict included).", "", "## Mutants", ""]
+    elif round2:
         L = ["# A1 pre-pass mutation round 2 (entry 20261211T073233Z)", "",
              "The same 27 mutants of muladd_prepass.py as round 1 (out/PREPASS_MUTATION.md: 23 of 27 killed on 31 "
              f"toys), the pre-pass unchanged, now on the {ntoys} A1 toys (round 1's 31 plus T16-T18 and M17-M20, "
@@ -195,7 +222,13 @@ def main(round2: bool = False) -> int:
         by = ", ".join(sorted(r["failing_toys"], key=lambda s: (s[0], int(s[1:]) if s[1:].isdigit() else 0)))
         L.append(f"| {r['id']} | {r['breaks']} | {'yes' if r['killed'] else '**no**'} | {by} |")
     L += ["", f"{n} of {len(rows)} killed."]
-    (OUT / ("PREPASS_MUTATION_R2.md" if round2 else "PREPASS_MUTATION.md")).write_text("\n".join(L) + "\n")
+    if round3:
+        L += ["", "r3_guard_off is predicted to survive (entry 20261211T083105Z, 9): the check it removes fires only "
+              "if the statement-end scope of an annotation-prefixed function stops before the function's matching "
+              "`end`, which the statement-end parse never does (entry, 2). A survivor here means no toy makes "
+              "them disagree, not a wrong scope."]
+    name = "PREPASS_MUTATION_R3.md" if round3 else "PREPASS_MUTATION_R2.md" if round2 else "PREPASS_MUTATION.md"
+    (OUT / name).write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return 0 if not base and all(x["pass"] for x in toy_rows) else 1
 
@@ -204,4 +237,4 @@ if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--one":
         one(sys.argv[2])
     else:
-        sys.exit(main(round2="--round2" in sys.argv[1:]))
+        sys.exit(main(round2="--round2" in sys.argv[1:], round3="--round3" in sys.argv[1:]))

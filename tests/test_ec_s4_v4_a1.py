@@ -68,7 +68,7 @@ def test_toy_tree_is_what_make_toys_a1_writes(tmp_path):
     finally:
         sys.path.remove(str(V4))
         sys.modules.pop("make_toys_a1", None)
-    assert n == 38
+    assert n == 53                     # 38 of rounds 1-2 + 15 of round 3 (tests/test_ec_s4_v4_a1_r3.py)
     have = {str(p.relative_to(V4 / "toys" / "a1")): p.read_bytes() for p in (V4 / "toys" / "a1").rglob("*")
             if p.is_file()}
     want = {str(p.relative_to(tmp_path / "a1")): p.read_bytes() for p in (tmp_path / "a1").rglob("*") if p.is_file()}
@@ -80,7 +80,8 @@ def test_toy_tree_is_what_make_toys_a1_writes(tmp_path):
 def test_a1_toys_match_the_entry(a1):
     manifest = json.loads((V4 / "toys" / "a1" / "MANIFEST.json").read_text())["toys"]
     assert [t["entry"] for t in manifest] == ([f"T{i}" for i in range(1, 16)] + [f"M{i}" for i in range(1, 17)]
-                                              + ["T16", "T17", "T18", "M17", "M18", "M19", "M20"])
+                                              + ["T16", "T17", "T18", "M17", "M18", "M19", "M20"]
+                                              + [f"T{i}" for i in range(19, 30)] + [f"M{i}" for i in range(21, 25)])
     bad = {}
     for t in manifest:
         g = a1.RT.run_one(a1.TW, a1.P, a1.RT.SETS["a1"], t)

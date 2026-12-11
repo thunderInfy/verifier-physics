@@ -1,0 +1,19 @@
+{
+ "state": "refused",
+ "refused": [
+  {
+   "cond": "iii",
+   "where": "src/flux.jl:26",
+   "why": "@fastmath inside a @muladd scope"
+  }
+ ],
+ "scopes": [
+  {
+   "file": "src/flux.jl",
+   "line": 21,
+   "last_line": 27,
+   "form": "function"
+  }
+ ],
+ "calls": []
+}

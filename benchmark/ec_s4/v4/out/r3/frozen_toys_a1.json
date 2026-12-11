@@ -1,0 +1,305 @@
+{
+ "rows": [
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_expr_fastmath",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "tags": [],
+   "a1": "refused",
+   "a1_refused": [
+    "no `using MuladdMacro` or `using|import MuladdMacro: @muladd` in src/",
+    "@fastmath inside a @muladd scope"
+   ]
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_expr_fastmath",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @fastmath (expression level)",
+   "tags": [
+    "macro:muladd"
+   ],
+   "a1": "refused",
+   "a1_refused": [
+    "no `using MuladdMacro` or `using|import MuladdMacro: @muladd` in src/",
+    "@fastmath inside a @muladd scope"
+   ]
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_loop_in_muladd",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "tags": [],
+   "a1": "refused",
+   "a1_refused": [
+    "no `using MuladdMacro` or `using|import MuladdMacro: @muladd` in src/",
+    "@fastmath inside a @muladd scope"
+   ]
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_loop_in_muladd",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "loop: for",
+   "tags": [
+    "macro:muladd"
+   ],
+   "a1": "refused",
+   "a1_refused": [
+    "no `using MuladdMacro` or `using|import MuladdMacro: @muladd` in src/",
+    "@fastmath inside a @muladd scope"
+   ]
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_ranocha",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a1": "refused",
+   "a1_refused": [
+    "no `using MuladdMacro` or `using|import MuladdMacro: @muladd` in src/",
+    "@fastmath inside a @muladd scope"
+   ]
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_ranocha",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a1": "refused",
+   "a1_refused": [
+    "no `using MuladdMacro` or `using|import MuladdMacro: @muladd` in src/",
+    "@fastmath inside a @muladd scope"
+   ]
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_expr_fastmath",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @fastmath (file level)",
+   "tags": [],
+   "a1": "inactive",
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_expr_fastmath",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @fastmath (expression level)",
+   "tags": [
+    "macro:fastmath"
+   ],
+   "a1": "inactive",
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_loop_in_muladd",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @fastmath (file level)",
+   "tags": [],
+   "a1": "inactive",
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_loop_in_muladd",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "loop: for",
+   "tags": [
+    "macro:fastmath"
+   ],
+   "a1": "inactive",
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_ranocha",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @fastmath (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a1": "inactive",
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_ranocha",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "tags": [
+    "helper:math",
+    "macro:fastmath",
+    "overload:package-math"
+   ],
+   "a1": "inactive",
+   "a1_refused": []
+  }
+ ],
+ "frozen": [
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_expr_fastmath",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "tags": [],
+   "a1": null,
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_expr_fastmath",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @fastmath (expression level)",
+   "tags": [
+    "macro:muladd"
+   ],
+   "a1": null,
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_loop_in_muladd",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "tags": [],
+   "a1": null,
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_loop_in_muladd",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "loop: for",
+   "tags": [
+    "macro:muladd"
+   ],
+   "a1": null,
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_ranocha",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a1": null,
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_ranocha",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a1": null,
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_expr_fastmath",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @fastmath (file level)",
+   "tags": [],
+   "a1": null,
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_expr_fastmath",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @fastmath (expression level)",
+   "tags": [
+    "macro:fastmath"
+   ],
+   "a1": null,
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_loop_in_muladd",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @fastmath (file level)",
+   "tags": [],
+   "a1": null,
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_loop_in_muladd",
+   "reading": "S",
+   "verdict": "UNKNOWN",
+   "reason": "loop: for",
+   "tags": [
+    "macro:fastmath"
+   ],
+   "a1": null,
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_ranocha",
+   "reading": "PRIMARY",
+   "verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @fastmath (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a1": null,
+   "a1_refused": []
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_ranocha",
+   "reading": "S",
+   "verdict": "VERIFIED",
+   "reason": null,
+   "tags": [
+    "helper:math",
+    "macro:fastmath",
+    "overload:package-math"
+   ],
+   "a1": null,
+   "a1_refused": []
+  }
+ ],
+ "changed_vs_frozen": []
+}

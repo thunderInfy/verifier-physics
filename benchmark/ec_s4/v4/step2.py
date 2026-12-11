@@ -7,6 +7,7 @@ toy and mutation set the plan lists, and every verdict that differs from the fro
     uv run python benchmark/ec_s4/v4/step2.py r2-compare --work W    # against the A3' rerun (frozen tree), per case
     uv run python benchmark/ec_s4/v4/step2.py frozen-toys            # the frozen reader's own @muladd toy files
     uv run python benchmark/ec_s4/v4/step2.py report                 # out/STEP2.md from the parts above
+    ... --outdir DIR      # any phase: write its record to DIR instead of out/ (A1 round 3 writes out/r3/)
 
 Since A1 (entry 20261211T054301Z), "v4" is the A1 pre-pass (muladd_prepass.py) and then the v4 reader: C3, round 2
 and the frozen toy files are read through muladd_prepass.check_key. The frozen reader's own tests test the reader
@@ -351,7 +352,10 @@ if __name__ == "__main__":
     ap.add_argument("--batch", choices=["A", "B", "C"])
     ap.add_argument("--out")
     ap.add_argument("--work")
+    ap.add_argument("--outdir", help="write the records here instead of out/ (A1 round 3: out/r3)")
     a = ap.parse_args()
+    if a.outdir:
+        OUT = Path(a.outdir)
     if a.phase == "reader-tests":
         sys.exit(reader_tests())
     if a.phase == "c3":

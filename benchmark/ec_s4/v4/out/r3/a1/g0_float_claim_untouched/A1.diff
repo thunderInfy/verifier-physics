@@ -1,0 +1,15 @@
+--- a/src/flux.jl
++++ b/src/flux.jl
+@@ -1,10 +1,10 @@
+-@muladd begin
++             
+ 
+ @inline function unused_flux(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)
+     return SVector(u_ll[1] * u_rr[1], u_ll[2], u_ll[3])
+ end
+ 
+-end # @muladd
++    # @muladd
+ 
+ @inline function flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D)
+     rho_ll, v1_ll, p_ll = cons2prim(u_ll, equations)
