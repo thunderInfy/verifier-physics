@@ -65,12 +65,12 @@ OFF_HISTORY = {
                 "tree 9f06731 ran (the work-branch commit 'EC s4 A3' fix ... five-value shape for the frozen A2 scan'), "
                 "before the branch was rebased onto main"),
     "91f73b8": ("papers/scheme-claims/lean_measured_91f73b8.json file_commit: the Lean run of the orbit check's "
-                "degenerate route, on the work branch; rebased to 576ccf7 on main (paper_numbers.py, OFF_HISTORY "
+                "degenerate route, on the work branch; rebased to 4746c9f on main (paper_numbers.py, OFF_HISTORY "
                 "in tests/test_paper_numbers.py)"),
     "5c1b97e": ("papers/scheme-claims/lean_measured_91f73b8.json commit: the HEAD when that run's specs were "
-                "recorded, on the work branch; rebased to 7c9da1c on main"),
+                "recorded, on the work branch; rebased to 16aa1e8 on main"),
     "b609dd9": ("papers/scheme-claims/paper_numbers.py: where that run's Lean key began on the work branch; rebased "
-                "to a8c095b on main, MAIN_MEASURED_TWIN"),
+                "to 97d3ec6 on main, MAIN_MEASURED_TWIN"),
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a

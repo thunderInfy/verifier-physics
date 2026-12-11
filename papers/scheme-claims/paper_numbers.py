@@ -2339,9 +2339,9 @@ def _lw_tv_tex(t: dict | None = None) -> str:
 # rebases again, set this to commit_with_key's answer then and regenerate numbers.tex. Earlier: 41167ab was its own
 # twin (the run before it, at 991f974, was made on a work branch; its twin is 0830584: docs/lean-certificates.md).
 # 2026-12-10: the run at 91f73b8 (the orbit check's degenerate route) was also made on a work branch, whose key began
-# at b609dd9; the branch was rebased onto main at its merge (91f73b8 -> 576ccf7, b609dd9 -> a8c095b, same key), so
-# the twin is a8c095b
-MAIN_MEASURED_TWIN = "a8c095b3b22bea7936f02016839b2c8b59df76df"
+# at b609dd9; the branch was rebased onto main at its merge (91f73b8 -> 4746c9f, b609dd9 -> 97d3ec6, same key), so
+# the twin is 97d3ec6
+MAIN_MEASURED_TWIN = "97d3ec670c7f275b486a72a9f356cdb8c5b6aa99"
 
 
 def _measured_twin(ml) -> str:
