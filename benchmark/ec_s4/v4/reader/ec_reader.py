@@ -538,6 +538,7 @@ class Scanner:
         self.extra = []
         self.named = set()            # A3'-1: every name a read body calls or mentions
         self.pending_unused = {}      # A3'-1: (name, loc) -> Judgment, module-local R0.8 names not yet named
+        self.deferred = {}            # v4 A5: id(field node) -> the frozen reader's Reason for it (see defer)
 
     def add(self, code, detail, loc, sub=""):
         self.seq += 1
@@ -674,6 +675,9 @@ class Scanner:
         for nd in J.walk_nodes(b):
             if nd.kind in ("assign", "opassign"):
                 lhs = _unparen(nd.args[0] if nd.kind == "assign" else nd.args[1])
+                if lhs.kind == "ntuple":          # v4 A5: `(; a, b) = nt` assigns a and b
+                    assigned.update(n for n, _ in lhs.args[0] if n is not None)
+                    continue
                 for x in (lhs.args[0] if lhs.kind == "tuple" else [lhs]):
                     if x.kind == "id":
                         assigned.add(x.args[0])
@@ -729,6 +733,12 @@ class Scanner:
                 self.add("loop", k, loc)
             elif k in ("assign", "opassign"):
                 lhs = _unparen(nd.args[0] if k == "assign" else nd.args[1])
+                if lhs.kind == "ntuple":
+                    # v4 A5: by-name destructuring; only `(; a, b) = x` (every element a bare name) is read
+                    if k != "assign" or not all(n is not None and v.kind == "id" and v.args[0] == n
+                                                for n, v in lhs.args[0]):
+                        self.add("unparsed", "named tuple destructuring form", loc)
+                    continue
                 for x in (lhs.args[0] if lhs.kind == "tuple" else [lhs]):
                     if x.kind in ("index", "field"):
                         self.add("mutation", "assignment into " + ("an index" if x.kind == "index" else "a field"),
@@ -972,9 +982,18 @@ class Scanner:
                 self.extra += self.scan(ctor, False)     # the constructor's own callees are scanned too
             return
         if obj.kind == "id" and obj.args[0] in ptypes:
-            self.add("external call", f"field {obj.args[0]}.{fname} (argument type {ptypes[obj.args[0]]})", loc)
+            self.defer(nd, "external call", f"field {obj.args[0]}.{fname} (argument type {ptypes[obj.args[0]]})",
+                       loc)
             return
-        self.add("unparsed", f"field access .{fname}", loc)
+        self.defer(nd, "unparsed", f"field access .{fname}", loc)
+
+    def defer(self, nd, code, detail, loc):
+        """v4 A5: a field access the frozen reader refuses here (its object is not a parameter of a struct type) is
+        read if, at every evaluation of the node, the object is a NamedTuple. The frozen reason is kept, with the
+        sequence number it had, and counts (KeyReader.reasons) unless the evaluator cleared the node."""
+        self.seq += 1
+        if id(nd) not in self.deferred:
+            self.deferred[id(nd)] = Reason(rank_of(code), code, detail, loc, self.seq)
 
     def describe_helper(self, name):
         if name in self.st.helpers:
@@ -1108,6 +1127,12 @@ class EqV:
 @dataclass
 class StructV:
     type: str
+    fields: dict
+
+
+@dataclass
+class NTV:
+    """v4 A5: a NamedTuple; `fields` keeps the construction order (Julia iterates the values in that order)."""
     fields: dict
 
 
@@ -1298,6 +1323,9 @@ class Evaluator:
         self.fields_cache = {}
         self.params_read = set()   # parameter atoms the reading took from the equations (W7)
         self.r1_records = 0        # R1 literal records made (a Float32 literal read after one refuses)
+        self.nt_ok = set()         # v4 A5: deferred field nodes read as a NamedTuple field at some evaluation
+        self.nt_bad = set()        # v4 A5: deferred field nodes whose object was not a NamedTuple
+        self.nt_missing = set()    # v4 A5: deferred field nodes naming a field the NamedTuple does not have
 
     # -- R1 (refreeze, ADDENDUM_READER_2.md): literal-only operations that Julia rounds
     def is_lit(self, v):
@@ -1454,6 +1482,24 @@ class Evaluator:
         if lhs.kind == "id":
             env.set(lhs.args[0], v)
             return
+        if lhs.kind == "ntuple":
+            # v4 A5: `(; a, b) = nt` binds a = nt.a, b = nt.b (by name, whatever the construction order)
+            if not isinstance(v, NTV):
+                self.sink("unparsed", "named tuple destructuring of a value that is not a NamedTuple",
+                          self.loc(env, lhs))
+                raise Stop("destructure")
+            missing = [n for n, _ in lhs.args[0] if n not in v.fields]
+            if missing:
+                self.sink("unparsed", f"named tuple has no field {missing[0]}", self.loc(env, lhs))
+                raise Stop("destructure")
+            self.tags.add("parse:namedtuple")
+            for n, _ in lhs.args[0]:
+                env.set(n, v.fields[n])
+            return
+        if lhs.kind == "tuple" and isinstance(v, NTV):
+            # v4 A5: positional destructuring of a NamedTuple iterates its values in construction order
+            self.tags.add("parse:namedtuple")
+            v = Vec(list(v.fields.values()))
         if lhs.kind == "tuple":
             if not isinstance(v, Vec) or len(v.items) < len(lhs.args[0]):
                 self.sink("unparsed", "destructuring of a non-tuple", self.loc(env, lhs))
@@ -1494,6 +1540,13 @@ class Evaluator:
             return self.block(nd, env)
         if k == "tuple" or k == "vect":
             return Vec([self.ev(x, env) for x in a[0]])
+        if k == "ntuple":
+            # v4 A5: the fields in the order written (the parser refused repeated names)
+            if any(n is None for n, _ in a[0]):
+                self.sink("unparsed", "named tuple from a splat", self.loc(env, nd))
+                raise Stop("named tuple splat")
+            self.tags.add("parse:namedtuple")
+            return NTV({n: self.ev(x, env) for n, x in a[0]})
         if k == "macrocall":
             name, args = a
             if name in ANNOT_MACROS and len(args) == 1:
@@ -1704,8 +1757,21 @@ class Evaluator:
 
     def field(self, nd, env):
         obj, fname = nd.args
+        deferred = self.scanner.deferred.get(id(nd))
         o = self.ev(obj, env)
         loc = self.loc(env, nd)
+        if deferred is not None:
+            # v4 A5: read only a NamedTuple's field; anything else keeps the frozen reason (KeyReader.reasons)
+            if not isinstance(o, NTV):
+                self.nt_bad.add(id(nd))
+                raise Stop("field")
+            if fname not in o.fields:
+                self.nt_missing.add(id(nd))      # this reason replaces the frozen one for the node
+                self.sink("unparsed", f"named tuple has no field {fname}", loc)
+                raise Stop("field")
+            self.nt_ok.add(id(nd))
+            self.tags.add("parse:namedtuple")
+            return o.fields[fname]
         if isinstance(o, StructV):
             if fname in o.fields:
                 return o.fields[fname]
@@ -1880,6 +1946,8 @@ class Evaluator:
             return "Int"
         if isinstance(v, Vec):
             return "SVector"
+        if isinstance(v, NTV):
+            return "NamedTuple"
         if isinstance(v, Sc):
             return "Float64"
         return None
@@ -1974,4 +2042,23 @@ class KeyReader:
 
     def reasons(self):
         allr = list(self.static.reasons if self.static else []) + list(self.semantic)
+        allr += self.deferred_reasons()
         return sorted(allr, key=lambda r: (r.rank, r.seq))
+
+    def deferred_reasons(self):
+        """v4 A5: the frozen reasons of deferred field accesses, except a node every evaluation of which read a
+        NamedTuple's field (or whose missing field gave its own reason). A node never evaluated keeps its reason; when
+        the evaluation stopped with a reason of its own, that reason is listed first (a node after the stop was never
+        reached, so its frozen reason says less), else the frozen order (sequence numbers) is kept."""
+        if self.ev is None:
+            return list(self.scanner.deferred.values())
+        ok = self.ev.nt_ok - self.ev.nt_bad
+        seen = self.ev.nt_ok | self.ev.nt_bad | self.ev.nt_missing
+        out = []
+        for k, r in self.scanner.deferred.items():
+            if k in ok or k in self.ev.nt_missing:
+                continue
+            if k not in seen and self.semantic:
+                r = Reason(r.rank, r.code, r.detail, r.loc, r.seq + 2 * 10 ** 6)
+            out.append(r)
+        return out

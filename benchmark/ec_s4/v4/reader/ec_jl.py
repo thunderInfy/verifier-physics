@@ -1500,6 +1500,62 @@ class Parser:
         self.next()
         return args, kws
 
+    # -- v4 A5 [parse:namedtuple]: NamedTuple syntax. Node: N("ntuple", [(name, value), ...]); a splat item is
+    # (None, the splat node), which the reader refuses. Julia's rules: `(a = x, ...)` with a comma is a NamedTuple
+    # and every element must be `name = value`; after `(;` an element may also be a bare name (shorthand for
+    # `name = name`) or a splat; a repeated field name is a syntax error.
+    def try_named_tuple(self, t):
+        """After `(`: a NamedTuple `(a = x, ...)` if the text is `name = value ,`; else None, position unchanged."""
+        p, q = self.peek(), self.peek(1)
+        if not (p.kind == "id" and q.kind == "op" and q.text == "="):
+            return None
+        start = self.i
+        try:
+            self.next()
+            self.next()
+            self.skip_newlines_only()
+            value = self.expr()
+            self.skip_newlines_only()
+        except JuliaParseError:
+            self.i = start
+            return None
+        if not self.at_op(","):
+            self.i = start           # `(a = x)` is an assignment; `(a = b = c)` a chain: read as before
+            return None
+        return self.named_tuple([(p.text, value)], t, shorthand=False)
+
+    def named_tuple(self, items, t, shorthand=True):
+        """The rest of a NamedTuple up to `)`: items read so far, `t` the `(` token."""
+        while True:
+            self.skip_newlines_only()
+            if self.at_op(","):
+                self.next()
+                self.skip_newlines_only()
+            if self.at_op(")"):
+                self.next()
+                break
+            p, q = self.peek(), self.peek(1)
+            if p.kind == "id" and q.kind == "op" and q.text == "=":
+                self.next()
+                self.next()
+                self.skip_newlines_only()
+                items.append((p.text, self.expr()))
+            else:
+                e = self.expr()
+                if e.kind == "splat" and shorthand:
+                    items.append((None, e))
+                elif e.kind == "id" and shorthand:
+                    items.append((e.args[0], e))
+                else:
+                    raise JuliaParseError("named tuple element", e.line)
+            self.skip_newlines_only()
+            if not (self.at_op(",") or self.at_op(")")):
+                raise JuliaParseError(f"named tuple: expected , or ), got {self.peek().text!r}", self.peek().line)
+        names = [n for n, _ in items if n is not None]
+        if len(names) != len(set(names)):
+            raise JuliaParseError("named tuple with a repeated field name", t.line)
+        return N("ntuple", items, line=t.line)
+
     def primary(self):
         t = self.next()
         k = t.kind
@@ -1518,7 +1574,12 @@ class Parser:
                     self.next()
                     return N("tuple", [], line=t.line)
                 if self.at_op(";"):
-                    raise JuliaParseError("named tuple", t.line)
+                    # v4 A5: `(; a, b = x)` (a NamedTuple, or a by-name destructuring target)
+                    self.next()
+                    return self.named_tuple([], t)
+                nt = self.try_named_tuple(t)
+                if nt is not None:
+                    return nt
                 first = self.assignment()
                 self.skip_newlines_only()
                 if self.at_op(","):
