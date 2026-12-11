@@ -1,0 +1,15 @@
+POST HOC (not preregistered): set 4 reading (b) count with both arms typed by the same frozen layer B
+
+inputs: every eval_score.PINS sha256 holds; layer B benchmark/reading_layer_b.py cff9d2fdd5a709d3c2180fa85ee0945f9fdd5ea60c2f2d74f3a2b9359dc6c071; r1's preregistered typed file benchmark/later_readings/layer_b_v4_r1.json 82576290b86ed53d692f9b3b8c3597d646d7650ce4776fcad1551a9829d60e4d
+set 4, exposed excluded: 82 sentences
+
+[r1 typed by layer_b_v4_r1.json (R4a, preregistered)] baseline in full 4, in part 0, none 78 | r1 in full 3, in part 1, none 78
+[r1 typed by the frozen layer B that typed the baseline (post hoc)] baseline in full 4, in part 0, none 78 | r1 in full 6, in part 1, none 75
+
+LINE 1 (preregistered, R4a typing): set 4 reading (b) candidates 2 (chandrashekar_2019_dg_notes:04, tadmor_1983_numerical_viscosity:03)
+LINE 2 (POST HOC, both arms typed by the same frozen layer B): set 4 reading (b) candidates 0
+
+r1 items whose kinds or outcome move under equal typing: 3
+  chandrashekar_2019_dg_notes:04: kinds ['class_kind_missing'] -> ['tvd_incremental_form']; r1 outcome none -> in full; baseline outcome in full; a line-1 candidate
+  tadmor_1983_numerical_viscosity:03: kinds ['class_kind_missing'] -> ['tvd_incremental_form']; r1 outcome none -> in full; baseline outcome in full; a line-1 candidate
+  tadmor_1983_numerical_viscosity:04: kinds ['class_kind_missing'] -> ['max_principle_incremental_form']; r1 outcome none -> in full; baseline outcome none

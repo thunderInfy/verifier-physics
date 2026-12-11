@@ -58,3 +58,25 @@ def test_draft_verdicts_cover_every_candidate_and_are_labelled():
     assert "Drafted by a worker, to be checked by the team, no specialist" in draft
     rows = [ln for ln in draft.splitlines() if ln.startswith("| ") and ":" in ln.split("|")[2]]
     assert sorted(r.split("|")[2].strip() for r in rows) == sorted(cands)
+
+
+POSTHOC = P2 / "eval" / "posthoc_equal_typing.txt"
+POSTHOC_SHA256 = "25cb7912a2124f6f29a2b97e316da954005f3d4b31c4fccd1cabc14018627ba8"
+POSTHOC_SCRIPT_SHA256 = "85c8a52e51c57718faee69a9bb23855e00d621bb956f0349e1b5a0730831ee63"
+
+
+def test_posthoc_equal_typing_output_pinned_and_rebuilds():
+    import hashlib
+    assert hashlib.sha256((P2 / "posthoc_equal_typing.py").read_bytes()).hexdigest() == POSTHOC_SCRIPT_SHA256
+    assert hashlib.sha256(POSTHOC.read_bytes()).hexdigest() == POSTHOC_SHA256
+    ph = _load("p2_posthoc_equal_typing", P2 / "posthoc_equal_typing.py")
+    assert POSTHOC.read_text(encoding="utf-8") == ph.build()
+
+
+def test_posthoc_equal_typing_counts():
+    txt = POSTHOC.read_text(encoding="utf-8")
+    assert ("LINE 1 (preregistered, R4a typing): set 4 reading (b) candidates 2 "
+            "(chandrashekar_2019_dg_notes:04, tadmor_1983_numerical_viscosity:03)") in txt
+    assert "LINE 2 (POST HOC, both arms typed by the same frozen layer B): set 4 reading (b) candidates 0\n" in txt
+    assert ("  tadmor_1983_numerical_viscosity:04: kinds ['class_kind_missing'] -> ['max_principle_incremental_form']; "
+            "r1 outcome none -> in full; baseline outcome none") in txt
