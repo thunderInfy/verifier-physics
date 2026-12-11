@@ -1,0 +1,10 @@
+{
+ "files": [
+  "test_ec_s4_reader.py",
+  "test_ec_s4_reader_adversarial.py",
+  "test_ec_s4_reader_r2.py",
+  "test_ec_s4_reader_refreeze.py"
+ ],
+ "summary": "272 passed in 19.87s",
+ "failed": []
+}
