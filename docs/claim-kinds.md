@@ -86,7 +86,9 @@ reading-policy preregistration (its section 11, follow-up lines); this list says
   also refutes through `HConstant.refutes` (h(r) = r³f(r) the same at every r > 0, disjoint boxes), so the kind had
   two certificates and its registry entry named one. The meaning is now one proposition, `OrbitExcluded e k env a₁ b₁
   a₂ b₂`: every radial trajectory r'' = ℓ²/r³ − f(r) with r > 0, a local minimum of r in [a₁, b₁] and a local maximum
-  in [a₂, b₂] gives False. `OrbitExcluded.meaning` states exactly that (an iff with the unfolded proposition) and names
+  in [a₂, b₂] gives False. In plain words: no motion r(t) > 0, defined for all times t and obeying r'' = ℓ²/r³ − f(r)
+  for some ℓ (f being the force expression with its variable set to r), has a local minimum with value in [a₁, b₁] and
+  a local maximum with value in [a₂, b₂]. `OrbitExcluded.meaning` states exactly that (an iff with the unfolded proposition) and names
   no route. The routes are lemmas into it: `OrbitExcluded.of_eccentric` (an `EccentricExcluded` certificate gives
   `OrbitExcluded`) and `OrbitExcluded.of_hconstant` (`HConstant` and b₁ < a₂ give `OrbitExcluded`); a third route
   would add a lemma and leave the meaning alone. The judge's findings name the route lemma they went through (`via:`).
@@ -101,3 +103,8 @@ reading-policy preregistration (its section 11, follow-up lines); this list says
   'PhysVerify.OrbitExcluded.of_eccentric' depends on axioms: [propext, Classical.choice, Quot.sound]
   'PhysVerify.OrbitExcluded.of_hconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
   ```
+
+  The Lean key moved (the lean/ tree changed), so a real measured Lean run was made: 686 theorems, 686 accepted, 0
+  rejected, 0 error, 0 timeout. Against the run before it: the same 686 theorem files, every theorem's status equal,
+  the same 131 specs with every claim, check and status equal (only the key, dates and wall times differ). No verdict
+  moved.
