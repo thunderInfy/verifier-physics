@@ -1,0 +1,611 @@
+{
+ "toys": [
+  {
+   "id": "k1_narrowed",
+   "rule": "A6 single-method applicability",
+   "entry": "S1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason_contains": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D{Float32})",
+    "tags": [],
+    "tags_absent": [
+     "dispatch:unique",
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "base:evalpoly",
+     "base:sum-static"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a6": "refused"
+   },
+   "main": "VERIFIED",
+   "julia": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "error",
+    "load": "ok"
+   },
+   "why": "K1 again (body correct): the only method is for E1D{Float32}; A6: E1D{Float32} matches only for some type parameters, maybe.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "k1_bounded_float32",
+   "rule": "A6 single-method applicability",
+   "entry": "S2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason_contains": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D{RealT})",
+    "tags": [],
+    "tags_absent": [
+     "dispatch:unique",
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "base:evalpoly",
+     "base:sum-static"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a6": "refused"
+   },
+   "main": "VERIFIED",
+   "julia": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "error",
+    "load": "ok"
+   },
+   "why": "The only method's type parameter bounded by Float32: maybe.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "diagonal_where",
+   "rule": "A6 single-method applicability",
+   "entry": "S3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason_contains": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::AbstractVector{T}, equations::CompressibleEulerEquations1D{T})",
+    "tags": [],
+    "tags_absent": [
+     "dispatch:unique",
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "base:evalpoly",
+     "base:sum-static"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a6": "refused"
+   },
+   "main": "VERIFIED",
+   "julia": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u::AbstractVector{T}, equations::CompressibleEulerEquations1D{T}) where {T}",
+    "load": "ok"
+   },
+   "why": "The only method has a type variable used twice (diagonal): maybe. Julia applies it when the state's and the equation's float types agree; the reading fixes neither (over-refusal by the rule).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "bounded_where_applies",
+   "rule": "A6 single-method applicability",
+   "entry": "S4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason_contains": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "dispatch:unique",
+     "base:evalpoly",
+     "base:sum-static",
+     "macro:muladd",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a6": "inactive"
+   },
+   "main": "VERIFIED",
+   "julia": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::T) where {T <: CompressibleEulerEquations1D}",
+    "load": "ok"
+   },
+   "why": "The only method's equations parameter is a variable bounded by E1D: yes, read as before.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "abstract_param_applies",
+   "rule": "A6 single-method applicability",
+   "entry": "S5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason_contains": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "dispatch:unique",
+     "base:evalpoly",
+     "base:sum-static",
+     "macro:muladd",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a6": "inactive"
+   },
+   "main": "VERIFIED",
+   "julia": {
+    "f": "weight",
+    "types": [
+     "Int",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline weight(k::Integer, equations::CompressibleEulerEquations1D) = 0.5",
+    "load": "ok"
+   },
+   "why": "A single method with an abstract-typed parameter (Integer) called with an integer literal: yes in both phases.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "unknown_argument_single",
+   "rule": "A6 single-method applicability",
+   "entry": "S6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason_contains": "external call: velocity (A6: no applicable method shown: the only method velocity(u::SVector",
+    "tags": [],
+    "tags_absent": [
+     "dispatch:unique",
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "base:evalpoly",
+     "base:sum-static"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a6": "refused"
+   },
+   "main": "VERIFIED",
+   "julia": {
+    "f": "velocity",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline velocity(u::SVector, equations::CompressibleEulerEquations1D) = u[2] / u[1]",
+    "load": "ok"
+   },
+   "why": "One velocity(u::SVector, ...) called with an untyped u: unknown in the scan, maybe.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "state_typed_single",
+   "rule": "A6 single-method applicability",
+   "entry": "S7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason_contains": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::SVector, equations::CompressibleEulerEquations1D)",
+    "tags": [],
+    "tags_absent": [
+     "dispatch:unique",
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "base:evalpoly",
+     "base:sum-static"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a6": "refused"
+   },
+   "main": "VERIFIED",
+   "julia": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u::SVector, equations::CompressibleEulerEquations1D)",
+    "load": "ok"
+   },
+   "why": "The only cons2prim types its state SVector; the flux's u_ll is untyped, unknown in the scan: maybe (over-refusal in the scan phase).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "float64_single",
+   "rule": "A6 single-method applicability",
+   "entry": "S8",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason_contains": "external call: half (A6: no applicable method shown: the only method half(x::Float64)",
+    "tags": [],
+    "tags_absent": [
+     "dispatch:unique",
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "base:evalpoly",
+     "base:sum-static"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a6": "refused"
+   },
+   "main": "VERIFIED",
+   "julia": {
+    "f": "half",
+    "types": [
+     "Float64"
+    ],
+    "pick": "src/equations.jl|@inline half(x::Float64) = 0.5 * x",
+    "load": "ok"
+   },
+   "why": "One half(x::Float64): the key does not fix the float type, maybe.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "no_method_single",
+   "rule": "A6 single-method applicability",
+   "entry": "S9",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason_contains": "external call: cons2prim",
+    "tags": [],
+    "tags_absent": [
+     "dispatch:unique",
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "base:evalpoly",
+     "base:sum-static"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a6": "inactive"
+   },
+   "main": "UNKNOWN",
+   "julia": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "error",
+    "load": "ok"
+   },
+   "why": "Only the 2D method: the frozen resolve finds no method, A6 does not act.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "two_line_declaration_single",
+   "rule": "A6 single-method applicability",
+   "entry": "S10",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason_contains": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "dispatch:unique",
+     "base:evalpoly",
+     "base:sum-static",
+     "macro:muladd",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a6": "inactive"
+   },
+   "main": "UNKNOWN",
+   "julia": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::CompressibleEulerEquations1D)",
+    "load": "ok"
+   },
+   "why": "R1's source: a two-line forward declaration and one method; the parser records the declaration, count 1.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "two_line_declaration_two_methods",
+   "rule": "A6 single-method applicability",
+   "entry": "S11",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason_contains": null,
+    "tags": [
+     "dispatch:unique",
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "macro:muladd",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a6": "picked"
+   },
+   "main": "UNKNOWN",
+   "julia": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::CompressibleEulerEquations1D)",
+    "load": "ok"
+   },
+   "why": "The two-line declaration in front of T1: two methods, A6 picks the E1D one.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "two_line_declaration_qualified",
+   "rule": "A6 single-method applicability",
+   "entry": "S12",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason_contains": "(A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (qualified)",
+    "tags": [],
+    "tags_absent": [
+     "dispatch:unique",
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "base:evalpoly",
+     "base:sum-static"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a6": "refused"
+   },
+   "main": "UNKNOWN",
+   "julia": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::CompressibleEulerEquations1D)",
+    "load": "ok"
+   },
+   "why": "A qualified two-line declaration still fails c2.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  }
+ ]
+}
