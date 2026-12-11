@@ -1,0 +1,2222 @@
+{
+  "policy_sha256": "6af94bdf36be403655a7595e5666270320714cd9b3ad1ed238311dd5b0b7a2c0",
+  "reader": "reader",
+  "items": [
+    {
+      "id": "shu1997_icase_notes:01",
+      "reason": "not-checkable",
+      "note": "N5 drops high order accuracy without an order or another surviving predicate. N4 drops the intended application to piecewise smooth solutions with discontinuities."
+    },
+    {
+      "id": "shu1997_icase_notes:02",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "universal_range",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_bound",
+            "coefficient_condition"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        }
+      ],
+      "note": "The scheme field gives a ‘General m-stage Runge-Kutta method’. The formula for c specifies the bound on TVD."
+    },
+    {
+      "id": "shu1997_icase_notes:03",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "universal_range",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_bound",
+            "coefficient_condition",
+            "other:L is replaced by L~ for negative β_{ik}"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        }
+      ],
+      "note": "The scheme field gives a ‘General m-stage Runge-Kutta method’. The stated conditions are the α signs and the substitution for negative β."
+    },
+    {
+      "id": "shu1997_icase_notes:04",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "linear_multistep",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "universal_range",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_bound",
+            "coefficient_condition"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        }
+      ],
+      "note": "The scheme field gives a ‘General multi-step method’ with free α and β. The formula for c specifies the bound on TVD."
+    },
+    {
+      "id": "shu1997_icase_notes:05",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "linear_multistep",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "universal_range",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_bound",
+            "coefficient_condition",
+            "other:L is replaced by L~ for negative β_k"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        }
+      ],
+      "note": "The scheme field gives a ‘General multi-step method’ with free α and β. The stated conditions are the α signs and the substitution for negative β."
+    },
+    {
+      "id": "gottlieb_shu_1998_tvdrk:01",
+      "reason": "not-checkable",
+      "note": "N2 drops the oscillation result illustrated by numerical examples. N1 drops the claim that TVD Runge-Kutta methods are important for these applications."
+    },
+    {
+      "id": "gottlieb_shu_1998_tvdrk:02",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "universal_range",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_bound",
+            "coefficient_condition"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        }
+      ],
+      "note": "The scheme field gives a ‘General m-stage Runge-Kutta method’. The numbered CFL restriction and coefficient signs are stated."
+    },
+    {
+      "id": "gottlieb_shu_1998_tvdrk:03",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "universal_range",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_bound",
+            "coefficient_condition",
+            "other:L is replaced by L̃ for negative β_ik"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        }
+      ],
+      "note": "The scheme field gives a ‘General m-stage Runge-Kutta method’. The stated conditions are the α signs and the substitution for negative β."
+    },
+    {
+      "id": "gottlieb_shu_1998_tvdrk:04",
+      "claims": [
+        {
+          "scope": "instance",
+          "class_family": "runge_kutta",
+          "instance_name": "unnamed",
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": 2
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "optimal_in_class"
+          },
+          "quantifier": {
+            "scheme": "single",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "coefficient_condition",
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "instance",
+          "class_family": "runge_kutta",
+          "instance_name": "unnamed",
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": 2
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "value"
+          },
+          "quantifier": {
+            "scheme": "single",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "coefficient_condition",
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "c = 1"
+        }
+      ],
+      "note": "The update (3.2) specifies one method. The free coefficients in form (1.8) enter the comparison class for optimality."
+    },
+    {
+      "id": "gottlieb_shu_1998_tvdrk:05",
+      "claims": [
+        {
+          "scope": "instance",
+          "class_family": "runge_kutta",
+          "instance_name": "unnamed",
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": 3
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "optimal_in_class"
+          },
+          "quantifier": {
+            "scheme": "single",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "coefficient_condition",
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "instance",
+          "class_family": "runge_kutta",
+          "instance_name": "unnamed",
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": 3
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "value"
+          },
+          "quantifier": {
+            "scheme": "single",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "coefficient_condition",
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "c = 1"
+        }
+      ],
+      "note": "The update (3.3) specifies one method. The coefficient restrictions apply to both claims."
+    },
+    {
+      "id": "gottlieb_shu_1998_tvdrk:06",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "stages": 4,
+            "order": 4
+          },
+          "property": "coefficient_condition",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "coefficient_condition"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "must have at least one negative β_ik"
+        }
+      ],
+      "note": "The scheme field gives ‘Ralston's families’. A nonzero c restricts the coefficients of the method. The predicate requires at least one negative β."
+    },
+    {
+      "id": "gottlieb_shu_1998_tvdrk:07",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "optimal_in_class"
+          },
+          "quantifier": {
+            "scheme": "existential",
+            "cfl": "not_applicable",
+            "params": "listed",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "parameter_range"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "value"
+          },
+          "quantifier": {
+            "scheme": "existential",
+            "cfl": "not_applicable",
+            "params": "listed",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "parameter_range"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "a CFL coefficient equal to one"
+        }
+      ],
+      "note": "‘Optimal methods are found’ asserts existence over the two listed orders. N1 and N4 drop ‘we simply give the best method we can find’ for fourth order."
+    },
+    {
+      "id": "gottlieb_shu_1998_tvdrk:08",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": 3
+          },
+          "property": "other:uses only two storage units per equation",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "existential",
+            "cfl": "unstated",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "premise:ssp",
+            "unstated:cfl"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": 3
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "value"
+          },
+          "quantifier": {
+            "scheme": "existential",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "a CFL coefficient equal to 0.32"
+        }
+      ],
+      "note": "‘A TVD third order low storage Runge-Kutta method is found’ makes the subject existential. Two storage units per equation gives a stated measure."
+    },
+    {
+      "id": "gottlieb_shu_1998_tvdrk:09",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "stages": 4,
+            "order": 4
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "unstated",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "necessary",
+          "hypotheses": [
+            "other:introducing an adjoint operator L̃",
+            "unstated:cfl"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        }
+      ],
+      "note": "‘General four stage fourth order Runge-Kutta methods’ names the class. The adjoint operator is a necessary condition for SSP."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:01",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "time_integrator",
+          "instance_name": null,
+          "class_params": {
+            "time": "explicit",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": "high"
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "unstated",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "premise:ssp",
+            "unstated:cfl"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        }
+      ],
+      "note": "‘These high-order time discretization methods’ refers collectively to time integrators. N1 drops ‘have proved very useful’, including the application to hyperbolic PDEs."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:02",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "universal_range",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_bound",
+            "coefficient_condition",
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        }
+      ],
+      "note": "The scheme field gives a ‘General m-stage Runge–Kutta method’. The forward Euler restriction stays within its premise. The bound on the Runge–Kutta step is stated separately."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:03",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "universal_range",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_bound",
+            "other:β_{i,k}L is replaced by β_{i,k}L̃ whenever β_{i,k} is negative",
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        }
+      ],
+      "note": "The form is open apart from conditions such as ‘α_{i,k} ≥ 0, Σ_k α_{i,k} = 1’. Both Euler clauses state strong stability of component methods. The Runge–Kutta restriction is separate."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:04",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "linear_multistep",
+          "instance_name": null,
+          "class_params": {
+            "time": "explicit",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "universal_range",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_bound",
+            "other:β_iL(·) is replaced by β_iL̃(·) whenever β_i is negative",
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        }
+      ],
+      "note": "The multistep form is open apart from conditions such as ‘α_i ≥ 0, Σ α_i = 1’. Both Euler clauses state strong stability of component methods. The multistep restriction is separate."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:05",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "optimal_in_class"
+          },
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "none",
+          "hypotheses": [],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "maximal CFL coefficient c = 1"
+        }
+      ],
+      "note": "‘The family of m-stage, mth-order SSP Runge–Kutta methods’ resolves ‘such methods’. The maximum coefficient is the sole property asserted."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:06",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "stages": "m"
+          },
+          "property": "order_of_accuracy",
+          "property_params": {
+            "order": "m",
+            "bound": "at_least",
+            "in": "unspecified",
+            "norm": "unspecified",
+            "region": "unspecified"
+          },
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "universal",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "none",
+          "hypotheses": [
+            "unstated:smoothness"
+          ],
+          "alternative": [
+            {
+              "tie": "T1"
+            }
+          ],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "stages": "m"
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "universal_range",
+            "params": "universal",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_bound"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "stages": "m"
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "value"
+          },
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "universal",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "none",
+          "hypotheses": [],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "c = 1"
+        }
+      ],
+      "note": "‘The class of m-stage schemes’ leaves m free. The order, SSP and numerical coefficient value are predicated of this class."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:07",
+      "claims": [
+        {
+          "scope": "instance",
+          "class_family": "runge_kutta",
+          "instance_name": "rk4",
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": 4
+          },
+          "property": "stability",
+          "property_params": {
+            "sense": "unspecified"
+          },
+          "quantifier": {
+            "scheme": "single",
+            "cfl": "universal_range",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_bound",
+            "context_hypotheses"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "instance",
+          "class_family": "runge_kutta",
+          "instance_name": "rk4",
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": 4
+          },
+          "property": "stated_formula",
+          "property_params": {
+            "relation": "inequality"
+          },
+          "quantifier": {
+            "scheme": "single",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "context_hypotheses"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "|u^n| ≤ e^{3Kt_n}|u^0|"
+        }
+      ],
+      "note": "Classical fourth-order Runge–Kutta identifies the fixed method. The bound follows the stability predicate before the separate estimate."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:08",
+      "claims": [
+        {
+          "scope": "instance",
+          "class_family": "runge_kutta",
+          "instance_name": "unnamed",
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": 2
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "optimal_in_class"
+          },
+          "quantifier": {
+            "scheme": "single",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "coefficient_condition",
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "instance",
+          "class_family": "runge_kutta",
+          "instance_name": "unnamed",
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": 2
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "value"
+          },
+          "quantifier": {
+            "scheme": "single",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "coefficient_condition",
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "c = 1"
+        }
+      ],
+      "note": "The printed update (4.1) fixes the method. The opening coefficient condition applies to both optimality and the value."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:09",
+      "claims": [
+        {
+          "scope": "instance",
+          "class_family": "runge_kutta",
+          "instance_name": "unnamed",
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": 3
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "optimal_in_class"
+          },
+          "quantifier": {
+            "scheme": "single",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "instance",
+          "class_family": "runge_kutta",
+          "instance_name": "unnamed",
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": 3
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "value"
+          },
+          "quantifier": {
+            "scheme": "single",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "c = 1"
+        }
+      ],
+      "note": "The printed update (4.2) fixes the method. SSP is a subject attribute. The opening condition from the preceding item is outside this sentence."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:10",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "stages": 4,
+            "order": 4
+          },
+          "property": "coefficient_condition",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "coefficient_condition",
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "must have at least one negative β_{i,k}"
+        }
+      ],
+      "note": "The α and β in the ‘Four-stage form of (2.9)’ are free apart from the stated restrictions. The proposition requires a negative β under the nonzero coefficient condition."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:11",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "time_integrator",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": 4
+          },
+          "property": "coefficient_condition",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "negative",
+          "direction": "none",
+          "hypotheses": [],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "with all nonnegative α_{i,k}"
+        }
+      ],
+      "note": "‘There are no fourth-order schemes’ quantifies over the hybrid schemes. The denied predicate is that all α are nonnegative."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:12",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "linear_multistep",
+          "instance_name": null,
+          "class_params": {
+            "time": "explicit",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "steps": "m",
+            "order": "m"
+          },
+          "property": "coefficient_condition",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "universal",
+            "data": "not_applicable"
+          },
+          "polarity": "negative",
+          "direction": "sufficient",
+          "hypotheses": [
+            "parameter_range",
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "linear_multistep",
+          "instance_name": null,
+          "class_params": {
+            "time": "explicit",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "steps": "m"
+          },
+          "property": "order_of_accuracy",
+          "property_params": {
+            "order": "m+1",
+            "bound": "at_least",
+            "in": "unspecified",
+            "norm": "unspecified",
+            "region": "unspecified"
+          },
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "universal",
+            "data": "universal"
+          },
+          "polarity": "negative",
+          "direction": "sufficient",
+          "hypotheses": [
+            "parameter_range",
+            "premise:ssp",
+            "unstated:smoothness"
+          ],
+          "alternative": [
+            {
+              "tie": "T1"
+            }
+          ],
+          "sub_checks": []
+        }
+      ],
+      "note": "Both ‘there is no’ clauses are universal denials. ‘For m ≥ 2’ applies to both."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:13",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "linear_multistep",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "steps": 2,
+            "order": 2
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "optimal_in_class"
+          },
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "premise:ssp"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "the optimal CFL coefficient c in (2.15) is 1/2"
+        }
+      ],
+      "note": "‘For two-step, second-order SSP methods’ names the class. The sentence gives the class optimum without identifying a method as optimal."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:14",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "linear_multistep",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "steps": 3,
+            "order": 2
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "optimal_in_class"
+          },
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "coefficient_condition"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "linear_multistep",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "steps": 3,
+            "order": 2
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "value"
+          },
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "coefficient_condition"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "c = 1/2"
+        }
+      ],
+      "note": "‘If we require β_i ≥ 0’ restricts the otherwise free coefficients of the three-step case. The optimum is stated without a fixed method in the sentence."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:15",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "linear_multistep",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "steps": 4,
+            "order": 3
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "optimal_in_class"
+          },
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "coefficient_condition"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "linear_multistep",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "steps": 4,
+            "order": 3
+          },
+          "property": "ssp_coefficient",
+          "property_params": {
+            "claim": "value"
+          },
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "coefficient_condition"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "c = 1/3"
+        }
+      ],
+      "note": "‘If we require β_i ≥ 0’ restricts the otherwise free coefficients of the four-step case. The optimum is stated without a fixed method in the sentence."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:16",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "time_integrator",
+          "instance_name": null,
+          "class_params": {
+            "time": "implicit",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "unconditional",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "coefficient_condition"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        }
+      ],
+      "note": "C and D ‘are functions’ with stated sign restrictions. The subject is introduced as an implicit backward Euler method, with arbitrary step size."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:17",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "runge_kutta",
+          "instance_name": null,
+          "class_params": {
+            "time": "implicit",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "coefficient_condition",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "negative",
+          "direction": "sufficient",
+          "hypotheses": [
+            "premise:order_of_accuracy"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "If (6.7) is at least second-order accurate, then α_{i,k} cannot be all nonnegative."
+        }
+      ],
+      "note": "The scheme field gives ‘i = 1, ..., m’ in the implicit Runge–Kutta form. The order premise precedes the denied coefficient condition."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:18",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "linear_multistep",
+          "instance_name": null,
+          "class_params": {
+            "time": "implicit",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "coefficient_condition",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "not_applicable"
+          },
+          "polarity": "negative",
+          "direction": "sufficient",
+          "hypotheses": [
+            "premise:order_of_accuracy"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "If (6.16) is at least second-order accurate, then α_i cannot be all nonnegative."
+        }
+      ],
+      "note": "The scheme field gives the implicit multistep form with unspecified m and ‘α_i ≥ 0’. The order premise precedes the denied coefficient condition."
+    },
+    {
+      "id": "gottlieb_shu_tadmor_2001_ssp:19",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "time_integrator",
+          "instance_name": null,
+          "class_params": {
+            "time": "explicit",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "ssp",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "unstated",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "premise:ssp",
+            "unstated:cfl"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "time_integrator",
+          "instance_name": null,
+          "class_params": {
+            "time": "implicit",
+            "problem": "ode",
+            "dimension": "not_applicable"
+          },
+          "property": "stability",
+          "property_params": {
+            "sense": "any_norm"
+          },
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "unstated",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "premise:ssp",
+            "unstated:cfl"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "preserve stability, in any norm, of the forward Euler (for explicit methods) or the backward Euler (for implicit methods) first-order time discretizations"
+        }
+      ],
+      "note": "The subject is ‘SSP time discretization methods’. The parentheticals distinguish the explicit methods preserving forward Euler stability and the implicit methods preserving backward Euler stability."
+    },
+    {
+      "id": "zhang_shu_2010_euler_positivity:01",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "dg",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "euler",
+            "dimension": "unspecified"
+          },
+          "property": "order_of_accuracy",
+          "property_params": {
+            "order": "high",
+            "bound": "at_least",
+            "in": "unspecified",
+            "norm": "unspecified",
+            "region": "everywhere"
+          },
+          "quantifier": {
+            "scheme": "existential",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "none",
+          "hypotheses": [
+            "unstated:smoothness"
+          ],
+          "alternative": [
+            {
+              "tie": "T5"
+            }
+          ],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "dg",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "euler",
+            "dimension": "unspecified"
+          },
+          "property": "positivity",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "existential",
+            "cfl": "unstated",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "none",
+          "hypotheses": [
+            "unstated:cfl"
+          ],
+          "alternative": [
+            {
+              "tie": "T5"
+            }
+          ],
+          "sub_checks": [],
+          "quote": "preserve positivity of density and pressure"
+        }
+      ],
+      "note": "‘We construct’ asserts the existence of DG schemes. Uniformly high-order accuracy and preservation of positivity are the two predicates."
+    },
+    {
+      "id": "zhang_shu_2010_euler_positivity:02",
+      "reason": "not-checkable",
+      "note": "N5 drops ‘maintain high order accuracy’ as the only remaining content after N1 drops ‘easy to implement’."
+    },
+    {
+      "id": "zhang_shu_2010_euler_positivity:03",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "time_integrator",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "ode",
+            "dimension": "not_applicable",
+            "order": "high"
+          },
+          "property": "positivity",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "unstated",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "premise:ssp",
+            "unstated:cfl"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        }
+      ],
+      "note": "‘Strong stability preserving (SSP) high order time discretizations’ names the class and states its SSP premise. Keeping positivity is the predicate."
+    },
+    {
+      "id": "zhang_shu_2010_euler_positivity:04",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "cell_average_scheme",
+          "instance_name": null,
+          "class_params": {
+            "time": "explicit",
+            "problem": "unspecified",
+            "dimension": "unspecified"
+          },
+          "property": "invariant_domain",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "universal_range",
+            "params": "none",
+            "data": "restricted"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_bound",
+            "data_condition"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "then w^{n+1}_j ∈ G"
+        }
+      ],
+      "note": "‘A finite volume scheme’ and ‘the scheme satisfied by the cell averages of a DG method’ both refer to updates of cell averages with open cell polynomials and flux. The predicate is membership in G."
+    },
+    {
+      "id": "zhang_shu_2010_euler_positivity:05",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "polynomial_limiter",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "unspecified",
+            "dimension": "unspecified"
+          },
+          "property": "invariant_domain",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "universal",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "none",
+          "hypotheses": [],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "q̃_j(x̂^α_j) ∈ G^ε ⊂ G for all α"
+        }
+      ],
+      "note": "The limiter has a free threshold ε in ‘G^ε = {ρ ≥ ε, p ≥ ε}’. The claim applies at the printed nodes and is membership in the admissible set."
+    },
+    {
+      "id": "zhang_shu_2010_euler_positivity:06",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "cell_average_scheme",
+          "instance_name": null,
+          "class_params": {
+            "time": "explicit",
+            "problem": "unspecified",
+            "dimension": 2
+          },
+          "property": "invariant_domain",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "universal_range",
+            "params": "none",
+            "data": "restricted"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_bound",
+            "data_condition"
+          ],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "then w^{n+1}_j ∈ G"
+        }
+      ],
+      "note": "The scheme field gives a ‘2D cell-average scheme’ with quadrature ‘exact for degree 2k + 1’. The data membership condition and step bound are stated in the sentence."
+    },
+    {
+      "id": "zhang_shu_2010_euler_positivity:07",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "cell_average_scheme",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "euler",
+            "dimension": 1
+          },
+          "property": "order_of_accuracy",
+          "property_params": {
+            "order": "arbitrary",
+            "bound": "at_least",
+            "in": "unspecified",
+            "norm": "unspecified",
+            "region": "unspecified"
+          },
+          "quantifier": {
+            "scheme": "existential",
+            "cfl": "not_applicable",
+            "params": "universal",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "none",
+          "hypotheses": [
+            "unstated:smoothness"
+          ],
+          "alternative": [
+            {
+              "tie": "T5"
+            }
+          ],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "dg",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "euler",
+            "dimension": 1
+          },
+          "property": "order_of_accuracy",
+          "property_params": {
+            "order": "arbitrary",
+            "bound": "at_least",
+            "in": "unspecified",
+            "norm": "unspecified",
+            "region": "unspecified"
+          },
+          "quantifier": {
+            "scheme": "existential",
+            "cfl": "not_applicable",
+            "params": "universal",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "none",
+          "hypotheses": [
+            "unstated:smoothness"
+          ],
+          "alternative": [
+            {
+              "tie": "T5"
+            }
+          ],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "cell_average_scheme",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "euler",
+            "dimension": 1
+          },
+          "property": "positivity",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "existential",
+            "cfl": "unstated",
+            "params": "universal",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "none",
+          "hypotheses": [
+            "unstated:cfl"
+          ],
+          "alternative": [
+            {
+              "tie": "T5"
+            }
+          ],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "dg",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "euler",
+            "dimension": 1
+          },
+          "property": "positivity",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "existential",
+            "cfl": "unstated",
+            "params": "universal",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "none",
+          "hypotheses": [
+            "unstated:cfl"
+          ],
+          "alternative": [
+            {
+              "tie": "T5"
+            }
+          ],
+          "sub_checks": []
+        }
+      ],
+      "note": "‘To construct arbitrarily high order accurate finite volume and discontinuous Galerkin positivity preserving schemes’ names both classes. N1 drops the improvement of the prior framework."
+    },
+    {
+      "id": "zhang_shu_2010_euler_positivity:08",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "polynomial_limiter",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "unspecified",
+            "dimension": "unspecified"
+          },
+          "property": "order_of_accuracy",
+          "property_params": {
+            "order": "high",
+            "bound": "at_least",
+            "in": "unspecified",
+            "norm": "unspecified",
+            "region": "unspecified"
+          },
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "none",
+          "hypotheses": [
+            "unstated:smoothness"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "polynomial_limiter",
+          "instance_name": null,
+          "class_params": {
+            "time": "unspecified",
+            "problem": "unspecified",
+            "dimension": "unspecified"
+          },
+          "property": "positivity",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "not_applicable",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "none",
+          "hypotheses": [],
+          "alternative": [],
+          "sub_checks": [],
+          "quote": "maintain high order accuracy and positivity of density and pressure"
+        }
+      ],
+      "note": "‘A simple linear scaling limiter’ supplies the generic subject. N1 drops the descriptions of simplicity, efficiency and ease of implementation. The accuracy and positivity predicates survive."
+    },
+    {
+      "id": "zhang_shu_2010_euler_positivity:09",
+      "claims": [
+        {
+          "scope": "class",
+          "class_family": "limiter_modified_scheme",
+          "instance_name": null,
+          "class_params": {
+            "time": "explicit",
+            "problem": "unspecified",
+            "dimension": "unspecified",
+            "base": "dg"
+          },
+          "property": "positivity",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "existential_bound",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_some",
+            "premise:positivity"
+          ],
+          "alternative": [],
+          "sub_checks": []
+        },
+        {
+          "scope": "class",
+          "class_family": "limiter_modified_scheme",
+          "instance_name": null,
+          "class_params": {
+            "time": "explicit",
+            "problem": "unspecified",
+            "dimension": "unspecified",
+            "base": "cell_average_scheme"
+          },
+          "property": "positivity",
+          "property_params": {},
+          "quantifier": {
+            "scheme": "universal",
+            "cfl": "existential_bound",
+            "params": "none",
+            "data": "universal"
+          },
+          "polarity": "positive",
+          "direction": "sufficient",
+          "hypotheses": [
+            "cfl_some",
+            "premise:positivity"
+          ],
+          "alternative": [],
+          "sub_checks": [
+            {
+              "param": "other:reconstruction",
+              "bears": "necessary",
+              "quote": "e.g. ENO and WENO"
+            }
+          ]
+        }
+      ],
+      "note": "‘The DG scheme or the finite volume scheme’ supplies two limiter-modified classes. ENO and WENO are examples for the finite volume base. N1 drops the small additional computational cost."
+    }
+  ],
+  "about": {
+    "lengths": {
+      "shu1997_icase_notes:01": {
+        "id": 22,
+        "sentence": 152,
+        "scheme": 881,
+        "hypotheses": 416,
+        "location": 37
+      },
+      "shu1997_icase_notes:02": {
+        "id": 22,
+        "sentence": 141,
+        "scheme": 363,
+        "hypotheses": 562,
+        "location": 41
+      },
+      "shu1997_icase_notes:03": {
+        "id": 22,
+        "sentence": 177,
+        "scheme": 338,
+        "hypotheses": 970,
+        "location": 41
+      },
+      "shu1997_icase_notes:04": {
+        "id": 22,
+        "sentence": 126,
+        "scheme": 255,
+        "hypotheses": 456,
+        "location": 41
+      },
+      "shu1997_icase_notes:05": {
+        "id": 22,
+        "sentence": 161,
+        "scheme": 273,
+        "hypotheses": 764,
+        "location": 41
+      },
+      "gottlieb_shu_1998_tvdrk:01": {
+        "id": 26,
+        "sentence": 281,
+        "scheme": 686,
+        "hypotheses": 225,
+        "location": 15
+      },
+      "gottlieb_shu_1998_tvdrk:02": {
+        "id": 26,
+        "sentence": 133,
+        "scheme": 512,
+        "hypotheses": 268,
+        "location": 16
+      },
+      "gottlieb_shu_1998_tvdrk:03": {
+        "id": 26,
+        "sentence": 169,
+        "scheme": 469,
+        "hypotheses": 351,
+        "location": 16
+      },
+      "gottlieb_shu_1998_tvdrk:04": {
+        "id": 26,
+        "sentence": 227,
+        "scheme": 338,
+        "hypotheses": 388,
+        "location": 22
+      },
+      "gottlieb_shu_1998_tvdrk:05": {
+        "id": 26,
+        "sentence": 275,
+        "scheme": 240,
+        "hypotheses": 313,
+        "location": 22
+      },
+      "gottlieb_shu_1998_tvdrk:06": {
+        "id": 26,
+        "sentence": 134,
+        "scheme": 325,
+        "hypotheses": 221,
+        "location": 22
+      },
+      "gottlieb_shu_1998_tvdrk:07": {
+        "id": 26,
+        "sentence": 156,
+        "scheme": 264,
+        "hypotheses": 198,
+        "location": 35
+      },
+      "gottlieb_shu_1998_tvdrk:08": {
+        "id": 26,
+        "sentence": 146,
+        "scheme": 363,
+        "hypotheses": 253,
+        "location": 35
+      },
+      "gottlieb_shu_1998_tvdrk:09": {
+        "id": 26,
+        "sentence": 132,
+        "scheme": 243,
+        "hypotheses": 280,
+        "location": 35
+      },
+      "gottlieb_shu_tadmor_2001_ssp:01": {
+        "id": 31,
+        "sentence": 288,
+        "scheme": 622,
+        "hypotheses": 411,
+        "location": 15
+      },
+      "gottlieb_shu_tadmor_2001_ssp:02": {
+        "id": 31,
+        "sentence": 299,
+        "scheme": 246,
+        "hypotheses": 328,
+        "location": 16
+      },
+      "gottlieb_shu_tadmor_2001_ssp:03": {
+        "id": 31,
+        "sentence": 567,
+        "scheme": 409,
+        "hypotheses": 225,
+        "location": 16
+      },
+      "gottlieb_shu_tadmor_2001_ssp:04": {
+        "id": 31,
+        "sentence": 548,
+        "scheme": 208,
+        "hypotheses": 220,
+        "location": 16
+      },
+      "gottlieb_shu_tadmor_2001_ssp:05": {
+        "id": 31,
+        "sentence": 170,
+        "scheme": 258,
+        "hypotheses": 272,
+        "location": 22
+      },
+      "gottlieb_shu_tadmor_2001_ssp:06": {
+        "id": 31,
+        "sentence": 396,
+        "scheme": 184,
+        "hypotheses": 148,
+        "location": 22
+      },
+      "gottlieb_shu_tadmor_2001_ssp:07": {
+        "id": 31,
+        "sentence": 171,
+        "scheme": 358,
+        "hypotheses": 403,
+        "location": 22
+      },
+      "gottlieb_shu_tadmor_2001_ssp:08": {
+        "id": 31,
+        "sentence": 217,
+        "scheme": 163,
+        "hypotheses": 292,
+        "location": 40
+      },
+      "gottlieb_shu_tadmor_2001_ssp:09": {
+        "id": 31,
+        "sentence": 233,
+        "scheme": 116,
+        "hypotheses": 221,
+        "location": 41
+      },
+      "gottlieb_shu_tadmor_2001_ssp:10": {
+        "id": 31,
+        "sentence": 141,
+        "scheme": 205,
+        "hypotheses": 107,
+        "location": 23
+      },
+      "gottlieb_shu_tadmor_2001_ssp:11": {
+        "id": 31,
+        "sentence": 69,
+        "scheme": 359,
+        "hypotheses": 155,
+        "location": 23
+      },
+      "gottlieb_shu_tadmor_2001_ssp:12": {
+        "id": 31,
+        "sentence": 129,
+        "scheme": 294,
+        "hypotheses": 121,
+        "location": 23
+      },
+      "gottlieb_shu_tadmor_2001_ssp:13": {
+        "id": 31,
+        "sentence": 87,
+        "scheme": 337,
+        "hypotheses": 129,
+        "location": 23
+      },
+      "gottlieb_shu_tadmor_2001_ssp:14": {
+        "id": 31,
+        "sentence": 102,
+        "scheme": 309,
+        "hypotheses": 107,
+        "location": 23
+      },
+      "gottlieb_shu_tadmor_2001_ssp:15": {
+        "id": 31,
+        "sentence": 100,
+        "scheme": 400,
+        "hypotheses": 107,
+        "location": 23
+      },
+      "gottlieb_shu_tadmor_2001_ssp:16": {
+        "id": 31,
+        "sentence": 356,
+        "scheme": 243,
+        "hypotheses": 315,
+        "location": 26
+      },
+      "gottlieb_shu_tadmor_2001_ssp:17": {
+        "id": 31,
+        "sentence": 83,
+        "scheme": 281,
+        "hypotheses": 114,
+        "location": 23
+      },
+      "gottlieb_shu_tadmor_2001_ssp:18": {
+        "id": 31,
+        "sentence": 80,
+        "scheme": 161,
+        "hypotheses": 98,
+        "location": 23
+      },
+      "gottlieb_shu_tadmor_2001_ssp:19": {
+        "id": 31,
+        "sentence": 225,
+        "scheme": 238,
+        "hypotheses": 353,
+        "location": 36
+      },
+      "zhang_shu_2010_euler_positivity:01": {
+        "id": 34,
+        "sentence": 178,
+        "scheme": 943,
+        "hypotheses": 506,
+        "location": 26
+      },
+      "zhang_shu_2010_euler_positivity:02": {
+        "id": 34,
+        "sentence": 83,
+        "scheme": 264,
+        "hypotheses": 196,
+        "location": 26
+      },
+      "zhang_shu_2010_euler_positivity:03": {
+        "id": 34,
+        "sentence": 100,
+        "scheme": 230,
+        "hypotheses": 274,
+        "location": 26
+      },
+      "zhang_shu_2010_euler_positivity:04": {
+        "id": 34,
+        "sentence": 202,
+        "scheme": 446,
+        "hypotheses": 217,
+        "location": 28
+      },
+      "zhang_shu_2010_euler_positivity:05": {
+        "id": 34,
+        "sentence": 84,
+        "scheme": 379,
+        "hypotheses": 79,
+        "location": 27
+      },
+      "zhang_shu_2010_euler_positivity:06": {
+        "id": 34,
+        "sentence": 225,
+        "scheme": 504,
+        "hypotheses": 160,
+        "location": 29
+      },
+      "zhang_shu_2010_euler_positivity:07": {
+        "id": 34,
+        "sentence": 239,
+        "scheme": 218,
+        "hypotheses": 148,
+        "location": 45
+      },
+      "zhang_shu_2010_euler_positivity:08": {
+        "id": 34,
+        "sentence": 176,
+        "scheme": 142,
+        "hypotheses": 269,
+        "location": 45
+      },
+      "zhang_shu_2010_euler_positivity:09": {
+        "id": 34,
+        "sentence": 343,
+        "scheme": 321,
+        "hypotheses": 213,
+        "location": 45
+      }
+    },
+    "gaps": [
+      "gottlieb_shu_1998_tvdrk:03 — Sections 4.2 and 2.11 overlap when the scheme field prints a PDE only to explain an auxiliary operator. I used the ODE problem of the time integrator.",
+      "gottlieb_shu_1998_tvdrk:08 — Step 4 N4 does not say explicitly how to treat a storage count phrased as what a scheme uses. I kept the measured storage requirement as a property.",
+      "gottlieb_shu_tadmor_2001_ssp:01 — Rules 2.9 and 2.10 do not say whether to split this collective reference when the scheme field gives multiple integrator families and mentions implicit versions. I kept the collective subject and used the field's explicit description.",
+      "gottlieb_shu_tadmor_2001_ssp:03 — Sections 4.2 and 2.11 overlap when the scheme field prints a PDE only to explain an auxiliary operator. I used the ODE problem of the time integrator.",
+      "gottlieb_shu_tadmor_2001_ssp:05 — Rules 1.3 and 1.10 do not explicitly distinguish a printed bound asserted as the optimum from a bound restricting the claim. I treated Δt ≤ Δt_FE as part of the optimum being asserted.",
+      "gottlieb_shu_tadmor_2001_ssp:06 — Rule 1.9 does not specify how its trailing-condition rule extends to a bound inside a relative clause. I attached Δt ≤ Δt_FE to SSP and read c = 1 as the coefficient value.",
+      "gottlieb_shu_tadmor_2001_ssp:11 — Sections 4.1 and 2.3 do not specify a family for a method with both internal stages and multiple history levels. I used time_integrator for the hybrid update.",
+      "gottlieb_shu_tadmor_2001_ssp:16 — Sections 4.1 and 4.3 leave a choice about the noun used for family selection when an implicit backward Euler update is also in incremental form. I took the named time integrator as the subject, so its TVD predicate selects SSP.",
+      "gottlieb_shu_tadmor_2001_ssp:19 — Step 4 does not specify how to segment alternatives with parenthesized time restrictions, and section 4.3 names forward Euler alone as the SSP predicate. I split the explicit and implicit subjects and used stability in any norm for the backward Euler clause.",
+      "zhang_shu_2010_euler_positivity:03 — Rule 2.9 does not say whether to split a generic time integrator subject when the scheme field lists alternative time-stepping families. I kept the generic subject.",
+      "zhang_shu_2010_euler_positivity:04 — Rule 2.9(ii) separates a DG scheme from a finite volume scheme. It does not specify whether the DG cell-average equation alone counts as the DG scheme for that rule. I used the shared cell-average subject of section 4.1.",
+      "zhang_shu_2010_euler_positivity:07 — Rule 1.7 does not say whether an infinitive of purpose counts as a construction verb. I treated ‘we improved … to construct’ as construction wording with ‘we’ as the understood subject of ‘construct’.",
+      "zhang_shu_2010_euler_positivity:08 — Rule 2.11 has no dimension rule for a scheme field listing separate 1D and 2D versions while the sentence leaves dimension open. I recorded unspecified dimension."
+    ]
+  }
+}
