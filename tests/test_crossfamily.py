@@ -135,21 +135,33 @@ def test_within_family_file_is_current():
     assert M.WITHIN.read_text(encoding="utf-8") == M.within_text()
 
 
-# STEP 0's guard was `assert not (S.HERE / "out").exists()` ("no output before the pilot"). The STEP 1 dev pilot
-# (office worker w1237; its output cherry-picked unchanged onto this branch) is now recorded, so the guard becomes: until the
-# STEP 3 eval sessions, out/ holds only dev/ with the pilot's two files, byte for byte (disclosed in the STEP 1 entry).
-PILOT_FILES = {
-    "readings.json": "a4314d18a0ba5b0575ba2e35e178cc08dfd9baedbeee9a9ab6c9faf32050ba4e",
-    "readings.json.clean.json": "bb3a2e2828e0b7188783a43c934dc79c5239675737504f1168e8f430e754a759",
+# STEP 0's guard was `assert not (S.HERE / "out").exists()` ("no output before the pilot"). STEP 1 replaced it by
+# `test_out_holds_only_the_dev_pilot_until_the_eval_sessions` (out/ holds only dev/ with the pilot's two files). The
+# STEP 3 eval sessions (office workers w1243, w1244, w1242, w1241; cherry-picked unchanged) replace it again, disclosed
+# in the STEP 3 entry (20261211T160247Z-p2-cross-family-reader-step3-runs.md): out/ holds dev/ and set1..set4, each with
+# exactly readings.json and readings.json.clean.json, all ten pinned by sha256, plus the generated REPORT_STEP5.md
+# (reproduced by tests/test_p2_crossfamily_step3.py).
+OUT_FILES = {
+    "dev/readings.json": "a4314d18a0ba5b0575ba2e35e178cc08dfd9baedbeee9a9ab6c9faf32050ba4e",
+    "dev/readings.json.clean.json": "bb3a2e2828e0b7188783a43c934dc79c5239675737504f1168e8f430e754a759",
+    "set1/readings.json": "53a7bd254541cf19d669f69a2729ec7f059a500beb2e3fc0e07a331672d2d646",
+    "set1/readings.json.clean.json": "c68b9cc6c51ea66289807779a0e799a308f1bc36ac831879034bb11618906f70",
+    "set2/readings.json": "d7c9c0a242225f6aff3d6d26393aa6917441c259ecfdf2d91caa4ae31dccb01d",
+    "set2/readings.json.clean.json": "4659e231edf565893f5e8373acabbbddcc19d30318602264c2cfc8a60913cf90",
+    "set3/readings.json": "8a3657717fcadafa7a56fc19ac3ca7a7e129de9a5a48f0ad65f75f91ff4703a5",
+    "set3/readings.json.clean.json": "26810cc950c18deb76ea9e12d48bc00f6e017f2de73d917a4b3ccdc50c6c0baf",
+    "set4/readings.json": "26c158c76d7fbbe961777802ac24b8e6ccdc5607385286997efaba22f949eb0a",
+    "set4/readings.json.clean.json": "d5f696c15833c7f7ff17743814f19dc9fe2300366fa7972a43c782e94f175096",
 }
 
 
-def test_out_holds_only_the_dev_pilot_until_the_eval_sessions():
+def test_out_holds_the_dev_pilot_and_the_four_eval_sessions():
     out = S.HERE / "out"
-    assert sorted(p.relative_to(out).as_posix() for p in out.rglob("*")) == ["dev", *(f"dev/{n}" for n in
-                                                                                     sorted(PILOT_FILES))]
-    for name, sha in PILOT_FILES.items():
-        assert S.file_sha(f"benchmark/crossfamily/out/dev/{name}") == sha, name
+    dirs = ["dev", "set1", "set2", "set3", "set4"]
+    assert sorted(p.relative_to(out).as_posix() for p in out.rglob("*")) == sorted(
+        [*dirs, *OUT_FILES, "REPORT_STEP5.md"])
+    for name, sha in OUT_FILES.items():
+        assert S.file_sha(f"benchmark/crossfamily/out/{name}") == sha, name
 
 
 # ------------------------------------------------------------------ reading an output: counted, never repaired
