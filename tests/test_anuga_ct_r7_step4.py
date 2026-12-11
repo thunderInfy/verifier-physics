@@ -196,8 +196,7 @@ def test_controls_behave_and_fail_with_their_rule_off():
 
 
 def test_controls_generator_check():
-    if not os.path.isfile(C.OUT_JSON):
-        pytest.skip("CONTROLS_R7.json not generated yet")
+    assert os.path.isfile(C.OUT_JSON), "CONTROLS_R7.json is committed on main"
     assert C.main(["--check"]) == 0
 
 

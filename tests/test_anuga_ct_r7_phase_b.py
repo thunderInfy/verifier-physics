@@ -8,6 +8,8 @@ import sys
 
 import pytest
 
+from conftest import fail_unless_shallow
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CT = os.path.join(ROOT, "benchmark", "claims_r7", "anuga_ct")
 sys.path.insert(0, CT)
@@ -34,16 +36,21 @@ def have_history():
     return anc["run_from"] == "found" and anc["phase_a"] != "not found" and anc["step0"] != "not found"
 
 
-def test_generator_check():
-    args = ["--check"] + ([] if have_history() else ["--no-git"])
-    assert B.main(args) == 0
+@pytest.fixture
+def _history():
+    if not have_history():
+        fail_unless_shallow("the phase A / step-0 / run commits are not found by subject on HEAD's history")
+
+
+def test_generator_check(_history):
+    assert B.main(["--check"]) == 0
 
 
 def test_consistency():
     assert B.consistency(doc()) == []
 
 
-@pytest.mark.skipif(not have_history(), reason="needs the git history (subjects of the phase A / step-0 commits)")
+@pytest.mark.usefixtures("_history")
 def test_ancestry_true_for_the_report():
     anc = B.ancestry(doc())
     assert anc["phase_a"] is True and anc["step0"] is True
@@ -52,7 +59,7 @@ def test_ancestry_true_for_the_report():
                                                "controls": True, "run_from": "found"}
 
 
-@pytest.mark.skipif(not have_history(), reason="needs the git history")
+@pytest.mark.usefixtures("_history")
 def test_ancestry_logic_detects_a_non_ancestor():
     d = doc()
     swapped = {**d, "commits": {**d["commits"], "phase_a_subject": d["commits"]["run_from_subject"],

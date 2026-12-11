@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import assert_on_history, fail_unless_shallow
+
 ROOT = Path(__file__).resolve().parents[1]
 DIFF = ROOT / "benchmark" / "differential"
 
@@ -207,8 +209,7 @@ def test_the_fault_making_values_are_held_back_as_text_and_put_back_on_loading()
 @pytest.mark.parametrize("solver, wheel", (("z3", "z3"), ("cvc5", "cvc5")))
 def test_one_live_denominator_question(solver, wheel):
     """uR/uR on upwind: the denominator vanishes in the domain, the witness passes the exact check."""
-    if importlib.util.find_spec(wheel) is None:
-        pytest.skip(f"the wheel of {solver} is not installed here (dev dependency group: z3-solver, cvc5)")
+    assert importlib.util.find_spec(wheel), f"the wheel of {solver} is a dev dependency (uv sync installs it)"
     s = E.encode({**UPWIND, "scheme": {"numerical_flux": "a*uL*(uR/uR)"}, "claims": {"positive_cfl": ["0", "1"]}},
                  "positive_under_cfl")
     got = R.judge_zero(s, "u0", R.ask(solver, E.smt_zero(s, "u0")))
@@ -218,8 +219,7 @@ def test_one_live_denominator_question(solver, wheel):
 @pytest.mark.parametrize("solver, wheel", (("z3", "z3"), ("cvc5", "cvc5")))
 def test_one_live_query_on_the_smallest_case(solver, wheel):
     """Upwind is positive for nu in [0, 1] and not for nu in [0, 101/100]; the witness is checked exactly."""
-    if importlib.util.find_spec(wheel) is None:
-        pytest.skip(f"the wheel of {solver} is not installed here (dev dependency group: z3-solver, cvc5)")
+    assert importlib.util.find_spec(wheel), f"the wheel of {solver} is a dev dependency (uv sync installs it)"
     for hi, want in (("1", "holds"), ("101/100", "fails")):
         s = E.encode({**UPWIND, "claims": {"positive_cfl": ["0", hi]}}, "positive_under_cfl")
         got = R.judge(s, R.ask(solver, E.smt(s)))
@@ -293,7 +293,7 @@ def test_the_full_preregistration_is_added_before_the_first_full_results():
     prereg = git("log", "--diff-filter=A", "--format=%H", "--", "benchmark/differential/PREREG_FULL.md")
     first = git("log", "--diff-filter=A", "--format=%H", "--", "benchmark/differential/full_rows.jsonl")
     if not prereg or not first:
-        pytest.skip("shallow history: the commits that add the files are not here")
+        fail_unless_shallow("no commit adds PREREG_FULL.md or full_rows.jsonl")
     prereg, first = prereg[-1], first[-1]                  # the last line is the first add
     assert prereg != first
     assert subprocess.run(["git", "merge-base", "--is-ancestor", prereg, first], cwd=ROOT).returncode == 0
@@ -307,10 +307,10 @@ RUN_COMMIT = "e91b53f"          # the checker of the full run (RESULTS_FULL.md: 
 def _kinds_at(commit: str) -> dict:
     """KINDS of physverify/claimkinds.py as the file was at `commit` (read from the git history, run in a fresh
     namespace; the registry imports nothing of the package)."""
+    assert_on_history(commit)
     src = subprocess.run(["git", "show", f"{commit}:physverify/claimkinds.py"], cwd=ROOT, capture_output=True,
                          text=True)
-    if src.returncode != 0:
-        pytest.skip(f"shallow history: commit {commit} is not here")
+    assert src.returncode == 0, src.stderr
     ns = {"__name__": "claimkinds_at_" + commit, "__file__": str(ROOT / "physverify" / "claimkinds.py")}
     exec(compile(src.stdout, f"{commit}:physverify/claimkinds.py", "exec"), ns)
     return ns["KINDS"]

@@ -18,6 +18,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import assert_on_history
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -128,8 +130,7 @@ def _key(i: dict) -> tuple:
 
 @pytest.fixture(scope="module")
 def now(tmp_path_factory):
-    if not W.has_pin():
-        pytest.skip(f"commit {W.PIN} is not in this checkout (shallow clone): the pin's code cannot be extracted")
+    assert_on_history(W.PIN)                       # skips only in a shallow clone
     return W.sweep(W.pin_tree(tmp_path_factory.mktemp("pin")))
 
 

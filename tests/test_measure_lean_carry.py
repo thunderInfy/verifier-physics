@@ -10,6 +10,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import assert_on_history
+
 from physverify import lean_backend
 
 PAPER = Path(__file__).resolve().parent.parent / "papers" / "scheme-claims"
@@ -376,15 +378,11 @@ def test_the_measured_run_has_a_twin_on_main(ml):
     at merge and is in no public ref. Commit 0830584 on main has the key the store records (the tree id of
     every key path, the toolchain, the Mathlib rev), and is where that key begins. Skipped where the history
     does not reach 0830584 (a shallow checkout)."""
-    import subprocess
     store = json.loads((PAPER / "lean_measured_991f974.json").read_text())
     assert store["commit"].startswith("991f974") and "carried" not in store
     assert tuple(store["key"]["trees"]) == ml.KEY_PATHS
-    try:
-        ml._git("cat-file", "-e", TWIN + "^{commit}")
-        ml._git("cat-file", "-e", TWIN + "^^{commit}")
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        pytest.skip("commit 0830584 or its parent is not in this checkout (shallow, or no git): its key cannot be computed")
+    assert_on_history(TWIN)                        # skips only in a shallow clone
+    assert_on_history(TWIN + "^")
     assert ml.lean_key(TWIN) == store["key"]
     assert ml.lean_key(TWIN + "^") != store["key"]
     assert ml.commit_with_key(store["key"], TWIN) == TWIN

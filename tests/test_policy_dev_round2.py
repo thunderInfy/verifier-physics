@@ -363,16 +363,10 @@ def test_policy_is_the_one_committed_with_the_revision():
 
 
 def _at_scored_commit(rel):
-    """The bytes of `rel` at SCORED_COMMIT. Skips when the clone does not hold that commit (a shallow checkout)."""
+    """The bytes of `rel` at SCORED_COMMIT. Skips only in a shallow clone; fails in a full one without the commit."""
     def git(*args):
         return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True)
-    try:
-        have = git("cat-file", "-e", SCORED_COMMIT + "^{commit}").returncode == 0
-    except OSError as e:
-        pytest.skip(f"git cannot be run here ({e}): the scorer files at the scored commit cannot be read")
-    if not have:
-        pytest.skip(f"commit {SCORED_COMMIT} is not in this clone (a shallow checkout?): the scorer files at the "
-                    "scored commit cannot be read; fetch the full history to run this test")
+    conftest.assert_on_history(SCORED_COMMIT)
     shown = git("show", f"{SCORED_COMMIT}:{rel}")
     assert shown.returncode == 0, (rel, shown.stderr.decode())
     return shown.stdout

@@ -268,11 +268,10 @@ def test_cli_error_exit(tmp_path, capsys):
 # ------------------------------------------------------------------ the real outputs, once committed
 
 def test_real_outputs():
-    if not all((REAL_OUT / f"triage_out_{w}.json").is_file() for w in R.WRITERS):
-        pytest.skip("triage outputs not committed yet")
+    assert all((REAL_OUT / f"triage_out_{w}.json").is_file() for w in R.WRITERS), "triage outputs are committed"
     res = R.build(REAL_OUT)
     assert res["counts"]["keys"] == 74
     for name, text in (("RECONCILED.json", R.dump_json(res)), ("RECONCILED.md", R.render_md(res))):
         p = REAL_OUT / name
-        if p.is_file():
-            assert p.read_text() == text, f"{name} is not what the script writes from the committed outputs"
+        assert p.is_file(), f"{name} is committed on main"
+        assert p.read_text() == text, f"{name} is not what the script writes from the committed outputs"

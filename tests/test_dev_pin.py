@@ -90,8 +90,7 @@ def test_the_dev_set_reads_the_dev_pin_and_the_dev_layer_b_files(part):
         assert "_dev_" not in Path(p).name, p
     # the layer-B files are the readings with the table in force; the old ones are not
     rel_pin = str(DEV.relative_to(ROOT))
-    if not L.at_head(ROOT, rel_pin):
-        pytest.skip("DEV_PIN.md is not committed in this checkout")
+    assert L.at_head(ROOT, rel_pin), "DEV_PIN.md is committed on main"
     pin_commit = L.touching(ROOT, rel_pin)[0]
     for r in READERS:
         assert L.dev_reader_errors(ROOT, pin, r, L.added(ROOT, pin["readers"][r]), pin_commit) == []

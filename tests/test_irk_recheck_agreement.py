@@ -1,10 +1,9 @@
 """benchmark/imex_s1/irk_recheck_agreement.{json,md} are what the script gives now (about 2 s, so it runs in CI)."""
 import importlib.util
 import json
-import subprocess
 from pathlib import Path
 
-import pytest
+from conftest import show_on_history
 
 ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "benchmark" / "imex_s1"
@@ -54,9 +53,5 @@ def test_planted_bugs():
 
 
 def test_old_copy_is_the_file_on_main_before_the_change():
-    try:
-        old = subprocess.run(["git", "show", "f0dd9557:physverify/irk_recheck.py"], cwd=ROOT, capture_output=True,
-                             check=True).stdout
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        pytest.skip("history not available (shallow clone); the script checks the copy's sha256 instead")
+    old = show_on_history("f0dd9557", "physverify/irk_recheck.py")     # skips only in a shallow clone
     assert (HERE / AG.OLD_FILE.name).read_bytes() == old

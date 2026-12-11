@@ -14,6 +14,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import assert_on_history
+
 ROOT = Path(__file__).resolve().parent.parent
 PAPER = ROOT / "papers" / "scheme-claims"
 TARGET = re.compile(r"\{((?:tests/[\w/]+\.py|paper_numbers\.py)::\w+)\}")
@@ -3145,8 +3147,9 @@ def test_outside_set_two_was_scored_at_a_pin_with_a_kind_added_after_its_freeze(
                  "so \\rn{funnel.vtwo.fields} fields have a reading", "\\rn{v2.clean.specerror} belong to two specs it "
                  "could not run (\\emph{spec errors}) and \\rn{funnel.vtwo.undecided} to a reading that is \\U."):
         assert said in sec, said
-    if _git("rev-parse", "--is-shallow-repository").stdout.strip() != "false" or _git("cat-file", "-e", "63337e1^{commit}").returncode:
+    if _git("rev-parse", "--is-shallow-repository").stdout.strip() != "false":
         pytest.skip("shallow clone: the commits of the freeze and of the kind are not here")
+    assert_on_history("63337e1")
     for older, newer in (("63337e1", "82218f5"), ("82218f5", "5b1b8f4"), ("5b1b8f4", "3792caf")):
         assert _git("merge-base", "--is-ancestor", older, newer).returncode == 0, (older, newer)
     changed = _git("diff", "--name-only", "5b1b8f4^", "5b1b8f4", "--", "physverify").stdout.split()

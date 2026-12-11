@@ -19,6 +19,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import assert_on_history
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -83,8 +85,7 @@ NOT_REFUSED_VERIFIED = {
 
 @pytest.fixture(scope="module")
 def now(tmp_path_factory):
-    if not W.has_pin():
-        pytest.skip(f"commit {V4_PIN} (the v4 pin) is not in this checkout (shallow clone): its code cannot be extracted")
+    assert_on_history(V4_PIN)                      # skips only in a shallow clone
     return W.sweep(W.pin_tree(tmp_path_factory.mktemp("pin")))
 
 
@@ -176,8 +177,7 @@ OTHER = {
 
 
 def test_the_empty_stencil_and_stages_of_the_new_kinds_at_the_v4_pin(tmp_path):
-    if not W.has_pin():
-        pytest.skip(f"commit {V4_PIN} (the v4 pin) is not in this checkout (shallow clone): its code cannot be extracted")
+    assert_on_history(V4_PIN)                      # skips only in a shallow clone
     mini = W.minimal(L)
     assert all(K["types"][key] == L.OTHER for _, key, _ in OTHER)
     js = [{"kind": kind, "spec": W.scheme_spec(K, mini, kind, CLASS, key, list(v) if isinstance(v, tuple) else v)}

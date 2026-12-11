@@ -25,7 +25,7 @@ import sys
 import sysconfig
 from pathlib import Path
 
-from test_spec_format_doc import PIN, _has_pin, blocks, region, rows, ticked
+from test_spec_format_doc import PIN, _require_pin, blocks, region, rows, ticked
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "docs/reconstruction-spec-format.md"
@@ -286,8 +286,7 @@ def test_the_last_section_names_the_pin_and_files_that_exist_there():
     assert f"tests/{Path(__file__).name}" in section
     files = sorted({p for p in ticked(section) if p.startswith("physverify/") and p.endswith(".py")})
     assert {f"physverify/{m}" for m in MODULES} <= set(files)
-    if not _has_pin():
-        pytest.skip(f"commit {PIN} is not in this checkout (shallow clone): the file list is not checked")
+    _require_pin()
     listed = subprocess.run(["git", "ls-tree", "-r", "--name-only", PIN, "physverify"], cwd=ROOT,
                             capture_output=True, text=True, check=True).stdout.split()
     assert [p for p in files if p not in listed] == []
@@ -297,8 +296,7 @@ def test_true_of_the_pin(tmp_path):
     """The document against `physverify/` of the pinned commit, extracted and imported in a subprocess: every
     tagged example behaves as documented there, every documented key and field is read by that code, and the
     rows of kinds are that code's claim set."""
-    if not _has_pin():
-        pytest.skip(f"commit {PIN} is not in this checkout (shallow clone): the pin's code cannot be extracted")
+    _require_pin()
     archive = subprocess.run(["git", "archive", PIN, "physverify"], cwd=ROOT, capture_output=True, check=True).stdout
     subprocess.run(["tar", "-x", "-C", str(tmp_path)], input=archive, check=True)
     site = {sysconfig.get_paths()[k] for k in ("purelib", "platlib")}

@@ -16,6 +16,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import assert_on_history
+
 ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmark"
 
@@ -49,11 +51,13 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def have_pin() -> bool:
-    return subprocess.run(["git", "cat-file", "-e", PIN + "^{commit}"], cwd=ROOT, capture_output=True).returncode == 0
+@pytest.fixture
+def _pin_commit():
+    """The pin commit is on main's history: skips only in a shallow clone, fails in a full one without it."""
+    assert_on_history(PIN)
 
 
-needs_pin = pytest.mark.skipif(not have_pin(), reason="the pin commit is not in this checkout (shallow clone)")
+needs_pin = pytest.mark.usefixtures("_pin_commit")
 
 
 # ---------------------------------------------------------------- a synthetic rule file
@@ -1191,8 +1195,7 @@ def test_refuses_specs_committed_after_a_verdict_file_and_a_second_validation(tm
 def scored(tmp_path_factory):
     """The whole order once: readings, specs of both readers, validation at the pin, one repair (of
     reader r1's bundle only), the run, the page."""
-    if not have_pin():
-        pytest.skip("the pin commit is not in this checkout (shallow clone)")
+    assert_on_history(PIN)                         # skips only in a shallow clone
     root = with_specs(tmp_path_factory.mktemp("later") / "r")
     val = {r: json.loads((root / L.validate_specs(root, root / SET, r)).read_text()) for r in ("r1", "r2")}
     commit(root, "validation")
@@ -1454,8 +1457,7 @@ def test_the_types_of_the_bound_keys():
     # the table of the CFL keys of the scheme document (its section 3.1, when the document has it): every key of
     # the table whose type is a range or a number has a type here
     text = (ROOT / L.SPEC_KEYS_DOCS["schemes"]).read_text()
-    if "### 3.1 CFL keys" not in text:
-        pytest.skip("the scheme document has no section `3.1 CFL keys` yet: its table is not compared")
+    assert "### 3.1 CFL keys" in text, "the scheme document lost its section `3.1 CFL keys`"
     table = [x for x in text.split("### 3.1 CFL keys", 1)[1].split("\n\n", 2)[2].split("\n\n", 1)[0].splitlines()[2:]]
     keys = [(k, row.split(" | ")[1]) for row in table for k in L.TICK.findall(row.split(" | ")[0])]
     assert len(keys) >= 7
@@ -1936,8 +1938,7 @@ def test_lean_key_at_the_pin_is_the_stores_key(name, commit, digest):
     pin = L.load_pin(BENCH / "later_readings" / name)
     assert (pin["checker_commit"], pin["lean_store_key"]) == (commit, digest)
     assert pin["lean_store"] == f"papers/scheme-claims/lean_measured_key_{digest}.json"
-    if subprocess.run(["git", "cat-file", "-e", commit + "^{commit}"], cwd=ROOT, capture_output=True).returncode:
-        pytest.skip(f"commit {commit} is not in this checkout (shallow clone)")
+    assert_on_history(commit)                      # skips only in a shallow clone
     store = json.loads(subprocess.run(["git", "show", f"{commit}:{pin['lean_store']}"], cwd=ROOT, check=True,
                                       capture_output=True, text=True).stdout)
     key = ML.lean_key(commit)

@@ -344,8 +344,8 @@ def test_run_writers_refuses_bad_arguments():
 DEV = R5 / "dev" / "docs" / "xgcm__xgcm"
 
 
-@pytest.mark.skipif(not DEV.exists(), reason="dev bundle not built")
 def test_dev_bundle_is_labelled_and_not_population():
+    assert DEV.exists(), "the dev bundle is committed on main"
     man = json.loads((DEV / "MANIFEST.json").read_text(encoding="utf-8"))
     assert man["repo"] == "xgcm/xgcm" and man["dev"] == md.DEV_LABEL
     assert man["repo"] not in {r["repo"] for r in md.repos_table()}
@@ -361,8 +361,8 @@ def test_dev_bundle_is_labelled_and_not_population():
 DOCS = R5 / "docs"
 
 
-@pytest.mark.skipif(not DOCS.exists(), reason="bundles not built yet")
 def test_committed_bundles_match_their_manifests():
+    assert DOCS.exists(), "the bundles are committed on main"
     rows = md.repos_table()
     assert sorted(p.name for p in DOCS.iterdir()) == sorted(md.bundle_dir_name(r["repo"]) for r in rows)
     by_repo = {r["repo"]: r for r in rows}

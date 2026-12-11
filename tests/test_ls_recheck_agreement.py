@@ -8,10 +8,11 @@ give the committed outcomes, a sample of the crosscheck certificates is rebuilt 
 faults run live."""
 import importlib.util
 import json
-import subprocess
 from pathlib import Path
 
 import pytest
+
+from conftest import show_on_history
 
 ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "benchmark" / "crosscheck_ls"
@@ -93,9 +94,5 @@ def test_planted_faults_flip_the_door_and_only_the_new_recheck_catches_them():
 
 def test_old_copies_are_the_files_on_main_before_the_change():
     for door, (path, _) in AG.OLD.items():
-        try:
-            old = subprocess.run(["git", "show", f"041ea37a:physverify/{door}_recheck.py"], cwd=ROOT,
-                                 capture_output=True, check=True).stdout
-        except (subprocess.CalledProcessError, FileNotFoundError):
-            pytest.skip("history not available (shallow clone); the script checks the copies' sha256 instead")
+        old = show_on_history("041ea37a", f"physverify/{door}_recheck.py")   # skips only in a shallow clone
         assert path.read_bytes() == old

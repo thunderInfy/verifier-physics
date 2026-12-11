@@ -17,6 +17,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import assert_on_history
+
 ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmark"
 LATER = BENCH / "later_readings"
@@ -37,12 +39,14 @@ def _load(name: str, path: Path):
 L = _load("run_later_for_frozen_pins", BENCH / "run_later.py")
 
 
-def have(commit: str) -> bool:
-    return subprocess.run(["git", "cat-file", "-e", commit + "^{commit}"], cwd=ROOT, capture_output=True).returncode == 0
+@pytest.fixture
+def _pin_commits():
+    """The pin commits are on main's history: skips only in a shallow clone, fails in a full one without them."""
+    for c in (*MADE_AT.values(), "49ecde2", "dbcf669", "2649aa8"):
+        assert_on_history(c)
 
 
-needs_history = pytest.mark.skipif(not all(have(c) for c in (*MADE_AT.values(), "49ecde2", "dbcf669", "2649aa8")),
-                                   reason="the pin commits are not in this checkout (shallow clone)")
+needs_history = pytest.mark.usefixtures("_pin_commits")
 PINS = [(V3, None), (V4, None), (DEV, "v3"), (DEV, "v4")]
 
 

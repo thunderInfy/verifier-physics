@@ -337,8 +337,10 @@ def test_the_example_files_exist_and_none_is_a_benchmark_file():
     assert "benchmark/" not in TEXT
 
 
-def _has_pin(commit: str = PIN) -> bool:
-    return subprocess.run(["git", "cat-file", "-e", commit + "^{commit}"], cwd=ROOT, capture_output=True).returncode == 0
+def _require_pin(commit: str = PIN) -> None:
+    """`commit` is on main's history: skips only in a shallow clone, fails in a full one without it."""
+    from conftest import assert_on_history
+    assert_on_history(commit)
 
 
 def _v4_checker() -> str:
@@ -353,8 +355,7 @@ def test_the_last_section_names_the_pin_and_files_that_exist_there():
     assert f"tests/{Path(__file__).name}" in section
     files = sorted({p for p in ticked(section) if p.startswith("physverify/") and p.endswith(".py")})
     assert len(files) >= 15
-    if not _has_pin():
-        pytest.skip(f"commit {PIN} is not in this checkout (shallow clone): the file list is not checked")
+    _require_pin()
     listed = subprocess.run(["git", "ls-tree", "-r", "--name-only", PIN, "physverify"], cwd=ROOT,
                             capture_output=True, text=True, check=True).stdout.split()
     assert [p for p in files if p not in listed] == []
@@ -367,8 +368,7 @@ def test_true_of_the_pin(tmp_path, which):
     `old`: dbcf669, with the answers after "at dbcf669" and without the keys of the seven class kinds it does not
     have. `v4`: the checker of the pin of outside set 4, with the first answers and every key."""
     commit = PIN if which == "old" else _v4_checker()
-    if not _has_pin(commit):
-        pytest.skip(f"commit {commit} is not in this checkout (shallow clone): the pin's code cannot be extracted")
+    _require_pin(commit)
     archive = subprocess.run(["git", "archive", commit, "physverify"], cwd=ROOT, capture_output=True, check=True).stdout
     subprocess.run(["tar", "-x", "-C", str(tmp_path)], input=archive, check=True)
     site = {sysconfig.get_paths()[k] for k in ("purelib", "platlib")}

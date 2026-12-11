@@ -9,6 +9,8 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
+from conftest import fail_unless_shallow
+
 ROOT = Path(__file__).resolve().parents[1]
 FIX1 = ROOT / "benchmark/differential/fix1"
 RES = json.loads((FIX1 / "results_fix1.json").read_text())
@@ -37,7 +39,7 @@ def test_the_preregistration_is_committed_before_any_code_change_of_the_branch()
     log = subprocess.run(["git", "log", "--format=%H", "--diff-filter=A", "--", "benchmark/differential/fix1/PREREG_FIX1.md"],
                          cwd=ROOT, capture_output=True, text=True).stdout.split()
     if not log:
-        return                                            # a shallow clone without the commit: nothing to read
+        fail_unless_shallow("no commit adds benchmark/differential/fix1/PREREG_FIX1.md")
     added = log[-1]
     files = subprocess.run(["git", "show", "--name-only", "--format=", added], cwd=ROOT, capture_output=True,
                            text=True).stdout.split()

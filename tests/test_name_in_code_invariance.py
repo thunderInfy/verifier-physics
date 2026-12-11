@@ -131,12 +131,23 @@ COLLECTED = sorted(p for p in (HARVEST / "collected").glob("*.json")
                    if not p.name.endswith((".clean.json", ".escapes.json")))
 
 
-@pytest.mark.parametrize("path", COLLECTED, ids=lambda p: p.stem)
+def _has_name_in_code(path: Path) -> bool:
+    rec = json.loads(path.read_text())
+    return any(a.get("name_in_code") for r in rec["regions"] for a in r.get("artifacts") or [])
+
+
+# Only the records with a name_in_code can show the invariance (the others used to be skipped one by one).
+WITH_NAMES = [p for p in COLLECTED if _has_name_in_code(p)]
+
+
+def test_some_committed_records_have_a_name_in_code():
+    assert len(COLLECTED) == 31 and len(WITH_NAMES) == 13, (len(COLLECTED), len(WITH_NAMES))
+
+
+@pytest.mark.parametrize("path", WITH_NAMES, ids=lambda p: p.stem)
 def test_committed_collected_record_output_ignores_name_in_code(tmp_path, capsys, path):
     rec = json.loads(path.read_text())
     files = chunk_from_collected(rec)
-    if not any(a.get("name_in_code") for r in rec["regions"] for a in r.get("artifacts") or []):
-        pytest.skip("no artifact with a name_in_code")
     check_invariant(tmp_path, path.stem, files, capsys)
 
 

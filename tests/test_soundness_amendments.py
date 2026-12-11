@@ -17,7 +17,7 @@ import re
 from fractions import Fraction
 from pathlib import Path
 
-import pytest
+from conftest import assert_on_history
 
 from physverify.claimkinds import KINDS
 from physverify.schemes import ssp_class
@@ -249,8 +249,7 @@ def test_the_dev_p_under_the_amendments():
 
 def test_results_dev_amended_page_is_what_the_script_writes():
     path = LATER / "RESULTS_dev_amended.md"
-    if not path.is_file():
-        pytest.skip("RESULTS_dev_amended.md is not written yet")
+    assert path.is_file(), "RESULTS_dev_amended.md is committed on main"
     text = path.read_text()
     assert text.startswith("# DEVELOPMENT, NOT A RESULT")
     # the page names its inputs by sha256, never by a commit of the branch it was made on (a rebase destroys it)
@@ -268,8 +267,9 @@ def test_apply_without_sentences_is_the_table_before_the_amendment():
     for part in ("v3", "v4"):
         for r in ("r1", "r2"):
             mine = B.apply(readings(part, r))
-            theirs = L.layer_b_at(ROOT, L.load_pin(DEV, part)["checker_commit"])
-            if theirs is None:
-                pytest.skip("the dev pin's checker commit is not in this clone")
+            commit = L.load_pin(DEV, part)["checker_commit"]
+            assert_on_history(commit)              # skips only in a shallow clone
+            theirs = L.layer_b_at(ROOT, commit)
+            assert theirs is not None, f"benchmark/reading_layer_b.py is not in the dev pin's checker commit {commit}"
             strip = lambda x: json.loads(json.dumps(x).replace(B.CLAIMKINDS_SHA256, theirs.CLAIMKINDS_SHA256))
             assert strip(mine) == theirs.apply(readings(part, r)), (part, r)

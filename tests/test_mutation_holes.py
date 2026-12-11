@@ -84,6 +84,23 @@ def test_the_mechanism_sees_a_killed_mutant_and_passes_without_one(tmp_path):
     assert not suite_fails_with(ident, "test_harten_class.py", tmp_path, mutate=False)
 
 
+# Holes whose mutated line is no longer in its file exactly once: the code was rewritten since the mutation run, so
+# the mutant cannot be applied and `suite_fails_with` skips them. Listed so a new drift fails here instead of
+# turning one more hole into a silent skip (tests/SKIPS.md). Found 2026-12-11.
+DRIFTED = {
+    "physverify/schemes/checks.py:428:87:const_plus1",
+    "physverify/schemes/limiters.py:619:60:cmp_ge_gt",
+    "physverify/schemes/ssp.py:628:12:cmp_eq_ne",
+}
+
+
+def test_the_holes_whose_line_moved_are_the_listed_ones():
+    def count(ident):
+        path = ident.rsplit(":", 3)[0]
+        return sum(line.strip() == ROWS[ident]["orig"] for line in (ROOT / path).read_text().split("\n"))
+    assert {i for i in HOLES if count(i) != 1} == DRIFTED
+
+
 def test_every_hole_has_its_test_here():
     names = {f"tests/test_mutation_holes.py::test_{'closed_' * (i in CLOSED)}hole[{h['slug']}]" for i, h in HOLES.items()}
     assert names == {h["test"] for h in HOLES.values()} and len(names) == len(HOLES)

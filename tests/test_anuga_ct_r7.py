@@ -106,7 +106,6 @@ def test_wheel_check_template_mismatch_is_not_explained(tmp_path):
     assert doc["summary"]["python_missing_upstream_explained_by_template"] == []
 
 
-@pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
 def test_wheel_check_git_tree(tmp_path):
     root = make_tree(tmp_path, TREE)
     env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",

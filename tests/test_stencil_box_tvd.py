@@ -193,8 +193,7 @@ def test_shift_invariant_properties_survive_a_shift_to_offset_3(w, p, shift):
     """positive (each c_k), von Neumann (|g| is unchanged by a factor e^{i s theta}) and TVD (sum |c_k|) do not
     depend on where the stencil sits; a shift that reaches -3 or 3 goes through the wide code path."""
     moved = {k + shift: row for k, row in w.items()}
-    if not all(-3 <= k <= 3 for k in moved):
-        pytest.skip("shift leaves -3..3")
+    assert all(-3 <= k <= 3 for k in moved), "a stencil of the parametrization moved past -3..3: widen the shift test"
     assert _check(moved, "0", "1", p)["verdict"] == _check(w, "0", "1", p)["verdict"]
 
 

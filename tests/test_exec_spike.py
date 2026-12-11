@@ -44,8 +44,7 @@ def test_probe_keeps_float_literals_as_binary_values():
 
 def test_results_json_population():
     path = os.path.join(ROOT, 'exec_spike', 'results.json')
-    if not os.path.exists(path):
-        return
+    assert os.path.exists(path), "exec_spike/results.json is committed on main"
     with open(path) as fh:
         first = fh.readline()
         assert 'EXPLORATORY' in first

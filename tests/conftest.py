@@ -22,6 +22,18 @@ def _git(*args) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True)
 
 
+def is_shallow() -> bool:
+    return _git("rev-parse", "--is-shallow-repository").stdout.decode().strip() == "true"
+
+
+def fail_unless_shallow(why: str) -> None:
+    """For a test that found nothing in the history: skips in a shallow clone (where that proves nothing), fails in a
+    full one (CI fetches the full history, so there it is a real failure). See tests/SKIPS.md."""
+    if is_shallow():
+        pytest.skip(f"shallow clone: {why}")
+    pytest.fail(f"{why}, and this clone has the full history")
+
+
 def assert_on_history(rev: str) -> str:
     """`rev` (a commit a test reads with git) is an ancestor of HEAD; returns its full id. A commit of a work branch
     that was rebased before its merge is in no clone but the one it was made in (CI clones main), so a test that
@@ -29,9 +41,7 @@ def assert_on_history(rev: str) -> str:
     missing from a full clone; skips only in a shallow clone, where it cannot be told."""
     full = _git("rev-parse", "--verify", "--quiet", rev + "^{commit}")
     if full.returncode:
-        if _git("rev-parse", "--is-shallow-repository").stdout.decode().strip() == "true":
-            pytest.skip(f"commit {rev} is not in this shallow clone")
-        pytest.fail(f"commit {rev} is not in this clone: a test may read only a commit of main's history")
+        fail_unless_shallow(f"commit {rev} is not in this clone: a test may read only a commit of main's history")
     full = full.stdout.decode().strip()
     assert _git("merge-base", "--is-ancestor", full, "HEAD").returncode == 0, \
         f"commit {rev} is not an ancestor of HEAD: a test may read only a commit of main's history"
@@ -64,17 +74,10 @@ def scored_tree(tmp_path_factory):
     """The repository as it was at SCORED_COMMIT, exported with `git archive` into a temporary directory: the
     round-2 scorer and every file it reads, as they were when round 2 was scored. Tests of the round-2 record run
     there, so they do not follow the working tree. Checked first: SCORED_COMMIT is the parent of SCORE_COMMIT.
-    Skips, saying why, in a clone that does not hold the commit (a shallow checkout); CI fetches the full
-    history."""
+    Skips only in a shallow clone; fails in a full clone that lacks the commit (CI fetches the full history)."""
     def git(*args):
         return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True)
-    try:
-        have = git("cat-file", "-e", SCORED_COMMIT + "^{commit}").returncode == 0
-    except OSError as e:
-        pytest.skip(f"git cannot be run here ({e}): the scored commit cannot be exported")
-    if not have:
-        pytest.skip(f"commit {SCORED_COMMIT} is not in this clone (a shallow checkout?): the round-2 scorer as it "
-                    "was scored cannot be exported; fetch the full history to run this test")
+    assert_on_history(SCORED_COMMIT)
     assert git("rev-parse", f"{SCORE_COMMIT}^").stdout.decode().strip() == SCORED_COMMIT
     archive = git("archive", "--format=tar", SCORED_COMMIT)
     assert archive.returncode == 0, archive.stderr.decode()

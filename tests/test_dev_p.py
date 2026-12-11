@@ -13,8 +13,6 @@ import re
 from fractions import Fraction
 from pathlib import Path
 
-import pytest
-
 ROOT = Path(__file__).resolve().parent.parent
 LATER = ROOT / "benchmark" / "later_readings"
 
@@ -27,8 +25,11 @@ def _load(name: str, path: Path):
 
 
 D = _load("dev_p_under_test", LATER / "dev_p.py")
-HAVE = all((LATER / f"verdicts_dev_{p}_{r}.json").is_file() for p in D.PARTS for r in D.READERS)
-needs_verdicts = pytest.mark.skipif(not HAVE, reason="the dev verdict files are not in the tree yet")
+
+
+def test_the_dev_verdict_files_are_committed():
+    """They are on main and the tests below read them (they used to skip without them: see tests/SKIPS.md)."""
+    assert all((LATER / f"verdicts_dev_{p}_{r}.json").is_file() for p in D.PARTS for r in D.READERS)
 
 
 def test_wilson_and_size_rule():
@@ -45,7 +46,6 @@ def test_wilson_and_size_rule():
     assert not s["stop"] and s["n"] == max(s["sizes"].values()) == 600
 
 
-@needs_verdicts
 def test_p_recomputed_from_the_verdict_files():
     nums = D.numbers()
     for part in D.PARTS:
@@ -62,7 +62,6 @@ def test_p_recomputed_from_the_verdict_files():
             assert x["chosen_decided"] == 0, "a writer-chosen dt reached a decided field: a finding"
 
 
-@needs_verdicts
 def test_results_dev_page_is_what_the_script_writes():
     text = (LATER / "RESULTS_dev.md").read_text()
     assert text.startswith("# DEVELOPMENT, NOT A RESULT")

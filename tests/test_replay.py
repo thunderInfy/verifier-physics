@@ -187,10 +187,7 @@ def test_complex_values_agree_with_the_normal_form_on_the_unit_circle():
 @pytest.mark.parametrize("method", ["ssprk33", "rk4", "ssprk22"])
 def test_rk_step_of_the_replay_is_the_stage_by_stage_step(method):
     spec = load("schemes/ssp/advection-muscl-minmod-ssprk33.json")
-    try:
-        K = ssp.method_K(method)[0]
-    except ssp.Unsupported:
-        pytest.skip(f"no method {method}")
+    K = ssp.method_K(method)[0]
     u = [Fr(x) for x in (0, 1, 3, 2, 0, -1, 0)]
     from physverify.expr import intern
     assert replay.rk_step(intern(checks.update(spec)), K, u, Fr(2, 5)) == ssp.rk_step(spec, K, u, Fr(2, 5))
