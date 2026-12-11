@@ -1,0 +1,513 @@
+{
+ "entry": "20261211T201116Z-ec-s4-v4-a4-amendment-body-allowlist.md",
+ "toys": [
+  {
+   "id": "closure_ref_counter",
+   "rule": "A4 amendment: body allowlist",
+   "entry": "Z1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "call to Ref"
+   },
+   "why": "A Ref and a closure that bumps it before the switch; nothing the log side reads changes.",
+   "julia": "refusal-only",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "closure_rebinds_local",
+   "rule": "A4 amendment: body allowlist",
+   "entry": "Z2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "lambda at line"
+   },
+   "why": "The closure assigns the enclosing local d, which the log side reads: Julia's log branch is 2(x - y)/log(x/y).",
+   "julia": "J1",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mutating_call_local_array",
+   "rule": "A4 amendment: body allowlist",
+   "entry": "Z3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "vect at line"
+   },
+   "why": "A local array and a mutating call on it; the array holds copies of the numbers.",
+   "julia": "refusal-only",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "let_rebinds_local",
+   "rule": "A4 amendment: body allowlist",
+   "entry": "Z4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "let at line"
+   },
+   "why": "Assigning d inside `let` assigns the enclosing local: Julia's log branch is 2(x - y)/log(x/y).",
+   "julia": "J2",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "nested_function_rebinds_arg",
+   "rule": "A4 amendment: body allowlist",
+   "entry": "Z5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "innerfunction at line"
+   },
+   "why": "An anonymous function (not opened by the parser) assigns the argument y: the log branch is the log mean of (x, 2y).",
+   "julia": "J3",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "rettype_int",
+   "rule": "A4 amendment: body allowlist",
+   "entry": "Z6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "return type"
+   },
+   "why": "The return value is converted to Int: InexactError at every non-integer value.",
+   "julia": "J4",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "package_abs",
+   "rule": "A4 amendment: body allowlist",
+   "entry": "Z7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "abs"
+   },
+   "why": "The package's own abs is the identity: every x < y takes the series branch and returns x.",
+   "julia": "J5",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "evalpoly_series",
+   "rule": "A4 amendment: body allowlist",
+   "entry": "Z8",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt"
+    ],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:4",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat)"
+      ],
+      "thr_value": "4722366482869645/4722366482869645213696",
+      "thr_exact": "9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20",
+      "thr_literal_type": "Float64",
+      "thr_q_types": "Float16, Float32, Float64 or BigFloat",
+      "thr_cmp": "Float64 or BigFloat"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "@evalpoly on the series side: modelled exactly (a polynomial), no effect; admitted.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "local_chain_log_side",
+   "rule": "A4 amendment: body allowlist",
+   "entry": "Z9",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "overload:package-math:ln_mean"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt"
+    ],
+    "label": [
+     {
+      "kind": "ln_mean",
+      "function": "ln_mean",
+      "file": "src/math.jl",
+      "thr": "1.0e-6",
+      "thr_where": "src/math.jl:4",
+      "text": [
+       "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat)"
+      ],
+      "thr_value": "4722366482869645/4722366482869645213696",
+      "thr_exact": "9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20",
+      "thr_literal_type": "Float64",
+      "thr_q_types": "Float16, Float32, Float64 or BigFloat",
+      "thr_cmp": "Float64 or BigFloat"
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Single-assignment locals on the log side: read by the environment; admitted.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "thr_name_int64_call",
+   "rule": "A4 amendment: body allowlist",
+   "entry": "Z10",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "Int64 is neither a type parameter nor a concrete float type"
+   },
+   "why": "Int64 is not a float type (N2); with N2's type test off, Int64 has a rank, so the mutant nb_type_open gives VERIFIED-UNDER here instead of crashing.",
+   "julia": "refusal-only",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "local_rebound_log_side",
+   "rule": "A4 amendment: body allowlist",
+   "entry": "Z11",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "assigned twice"
+   },
+   "why": "A local assigned twice on the log side: the reading would be right; refused by the single-assignment rule (a coverage cost).",
+   "julia": "refusal-only",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "series_side_ref",
+   "rule": "A4 amendment: body allowlist",
+   "entry": "Z12",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "call to Ref"
+   },
+   "why": "A Ref on the series side: outside the series side's allowlist (its value is not read).",
+   "julia": "refusal-only",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  }
+ ]
+}
