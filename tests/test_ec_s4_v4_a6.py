@@ -32,6 +32,10 @@ NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "e
          "step2_a6", "julia_a6")
 A6_ENTRIES = [f"T{i}" for i in range(1, 15)] + [f"M{i}" for i in range(1, 19)] + ["K1"]
 MISSES = {"T6": ["counted", "frozen", "reader", "tags"], "M10": ["a6"]}     # reported in out/STEP2_A6.md
+# K1 (single_method_narrowed): its manifest expects the VERIFIED of the A6 entry; since entry 20261211T223154Z A6
+# judges a function's only method and refuses K1 (UNKNOWN, refused): a planned change, reported in
+# out/a6/s/STEP2_A6S.md
+MISSES_NOW = MISSES | {"K1": ["a6", "counted", "reader", "tags"]}
 KW = dict(name="flux_toy", direction="orientation")
 TAG = "dispatch:unique"
 
@@ -129,7 +133,7 @@ def test_toys_match_the_entry_but_the_two_reported_misses(a6):
         if TAG in g["counted_tags"]:
             assert r["a6"]["picked"], t["id"]
     sys.path.remove(str(EC / "a3prime"))
-    assert bad == {k: [x for x in v if x != "frozen"] for k, v in MISSES.items()}
+    assert bad == {k: [x for x in v if x != "frozen"] for k, v in MISSES_NOW.items()}
 
 
 def test_resolve_is_restored(a6):
@@ -258,7 +262,11 @@ def test_bare_declaration_is_not_a_method(a6):
     for decl in ("function g end\n", "    function g end  # forward\n"):
         i = _info(a6, {"src/a.jl": decl + one})
         assert i["count"] == 1 and i["fails"] == [], decl
-    i = _info(a6, {"src/a.jl": "function g\nend\n" + one})     # the two-line form: not covered (STEP 2, C3)
+    # the two-line form: not covered by the one-line pattern of 20261211T110315Z (STEP 2, C3: decl_ok_long); since
+    # entry 20261211T223154Z (change 2) read from the parser's record, so it is not a method either
+    i = _info(a6, {"src/a.jl": "function g\nend\n" + one})
+    assert i["count"] == 1 and i["fails"] == []
+    i = _info(a6, {"src/a.jl": "function M.g\nend\n" + one})    # a qualified declaration still fails c2
     assert i["count"] == 2 and [c for c, _ in i["fails"]] == ["c2"]
     i = _info(a6, {"src/a.jl": one}, {"ext/E.jl": "function g end\n"})
     assert [c for c, _ in i["fails"]] == ["c2"]

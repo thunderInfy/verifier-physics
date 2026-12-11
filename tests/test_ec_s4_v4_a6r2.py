@@ -82,11 +82,28 @@ def test_every_survivor_has_a_planned_toy():
 
 def test_toys_live_match_the_record(tmp_path):
     cp = run("run_toys_a6r2.py", "--out", tmp_path)
-    assert cp.returncode == 0, cp.stdout[-2000:] + cp.stderr[-2000:]
+    # exit 1 since entry 20261211T223154Z: R1 no longer meets its pinned (pre-fix) expectation; nothing else misses
+    assert cp.returncode == 1, cp.stdout[-2000:] + cp.stderr[-2000:]
     now = {x["id"]: x for x in json.loads((tmp_path / "a6" / "r2" / "toys_a6r2.json").read_text())}
+    # and R11, R13 stay UNKNOWN (external call) but are now refused earlier, at a single method (kinetic_of(v::Float64),
+    # cons2prim(u::AbstractVector)), so their pinned reason text is not reached (out/a6/s/STEP2_A6S.md)
+    assert sorted(k for k, x in now.items() if not x["pass"]) == [
+        "abstract_declared_below", "float_specific_declared", "two_line_declaration"]
+    for k in ("abstract_declared_below", "float_specific_declared"):
+        assert now[k]["v4a6"]["counted"] == "UNKNOWN" and now[k]["v4a6"]["a6"] == "refused"
+        assert "(A6: no applicable method shown: the only method " in now[k]["v4a6"]["reader_reason"]
+        assert [c for c, ok in now[k]["checks"].items() if not ok] == ["reader_reason_text"]
     rec = {x["id"]: x for x in json.loads((R2OUT / "toys_a6r2.json").read_text())}
     assert now.keys() == rec.keys()
     for k in now:
+        if k in ("abstract_declared_below", "float_specific_declared"):
+            continue
+        if k == "two_line_declaration":
+            # R1's pinned over-refusal is what entry 20261211T223154Z (change 2) fixes: the parser's record of the
+            # two-line declaration, one method, read as before (out/a6/s/STEP2_A6S.md lists the change)
+            assert rec[k]["v4a6"]["counted"] == "UNKNOWN" and rec[k]["v4a6"]["a6"] == "refused"
+            assert (now[k]["v4a6"]["counted"], now[k]["v4a6"]["a6"]) == ("VERIFIED", "inactive")
+            continue
         for f in ("counted", "counted_reason", "reader", "reader_reason", "counted_tags", "a6"):
             assert now[k]["v4a6"][f] == rec[k]["v4a6"][f], (k, f)
         assert now[k]["checks"] == rec[k]["checks"]
