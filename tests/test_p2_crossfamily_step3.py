@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from conftest import prereg_index
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "benchmark" / "crossfamily"))
@@ -66,9 +67,7 @@ def test_entry_first_line_and_index(text):
     for e in ("20261211T110633Z-p2-cross-family-reader-step0.md", "20261211T125431Z-p2-cross-family-reader-step2-"
               "predictions.md", "20261211T144559Z-p2-cross-family-reader-step1-pilot.md"):
         assert f"`{e}`" in first
-    index = PREREG / "INDEX.md"
-    if index.exists():
-        assert f"| `{ENTRY.name}` | {first} |" in index.read_text(encoding="utf-8")
+    assert f"| `{ENTRY.name}` | {first} |" in prereg_index().render()
 
 
 @pytest.mark.parametrize("s", S.EVAL_SETS)
