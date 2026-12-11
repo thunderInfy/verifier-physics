@@ -1,0 +1,1696 @@
+[
+ {
+  "id": "shu1997_icase_notes:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "ENO and WENO schemes"
+ },
+ {
+  "id": "shu1997_icase_notes:02",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "under the CFL coefficient (4.7)"
+ },
+ {
+  "id": "shu1997_icase_notes:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "under the CFL coefficient (4.7)"
+ },
+ {
+  "id": "shu1997_icase_notes:04",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "under the CFL coefficient (4.7)"
+ },
+ {
+  "id": "shu1997_icase_notes:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "under the CFL coefficient (4.7)"
+ },
+ {
+  "id": "gottlieb_shu_1998_tvdrk:01",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N2-numerical-experiments",
+  "span": "numerical examples"
+ },
+ {
+  "id": "gottlieb_shu_1998_tvdrk:02",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "under the CFL coefficient (1.7)"
+ },
+ {
+  "id": "gottlieb_shu_1998_tvdrk:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "under the CFL coefficient (1.7)"
+ },
+ {
+  "id": "gottlieb_shu_1998_tvdrk:04",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "we require α_ik ≥ 0 and β_ik ≥ 0"
+ },
+ {
+  "id": "gottlieb_shu_1998_tvdrk:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "we require α_ik ≥ 0 and β_ik ≥ 0"
+ },
+ {
+  "id": "gottlieb_shu_1998_tvdrk:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "have at least one negative β_ik."
+ },
+ {
+  "id": "gottlieb_shu_1998_tvdrk:07",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "While for second and third order optimal methods"
+ },
+ {
+  "id": "gottlieb_shu_1998_tvdrk:08",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-bare-subject",
+  "span": "A TVD third order low storage Runge-Kutta method"
+ },
+ {
+  "id": "gottlieb_shu_1998_tvdrk:09",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-quantifier",
+  "span": "general four stage fourth order Runge-Kutta methods"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-demonstrative",
+  "span": "these high-order time discretization methods"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:05",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-demonstrative",
+  "span": "such methods"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:06",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "The class of m-stage schemes given (recursively) by u^(i) = u^(i−1) + ΔtLu^(i−1)"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:08",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "we require β_{i,k} ≥ 0"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:09",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "ssp-coefficient",
+  "span": "CFL coefficient"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:10",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "have at least one negative β_{i,k}."
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:11",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "negation",
+  "span": "no"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:12",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "negation",
+  "span": "no"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:13",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "For two-step, second-order SSP methods, the optimal CFL coefficient c in (2.15)"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:14",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "we require β_i ≥ 0"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:15",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "we require β_i ≥ 0"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:16",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for arbitrary Δt"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:17",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "negation",
+  "span": "cannot"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:18",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "negation",
+  "span": "cannot"
+ },
+ {
+  "id": "gottlieb_shu_tadmor_2001_ssp:19",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for explicit methods) or the backward Euler (for implicit me"
+ },
+ {
+  "id": "zhang_shu_2010_euler_positivity:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "We construct"
+ },
+ {
+  "id": "zhang_shu_2010_euler_positivity:02",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N5-high-order-only",
+  "span": "high order accuracy"
+ },
+ {
+  "id": "zhang_shu_2010_euler_positivity:03",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "Strong stability preserving (SSP) high order time discretizations"
+ },
+ {
+  "id": "zhang_shu_2010_euler_positivity:04",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "For a finite volume scheme"
+ },
+ {
+  "id": "zhang_shu_2010_euler_positivity:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for all α"
+ },
+ {
+  "id": "zhang_shu_2010_euler_positivity:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "w^1_{β,α} = q_ij(x^β_i, ŷ^α_j) ∈ G and w^2_{α,β} = q_ij(x̂^α"
+ },
+ {
+  "id": "zhang_shu_2010_euler_positivity:07",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "improved"
+ },
+ {
+  "id": "zhang_shu_2010_euler_positivity:08",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "efficient"
+ },
+ {
+  "id": "zhang_shu_2010_euler_positivity:09",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "named-member",
+  "span": "(e.g."
+ },
+ {
+  "id": "hu_adams_shu_2013_pp_flux_limiter:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "is proposed"
+ },
+ {
+  "id": "hu_adams_shu_2013_pp_flux_limiter:02",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N3-hedge",
+  "span": "may"
+ },
+ {
+  "id": "hu_adams_shu_2013_pp_flux_limiter:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "is required to maintain the formal order of accuracy, it is less restrictive tha"
+ },
+ {
+  "id": "hu_adams_shu_2013_pp_flux_limiter:04",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N2-numerical-experiments",
+  "span": "numerical examples"
+ },
+ {
+  "id": "hu_adams_shu_2013_pp_flux_limiter:05",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-quantifier",
+  "span": "general high-order conservative schemes"
+ },
+ {
+  "id": "hu_adams_shu_2013_pp_flux_limiter:06",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N3-hedge",
+  "span": "may"
+ },
+ {
+  "id": "hu_adams_shu_2013_pp_flux_limiter:07",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "is required to maintain the formal order of accuracy, it is less restrictive tha"
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:01",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "We further develop a simple modification of Runge–Kutta methods that guarantees "
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:02",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "The modified methods"
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "γ_n > 0"
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:04",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "(A, b) be the coefficients of a Runge–Kutta method of order"
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "(a_ij, b_j) be the coefficients of a Runge–Kutta method of o"
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:06",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "γ_n = 1 + O(∆t^{p−1})."
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:07",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "is interpreted as an approximation to u(t_n + ∆t), the method has order p − 1. •"
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:08",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-bare-subject",
+  "span": "A Runge–Kutta method"
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:09",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "γ_1, γ_2 be given such that 0 ≤ γ_1 ≤ γ_2"
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:10",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "the RK method with coefficients (A, b) be absolutely monoton"
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:11",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-bare-subject",
+  "span": "Given a RK method with coefficients (A, b), we"
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:12",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N3-hedge",
+  "span": "seems"
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:13",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "Like Runge–Kutta methods, relaxation Runge–Kutta methods automatically"
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:14",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "when used as RRK methods"
+ },
+ {
+  "id": "ketcheson_2019_relaxation_rk:15",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-quantifier",
+  "span": "general the allowable step size for an RRK method"
+ },
+ {
+  "id": "kurganov_tadmor_2000_central:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-demonstrative",
+  "span": "these central schemes"
+ },
+ {
+  "id": "kurganov_tadmor_2000_central:02",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "improved"
+ },
+ {
+  "id": "kurganov_tadmor_2000_central:03",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "At the same time, this family of central schemes suffers from excessive numerical viscosity when a sufficiently small time step"
+ },
+ {
+  "id": "kurganov_tadmor_2000_central:04",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "In this paper we introduce a new family of central schemes which retain the simplicity of being independent of the eigenstructure of the problem, yet which"
+ },
+ {
+  "id": "kurganov_tadmor_2000_central:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "our new central schemes maintain their high-resolution independent of O(1/Δt), a"
+ },
+ {
+  "id": "kurganov_tadmor_2000_central:07",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "Consider the scalar semi-discrete central scheme (4.2), with intermediate values u^±_{j±1/2} in (4.5) based on approximate derivatives (u_x)_j(t) satisfying (4.6), e.g., the family of minmod-like limiters (with θ = 1 corresponding to (2.4)) (u_x)^n_j := minmod(θ (u^n_j − u^n_{j−1})/Δx, (u^n_{j+1} − u^n_{j−1})/(2Δx), θ (u^n_{j+1} − u^n_j)/Δx), 1 ≤ θ ≤ 2. Then the following TVD property"
+ },
+ {
+  "id": "kurganov_tadmor_2000_central:08",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "are the numerical fluxes given in (4.17)–(4.19); let their numerical derivatives"
+ },
+ {
+  "id": "chandrashekar_2013_kep_es:01",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "can be constructed"
+ },
+ {
+  "id": "chandrashekar_2013_kep_es:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "Here we enforce approximate or exact entropy consistency which leads to a unique"
+ },
+ {
+  "id": "chandrashekar_2013_kep_es:04",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-bare-subject",
+  "span": "As a consequence novel entropy conservative flux that also"
+ },
+ {
+  "id": "chandrashekar_2013_kep_es:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "are centered and some dissipation has to be added"
+ },
+ {
+  "id": "chandrashekar_2013_kep_es:06",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "We construct"
+ },
+ {
+  "id": "chandrashekar_2013_kep_es:08",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-demonstrative",
+  "span": "These schemes"
+ },
+ {
+  "id": "chandrashekar_2013_kep_es:09",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "is proposed"
+ },
+ {
+  "id": "chandrashekar_2013_kep_es:10",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for the Euler equations which also preserves the kinetic ene"
+ },
+ {
+  "id": "chandrashekar_2013_kep_es:12",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "negation",
+  "span": "not"
+ },
+ {
+  "id": "chandrashekar_2013_kep_es:14",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "is shown to occur"
+ },
+ {
+  "id": "chandrashekar_2013_kep_es:15",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "The matrix dissipation schemes"
+ },
+ {
+  "id": "guermond_popov_2016_invariant_domains:01",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for the method"
+ },
+ {
+  "id": "guermond_popov_2016_invariant_domains:02",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "is proved"
+ },
+ {
+  "id": "guermond_popov_2016_invariant_domains:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for every admissible entropy of the system"
+ },
+ {
+  "id": "guermond_popov_2016_invariant_domains:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "Let A ⊂ 𝒜 be an invariant set for (1.1) in the sense of Definition 2.3. Assume that A is convex and λ_max(A) := max_{n ∈ S^{d−1}(0,1)} max_{u_L,u_R ∈ A} λ_max(n, u_L, u_R) < ∞, where S^{d−1}(0,1) is the unit sphere in R^d. Assume that u_h^0 ∈ A and τ is such that 2τ λ_max(A) μ_max/(h μ_min ϑ_min) ≤ 1. Then (i) A is an invariant domain for the solution process u_h^n → u_h^{n+1} for all n ≥ 0. (ii) Given n ≥ 0 and i ∈ {1:I}, let B ⊂ A be a convex invariant set such that U^n_l ∈ B for all l ∈ I(S_i), then U^{n+1}_i ∈ B."
+ },
+ {
+  "id": "guermond_popov_2016_invariant_domains:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "we have the following"
+ },
+ {
+  "id": "guermond_popov_2016_invariant_domains:07",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "{ν^n_K}_{K∈T_h} be defined by ν_K := max_{i≠j∈I(K)} λ_max(n_"
+ },
+ {
+  "id": "chen_shu_2017_esdg:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "semi-discrete high order discontinuous Galerkin (DG) methods"
+ },
+ {
+  "id": "chen_shu_2017_esdg:02",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "unresolved-reference",
+  "span": "this property"
+ },
+ {
+  "id": "chen_shu_2017_esdg:03",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "we develop"
+ },
+ {
+  "id": "chen_shu_2017_esdg:04",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "f_S(u_j, u_l) is consistent and symmetric"
+ },
+ {
+  "id": "chen_shu_2017_esdg:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "the numerical flux f̂ at the element interface is entropy st"
+ },
+ {
+  "id": "chen_shu_2017_esdg:07",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "that the Riemann solver also satisfies the entropy inequalit"
+ },
+ {
+  "id": "chen_shu_2017_esdg:08",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-bare-subject",
+  "span": "Godunov flux"
+ },
+ {
+  "id": "chen_shu_2017_esdg:09",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "negation",
+  "span": "not"
+ },
+ {
+  "id": "chen_shu_2017_esdg:10",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "α_j > 0, u_j ∈ Ω for 0 ≤ j ≤ k with Σ_{j=0}^k α_j = 1. Defin"
+ },
+ {
+  "id": "chen_shu_2017_esdg:11",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "negation",
+  "span": "not"
+ },
+ {
+  "id": "chen_shu_2017_esdg:12",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "negation",
+  "span": "not"
+ },
+ {
+  "id": "chen_shu_2017_esdg:13",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "that f_{1,S} and f_{2,S} are symmetric and consistent"
+ },
+ {
+  "id": "chen_shu_2017_esdg:14",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "f̂(u, u_out, n) is Godunov flux or HLL flux and u_out is tak"
+ },
+ {
+  "id": "cockburn_shu_2001_rkdg_review:01",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "They combine a special class of Runge–Kutta time discretizations, that allows th"
+ },
+ {
+  "id": "cockburn_shu_2001_rkdg_review:02",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "The resulting RKDG methods"
+ },
+ {
+  "id": "cockburn_shu_2001_rkdg_review:04",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "that for j = 1,..., N |δ| (|f̂(a,·)|_Lip/Δ_{j+1} + |f̂(·,b)|"
+ },
+ {
+  "id": "cockburn_shu_2001_rkdg_review:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "that for j = 1,..., N |δ| (|f̂(a,·)|_Lip/Δ_{j+1} + |f̂(·,b)|"
+ },
+ {
+  "id": "cockburn_shu_2001_rkdg_review:06",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "we have |ū^n_h|_{TV(0,1)} ≤ |u_0|_{TV(0,1)} + CMQ, ∀ n = 0,..., L where L Δx ≤ Q"
+ },
+ {
+  "id": "cockburn_shu_2001_rkdg_review:07",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "efficient"
+ },
+ {
+  "id": "barsukow_uzh_notes:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-bare-subject",
+  "span": "For linear advection, a conditionally von-Neumann-stable first-order discretization"
+ },
+ {
+  "id": "barsukow_uzh_notes:02",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "iff its amplification factor A satisfies |A(k)| ≤ 1 ∀ k ∈ R"
+ },
+ {
+  "id": "barsukow_uzh_notes:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "iff for any sequence (q^n_i)_{i∈Z} ∈ ℓ¹ such that H(q) ∈ ℓ¹"
+ },
+ {
+  "id": "barsukow_uzh_notes:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "the conditions of the Lax-Wendroff theorem 8.4. If the numer"
+ },
+ {
+  "id": "barsukow_uzh_notes:08",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "For every sequence Δx_k → 0, q_k converges in L¹_loc to the"
+ },
+ {
+  "id": "barsukow_uzh_notes:09",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "A conservative and consistent numerical method"
+ },
+ {
+  "id": "barsukow_uzh_notes:10",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:e_scheme",
+  "span": "E-method"
+ },
+ {
+  "id": "barsukow_uzh_notes:11",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "as long as Δt/Δx < 1/(2 max|f′(q)|) and D^Godunov_{i+1/2} ≤"
+ },
+ {
+  "id": "barsukow_uzh_notes:14",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "A linear numerical method"
+ },
+ {
+  "id": "barsukow_uzh_notes:15",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "A TVD numerical method"
+ },
+ {
+  "id": "jiang_shu_1993_dg_cell_entropy:01",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-subject",
+  "span": "We prove "
+ },
+ {
+  "id": "jiang_shu_1993_dg_cell_entropy:02",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for the square entropy in multi space dimensions"
+ },
+ {
+  "id": "jiang_shu_1993_dg_cell_entropy:03",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "Limiters to enforce total variation or maximum norm stability"
+ },
+ {
+  "id": "shu_osher_1988_eno2:01",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "improvements"
+ },
+ {
+  "id": "shu_osher_1988_eno2:02",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N3-hedge",
+  "span": "seems"
+ },
+ {
+  "id": "ranocha_etal_2020_rrk_entropy:01",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "are enforced by the addition of a relaxation parameter that multiplies the Runge"
+ },
+ {
+  "id": "ranocha_etal_2020_rrk_entropy:02",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "desirable"
+ },
+ {
+  "id": "ranocha_etal_2020_rrk_entropy:04",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "the weights bi are non-negative and γn ≥ 0"
+ },
+ {
+  "id": "ranocha_etal_2020_rrk_entropy:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "a Runge–Kutta method be given with coefficients such that su"
+ },
+ {
+  "id": "ranocha_etal_2020_rrk_entropy:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "r'(1) > 0"
+ },
+ {
+  "id": "ranocha_etal_2020_rrk_entropy:08",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "has order p − 1. 2. The relaxation method interpreting u^{n+1}_γ ≈ u(t_n + γn ∆t"
+ },
+ {
+  "id": "ranocha_etal_2020_rrk_entropy:09",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "W be a Banach space, ψ : [0, T] × H → W a smooth function, a"
+ },
+ {
+  "id": "ranocha_etal_2020_rrk_entropy:10",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "is smooth and the given Runge–Kutta method is p-th order accurate, r(γ = 1) = O("
+ },
+ {
+  "id": "ranocha_etal_2020_rrk_entropy:12",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "If this root is used to define IDT/RRK methods by (1.5a) & ("
+ },
+ {
+  "id": "ranocha_etal_2020_rrk_entropy:13",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "have proposed, analyzed, and demonstrated a general approach which allows any Ru"
+ },
+ {
+  "id": "ranocha_etal_2020_rrk_entropy:14",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "named-member",
+  "span": "such as"
+ },
+ {
+  "id": "ranocha_etal_2020_rrk_entropy:15",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for the solution of a scalar algebraic equation at each time"
+ },
+ {
+  "id": "osher_chakravarthy_1983_entropy:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "is presented"
+ },
+ {
+  "id": "osher_chakravarthy_1983_entropy:02",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "are constructed"
+ },
+ {
+  "id": "osher_chakravarthy_1983_entropy:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "Thus, in the convex flux case, we prove convergence to the unique physically cor"
+ },
+ {
+  "id": "osher_chakravarthy_1983_entropy:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "max u_j(0) = M, min u_j(0) = m"
+ },
+ {
+  "id": "osher_chakravarthy_1983_entropy:09",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "provided that inequalities (4.6) and (4.11) are valid"
+ },
+ {
+  "id": "osher_chakravarthy_1983_entropy:10",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "provided that the initial data is in BV"
+ },
+ {
+  "id": "osher_chakravarthy_1983_entropy:11",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "is true with u_0 a smooth function of u_L, and −u_L small enough."
+ },
+ {
+  "id": "yee_1989_tvd_tm:01",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "improvement"
+ },
+ {
+  "id": "yee_1989_tvd_tm:02",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "negation",
+  "span": "no"
+ },
+ {
+  "id": "yee_1989_tvd_tm:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "negation",
+  "span": "not"
+ },
+ {
+  "id": "yee_1989_tvd_tm:04",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "prose-history",
+  "span": "advantages"
+ },
+ {
+  "id": "yee_1989_tvd_tm:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "gives results very similar to the generalized van Leer flux-vector splitting for"
+ },
+ {
+  "id": "yee_1989_tvd_tm:06",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "better"
+ },
+ {
+  "id": "yee_1989_tvd_tm:07",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "better"
+ },
+ {
+  "id": "yee_1989_tvd_tm:09",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "As for the upwind schemes, limiters (4.34d) and (4.34e)"
+ },
+ {
+  "id": "yee_1989_tvd_tm:10",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "better"
+ },
+ {
+  "id": "perthame_shu_1993_positivity:01",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "whenever the under- lying one dimensional first order buildi"
+ },
+ {
+  "id": "perthame_shu_1993_positivity:02",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-bare-subject",
+  "span": "Appropriate limitation to achieve high order positivity preserving reconstruction"
+ },
+ {
+  "id": "perthame_shu_1993_positivity:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "h(., .) satisfies Assumption 1. If the reconstructed nodal v"
+ },
+ {
+  "id": "perthame_shu_1993_positivity:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "h(·,·,·) satisfy (3.5)-(3.6) and the one dimensional positiv"
+ },
+ {
+  "id": "perthame_shu_1993_positivity:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "h satisfy the one dimensional positivity property Assumption"
+ },
+ {
+  "id": "perthame_shu_1993_positivity:07",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for one and two space dimensions"
+ },
+ {
+  "id": "shu_am257_notes:01",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "the solution {u_j^n} to a conservative scheme converges (as"
+ },
+ {
+  "id": "shu_am257_notes:03",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "Solutions to monotone schemes"
+ },
+ {
+  "id": "shu_am257_notes:04",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "Monotone schemes"
+ },
+ {
+  "id": "shu_am257_notes:05",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "A TVD scheme"
+ },
+ {
+  "id": "shu_am257_notes:06",
+  "scope": "part",
+  "reason": "no-kind",
+  "rule": "property-without-kind:monotonicity_preserving",
+  "span": "monotonicity-preserving"
+ },
+ {
+  "id": "shu_am257_notes:07",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "For linear schemes, monotonicity-preserving and TVD schemes"
+ },
+ {
+  "id": "shu_am257_notes:08",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-bare-subject",
+  "span": "A linear monotone (TVD) scheme"
+ },
+ {
+  "id": "shu_am257_notes:09",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "a scheme can be written as ū_j^{n+1} = ū_j + λ(C_{j+1/2} ∆+ū"
+ },
+ {
+  "id": "shu_am257_notes:10",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "TVD schemes"
+ },
+ {
+  "id": "shu_am257_notes:11",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "In 2D, TVD schemes"
+ },
+ {
+  "id": "yang_xiong_qiu_xu_2014_mpp_fv:01",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for linear advection problems without any additional time st"
+ },
+ {
+  "id": "yang_xiong_qiu_xu_2014_mpp_fv:02",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "For general nonlinear convection-dominated problems, we prove that the proposed flux limiter introduces up to O(∆x^3 + ∆t^3) modification to the high order temporal integrated flux in the original WENO scheme without extra time step constraint."
+ },
+ {
+  "id": "yang_xiong_qiu_xu_2014_mpp_fv:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "if u_M − (ū_j − λ(Ĥ^rk_{j+1/2} − ĥ_{j−1/2})) < 0"
+ },
+ {
+  "id": "yang_xiong_qiu_xu_2014_mpp_fv:04",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "For the cases stated in Theorem 3.2 and 3.3: f'(u) > 0 or f'(u) < 0, with λ max_u |f'(u)| ≤ 1, the estimate |Ĥ^rk_{j+1/2} − H̃^rk_{j+1/2}| = O(∆x^{2k+1} + ∆t^p), ∀j holds if equation |f̌_{j+1/2} − Ĥ^rk_{j+1/2}| = O(∆x^{2k+1} + ∆t^p), ∀j holds, when ĥ_{j−1/2} is the first order Godunov flux for the modification in (2.7)."
+ },
+ {
+  "id": "yang_xiong_qiu_xu_2014_mpp_fv:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "have successfully generalized the MPP flux limiters to the high order FV RK WENO"
+ },
+ {
+  "id": "yang_xiong_qiu_xu_2014_mpp_fv:07",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "For a special case, f'(u) > 0 or f'(u) < 0, we provide a complete analysis that the original high order FV RK WENO scheme coupled with the MPP flux limiters maintains high order accuracy and MPP property when Godunov type flux"
+ },
+ {
+  "id": "yang_xiong_qiu_xu_2014_mpp_fv:08",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "For a general setting, we rely on the Taylor expansion around extrema to prove that the FV RK schemes with MPP flux limiters"
+ },
+ {
+  "id": "nessyahu_tadmor_1990_central:02",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "the family of high-resolution central differencing schemes (3.2), (3.3)"
+ },
+ {
+  "id": "nessyahu_tadmor_1990_central:03",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "the family of high resolution central differencing schemes (3.2), (3.16)"
+ },
+ {
+  "id": "nessyahu_tadmor_1990_central:04",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "the family of high resolution central differencing schemes (3.2), (3.17)"
+ },
+ {
+  "id": "nessyahu_tadmor_1990_central:05",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "the following inequality holds λ ∫_{vj}^{vj+1} (g(v) − f (v))dv − R^U_{j+ 12} (g"
+ },
+ {
+  "id": "nessyahu_tadmor_1990_central:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "2. Total Variation Diminishing property"
+ },
+ {
+  "id": "spiteri_ruuth_2002_ssp:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "Optimal SSP schemes"
+ },
+ {
+  "id": "spiteri_ruuth_2002_ssp:02",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "An optimal low-storage SSP scheme"
+ },
+ {
+  "id": "spiteri_ruuth_2002_ssp:03",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "we present"
+ },
+ {
+  "id": "spiteri_ruuth_2002_ssp:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "if k = i − 1, 0 otherwise"
+ },
+ {
+  "id": "spiteri_ruuth_2002_ssp:07",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "a method of the form (3) with αik , βik ≥ 0 has a CFL coeffi"
+ },
+ {
+  "id": "spiteri_ruuth_2002_ssp:08",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "if k = i − 1, 0 otherwise, βik = 1/(s−1) if k = i − 1, 0 oth"
+ },
+ {
+  "id": "spiteri_ruuth_2002_ssp:09",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "We have presented new optimal SSPRK time discretization methods of orders 1 thro"
+ },
+ {
+  "id": "spiteri_ruuth_2002_ssp:10",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "better"
+ },
+ {
+  "id": "ranocha_2018_ec_fluxes:02",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "is described explicitly and used to derive several new fluxes."
+ },
+ {
+  "id": "ranocha_2018_ec_fluxes:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for several entropy conservative fluxes enhanced with local"
+ },
+ {
+  "id": "ranocha_2018_ec_fluxes:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "if the numerical (surface) flux f num is entropy conservativ"
+ },
+ {
+  "id": "ranocha_2018_ec_fluxes:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "that the numerical density flux f%num can be written as f%nu"
+ },
+ {
+  "id": "ranocha_2018_ec_fluxes:07",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "is used with λ ≥ max(|vi |, |vi+1 |), the first order FV scheme (110) preserves "
+ },
+ {
+  "id": "ranocha_2018_ec_fluxes:08",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "has been proven"
+ },
+ {
+  "id": "ranocha_2018_ec_fluxes:09",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "if they are enhanced with local Lax-Friedrichs type dissipat"
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:01",
+  "scope": "part",
+  "reason": "out-of-scope",
+  "rule": "N5-high-order-only",
+  "span": "high order accurate"
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:02",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for compressible Euler equations in [23]"
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "named-member",
+  "span": "(e.g."
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:04",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for DG or finite volume schemes solving two-dimensional inco"
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for density and pressure) high order DG or finite volume sch"
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "sufficient-condition-form",
+  "span": "a sufficient condition is"
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:08",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "sufficient-condition-form",
+  "span": "a sufficient condition is"
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:09",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-quantifier",
+  "span": "general framework of constructing arbitrarily high order accurate maximum-principle-satisfying schemes"
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:10",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "named-member",
+  "span": "(e.g."
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:11",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "unresolved-reference",
+  "span": "the same result"
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:12",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "unresolved-reference",
+  "span": "The result"
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:13",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for compressible Euler equation in [14, 23] to arbitrarily h"
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:14",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "unresolved-reference",
+  "span": "the same idea"
+ },
+ {
+  "id": "zhang_xia_shu_2012_triangles:15",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "robust"
+ },
+ {
+  "id": "chandrashekar_2019_dg_notes:01",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for the square entropy U (u) = 1/2 u² with some consistent n"
+ },
+ {
+  "id": "chandrashekar_2019_dg_notes:02",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "satisfies d/dt ∫_Ω u²h dx ≤ 0 which implies that ‖uh (t)‖ ≤ ‖uh (0)‖ ≤ ‖u(0)‖"
+ },
+ {
+  "id": "chandrashekar_2019_dg_notes:06",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "is satisfied, then TVM(un+1h ) ≤ TVM(unh ) + CM h"
+ },
+ {
+  "id": "chandrashekar_2019_dg_notes:07",
+  "scope": "part",
+  "reason": "no-kind",
+  "rule": "property-without-kind:tvb",
+  "span": "total variation bounded"
+ },
+ {
+  "id": "shi_hu_shu_2002_negative_weights:01",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N3-hedge",
+  "span": "may"
+ },
+ {
+  "id": "shi_hu_shu_2002_negative_weights:02",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-bare-subject",
+  "span": "WENO procedures cannot be applied directly to obtain a stable scheme if negative linear weights"
+ },
+ {
+  "id": "tadmor_1983_numerical_viscosity:02",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "entropy satisfying convergence follows"
+ },
+ {
+  "id": "tadmor_1983_numerical_viscosity:04",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "holds."
+ },
+ {
+  "id": "tadmor_1983_numerical_viscosity:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "For v±ν±1/2 given by v−ν−1/2 = vν − λ(fν − fν−1) − QGν−1/2 ∆"
+ },
+ {
+  "id": "tadmor_1983_numerical_viscosity:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "For v±ν±1/2 , given by v−ν−1/2 = vν − λ(fν − fν−1) − QMν−1/2"
+ },
+ {
+  "id": "tadmor_1983_numerical_viscosity:07",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "An E scheme"
+ },
+ {
+  "id": "tadmor_1983_numerical_viscosity:08",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "A conservative difference scheme"
+ },
+ {
+  "id": "tadmor_1983_numerical_viscosity:09",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "holds. Then, the scheme satisfies the entropy condition,"
+ },
+ {
+  "id": "suresh_huynh_1997_mp:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "is presented"
+ },
+ {
+  "id": "suresh_huynh_1997_mp:02",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-demonstrative",
+  "span": "these schemes"
+ },
+ {
+  "id": "suresh_huynh_1997_mp:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "under a time step restriction"
+ },
+ {
+  "id": "droniou_2008_fv_notes:01",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "c > 0 and assume that δt > 0 and δx > 0 are such that δt/δx"
+ },
+ {
+  "id": "droniou_2008_fv_notes:02",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "c > 0. For δt > 0 and δx > 0, let uδt,δx : [0, ∞[×R → R be t"
+ },
+ {
+  "id": "droniou_2008_fv_notes:03",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "∀n ≥ 0 , ∀i ∈ Z : inf_j unj ≤ un+1i ≤ sup_j unj ."
+ },
+ {
+  "id": "droniou_2008_fv_notes:04",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "that F is a monotone numerical flux for (2.1.1) and denote b"
+ },
+ {
+  "id": "droniou_2008_fv_notes:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "that F is a monotone numerical flux for (2.1.1)"
+ },
+ {
+  "id": "droniou_2008_fv_notes:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "that F is a monotone numerical flux for (2.1.1)"
+ },
+ {
+  "id": "droniou_2008_fv_notes:07",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "that F is a monotone numerical flux for (2.1.1)"
+ },
+ {
+  "id": "droniou_2008_fv_notes:08",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "that F is a monotone numerical flux for (2.1.1)"
+ },
+ {
+  "id": "droniou_2008_fv_notes:09",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "that F is a monotone numerical flux for (2.1.1)"
+ },
+ {
+  "id": "droniou_2008_fv_notes:10",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "Let u = (ui )i∈Z and v = (vi )i∈Z be two bounded sequences, A = inf i∈Z ui and B"
+ },
+ {
+  "id": "droniou_2008_fv_notes:11",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "u = (ui )i∈Z and v = (vi )i∈Z are bounded sequences which sa"
+ },
+ {
+  "id": "droniou_2008_fv_notes:12",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "if uni ∈ [uni−1 , mni ], b) Lipschitz-continuous with consta"
+ },
+ {
+  "id": "guermond_etal_2018_convex_limiting:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "A new second-order method"
+ },
+ {
+  "id": "guermond_etal_2018_convex_limiting:02",
+  "scope": "part",
+  "reason": "no-kind",
+  "rule": "property-without-kind:invariant_domain",
+  "span": "invariant domain"
+ },
+ {
+  "id": "guermond_etal_2018_convex_limiting:03",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:invariant_domain",
+  "span": "invariant domain"
+ },
+ {
+  "id": "guermond_etal_2018_convex_limiting:04",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:invariant_domain",
+  "span": "invariant domain"
+ },
+ {
+  "id": "guermond_etal_2018_convex_limiting:05",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N2-numerical-experiments",
+  "span": "Numerical tests"
+ },
+ {
+  "id": "guermond_etal_2018_convex_limiting:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "i ∈ I. Assume (2.7) and 1 + 2τ dL,nii/mi ≥ 0. (i) Let smin i"
+ },
+ {
+  "id": "guermond_etal_2018_convex_limiting:07",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "Ψ(u) : A → R be a quasiconcave function. Assume that the lim"
+ },
+ {
+  "id": "guermond_etal_2018_convex_limiting:08",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "if Ψ(UL,n+1 i + Pij ) ≥ 0, max{ℓ ∈ [0, 1] | Ψ(UL,n+1 i + ℓPi"
+ },
+ {
+  "id": "guermond_etal_2018_convex_limiting:09",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for all ℓ ∈ [0, ℓi,ρj ]"
+ },
+ {
+  "id": "guermond_etal_2018_convex_limiting:10",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for all ℓ ∈ [0, ℓi,ej ]"
+ },
+ {
+  "id": "guermond_etal_2018_convex_limiting:11",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "t0 be defined as follows: (i) If Ψ(UL,n+1 i + Pij ) ≥ 0"
+ }
+]

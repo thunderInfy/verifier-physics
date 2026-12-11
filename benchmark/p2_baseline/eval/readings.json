@@ -1,0 +1,3126 @@
+{
+ "policy_sha256": "6af94bdf36be403655a7595e5666270320714cd9b3ad1ed238311dd5b0b7a2c0",
+ "reader": "p2-baseline-rules-v1",
+ "items": [
+  {
+   "id": "shu1997_icase_notes:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): ENO and WENO schemes"
+  },
+  {
+   "id": "shu1997_icase_notes:02",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): under the CFL coefficient (4.7)"
+  },
+  {
+   "id": "shu1997_icase_notes:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): under the CFL coefficient (4.7)"
+  },
+  {
+   "id": "shu1997_icase_notes:04",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): under the CFL coefficient (4.7)"
+  },
+  {
+   "id": "shu1997_icase_notes:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): under the CFL coefficient (4.7)"
+  },
+  {
+   "id": "gottlieb_shu_1998_tvdrk:01",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N2-numerical-experiments): numerical examples"
+  },
+  {
+   "id": "gottlieb_shu_1998_tvdrk:02",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): under the CFL coefficient (1.7)"
+  },
+  {
+   "id": "gottlieb_shu_1998_tvdrk:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): under the CFL coefficient (1.7)"
+  },
+  {
+   "id": "gottlieb_shu_1998_tvdrk:04",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): we require α_ik ≥ 0 and β_ik ≥ 0"
+  },
+  {
+   "id": "gottlieb_shu_1998_tvdrk:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): we require α_ik ≥ 0 and β_ik ≥ 0"
+  },
+  {
+   "id": "gottlieb_shu_1998_tvdrk:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): have at least one negative β_ik."
+  },
+  {
+   "id": "gottlieb_shu_1998_tvdrk:07",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): While for second and third order optimal methods"
+  },
+  {
+   "id": "gottlieb_shu_1998_tvdrk:08",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-bare-subject): A TVD third order low storage Runge-Kutta method"
+  },
+  {
+   "id": "gottlieb_shu_1998_tvdrk:09",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-quantifier): general four stage fourth order Runge-Kutta methods"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-demonstrative): these high-order time discretization methods"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:02",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "runge_kutta",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "ssp",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "premise:ssp"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is SSP, ‖u^{n+1}‖ ≤ ‖u^n‖,  provided the following CFL restriction (2.6) is fulfilled",
+     "note": "candidate claim kinds (registry): ssp_preserves, ssp_class_preserves"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:03",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "runge_kutta",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "ssp",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "premise:ssp"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is SSP, ‖u^{n+1}‖ ≤ ‖u^n‖,  under the CFL restriction (2.6), Δt ≤ cΔt_FE, c = min_{i,k} α_{i,k}/|β_{i,k}|, (2.13) provided β_{i,k}L is replaced by β_{i,k}L̃ whenever β_{i,k} is negative.",
+     "note": "candidate claim kinds (registry): ssp_preserves, ssp_class_preserves"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:04",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "linear_multistep",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "explicit",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "ssp",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "premise:ssp"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is SSP, ‖u^{n+1}‖ ≤ ‖u^n‖,  under the CFL restriction (2.6), Δt ≤ cΔt_FE, c = min_i α_i/|β_i|, (2.15) provided β_iL(·) is replaced by β_iL̃(·) whenever β_i is negative.",
+     "note": "candidate claim kinds (registry): ssp_preserves, ssp_class_preserves"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:05",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-demonstrative): such methods"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:06",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): The class of m-stage schemes given (recursively) by u^(i) = u^(i−1) + ΔtLu^(i−1)"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:07",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "runge_kutta",
+     "instance_name": "rk4",
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "stability",
+     "property_params": {
+      "sense": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is stable  under CFL condition Δt_n ≤ 2η(t_n), (3.15) and the following estimate holds",
+     "note": "candidate claim kinds (registry): von_neumann_stable_under_cfl, stable_for_small_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:08",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): we require β_{i,k} ≥ 0"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:09",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule ssp-coefficient): CFL coefficient"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:10",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): have at least one negative β_{i,k}."
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:11",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule negation): no"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:12",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule negation): no"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:13",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): For two-step, second-order SSP methods, the optimal CFL coefficient c in (2.15)"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:14",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): we require β_i ≥ 0"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:15",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): we require β_i ≥ 0"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:16",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for arbitrary Δt"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:17",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule negation): cannot"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:18",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule negation): cannot"
+  },
+  {
+   "id": "gottlieb_shu_tadmor_2001_ssp:19",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for explicit methods) or the backward Euler (for implicit me"
+  },
+  {
+   "id": "zhang_shu_2010_euler_positivity:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): We construct"
+  },
+  {
+   "id": "zhang_shu_2010_euler_positivity:02",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N5-high-order-only): high order accuracy"
+  },
+  {
+   "id": "zhang_shu_2010_euler_positivity:03",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): Strong stability preserving (SSP) high order time discretizations"
+  },
+  {
+   "id": "zhang_shu_2010_euler_positivity:04",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): For a finite volume scheme"
+  },
+  {
+   "id": "zhang_shu_2010_euler_positivity:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for all α"
+  },
+  {
+   "id": "zhang_shu_2010_euler_positivity:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): w^1_{β,α} = q_ij(x^β_i, ŷ^α_j) ∈ G and w^2_{α,β} = q_ij(x̂^α"
+  },
+  {
+   "id": "zhang_shu_2010_euler_positivity:07",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): improved"
+  },
+  {
+   "id": "zhang_shu_2010_euler_positivity:08",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): efficient"
+  },
+  {
+   "id": "zhang_shu_2010_euler_positivity:09",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule named-member): (e.g."
+  },
+  {
+   "id": "hu_adams_shu_2013_pp_flux_limiter:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): is proposed"
+  },
+  {
+   "id": "hu_adams_shu_2013_pp_flux_limiter:02",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N3-hedge): may"
+  },
+  {
+   "id": "hu_adams_shu_2013_pp_flux_limiter:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): is required to maintain the formal order of accuracy, it is less restrictive tha"
+  },
+  {
+   "id": "hu_adams_shu_2013_pp_flux_limiter:04",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N2-numerical-experiments): numerical examples"
+  },
+  {
+   "id": "hu_adams_shu_2013_pp_flux_limiter:05",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-quantifier): general high-order conservative schemes"
+  },
+  {
+   "id": "hu_adams_shu_2013_pp_flux_limiter:06",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N3-hedge): may"
+  },
+  {
+   "id": "hu_adams_shu_2013_pp_flux_limiter:07",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): is required to maintain the formal order of accuracy, it is less restrictive tha"
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:01",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): We further develop a simple modification of Runge–Kutta methods that guarantees "
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:02",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): The modified methods"
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): γ_n > 0"
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:04",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): (A, b) be the coefficients of a Runge–Kutta method of order"
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): (a_ij, b_j) be the coefficients of a Runge–Kutta method of o"
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:06",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): γ_n = 1 + O(∆t^{p−1})."
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:07",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): is interpreted as an approximation to u(t_n + ∆t), the method has order p − 1. •"
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:08",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-bare-subject): A Runge–Kutta method"
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:09",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): γ_1, γ_2 be given such that 0 ≤ γ_1 ≤ γ_2"
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:10",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): the RK method with coefficients (A, b) be absolutely monoton"
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:11",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-bare-subject): Given a RK method with coefficients (A, b), we"
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:12",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N3-hedge): seems"
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:13",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): Like Runge–Kutta methods, relaxation Runge–Kutta methods automatically"
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:14",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): when used as RRK methods"
+  },
+  {
+   "id": "ketcheson_2019_relaxation_rk:15",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-quantifier): general the allowable step size for an RRK method"
+  },
+  {
+   "id": "kurganov_tadmor_2000_central:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-demonstrative): these central schemes"
+  },
+  {
+   "id": "kurganov_tadmor_2000_central:02",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): improved"
+  },
+  {
+   "id": "kurganov_tadmor_2000_central:03",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): At the same time, this family of central schemes suffers from excessive numerical viscosity when a sufficiently small ti"
+  },
+  {
+   "id": "kurganov_tadmor_2000_central:04",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): In this paper we introduce a new family of central schemes which retain the simplicity of being independent of the eigen"
+  },
+  {
+   "id": "kurganov_tadmor_2000_central:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): our new central schemes maintain their high-resolution independent of O(1/Δt), a"
+  },
+  {
+   "id": "kurganov_tadmor_2000_central:06",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "central_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "scalar_conservation_law",
+      "dimension": 1
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is nonoscillatory in the sense of satisfying the total-variation diminishing property in the one-dimensional case and the maximum principle in two-space dimensions.",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "kurganov_tadmor_2000_central:07",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): Consider the scalar semi-discrete central scheme (4.2), with intermediate values u^±_{j±1/2} in (4.5) based on approxima"
+  },
+  {
+   "id": "kurganov_tadmor_2000_central:08",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): are the numerical fluxes given in (4.17)–(4.19); let their numerical derivatives"
+  },
+  {
+   "id": "kurganov_tadmor_2000_central:09",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "central_scheme",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "satisfies the maximum principle (5.4).",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "kurganov_tadmor_2000_central:10",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "central_scheme",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "satisfies the maximum principle (5.4).",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:01",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): can be constructed"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:02",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "equality"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is that the momentum flux should be of the form f^m_{j+1/2} = p̃_{j+1/2} + ū_{j+1/2} f^ρ_{j+1/2} where ū_{j+1/2} = (u_j + u_{j+1})/2 and p̃_{j+1/2}, f^ρ_{j+1/2} are any consistent approximations to the pressure and the mass flux.",
+     "note": "candidate claim kinds (registry): stated_identity"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): Here we enforce approximate or exact entropy consistency which leads to a unique"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:04",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-bare-subject): As a consequence novel entropy conservative flux that also"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): are centered and some dissipation has to be added"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:06",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): We construct"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "Secondly, we use entropy-variable based matrix dissipation flux which leads to kinetic energy and entropy stable schemes.",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:08",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-demonstrative): These schemes"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:09",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): is proposed"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:10",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for the Euler equations which also preserves the kinetic ene"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:11",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 2,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      },
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "are central in nature and hence lead to second order accurate schemes.",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:12",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule negation): not"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:13",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "scalar_conservation_law",
+      "dimension": "unspecified"
+     },
+     "property": "stability",
+     "property_params": {
+      "sense": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "We have constructed scalar and matrix dissipation schemes which preserve the stability properties.",
+     "note": "candidate claim kinds (registry): von_neumann_stable_under_cfl, stable_for_small_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:14",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): is shown to occur"
+  },
+  {
+   "id": "chandrashekar_2013_kep_es:15",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): The matrix dissipation schemes"
+  },
+  {
+   "id": "guermond_popov_2016_invariant_domains:01",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for the method"
+  },
+  {
+   "id": "guermond_popov_2016_invariant_domains:02",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): is proved"
+  },
+  {
+   "id": "guermond_popov_2016_invariant_domains:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for every admissible entropy of the system"
+  },
+  {
+   "id": "guermond_popov_2016_invariant_domains:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 1,
+      "bound": "at_least",
+      "in": "space",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      },
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is formally first-order accurate in space and can be made high-order in time by using Strong Stability Preserving algorithms.",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    },
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "stability",
+     "property_params": {
+      "sense": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is formally first-order accurate in space and can be made high-order in time by using Strong Stability Preserving algorithms.",
+     "note": "candidate claim kinds (registry): von_neumann_stable_under_cfl, stable_for_small_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "guermond_popov_2016_invariant_domains:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): Let A ⊂ 𝒜 be an invariant set for (1.1) in the sense of Definition 2.3. Assume that A is convex and λ_max(A) := max_{n ∈"
+  },
+  {
+   "id": "guermond_popov_2016_invariant_domains:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): we have the following"
+  },
+  {
+   "id": "guermond_popov_2016_invariant_domains:07",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): {ν^n_K}_{K∈T_h} be defined by ν_K := max_{i≠j∈I(K)} λ_max(n_"
+  },
+  {
+   "id": "chen_shu_2017_esdg:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): semi-discrete high order discontinuous Galerkin (DG) methods"
+  },
+  {
+   "id": "chen_shu_2017_esdg:02",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule unresolved-reference): this property"
+  },
+  {
+   "id": "chen_shu_2017_esdg:03",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): we develop"
+  },
+  {
+   "id": "chen_shu_2017_esdg:04",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): f_S(u_j, u_l) is consistent and symmetric"
+  },
+  {
+   "id": "chen_shu_2017_esdg:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): the numerical flux f̂ at the element interface is entropy st"
+  },
+  {
+   "id": "chen_shu_2017_esdg:06",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "scalar_conservation_law",
+      "dimension": "unspecified"
+     },
+     "property": "monotone",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is monotone such that f̂ is a non-decreasing function of its first argument and a non-increasing function of its second argument. Then f̂ is entropy stable.",
+     "note": "candidate claim kinds (registry): monotone_under_cfl"
+    },
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "scalar_conservation_law",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is monotone such that f̂ is a non-decreasing function of its first argument and a non-increasing function of its second argument. Then f̂ is entropy stable.",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "chen_shu_2017_esdg:07",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): that the Riemann solver also satisfies the entropy inequalit"
+  },
+  {
+   "id": "chen_shu_2017_esdg:08",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-bare-subject): Godunov flux"
+  },
+  {
+   "id": "chen_shu_2017_esdg:09",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule negation): not"
+  },
+  {
+   "id": "chen_shu_2017_esdg:10",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): α_j > 0, u_j ∈ Ω for 0 ≤ j ≤ k with Σ_{j=0}^k α_j = 1. Defin"
+  },
+  {
+   "id": "chen_shu_2017_esdg:11",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule negation): not"
+  },
+  {
+   "id": "chen_shu_2017_esdg:12",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule negation): not"
+  },
+  {
+   "id": "chen_shu_2017_esdg:13",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): that f_{1,S} and f_{2,S} are symmetric and consistent"
+  },
+  {
+   "id": "chen_shu_2017_esdg:14",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): f̂(u, u_out, n) is Godunov flux or HLL flux and u_out is tak"
+  },
+  {
+   "id": "chen_shu_2017_esdg:15",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "convection_diffusion",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is entropy stable.",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "cockburn_shu_2001_rkdg_review:01",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): They combine a special class of Runge–Kutta time discretizations, that allows th"
+  },
+  {
+   "id": "cockburn_shu_2001_rkdg_review:02",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): The resulting RKDG methods"
+  },
+  {
+   "id": "cockburn_shu_2001_rkdg_review:03",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:representable_as",
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is TVDM",
+     "note": "candidate claim kinds (registry): tvd_under_cfl, tvd_monotone_class, tvd_limiter_class, tvd_incremental_form, tvd_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "cockburn_shu_2001_rkdg_review:04",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): that for j = 1,..., N |δ| (|f̂(a,·)|_Lip/Δ_{j+1} + |f̂(·,b)|"
+  },
+  {
+   "id": "cockburn_shu_2001_rkdg_review:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): that for j = 1,..., N |δ| (|f̂(a,·)|_Lip/Δ_{j+1} + |f̂(·,b)|"
+  },
+  {
+   "id": "cockburn_shu_2001_rkdg_review:06",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): we have |ū^n_h|_{TV(0,1)} ≤ |u_0|_{TV(0,1)} + CMQ, ∀ n = 0,..., L where L Δx ≤ Q"
+  },
+  {
+   "id": "cockburn_shu_2001_rkdg_review:07",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): efficient"
+  },
+  {
+   "id": "barsukow_uzh_notes:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-bare-subject): For linear advection, a conditionally von-Neumann-stable first-order discretization"
+  },
+  {
+   "id": "barsukow_uzh_notes:02",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): iff its amplification factor A satisfies |A(k)| ≤ 1 ∀ k ∈ R"
+  },
+  {
+   "id": "barsukow_uzh_notes:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): iff for any sequence (q^n_i)_{i∈Z} ∈ ℓ¹ such that H(q) ∈ ℓ¹"
+  },
+  {
+   "id": "barsukow_uzh_notes:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "convergence",
+     "property_params": {
+      "limit": "weak_solution"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:consistency",
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is bounded TV(q_k) ≤ C and that q_k converges in L¹_loc((0, ∞) × R) a.e. to a function q ∈ L¹_loc. Then q is a weak solution of ∂_t q + ∂_x f(q) = 0 with initial data q_0.",
+     "note": "candidate claim kinds (registry): converges_to_riemann_solution"
+    },
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "limit_weak_solution",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:consistency",
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is bounded TV(q_k) ≤ C and that q_k converges in L¹_loc((0, ∞) × R) a.e. to a function q ∈ L¹_loc. Then q is a weak solution of ∂_t q + ∂_x f(q) = 0 with initial data q_0.",
+     "note": "candidate claim kinds (registry): limit_is_weak_solution"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "barsukow_uzh_notes:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): the conditions of the Lax-Wendroff theorem 8.4. If the numer"
+  },
+  {
+   "id": "barsukow_uzh_notes:06",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "conservative_scheme",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "conservation",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is conservative.",
+     "note": "candidate claim kinds (registry): conservative, conservation_class"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "barsukow_uzh_notes:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is endowed with a discrete entropy inequality.",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "barsukow_uzh_notes:08",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): For every sequence Δx_k → 0, q_k converges in L¹_loc to the"
+  },
+  {
+   "id": "barsukow_uzh_notes:09",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): A conservative and consistent numerical method"
+  },
+  {
+   "id": "barsukow_uzh_notes:10",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:e_scheme): E-method"
+  },
+  {
+   "id": "barsukow_uzh_notes:11",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): as long as Δt/Δx < 1/(2 max|f′(q)|) and D^Godunov_{i+1/2} ≤"
+  },
+  {
+   "id": "barsukow_uzh_notes:12",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "linear_advection",
+      "dimension": "unspecified"
+     },
+     "property": "stability",
+     "property_params": {
+      "sense": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "existential_bound",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_some"
+     ],
+     "alternative": [
+      {
+       "tie": "T2"
+      },
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "The following numerical methods for linear advection ∂_t q + c∂_x q = 0 are conditionally stable and second order accurate",
+     "note": "candidate claim kinds (registry): von_neumann_stable_under_cfl, stable_for_small_cfl"
+    },
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "linear_advection",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 2,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "existential_bound",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_some",
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      },
+      {
+       "tie": "T2"
+      },
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "The following numerical methods for linear advection ∂_t q + c∂_x q = 0 are conditionally stable and second order accurate",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "barsukow_uzh_notes:13",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "linear_advection",
+      "dimension": "unspecified"
+     },
+     "property": "stability",
+     "property_params": {
+      "sense": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is stable and second-order accurate",
+     "note": "candidate claim kinds (registry): von_neumann_stable_under_cfl, stable_for_small_cfl"
+    },
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "linear_advection",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 2,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      },
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is stable and second-order accurate",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "barsukow_uzh_notes:14",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): A linear numerical method"
+  },
+  {
+   "id": "barsukow_uzh_notes:15",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): A TVD numerical method"
+  },
+  {
+   "id": "jiang_shu_1993_dg_cell_entropy:01",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-subject): We prove "
+  },
+  {
+   "id": "jiang_shu_1993_dg_cell_entropy:02",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for the square entropy in multi space dimensions"
+  },
+  {
+   "id": "jiang_shu_1993_dg_cell_entropy:03",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): Limiters to enforce total variation or maximum norm stability"
+  },
+  {
+   "id": "shu_osher_1988_eno2:01",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): improvements"
+  },
+  {
+   "id": "shu_osher_1988_eno2:02",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N3-hedge): seems"
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:01",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): are enforced by the addition of a relaxation parameter that multiplies the Runge"
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:02",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): desirable"
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:03",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "conservative_scheme",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "conservation",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is a root of (2.4), is conservative.",
+     "note": "candidate claim kinds (registry): conservative, conservation_class"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:04",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): the weights bi are non-negative and γn ≥ 0"
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): a Runge–Kutta method be given with coefficients such that su"
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): r'(1) > 0"
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "runge_kutta",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 2,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "existential_bound",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_some",
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "satisfies sum b_i a_ij > 0 and sum_{i,j} b_i (a_ij − b_j) < 0, which is true for all (at least) second order accurate schemes.  If η''(u^n)(f_0, f_0) > 0, r (2.4) has a positive root for sufficiently small ∆t > 0.",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:08",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): has order p − 1. 2. The relaxation method interpreting u^{n+1}_γ ≈ u(t_n + γn ∆t"
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:09",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): W be a Banach space, ψ : [0, T] × H → W a smooth function, a"
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:10",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): is smooth and the given Runge–Kutta method is p-th order accurate, r(γ = 1) = O("
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:11",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "positivity",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "are satisfied. Hence, there exists a unique positive root γn of r (2.4). Consider the IDT/RRK method defined by (1.5a) & (2.1) and suppose that the given Runge",
+     "note": "candidate claim kinds (registry): positive_under_cfl, positive_depth_under_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:12",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): If this root is used to define IDT/RRK methods by (1.5a) & ("
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:13",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): have proposed, analyzed, and demonstrated a general approach which allows any Ru"
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:14",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule named-member): such as"
+  },
+  {
+   "id": "ranocha_etal_2020_rrk_entropy:15",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for the solution of a scalar algebraic equation at each time"
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): is presented"
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:02",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): are constructed"
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): Thus, in the convex flux case, we prove convergence to the unique physically cor"
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "limiter_modified_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "hyperbolic_system",
+      "dimension": "unspecified",
+      "base": "conservative_scheme"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "satisfy an entropy inequality.",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): max u_j(0) = M, min u_j(0) = m"
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:06",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "general_scheme",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "scalar_conservation_law",
+      "dimension": 1
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "equality"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [
+      {
+       "tie": "unlisted",
+       "changes": {
+        "class_params.problem": "hyperbolic_system"
+       }
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is at most first accurate at nonsonic critical points of u. (A sonic point u is one such that f'(u) = 0.)",
+     "note": "candidate claim kinds (registry): stated_identity"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "hyperbolic_system",
+      "dimension": "unspecified"
+     },
+     "property": "convergence",
+     "property_params": {
+      "limit": "weak_solution"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:consistency"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "The approximation defined through (3.11) with u_0 ∈ L^1 ∩ L^∞ ∩ BV, defines u_Δ(x,t) having the property, that as Δ → 0, there exists a converging subsequence u_Δ'(x,t) which converges in L^∞(L^1(R), [0,T]), to a weak solution of (1.1).",
+     "note": "candidate claim kinds (registry): converges_to_riemann_solution"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:08",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 2,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is second order accurate, except at isolated zeros of h_1(w,w)w_x or h_0(w,w)w_x.",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:09",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): provided that inequalities (4.6) and (4.11) are valid"
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:10",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): provided that the initial data is in BV"
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:11",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): is true with u_0 a smooth function of u_L, and −u_L small enough."
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:12",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "hyperbolic_system",
+      "dimension": "unspecified"
+     },
+     "property": "convergence",
+     "property_params": {
+      "limit": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl",
+      "unstated:conservation_form",
+      "unstated:consistency"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "converges as Δ → 0 in L^∞(L^1(R), [0,T]), to the unique solution of (1.1).",
+     "note": "candidate claim kinds (registry): converges_to_riemann_solution"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "osher_chakravarthy_1983_entropy:13",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "hyperbolic_system",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "have, for Δ small enough, (a) sufficiently small oscillation, and (b) the property that eigenvalues corresponding to linearly degenerate fields stay bounded away from zero, then bounded a.e. limits of the approximate solution satisfy the entropy inequality (1.7).",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "yee_1989_tvd_tm:01",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): improvement"
+  },
+  {
+   "id": "yee_1989_tvd_tm:02",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule negation): no"
+  },
+  {
+   "id": "yee_1989_tvd_tm:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule negation): not"
+  },
+  {
+   "id": "yee_1989_tvd_tm:04",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule prose-history): advantages"
+  },
+  {
+   "id": "yee_1989_tvd_tm:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): gives results very similar to the generalized van Leer flux-vector splitting for"
+  },
+  {
+   "id": "yee_1989_tvd_tm:06",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): better"
+  },
+  {
+   "id": "yee_1989_tvd_tm:07",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): better"
+  },
+  {
+   "id": "yee_1989_tvd_tm:08",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "limiter_modified_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified",
+      "base": "conservative_scheme"
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is the most accurate among (4.33c) - (4.33e) for the symmetric TVD scheme.",
+     "note": "candidate claim kinds (registry): tvd_under_cfl, tvd_monotone_class, tvd_limiter_class, tvd_incremental_form, tvd_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "yee_1989_tvd_tm:09",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): As for the upwind schemes, limiters (4.34d) and (4.34e)"
+  },
+  {
+   "id": "yee_1989_tvd_tm:10",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): better"
+  },
+  {
+   "id": "perthame_shu_1993_positivity:01",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): whenever the under- lying one dimensional first order buildi"
+  },
+  {
+   "id": "perthame_shu_1993_positivity:02",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-bare-subject): Appropriate limitation to achieve high order positivity preserving reconstruction"
+  },
+  {
+   "id": "perthame_shu_1993_positivity:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): h(., .) satisfies Assumption 1. If the reconstructed nodal v"
+  },
+  {
+   "id": "perthame_shu_1993_positivity:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "positivity",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "the nodal values have positive density and pressure.",
+     "note": "candidate claim kinds (registry): positive_under_cfl, positive_depth_under_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "perthame_shu_1993_positivity:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): h(·,·,·) satisfy (3.5)-(3.6) and the one dimensional positiv"
+  },
+  {
+   "id": "perthame_shu_1993_positivity:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): h satisfy the one dimensional positivity property Assumption"
+  },
+  {
+   "id": "perthame_shu_1993_positivity:07",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for one and two space dimensions"
+  },
+  {
+   "id": "shu_am257_notes:01",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): the solution {u_j^n} to a conservative scheme converges (as"
+  },
+  {
+   "id": "shu_am257_notes:02",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "conservative_scheme",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "monotone",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "Good properties of monotone schemes",
+     "note": "candidate claim kinds (registry): monotone_under_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "shu_am257_notes:03",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): Solutions to monotone schemes"
+  },
+  {
+   "id": "shu_am257_notes:04",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): Monotone schemes"
+  },
+  {
+   "id": "shu_am257_notes:05",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): A TVD scheme"
+  },
+  {
+   "id": "shu_am257_notes:06",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "general_scheme",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "explicit",
+      "problem": "linear_advection",
+      "dimension": 1
+     },
+     "property": "monotone",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "For linear schemes, monotonicity-preserving ⇒ monotone.",
+     "note": "candidate claim kinds (registry): monotone_under_cfl"
+    }
+   ],
+   "note": "rule-based reading; dropped: no-kind (property-without-kind:monotonicity_preserving)"
+  },
+  {
+   "id": "shu_am257_notes:07",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): For linear schemes, monotonicity-preserving and TVD schemes"
+  },
+  {
+   "id": "shu_am257_notes:08",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-bare-subject): A linear monotone (TVD) scheme"
+  },
+  {
+   "id": "shu_am257_notes:09",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): a scheme can be written as ū_j^{n+1} = ū_j + λ(C_{j+1/2} ∆+ū"
+  },
+  {
+   "id": "shu_am257_notes:10",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): TVD schemes"
+  },
+  {
+   "id": "shu_am257_notes:11",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): In 2D, TVD schemes"
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:01",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for linear advection problems without any additional time st"
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:02",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): For general nonlinear convection-dominated problems, we prove that the proposed flux limiter introduces up to O(∆x^3 + ∆"
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): if u_M − (ū_j − λ(Ĥ^rk_{j+1/2} − ĥ_{j−1/2})) < 0"
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:04",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): For the cases stated in Theorem 3.2 and 3.3: f'(u) > 0 or f'(u) < 0, with λ max_u |f'(u)| ≤ 1, the estimate |Ĥ^rk_{j+1/2"
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:05",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "limiter_modified_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified",
+      "base": "conservative_scheme"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "equality"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "premise:monotone"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "holds with k = 1, p = 3",
+     "note": "candidate claim kinds (registry): stated_identity"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): have successfully generalized the MPP flux limiters to the high order FV RK WENO"
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:07",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): For a special case, f'(u) > 0 or f'(u) < 0, we provide a complete analysis that the original high order FV RK WENO schem"
+  },
+  {
+   "id": "yang_xiong_qiu_xu_2014_mpp_fv:08",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): For a general setting, we rely on the Taylor expansion around extrema to prove that the FV RK schemes with MPP flux limi"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:01",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "central_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "scalar_conservation_law",
+      "dimension": 1
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is TVD,  if its modified numerical flux, gj , satisfies the following generalized CFL condition, λ|∆gj+ 12 /∆vj+ 12 | ≤ 1/2, ∆gj+ 12 ≡ gj+1 − gj .",
+     "note": "candidate claim kinds (registry): tvd_under_cfl, tvd_monotone_class, tvd_limiter_class, tvd_incremental_form, tvd_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:02",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): the family of high-resolution central differencing schemes (3.2), (3.3)"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:03",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): the family of high resolution central differencing schemes (3.2), (3.16)"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:04",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): the family of high resolution central differencing schemes (3.2), (3.17)"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:05",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): the following inequality holds λ ∫_{vj}^{vj+1} (g(v) − f (v))dv − R^U_{j+ 12} (g"
+  },
+  {
+   "id": "nessyahu_tadmor_1990_central:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): 2. Total Variation Diminishing property"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): Optimal SSP schemes"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:02",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): An optimal low-storage SSP scheme"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:03",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): we present"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:04",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "runge_kutta",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "explicit",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "ssp",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "premise:ssp"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is SSP  provided ∆t ≤ c∆tF E , where c is the CFL coefficient c ≡ min_{i,k} αik/βik .",
+     "note": "candidate claim kinds (registry): ssp_preserves, ssp_class_preserves"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:05",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "runge_kutta",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "explicit",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "ssp",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is SSP  provided ∆t ≤ c∆tF E , where c is the CFL coefficient c ≡ min_{i,k} αik/|βik| , where βik L(·) is replaced by βik L̃(·) whenever βik is negative.",
+     "note": "candidate claim kinds (registry): ssp_preserves, ssp_class_preserves"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): if k = i − 1, 0 otherwise"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:07",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): a method of the form (3) with αik , βik ≥ 0 has a CFL coeffi"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:08",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): if k = i − 1, 0 otherwise, βik = 1/(s−1) if k = i − 1, 0 oth"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:09",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): We have presented new optimal SSPRK time discretization methods of orders 1 thro"
+  },
+  {
+   "id": "spiteri_ruuth_2002_ssp:10",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): better"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:01",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "euler",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is extended, guaranteeing high-order for general symmetric and consistent numerical fluxes and investigating entropy stability in a generalised framework of summation-by-parts operators applicable to multiple dimensions and simplex elements.",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:02",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): is described explicitly and used to derive several new fluxes."
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for several entropy conservative fluxes enhanced with local"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "euler",
+      "dimension": "unspecified"
+     },
+     "property": "consistency",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is smooth, consistent with the flux f , and symmetric, the volume terms (11) are an approximation to ∂x f of the same order of accuracy as the SBP derivative matrix D .",
+     "note": "candidate claim kinds (registry): consistent"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): if the numerical (surface) flux f num is entropy conservativ"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): that the numerical density flux f%num can be written as f%nu"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:07",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): is used with λ ≥ max(|vi |, |vi+1 |), the first order FV scheme (110) preserves "
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:08",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): has been proven"
+  },
+  {
+   "id": "ranocha_2018_ec_fluxes:09",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): if they are enhanced with local Lax-Friedrichs type dissipat"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:01",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "eno",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "scalar_conservation_law",
+      "dimension": 1
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "mesh_condition",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "In [22], two of the authors constructed uniformly high order accurate finite volume and discontinuous Galerkin (DG) schemes satisfying a strict maximum principle  for scalar conservation laws on rectangular meshes.",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading; dropped: out-of-scope (N5-high-order-only)"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:02",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for compressible Euler equations in [23]"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule named-member): (e.g."
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:04",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for DG or finite volume schemes solving two-dimensional inco"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for density and pressure) high order DG or finite volume sch"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule sufficient-condition-form): a sufficient condition is"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "dg",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "equality"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is consistent: H(M, M, · · · , M ) = M .",
+     "note": "candidate claim kinds (registry): stated_identity"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:08",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule sufficient-condition-form): a sufficient condition is"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:09",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-quantifier): general framework of constructing arbitrarily high order accurate maximum-principle-satisfying schemes"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:10",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule named-member): (e.g."
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:11",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule unresolved-reference): the same result"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:12",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule unresolved-reference): The result"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:13",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for compressible Euler equation in [14, 23] to arbitrarily h"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:14",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule unresolved-reference): the same idea"
+  },
+  {
+   "id": "zhang_xia_shu_2012_triangles:15",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): robust"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:01",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for the square entropy U (u) = 1/2 u² with some consistent n"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:02",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): satisfies d/dt ∫_Ω u²h dx ≤ 0 which implies that ‖uh (t)‖ ≤ ‖uh (0)‖ ≤ ‖u(0)‖"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:03",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "stability",
+     "property_params": {
+      "sense": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "premise:ssp"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is stable  under a CFL condition ∆t ≤ α∆tF E . For the second and third order schemes, α = 1. The 4-stage, third order method has α = 2. The 5-stage, 4-th order method has α = 1.508.",
+     "note": "candidate claim kinds (registry): von_neumann_stable_under_cfl, stable_for_small_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "incremental_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "boundary_condition",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is TVD TV(un+1h ) ≤ TV(unh ) where the total variation is defined as TV(uh ) = Σ_i |∆+ ūi |",
+     "note": "candidate claim kinds (registry): tvd_under_cfl, tvd_monotone_class, tvd_limiter_class, tvd_incremental_form, tvd_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:05",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "polynomial_limiter",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "scalar_conservation_law",
+      "dimension": 1
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [
+      {
+       "tie": "unlisted",
+       "changes": {
+        "class_params.problem": "hyperbolic_system"
+       }
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is TVD in the means",
+     "note": "candidate claim kinds (registry): tvd_under_cfl, tvd_monotone_class, tvd_limiter_class, tvd_incremental_form, tvd_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:06",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): is satisfied, then TVM(un+1h ) ≤ TVM(unh ) + CM h"
+  },
+  {
+   "id": "chandrashekar_2019_dg_notes:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "polynomial_limiter",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "linear_system",
+      "dimension": 1
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is total variation diminishing in the means with the TVD limiter and total variation bounded with the TVB limiter, where the total variation is defined as TVM(uh ) = Σ_i Σ_{j=1}^m |ui,j − ui−1,j |",
+     "note": "candidate claim kinds (registry): tvd_under_cfl, tvd_monotone_class, tvd_limiter_class, tvd_incremental_form, tvd_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading; dropped: no-kind (property-without-kind:tvb)"
+  },
+  {
+   "id": "shi_hu_shu_2002_negative_weights:01",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N3-hedge): may"
+  },
+  {
+   "id": "shi_hu_shu_2002_negative_weights:02",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-bare-subject): WENO procedures cannot be applied directly to obtain a stable scheme if negative linear weights"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:01",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "scalar_conservation_law",
+      "dimension": 1
+     },
+     "property": "convergence",
+     "property_params": {
+      "limit": "weak_solution"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl",
+      "unstated:consistency"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is shown that difference schemes containing more numerical viscosity will necessarily converge to the unique, physically relevant weak solution of the approximated conservative equation.",
+     "note": "candidate claim kinds (registry): converges_to_riemann_solution"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:02",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): entropy satisfying convergence follows"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:03",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "scalar_conservation_law",
+      "dimension": 1
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "has a total variation non-increasing  provided its numerical viscosity coefficient, Qν+1/2 , satisfies λ|∆fν+1/2/∆vν+1/2| ≤ Qν+1/2 ≤ 1.",
+     "note": "candidate claim kinds (registry): tvd_under_cfl, tvd_monotone_class, tvd_limiter_class, tvd_incremental_form, tvd_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:04",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): holds."
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): For v±ν±1/2 given by v−ν−1/2 = vν − λ(fν − fν−1) − QGν−1/2 ∆"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): For v±ν±1/2 , given by v−ν−1/2 = vν − λ(fν − fν−1) − QMν−1/2"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:07",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): An E scheme"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:08",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): A conservative difference scheme"
+  },
+  {
+   "id": "tadmor_1983_numerical_viscosity:09",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): holds. Then, the scheme satisfies the entropy condition,"
+  },
+  {
+   "id": "suresh_huynh_1997_mp:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): is presented"
+  },
+  {
+   "id": "suresh_huynh_1997_mp:02",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-demonstrative): these schemes"
+  },
+  {
+   "id": "suresh_huynh_1997_mp:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): under a time step restriction"
+  },
+  {
+   "id": "droniou_2008_fv_notes:01",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): c > 0 and assume that δt > 0 and δx > 0 are such that δt/δx"
+  },
+  {
+   "id": "droniou_2008_fv_notes:02",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): c > 0. For δt > 0 and δx > 0, let uδt,δx : [0, ∞[×R → R be t"
+  },
+  {
+   "id": "droniou_2008_fv_notes:03",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): ∀n ≥ 0 , ∀i ∈ Z : inf_j unj ≤ un+1i ≤ sup_j unj ."
+  },
+  {
+   "id": "droniou_2008_fv_notes:04",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): that F is a monotone numerical flux for (2.1.1) and denote b"
+  },
+  {
+   "id": "droniou_2008_fv_notes:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): that F is a monotone numerical flux for (2.1.1)"
+  },
+  {
+   "id": "droniou_2008_fv_notes:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): that F is a monotone numerical flux for (2.1.1)"
+  },
+  {
+   "id": "droniou_2008_fv_notes:07",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): that F is a monotone numerical flux for (2.1.1)"
+  },
+  {
+   "id": "droniou_2008_fv_notes:08",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): that F is a monotone numerical flux for (2.1.1)"
+  },
+  {
+   "id": "droniou_2008_fv_notes:09",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): that F is a monotone numerical flux for (2.1.1)"
+  },
+  {
+   "id": "droniou_2008_fv_notes:10",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): Let u = (ui )i∈Z and v = (vi )i∈Z be two bounded sequences, A = inf i∈Z ui and B"
+  },
+  {
+   "id": "droniou_2008_fv_notes:11",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): u = (ui )i∈Z and v = (vi )i∈Z are bounded sequences which sa"
+  },
+  {
+   "id": "droniou_2008_fv_notes:12",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): if uni ∈ [uni−1 , mni ], b) Lipschitz-continuous with consta"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): A new second-order method"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:02",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "general_scheme",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "explicit",
+      "problem": "hyperbolic_system",
+      "dimension": 1
+     },
+     "property": "positivity",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "preserves all the known invariant domains of the Euler system: positivity of the density, positivity of the internal energy and the local minimum principle on the specific entropy.",
+     "note": "candidate claim kinds (registry): positive_under_cfl, positive_depth_under_cfl"
+    }
+   ],
+   "note": "rule-based reading; dropped: no-kind (property-without-kind:invariant_domain)"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:03",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:invariant_domain): invariant domain"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:04",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:invariant_domain): invariant domain"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:05",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N2-numerical-experiments): Numerical tests"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): i ∈ I. Assume (2.7) and 1 + 2τ dL,nii/mi ≥ 0. (i) Let smin i"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:07",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): Ψ(u) : A → R be a quasiconcave function. Assume that the lim"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:08",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): if Ψ(UL,n+1 i + Pij ) ≥ 0, max{ℓ ∈ [0, 1] | Ψ(UL,n+1 i + ℓPi"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:09",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for all ℓ ∈ [0, ℓi,ρj ]"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:10",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for all ℓ ∈ [0, ℓi,ej ]"
+  },
+  {
+   "id": "guermond_etal_2018_convex_limiting:11",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): t0 be defined as follows: (i) If Ψ(UL,n+1 i + Pij ) ≥ 0"
+  }
+ ]
+}
