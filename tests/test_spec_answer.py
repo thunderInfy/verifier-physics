@@ -30,6 +30,7 @@ def _load(name, path):
 
 T = _load("test_run_later_for_spec_answer", ROOT / "tests" / "test_run_later.py")
 L, SET, needs_pin = T.L, T.SET, T.needs_pin
+_pin_commit = T._pin_commit                       # the fixture `needs_pin` names
 HUGE = "70e7408073140154"            # a number literal the pin's parser reads exactly: no answer (docs/FAULTS.md)
 
 
