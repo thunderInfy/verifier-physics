@@ -25,6 +25,8 @@ Entry 20261211T212426Z part 7(c), with 20261211T212939Z and 20261211T213146Z. ne
 
 C3 false verdicts with the new code: a6: {'false_REFUTED_counted': 0, 'false_REFUTED_reader_alone': 0, 'false_VERIFIED_counted': 0, 'VERIFIED_UNDER_on_not_correct_truth': 0, 'false_VERIFIED_reader_alone': 0}; a4: {'false_REFUTED_counted': 0, 'false_REFUTED_reader_alone': 0, 'false_VERIFIED_counted': 0, 'VERIFIED_UNDER_on_not_correct_truth': 13, 'false_VERIFIED_reader_alone': 0}.
 
+VERIFIED-UNDER (A4's verdict on the a4 stack; equal to main's on every case here, judged in out/STEP2_A4.md): the hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error bound would be its own amendment).
+
 Round 2 outcomes with the new code: A: {'ok': 2278, 'unknown_ok': 972, 'unknown_ec': 70, 'undecided': 6}; B: {'ok': 1345, 'unknown_ec': 13, 'unknown_ok': 617}; C: {'ok': 1236, 'unknown_ok': 434, 'unknown_ec': 32, 'undecided': 1}.
 
 ## Every change

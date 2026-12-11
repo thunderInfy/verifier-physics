@@ -35,6 +35,9 @@ sys.path.insert(0, str(HERE))
 import run_toys_a2x as RX  # noqa: E402  (pinned(), main_module(); nothing runs on import)
 
 VIII = "(A2: index name"
+PHYSICAL = ("hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common "
+            "case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error "
+            "bound would be its own amendment)")      # run_toys_a4.PHYSICAL, A4's reporting rule
 A6_SETS = {"a2x": HERE / "toys" / "a2x", "a2gap": HERE / "toys" / "a2gap", "a2": HERE / "toys" / "a2",
            "a1": HERE / "toys" / "a1", "a5": HERE / "toys" / "a5", "a3prime": EC / "reader" / "toys" / "a3prime",
            "a3": HERE / "toys" / "a3", "a6": HERE / "toys" / "a6"}
@@ -335,7 +338,8 @@ def report():
                      f"tag counts equal main's: {x['tag_counts_equal_main']} | {x['viii_reasons']} (reasons) / - | "
                      f"{x['outcomes'].get('crash', 0)} |")
     L += ["", "C3 false verdicts with the new code: " + "; ".join(f"{k}: {v['false']}" for k, v in C.items()) + ".",
-          ""]
+          "", "VERIFIED-UNDER (A4's verdict on the a4 stack; equal to main's on every case here, judged in "
+          "out/STEP2_A4.md): the " + PHYSICAL + ".", ""]
     if R:
         L += ["Round 2 outcomes with the new code: " + "; ".join(f"{b}: {x['outcomes']}" for b, x in R.items())
               + ".", ""]
