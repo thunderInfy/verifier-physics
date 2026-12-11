@@ -1,0 +1,96 @@
+{
+ "A": {
+  "cases": 3326,
+  "outcomes": {
+   "ok": 2278,
+   "unknown_ok": 972,
+   "unknown_ec": 70,
+   "undecided": 6
+  },
+  "truth_x_verdict": {
+   "EC / UNKNOWN": 70,
+   "EC / VERIFIED": 517,
+   "error / UNKNOWN": 72,
+   "not EC / REFUTED": 1761,
+   "not EC / UNKNOWN": 900,
+   "undecided / UNKNOWN": 6
+  },
+  "tag_counts": {
+   "dispatch:unique": 0,
+   "base:evalpoly": 0,
+   "base:sum-static": 0,
+   "ctor:SVector": 2127,
+   "ctor:SVector:fragment": 2127
+  },
+  "main_v4_tag_counts": {
+   "base:evalpoly": 0,
+   "base:sum-static": 0,
+   "ctor:SVector": 2127,
+   "ctor:SVector:fragment": 2127
+  },
+  "other_tag_counts_equal_main": true,
+  "changed_vs_main_v4": []
+ },
+ "B": {
+  "cases": 1975,
+  "outcomes": {
+   "ok": 1345,
+   "unknown_ec": 13,
+   "unknown_ok": 617
+  },
+  "truth_x_verdict": {
+   "EC / UNKNOWN": 13,
+   "EC / VERIFIED": 162,
+   "error / UNKNOWN": 68,
+   "not EC / REFUTED": 1183,
+   "not EC / UNKNOWN": 549
+  },
+  "tag_counts": {
+   "dispatch:unique": 79,
+   "base:evalpoly": 0,
+   "base:sum-static": 0,
+   "ctor:SVector": 1345,
+   "ctor:SVector:fragment": 1345
+  },
+  "main_v4_tag_counts": {
+   "base:evalpoly": 0,
+   "base:sum-static": 0,
+   "ctor:SVector": 1345,
+   "ctor:SVector:fragment": 1345
+  },
+  "other_tag_counts_equal_main": true,
+  "changed_vs_main_v4": []
+ },
+ "C": {
+  "cases": 1703,
+  "outcomes": {
+   "ok": 1236,
+   "unknown_ok": 434,
+   "unknown_ec": 32,
+   "undecided": 1
+  },
+  "truth_x_verdict": {
+   "EC / UNKNOWN": 32,
+   "EC / VERIFIED": 284,
+   "error / UNKNOWN": 57,
+   "not EC / REFUTED": 952,
+   "not EC / UNKNOWN": 377,
+   "undecided / UNKNOWN": 1
+  },
+  "tag_counts": {
+   "dispatch:unique": 19,
+   "base:evalpoly": 0,
+   "base:sum-static": 0,
+   "ctor:SVector": 1204,
+   "ctor:SVector:fragment": 1204
+  },
+  "main_v4_tag_counts": {
+   "base:evalpoly": 0,
+   "base:sum-static": 0,
+   "ctor:SVector": 1204,
+   "ctor:SVector:fragment": 1204
+  },
+  "other_tag_counts_equal_main": true,
+  "changed_vs_main_v4": []
+ }
+}

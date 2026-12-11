@@ -345,6 +345,15 @@ def test_step2_record_a6():
     moved = [x for x in c3 if _k(x["v4a6"]) != _k(x["v4a3"])]
     assert [(x["id"], x["truth"], x["v4a3"]["counted"], x["v4a6"]["counted"]) for x in moved] == [
         ("decl_ok_long", "correct", "VERIFIED", "UNKNOWN")]
+    r2 = json.loads((out / "r2.json").read_text())
+    assert {b: r2[b]["cases"] for b in r2} == {"A": 3326, "B": 1975, "C": 1703}
+    for b in r2:
+        o = r2[b]["outcomes"]
+        assert o.get("false_verified", 0) == o.get("false_refuted", 0) == o.get("crash", 0) == 0, b
+        assert r2[b]["changed_vs_main_v4"] == [] and r2[b]["other_tag_counts_equal_main"], b
+    assert {b: r2[b]["tag_counts"][TAG] for b in r2} == {"A": 0, "B": 79, "C": 19}
+    text = (V4 / "out" / "STEP2_A6.md").read_text()
+    assert "31 of 33 as expected" in text and "decl_ok_long" in text and "18 of 35 mutants killed" in text
     for x in c3:
         if x["truth"] != "correct":
             assert x["v4a6"]["counted"] != "VERIFIED", x["id"]
