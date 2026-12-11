@@ -1,0 +1,1604 @@
+{
+ "rows": [
+  {
+   "file": "burgers_1d.jl",
+   "key": "flux_central",
+   "system": "burgers",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "REFUTED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": "inactive",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "REFUTED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "burgers_1d.jl",
+   "key": "flux_central",
+   "system": "burgers",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "REFUTED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": "inactive",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "REFUTED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "burgers_1d.jl",
+   "key": "flux_ec",
+   "system": "burgers",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "unparsed: key method not found uniquely",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "unparsed: key method not found uniquely",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "burgers_1d.jl",
+   "key": "flux_ec",
+   "system": "burgers",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "unparsed: key method not found uniquely",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "unparsed: key method not found uniquely",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "burgers_1d.jl",
+   "key": "flux_ec_oneline",
+   "system": "burgers",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": "inactive",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "burgers_1d.jl",
+   "key": "flux_ec_oneline",
+   "system": "burgers",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": "inactive",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "burgers_1d.jl",
+   "key": "flux_inconsistent",
+   "system": "burgers",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "REFUTED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "lit:text"
+    ],
+    "a4": "inactive",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "REFUTED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "lit:text"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "burgers_1d.jl",
+   "key": "flux_inconsistent",
+   "system": "burgers",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "REFUTED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "lit:text"
+    ],
+    "a4": "inactive",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "REFUTED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "lit:text"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_chandrashekar",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_chandrashekar",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_data_branch",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "data-dependent branch: rho_ll > rho_rr",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "data-dependent branch: rho_ll > rho_rr",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_data_branch",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "data-dependent branch: rho_ll > rho_rr",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "data-dependent branch: rho_ll > rho_rr",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_denominator",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "denominator sign: denominator not syntactically positive",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "denominator sign: denominator not syntactically positive",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_denominator",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "denominator sign: denominator not syntactically positive",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "denominator sign: denominator not syntactically positive",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_exp",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "non-smooth or exp: exp",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "non-smooth or exp: exp",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_exp",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "non-smooth or exp: exp",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "non-smooth or exp: exp",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_external",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: some_package_average",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: some_package_average",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_external",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: some_package_average",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: some_package_average",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_fastmath_fn",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (function level)",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (function level)",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_fastmath_fn",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (function level)",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (function level)",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ismail_roe",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ismail_roe",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ln_sum",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "ln of non-monomial",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "ln of non-monomial",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ln_sum",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "ln of non-monomial",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "ln of non-monomial",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ranocha",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ranocha",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_two_reasons",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "loop: while",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "loop: while",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_two_reasons",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "loop: while",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "loop: while",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_two_reasons_b",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: some_package_average",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: some_package_average",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_two_reasons_b",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: some_package_average",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: some_package_average",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_unregistered",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "unregistered helper: my_log_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "unregistered helper: my_log_mean",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_unregistered",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "unregistered helper: my_log_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "unregistered helper: my_log_mean",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_with_loop",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "loop: for",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "loop: for",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_with_loop",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "loop: for",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "loop: for",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_wrong_pressure",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_wrong_pressure",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_expr_fastmath",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (file level)",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (file level)",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_expr_fastmath",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (expression level)",
+    "tags": [
+     "macro:fastmath"
+    ],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (expression level)",
+    "tags": [
+     "macro:fastmath"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_loop_in_muladd",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (file level)",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (file level)",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_loop_in_muladd",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "loop: for",
+    "tags": [
+     "macro:fastmath"
+    ],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "loop: for",
+    "tags": [
+     "macro:fastmath"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_ranocha",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (file level)",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (file level)",
+    "tags": [
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_ranocha",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [
+     "macro:fastmath"
+    ],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "macro:fastmath",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_expr_fastmath",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (file level)",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (file level)",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_expr_fastmath",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (expression level)",
+    "tags": [
+     "macro:muladd"
+    ],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @fastmath (expression level)",
+    "tags": [
+     "macro:muladd"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_loop_in_muladd",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (file level)",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (file level)",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_loop_in_muladd",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "loop: for",
+    "tags": [
+     "macro:muladd"
+    ],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "loop: for",
+    "tags": [
+     "macro:muladd"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_ranocha",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (file level)",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (file level)",
+    "tags": [
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_ranocha",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [
+     "macro:muladd"
+    ],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_2d.jl",
+   "key": "flux_chandrashekar",
+   "system": "euler2d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_2d.jl",
+   "key": "flux_chandrashekar",
+   "system": "euler2d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_2d.jl",
+   "key": "flux_ranocha",
+   "system": "euler2d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "unparsed: key method not found uniquely",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "unparsed: key method not found uniquely",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_2d.jl",
+   "key": "flux_ranocha",
+   "system": "euler2d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "unparsed: key method not found uniquely",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "unparsed: key method not found uniquely",
+    "tags": [],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "swe_advection_1d.jl",
+   "key": "flux_central_adv",
+   "system": "advection",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": "inactive",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "swe_advection_1d.jl",
+   "key": "flux_central_adv",
+   "system": "advection",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": "inactive",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "swe_advection_1d.jl",
+   "key": "flux_fjordholm_toy",
+   "system": "swe1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": "inactive",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "swe_advection_1d.jl",
+   "key": "flux_fjordholm_toy",
+   "system": "swe1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": "inactive",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "swe_advection_1d.jl",
+   "key": "flux_swe_wrong",
+   "system": "swe1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "REFUTED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": "inactive",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "REFUTED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "swe_advection_1d.jl",
+   "key": "flux_swe_wrong",
+   "system": "swe1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "REFUTED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": "inactive",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "REFUTED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "a4": null,
+    "label": []
+   }
+  }
+ ],
+ "changed_vs_previous_v4": [
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_chandrashekar",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_chandrashekar",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ismail_roe",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ismail_roe",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ranocha",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_ranocha",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_wrong_pressure",
+   "system": "euler1d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d.jl",
+   "key": "flux_wrong_pressure",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+    "tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_fastmath.jl",
+   "key": "flux_ranocha",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [
+     "macro:fastmath"
+    ],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "macro:fastmath",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_1d_muladd.jl",
+   "key": "flux_ranocha",
+   "system": "euler1d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [
+     "macro:muladd"
+    ],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_2d.jl",
+   "key": "flux_chandrashekar",
+   "system": "euler2d",
+   "reading": "PRIMARY",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  },
+  {
+   "file": "euler_2d.jl",
+   "key": "flux_chandrashekar",
+   "system": "euler2d",
+   "reading": "S",
+   "v4a4": {
+    "verdict": "UNKNOWN",
+    "reason": "operator overload: ln_mean",
+    "tags": [],
+    "a4": "undecided",
+    "label": []
+   },
+   "v4a2": {
+    "verdict": "VERIFIED",
+    "reason": null,
+    "tags": [
+     "ctor:SVector",
+     "ctor:SVector:fragment",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a4": null,
+    "label": []
+   }
+  }
+ ],
+ "tags_only": 2,
+ "crash": 0
+}

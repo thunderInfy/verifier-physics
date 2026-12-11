@@ -41,7 +41,7 @@ import ec_interval as I  # noqa: E402
 from ec_poly import RF, rf_equal  # noqa: E402
 from ec_reader import read_literal, Scanner  # noqa: E402
 
-assert Path(PM.__file__).resolve().parent == HERE / "reader", PM.__file__
+assert Path(PM.__file__).resolve().parent == A2.HERE / "reader", PM.__file__   # A2.HERE: v4 (a mutant copy may live elsewhere)
 
 TAG_SQRT = "overload:package-math:sqrt"
 TAG_HELPER = {"ln_mean": "overload:package-math:ln_mean", "inv_ln_mean": "overload:package-math:inv_ln_mean"}
