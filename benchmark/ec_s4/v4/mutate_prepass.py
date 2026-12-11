@@ -8,6 +8,8 @@ reason codes, tags, absent tags, the pre-pass state) or the run crashes; otherwi
 reported with what it means. The toys are not changed for this round.
 
     uv run python benchmark/ec_s4/v4/mutate_prepass.py      # writes out/PREPASS_MUTATION.md and out/prepass_mutation.json
+    uv run python benchmark/ec_s4/v4/mutate_prepass.py --round2   # entry 20261211T073233Z: the same mutants on the
+        38 toys, plus the toys table (v4 and frozen); writes out/PREPASS_MUTATION_R2.md and out/prepass_mutation_r2.json
     uv run python benchmark/ec_s4/v4/mutate_prepass.py --one DIR   (internal: run the toys with DIR/muladd_prepass.py)
 """
 from __future__ import annotations
@@ -131,36 +133,75 @@ def mutated(text: str, old: str, new: str) -> str:
     return t.replace('HERE = Path(__file__).resolve().parent', f'HERE = Path({str(HERE)!r})', 1)
 
 
-def main() -> int:
+def toys_table() -> tuple[list, list]:
+    """Round 2: the A1 toys with the unmutated pre-pass (v4) and the frozen reader, against the manifest."""
+    sys.path.insert(0, str(HERE))
+    import run_toys_v4 as RT  # noqa: PLC0415
+    manifest = json.loads((RT.SETS["a1"] / "MANIFEST.json").read_text())["toys"]
+    v4 = {x["id"]: x for x in RT.sub("v4", "a1")}
+    fr = {x["id"]: x for x in RT.sub("frozen", "a1")}
+    rows = []
+    L = ["| toy | entry | expected | v4 counted | v4 tags | a1 | frozen reader | pass |",
+         "|---|---|---|---|---|---|---|---|"]
+    for t in manifest:
+        g, f, e = v4[t["id"]], fr[t["id"]], t["expected"]
+        c = RT.checks(t, g)
+        c["frozen"] = f["reader"] == e["frozen"]
+        rows.append({"id": t["id"], "entry": t["entry"], "v4": g, "frozen": f["reader"], "checks": c,
+                     "pass": all(c.values())})
+        ex = e["counted"] + (f" ({e['counted_reason_code']})" if e["counted_reason_code"] else "")
+        gc = g["counted"] + (f" ({g['counted_reason_code']})" if g["counted_reason_code"] else "")
+        a1 = (g.get("a1") or "") + (": " + "; ".join(g["a1_refused"]) if g.get("a1_refused") else "")
+        ok = "yes" if rows[-1]["pass"] else "NO: " + ", ".join(k for k, v in c.items() if not v)
+        L.append(f"| {t['id']} | {t['entry']} | {ex} | {gc} | {' '.join(g['counted_tags'])} | {a1} | "
+                 f"{f['reader']} | {ok} |".replace("\n", " "))
+    return rows, L
+
+
+def main(round2: bool = False) -> int:
     text = SRC.read_text()
     base = run(mutated(text, "TAG = ", "TAG = "))
+    toy_rows, toy_lines = toys_table() if round2 else ([], [])
     rows = []
     for mid, what, old, new in MUTANTS:
         f = run(mutated(text, old, new))
         rows.append({"id": mid, "breaks": what, "killed": bool(f), "failing_toys": f})
         print(mid, "killed" if f else "SURVIVED", sorted(f)[:8])
-    res = {"baseline_failures": base, "mutants": rows}
+    res = {"baseline_failures": base, "mutants": rows} | ({"toys": toy_rows} if round2 else {})
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "prepass_mutation.json").write_text(json.dumps(res, indent=1) + "\n")
+    stem = "prepass_mutation_r2" if round2 else "prepass_mutation"
+    (OUT / f"{stem}.json").write_text(json.dumps(res, indent=1) + "\n")
     n = sum(r["killed"] for r in rows)
-    L = ["# A1 pre-pass mutation round (entry 20261211T054301Z, part 10)", "",
-         "Each mutant changes one thing in muladd_prepass.py; the 31 A1 toys run through the mutated copy (tripwire_v4 "
-         "and the v4 reader unchanged). Killed = some toy fails a check of run_toys_v4.checks (verdict, reason "
-         "code, tags, absent tags, pre-pass state) or the run crashes. Regenerate: `uv run python "
-         "benchmark/ec_s4/v4/mutate_prepass.py`.", "",
-         f"Unmutated baseline: {len(base)} failing toys.", "",
-         "| mutant | what it breaks | killed | by (entry ids) |", "|---|---|---|---|"]
+    ntoys = len(json.loads((HERE / "toys" / "a1" / "MANIFEST.json").read_text())["toys"])
+    if round2:
+        L = ["# A1 pre-pass mutation round 2 (entry 20261211T073233Z)", "",
+             "The same 27 mutants of muladd_prepass.py as round 1 (out/PREPASS_MUTATION.md: 23 of 27 killed on 31 "
+             f"toys), the pre-pass unchanged, now on the {ntoys} A1 toys (round 1's 31 plus T16-T18 and M17-M20, "
+             "written with their expectations in entry 20261211T073233Z before anything ran on them). Killed = some "
+             "toy fails a check of run_toys_v4.checks (verdict, reason code, tags, absent tags, pre-pass state) or "
+             "the run crashes. Regenerate: `uv run python benchmark/ec_s4/v4/mutate_prepass.py --round2`.", "",
+             f"## The {ntoys} A1 toys, unmutated pre-pass (v4) and frozen reader", "", *toy_lines, "",
+             f"{sum(x['pass'] for x in toy_rows)} / {len(toy_rows)} as expected (the frozen reader's expected "
+             "verdict included).", "", "## Mutants", ""]
+    else:
+        L = ["# A1 pre-pass mutation round (entry 20261211T054301Z, part 10)", "",
+             f"Each mutant changes one thing in muladd_prepass.py; the {ntoys} A1 toys run through the mutated copy "
+             "(tripwire_v4 and the v4 reader unchanged). Killed = some toy fails a check of run_toys_v4.checks "
+             "(verdict, reason code, tags, absent tags, pre-pass state) or the run crashes. Regenerate: `uv run "
+             "python benchmark/ec_s4/v4/mutate_prepass.py`.", ""]
+    L += [f"Unmutated baseline: {len(base)} failing toys.", "",
+          "| mutant | what it breaks | killed | by (entry ids) |", "|---|---|---|---|"]
     for r in rows:
         by = ", ".join(sorted(r["failing_toys"], key=lambda s: (s[0], int(s[1:]) if s[1:].isdigit() else 0)))
         L.append(f"| {r['id']} | {r['breaks']} | {'yes' if r['killed'] else '**no**'} | {by} |")
     L += ["", f"{n} of {len(rows)} killed."]
-    (OUT / "PREPASS_MUTATION.md").write_text("\n".join(L) + "\n")
+    (OUT / ("PREPASS_MUTATION_R2.md" if round2 else "PREPASS_MUTATION.md")).write_text("\n".join(L) + "\n")
     print("\n".join(L))
-    return 0 if not base else 1
+    return 0 if not base and all(x["pass"] for x in toy_rows) else 1
 
 
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--one":
         one(sys.argv[2])
     else:
-        sys.exit(main())
+        sys.exit(main(round2="--round2" in sys.argv[1:]))

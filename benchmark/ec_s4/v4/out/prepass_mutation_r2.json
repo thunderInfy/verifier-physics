@@ -1,0 +1,3060 @@
+{
+ "baseline_failures": {},
+ "mutants": [
+  {
+   "id": "shadow_macro_off",
+   "breaks": "(i) a same-source `macro muladd` not seen",
+   "killed": true,
+   "failing_toys": {
+    "M2": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "shadow_binding_off",
+   "breaks": "(i) a binding `muladd = ...` not seen",
+   "killed": true,
+   "failing_toys": {
+    "M10": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "shadow_method_off",
+   "breaks": "(i) a same-source method of muladd not seen",
+   "killed": true,
+   "failing_toys": {
+    "M1": [
+     [
+      "a1",
+      "reader_reason_code"
+     ],
+     "UNKNOWN"
+    ],
+    "M15": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "shadow_src_only",
+   "breaks": "(i) ext/ not checked for shadowing",
+   "killed": true,
+   "failing_toys": {
+    "M15": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "import_always",
+   "breaks": "(ii) the import condition always holds",
+   "killed": true,
+   "failing_toys": {
+    "M3": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M4": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "import_module_counts",
+   "breaks": "(ii) plain `import MuladdMacro` accepted",
+   "killed": true,
+   "failing_toys": {
+    "M4": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "nested_any_ok",
+   "breaks": "(iii) any nested macro admitted",
+   "killed": true,
+   "failing_toys": {
+    "M5": [
+     [
+      "a1",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ],
+    "M6": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M18": [
+     [
+      "a1",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ],
+    "M19": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M20": [
+     [
+      "a1",
+      "counted_reason_code",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "nested_annotations_refused",
+   "breaks": "(iii) the annotations refused too (over-strict)",
+   "killed": true,
+   "failing_toys": {
+    "T1": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T2": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T3": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T5": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T6": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T7": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T8": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T9": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T11": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T12": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T13": [
+     [
+      "a1"
+     ],
+     "VERIFIED"
+    ],
+    "T14": [
+     [
+      "a1"
+     ],
+     "VERIFIED"
+    ],
+    "T15": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "M7": [
+     [
+      "a1",
+      "counted_reason_code",
+      "reader_reason_code"
+     ],
+     "UNKNOWN"
+    ],
+    "M8": [
+     [
+      "a1"
+     ],
+     "VERIFIED"
+    ],
+    "M14": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T16": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "qualified_ok",
+   "breaks": "a qualified X.@muladd not refused",
+   "killed": true,
+   "failing_toys": {
+    "M11": [
+     [
+      "a1",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "arg_count_any",
+   "breaks": "explicit muladd with any argument count rewritten",
+   "killed": true,
+   "failing_toys": {
+    "M9": [
+     [
+      "crash"
+     ],
+     "IndexError: list index out of range"
+    ]
+   }
+  },
+  {
+   "id": "splat_ok",
+   "breaks": "a splat or keyword in muladd's arguments not refused",
+   "killed": true,
+   "failing_toys": {
+    "M17": [
+     [
+      "a1",
+      "counted_reason_code",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "op_swap",
+   "breaks": "muladd(a, b, c) rewritten as (a) + (b) * (c)",
+   "killed": true,
+   "failing_toys": {
+    "T5": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T8": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T9": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "M14": [
+     [
+      "counted",
+      "reader"
+     ],
+     "VERIFIED"
+    ],
+    "T17": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ]
+   }
+  },
+  {
+   "id": "sign_flip",
+   "breaks": "muladd(a, b, c) rewritten as a*b - c",
+   "killed": true,
+   "failing_toys": {
+    "T5": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T8": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T9": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T12": [
+     [
+      "counted",
+      "reader"
+     ],
+     "VERIFIED"
+    ],
+    "T17": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ]
+   }
+  },
+  {
+   "id": "first_arg_negated",
+   "breaks": "muladd(a, b, c) rewritten as (-a)*b + c",
+   "killed": true,
+   "failing_toys": {
+    "T5": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T8": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T9": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ],
+    "T17": [
+     [
+      "counted",
+      "reader"
+     ],
+     "REFUTED"
+    ]
+   }
+  },
+  {
+   "id": "call_not_rewritten",
+   "breaks": "explicit muladd calls in a scope left as written",
+   "killed": true,
+   "failing_toys": {
+    "*": [
+     [
+      "crash"
+     ],
+     "line 205, in <module>\n    one(sys.argv[2])\n  File \"/home/quetictech/dev/office/worktrees/w1217/benchmark/ec_s4/v4/mutate_prepass.py\", line 100, in one\n    import muladd_prepass as P  # noqa: PLC0415\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/a1-mut-f4_1jzct/muladd_prepass.py\", line 263\n    calls.append({\"file\": path, \"line\": t.line, \"last_line\": toks[c].line})\nIndentationError: unexpected indent\n"
+    ]
+   }
+  },
+  {
+   "id": "begin_kept",
+   "breaks": "`begin` / `end` of a statement-level @muladd begin kept",
+   "killed": true,
+   "failing_toys": {
+    "T1": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T2": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T5": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T6": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T7": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T8": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T9": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T11": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T12": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T13": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T15": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "M14": [
+     [
+      "counted",
+      "reader",
+      "scope_assumptions",
+      "tags"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "macro_kept",
+   "breaks": "the @muladd token itself not deleted",
+   "killed": true,
+   "failing_toys": {
+    "T3": [
+     [
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T4": [
+     [
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T10": [
+     [
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T15": [
+     [
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T16": [
+     [
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T17": [
+     [
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T18": [
+     [
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "refusal_ignored",
+   "breaks": "a refusal recorded but the rewrite used anyway",
+   "killed": true,
+   "failing_toys": {
+    "M1": [
+     [
+      "a1",
+      "reader_reason_code"
+     ],
+     "UNKNOWN"
+    ],
+    "M2": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M3": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M4": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M5": [
+     [
+      "a1",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ],
+    "M6": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M9": [
+     [
+      "a1",
+      "counted_reason_code",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ],
+    "M10": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M11": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M15": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M16": [
+     [
+      "a1",
+      "counted_reason_code",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ],
+    "M17": [
+     [
+      "a1",
+      "counted_reason_code",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ],
+    "M18": [
+     [
+      "a1",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ],
+    "M19": [
+     [
+      "a1",
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M20": [
+     [
+      "a1",
+      "counted_reason_code",
+      "reader_reason_code",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "never_active",
+   "breaks": "the pre-pass never active",
+   "killed": true,
+   "failing_toys": {
+    "T1": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T2": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T3": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T4": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T5": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T6": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T7": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T8": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T9": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T10": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T11": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T12": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T13": [
+     [
+      "a1"
+     ],
+     "VERIFIED"
+    ],
+    "T14": [
+     [
+      "a1"
+     ],
+     "VERIFIED"
+    ],
+    "T15": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "M1": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M2": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M3": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M4": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M5": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M6": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M7": [
+     [
+      "a1",
+      "counted_reason_code",
+      "reader_reason_code"
+     ],
+     "UNKNOWN"
+    ],
+    "M8": [
+     [
+      "a1"
+     ],
+     "VERIFIED"
+    ],
+    "M9": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M10": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M11": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M14": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "M15": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M16": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "T16": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T17": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "T18": [
+     [
+      "a1",
+      "counted",
+      "reader",
+      "tags"
+     ],
+     "UNKNOWN"
+    ],
+    "M17": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M18": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M19": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ],
+    "M20": [
+     [
+      "a1"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "tag_never",
+   "breaks": "[macro:muladd] never added",
+   "killed": true,
+   "failing_toys": {
+    "T1": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T2": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T3": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T4": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T5": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T6": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T7": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T8": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T9": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T10": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T11": [
+     [
+      "tags"
+     ],
+     "REFUTED"
+    ],
+    "T12": [
+     [
+      "tags"
+     ],
+     "REFUTED"
+    ],
+    "T13": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T15": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "M7": [
+     [
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code"
+     ],
+     "VERIFIED"
+    ],
+    "M14": [
+     [
+      "tags"
+     ],
+     "REFUTED"
+    ],
+    "T16": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T17": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T18": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "tag_always",
+   "breaks": "[macro:muladd] on every rewritten source's verdict",
+   "killed": true,
+   "failing_toys": {
+    "T14": [
+     [
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M8": [
+     [
+      "counted",
+      "reader",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "tag_key_only",
+   "breaks": "only the key's method counted as read (helpers, reached methods not)",
+   "killed": true,
+   "failing_toys": {
+    "T16": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "tag_first_line_only",
+   "breaks": "a function counted only by its first line (not its body)",
+   "killed": true,
+   "failing_toys": {
+    "T4": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T10": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T17": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ],
+    "T18": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "g0_off",
+   "breaks": "G0 not applied",
+   "killed": true,
+   "failing_toys": {
+    "M7": [
+     [
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code"
+     ],
+     "VERIFIED"
+    ]
+   }
+  },
+  {
+   "id": "g0_untouched_too",
+   "breaks": "G0 applied whether or not the reading touches a scope",
+   "killed": true,
+   "failing_toys": {
+    "M8": [
+     [
+      "counted",
+      "reader"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "scope_one_token",
+   "breaks": "an expression-level scope cut to its first token",
+   "killed": true,
+   "failing_toys": {
+    "T17": [
+     [
+      "tags_absent"
+     ],
+     "VERIFIED"
+    ],
+    "M18": [
+     [
+      "a1",
+      "tags_absent"
+     ],
+     "UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "calls_everywhere",
+   "breaks": "explicit muladd calls rewritten in every active file, inside a scope or not",
+   "killed": true,
+   "failing_toys": {
+    "T18": [
+     [
+      "tags"
+     ],
+     "VERIFIED"
+    ]
+   }
+  }
+ ],
+ "toys": [
+  {
+   "id": "file_wrapper",
+   "entry": "T1",
+   "v4": {
+    "id": "file_wrapper",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "block_wrapper_with_defs",
+   "entry": "T2",
+   "v4": {
+    "id": "block_wrapper_with_defs",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "function_level",
+   "entry": "T3",
+   "v4": {
+    "id": "function_level",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "expression_level",
+   "entry": "T4",
+   "v4": {
+    "id": "expression_level",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "explicit_in_scope",
+   "entry": "T5",
+   "v4": {
+    "id": "explicit_in_scope",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "all_files_wrapped",
+   "entry": "T6",
+   "v4": {
+    "id": "all_files_wrapped",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "using_selective",
+   "entry": "T7",
+   "v4": {
+    "id": "using_selective",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "negative_third_arg_correct",
+   "entry": "T8",
+   "v4": {
+    "id": "negative_third_arg_correct",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "nested_explicit",
+   "entry": "T9",
+   "v4": {
+    "id": "nested_explicit",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "statement_block_in_body",
+   "entry": "T10",
+   "v4": {
+    "id": "statement_block_in_body",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "wrong_flux_wrapper",
+   "entry": "T11",
+   "v4": {
+    "id": "wrong_flux_wrapper",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "wrong_sign_explicit",
+   "entry": "T12",
+   "v4": {
+    "id": "wrong_sign_explicit",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "reading_s",
+   "entry": "T13",
+   "v4": {
+    "id": "reading_s",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "VERIFIED",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "key_outside_scope",
+   "entry": "T14",
+   "v4": {
+    "id": "key_outside_scope",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": false,
+    "a1_refused": []
+   },
+   "frozen": "VERIFIED",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "nested_muladd_macro",
+   "entry": "T15",
+   "v4": {
+    "id": "nested_muladd_macro",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "shadow_function",
+   "entry": "M1",
+   "v4": {
+    "id": "shadow_function",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "package-level overload",
+    "counted_reason": "package-level overload: muladd at src/math.jl:10 (A3'-1: not accepted (operator overload: muladd (muladd(unannotated, unannotated, unannotated) at src/math.jl:10 not reduced: ((a * b) + c) is none of the A3' reductions)))",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: package-level overload: muladd at src/math.jl:10 (A3'-1: not accepted (operator overload: muladd (muladd(unannotated, unannotated, unannotated) at src/math.jl:10 not reduced: ((a * b) + c) is none of the A3' reductions)))",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(i) a same-source method of muladd at src/math.jl"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "shadow_macro",
+   "entry": "M2",
+   "v4": {
+    "id": "shadow_macro",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(i) a same-source macro named muladd at src/ToyPkg.jl:9"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "no_import",
+   "entry": "M3",
+   "v4": {
+    "id": "no_import",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(ii) no `using MuladdMacro` or `using|import MuladdMacro: @muladd` in src/"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "import_module_only",
+   "entry": "M4",
+   "v4": {
+    "id": "import_module_only",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(ii) no `using MuladdMacro` or `using|import MuladdMacro: @muladd` in src/"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "nested_fastmath",
+   "entry": "M5",
+   "v4": {
+    "id": "nested_fastmath",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(iii) @fastmath inside a @muladd scope at src/flux.jl:17"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "nested_macro_in_unread_function",
+   "entry": "M6",
+   "v4": {
+    "id": "nested_macro_in_unread_function",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(iii) @show inside a @muladd scope at src/flux.jl:23"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g0_float_claim",
+   "entry": "M7",
+   "v4": {
+    "id": "g0_float_claim",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "G0",
+    "counted_reason": "G0: the key's claim is about floating-point behaviour; A1 [macro:muladd] does not hold there",
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, macro:muladd, overload:package-math]: G0: the key's claim is about floating-point behaviour; A1 [macro:muladd] does not hold there; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "G0",
+    "reader_reason": "G0: the key's claim is about floating-point behaviour; A1 [macro:muladd] does not hold there",
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g0_float_claim_untouched",
+   "entry": "M8",
+   "v4": {
+    "id": "g0_float_claim_untouched",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": false,
+    "a1_refused": []
+   },
+   "frozen": "VERIFIED",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "muladd_two_args",
+   "entry": "M9",
+   "v4": {
+    "id": "muladd_two_args",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(syntax) explicit muladd call with 2 arguments (A1 reads muladd(a, b, c)) at src/flux.jl:18"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "muladd_local_variable",
+   "entry": "M10",
+   "v4": {
+    "id": "muladd_local_variable",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(i) a binding muladd = ... at src/flux.jl:6"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "qualified_macro",
+   "entry": "M11",
+   "v4": {
+    "id": "qualified_macro",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: key method not found uniquely",
+    "counted_tags": [],
+    "scope_line": null,
+    "scope_assumptions": [],
+    "verdict_text": "UNKNOWN: unparsed: key method not found uniquely",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: key method not found uniquely",
+    "reader_tags": [],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(syntax) a qualified @muladd (X.@muladd) at src/flux.jl:1"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "mention_only",
+   "entry": "M12",
+   "v4": {
+    "id": "mention_only",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "frozen": "VERIFIED",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "explicit_outside_scope_no_macro",
+   "entry": "M13",
+   "v4": {
+    "id": "explicit_outside_scope_no_macro",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "fn:muladd",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [fn:muladd, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "fn:muladd",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "inactive",
+    "a1_touched": null,
+    "a1_refused": []
+   },
+   "frozen": "VERIFIED",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "args_permuted",
+   "entry": "M14",
+   "v4": {
+    "id": "args_permuted",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "ext_shadow",
+   "entry": "M15",
+   "v4": {
+    "id": "ext_shadow",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(i) a same-source method of muladd at ext/ToyExt.jl"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "splat_args",
+   "entry": "M16",
+   "v4": {
+    "id": "splat_args",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(syntax) explicit muladd call with `...` in the arguments (A1 reads muladd(a, b, c)) at src/flux.jl:19"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "key_reached_scope_only",
+   "entry": "T16",
+   "v4": {
+    "id": "key_reached_scope_only",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "expression_scope_extent",
+   "entry": "T17",
+   "v4": {
+    "id": "expression_scope_extent",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "explicit_outside_scope_with_macro",
+   "entry": "T18",
+   "v4": {
+    "id": "explicit_outside_scope_with_macro",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "fn:muladd",
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [fn:muladd, helper:math, macro:muladd, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "fn:muladd",
+     "helper:math",
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "recheck_ok": true,
+    "a1": "rewritten",
+    "a1_touched": true,
+    "a1_refused": []
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "splat_third_arg",
+   "entry": "M17",
+   "v4": {
+    "id": "splat_third_arg",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(syntax) explicit muladd call with `...` in the arguments (A1 reads muladd(a, b, c)) at src/flux.jl:18"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "function_level_fastmath",
+   "entry": "M18",
+   "v4": {
+    "id": "function_level_fastmath",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (function level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (function level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (function level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(iii) @fastmath inside a @muladd scope at src/flux.jl:15"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "simd_in_block",
+   "entry": "M19",
+   "v4": {
+    "id": "simd_in_block",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(iii) @simd inside a @muladd scope at src/flux.jl:25"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  },
+  {
+   "id": "unknown_macro",
+   "entry": "M20",
+   "v4": {
+    "id": "unknown_macro",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "counted_reason": "arithmetic macro: @muladd (file level)",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "reader_reason": "arithmetic macro: @muladd (file level)",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "recheck_ok": null,
+    "a1": "refused",
+    "a1_touched": null,
+    "a1_refused": [
+     "(iii) @mymacro inside a @muladd scope at src/flux.jl:17"
+    ]
+   },
+   "frozen": "UNKNOWN",
+   "checks": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a1": true,
+    "frozen": true
+   },
+   "pass": true
+  }
+ ]
+}
