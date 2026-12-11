@@ -2109,6 +2109,17 @@ def differential() -> dict:
     word = lambda n: "none" if n == 0 else str(n)
     limit = re.search(r"limits (\d+) s and", md).group(1)
     stop = re.search(r"the run stopped at case (g\d+) before any solver", md).group(1)
+    # the 30 "emptying spellings" (PREREG_FULL.md, section 3.4) are of two sorts, told apart by the well-formedness
+    # rule's own reason: a key whose form empties the domain (a reversed range, a negative bound), and the `uR/uR`
+    # spelling, whose domain is not empty but where a term is undefined (a denominator vanishes)
+    wf = [r for r in res["cases"] if r["purpose"] == "well_formed"]
+    undef = [r for r in wf if r["well_formed"]["why"].startswith("a denominator vanishes")]
+    empty = [r for r in wf if r not in undef]
+    assert all(r["well_formed"]["why"].endswith(("no nu", "<= -1/2")) for r in empty), [r["id"] for r in empty]
+    flagged = lambda rows: sum(r["well_formed"]["well_formed"] == "no" for r in rows)
+    agreed = lambda rows: sum(r["checker"] == "VERIFIED" and r["comparison"] == "agreement" for r in rows)
+    assert len(wf) == em["cases"] and flagged(wf) == em["flagged_by_well_formedness"]
+    assert agreed(empty) == em["agreement_with_a_wrong_verified"] and not any(r["checker"] == "VERIFIED" for r in undef)
     return {"cases": str(cm["cases"]), "cases generated": str(len(res["cases"])), "kinds run": str(cm["kinds_run"]),
             "scheme kinds": str(cm["scheme_kinds"]), "agreement": str(p["agreement"]),
             "consistent (weaker sentence)": str(p["consistent (weaker sentence)"]),
@@ -2120,6 +2131,11 @@ def differential() -> dict:
             "emptying spellings": str(em["cases"]),
             "emptying: agreement with a wrong VERIFIED": str(em["agreement_with_a_wrong_verified"]),
             "emptying: flagged by well-formedness": str(em["flagged_by_well_formedness"]),
+            "emptying: empty domain": str(len(empty)),
+            "emptying: empty domain, agreement with a wrong VERIFIED": str(agreed(empty)),
+            "emptying: empty domain, flagged": str(flagged(empty)),
+            "emptying: undefined term": str(len(undef)), "emptying: undefined term, flagged": str(flagged(undef)),
+            "emptying: undefined term, VERIFIED": word(sum(r["checker"] == "VERIFIED" for r in undef)),
             "power: instances": str(pw["instances"]), "power: wrong answers": str(pw["wrong_answers"]),
             "power: inputs": str(pw["inputs"]), "power: FAULTS rows": str(pw["faults_rows"]),
             "power: well-formedness only": str(pw["well_formedness_only"]),
@@ -4593,7 +4609,11 @@ NUMBERS = {
         ("timeout.any", "timeout, at least one solver"), ("timeout.other", "timeout, decided by the other"),
         ("timeout.both", "timeout, undecided by both"), ("empty", "emptying spellings"),
         ("empty.agree", "emptying: agreement with a wrong VERIFIED"),
-        ("empty.flagged", "emptying: flagged by well-formedness"), ("power.instances", "power: instances"),
+        ("empty.flagged", "emptying: flagged by well-formedness"), ("empty.domain", "emptying: empty domain"),
+        ("empty.domain.agree", "emptying: empty domain, agreement with a wrong VERIFIED"),
+        ("empty.domain.flagged", "emptying: empty domain, flagged"), ("undefined", "emptying: undefined term"),
+        ("undefined.flagged", "emptying: undefined term, flagged"),
+        ("undefined.verified", "emptying: undefined term, VERIFIED"), ("power.instances", "power: instances"),
         ("power.wrong", "power: wrong answers"), ("power.inputs", "power: inputs"), ("power.rows", "power: FAULTS rows"),
         ("power.wfonly", "power: well-formedness only"), ("power.solvers", "power: solvers too"),
         ("power.missed", "power: missed"), ("limit", "solver limit, s"), ("stop", "stopped at case"),

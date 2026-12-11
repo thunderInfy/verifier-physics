@@ -544,7 +544,11 @@ at least one solver timed out & \rv{diff.timeout.any} \\
 \multicolumn{2}{@{}l}{\emph{Claims over an empty domain (a known wrong answer; not in the compared run)}} \\
 spellings that empty a domain & \rv{diff.empty} \\
 \quad the solvers agree with the checker's wrong \V & \rv{diff.empty.agree} \\
-\quad flagged by the test's well-formedness rule & \rv{diff.empty.flagged} \\ \addlinespace
+\quad flagged by the test's well-formedness rule & \rv{diff.empty.flagged} \\
+\quad of them, a reversed range or a negative bound (the domain is empty) & \rv{diff.empty.domain} \\
+\qquad the solvers agree with the checker's wrong \V; flagged & \rv{diff.empty.domain.agree}; \rv{diff.empty.domain.flagged} \\
+\quad of them, \code{uR/uR} (a term undefined where $u_R = 0$; the domain is not empty) & \rv{diff.undefined} \\
+\qquad the checker's \V; flagged & \rv{diff.undefined.verified}; \rv{diff.undefined.flagged} \\ \addlinespace
 \multicolumn{2}{@{}l}{\emph{Power on known wrong answers (in sample: the rule was written with them in view)}} \\
 instances of \rv{diff.power.wrong} known wrong answers, each run at the commit before its fix &
   \rv{diff.power.instances} \\
@@ -601,7 +605,11 @@ in sample.
     (convention 6).
   \end{itemize}
 \item \emph{The blind spot.} On \rn{diff.empty.agree} of \rn{diff.empty} spellings that empty a domain, the solvers
-  agree with the checker's wrong \V; the well-formedness rule flags all \rn{diff.empty.flagged}. A universal
+  agree with the checker's wrong \V; the well-formedness rule flags all \rn{diff.empty.flagged}. Of these spellings,
+  \rn{diff.empty.domain} empty the domain (a reversed range or a negative bound: every wrong \V, \rn{diff.empty.domain.agree},
+  is among them; flagged: \rn{diff.empty.domain.flagged}) and \rn{diff.undefined} (\code{uR/uR}) leave it non-empty
+  but make a term undefined where $u_R = 0$ (the checker's \V: \rn{diff.undefined.verified}; flagged:
+  \rn{diff.undefined.flagged}; no solver is asked such a sentence). A universal
   statement over an empty set is vacuously true, so the checker and both solvers can agree while the \V{} says
   nothing about the scheme; no decision procedure can see the empty domain from the sentence. These agreements are with a known wrong answer of the checker at the run's
   commit (fault 6, Section~\ref{sec:trust}: found on 2026-11-30; fixed in the key-path batch: such inputs are now
