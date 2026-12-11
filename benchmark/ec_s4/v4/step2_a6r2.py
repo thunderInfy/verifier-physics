@@ -96,8 +96,8 @@ def compare():
 NOTES = [
     "- Round-2 toys R1-R16: 16/16 as expected with v4+A6 on the first run (out/a6/r2/TOYS_A6R2.md); mutation round "
     "35 of 35 killed, 0 equivalent, 0 open, each round-1 survivor killed by the toy the entry planned for it "
-    "(out/a6/A6_MUTATION_R2.md). No reader bug: no false VERIFIED, VERIFIED-UNDER or REFUTED and no crash of v4+A6 "
-    "on any toy; Julia agrees with all 6 A6 picks of the round-2 toys.",
+    "(out/a6/A6_MUTATION_R2.md). No reader bug: no false verdict of any kind and no crash of v4+A6 on any toy; "
+    " Julia agrees with all 6 A6 picks of the round-2 toys.",
     "- Two predictions of the entry did not hold; both are about the comparison readers or Julia, not v4+A6, and are "
     "reported, not re-expected. (1) R10 diagonal_variable: the entry predicted the frozen reader (and main's v4) "
     "give a false VERIFIED by reading the diagonal method. They do read it (the frozen resolve treats the unbounded "
