@@ -6,7 +6,7 @@ A parametric claim is about every member of a family of specs, which no single s
 |---|---|---|---|---|
 | `burgers-rusanov-monotone-sharp.json` | no CFL bound c > 1/3 keeps Rusanov's Burgers update monotone | `monotonicity_sharp` | VERIFIED | proven (Lean) |
 
-Run: `uv run python -m physverify.schemes parametric/burgers-rusanov-monotone-sharp.json [--lean]`. The record,
+Run: `uv run python -m physverify.parametric parametric/burgers-rusanov-monotone-sharp.json [--lean]`. The record,
 `burgers-rusanov-monotone-sharp.record.json`, is written by `tools/parametric_record.py`. It holds the row, the
 two theorems (statement and proof text) and Lean's answer for each.
 
@@ -38,7 +38,7 @@ The proof uses one family, written in closed form, for every c at once. No finit
 
 ## What the Python check does, and what is only tested
 
-`checks.monotonicity_sharp` decides the same facts exactly, before Lean runs. With c = 1/3 + t, it shows the
+`physverify/parametric.py:monotonicity_sharp` decides the same facts exactly, before Lean runs. With c = 1/3 + t, it shows the
 following for every t > 0: lam > 0, the order, the six box conditions and H(after) − H(before) = −t² < 0. Each is
 shown as a polynomial in t whose coefficients all have one sign. Its VERIFIED is exact Python. Lean's theorem is
 the independent check of that, and it is the reason for the label "proven (Lean)".
@@ -64,4 +64,8 @@ with the cover in exact Python). This file does not restate it.
   for the single bounds.
 - `monotonicity_sharp` is not a claim kind of `physverify/claimkinds.py`. That registry is pinned by the reading
   policy's preregistration. The row has a verdict and a guarantee, but `claims.judge` gives no named-claim verdict
-  for it.
+  for it, and `schemes.check` never runs it.
+- The code is in `physverify/parametric.py`, not in `physverify/schemes/`. It reuses the schemes serializers
+  (`lean_cert.real`, `poly_lean`) and the region (`checks._monotone_cfl_atoms`). This keeps the Lean key of the
+  measured store unchanged, because that store measures the theorems of the spec reports, and this row is in none
+  of them.

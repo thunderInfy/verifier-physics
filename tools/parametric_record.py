@@ -1,7 +1,7 @@
 """Usage: uv run python tools/parametric_record.py parametric/NAME.json [--check]
 
-Runs the parametric claim of NAME.json (physverify.schemes.check_parametric), kernel-checks its row with Lean
-(lean_cert.certify, as `python -m physverify.schemes --lean` does) and writes parametric/NAME.record.json: the
+Runs the parametric claim of NAME.json (physverify.parametric.check), kernel-checks its row with Lean
+(physverify.parametric.certify, as `python -m physverify.parametric --lean` does) and writes parametric/NAME.record.json: the
 row as the checker gives it, the Lean theorems with their statements and proofs, and Lean's answer for each
 (accepted, axioms). Without Lean the row keeps its exact-Python label and the record says so; it is not written
 over a record whose theorems Lean accepted unless Lean accepts them again.
@@ -15,20 +15,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from physverify.schemes import check_parametric, lean_cert  # noqa: E402
+from physverify import parametric  # noqa: E402
 
 DROP = ("guarantee", "lean")          # the fields Lean sets; the rest of the row is Python's
 
 
 def build(path: Path, lean: bool) -> dict:
     record = json.loads(path.read_text())
-    spec, report = check_parametric(record)
+    spec, report = parametric.check(record)
     row = report["checks"][0]
-    theorems = lean_cert.sharp_obligations(spec, row, "s0") if row["status"] == "VERIFIED" else []
+    theorems = parametric.obligations(spec, row) if row["status"] == "VERIFIED" else []
     out = {"claim file": str(path.relative_to(ROOT)), "theorems": [
         {"name": n, "statement": s, "proof": p} for n, s, p in theorems]}
     if lean:
-        results = lean_cert.certify([(spec, report)])
+        results = parametric.certify(spec, report)
         for t in out["theorems"]:
             res = results.get(t["name"])
             t["lean"] = {"accepted": bool(res and res.ok), "axioms": sorted(res.axioms) if res else []}

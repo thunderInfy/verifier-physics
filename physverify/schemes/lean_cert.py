@@ -17,10 +17,6 @@ Four families of exact verdicts are stated:
   bounds, for all parameters meeting the spec's conditions (`class_statement`); proven through
   `Harten.tvd_monotone_class_meaning` (or `Harten.local_max_principle_monotone_class_meaning`) with the
   check's Farkas multipliers written out. Guarantee "proven (Lean)".
-- the parametric claim `monotonicity_sharp` (VERIFIED; parametric/*.json, schemes.check_parametric): for every
-  real c > c0, the negation of `monotone_under_cfl` at bound c, the statement of a `monotonicity` refutation
-  with c bound instead of a literal (`sharp_statement`). The planner proves it from the row's family for all
-  c at once. Guarantee "proven (Lean)".
 The untrusted planner (`lean_planner.py`) supplies only tactic text, from the check's witness. All
 statements of a run go into one file checked by `lean_backend.check_batch`; a verdict's guarantee is
 upgraded only if every theorem behind it is accepted, and otherwise stays the exact-Python label.
@@ -500,33 +496,6 @@ def refutation_obligations(spec: dict, r: dict, tag: str, planner=None) -> list[
             for n, s in _with_roots(name, stmt, roots, prefix)]
 
 
-# ---------------------------------------------------------------- sharpness of a monotone CFL bound (parametric)
-
-def sharp_statement(spec: dict, above) -> tuple[str, str, list]:
-    """(statement, sqrt prefix, sqrt arguments) of `checks.monotonicity_sharp`: for every real c > above, the
-    negation of the statement a `monotonicity` refutation at bound c gets (`refutation_obligations`), with c a
-    bound variable instead of a literal. The region's atoms are those of `checks._monotone_cfl_atoms`, c added."""
-    e, roots = checks.update(spec), []
-    atoms = checks._monotone_cfl_atoms(spec, Fraction(0))[:2]                  # -lam*f'(um1), +lam*f'(um1)
-    C = " ∧ ".join(f"0 ≤ c + {poly_lean(a, {'lam': 'lam', 'um1': 'x'})}" for a in atoms)
-    H = real(e, {x: x for x in ("um1", "u0", "up1", "lam")}, {"lam"}, roots)
-    stmt = (f"∀ c : ℝ, {rat(above)} < c → ¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 "
-            f"(fun x : ℝ => {C}) (fun um1 u0 up1 : ℝ => {H}))")
-    return stmt, "∀ lam : ℝ, 0 < lam → ∀ um1 u0 up1 : ℝ, ", roots
-
-
-def sharp_obligations(spec: dict, r: dict, tag: str, planner=None) -> list[tuple[str, str, str]]:
-    """The statement of a VERIFIED `monotonicity_sharp` row (and its sqrt side theorem); the planner proves it
-    from the row's family, for every c at once."""
-    if planner is None:
-        from . import lean_planner as planner
-    stmt, prefix, roots = sharp_statement(spec, Fraction(r["witness"]["above"]))
-    name = f"{tag}_monotonicity_sharp"
-    return [(n, s, planner.sqrt_proof(None, len(dict.fromkeys(roots))) if n.endswith("_sqrt")
-             else planner.sharp_proof(spec, r))
-            for n, s in _with_roots(name, stmt, roots, prefix)]
-
-
 # ---------------------------------------------------------------- one run
 
 def certify(pairs: list[tuple[dict, dict]], timeout: int | None = None, planner=None) -> dict:
@@ -551,8 +520,6 @@ def certify(pairs: list[tuple[dict, dict]], timeout: int | None = None, planner=
                 jobs = [(refutation_obligations, LEAN)]
             elif r["check"] in CLASS_SCOPE and r["status"] == checks.VERIFIED:
                 jobs = [(class_obligations, LEAN)]
-            elif r["check"] == "monotonicity_sharp" and r["status"] == checks.VERIFIED:
-                jobs = [(sharp_obligations, LEAN)]
             else:
                 continue
             r.pop("lean", None)

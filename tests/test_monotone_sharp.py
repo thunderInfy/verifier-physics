@@ -1,5 +1,5 @@
 """The parametric claim "no CFL bound above 1/3 keeps Rusanov's Burgers update monotone"
-(parametric/burgers-rusanov-monotone-sharp.json, checks.monotonicity_sharp, lean_cert.sharp_statement).
+(parametric/burgers-rusanov-monotone-sharp.json; physverify/parametric.py: monotonicity_sharp, sharp_statement).
 
 What is proven and what is tested here:
 - the check decides the family exactly for every c > 1/3 (polynomials in t = c - 1/3), and Lean proves the
@@ -13,9 +13,9 @@ from pathlib import Path
 
 import pytest
 
-from physverify import lean_backend
+from physverify import lean_backend, parametric
 from physverify.expr import parse
-from physverify.schemes import check_parametric, checks, lean_cert, load, poly as P
+from physverify.schemes import checks, lean_cert, load, poly as P
 
 ROOT = Path(__file__).resolve().parent.parent
 CLAIM = ROOT / "parametric/burgers-rusanov-monotone-sharp.json"
@@ -57,9 +57,9 @@ def test_the_family_is_no_violation_at_one_third_and_the_claim_excludes_it():
     assert s == t
     spec = load(ROOT / "schemes/burgers-rusanov.json")
     assert checks.monotonicity(spec)["status"] == checks.VERIFIED                        # monotone_cfl = 1/3
-    r = checks.monotonicity_sharp(spec, "1/4", FAMILY)
+    r = parametric.monotonicity_sharp(spec, "1/4", FAMILY)
     assert r["status"] == checks.UNKNOWN and r["guarantee"] == ""
-    stmt = lean_cert.sharp_statement(spec, THIRD)[0]
+    stmt = parametric.sharp_statement(spec, THIRD)[0]
     assert stmt.startswith("∀ c : ℝ, ((1 : ℝ) / 3) < c → ¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 ")
     for c in (F(3, 10), F(1, 4) + F(1, 100)):                     # below 1/3 the family is no counterexample
         lam, s, t = _at(c)
@@ -67,17 +67,17 @@ def test_the_family_is_no_violation_at_one_third_and_the_claim_excludes_it():
 
 
 def test_the_check_is_exact_and_refuses_what_it_cannot_sign():
-    spec, report = check_parametric(json.loads(CLAIM.read_text()))
+    spec, report = parametric.check(json.loads(CLAIM.read_text()))
     r = report["checks"][0]
     assert (r["check"], r["status"], r["guarantee"]) == ("monotonicity_sharp", checks.VERIFIED, checks.EXACT)
     assert r["witness"]["H(after) - H(before) in t"] == "-t^2" and report["claims"] == []
     assert len(r["witness"]["facts (each a polynomial in t of one sign on t > 0)"]) == 11
     broken = {**FAMILY, "after": [FAMILY["after"][0], "c + 1", FAMILY["after"][2]]}        # out of the box
-    assert checks.monotonicity_sharp(spec, "1/3", broken)["status"] == checks.UNKNOWN
+    assert parametric.monotonicity_sharp(spec, "1/3", broken)["status"] == checks.UNKNOWN
     flat = {**FAMILY, "after": FAMILY["before"]}                                          # no decrease
-    assert checks.monotonicity_sharp(spec, "1/3", flat)["status"] == checks.UNKNOWN
+    assert parametric.monotonicity_sharp(spec, "1/3", flat)["status"] == checks.UNKNOWN
     with pytest.raises(ValueError, match="unknown parametric claim"):
-        check_parametric({"spec": "schemes/burgers-rusanov.json", "claim": "nope"})
+        parametric.check({"spec": "schemes/burgers-rusanov.json", "claim": "nope"})
 
 
 def test_the_record_is_what_the_checker_gives_now_and_lean_accepted_it():
@@ -102,6 +102,6 @@ needs_lean = pytest.mark.skipif(
 
 @needs_lean
 def test_lean_accepts_the_sharpness_theorem():
-    spec, report = check_parametric(json.loads(CLAIM.read_text()))
-    lean_cert.certify([(spec, report)])
+    spec, report = parametric.check(json.loads(CLAIM.read_text()))
+    parametric.certify(spec, report)
     assert report["checks"][0]["guarantee"] == lean_cert.LEAN, report["checks"][0].get("lean")
