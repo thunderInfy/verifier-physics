@@ -1114,6 +1114,256 @@
     "src/flux.jl",
     "src/math.jl"
    ]
+  },
+  {
+   "id": "key_reached_scope_only",
+   "rule": "A1 [macro:muladd]",
+   "entry": "T16",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "why": "Only cons2prim, which the key reaches, is in a scope: the reading touches it, [macro:muladd].",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "expression_scope_extent",
+   "rule": "A1 [macro:muladd]",
+   "entry": "T17",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "fn:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "why": "An expression-level scope is the whole statement: the explicit call after its first token is rewritten.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "explicit_outside_scope_with_macro",
+   "rule": "A1 [macro:muladd]",
+   "entry": "T18",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "macro:muladd",
+     "helper:math",
+     "fn:muladd"
+    ],
+    "tags_absent": [],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "UNKNOWN",
+    "a1": "rewritten"
+   },
+   "why": "An explicit muladd outside every scope in a file that uses @muladd: left to the reader [fn:muladd].",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "splat_third_arg",
+   "rule": "A1 [macro:muladd]",
+   "entry": "M17",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "why": "muladd(a, b, c...) has three arguments but a splat: outside A1's syntax, refused.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "function_level_fastmath",
+   "rule": "A1 [macro:muladd]",
+   "entry": "M18",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "why": "@fastmath on an inner expression of a function-level @muladd scope: refused (iii).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "simd_in_block",
+   "rule": "A1 [macro:muladd]",
+   "entry": "M19",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "why": "@simd loop inside a @muladd begin ... end block (in a function the key never reads): refused (iii).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "unknown_macro",
+   "rule": "A1 [macro:muladd]",
+   "entry": "M20",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "macro:muladd"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "UNKNOWN",
+    "a1": "refused"
+   },
+   "why": "A macro unknown to the reader inside the scope: refused (iii).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
   }
  ]
 }

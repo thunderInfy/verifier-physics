@@ -2,7 +2,8 @@
 
 The toys and their expected verdicts are those of the prereg entry
 benchmark/prereg/20261211T054301Z-ec-s4-v4-step1-entry-a1.md (T1-T15, M1-M16), written before the pre-pass ran on any
-of them. They are written from the description of the run-14 family in benchmark/ec_s4/score14/UNKNOWN_REASONS.md
+of them; round 2 adds T16-T18 and M17-M20 under entry benchmark/prereg/20261211T073233Z-ec-s4-v4-a1-round2-entry.md,
+also written before anything ran on them. They are written from the description of the run-14 family in benchmark/ec_s4/score14/UNKNOWN_REASONS.md
 ("@inline and @muladd", file level and block level), not from batch D's text or its run-14 output.
 
 Every toy is a mini-package: src/ToyPkg.jl (module, using lines, includes), src/math.jl (the A3' toy log mean),
@@ -220,6 +221,30 @@ TOYS = [
     U("splat_args", "M16",
       files(wrap(flux(f2="    args = (f1, v1_avg, p_mean)\n    f2 = muladd(args...)\n"))),
       "muladd(args...) is not three positional arguments: refused."),
+    # ---- round 2 (entry 20261211T073233Z): toys for the four round-1 survivors, then nested-macro refusals
+    V("key_reached_scope_only", "T16",
+      files(FLUX_PLAIN, equations=EQUATIONS.replace("@inline function cons2prim", "@muladd @inline function cons2prim")),
+      "Only cons2prim, which the key reaches, is in a scope: the reading touches it, [macro:muladd]."),
+    V("expression_scope_extent", "T17",
+      files(flux(f3=f"    f3 = @muladd f2 * v1_avg + muladd(f1 * 0.5, {INV}, -f1 * 0.5 * velocity_square_avg)\n")),
+      "An expression-level scope is the whole statement: the explicit call after its first token is rewritten.",
+      absent=("fn:muladd",)),
+    V("explicit_outside_scope_with_macro", "T18",
+      files(flux(f2=F2_EXPLICIT,
+                 f3=f"    f3 = @muladd f1 * 0.5 * ({INV} - velocity_square_avg) + f2 * v1_avg\n")),
+      "An explicit muladd outside every scope in a file that uses @muladd: left to the reader [fn:muladd].",
+      tags=(MM, HM, "fn:muladd")),
+    U("splat_third_arg", "M17", files(wrap(flux(f2="    f2 = muladd(f1, v1_avg, p_mean...)\n"))),
+      "muladd(a, b, c...) has three arguments but a splat: outside A1's syntax, refused."),
+    U("function_level_fastmath", "M18",
+      files(flux(head="@muladd @inline", f1="    f1 = @fastmath(rho_mean * v1_avg)\n")),
+      "@fastmath on an inner expression of a function-level @muladd scope: refused (iii)."),
+    U("simd_in_block", "M19",
+      files("@muladd begin\n\n" + FLUX_PLAIN + "\nfunction sum_sq(x)\n    s = zero(eltype(x))\n"
+            "    @simd for i in eachindex(x)\n        s += x[i]^2\n    end\n    return s\nend\n\nend # @muladd\n"),
+      "@simd loop inside a @muladd begin ... end block (in a function the key never reads): refused (iii)."),
+    U("unknown_macro", "M20", files(wrap(flux(f1="    f1 = @mymacro rho_mean * v1_avg\n"))),
+      "A macro unknown to the reader inside the scope: refused (iii)."),
 ]
 
 
