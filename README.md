@@ -131,7 +131,7 @@ quantifier, parameters) is [docs/claim-kinds.md](docs/claim-kinds.md); this one 
 | `el_equations` | derivation | Lean | `verified_meaning_at` |
 | `dim_mismatch` | theory | Lean; only for a law whose two sides are each well-dimensioned; a type error inside a side is MALFORMED first | `Law.dimMismatch_refutes` |
 | `law_vs_evidence` | theory | Lean | none (gloss only) |
-| `orbit_excluded` | theory | Lean; for a rational f with r³f(r) equal at both boxes' ends and midpoints the statement is HConstant (r³f(r) the same at every r > 0), proved in Lean (`HConstant.refutes`, standard axioms); registry amendment pending | `EccentricExcluded.refutes` |
+| `orbit_excluded` | theory | Lean; two certificate routes for one meaning: `EccentricExcluded` (`OrbitExcluded.of_eccentric`) or, for a rational f with r³f(r) equal at both boxes' ends and midpoints, `HConstant` (`OrbitExcluded.of_hconstant`) | `OrbitExcluded.meaning` |
 | `trajectory_vs_evidence` | theory | interval arithmetic (not Lean) | none (gloss only) |
 <!-- claim-kinds-short:end -->
 

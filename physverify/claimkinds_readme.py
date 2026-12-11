@@ -52,8 +52,8 @@ DECIDED_BY = {
 NOTES = {
     "dim_mismatch": "only for a law whose two sides are each well-dimensioned; a type error inside a side is "
                     "MALFORMED first",
-    "orbit_excluded": "for a rational f with r³f(r) equal at both boxes' ends and midpoints the statement is "
-                      "HConstant (r³f(r) the same at every r > 0), proved in Lean (`HConstant.refutes`, standard axioms); registry amendment pending",
+    "orbit_excluded": "two certificate routes for one meaning: `EccentricExcluded` (`OrbitExcluded.of_eccentric`) or, for a "
+                      "rational f with r³f(r) equal at both boxes' ends and midpoints, `HConstant` (`OrbitExcluded.of_hconstant`)",
 }
 
 

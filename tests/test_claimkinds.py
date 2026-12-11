@@ -243,20 +243,20 @@ def test_write_is_clean_and_idempotent(tmp_path, monkeypatch):
 # the follow-up line dated 2026-12-02, and after amendment (a) of the line of 2026-12-02 on soundness (`excludes`)
 SHA256_AS_SCORED = "51fc7fd6fe2b332b7f38e18332495628615b912ce3d8faee6c5a3e96ee0a2cf4"
 SHA256_SECTION_10 = "4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090"
-SHA256_BEFORE = "72b9f2f56425078f36fb4e91e3f349dc70bb8903dd3a23d56f2c7664a23ae21a"     # the kinds of 2026-12-02
-SHA256_AMENDED = "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7"
-BEFORE_COMMIT = "29a2888"          # the last commit on main that edited the registry before amendment (a)
-EXCLUDING = {"godunov_order_barrier"}
-# the one line of the old file the edit changes rather than keeps: the barrier's params line closes the entry there
-CHANGED_LINES = ('                   "nu_range": {"schemes": "claims.godunov_order_barrier.nu_range?"}}},',)
+SHA256_BEFORE = "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7"     # after amendment (a)
+SHA256_AMENDED = "7ddf17b7a7abba3b438d3d339ede804d5445587b121c6a8c5defd9377692113a"
+BEFORE_COMMIT = "f49b646"          # the last commit on main that edited the registry: amendment (a), 2026-12-02
+# the one line of the old file the edit changes: the meaning theorem of orbit_excluded
+CHANGED = ('        "layers": ["theory"], "meaning": "EccentricExcluded.refutes",',
+           '        "layers": ["theory"], "meaning": "OrbitExcluded.meaning",')
 
 
-def test_the_amended_registry_adds_the_exclusion_and_changes_nothing_else(tmp_path):
-    """What the follow-up lines of section 11 dated 2026-12-02 on amendment (a) state about its edit of
-    physverify/claimkinds.py, checked against the file before it (read from main's history, conftest.show_on_history):
-    the same kinds in the same order; every entry the same except that `godunov_order_barrier` gains `excludes`;
-    the docstring gains the field and the module the function `excludes`; every line of the old file except
-    CHANGED_LINES is kept; the generated table (docs/claim-kinds.md) does not change; the lines give both hashes.
+def test_the_amended_registry_changes_only_the_meaning_of_orbit_excluded(tmp_path):
+    """What the follow-up line of section 11 dated 2026-12-11 states about its edit of physverify/claimkinds.py,
+    checked against the file before it (read from main's history, conftest.show_on_history): the same kinds in the
+    same order; every entry the same except the `meaning` of `orbit_excluded` (EccentricExcluded.refutes ->
+    OrbitExcluded.meaning, a theorem that names no certificate route); the files differ in that one line; the
+    generated table differs in that kind's cell only; the line gives both hashes and the changed line verbatim.
 
     This test describes ONE amendment. The next declared edit of the registry replaces it by a test of that one."""
     import hashlib
@@ -270,20 +270,21 @@ def test_the_amended_registry_adds_the_exclusion_and_changes_nothing_else(tmp_pa
     old = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(old)
     assert list(KINDS) == list(old.KINDS) and LAYERS == old.LAYERS
-    assert {k for k in KINDS if "excludes" in KINDS[k]} == EXCLUDING
-    assert all({x: y for x, y in KINDS[k].items() if x != "excludes"} == old.KINDS[k] for k in KINDS)
-    assert all(claimkinds.excludes(k) == KINDS[k].get("excludes") for k in KINDS)
-    assert "integer nu" in claimkinds.excludes("godunov_order_barrier")
+    assert old.KINDS["orbit_excluded"]["meaning"] == "EccentricExcluded.refutes"
+    assert KINDS["orbit_excluded"]["meaning"] == "OrbitExcluded.meaning"
+    assert all(KINDS[k] == old.KINDS[k] for k in KINDS if k != "orbit_excluded")
+    assert {x: y for x, y in KINDS["orbit_excluded"].items() if x != "meaning"} == \
+        {x: y for x, y in old.KINDS["orbit_excluded"].items() if x != "meaning"}
     a, b = old_path.read_text().split("\n"), new_path.read_text().split("\n")
-    assert all(x in a for x in CHANGED_LINES) and not any(x in b for x in CHANGED_LINES)
-    it = iter(b)
-    assert all(any(x == y for y in it) for x in a if x not in CHANGED_LINES)
-    assert old.table() == claimkinds.table()
+    assert len(a) == len(b) and [(x, y) for x, y in zip(a, b) if x != y] == [CHANGED]
+    assert [(x, y) for x, y in zip(old.table().split("\n"), claimkinds.table().split("\n")) if x != y] == \
+        [(r, r.replace("`EccentricExcluded.refutes`", "`OrbitExcluded.meaning`"))
+         for r in old.table().split("\n") if r.startswith("| `orbit_excluded` |")]
     prereg = " ".join((ROOT / "benchmark" / "READING_POLICY_PREREG.md").read_text().split())
     line = prereg.split("<!-- later-readings-followup:begin -->", 1)[1].split("<!-- later-readings-followup:end -->")[0]
-    line = line.split("(d) Two pipelines must agree.", 1)[1]
+    line = line.split("**The meaning theorem of `orbit_excluded`.**", 1)[1]
     for phrase in (f"`{SHA256_BEFORE}`", f"`physverify/claimkinds.py` (sha256 `{SHA256_AMENDED}`)",
-                   "`godunov_order_barrier`", "docs/kind-exclusions.md"):
+                   f"`- {' '.join(CHANGED[0].split())}`", f"`+ {' '.join(CHANGED[1].split())}`", "`OrbitExcluded.meaning`"):
         assert phrase in line, phrase
 
 

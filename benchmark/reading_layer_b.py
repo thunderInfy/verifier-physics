@@ -79,7 +79,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CLAIMKINDS = ROOT / "physverify" / "claimkinds.py"
 # sha256 of physverify/claimkinds.py when ROWS was last checked against it
-CLAIMKINDS_SHA256 = "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7"
+CLAIMKINDS_SHA256 = "7ddf17b7a7abba3b438d3d339ede804d5445587b121c6a8c5defd9377692113a"
 # A pin written before the registry last moved keeps the registry its checker commit carries, recorded here per
 # pin (checker commit -> sha256 of physverify/claimkinds.py there); the runner checks a pin against this record
 # (benchmark/run_later.py, at_pin), and every other pin against CLAIMKINDS_SHA256. Recorded on 2026-12-01 when the
@@ -90,6 +90,8 @@ CLAIMKINDS_SHA256 = "6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21
 # (benchmark/later_readings/V4_PIN.md), which keeps the registry of the line of 2026-12-01. Recorded on 2026-12-02 when
 # the hash moved with amendment (a) (`excludes`): 2649aa8 is the checker of the development pin
 # (benchmark/later_readings/DEV_PIN.md), which keeps the registry of the line of 2026-12-02 on the new kinds.
+# 2026-12-11, the hash moved with the meaning theorem of orbit_excluded (no row names that kind); no pin's checker
+# carries the registry of amendment (a), so no entry is added.
 CLAIMKINDS_SHA256_AT_PIN = {
     "dbcf669ff824acfeb90a216455cb9177e3748dd7": "4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090",
     "49ecde2ca192d7496d1b46e32b5c3015eda6ca0b": "1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e",

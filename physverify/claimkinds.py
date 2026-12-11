@@ -469,7 +469,7 @@ KINDS: dict[str, dict] = {
         "gloss": "the central force law admits no orbit with a perihelion and an aphelion in the observed boxes",
         "quantifier": "for every angular momentum and every radial trajectory: no local min of r in the "
                       "perihelion box together with a local max in the aphelion box",
-        "layers": ["theory"], "meaning": "EccentricExcluded.refutes",
+        "layers": ["theory"], "meaning": "OrbitExcluded.meaning",
         "params": {"evidence": {"theory": "args.evidence"}}},
     "trajectory_vs_evidence": {
         "gloss": "no trajectory of the theory's dynamics from the evidence's initial box is inside the observed box "

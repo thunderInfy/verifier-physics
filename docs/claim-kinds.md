@@ -72,6 +72,32 @@ Params gives where each layer reads a parameter (see `params` in the module docs
 | `el_equations` | the claimed equations of motion are the Euler–Lagrange equations of L on D | for every trajectory twice differentiable at t with jet in D: the EL equations of L hold at t iff the claimed equations hold at t | derivation | none | `verified_meaning_at` |
 | `dim_mismatch` | a law of the theory is not dimensionally homogeneous | the two sides of the law have different dimensions under the theory's symbol dimensions | theory | law: `args.law` | `Law.dimMismatch_refutes` |
 | `law_vs_evidence` | a law of the theory fails everywhere in the box of a piece of evidence | for all values inside the evidence's hard bounds: the law does not hold | theory | law: `args.law`; evidence: `args.evidence` | gloss only |
-| `orbit_excluded` | the central force law admits no orbit with a perihelion and an aphelion in the observed boxes | for every angular momentum and every radial trajectory: no local min of r in the perihelion box together with a local max in the aphelion box | theory | evidence: `args.evidence` | `EccentricExcluded.refutes` |
+| `orbit_excluded` | the central force law admits no orbit with a perihelion and an aphelion in the observed boxes | for every angular momentum and every radial trajectory: no local min of r in the perihelion box together with a local max in the aphelion box | theory | evidence: `args.evidence` | `OrbitExcluded.meaning` |
 | `trajectory_vs_evidence` | no trajectory of the theory's dynamics from the evidence's initial box is inside the observed box at the observation time | for all initial states and parameters in the evidence box: the state at t_obs is outside the observed box (validated interval arithmetic, not Lean) | theory | evidence: `args.evidence` | gloss only |
 <!-- claim-kinds:end -->
+
+## Amendments
+
+Changes of a kind's meaning theorem, newest first. An edit of `physverify/claimkinds.py` is declared first in
+`benchmark/READING_POLICY_PREREG.md` (section 11, follow-up lines); this list says what the change means.
+
+- **2026-12-11, `orbit_excluded`: one meaning, two certificate routes.** Old meaning theorem:
+  `EccentricExcluded.refutes`. New: `OrbitExcluded.meaning` (lean/PhysVerify/Orbit.lean). Since 2026-12-10 the judge
+  also refutes through `HConstant.refutes` (h(r) = r³f(r) the same at every r > 0, disjoint boxes), so the kind had
+  two certificates and its registry entry named one. The meaning is now one proposition, `OrbitExcluded e k env a₁ b₁
+  a₂ b₂`: every radial trajectory r'' = ℓ²/r³ − f(r) with r > 0, a local minimum of r in [a₁, b₁] and a local maximum
+  in [a₂, b₂] gives False. `OrbitExcluded.meaning` states exactly that (an iff with the unfolded proposition) and names
+  no route. The routes are lemmas into it: `OrbitExcluded.of_eccentric` (an `EccentricExcluded` certificate gives
+  `OrbitExcluded`) and `OrbitExcluded.of_hconstant` (`HConstant` and b₁ < a₂ give `OrbitExcluded`); a third route
+  would add a lemma and leave the meaning alone. The judge's findings name the route lemma they went through (`via:`).
+  Nothing certified earlier is weakened: every certificate under the old meaning was an `EccentricExcluded`
+  statement, `of_eccentric` turns it into `OrbitExcluded`, and `OrbitExcluded.meaning` gives back exactly the
+  conclusion of `EccentricExcluded.refutes` (tests/test_lean.py derives the old statement this way). The statements
+  of `EccentricExcluded.refutes` and `HConstant.refutes` are unchanged. `#print axioms` on lean-build (Lean 4, the
+  Mathlib rev of lean/lake-manifest.json), verbatim:
+
+  ```
+  'PhysVerify.OrbitExcluded.meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PhysVerify.OrbitExcluded.of_eccentric' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PhysVerify.OrbitExcluded.of_hconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+  ```
