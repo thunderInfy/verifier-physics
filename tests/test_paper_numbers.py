@@ -1685,7 +1685,7 @@ def test_related_fault_is_described_as_the_checker_answers_now():
     assert ("Known: faults 1 to 3 below, each now \\U{} (tested, not proven), fault 6, fixed in the key-path batch (now "
             "ill-posed), and fault 7, latent and fixed.") in body
     assert "the verdict now prints the assumption" not in tex and "now prints the line" not in tex
-    assert ("six fixed (one of them latent, one in a reader under development), one closed by a deny-list for the "
+    assert ("seven fixed (one of them latent, two in a reader under development), one closed by a deny-list for the "
             "forms we tried, one padded and not proven.") in body
     assert "a related fault is open" not in tex and "(open)" not in tex and "Still open" not in tex
 
@@ -2709,7 +2709,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     t = _out("known_faults")
     text = pn.FAULTS_MD.read_text()
     table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
-    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 37
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 38
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
     assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("4", "1", "1")
@@ -2720,12 +2720,15 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
         "The scheme checker does not refuse `claims.positive_cfl`",
         "The cell-average checker took `reconstruction.hypotheses`",
         "The empty-set family"] and t["told: empty set"] == "3" and pn.ONE_FAULT == ("told: empty set",)
-    # the row of 2026-12-11: a false VERIFIED-UNDER of the Julia source reader's A4 (and labels not true over their
-    # region), found by our own toys and fixed by refusing: fault 8, its own class
+    # the rows of 2026-12-11: a false VERIFIED-UNDER of the Julia source reader's A4 (and labels not true over their
+    # region), found by our own toys and fixed by refusing: fault 8, its own class; and a second one of the same step
+    # (statements it could not read skipped and the rest certified), fixed by the allowlist: fault 9, same class
     assert [start for _, start, c in pn.FAULT_ROWS if c == "told: Julia reader"] == [
-        "A fault of the Julia source reader under development"] and t["told: Julia reader"] == "1"
+        "A fault of the Julia source reader under development",
+        "A second fault of the Julia source reader under development"] and t["told: Julia reader"] == "2"
     assert "\\emph{Fault 8 (2026-12-11): a false \\textsf{VERIFIED-UNDER} in the Julia source reader.}" in _body()
-    assert (t["told"], t["told rows"]) == ("8", "10") and 4 + 1 + 1 + 1 + 1 == 8 and 4 + 1 + 1 + 3 + 1 == 10
+    assert "\\emph{Fault 9 (2026-12-11): a second false \\textsf{VERIFIED-UNDER} in the same reader.}" in _body()
+    assert (t["told"], t["told rows"]) == ("9", "11") and 4 + 1 + 1 + 1 + 2 == 9 and 4 + 1 + 1 + 3 + 2 == 11
     assert "not told yet" not in t and not [c for *_, c in pn.FAULT_ROWS if c == "not told yet"]
     # the row of 2026-11-30 on the convexity that `selects_entropy_solution_semidiscrete` assumes and does not
     # check is a fault of an assumption line (the verdict lists the assumption; no verdict of the paper has a
@@ -2768,7 +2771,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     assert [start for _, start, c in pn.FAULT_ROWS if c == "lost refutation"] == [
         "A lost refutation: `checks.positivity`", "A lost refutation, of the same cause as the row above",
         "A lost refutation, of the same cause: `linear.negative_coefficient`"] and t["lost refutation"] == "3"
-    assert 10 + 3 + 14 + 2 + 3 + 5 == 37                                              # the classes sum to the rows
+    assert 11 + 3 + 14 + 2 + 3 + 5 == 38                                              # the classes sum to the rows
     assert "And \\rn{faults.harness} rows are faults of our own test and scoring code, not of the checker" in " ".join(
         _tex_sources()["main.tex"].split())
     family = next(l for l in table if "The empty-set family" in l)
@@ -2792,8 +2795,8 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     body = _body()
     appendix = tex[tex.index("\\appendix"):]
     for said in ("the \\rn{faults.told} faults we know of in the checking itself (Section~\\ref{sec:trust})",  # introduction
-                 "with the \\rn{faults.told} faults we know of in the checking itself: six fixed (one of them "
-                 "latent, one in a reader under development), one closed by a deny-list for the forms we tried, one "
+                 "with the \\rn{faults.told} faults we know of in the checking itself: seven fixed (one of them "
+                 "latent, two in a reader under development), one closed by a deny-list for the forms we tried, one "
                  "padded and not proven.",
                  "\\paragraph{The faults we know of in the checking itself.} There are \\rn{faults.told}, "
                  "among the \\rn{faults.rows} rows of \\code{docs/FAULTS.md}",
@@ -2830,7 +2833,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
                  "are wrong verdicts or a wrong headline of other parts of the verifier",
                  "The \\rn{faults.told} faults numbered in Section~\\ref{sec:trust} are \\rn{faults.told.rows} rows: "
                  "\\rn{faults.told.scheme} on the exact scheme checks (faults 1 to 3 and 7), one on the Lean path, one on the "
-                 "trajectory tool, one on the Julia source reader (fault 8), and \\rn{faults.told.emptyset} that we count "
+                 "trajectory tool, two on the Julia source reader (faults 8 and 9), and \\rn{faults.told.emptyset} that we count "
                  "as one fault, fault 6, because they "
                  "have one cause",
                  "\\rn{faults.noverdict} are rows on which the checker gives no verdict at all (no answer within the "
@@ -4755,3 +4758,44 @@ def test_julia_reader_and_cross_family_text_rest_on_their_entries():
                  "We never put the frozen reader's (v3) and the newer reader's (v4) \\V{} counts side by side without "
                  "the \\textsf{VERIFIED-UNDER} row"):
         assert said in body, said
+
+
+def test_fault_9_rests_on_its_entry():
+    """Fault 9 (2026-12-11): the allowlist amendment's toys and commits, as the paragraph names them. The five toys
+    it calls false are the five the entry calls false on main and the five with a Julia check in the result file;
+    "11 of the 12" is the result file's main column; the commits are on main's history, the entry's commit is the
+    one that added the entry file and the code commit names the entry. The FAULTS.md row names the same commits."""
+    body = " ".join(_body().split())
+    start = body.index("\\emph{Fault 9 (2026-12-11)")
+    para = body[start:body.index("\\paragraph{", start)]
+    entry_name = "20261211T201116Z-ec-s4-v4-a4-amendment-body-allowlist.md"
+    entry = " ".join((ROOT / "benchmark" / "prereg" / entry_name).read_text().split())
+    assert "on Z2, Z4, Z5, Z6, Z7 it is false" in entry
+    for toy in ("Z2", "Z4", "Z5", "Z6", "Z7"):
+        assert f"on {toy} " in para, toy
+    assert re.findall(r"\bZ(\d+)\b", para) == ["2", "4", "5", "6", "7", "1", "12"]   # the five, then Z1--Z12
+    results = (ROOT / "benchmark" / "ec_s4" / "v4" / "out" / "a4" / "al" / "RESULTS_AL.md").read_text()
+    rows = [r.split("|") for r in results.splitlines() if re.match(r"\| \w+ \| Z\d+ \|", r)]
+    assert len(rows) == 12
+    on_main = [r[2].strip() for r in rows if r[7].strip() == "VERIFIED-UNDER"]
+    julia_false = sorted(r[2].strip() for r in rows if r[8].strip().startswith("J"))
+    assert (len(on_main), julia_false) == (11, ["Z2", "Z4", "Z5", "Z6", "Z7"])
+    assert all(r[4].strip() == "UNKNOWN" for r in rows if r[2].strip() in julia_false)   # refused now
+    assert "on 11 of the 12 toys Z1--Z12" in para and "five of our toys" in para
+    assert "no evaluated claim was affected" in para and entry_name in para
+    for said in ("Faults 8 and 9 have one shape: both come from reading less than the helper's body and certifying "
+                 "the rest.", "The reader now admits only what it models and refuses everything else (an allowlist)."):
+        assert said in para, said
+    for rev in ("64d9d4df", "109ffd64", "0c1a5a29"):
+        assert f"\\code{{{rev}}}" in para, rev
+        assert_on_history(rev)
+    added = subprocess.run(["git", "log", "--diff-filter=A", "--format=%h", "--abbrev=8", "--",
+                            f"benchmark/prereg/{entry_name}"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    assert added == ["109ffd64"], added
+    code = subprocess.run(["git", "log", "-1", "--format=%s", "0c1a5a29"], cwd=ROOT, capture_output=True,
+                          text=True).stdout
+    assert "allowlist amendment code (entry 20261211T201116Z)" in code
+    row = next(l for l in (ROOT / "docs" / "FAULTS.md").read_text().splitlines()
+               if l.startswith("| 2026-12-11 | A second fault of the Julia source reader"))
+    for said in ("`64d9d4df`", "`109ffd64`", "`0c1a5a29`", entry_name, "toys only, no evaluated claim affected"):
+        assert said in row, said

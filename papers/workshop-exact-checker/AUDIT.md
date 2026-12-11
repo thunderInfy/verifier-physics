@@ -73,10 +73,10 @@ the pinned blind-spot sentence.
 | middle partial 1 - 3c, checked only at the values tried | main.tex:175-176 | `tests/test_paper_numbers.py` line ~428 (`_rusanov_du0(-c, c, -c) == 1 - 3c`) | matches |
 | the bound 1/3 is our derivation, not a verdict | main.tex:174 | `test_sharpness_of_one_third_is_printed_as_our_derivation_not_as_a_verdict` | matches |
 | relation table says the c = 1 check is EQUIVALENT to the claim | main.tex:163-164 | relation table in `physverify/schemes/claims.py` (as in the long paper) | matches (not re-read row by row here) |
-| fault list (1)-(7) and their status | main.tex:242-249 | `docs/FAULTS.md` rows classified by `FAULT_ROWS`; the long paper's fault paragraphs | matches; "fault 1 below is a known breach" (Scope) said "is" while the list says fault 1 is fixed (now UNKNOWN): **fixed** to "was" |
+| fault list (1)-(9) and their status | main.tex:242-253 | `docs/FAULTS.md` rows classified by `FAULT_ROWS`; the long paper's fault paragraphs | matches; "fault 1 below is a known breach" (Scope) said "is" while the list says fault 1 is fixed (now UNKNOWN): **fixed** to "was" |
 | fault 6 fixed; the checker now calls such input ill-posed | abstract; main.tex:236-237 | long paper, fault 6 paragraph (fixed in the key-path batch); `tests/test_differential_fix1.py::test_no_emptying_spelling_reads_verified_or_raises_after_the_fix` | matches |
-| Harten's lemma proved in Lean | main.tex:261 | `lean/PhysVerify/Harten.lean` | matches |
-| four unformalised theorems printed as premises | main.tex:259-261 | long paper, trust section (Lax-Richtmyer, Lax-Wendroff, Crandall-Majda, Tadmor) | matches |
+| Harten's lemma proved in Lean | main.tex:265 | `lean/PhysVerify/Harten.lean` | matches |
+| four unformalised theorems printed as premises | main.tex:263-265 | long paper, trust section (Lax-Richtmyer, Lax-Wendroff, Crandall-Majda, Tadmor) | matches |
 | "we add no decision power" (solvers decided cases the checker left UNKNOWN) | main.tex:94-96 | `diff.nc.unknown.coverage` = 11 | matches |
 | what the checker adds over CAS / SMT / proof assistants | main.tex:99-103 | design (named claims, three-valued judge, counterexamples, Lean replay); results of section 4 | new text; limited to "the cases tested"; all citations from the existing refs.bib |
 
@@ -113,10 +113,10 @@ reads.
 | `table.rows` = 56 | main.tex:124 | `table_size`: physverify/schemes/claims.py (the relation table) | matches |
 | `cert.superbee.cells` = 50 | main.tex:139 | `certificate_examples`: the checker's superbee certificate | matches |
 | `lean.pin.notaccepted` = 2 | main.tex:222 | `lean_current`: papers/scheme-claims/lean_measured_b2cafbe.json (pin), lean_measured_fee9d14.json (fixed run) | matches |
-| `trust.size.percent` = 74 | main.tex:258 | `trust_size`: docs/TRUST.md, Size table, total row | matches |
+| `trust.size.percent` = 74 | main.tex:262 | `trust_size`: docs/TRUST.md, Size table, total row | matches |
 | `replay.lines` = 149 | main.tex:134 | `replay_module`: physverify/schemes/replay.py, counted by docs/TRUST.md's rule | matches |
-| `faults.rows` = 37 | main.tex:242 | `known_faults`: docs/FAULTS.md table, classified by FAULT_ROWS | matches |
-| `faults.told` = 8 | main.tex:242 | `known_faults`: docs/FAULTS.md table, classified by FAULT_ROWS | matches |
+| `faults.rows` = 38 | main.tex:242 | `known_faults`: docs/FAULTS.md table, classified by FAULT_ROWS | matches |
+| `faults.told` = 9 | main.tex:242 | `known_faults`: docs/FAULTS.md table, classified by FAULT_ROWS | matches |
 | `emptyset.wrong.main` = 18 | main.tex:247 | `empty_set_fault`: the committed empty-set sweep table (fault of 2026-11-30) | matches |
 | `judge.lines` = 86 | main.tex:127 | `judge_size`: physverify/schemes/claims.py, functions listed in docs/TRUST.md | matches |
 | `judge.functions` = 11 | main.tex:127 | `judge_size`: physverify/schemes/claims.py, functions listed in docs/TRUST.md | matches |

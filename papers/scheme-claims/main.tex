@@ -83,7 +83,7 @@ rational counterexample. Against the SMT solvers z3 and cvc5, on \rn{diff.cases}
 \rn{diff.agree} agreed, \rn{diff.weaker} was consistent on a weaker sentence, and \rn{diff.notcompared} could not
 be compared. This tests only the logic of a sentence already stated: on \rn{diff.empty.domain.agree} of
 \rn{diff.empty.domain} claims over an empty domain the solvers share the checker's wrong \V{}; the checker now answers such input as
-ill-posed. We know of \rn{faults.told} faults in the checking itself, one a false \V{} and one a false \textsf{VERIFIED-UNDER} in a reader under development (both fixed). Of \rn{blind.sentences} clean published sentences, one blind reader stated \rn{blind.stated},
+ill-posed. We know of \rn{faults.told} faults in the checking itself, one a false \V{} and two false \textsf{VERIFIED-UNDER} verdicts in a reader under development (all three fixed). Of \rn{blind.sentences} clean published sentences, one blind reader stated \rn{blind.stated},
 each only in part or as a special case; most often the sentence speaks of every scheme of some kind, and a
 verified special case leaves it open, so none is decided as printed. The readers, the checker's authors and the
 generator were automated sessions of one model family; no specialist read any reading.
@@ -1126,6 +1126,23 @@ the reader cannot read are now \U, and a threshold is read at its executed value
 leaves out the point. The \rn{eca4.merged.wrong} toys that A4 as merged answered \textsf{VERIFIED-UNDER} are all
 \U{} now.\repro{paper_numbers.py::ec_a4_record}\repro{tests/test_ec_s4_v4_a4v.py::test_sliver_point_is_outside_the_label_and_inside_the_decimal_reading}
 
+\emph{Fault 9 (2026-12-11): a second false \textsf{VERIFIED-UNDER} in the same reader.} A4 (since
+\code{64d9d4df}) read the statements of a helper before the switch one by one, skipped any it could not read and
+certified what was left; it did not look at the signature, and it read \code{abs} as Julia's own even where the
+package defines one. So five of our toys came out \textsf{VERIFIED-UNDER}, and Julia shows each is false: on Z2 a
+closure, and on Z4 a \code{let} block, rebinds a local the log branch reads, which then computes twice the log mean;
+on Z5 an anonymous function rebinds the argument $y$, so the log branch computes the log mean of $(x, 2y)$; on Z6 a
+return type \code{::Int} makes the call throw at every non-integer value; on Z7 the package's \code{abs} is the
+identity, so every $x < y$ takes the series branch. Before the fix A4 gave \textsf{VERIFIED-UNDER} on 11 of the
+12 toys Z1--Z12 written for it. Our own toys found it, while amendment entry
+\code{benchmark/prereg/20261211T201116Z-ec-s4-v4-a4-amendment-body-allowlist.md} was being written; on rerunning every
+set no verdict, reason, tag or label changed, so no evaluated claim was affected. It is fixed by refusing (the
+entry's commit \code{109ffd64}; its code in \code{0c1a5a29}): the helper's body is read by an allowlist, and any
+definition, statement, expression or call the reading does not model is \U. Faults 8 and 9 have one shape: both
+come from reading less than the helper's body and certifying the rest. The reader now admits only what it models
+and refuses everything else (an
+allowlist).\repro{tests/test_ec_s4_v4_a4l.py::test_julia_on_the_toys_main_read_wrongly}\repro{tests/test_ec_s4_v4_a4l.py::test_step2_record_against_main}
+
 \paragraph{Our copy of SSPRK(5,4).} The 15-digit table of this method printed in our sources (two secondary
 sources, 2005 and 2009; we did not see the 2002 original) is off from the optimal method by about $10^{-14}$
 (measured). No double-precision computation can feel that; it matters only for what the printed digits certify.
@@ -1295,7 +1312,7 @@ published sentences, each only in part or as a special case. Of the \rn{blind.sp
 on a special case with the sentence's quantifier on record, \rn{blind.special.printed} are decided as printed; for
 \rn{nd.fields} more, outside the clean sets, no quantifier was recorded and the result is not determined. The
 confirmatory set decides \rn{v4.r1.printed} of \rn{v4.fields} fields as printed: accuracy is untested. What a
-verdict rests on is in Table~\ref{tab:trust}, with the \rn{faults.told} faults we know of in the checking itself: six fixed (one of them latent, one in a reader under development), one closed by a deny-list
+verdict rests on is in Table~\ref{tab:trust}, with the \rn{faults.told} faults we know of in the checking itself: seven fixed (one of them latent, two in a reader under development), one closed by a deny-list
 for the forms we tried, one padded and not proven.
 
 Both results ask for statements in which the scheme is a variable and a reading step that states the
@@ -3005,7 +3022,7 @@ Tools and planner that search for proofs & no & \code{physverify/tools/}, \code{
 \paragraph{The rows of \code{docs/FAULTS.md}.} That file has one row per fault of the checker, its labels or
 its documentation that we know of, and rows of our own code that is not the checker: \rn{faults.rows} rows. The \rn{faults.told} faults numbered in
 Section~\ref{sec:trust} are \rn{faults.told.rows} rows: \rn{faults.told.scheme} on the exact scheme checks (faults 1
-to 3 and 7), one on the Lean path, one on the trajectory tool, one on the Julia source reader (fault 8), and
+to 3 and 7), one on the Lean path, one on the trajectory tool, two on the Julia source reader (faults 8 and 9), and
 \rn{faults.told.emptyset} that we count as one fault, fault 6, because they have one cause (the row of the family and two rows of inputs of it, written before the
 family was seen). By our reading of the other rows, \rn{faults.otherpart} are wrong verdicts or a wrong
 headline of other parts of the verifier, fixed before 2026-11-29 and not told in this paper (a Lean statement over

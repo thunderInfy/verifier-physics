@@ -247,7 +247,9 @@ round the wrong way (now padded outward; tested, not proven); (6)~claims over an
 separate sweep, of our keys only, found \rn{emptyset.wrong.main} such inputs on main before the fix; now
 ill-posed); (7)~latent: a JSON decimal read as a binary float (no recorded verdict used it); (8)~in a reader of
 Julia source under development, outside this paper, a helper that rebinds its own argument got a false
-\textsf{VERIFIED-UNDER} (found by our own toys; now refused). Beyond the wrong
+\textsf{VERIFIED-UNDER} (found by our own toys; now refused; no evaluated claim was affected); (9)~in the same
+reader, statements it could not read were skipped and the rest certified: a false \textsf{VERIFIED-UNDER} on toys
+(found by our own toys; now refused; no evaluated claim was affected). Beyond the wrong
 empty-domain \V{}s above, we know of no verdict in this paper that they change.
 
 \paragraph{Scope.} One space dimension; scalar laws (plus $2\times2$ systems for a few kinds); three-point stencils

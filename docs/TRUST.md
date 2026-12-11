@@ -726,6 +726,15 @@ Parsing and statement text:
   reason, tag or label-head change on any set); fixed by refusing, under amendment entry
   `benchmark/prereg/20261211T165642Z-ec-s4-v4-a4-amendment-executed-threshold.md` (`9b781ce3`, code `42e9caca`).
   A fault in the checking itself: its row of 2026-12-11 in the first table of [FAULTS.md](FAULTS.md), fault 8 of the paper.
+- 2026-12-11, the same reader (A4 since `64d9d4df`): a false `VERIFIED-UNDER` on toys Z2, Z4, Z5, Z6 and Z7 (checked
+  in Julia): `read_helper` skipped any statement before the switch that it could not read and certified the rest
+  (a closure or a `let` block that rebinds a local, an anonymous function that rebinds the argument `y`), did not
+  look at the signature (a return type `::Int`) and read a package's own `abs` (the identity) as Base's. Found by
+  our own toys, on no eval-set target (STEP 2: no verdict, reason, tag or label change on any set; no evaluated
+  claim affected); fixed by refusing: the helper body is read by an allowlist, under amendment entry
+  `benchmark/prereg/20261211T201116Z-ec-s4-v4-a4-amendment-body-allowlist.md` (`109ffd64`, code `0c1a5a29`).
+  A fault in the checking itself: its second row of 2026-12-11 in the first table of [FAULTS.md](FAULTS.md), fault 9
+  of the paper.
 
 ## Move list for phase 2
 

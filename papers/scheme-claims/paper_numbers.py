@@ -3615,6 +3615,10 @@ FAULT_ROWS = (
     # a false VERIFIED-UNDER (and labels not true over their region) of the Julia source reader's A4, found by our own
     # toys, fixed by refusing (amendment 20261211T165642Z): fault 8 of the trust section, in the checking itself
     ("2026-12-11", "A fault of the Julia source reader under development", "told: Julia reader"),
+    # a second false VERIFIED-UNDER of the same step: statements before the switch that read_helper could not read
+    # were skipped and the rest certified (toys Z2, Z4-Z7), found by our own toys, fixed by refusing (the allowlist,
+    # amendment 20261211T201116Z): fault 9 of the trust section
+    ("2026-12-11", "A second fault of the Julia source reader under development", "told: Julia reader"),
 )
 
 
