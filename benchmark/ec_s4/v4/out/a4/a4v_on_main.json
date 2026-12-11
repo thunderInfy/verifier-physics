@@ -1,0 +1,167 @@
+{
+ "record": "840b75fbe1a1033aa36bce00052f072bb6c2069b",
+ "rows": [
+  {
+   "id": "thr_lit_bigfloat_sliver",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-4"
+   ],
+   "thr_value": [
+    "1/10000"
+   ]
+  },
+  {
+   "id": "thr_lit_f64_untyped",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-4"
+   ],
+   "thr_value": [
+    "1/10000"
+   ]
+  },
+  {
+   "id": "thr_lit_f32_untyped",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0f-4"
+   ],
+   "thr_value": [
+    "1/10000"
+   ]
+  },
+  {
+   "id": "thr_lit_all_float32",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0f-4"
+   ],
+   "thr_value": [
+    "1/10000"
+   ]
+  },
+  {
+   "id": "thr_lit_f64_float32_args",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-4"
+   ],
+   "thr_value": [
+    "1/10000"
+   ]
+  },
+  {
+   "id": "thr_lit_exact_half",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "label": [
+    "((x - y)/(x + y))^2 >= 0.5"
+   ],
+   "thr_value": [
+    "1/2"
+   ]
+  },
+  {
+   "id": "thr_lit_int_diff",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "label": [
+    "|x - y| >= 1"
+   ],
+   "thr_value": [
+    "1"
+   ]
+  },
+  {
+   "id": "thr_name_cmp",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "label": [
+    "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-6 at src/math.jl:2; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20, for T = any)"
+   ],
+   "thr_value": [
+    "4722366482869645/4722366482869645213696"
+   ]
+  },
+  {
+   "id": "thr_lit_rounds_to_one",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "label": [
+    "((x - y)/(x + y))^2 >= 0.99999999999999999"
+   ],
+   "thr_value": [
+    "99999999999999999/100000000000000000"
+   ]
+  },
+  {
+   "id": "thr_type_unreadable",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-4",
+    "((x - y)/(x + y))^2 >= 1.0e-4"
+   ],
+   "thr_value": [
+    "1/10000",
+    "1/10000"
+   ]
+  },
+  {
+   "id": "thr_name_foo_call",
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "label": [],
+   "thr_value": []
+  },
+  {
+   "id": "thr_name_global_decl",
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "label": [],
+   "thr_value": []
+  },
+  {
+   "id": "thr_name_is_argument",
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "label": [],
+   "thr_value": []
+  },
+  {
+   "id": "thr_name_opassign_series",
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "label": [],
+   "thr_value": []
+  },
+  {
+   "id": "arg_rebound_before_switch",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6"
+   ],
+   "thr_value": [
+    "1/1000000"
+   ]
+  },
+  {
+   "id": "arg_rebound_after_q",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6"
+   ],
+   "thr_value": [
+    "1/1000000"
+   ]
+  }
+ ]
+}

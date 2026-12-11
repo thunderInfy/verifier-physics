@@ -939,8 +939,8 @@
     ],
     "a4": "verified-under",
     "label": [
-     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)",
-     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any; compared in Float64 or BigFloat)",
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any; compared in Float64 or BigFloat)"
     ]
    },
    "v4a2": {
@@ -1088,8 +1088,8 @@
     ],
     "a4": "verified-under",
     "label": [
-     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)",
-     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any; compared in Float64 or BigFloat)",
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any; compared in Float64 or BigFloat)"
     ]
    },
    "v4a2": {
@@ -1123,7 +1123,7 @@
     ],
     "a4": "verified-under",
     "label": [
-     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any; compared in Float64 or BigFloat)"
     ]
    },
    "v4a2": {
@@ -1156,7 +1156,7 @@
     ],
     "a4": "verified-under",
     "label": [
-     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any; compared in Float64 or BigFloat)"
     ]
    },
    "v4a2": {
@@ -1389,8 +1389,8 @@
     ],
     "a4": "verified-under",
     "label": [
-     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)",
-     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any; compared in Float64 or BigFloat)",
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any; compared in Float64 or BigFloat)"
     ]
    },
    "v4a2": {
@@ -1426,8 +1426,8 @@
     ],
     "a4": "verified-under",
     "label": [
-     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)",
-     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:21; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any; compared in Float64 or BigFloat)",
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any; compared in Float64 or BigFloat)"
     ]
    },
    "v4a2": {
@@ -1461,7 +1461,7 @@
     ],
     "a4": "verified-under",
     "label": [
-     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any; compared in Float64 or BigFloat)"
     ]
    },
    "v4a2": {
@@ -1494,7 +1494,7 @@
     ],
     "a4": "verified-under",
     "label": [
-     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any)"
+     "((x - y)/(x + y))^2 >= threshold (threshold = 1.0e-4 at math_helpers.jl:10; exactly 1.00000000000000004792173602385929598312941379845142364501953125E-4 = 0x1.a36e2eb1c432dp-14, for T = any; compared in Float64 or BigFloat)"
     ]
    },
    "v4a2": {

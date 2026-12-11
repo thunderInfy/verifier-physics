@@ -175,7 +175,7 @@ def _amend():
 def test_step2_record_against_a4():
     out = V4 / "out" / "a4"
     toys = json.loads((out / "toys_a4.json").read_text())
-    assert {w: len(toys[w]) for w in toys} == {"a4": 41, "a4n": 24, "a2": 43, "a1": 53, "a5": 23, "a3prime": 37}
+    assert {w: len(toys[w]) for w in toys} == {"a4": 41, "a4n": 24, "a4v": 16, "a2": 43, "a1": 53, "a5": 23, "a3prime": 37}
     assert all(x["pass"] for x in toys["a4n"])
     ad = _amend()
     assert ad["a4_record"] == "0d517a2e75308acb3071f13e33270b0ccfe5a5fe"

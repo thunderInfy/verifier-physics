@@ -1,0 +1,499 @@
+{
+ "toys": 81,
+ "sets": [
+  "a4",
+  "a4n",
+  "a4v"
+ ],
+ "baseline_failed_checks": {
+  "a4/sqrt_ext_override_wrong": [
+   "reader"
+  ]
+ },
+ "mutants": [
+  {
+   "id": "nb_count_off",
+   "breaks": "N1: the first assignment used, a second binding ignored",
+   "killed": true,
+   "by": [
+    "a4n/thr_name_let_shadow",
+    "a4n/thr_name_reassigned_before",
+    "a4n/thr_name_reassigned_in_branch",
+    "a4v/thr_name_global_decl",
+    "a4v/thr_name_opassign_series"
+   ],
+   "changes": {
+    "a4n/thr_name_let_shadow": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4n/thr_name_reassigned_before": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4n/thr_name_reassigned_in_branch": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4v/thr_name_global_decl": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4v/thr_name_opassign_series": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "nb_order_off",
+   "breaks": "N1: an assignment after the switch admitted (every top-level statement searched)",
+   "killed": true,
+   "by": [
+    "a4n/thr_name_assigned_after"
+   ],
+   "changes": {
+    "a4n/thr_name_assigned_after": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "nb_rhs_open",
+   "breaks": "N2: any right-hand side whose A4 expression tree is a constant admitted (e.g. oftype)",
+   "killed": true,
+   "by": [
+    "a4n/thr_name_T_call_param",
+    "a4n/thr_name_convert_param",
+    "a4n/thr_name_float32_concrete",
+    "a4n/thr_name_oftype",
+    "a4v/thr_name_foo_call"
+   ],
+   "changes": {
+    "a4n/thr_name_T_call_param": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "UNKNOWN"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4n/thr_name_convert_param": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_float32_concrete": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "UNKNOWN"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4n/thr_name_oftype": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4v/thr_name_foo_call": {
+     "verdict": [
+      "UNKNOWN",
+      "UNKNOWN"
+     ],
+     "checks_failed": [
+      "a4_refusal"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "nb_type_open",
+   "breaks": "N2: convert / T() with any type admitted",
+   "killed": true,
+   "by": [
+    "crash"
+   ],
+   "crash": "e \"/home/quetictech/dev/office/worktrees/w1247/benchmark/ec_s4/v4/reader/ec_reader.py\", line 1985, in run_static\n    self.static = self.scanner.run()\n                  ^^^^^^^^^^^^^^^^^^\n  File \"/home/quetictech/dev/office/worktrees/w1247/benchmark/ec_s4/v4/reader/ec_reader.py\", line 575, in run\n    todo += self.scan(fd, fd is self.key)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/quetictech/dev/office/worktrees/w1247/benchmark/ec_s4/v4/reader/ec_reader.py\", line 795, in scan\n    self.describe_helper(name)\n  File \"/home/quetictech/dev/office/worktrees/w1247/benchmark/ec_s4/v4/reader/ec_reader.py\", line 1025, in describe_helper\n    j = PM.judge(self.src, name)\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/quetictech/dev/office/worktrees/w1247/benchmark/ec_s4/v4/reader/ec_pm.py\", line 92, in judge\n    cache[name] = _judge(src, name)\n                  ^^^^^^^^^^^^^^^^^\n  File \"/home/quetictech/dev/office/worktrees/w1247/benchmark/ec_s4/v4/reader/ec_pm.py\", line 142, in _judge\n    how = _helper_method(src, fd, name, acc)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpem0gytc7/overload_a4.py\", line 563, in helper\n    rec = read_helper(src, fd, name)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpem0gytc7/overload_a4.py\", line 487, in read_helper\n    cmp_text = types_text({max(a, b, key=RANK.get) for a in qtypes for b in ttypes})\n                           ^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: '>' not supported between instances of 'NoneType' and 'int'\n"
+  },
+  {
+   "id": "nb_scope_off",
+   "breaks": "N4: let, for, comprehension, local/global/const, macro, closure parameter, nested function and try not looked at",
+   "killed": true,
+   "by": [
+    "a4v/thr_name_global_decl"
+   ],
+   "changes": {
+    "a4v/thr_name_global_decl": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "nb_param_off",
+   "breaks": "N3: an argument or keyword name admitted",
+   "killed": true,
+   "by": [
+    "a4v/thr_name_is_argument"
+   ],
+   "changes": {
+    "a4v/thr_name_is_argument": {
+     "verdict": [
+      "UNKNOWN",
+      "UNKNOWN"
+     ],
+     "checks_failed": [
+      "a4_refusal"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "nb_value_decimal",
+   "breaks": "3: the hypothesis value read as the decimal text, not its rounding",
+   "killed": true,
+   "by": [
+    "a4n/thr_name_T_call_param",
+    "a4n/thr_name_convert_param",
+    "a4n/thr_name_f32_literal",
+    "a4n/thr_name_if_else_pair",
+    "a4n/thr_name_literal",
+    "a4v/thr_name_cmp"
+   ],
+   "changes": {
+    "a4n/thr_name_T_call_param": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_convert_param": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_f32_literal": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_if_else_pair": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_literal": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_name_cmp": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "nb_float32_off",
+   "breaks": "3: convert / T() / f-literal to Float32 (or Float16) read as the Float64 value",
+   "killed": true,
+   "by": [
+    "a4n/thr_name_f32_literal",
+    "a4n/thr_name_float32_concrete"
+   ],
+   "changes": {
+    "a4n/thr_name_f32_literal": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_float32_concrete": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "nb_label_fields_off",
+   "breaks": "4: thr_name / thr_assign / thr_assign_where / thr_exact / thr_types dropped",
+   "killed": true,
+   "by": [
+    "a4n/thr_name_T_call_param",
+    "a4n/thr_name_convert_param",
+    "a4n/thr_name_f32_literal",
+    "a4n/thr_name_float32_concrete",
+    "a4n/thr_name_if_else_pair",
+    "a4n/thr_name_literal",
+    "a4v/thr_name_cmp"
+   ],
+   "changes": {
+    "a4n/thr_name_T_call_param": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_convert_param": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_f32_literal": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_float32_concrete": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_if_else_pair": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_literal": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_name_cmp": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "nb_switch_line",
+   "breaks": "4: thr_where set to the assignment's line instead of the switch's",
+   "killed": true,
+   "by": [
+    "a4n/thr_name_T_call_param",
+    "a4n/thr_name_convert_param",
+    "a4n/thr_name_f32_literal",
+    "a4n/thr_name_float32_concrete",
+    "a4n/thr_name_if_else_pair",
+    "a4n/thr_name_literal",
+    "a4v/thr_name_cmp"
+   ],
+   "changes": {
+    "a4n/thr_name_T_call_param": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_convert_param": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_f32_literal": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_float32_concrete": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_if_else_pair": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4n/thr_name_literal": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_name_cmp": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    }
+   },
+   "meaning": ""
+  }
+ ]
+}

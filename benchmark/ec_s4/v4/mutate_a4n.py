@@ -5,6 +5,8 @@ unmutated module's (or the run crashes); a mutant no toy kills is a survivor, re
 added after the results.
 
     uv run python benchmark/ec_s4/v4/mutate_a4n.py      # out/a4/A4N_MUTATION.md, out/a4/a4n_mutation.json
+    uv run python benchmark/ec_s4/v4/mutate_a4n.py --rerun-a4v   # the same 10 mutants on the A4, a4n and a4v toys
+        (amendment 20261211T165642Z part 7): out/a4/A4N_MUTATION_R2.md, out/a4/a4n_mutation_R2.json
 """
 from __future__ import annotations
 
@@ -81,9 +83,9 @@ def mutate(dirpath: Path, pairs):
     (dirpath / "overload_a4.py").write_text(s, encoding="utf-8")
 
 
-def run(module_dir=None):
+def run(module_dir=None, sets=SETS):
     got = {}
-    for w in SETS:
+    for w in sets:
         try:
             rows = RT.sub("v4a4", w, module_dir)
         except subprocess.CalledProcessError as e:
@@ -94,14 +96,14 @@ def run(module_dir=None):
     return got, None
 
 
-def main():
-    base, err = run()
+def main(sets=SETS, suffix=""):
+    base, err = run(sets=sets)
     assert base is not None, err
     out = []
     for mid, breaks, pairs in MUTANTS:
         with tempfile.TemporaryDirectory() as tmp:
             mutate(Path(tmp), pairs)
-            got, err = run(tmp)
+            got, err = run(tmp, sets=sets)
         if got is None:
             out.append({"id": mid, "breaks": breaks, "killed": True, "by": ["crash"], "crash": err})
             print(mid, "killed (crash)", flush=True)
@@ -113,22 +115,24 @@ def main():
                                 for t in by},
                     "meaning": MEANING.get(mid, "") if not by else ""})
         print(mid, "killed by" if by else "SURVIVES", by, flush=True)
-    res = {"toys": len(base), "sets": list(SETS),
+    res = {"toys": len(base), "sets": list(sets),
            "baseline_failed_checks": {t: sorted(k for k, v in c.items() if v is False)
                                       for t, c in base.items() if any(v is False for v in c.values())},
            "mutants": out}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "a4n_mutation.json").write_text(json.dumps(res, indent=1) + "\n")
-    render(res)
+    (OUT / f"a4n_mutation{suffix}.json").write_text(json.dumps(res, indent=1) + "\n")
+    render(res, suffix)
 
 
-def render(res):
+def render(res, suffix=""):
     out = res["mutants"]
     for r in out:
         if not r["killed"]:
             r["meaning"] = MEANING.get(r["id"], "")
-    (OUT / "a4n_mutation.json").write_text(json.dumps(res, indent=1) + "\n")
-    L = ["# A4 amendment mutation round (name-bound threshold, entry 20261211T134848Z)", "",
+    (OUT / f"a4n_mutation{suffix}.json").write_text(json.dumps(res, indent=1) + "\n")
+    rerun = (["Rerun (amendment 20261211T165642Z part 7): the same 10 mutants on the sets "
+              + ", ".join(res["sets"]) + "; the first round's record is A4N_MUTATION.md.", ""] if suffix else [])
+    L = ["# A4 amendment mutation round (name-bound threshold, entry 20261211T134848Z)", ""] + rerun + [
          f"{sum(r['killed'] for r in out)} of {len(out)} mutants killed by the {res['toys']} toys of the A4 and "
          "amendment sets (killed: some toy's checks or counted verdict differ from the unmutated module's, or the run "
          "crashes). Survivors are gaps of the toy set, reported; no toy was added after this run.", "",
@@ -138,12 +142,16 @@ def render(res):
         ch = "; ".join(f"{t}: {' -> '.join(v['verdict'])}" for t, v in (r.get("changes") or {}).items())
         L.append(f"| {r['id']} | {r['breaks']} | {', '.join(r['by']) if r['killed'] else 'SURVIVES'} | {ch} |")
     L += ["", "Survivors:"] + [f"- {r['id']}: {r['meaning']}" for r in out if not r["killed"]]
-    (OUT / "A4N_MUTATION.md").write_text("\n".join(L) + "\n")
+    (OUT / f"A4N_MUTATION{suffix}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--render"]:
         render(json.loads((OUT / "a4n_mutation.json").read_text()))
+    elif sys.argv[1:] == ["--rerun-a4v"]:
+        main(sets=("a4", "a4n", "a4v"), suffix="_R2")
+    elif sys.argv[1:]:
+        sys.exit(f"unknown arguments {sys.argv[1:]}")
     else:
         main()

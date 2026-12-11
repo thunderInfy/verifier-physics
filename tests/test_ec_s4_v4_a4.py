@@ -145,7 +145,11 @@ def test_label_carries_thr_its_line_and_the_file_hash(a4):
     (h,) = r["a4"]["label"]
     assert h["kind"] == "ln_mean" and h["thr"] == "1.0e-6" and h["thr_where"] == "src/math.jl:4"
     assert h["file_sha256"] == hashlib.sha256(src["src/math.jl"].encode()).hexdigest()
-    assert h["hypothesis"].startswith("((x - y)/(x + y))^2 >= 1.0e-6 at every call ln_mean(x, y)")
+    # amendment 20261211T165642Z part 4: the executed value and the comparison type in the text
+    assert h["hypothesis"].startswith(
+        "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly "
+        "9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in "
+        "Float64 or BigFloat) at every call ln_mean(x, y)")
     assert r["certificate"]["a4"]["note"].startswith("consistency (i)")
     tw = a4.A.judge_package(src, ext)
     got = a4.A.combine(tw, r)
@@ -260,13 +264,13 @@ def _k(x):
 def test_step2_record_a4():
     out = V4 / "out" / "a4"
     toys = json.loads((out / "toys_a4.json").read_text())
-    assert {w: len(toys[w]) for w in toys} == {"a4": 41, "a4n": 24, "a2": 43, "a1": 53, "a5": 23, "a3prime": 37}
+    assert {w: len(toys[w]) for w in toys} == {"a4": 41, "a4n": 24, "a4v": 16, "a2": 43, "a1": 53, "a5": 23, "a3prime": 37}
     assert sorted(x["entry"] for x in toys["a4"] if not x["pass"]) == ["M6"]
     for w in toys:
         for x in toys[w]:
             g, p = x["v4a4"], x["previous_v4"]
             assert g["counted"] != "CRASH"
-            if w in ("a4", "a4n"):   # a4n: the amendment 20261211T134848Z, tested in test_ec_s4_v4_a4n.py
+            if w in ("a4", "a4n", "a4v"):   # a4n, a4v: the amendments, tested in test_ec_s4_v4_a4n.py, _a4v.py
                 continue
             # existing toys: the truth their own entries fix is never contradicted
             if x["truth"] == "EC":

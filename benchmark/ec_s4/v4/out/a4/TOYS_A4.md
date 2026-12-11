@@ -133,6 +133,43 @@ Verdict or reason different from the previous v4 state: 9 of 24; tags only: 1.
 - thr_name_oftype (truth None): VERIFIED (None) -> UNKNOWN (operator overload: ln_mean)
 - thr_name_wrong_flux (tags only): REFUTED, added ['overload:package-math:ln_mean']
 
+## A4 amendment toys, executed threshold value (entry 20261211T165642Z)
+
+| toy | entry | expected | v4+A4 counted | A4 tags | label | discharged | previous v4 | frozen | pass |
+|---|---|---|---|---|---|---|---|---|---|
+| thr_lit_bigfloat_sliver | V1 | VERIFIED-UNDER | VERIFIED-UNDER | ln_mean | ln_mean `((x - y)/(x + y))^2 >= 1.0e-4` |  | UNKNOWN | UNKNOWN | yes |
+| thr_lit_f64_untyped | V2 | VERIFIED-UNDER | VERIFIED-UNDER | ln_mean | ln_mean `((x - y)/(x + y))^2 >= 1.0e-4` |  | UNKNOWN | UNKNOWN | yes |
+| thr_lit_f32_untyped | V3 | VERIFIED-UNDER | VERIFIED-UNDER | ln_mean | ln_mean `((x - y)/(x + y))^2 >= 1.0f-4` |  | UNKNOWN | UNKNOWN | yes |
+| thr_lit_all_float32 | V4 | VERIFIED-UNDER | VERIFIED-UNDER | ln_mean | ln_mean `((x - y)/(x + y))^2 >= 1.0f-4` |  | UNKNOWN | UNKNOWN | yes |
+| thr_lit_f64_float32_args | V5 | VERIFIED-UNDER | VERIFIED-UNDER | ln_mean | ln_mean `((x - y)/(x + y))^2 >= 1.0e-4` |  | UNKNOWN | UNKNOWN | yes |
+| thr_lit_exact_half | V6 | VERIFIED-UNDER | VERIFIED-UNDER | ln_mean | ln_mean `((x - y)/(x + y))^2 >= 0.5` |  | UNKNOWN | UNKNOWN | yes |
+| thr_lit_int_diff | V7 | VERIFIED-UNDER | VERIFIED-UNDER | ln_mean | ln_mean `|x - y| >= 1` |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_cmp | V8 | VERIFIED-UNDER | VERIFIED-UNDER | ln_mean | ln_mean `((x - y)/(x + y))^2 >= threshold` |  | VERIFIED | VERIFIED | yes |
+| thr_lit_rounds_to_one | W1 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | VERIFIED | VERIFIED | yes |
+| thr_type_unreadable | W2 | UNKNOWN | UNKNOWN (type-specialised dispatch) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_foo_call | W3 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_global_decl | W4 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_is_argument | W5 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| thr_name_opassign_series | W6 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| arg_rebound_before_switch | W7 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+| arg_rebound_after_q | W8 | UNKNOWN | UNKNOWN (operator overload) |  |  |  | UNKNOWN | UNKNOWN | yes |
+
+16 / 16 as expected.
+
+
+Verdict or reason different from the previous v4 state: 10 of 16; tags only: 0.
+
+- thr_lit_bigfloat_sliver (truth None): UNKNOWN (operator overload: ln_mean) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= 1.0e-4
+- thr_lit_f64_untyped (truth None): UNKNOWN (operator overload: ln_mean) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= 1.0e-4
+- thr_lit_f32_untyped (truth None): UNKNOWN (operator overload: ln_mean) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= 1.0f-4
+- thr_lit_all_float32 (truth None): UNKNOWN (operator overload: ln_mean) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= 1.0f-4
+- thr_lit_f64_float32_args (truth None): UNKNOWN (operator overload: ln_mean) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= 1.0e-4
+- thr_lit_exact_half (truth None): UNKNOWN (operator overload: ln_mean) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= 0.5
+- thr_lit_int_diff (truth None): UNKNOWN (operator overload: ln_mean) -> VERIFIED-UNDER (None); label: |x - y| >= 1
+- thr_name_cmp (truth None): VERIFIED (None) -> VERIFIED-UNDER (None); label: ((x - y)/(x + y))^2 >= threshold
+- thr_lit_rounds_to_one (truth None): VERIFIED (None) -> UNKNOWN (operator overload: ln_mean)
+- thr_type_unreadable (truth None): UNKNOWN (type-specialised dispatch: ln_mean: ln_mean(MyReal, MyReal) at src/math.jl:5 is not ln_mean (series with 3 terms for f^2 < 1/10000: truncation bound 1.43e-13 > 2^-52), and a number type selects it over another method: ln_mean(MyReal, MyReal) at src/math.jl:5 vs ln_mean(Real, Real) at src/math.jl:14; ln_mean(Real, Real) at src/math.jl:14 vs ln_mean(MyReal, MyReal) at src/math.jl:5) -> UNKNOWN (type-specialised dispatch: ln_mean: ln_mean(MyReal, MyReal) at src/math.jl:5 is not ln_mean (series with 3 terms for f^2 < 1/10000: truncation bound 1.43e-13 > 2^-52), and a number type selects it over another method: ln_mean(MyReal, MyReal) at src/math.jl:5 vs ln_mean(Real, Real) at src/math.jl:14)
+
 ## A2 toys
 
 v4+A4 counted: {'VERIFIED': 0, 'VERIFIED-UNDER': 13, 'REFUTED': 3, 'UNKNOWN': 27} (of 43); VERIFIED-UNDER: hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error bound would be its own amendment).
