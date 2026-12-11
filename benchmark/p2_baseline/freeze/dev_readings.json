@@ -1,0 +1,2736 @@
+{
+ "policy_sha256": "6af94bdf36be403655a7595e5666270320714cd9b3ad1ed238311dd5b0b7a2c0",
+ "reader": "p2-baseline-rules-v1",
+ "items": [
+  {
+   "id": "jiang_shu_1995_weno:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): WENO schemes constructed from the r th order (in L1 norm) ENO schemes"
+  },
+  {
+   "id": "jiang_shu_1995_weno:02",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): We propose"
+  },
+  {
+   "id": "jiang_shu_1995_weno:03",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-quantifier): all WENO schemes"
+  },
+  {
+   "id": "jiang_shu_1995_weno:04",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): For the initial value problem of (1.1) with m = 1 (i.e., scalar conservation laws), ∀ (x0, t0) ∈ R^d × R+, if the exact "
+  },
+  {
+   "id": "jiang_shu_1995_weno:05",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N4-construction-description): is based on"
+  },
+  {
+   "id": "jiang_shu_1995_weno:06",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-quantifier): all WENO schemes"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): We construct"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:02",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): Strong stability preserving (SSP) high order time discretizations"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule unresolved-reference): the same limiter"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:04",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "central_scheme",
+     "instance_name": "lax_friedrichs",
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "global"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "data_condition",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "u^{n+1}_j ∈ [m, M].",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:05",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "cell_average_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "global"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "data_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "ū^{n+1}_j ∈ [m, M]  under the CFL condition λa ≤ min_α ŵ_α. (2.6)",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:06",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "polynomial_limiter",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "k+1",
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "data_condition",
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "gives a (k+1)-th order accurate limiter.",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "k+1",
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "data_condition",
+      "premise:order_of_accuracy",
+      "smooth_solution"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is also (k + 1)-th order accurate and satisfies the maximum principle ū^{n+1}_j ∈ [m, M],  under the CFL condition (2.6).",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    },
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "global"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "data_condition",
+      "premise:order_of_accuracy",
+      "smooth_solution"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is also (k + 1)-th order accurate and satisfies the maximum principle ū^{n+1}_j ∈ [m, M],  under the CFL condition (2.6).",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:08",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): m − λ[h(m, m, u_j) − h(m, m, u_{j−1})] ≤ ω^{n+1}_j ≤ M − λ[h(M, M, u_j) − h(M, M"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:09",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): we have [1 − ((a1λ1 + a2λ2)/a1)(u_{i+1/2,β} − u_{i−1/2,β})] m ≤ H^x_{i,β} ≤ [1 −"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:10",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "dg",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "global"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "satisfies the maximum principle ω̄^{n+1}_ij ∈ [m, M]  under the CFL condition a1λ1 + a2λ2 ≤ ½ min_{α=1,...,N} ŵ_α.",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:11",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): framework to construct"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:12",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): are in [m, M], which can be enforced by the simplified linear scaling limiter."
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:13",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule named-member): (e.g."
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:14",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule unresolved-reference): the same result"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:15",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule unresolved-reference): The result"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:16",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N2-numerical-experiments): We clearly observe"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:17",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N5-high-order-only): high order accuracy"
+  },
+  {
+   "id": "zhang_shu_2010_maxprinciple:18",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N3-hedge): may"
+  },
+  {
+   "id": "zhang_shu_2011_survey:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): were developed"
+  },
+  {
+   "id": "zhang_shu_2011_survey:02",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule prose-history): The main advantages"
+  },
+  {
+   "id": "zhang_shu_2011_survey:03",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): can be used to construct"
+  },
+  {
+   "id": "zhang_shu_2011_survey:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "cell_average_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "global"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "data_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "u^{n+1}_j ∈ [m, M]  under the CFL condition λa ≤ ŵ1. (2.7)",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "zhang_shu_2011_survey:05",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "polynomial_limiter",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "k+1",
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "data_condition",
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "gives a (k + 1)-th order accurate limiter.",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "zhang_shu_2011_survey:06",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "limiter_modified_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified",
+      "base": "conservative_scheme"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "equality"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "boundary_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "satisfies Σ_j |u^{n+1}_j − m| = Σ_j |u^n_j − m|, Σ_j |u^{n+1}_j − M| = Σ_j |u^n_j − M|.",
+     "note": "candidate claim kinds (registry): stated_identity"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "zhang_shu_2011_survey:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "cell_average_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": 2
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "global"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "data_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "u^{n+1}_j ∈ [m, M]  under the CFL condition λ1a1 + λ2a2 ≤ ŵ1. (2.16)",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "zhang_shu_2011_survey:08",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule sufficient-condition-form): a sufficient condition is"
+  },
+  {
+   "id": "zhang_shu_2011_survey:09",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): For a finite volume scheme"
+  },
+  {
+   "id": "zhang_shu_2011_survey:10",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): For a finite volume scheme"
+  },
+  {
+   "id": "zhang_shu_2011_survey:11",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): For a finite volume scheme"
+  },
+  {
+   "id": "zhang_shu_2011_survey:12",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): For a finite volume scheme"
+  },
+  {
+   "id": "zhang_shu_2011_survey:13",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "global"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "data_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "the scheme (2.4) u^{n+1}_j ∈ [m, M]  under the CFL condition λa ≤ ŵ1.",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "zhang_shu_2011_survey:14",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "global"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "data_condition"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "u^{n+1}_ij ∈ [m, M]  under the CFL condition λ1a1 + λ2a2 ≤ ŵ1.",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "zhang_shu_2011_survey:15",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "global"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "data_condition"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "u^{n+1}_K ∈ [m, M]  under the CFL condition a(Δt/|K|) Σ_{i=1}^3 l^i_K ≤ (2/3)ŵ1.",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "tadmor_1987_viscosity:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-demonstrative): These entropy conservative schemes"
+  },
+  {
+   "id": "tadmor_1987_viscosity:02",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): conservative schemes"
+  },
+  {
+   "id": "tadmor_1987_viscosity:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): if and only if it is an essentially three-point scheme"
+  },
+  {
+   "id": "tadmor_1987_viscosity:04",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): (i) A conservative scheme"
+  },
+  {
+   "id": "tadmor_1987_viscosity:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule unresolved-reference): the converse"
+  },
+  {
+   "id": "tadmor_1987_viscosity:06",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): Conservative schemes containing more viscosity than an entropy stable scheme"
+  },
+  {
+   "id": "heoc_1986_eno3:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): We present"
+  },
+  {
+   "id": "heoc_1986_eno3:02",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N4-construction-description): is derived from"
+  },
+  {
+   "id": "heoc_1986_eno3:03",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): highly nonlinear"
+  },
+  {
+   "id": "osher_tadmor_1985_convergence:01",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule prose-history): is discussed"
+  },
+  {
+   "id": "osher_tadmor_1985_convergence:02",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): Convergence for TVD-SOR schemes approximating convex or concave conservation laws"
+  },
+  {
+   "id": "osher_tadmor_1985_convergence:05",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:other:SOR-TVD): SOR-TVD"
+  },
+  {
+   "id": "osher_tadmor_1985_convergence:09",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:e_scheme): E-flux"
+  },
+  {
+   "id": "harten_1982_highres:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): This paper presents"
+  },
+  {
+   "id": "harten_1982_highres:02",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): (i) A monotone scheme"
+  },
+  {
+   "id": "harten_1982_highres:03",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-indefinite-subject): (ii) A TVNI scheme"
+  },
+  {
+   "id": "harten_1982_highres:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "incremental_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is TVNI.",
+     "note": "candidate claim kinds (registry): tvd_under_cfl, tvd_monotone_class, tvd_limiter_class, tvd_incremental_form, tvd_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "harten_1982_highres:05",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "coefficient_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is TVNI  under the CFL-like restriction λ max_j |ā_{j+1/2}| ≤ μ (3.3)",
+     "note": "candidate claim kinds (registry): tvd_under_cfl, tvd_monotone_class, tvd_limiter_class, tvd_incremental_form, tvd_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "harten_1982_highres:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): satisfies (3.6)"
+  },
+  {
+   "id": "harten_1982_highres:08",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "coefficient_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is TVNI  under the CFL restriction (3.3).",
+     "note": "candidate claim kinds (registry): tvd_under_cfl, tvd_monotone_class, tvd_limiter_class, tvd_incremental_form, tvd_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "harten_1982_highres:10",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "hyperbolic_system",
+      "dimension": "unspecified"
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "coefficient_condition",
+      "flux_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is TVNI  under the CFL restriction λ max_k |a^k| ≤ μ = min_k μ_k (4.13) where μ_k are the restrictions in (3.2).",
+     "note": "candidate claim kinds (registry): tvd_under_cfl, tvd_monotone_class, tvd_limiter_class, tvd_incremental_form, tvd_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "harten_1982_highres:11",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "hyperbolic_system",
+      "dimension": "unspecified"
+     },
+     "property": "convergence",
+     "property_params": {
+      "limit": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_bound",
+      "data_condition",
+      "unstated:conservation_form",
+      "unstated:consistency"
+     ],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is convergent  under the restriction (4.13) for all initial data of bounded total variation",
+     "note": "candidate claim kinds (registry): converges_to_riemann_solution"
+    },
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "hyperbolic_system",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 2,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      },
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "second order accurate.",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "harten_1982_highres:12",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:monotonicity_preserving): monotonicity property"
+  },
+  {
+   "id": "mfa_oslo_notes:01",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "linear_scheme",
+     "instance_name": "central_difference",
+     "class_params": {
+      "time": "explicit",
+      "problem": "linear_advection",
+      "dimension": 1
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "equality"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "the following estimate holds: (2.10) E^{n+1} = E^n + (∆x/2) Σ_j (U^{n+1}_j − U^n_j)^2.",
+     "note": "candidate claim kinds (registry): stated_identity"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:02",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "linear_scheme",
+     "instance_name": "central_difference",
+     "class_params": {
+      "time": "explicit",
+      "problem": "linear_advection",
+      "dimension": 1
+     },
+     "property": "stability",
+     "property_params": {
+      "sense": "energy"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "unconditional",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "negative",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "the energy grows at every time step  for any choice of ∆x, ∆t.",
+     "note": "candidate claim kinds (registry): von_neumann_stable_under_cfl, stable_for_small_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:03",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "linear_scheme",
+     "instance_name": "upwind",
+     "class_params": {
+      "time": "explicit",
+      "problem": "linear_advection",
+      "dimension": 1
+     },
+     "property": "stability",
+     "property_params": {
+      "sense": "energy"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "satisfy the energy estimate (2.19) E^{n+1} ⩽ E^n, where the energy is defined as in (2.9).",
+     "note": "candidate claim kinds (registry): von_neumann_stable_under_cfl, stable_for_small_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:04",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "linear_scheme",
+     "instance_name": "upwind",
+     "class_params": {
+      "time": "explicit",
+      "problem": "linear_advection",
+      "dimension": 1
+     },
+     "property": "stability",
+     "property_params": {
+      "sense": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "existential_bound",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "cfl_some"
+     ],
+     "alternative": [
+      {
+       "tie": "T2"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is thus conditionally stable.",
+     "note": "candidate claim kinds (registry): von_neumann_stable_under_cfl, stable_for_small_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:05",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "linear_scheme",
+     "instance_name": "upwind",
+     "class_params": {
+      "time": "explicit",
+      "problem": "linear_advection",
+      "dimension": 1
+     },
+     "property": "stability",
+     "property_params": {
+      "sense": "l1"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "satisfy the stability estimates (2.26) ‖U^{n+1}‖_{L1} ⩽ ‖U^n‖_{L1}, ‖U^{n+1}‖_{L∞} ⩽ ‖U^n‖_{L∞} ∀ n = 0, 1, 2, ..., where ‖U‖_{L1} = ∆x Σ_{j∈Z} |U_j| and ‖U‖_{L∞} = sup_{j∈N} |U_j|.",
+     "note": "candidate claim kinds (registry): von_neumann_stable_under_cfl, stable_for_small_cfl"
+    },
+    {
+     "scope": "instance",
+     "class_family": "linear_scheme",
+     "instance_name": "upwind",
+     "class_params": {
+      "time": "explicit",
+      "problem": "linear_advection",
+      "dimension": 1
+     },
+     "property": "stability",
+     "property_params": {
+      "sense": "linf"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "satisfy the stability estimates (2.26) ‖U^{n+1}‖_{L1} ⩽ ‖U^n‖_{L1}, ‖U^{n+1}‖_{L∞} ⩽ ‖U^n‖_{L∞} ∀ n = 0, 1, 2, ..., where ‖U‖_{L1} = ∆x Σ_{j∈Z} |U_j| and ‖U‖_{L∞} = sup_{j∈N} |U_j|.",
+     "note": "candidate claim kinds (registry): von_neumann_stable_under_cfl, stable_for_small_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:06",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "conservation",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "equivalent",
+     "hypotheses": [
+      "context_hypotheses",
+      "premise:representable_as"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is conservative  if and only if there exists a function F^n_{j+1/2} = F(U^n_{j−p+1}, ..., U^n_{j+p}) such that (4.39) can be written in the finite volume form (4.14).",
+     "note": "candidate claim kinds (registry): conservative, conservation_class"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "monotone",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "universal_range",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "equivalent",
+     "hypotheses": [
+      "cfl_bound",
+      "coefficient_condition",
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is monotone  if and only if (4.44) a ↦ F(a,b) is non-decreasing for fixed b, b ↦ F(a,b) is non-increasing for fixed a, and the following CFL-type condition holds",
+     "note": "candidate claim kinds (registry): monotone_under_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:08",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "stencil"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "satisfy (4.47) min(U^n_{j−1}, U^n_j, U^n_{j+1}) ⩽ U^{n+1}_j ⩽ max(U^n_{j−1}, U^n_j, U^n_{j+1}) for all n,j.",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:09",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "global"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "we have (4.48) min_i U^0_i ⩽ U^n_j ⩽ max_i U^0_i for all n,j.",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:10",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "satisfies the discrete entropy inequality (4.50) |U^{n+1}_j − k| − |U^n_j − k| + (∆t/∆x)(Q^n_{j+1/2} − Q^n_{j−1/2}) ⩽ 0 for all n,j.",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:11",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): (4.51) Σ_j |U^n_j| ∆x ⩽ ‖U0‖_{L1(R)} ∀ n ∈ N."
+  },
+  {
+   "id": "mfa_oslo_notes:12",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "incremental_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "tvd",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "are TVD",
+     "note": "candidate claim kinds (registry): tvd_under_cfl, tvd_monotone_class, tvd_limiter_class, tvd_incremental_form, tvd_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:13",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "incremental_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "global"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "‖U^{n+1}‖_{L∞} ⩽ ‖U^n‖_{L∞} for all n.",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:14",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-quantifier): Any consistent and conservative monotone three-point finite volume scheme"
+  },
+  {
+   "id": "mfa_oslo_notes:15",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): satisfies the time continuity property (4.60) Σ_{j∈Z} |U^n_j − U^m_j| ∆x ⩽ |t_n "
+  },
+  {
+   "id": "mfa_oslo_notes:16",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "limit_weak_solution",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is a weak solution of (4.1), with initial data U0.",
+     "note": "candidate claim kinds (registry): limit_is_weak_solution"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:17",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "limit_entropy_solution",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "U = lim_{∆x→0} U^{∆x} is the entropy solution of (3.4).",
+     "note": "candidate claim kinds (registry): selects_entropy_solution, selects_entropy_solution_semidiscrete"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:18",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "scalar_conservation_law",
+      "dimension": 1
+     },
+     "property": "convergence",
+     "property_params": {
+      "limit": "entropy_solution"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [
+      {
+       "tie": "unlisted",
+       "changes": {
+        "class_params.problem": "hyperbolic_system"
+       }
+      }
+     ],
+     "sub_checks": [],
+     "quote": "U^{∆x} → U in L1(R × [0,T]) as ∆x, ∆t → 0 for any T > 0, where U is the entropy solution of (3.4)",
+     "note": "candidate claim kinds (registry): converges_to_riemann_solution"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:19",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 1,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is at least first-order accurate.",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "mfa_oslo_notes:20",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "runge_kutta",
+     "instance_name": "ssprk22",
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "ssp",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "premise:ssp",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is TVD.",
+     "note": "candidate claim kinds (registry): ssp_preserves, ssp_class_preserves"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): We design"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:02",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 2,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is second-order accurate and entropy conservative",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    }
+   ],
+   "note": "rule-based reading; dropped: no-kind (property-without-kind:entropy_conservation)"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:03",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "2p",
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses",
+      "smooth_solution"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "2pth-order accurate",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    }
+   ],
+   "note": "rule-based reading; dropped: no-kind (property-without-kind:entropy_conservation)"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:04",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is entropy stable",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:05",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is entropy stable",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:06",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "eno",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "sign_property",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "satisfies the sign property",
+     "note": "candidate claim kinds (registry): eno_sign_property"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:07",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): we have (3.18) (ω^−_{i+1} − ω^+_i)/(ω_{i+1} − ω_i) ≤ C_k"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:08",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "eno",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "sign_property",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "satisfy the sign property (3.12).",
+     "note": "candidate claim kinds (registry): eno_sign_property"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:09",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "eno",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "k-1",
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses",
+      "smooth_solution"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "(k − 1)th-order accurate  for smooth solutions,",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    },
+    {
+     "scope": "class",
+     "class_family": "eno",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "entropy stable",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:10",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule subsequence): up to a subsequence"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:11",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "eno",
+     "instance_name": "tecno",
+     "class_params": {
+      "time": "unspecified",
+      "problem": "scalar_conservation_law",
+      "dimension": "unspecified"
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "global"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "the following L∞ estimate holds",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:12",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "eno",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": 2
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": "k",
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "restricted"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "smooth_solution"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "kth-order accurate  for smooth solutions,",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    },
+    {
+     "scope": "class",
+     "class_family": "eno",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": 2
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "universal",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "entropy stable",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:13",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N4-construction-description): do not involve"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:14",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule property-as-subject): Entropy stability implies"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:15",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule property-as-subject): Entropy stability follows"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:16",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-plural-subject): the TeCNO schemes"
+  },
+  {
+   "id": "fjordholm_mishra_tadmor_2012_tecno:17",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule prose-history): The main difference"
+  },
+  {
+   "id": "tadmor_2003_acta:01",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule prose-history): advantages"
+  },
+  {
+   "id": "tadmor_2003_acta:02",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N4-construction-description): is balanced by"
+  },
+  {
+   "id": "tadmor_2003_acta:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-subject): We prove "
+  },
+  {
+   "id": "tadmor_2003_acta:04",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule respectively): respectively"
+  },
+  {
+   "id": "tadmor_2003_acta:05",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "scalar_conservation_law",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is entropy-stable,   if  it contains more viscosity than the entropy-conservative one (4.6)",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    },
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "scalar_conservation_law",
+      "dimension": "unspecified",
+      "points": 3
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "equivalent",
+     "hypotheses": [
+      "coefficient_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is entropy-stable,   if  it contains more viscosity than the entropy-conservative one (4.6)",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "tadmor_2003_acta:06",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule class-demonstrative): these schemes"
+  },
+  {
+   "id": "tadmor_2003_acta:07",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "hyperbolic_system",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is entropy-stable   if  it contains more viscosity than the entropy-conservative one (5.4), (5.5)",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    },
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "hyperbolic_system",
+      "dimension": "unspecified",
+      "points": 3
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "equivalent",
+     "hypotheses": [
+      "coefficient_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is entropy-stable   if  it contains more viscosity than the entropy-conservative one (5.4), (5.5)",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "tadmor_2003_acta:08",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is entropy-stable  if the eigenvalues of (the symmetric part of) its viscosity coefficient matrix, Re Q_{ν+1/2}, satisfy min_λ λ[Re Q_{ν+1/2}] ≥ C_{ν+1/2}·|Δv_{ν+1/2}|. (5.23)",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "tadmor_2003_acta:09",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is entropy-stable  if the eigenvalues of its viscosity coefficient matrix λ(P_{ν+1/2}) satisfy min_λ λ[P_{ν+1/2}] ≥ γ_{ν+1/2}|Δu_{ν+1/2}|. (5.27)",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "tadmor_2003_acta:10",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is entropy-stable,  provided that its viscosity function p(·) satisfies p(ã_k) ≥ KC_{ν+1/2}·|Δu_{ν+1/2}|, ã_k := λ_k[Ã_{ν+1/2}]. (5.35)",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "tadmor_2003_acta:11",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition",
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is entropy-stable  if its viscosity function, p(·), satisfies p(ã_k) ≥ (1/6)[Δa_k(u_ν) + ε_k|ã_k| + (1 + |ã_k|/ε_k) Const |Δu_{ν+1/2}|^2]. (5.40)",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "tadmor_2003_acta:12",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "conservative_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "consistency",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is an entropy-conservative approximation consistent with (2.5).",
+     "note": "candidate claim kinds (registry): consistent"
+    }
+   ],
+   "note": "rule-based reading; dropped: no-kind (property-without-kind:entropy_conservation)"
+  },
+  {
+   "id": "tadmor_2003_acta:13",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:entropy_conservation): entropy-conservative"
+  },
+  {
+   "id": "tadmor_2003_acta:14",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is entropy-stable  if it contains more numerical viscosity than the entropy-conservative one in the sense that (6.9) holds.",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "tadmor_2003_acta:15",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 2,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is a second-order accurate entropy-stable approximation of (2.1).",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    },
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is a second-order accurate entropy-stable approximation of (2.1).",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "tadmor_2003_acta:16",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): desirable"
+  },
+  {
+   "id": "tadmor_2003_acta:17",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "general_scheme",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 2,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is a second-order accurate entropy-stable approximation of (2.1)",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    },
+    {
+     "scope": "instance",
+     "class_family": "general_scheme",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is a second-order accurate entropy-stable approximation of (2.1)",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "tadmor_2003_acta:18",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): desirable"
+  },
+  {
+   "id": "tadmor_2003_acta:19",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule respectively): respectively"
+  },
+  {
+   "id": "tadmor_2003_acta:20",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "explicit",
+      "problem": "scalar_conservation_law",
+      "dimension": "unspecified"
+     },
+     "property": "entropy_stability",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "context_hypotheses"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "the following cell entropy inequality holds",
+     "note": "candidate claim kinds (registry): entropy_stable_tadmor"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "tadmor_2003_acta:21",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for the quadratic entropy pair U(u) = |u|^2/2, F(u) = ∫^u f("
+  },
+  {
+   "id": "tadmor_2003_acta:22",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "viscosity_form_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified",
+      "points": 5
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 3,
+      "bound": "at_least",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "sufficient",
+     "hypotheses": [
+      "coefficient_condition",
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "of (at least) third-order accuracy  provided Q**(v, v, v) = B(v).",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    }
+   ],
+   "note": "rule-based reading; dropped: no-kind (property-without-kind:entropy_conservation)"
+  },
+  {
+   "id": "tadmor_2003_acta:23",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): we have ⟨Δv_{ν+1/2}, Q_{ν+1/2}Δv_{ν+1/2}⟩ ≥ Σ_{k=1}^N [p(ã_k) − Const|Δv_{ν+1/2}"
+  },
+  {
+   "id": "tadmor_2003_acta:24",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): have ⟨Δv_{ν+1/2}, Q*_{ν+1/2}Δv_{ν+1/2}⟩ ≤ Σ_{k=1}^N (1/6)[Δa_k(u_ν) + ε_k|ã_k| +"
+  },
+  {
+   "id": "henrick_aslam_powers_2005_mapped:01",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule construction-T5): is developed"
+  },
+  {
+   "id": "henrick_aslam_powers_2005_mapped:02",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule prose-history): previously published"
+  },
+  {
+   "id": "henrick_aslam_powers_2005_mapped:03",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "weno",
+     "instance_name": "weno_js",
+     "class_params": {
+      "time": "semi_discrete",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "order_of_accuracy",
+     "property_params": {
+      "order": 3,
+      "bound": "at_most",
+      "in": "unspecified",
+      "norm": "unspecified",
+      "region": "critical_points"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:smoothness"
+     ],
+     "alternative": [
+      {
+       "tie": "T1b"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "is, in general, only third-order accurate at critical points.",
+     "note": "candidate claim kinds (registry): consistent_order_p, truncation_order_smooth_data, reconstruction_order_p"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "henrick_aslam_powers_2005_mapped:04",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): in a non-trivial way"
+  },
+  {
+   "id": "henrick_aslam_powers_2005_mapped:05",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N2-numerical-experiments): is found to"
+  },
+  {
+   "id": "henrick_aslam_powers_2005_mapped:06",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule prose-history): It has been shown that the previously"
+  },
+  {
+   "id": "henrick_aslam_powers_2005_mapped:07",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule unresolved-reference): similarly afflicted"
+  },
+  {
+   "id": "henrick_aslam_powers_2005_mapped:08",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule prose-history): Former algorithms"
+  },
+  {
+   "id": "henrick_aslam_powers_2005_mapped:09",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N4-construction-description): A correction is given"
+  },
+  {
+   "id": "henrick_aslam_powers_2005_mapped:10",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule prose-history): it is clear that"
+  },
+  {
+   "id": "henrick_aslam_powers_2005_mapped:11",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule unresolved-reference): in both cases"
+  },
+  {
+   "id": "borges_costa_don_2006_wenoz:01",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): less dissipation"
+  },
+  {
+   "id": "borges_costa_don_2006_wenoz:02",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): enhancements"
+  },
+  {
+   "id": "borges_costa_don_2006_wenoz:03",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N1-evaluative): less dissipative"
+  },
+  {
+   "id": "borges_costa_don_2006_wenoz:04",
+   "reason": "not-checkable",
+   "note": "refused whole (out-of-scope, rule N2-numerical-experiments): have been found"
+  }
+ ]
+}

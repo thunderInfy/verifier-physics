@@ -1,0 +1,604 @@
+[
+ {
+  "id": "jiang_shu_1995_weno:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "WENO schemes constructed from the r th order (in L1 norm) ENO schemes"
+ },
+ {
+  "id": "jiang_shu_1995_weno:02",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "We propose"
+ },
+ {
+  "id": "jiang_shu_1995_weno:03",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-quantifier",
+  "span": "all WENO schemes"
+ },
+ {
+  "id": "jiang_shu_1995_weno:04",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "For the initial value problem of (1.1) with m = 1 (i.e., scalar conservation laws), ∀ (x0, t0) ∈ R^d × R+, if the exact solution v and df/dv, g have r + [(d+1)/2] + q0 + 2 continuous derivatives in the domain of dependence of (x0, t0) as defined in [18], the WENO schemes using a smooth flux splitting and a n th order Runge-Kutta scheme (n ≥ max(r, 3)) satisfy u(x0, t0; Δx) = v(x0, t0) + O(Δx^r) (6.5) for appropriately chosen CFL number."
+ },
+ {
+  "id": "jiang_shu_1995_weno:05",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N4-construction-description",
+  "span": "is based on"
+ },
+ {
+  "id": "jiang_shu_1995_weno:06",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-quantifier",
+  "span": "all WENO schemes"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "We construct"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:02",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "Strong stability preserving (SSP) high order time discretizations"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "unresolved-reference",
+  "span": "the same limiter"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:08",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "m − λ[h(m, m, u_j) − h(m, m, u_{j−1})] ≤ ω^{n+1}_j ≤ M − λ[h(M, M, u_j) − h(M, M"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:09",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "we have [1 − ((a1λ1 + a2λ2)/a1)(u_{i+1/2,β} − u_{i−1/2,β})] m ≤ H^x_{i,β} ≤ [1 −"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:11",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "framework to construct"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:12",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "are in [m, M], which can be enforced by the simplified linear scaling limiter."
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:13",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "named-member",
+  "span": "(e.g."
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:14",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "unresolved-reference",
+  "span": "the same result"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:15",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "unresolved-reference",
+  "span": "The result"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:16",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N2-numerical-experiments",
+  "span": "We clearly observe"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:17",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N5-high-order-only",
+  "span": "high order accuracy"
+ },
+ {
+  "id": "zhang_shu_2010_maxprinciple:18",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N3-hedge",
+  "span": "may"
+ },
+ {
+  "id": "zhang_shu_2011_survey:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "were developed"
+ },
+ {
+  "id": "zhang_shu_2011_survey:02",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "prose-history",
+  "span": "The main advantages"
+ },
+ {
+  "id": "zhang_shu_2011_survey:03",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "can be used to construct"
+ },
+ {
+  "id": "zhang_shu_2011_survey:08",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "sufficient-condition-form",
+  "span": "a sufficient condition is"
+ },
+ {
+  "id": "zhang_shu_2011_survey:09",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "For a finite volume scheme"
+ },
+ {
+  "id": "zhang_shu_2011_survey:10",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "For a finite volume scheme"
+ },
+ {
+  "id": "zhang_shu_2011_survey:11",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "For a finite volume scheme"
+ },
+ {
+  "id": "zhang_shu_2011_survey:12",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "For a finite volume scheme"
+ },
+ {
+  "id": "tadmor_1987_viscosity:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-demonstrative",
+  "span": "These entropy conservative schemes"
+ },
+ {
+  "id": "tadmor_1987_viscosity:02",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "conservative schemes"
+ },
+ {
+  "id": "tadmor_1987_viscosity:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "if and only if it is an essentially three-point scheme"
+ },
+ {
+  "id": "tadmor_1987_viscosity:04",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "(i) A conservative scheme"
+ },
+ {
+  "id": "tadmor_1987_viscosity:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "unresolved-reference",
+  "span": "the converse"
+ },
+ {
+  "id": "tadmor_1987_viscosity:06",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "Conservative schemes containing more viscosity than an entropy stable scheme"
+ },
+ {
+  "id": "heoc_1986_eno3:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "We present"
+ },
+ {
+  "id": "heoc_1986_eno3:02",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N4-construction-description",
+  "span": "is derived from"
+ },
+ {
+  "id": "heoc_1986_eno3:03",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "highly nonlinear"
+ },
+ {
+  "id": "osher_tadmor_1985_convergence:01",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "prose-history",
+  "span": "is discussed"
+ },
+ {
+  "id": "osher_tadmor_1985_convergence:02",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "Convergence for TVD-SOR schemes approximating convex or concave conservation laws"
+ },
+ {
+  "id": "osher_tadmor_1985_convergence:05",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:other:SOR-TVD",
+  "span": "SOR-TVD"
+ },
+ {
+  "id": "osher_tadmor_1985_convergence:09",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:e_scheme",
+  "span": "E-flux"
+ },
+ {
+  "id": "harten_1982_highres:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "This paper presents"
+ },
+ {
+  "id": "harten_1982_highres:02",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "(i) A monotone scheme"
+ },
+ {
+  "id": "harten_1982_highres:03",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-indefinite-subject",
+  "span": "(ii) A TVNI scheme"
+ },
+ {
+  "id": "harten_1982_highres:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "satisfies (3.6)"
+ },
+ {
+  "id": "harten_1982_highres:12",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:monotonicity_preserving",
+  "span": "monotonicity property"
+ },
+ {
+  "id": "mfa_oslo_notes:11",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "(4.51) Σ_j |U^n_j| ∆x ⩽ ‖U0‖_{L1(R)} ∀ n ∈ N."
+ },
+ {
+  "id": "mfa_oslo_notes:14",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-quantifier",
+  "span": "Any consistent and conservative monotone three-point finite volume scheme"
+ },
+ {
+  "id": "mfa_oslo_notes:15",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "satisfies the time continuity property (4.60) Σ_{j∈Z} |U^n_j − U^m_j| ∆x ⩽ |t_n "
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "We design"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:02",
+  "scope": "part",
+  "reason": "no-kind",
+  "rule": "property-without-kind:entropy_conservation",
+  "span": "entropy conservative"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:03",
+  "scope": "part",
+  "reason": "no-kind",
+  "rule": "property-without-kind:entropy_conservation",
+  "span": "entropy conservative"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:07",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "we have (3.18) (ω^−_{i+1} − ω^+_i)/(ω_{i+1} − ω_i) ≤ C_k"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:10",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "subsequence",
+  "span": "up to a subsequence"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:13",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N4-construction-description",
+  "span": "do not involve"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:14",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "property-as-subject",
+  "span": "Entropy stability implies"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:15",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "property-as-subject",
+  "span": "Entropy stability follows"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:16",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-plural-subject",
+  "span": "the TeCNO schemes"
+ },
+ {
+  "id": "fjordholm_mishra_tadmor_2012_tecno:17",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "prose-history",
+  "span": "The main difference"
+ },
+ {
+  "id": "tadmor_2003_acta:01",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "prose-history",
+  "span": "advantages"
+ },
+ {
+  "id": "tadmor_2003_acta:02",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N4-construction-description",
+  "span": "is balanced by"
+ },
+ {
+  "id": "tadmor_2003_acta:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-subject",
+  "span": "We prove "
+ },
+ {
+  "id": "tadmor_2003_acta:04",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "respectively",
+  "span": "respectively"
+ },
+ {
+  "id": "tadmor_2003_acta:06",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "class-demonstrative",
+  "span": "these schemes"
+ },
+ {
+  "id": "tadmor_2003_acta:12",
+  "scope": "part",
+  "reason": "no-kind",
+  "rule": "property-without-kind:entropy_conservation",
+  "span": "entropy-conservative"
+ },
+ {
+  "id": "tadmor_2003_acta:13",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:entropy_conservation",
+  "span": "entropy-conservative"
+ },
+ {
+  "id": "tadmor_2003_acta:16",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "desirable"
+ },
+ {
+  "id": "tadmor_2003_acta:18",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "desirable"
+ },
+ {
+  "id": "tadmor_2003_acta:19",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "respectively",
+  "span": "respectively"
+ },
+ {
+  "id": "tadmor_2003_acta:21",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for the quadratic entropy pair U(u) = |u|^2/2, F(u) = ∫^u f("
+ },
+ {
+  "id": "tadmor_2003_acta:22",
+  "scope": "part",
+  "reason": "no-kind",
+  "rule": "property-without-kind:entropy_conservation",
+  "span": "entropy-conservative"
+ },
+ {
+  "id": "tadmor_2003_acta:23",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "we have ⟨Δv_{ν+1/2}, Q_{ν+1/2}Δv_{ν+1/2}⟩ ≥ Σ_{k=1}^N [p(ã_k) − Const|Δv_{ν+1/2}"
+ },
+ {
+  "id": "tadmor_2003_acta:24",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "have ⟨Δv_{ν+1/2}, Q*_{ν+1/2}Δv_{ν+1/2}⟩ ≤ Σ_{k=1}^N (1/6)[Δa_k(u_ν) + ε_k|ã_k| +"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:01",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "construction-T5",
+  "span": "is developed"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:02",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "prose-history",
+  "span": "previously published"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:04",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "in a non-trivial way"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:05",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N2-numerical-experiments",
+  "span": "is found to"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:06",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "prose-history",
+  "span": "It has been shown that the previously"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:07",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "unresolved-reference",
+  "span": "similarly afflicted"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:08",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "prose-history",
+  "span": "Former algorithms"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:09",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N4-construction-description",
+  "span": "A correction is given"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:10",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "prose-history",
+  "span": "it is clear that"
+ },
+ {
+  "id": "henrick_aslam_powers_2005_mapped:11",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "unresolved-reference",
+  "span": "in both cases"
+ },
+ {
+  "id": "borges_costa_don_2006_wenoz:01",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "less dissipation"
+ },
+ {
+  "id": "borges_costa_don_2006_wenoz:02",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "enhancements"
+ },
+ {
+  "id": "borges_costa_don_2006_wenoz:03",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N1-evaluative",
+  "span": "less dissipative"
+ },
+ {
+  "id": "borges_costa_don_2006_wenoz:04",
+  "scope": "whole",
+  "reason": "out-of-scope",
+  "rule": "N2-numerical-experiments",
+  "span": "have been found"
+ }
+]

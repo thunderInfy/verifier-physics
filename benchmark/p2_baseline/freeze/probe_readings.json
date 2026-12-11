@@ -1,0 +1,314 @@
+{
+ "policy_sha256": "6af94bdf36be403655a7595e5666270320714cd9b3ad1ed238311dd5b0b7a2c0",
+ "reader": "p2-baseline-rules-v1",
+ "items": [
+  {
+   "id": "probe:01",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): Whenever its two arguments agree, the Engquist–Osher flux (3.4) collapses to the physical flux: F^EO(w, w) = w^2/2 for e"
+  },
+  {
+   "id": "probe:02",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): are."
+  },
+  {
+   "id": "probe:03",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): Provided |ν| ≤ 1, the Lax–Friedrichs step writes u_j^{n+1} as a combination of u_{j−1}^n and u_{j+1}^n with nonnegative "
+  },
+  {
+   "id": "probe:04",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "conservative_scheme",
+     "instance_name": "unnamed",
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "monotone",
+     "property_params": {},
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "is monotone, its update H(u_{j−1}, u_j, u_{j+1}) being nondecreasing in each of the three arguments.",
+     "note": "candidate claim kinds (registry): monotone_under_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "probe:05",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule condition-untagged): for every bounded initial datum of bounded variation, to the"
+  },
+  {
+   "id": "probe:06",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): has a local truncation error of size O(Δx^2) as the grid is refined with ν kept "
+  },
+  {
+   "id": "probe:07",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule negation): not"
+  },
+  {
+   "id": "probe:08",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): With the Courant number restricted to −1 ≤ ν ≤ 1, the Lax–Wendroff amplification"
+  },
+  {
+   "id": "probe:09",
+   "reason": "not-checkable",
+   "note": "refused whole (class-of-schemes, rule generic-bare-subject): Fromm's scheme"
+  },
+  {
+   "id": "probe:10",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): For every fixed ratio r = Δt/Δx > 0, the Crank–Nicolson approximation of u_t + a u_x = 0 converges to smooth solutions w"
+  },
+  {
+   "id": "probe:11",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): For Riemann data u_L > u_R of Burgers' equation, the discontinuity computed by Godunov's method moves, in the limit Δx →"
+  },
+  {
+   "id": "probe:12",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule negation): not"
+  },
+  {
+   "id": "probe:13",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "linear_scheme",
+     "instance_name": "upwind",
+     "class_params": {
+      "time": "explicit",
+      "problem": "linear_advection",
+      "dimension": 1
+     },
+     "property": "maximum_principle",
+     "property_params": {
+      "bounds": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "When 0 ≤ ν ≤ 1, every value produced by first-order upwinding satisfies min(u_{j−1}^n, u_j^n) ≤ u_j^{n+1} ≤ max(u_{j−1}^n, u_j^n).",
+     "note": "candidate claim kinds (registry): local_max_principle_under_cfl, local_max_principle_monotone_class, max_principle_incremental_form, cell_average_max_principle, local_max_principle_under_cfl_all_n"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "probe:14",
+   "reason": "not-checkable",
+   "note": "refused whole (no-kind, rule property-without-kind:stated_formula): At every grid point, local extrema of the solution included, the Lax–Wendroff sc"
+  },
+  {
+   "id": "probe:15",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "conservative_scheme",
+     "instance_name": "upwind",
+     "class_params": {
+      "time": "explicit",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "equality"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "On the periodic test u_t + u_x = 0, u(x, 0) = sin(2πx) on [0, 1], run to t = 1 at ν = 0.8, the upwind scheme's discrete L1 error Σ_j |u_j − u(x_j, 1)| Δx decays like Δx.",
+     "note": "candidate claim kinds (registry): stated_identity"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "probe:16",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "linear_scheme",
+     "instance_name": "lax_wendroff",
+     "class_params": {
+      "time": "explicit",
+      "problem": "linear_advection",
+      "dimension": 1
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "equality"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "gives the amplification factor g(θ) = 1 − iν sin θ − 2ν² sin²(θ/2).",
+     "note": "candidate claim kinds (registry): stated_identity"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "probe:17",
+   "claims": [
+    {
+     "scope": "instance",
+     "class_family": "runge_kutta",
+     "instance_name": "rk4",
+     "class_params": {
+      "time": "unspecified",
+      "problem": "ode",
+      "dimension": "not_applicable"
+     },
+     "property": "stability",
+     "property_params": {
+      "sense": "unspecified"
+     },
+     "quantifier": {
+      "scheme": "single",
+      "cfl": "unstated",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [
+      "unstated:cfl"
+     ],
+     "alternative": [],
+     "sub_checks": [],
+     "quote": "has strong-stability-preserving coefficient C = 0.",
+     "note": "candidate claim kinds (registry): von_neumann_stable_under_cfl, stable_for_small_cfl"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "probe:18",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "eno",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "equality"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "has the sign of w_{i+1} − w_i, and it vanishes wherever w_{i+1} = w_i.",
+     "note": "candidate claim kinds (registry): stated_identity"
+    }
+   ],
+   "note": "rule-based reading"
+  },
+  {
+   "id": "probe:19",
+   "reason": "not-checkable",
+   "note": "refused whole (unparsed, rule no-property-word): For 0 ≤ λ ≤ 1/6, whenever each quadratic p_j lies in [m, M] at the three Gauss–Lobatto points x_{j−1/2}, x_j, x_{j+1/2},"
+  },
+  {
+   "id": "probe:20",
+   "claims": [
+    {
+     "scope": "class",
+     "class_family": "general_scheme",
+     "instance_name": null,
+     "class_params": {
+      "time": "unspecified",
+      "problem": "unspecified",
+      "dimension": "unspecified"
+     },
+     "property": "stated_formula",
+     "property_params": {
+      "relation": "equality"
+     },
+     "quantifier": {
+      "scheme": "universal",
+      "cfl": "not_applicable",
+      "params": "none",
+      "data": "universal"
+     },
+     "polarity": "positive",
+     "direction": "none",
+     "hypotheses": [],
+     "alternative": [
+      {
+       "tie": "T3"
+      }
+     ],
+     "sub_checks": [],
+     "quote": "keeps the discrete angular momentum J(q_k, q_{k+1}) = q_{k+1} × D_2L_d(q_k, q_{k+1}) exactly constant in k.",
+     "note": "candidate claim kinds (registry): stated_identity"
+    }
+   ],
+   "note": "rule-based reading"
+  }
+ ]
+}

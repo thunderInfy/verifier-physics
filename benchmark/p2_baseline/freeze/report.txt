@@ -1,0 +1,206 @@
+FREEZE RUN (dev split and synthetic probe only; no eval sentence is read)
+
+dev: 138 sentences; exposed (R2b) among them: 0
+baseline on dev (layer B typed, score.py outcome_layer_a): in full 15, in part 0, none 123
+baseline claims on dev: 65; refusal rows (each reason its own row, never summed):
+  whole class-of-schemes 27
+  whole no-kind          11
+  whole unparsed         17
+  whole out-of-scope     27
+  part  class-of-schemes 0
+  part  no-kind          4
+  part  unparsed         0
+  part  out-of-scope     0
+  claims layer B leaves untyped (R1a; reported apart from the translator's no-kind): 49
+    zhang_shu_2010_maxprinciple:04 claim 0: no_row
+    zhang_shu_2010_maxprinciple:07 claim 0: no_row
+    zhang_shu_2010_maxprinciple:07 claim 1: no_row
+    zhang_shu_2010_maxprinciple:10 claim 0: no_row
+    zhang_shu_2011_survey:06 claim 0: no_row
+    zhang_shu_2011_survey:13 claim 0: no_row
+    zhang_shu_2011_survey:14 claim 0: no_row
+    zhang_shu_2011_survey:15 claim 0: no_row
+    harten_1982_highres:08 claim 0: no_row
+    harten_1982_highres:10 claim 0: no_row
+    harten_1982_highres:11 claim 0: no_row
+    harten_1982_highres:11 claim 1: no_row
+    mfa_oslo_notes:02 claim 0: no_row
+    mfa_oslo_notes:03 claim 0: no_row
+    mfa_oslo_notes:05 claim 0: no_row
+    mfa_oslo_notes:05 claim 1: no_row
+    mfa_oslo_notes:06 claim 0: direction
+    mfa_oslo_notes:07 claim 0: direction
+    mfa_oslo_notes:08 claim 0: no_row
+    mfa_oslo_notes:09 claim 0: no_row
+    mfa_oslo_notes:10 claim 0: no_row
+    mfa_oslo_notes:16 claim 0: no_row
+    mfa_oslo_notes:17 claim 0: no_row
+    mfa_oslo_notes:18 claim 0: no_row
+    mfa_oslo_notes:19 claim 0: no_row
+    fjordholm_mishra_tadmor_2012_tecno:02 claim 0: no_row
+    fjordholm_mishra_tadmor_2012_tecno:03 claim 0: no_row
+    fjordholm_mishra_tadmor_2012_tecno:04 claim 0: no_row
+    fjordholm_mishra_tadmor_2012_tecno:05 claim 0: no_row
+    fjordholm_mishra_tadmor_2012_tecno:09 claim 0: no_row
+    fjordholm_mishra_tadmor_2012_tecno:09 claim 1: no_row
+    fjordholm_mishra_tadmor_2012_tecno:11 claim 0: no_row
+    fjordholm_mishra_tadmor_2012_tecno:12 claim 0: no_row
+    fjordholm_mishra_tadmor_2012_tecno:12 claim 1: no_row
+    tadmor_2003_acta:05 claim 0: no_row
+    tadmor_2003_acta:05 claim 1: direction
+    tadmor_2003_acta:07 claim 0: no_row
+    tadmor_2003_acta:07 claim 1: direction
+    tadmor_2003_acta:08 claim 0: no_row
+    tadmor_2003_acta:09 claim 0: no_row
+    tadmor_2003_acta:10 claim 0: no_row
+    tadmor_2003_acta:11 claim 0: no_row
+    tadmor_2003_acta:12 claim 0: no_row
+    tadmor_2003_acta:14 claim 0: no_row
+    tadmor_2003_acta:15 claim 0: no_row
+    tadmor_2003_acta:15 claim 1: no_row
+    tadmor_2003_acta:20 claim 0: no_row
+    tadmor_2003_acta:22 claim 0: no_row
+    henrick_aslam_powers_2005_mapped:03 claim 0: no_row
+  layer-B kinds of the baseline's dev claims: class_kind_missing 41, claim-kind-missing 8, cell_average_max_principle 3, tvd_incremental_form 3, eno_sign_property 2, limiter_accuracy 2, consistent_order_p 1, entropy_stable_tadmor 1, max_principle_incremental_form 1, ssp_preserves 1, stable_for_small_cfl 1, stated_identity 1
+  dev items whose typing changes if the sentence is passed to layer B (amendment (c)): 0
+  O2 sidecar checks on dev: 0 errors
+
+R6 rate A: of the 31 dev sentences the primary reader stated in full or in part, the baseline states at least in part 8/31 = 25.8%; floor 50% (a judgment threshold, not calibrated): NOT MET
+  per sentence (id: primary reader / baseline):
+    jiang_shu_1995_weno:01: in part / none
+    jiang_shu_1995_weno:05: in part / none
+    zhang_shu_2010_maxprinciple:02: in part / none
+    zhang_shu_2010_maxprinciple:04: in part / none
+    zhang_shu_2010_maxprinciple:05: in part / in full
+    zhang_shu_2010_maxprinciple:06: in part / in full
+    zhang_shu_2010_maxprinciple:07: in part / none
+    zhang_shu_2011_survey:04: in part / in full
+    zhang_shu_2011_survey:05: in part / in full
+    zhang_shu_2011_survey:13: in part / none
+    harten_1982_highres:01: in part / none
+    harten_1982_highres:05: in part / in full
+    harten_1982_highres:11: in part / none
+    mfa_oslo_notes:03: in part / none
+    mfa_oslo_notes:04: in part / in full
+    mfa_oslo_notes:05: in part / none
+    fjordholm_mishra_tadmor_2012_tecno:02: in part / none
+    fjordholm_mishra_tadmor_2012_tecno:03: in part / none
+    fjordholm_mishra_tadmor_2012_tecno:04: in part / none
+    fjordholm_mishra_tadmor_2012_tecno:06: in part / in full
+    fjordholm_mishra_tadmor_2012_tecno:07: in part / none
+    fjordholm_mishra_tadmor_2012_tecno:08: in part / in full
+    tadmor_2003_acta:12: in part / none
+    tadmor_2003_acta:13: in part / none
+    henrick_aslam_powers_2005_mapped:01: in part / none
+    henrick_aslam_powers_2005_mapped:03: in part / none
+    henrick_aslam_powers_2005_mapped:05: in part / none
+    henrick_aslam_powers_2005_mapped:08: in part / none
+    henrick_aslam_powers_2005_mapped:09: in part / none
+    henrick_aslam_powers_2005_mapped:10: in part / none
+    borges_costa_don_2006_wenoz:04: in part / none
+C3 (dev rate B): no such sentences (the primary reader stated no dev sentence in full); rate B comes from the probe
+dev sentences the baseline states and the primary reader stated none of: 7
+    zhang_shu_2011_survey:07: in full
+    harten_1982_highres:04: in full
+    mfa_oslo_notes:01: in full
+    mfa_oslo_notes:12: in full
+    mfa_oslo_notes:13: in full
+    mfa_oslo_notes:20: in full
+    tadmor_2003_acta:17: in full
+
+2x2 on dev (138 sentences): baseline refuses as class-of-schemes (rows) vs primary reader's class tag, R4b form: an unformalised entry with primary reason scheme-class (columns)
+  refuses class yes: tag yes 7, tag no 20
+  refuses class no:  tag yes 37, tag no 74
+  both: tadmor_1987_viscosity:02, tadmor_1987_viscosity:04, tadmor_1987_viscosity:06, harten_1982_highres:02, harten_1982_highres:03, mfa_oslo_notes:14, tadmor_2003_acta:06
+  baseline class, reader not: jiang_shu_1995_weno:01, jiang_shu_1995_weno:02, jiang_shu_1995_weno:03, jiang_shu_1995_weno:06, zhang_shu_2010_maxprinciple:01, zhang_shu_2010_maxprinciple:02, zhang_shu_2010_maxprinciple:11, zhang_shu_2011_survey:01, zhang_shu_2011_survey:03, zhang_shu_2011_survey:09, zhang_shu_2011_survey:10, zhang_shu_2011_survey:11, zhang_shu_2011_survey:12, tadmor_1987_viscosity:01, heoc_1986_eno3:01, osher_tadmor_1985_convergence:02, harten_1982_highres:01, fjordholm_mishra_tadmor_2012_tecno:01, fjordholm_mishra_tadmor_2012_tecno:16, henrick_aslam_powers_2005_mapped:01
+  reader class, baseline not: tadmor_1987_viscosity:03 (unparsed), tadmor_1987_viscosity:05 (unparsed), osher_tadmor_1985_convergence:01 (out-of-scope), osher_tadmor_1985_convergence:09 (no-kind), harten_1982_highres:04 (in full), harten_1982_highres:06 (unparsed), mfa_oslo_notes:06 (none), mfa_oslo_notes:07 (none), mfa_oslo_notes:08 (none), mfa_oslo_notes:09 (none), mfa_oslo_notes:10 (none), mfa_oslo_notes:11 (no-kind), mfa_oslo_notes:12 (in full), mfa_oslo_notes:13 (in full), mfa_oslo_notes:15 (no-kind), mfa_oslo_notes:16 (none), mfa_oslo_notes:17 (none), mfa_oslo_notes:18 (none), mfa_oslo_notes:19 (none), mfa_oslo_notes:20 (in full), fjordholm_mishra_tadmor_2012_tecno:14 (out-of-scope), tadmor_2003_acta:02 (out-of-scope), tadmor_2003_acta:04 (unparsed), tadmor_2003_acta:05 (none), tadmor_2003_acta:07 (none), tadmor_2003_acta:08 (none), tadmor_2003_acta:09 (none), tadmor_2003_acta:10 (none), tadmor_2003_acta:11 (none), tadmor_2003_acta:14 (none), tadmor_2003_acta:19 (unparsed), tadmor_2003_acta:20 (none), tadmor_2003_acta:21 (unparsed), tadmor_2003_acta:22 (none), tadmor_2003_acta:23 (no-kind), henrick_aslam_powers_2005_mapped:02 (out-of-scope), henrick_aslam_powers_2005_mapped:06 (out-of-scope)
+  primary reader scheme-class entries on dev: 44 (in 44 sentences)
+
+PROBE (synthetic, written from the spec, not outside text): 20 sentences
+  O2 sidecar checks on the probe: 0 errors
+  refusal rows (never summed):
+  whole class-of-schemes 1
+  whole no-kind          2
+  whole unparsed         10
+  whole out-of-scope     0
+  part  class-of-schemes 0
+  part  no-kind          0
+  part  unparsed         0
+  part  out-of-scope     0
+  claims layer B leaves untyped: 6
+    probe:04 claim 0: no_row
+    probe:13 claim 0: no_row
+    probe:15 claim 0: no_row
+    probe:17 claim 0: no_row
+    probe:18 claim 0: no_row
+    probe:20 claim 0: no_row
+  per item: baseline outcome | key outcome | key kind re-derived by layer B | same reading as key
+  probe:01: none [whole unparsed (no-property-word)] | in full | same as key | no
+  probe:02: none [whole unparsed (no-property-word)] | in full | same as key | no
+  probe:03: none [whole unparsed (no-property-word)] | in full | same as key | no
+  probe:04: none | in full | same as key | no
+      claim 0 instance_name: "unnamed" vs key "other:engquist_osher"
+      claim 0 class_params: {"dimension": "unspecified", "problem": "unspecified", "time": "explicit"} vs key {"dimension": 1, "points": 3, "problem": "scalar_conservation_law", "time": "explicit"}
+      claim 0 quantifier: {"cfl": "unstated", "data": "universal", "params": "none", "scheme": "single"} vs key {"cfl": "universal_range", "data": "universal", "params": "none", "scheme": "single"}
+      claim 0 direction: "none" vs key "sufficient"
+      claim 0 hypotheses: ["unstated:cfl"] vs key ["cfl_bound"]
+      claim 0 kind: "claim-kind-missing" vs key "monotone_under_cfl"
+  probe:05: none [whole unparsed (condition-untagged)] | in full | key says ['selects_entropy_solution_semidiscrete'], layer B ['claim-kind-missing'] | no
+  probe:06: none [whole unparsed (no-property-word)] | in full | same as key | no
+  probe:07: none [whole unparsed (negation)] | in full | key says ['exact_order_p'], layer B ['claim-kind-missing'] | no
+  probe:08: none [whole no-kind (property-without-kind:stated_formula)] | in full | same as key | no
+  probe:09: none [whole class-of-schemes (generic-bare-subject)] | in full | same as key | no
+  probe:10: none [whole unparsed (no-property-word)] | in full | same as key | no
+  probe:11: none [whole unparsed (no-property-word)] | in full | same as key | no
+  probe:12: none [whole unparsed (negation)] | in full | same as key | no
+  probe:13: none | in full | same as key | no
+      claim 0 class_params: {"dimension": 1, "problem": "linear_advection", "time": "explicit"} vs key {"dimension": 1, "points": 2, "problem": "linear_advection", "time": "explicit"}
+      claim 0 property_params: {"bounds": "unspecified"} vs key {"bounds": "stencil"}
+      claim 0 quantifier: {"cfl": "unstated", "data": "universal", "params": "none", "scheme": "single"} vs key {"cfl": "universal_range", "data": "universal", "params": "none", "scheme": "single"}
+      claim 0 direction: "none" vs key "sufficient"
+      claim 0 hypotheses: ["unstated:cfl"] vs key ["cfl_bound"]
+      claim 0 kind: "claim-kind-missing" vs key "local_max_principle_under_cfl"
+  probe:14: none [whole no-kind (property-without-kind:stated_formula)] | in full | same as key | no
+  probe:15: none | in full | same as key | no
+      claim 0 class_family: "conservative_scheme" vs key "linear_scheme"
+      claim 0 class_params: {"dimension": "unspecified", "problem": "unspecified", "time": "explicit"} vs key {"dimension": 1, "points": 2, "problem": "linear_advection", "time": "explicit"}
+      claim 0 property: "stated_formula" vs key "convergence_rate"
+      claim 0 property_params: {"relation": "equality"} vs key {"bound": "at_least", "in": "combined", "norm": "l1", "order": 1, "region": "smooth"}
+      claim 0 quantifier: {"cfl": "not_applicable", "data": "universal", "params": "none", "scheme": "single"} vs key {"cfl": "fixed", "data": "specific", "params": "none", "scheme": "single"}
+      claim 0 direction: "none" vs key "sufficient"
+      claim 0 hypotheses: [] vs key ["smooth_solution"]
+      claim 0 kind: "claim-kind-missing" vs key "converges_order_p_l1"
+  probe:16: in full | in full | same as key | no
+      claim 0 class_params: {"dimension": 1, "problem": "linear_advection", "time": "explicit"} vs key {"dimension": 1, "points": 3, "problem": "linear_advection", "time": "explicit"}
+  probe:17: none | in full | same as key | no
+      claim 0 class_params: {"dimension": "not_applicable", "problem": "ode", "time": "unspecified"} vs key {"dimension": "not_applicable", "order": 4, "problem": "ode", "stages": 4, "time": "explicit"}
+      claim 0 property: "stability" vs key "ssp_coefficient"
+      claim 0 property_params: {"sense": "unspecified"} vs key {"claim": "value"}
+      claim 0 quantifier: {"cfl": "unstated", "data": "universal", "params": "none", "scheme": "single"} vs key {"cfl": "not_applicable", "data": "not_applicable", "params": "none", "scheme": "single"}
+      claim 0 hypotheses: ["unstated:cfl"] vs key []
+      claim 0 kind: "claim-kind-missing" vs key "ssp_coefficient"
+  probe:18: none | in full | same as key | no
+      claim 0 scope: "class" vs key "instance"
+      claim 0 instance_name: null vs key "other:eno2_point_values"
+      claim 0 class_params: {"dimension": "unspecified", "problem": "unspecified", "time": "unspecified"} vs key {"dimension": 1, "order": 2, "problem": "unspecified", "time": "unspecified"}
+      claim 0 property: "stated_formula" vs key "sign_property"
+      claim 0 property_params: {"relation": "equality"} vs key {}
+      claim 0 quantifier: {"cfl": "not_applicable", "data": "universal", "params": "none", "scheme": "universal"} vs key {"cfl": "not_applicable", "data": "universal", "params": "none", "scheme": "single"}
+      claim 0 kind: "class_kind_missing" vs key "eno_sign_property"
+  probe:19: none [whole unparsed (no-property-word)] | in full | same as key | no
+  probe:20: none | in full | key says ['discrete_momentum_conserved'], layer B ['claim-kind-missing'] | no
+      claim 0 scope: "class" vs key "instance"
+      claim 0 class_family: "general_scheme" vs key "time_integrator"
+      claim 0 instance_name: null vs key "other:midpoint_variational_integrator"
+      claim 0 class_params: {"dimension": "unspecified", "problem": "unspecified", "time": "unspecified"} vs key {"dimension": 2, "problem": "ode", "time": "implicit"}
+      claim 0 property: "stated_formula" vs key "conserves_functional"
+      claim 0 property_params: {"relation": "equality"} vs key {}
+      claim 0 quantifier: {"cfl": "not_applicable", "data": "universal", "params": "none", "scheme": "universal"} vs key {"cfl": "not_applicable", "data": "restricted", "params": "none", "scheme": "single"}
+      claim 0 direction: "none" vs key "sufficient"
+      claim 0 hypotheses: [] vs key ["data_condition"]
+      claim 0 kind: "class_kind_missing" vs key "discrete_momentum_conserved"
+  raw rate B (in full and the same reading as the key, before adjudication): 0/20
+  adjudication (drafted by a worker, to be checked by the team, no specialist): key-wrong 5, baseline-wrong 15, ambiguous 0
+  rate B on the probe (synthetic, written from the spec, not outside text): in full and correct 0/15; key-wrong and ambiguous items left out of the denominator (5 + 0)
+  key-wrong items where the baseline's outcome is the corrected key's: probe:03 (none), probe:05 (none), probe:07 (none), probe:16 (in full), probe:20 (none)
+  fewer than half of the 15 remaining probe items stated in full: yes: reading (a) in-full clause UNDERPOWERED

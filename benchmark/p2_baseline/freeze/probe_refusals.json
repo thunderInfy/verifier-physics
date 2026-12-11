@@ -1,0 +1,93 @@
+[
+ {
+  "id": "probe:01",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "Whenever its two arguments agree, the Engquist–Osher flux (3.4) collapses to the physical flux: F^EO(w, w) = w^2/2 for every real w."
+ },
+ {
+  "id": "probe:02",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "are."
+ },
+ {
+  "id": "probe:03",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "Provided |ν| ≤ 1, the Lax–Friedrichs step writes u_j^{n+1} as a combination of u_{j−1}^n and u_{j+1}^n with nonnegative weights, so a nonnegative grid function stays nonnegative after one step."
+ },
+ {
+  "id": "probe:05",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "condition-untagged",
+  "span": "for every bounded initial datum of bounded variation, to the"
+ },
+ {
+  "id": "probe:06",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "has a local truncation error of size O(Δx^2) as the grid is refined with ν kept "
+ },
+ {
+  "id": "probe:07",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "negation",
+  "span": "not"
+ },
+ {
+  "id": "probe:08",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "With the Courant number restricted to −1 ≤ ν ≤ 1, the Lax–Wendroff amplification"
+ },
+ {
+  "id": "probe:09",
+  "scope": "whole",
+  "reason": "class-of-schemes",
+  "rule": "generic-bare-subject",
+  "span": "Fromm's scheme"
+ },
+ {
+  "id": "probe:10",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "For every fixed ratio r = Δt/Δx > 0, the Crank–Nicolson approximation of u_t + a u_x = 0 converges to smooth solutions with global error O(Δx^2)."
+ },
+ {
+  "id": "probe:11",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "For Riemann data u_L > u_R of Burgers' equation, the discontinuity computed by Godunov's method moves, in the limit Δx → 0 with Δt/Δx held fixed, at the Rankine–Hugoniot speed (u_L + u_R)/2."
+ },
+ {
+  "id": "probe:12",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "negation",
+  "span": "not"
+ },
+ {
+  "id": "probe:14",
+  "scope": "whole",
+  "reason": "no-kind",
+  "rule": "property-without-kind:stated_formula",
+  "span": "At every grid point, local extrema of the solution included, the Lax–Wendroff sc"
+ },
+ {
+  "id": "probe:19",
+  "scope": "whole",
+  "reason": "unparsed",
+  "rule": "no-property-word",
+  "span": "For 0 ≤ λ ≤ 1/6, whenever each quadratic p_j lies in [m, M] at the three Gauss–Lobatto points x_{j−1/2}, x_j, x_{j+1/2}, the new upwind cell average ū_j^{n+1} lies in [m, M] as well."
+ }
+]
