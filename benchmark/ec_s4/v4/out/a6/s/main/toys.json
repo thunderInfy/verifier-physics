@@ -1,0 +1,3929 @@
+{
+ "a6": [
+  {
+   "id": "two_dims",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "two_dims_swapped_1d",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "other_dimension_swapped",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "split_files",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "other_arity",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "sibling_abstract",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: field equations.gamma (argument type AbstractEulerEquations)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field equations.gamma (argument type AbstractEulerEquations)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": false
+  },
+  {
+   "id": "free_type_parameter",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "scalar_helper",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "int_literal_int64",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "muladd",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "evalpoly",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:evalpoly",
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "reading_s",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "fragment",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "float_claim",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "two_applicable",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u::AbstractVector, equations::CompressibleEulerEquations1D) at src/equations.jl:12)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u::AbstractVector, equations::CompressibleEulerEquations1D) at src/equations.jl:12)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "untyped_fallback",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u, equations) at src/equations.jl:12)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u, equations) at src/equations.jl:12)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "float_specialised",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "type-specialised dispatch: half: half(Float64) at src/equations.jl:12; half(Real) at src/equations.jl:13",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: half: half(Float64) at src/equations.jl:12; half(Real) at src/equations.jl:13",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "narrowed_type_parameter",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations) at src/equations.jl:12; cons2prim(u, equations::CompressibleEulerEquations1D{Float32}) at src/equations.jl:5)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations) at src/equations.jl:12; cons2prim(u, equations::CompressibleEulerEquations1D{Float32}) at src/equations.jl:5)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "bounded_type_parameter",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (ambiguous dispatch: 1 method may apply: cons2prim(u, equations::CompressibleEulerEquations1D{RealT}) at src/equations.jl:5)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (ambiguous dispatch: 1 method may apply: cons2prim(u, equations::CompressibleEulerEquations1D{RealT}) at src/equations.jl:5)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "default_argument",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u, equations::CompressibleEulerEquations1D, scale) at src/equations.jl:12)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u, equations::CompressibleEulerEquations1D, scale) at src/equations.jl:12)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "vararg",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u, equations::CompressibleEulerEquations1D, rest) at src/equations.jl:12)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u, equations::CompressibleEulerEquations1D, rest) at src/equations.jl:12)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "keyword_method",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: method not read: the one applicable method has keyword, default or vararg parameters: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: method not read: the one applicable method has keyword, default or vararg parameters: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "ext_method",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: methods not determined: (c2) a method of cons2prim in ext/ at ext/ToyExt.jl:6 (qualified))",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c2) a method of cons2prim in ext/ at ext/ToyExt.jl:6 (qualified))",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "macro_method",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": false
+  },
+  {
+   "id": "eval_method",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: methods not determined: (c4) eval at src/extra.jl:5; (c5) @eval names cons2prim at src/extra.jl:5)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c4) eval at src/extra.jl:5; (c5) @eval names cons2prim at src/extra.jl:5)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "julia_ambiguous",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u::AbstractVector, equations) at src/equations.jl:12)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u::AbstractVector, equations) at src/equations.jl:12)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "abstract_declared_argument",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: velocity (ambiguous dispatch: 2 methods may apply: velocity(u::AbstractVector, equations::CompressibleEulerEquations1D) at src/equations.jl:6; velocity(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: velocity (ambiguous dispatch: 2 methods may apply: velocity(u::AbstractVector, equations::CompressibleEulerEquations1D) at src/equations.jl:6; velocity(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "dimension_in_type_parameter",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::AbstractEulerEquations{1}) at src/equations.jl:11; cons2prim(u, equations::AbstractEulerEquations{2}) at src/equations.jl:18)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::AbstractEulerEquations{1}) at src/equations.jl:11; cons2prim(u, equations::AbstractEulerEquations{2}) at src/equations.jl:18)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "val_orientation",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: flux_toy (ambiguous dispatch: 2 methods may apply: flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D) at src/flux.jl:1; flux_toy(u_ll, u_rr, ::Val{1}, equations::CompressibleEulerEquations1D) at src/flux.jl:3)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: flux_toy (ambiguous dispatch: 2 methods may apply: flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D) at src/flux.jl:1; flux_toy(u_ll, u_rr, ::Val{1}, equations::CompressibleEulerEquations1D) at src/flux.jl:3)",
+   "tags": [],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "imported_name",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: methods not determined: (c1) cons2prim named in a using / import at src/ToyPkg.jl:4)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c1) cons2prim named in a using / import at src/ToyPkg.jl:4)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "key_name_several",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: key method not found uniquely",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: key method not found uniquely",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "same_signature_two_files",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u, equations::CompressibleEulerEquations1D) at src/extra.jl:1)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u, equations::CompressibleEulerEquations1D) at src/extra.jl:1)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "single_method_narrowed",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  }
+ ],
+ "a3": [
+  {
+   "id": "evalpoly_linear",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:evalpoly",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "evalpoly_quadratic",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:evalpoly",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "evalpoly_one_coefficient",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:evalpoly",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "evalpoly_multiline",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:evalpoly",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "base_evalpoly",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:evalpoly",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sum_tuple",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sum_one_term",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "base_sum",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sum_generator_in",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sum_generator_eq",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sum_generator_elem",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sum_generator_arith",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sum_generator_juxtaposed",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nested",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:evalpoly",
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "evalpoly_reversed",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "base:evalpoly",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sum_generator_short",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "muladd_scope",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:evalpoly",
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "svector_arguments",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:evalpoly",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "fragment",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:evalpoly",
+    "base:sum-static",
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "not_used",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "reading_s",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:evalpoly",
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "callee_sum",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nested_generator_shadow",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "base:sum-static",
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "coeffs_variable",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: evalpoly",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: evalpoly",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "generator_nonliteral_bound",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "loop: comprehension",
+   "reader": "UNKNOWN",
+   "reader_reason": "loop: comprehension",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "generator_length_bound",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "loop: comprehension",
+   "reader": "UNKNOWN",
+   "reader_reason": "loop: comprehension",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "same_source_evalpoly",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: field p.a (Foo has no parameter field)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field p.a (Foo has no parameter field)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "same_source_sum",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: field x.a (Foo has no parameter field)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field x.a (Foo has no parameter field)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "base_sum_method",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: field x.a (Foo has no parameter field)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field x.a (Foo has no parameter field)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "ext_method",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: evalpoly",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: evalpoly",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "binding_sum",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: sum",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: sum",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "local_named_sum",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: sum",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: sum",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "g0_evalpoly",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "G0: the key's claim is about floating-point behaviour; A3 [base:evalpoly] / [base:sum-static] does not hold there",
+   "reader": "UNKNOWN",
+   "reader_reason": "G0: the key's claim is about floating-point behaviour; A3 [base:evalpoly] / [base:sum-static] does not hold there",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "g0_sum",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "G0: the key's claim is about floating-point behaviour; A3 [base:evalpoly] / [base:sum-static] does not hold there",
+   "reader": "UNKNOWN",
+   "reader_reason": "G0: the key's claim is about floating-point behaviour; A3 [base:evalpoly] / [base:sum-static] does not hold there",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "empty_tuple_evalpoly",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: evalpoly",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: evalpoly",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "empty_tuple_sum",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: sum",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: sum",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "empty_range_sum",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "loop: comprehension",
+   "reader": "UNKNOWN",
+   "reader_reason": "loop: comprehension",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sum_function_argument",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: sum",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: sum",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "qualified_other",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: evalpoly",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: evalpoly",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sum_vector_literal",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: sum",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: sum",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "generator_filter",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "loop: comprehension",
+   "reader": "UNKNOWN",
+   "reader_reason": "loop: comprehension",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "generator_step",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "loop: comprehension",
+   "reader": "UNKNOWN",
+   "reader_reason": "loop: comprehension",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "generator_over_tuple",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "loop: comprehension",
+   "reader": "UNKNOWN",
+   "reader_reason": "loop: comprehension",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sum_keyword",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: sum",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: sum",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "evalpoly_vector_coeffs",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: evalpoly",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: evalpoly",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "evalpoly_splat",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: evalpoly",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: evalpoly",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "evalpoly_macro",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @evalpoly (expression level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @evalpoly (expression level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "muladd_g0",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "G0: the key's claim is about floating-point behaviour; A1 [macro:muladd] does not hold there",
+   "reader": "UNKNOWN",
+   "reader_reason": "G0: the key's claim is about floating-point behaviour; A1 [macro:muladd] does not hold there",
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sum_as_value",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: sum",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: sum",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "generator_body_lambda",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "loop: comprehension",
+   "reader": "UNKNOWN",
+   "reader_reason": "loop: comprehension",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "too_many_terms",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "loop: comprehension",
+   "reader": "UNKNOWN",
+   "reader_reason": "loop: comprehension",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  }
+ ],
+ "a2gap": [
+  {
+   "id": "swapped_rho_p_cons2prim",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "two_a2_failures",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: a qualified X.SVector(...))",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: a qualified X.SVector(...))",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "orientation_index_call_result",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "orientation_index_through_parameter",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  }
+ ],
+ "a2": [
+  {
+   "id": "plain",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "curly_n",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "curly_n_float64",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "curly_n_float32",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "using_selective",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "import_selective",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "literal_index_local",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "literal_index_callee",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "wrong_flux",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "swapped_return",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "swapped_cons2prim",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "ln of non-monomial: argument of ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "ln of non-monomial: argument of ln_mean",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": false
+  },
+  {
+   "id": "muladd_and_svector",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "muladd_and_svector_wrong",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "fragment",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "not_used",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "reading_s",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "shadow_method_other_arity",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: a same-source method of SVector (unqualified))",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: a same-source method of SVector (unqualified))",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "shadow_method_same_arity",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: SVector",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: SVector",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "shadow_struct",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: destructuring of a non-tuple",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: destructuring of a non-tuple",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "shadow_binding",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: a binding `SVector = ...`)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: a binding `SVector = ...`)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "ext_shadow",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: a same-source method of SVector (qualified))",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: a same-source method of SVector (qualified))",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "type_ctor_shadow",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: a `(::Type{SVector})(...)` method)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: a `(::Type{SVector})(...)` method)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "splat",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: splat",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: splat",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "curly_n_mismatch",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: SVector (A2: SVector{2} with 3 arguments)",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: SVector (A2: SVector{2} with 3 arguments)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "curly_n_not_literal",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: SVector (A2: SVector{...} with a size that is not an integer literal)",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: SVector (A2: SVector{...} with a size that is not an integer literal)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "qualified",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: a qualified X.SVector(...))",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: a qualified X.SVector(...))",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nonliteral_index_local",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: SVector (A2: an SVector indexed by a non-literal)",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: SVector (A2: an SVector indexed by a non-literal)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nonliteral_index_callee",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "no_import",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "import_module_only",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "using_other_name",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "using_renamed",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "other_module_svector",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: `using OtherVectors: ...` binds SVector to OtherVectors.SVector)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: `using OtherVectors: ...` binds SVector to OtherVectors.SVector)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "t_integer",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: SVector (A2: SVector{n,T} with T = Int)",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: SVector (A2: SVector{n,T} with T = Int)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "t_expression",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: SVector (A2: SVector{n,T} with T = ?)",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: SVector (A2: SVector{n,T} with T = ?)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "ctor_as_value",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: convert",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: convert",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "index_out_of_range",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: index out of range or not a vector",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: index out of range or not a vector",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "svector_macro",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: macro @SVector",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: macro @SVector",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "g0_float_claim_float64",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "g0_float_claim_float32",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "G0: the key's claim is about floating-point behaviour; A2 [ctor:SVector] with element type T converts there",
+   "reader": "UNKNOWN",
+   "reader_reason": "G0: the key's claim is about floating-point behaviour; A2 [ctor:SVector] with element type T converts there",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "fragment_with_using_other",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "fragment_shadow",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: a same-source method of SVector (unqualified))",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: a same-source method of SVector (unqualified))",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "muladd_svector_no_import",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  }
+ ],
+ "a1": [
+  {
+   "id": "file_wrapper",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "block_wrapper_with_defs",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "function_level",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "expression_level",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "explicit_in_scope",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "all_files_wrapped",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "using_selective",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "negative_third_arg_correct",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nested_explicit",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "statement_block_in_body",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "wrong_flux_wrapper",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "wrong_sign_explicit",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "reading_s",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "key_outside_scope",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nested_muladd_macro",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "shadow_function",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: muladd at src/math.jl:10 (A3'-1: not accepted (operator overload: muladd (muladd(unannotated, unannotated, unannotated) at src/math.jl:10 not reduced: ((a * b) + c) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "shadow_macro",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (file level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "no_import",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (file level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "import_module_only",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (file level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nested_fastmath",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (file level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nested_macro_in_unread_function",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (file level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "g0_float_claim",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "G0: the key's claim is about floating-point behaviour; A1 [macro:muladd] does not hold there",
+   "reader": "UNKNOWN",
+   "reader_reason": "G0: the key's claim is about floating-point behaviour; A1 [macro:muladd] does not hold there",
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "g0_float_claim_untouched",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "muladd_two_args",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (file level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "muladd_local_variable",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (file level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "qualified_macro",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: key method not found uniquely",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: key method not found uniquely",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mention_only",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "explicit_outside_scope_no_macro",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "fn:muladd",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "args_permuted",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "ext_shadow",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (file level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "splat_args",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (file level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "key_reached_scope_only",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "expression_scope_extent",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "explicit_outside_scope_with_macro",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "fn:muladd",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "splat_third_arg",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (file level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "function_level_fastmath",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (function level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (function level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "simd_in_block",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (file level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "unknown_macro",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (file level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (file level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "inline_function_let_first",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "inline_function_assign_first",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "inline_function_nested_blocks",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "inbounds_inline_function",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "inline_one_line_method",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "one_line_method_then_fastmath",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "expression_open_call_paren",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "expression_open_group_paren",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "expression_trailing_operator",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "expression_trailing_operator_comment_line",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "expression_trailing_operator_blank_line",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "inline_function_fastmath_late",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (function level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (function level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "inline_function_float_claim",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "G0: the key's claim is about floating-point behaviour; A1 [macro:muladd] does not hold there",
+   "reader": "UNKNOWN",
+   "reader_reason": "G0: the key's claim is about floating-point behaviour; A1 [macro:muladd] does not hold there",
+   "tags": [
+    "helper:math",
+    "macro:muladd",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "unread_function_loop_then_fastmath",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "trailing_operator_comment_line_fastmath",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "arithmetic macro: @muladd (expression level)",
+   "reader": "UNKNOWN",
+   "reader_reason": "arithmetic macro: @muladd (expression level)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  }
+ ],
+ "a5": [
+  {
+   "id": "nt_construct_field",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nt_shorthand_construct",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nt_destructure",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nt_destructure_reordered",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nt_positional_destructure",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nt_field_of_call",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nt_field_in_helper",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nt_run14_shape",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "nt_flux_bug",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mut_wrong_field_name",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: named tuple has no field pres",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: named tuple has no field pres",
+   "tags": [
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mut_wrong_field_destructure",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: global p",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global p",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": false
+  },
+  {
+   "id": "mut_local_named_like_field",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mut_shorthand_takes_reassigned_local",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mut_field_order_by_name",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mut_field_order_positional",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mut_splat",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: splat",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: splat",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mut_splat_with_field",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: splat",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: splat",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mut_duplicate_field",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: primitive_state: line 9: named tuple with a repeated field name",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: primitive_state: line 9: named tuple with a repeated field name",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mut_positional_index",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: index out of range or not a vector",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: index out of range or not a vector",
+   "tags": [
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mut_returns_namedtuple",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: the method does not return a vector of scalars",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: the method does not return a vector of scalars",
+   "tags": [
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mut_field_of_non_namedtuple_local",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: field access .gamma",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: field access .gamma",
+   "tags": [
+    "helper:math",
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mut_arith_on_namedtuple",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: operator + on these operands",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: operator + on these operands",
+   "tags": [
+    "overload:package-math",
+    "parse:namedtuple"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "mut_destructure_non_namedtuple",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "unparsed: named tuple destructuring of a value that is not a NamedTuple",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: named tuple destructuring of a value that is not a NamedTuple",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  }
+ ],
+ "a3prime": [
+  {
+   "id": "sqrt_nan_intrinsic",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sqrt_nan_real_only",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sqrt_off_by_factor",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (1.01 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sqrt_plus_epsilon",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + 1.0e-14) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sqrt_guard_wrong_side",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > zero(x)` is not decided on x >= 0 (sqrt's domain))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "sqrt_wrong_intrinsic",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "m2_f32_intrinsic_in_float64_method",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 returns Float32; the ccall's return type is Float64)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "m2_return_type_mismatch",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the ccall's return type is Float32)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "m2_argument_type_mismatch",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are (tuple))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "m2_method_type_mismatch",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float32) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Float32)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "m2_float32_all_match",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "m2_return_annotation_mismatch",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the method's return type is Float32)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "lnmean_named_but_arithmetic",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "lnmean_wrong_series_coefficient",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "lnmean_wide_switch",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "lnmean_no_diagonal_branch",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "lnmean_exact_with_diagonal",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "lnmean_promote_forward",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "log_package_forward",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "log_package_wrong_in_helper",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: (2 * Base.log(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "pref_default_selects_true_sqrt",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "pref_default_selects_wrong_sqrt",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:13 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "pref_not_static",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_PREFERENCE_SQRT is not a preference constant with a static default))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: _PREFERENCE_SQRT is not a preference constant with a static default (src/math.jl:10))",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "c2_pref_bool_default",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "c2_log_intrinsic_in_helper",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "float64_only_with_wrong_generic",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10",
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "float64_only_single_method",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "ext_device_override",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "ext_cpu_override_wrong",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt ((2.0 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10; sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Float32) at src/math.jl:12))",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "decl_with_methods",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "decl_without_methods",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "struct_nextline_ctor",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "struct_nextline_ctor_wrong",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "struct_nextline_no_ctor",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "unused_shadow_max",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "used_shadow_max",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "qualified_max_unused",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  }
+ ],
+ "a6r2": [
+  {
+   "id": "two_line_declaration",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "qualified_definition",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: methods not determined: (c2) a qualified definition of cons2prim at src/equations.jl:16)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c2) a qualified definition of cons2prim at src/equations.jl:16)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "interpolated_quote",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: $ at src/extra.jl:3 (unparsed: never discharged)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition the reader cannot name (interpolated) at src/extra.jl:3)",
+   "tags": [],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "macro_definition",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: methods not determined: (c3) a macro definition at src/extra.jl:1)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c3) a macro definition at src/extra.jl:1)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "eval_other_name",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: methods not determined: (c4) eval at src/extra.jl:1)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c4) eval at src/extra.jl:1)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "macro_call_names",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: methods not determined: (c5) @assert names cons2prim at src/extra.jl:1)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c5) @assert names cons2prim at src/extra.jl:1)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "one_line_declaration",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "interpolated_signature",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u::$T, equations::CompressibleEulerEquations2D) at src/equations.jl:16)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u::$T, equations::CompressibleEulerEquations2D) at src/equations.jl:16)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "bounded_variable_disjoint",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "dispatch:unique",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  },
+  {
+   "id": "diagonal_variable",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (ambiguous dispatch: 1 method may apply: cons2prim(u::T, equations::T) at src/equations.jl:17)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (ambiguous dispatch: 1 method may apply: cons2prim(u::T, equations::T) at src/equations.jl:17)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "float_specific_declared",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: kinetic (ambiguous dispatch: 1 method may apply: kinetic(v::AbstractFloat, equations::CompressibleEulerEquations1D) at src/equations.jl:24)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: kinetic (ambiguous dispatch: 1 method may apply: kinetic(v::AbstractFloat, equations::CompressibleEulerEquations1D) at src/equations.jl:24)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "unknown_argument",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: velocity (ambiguous dispatch: 1 method may apply: velocity(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:9)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: velocity (ambiguous dispatch: 1 method may apply: velocity(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:9)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "abstract_declared_below",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: velocity (ambiguous dispatch: 1 method may apply: velocity(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:9)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: velocity (ambiguous dispatch: 1 method may apply: velocity(u::SVector, equations::CompressibleEulerEquations1D) at src/equations.jl:9)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "unknown_supertype_chain",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u, equations::AbstractDict) at src/equations.jl:12)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (ambiguous dispatch: 2 methods may apply: cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5; cons2prim(u, equations::AbstractDict) at src/equations.jl:12)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "no_method",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: no method applies)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: no method applies)",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  },
+  {
+   "id": "picked_then_unknown",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: toy_external_avg",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: toy_external_avg",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "picked",
+   "pass": true
+  }
+ ],
+ "a6s": [
+  {
+   "id": "k1_narrowed",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": false
+  },
+  {
+   "id": "k1_bounded_float32",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": false
+  },
+  {
+   "id": "diagonal_where",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": false
+  },
+  {
+   "id": "bounded_where_applies",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "abstract_param_applies",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "unknown_argument_single",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": false
+  },
+  {
+   "id": "state_typed_single",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": false
+  },
+  {
+   "id": "float64_single",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": false
+  },
+  {
+   "id": "no_method_single",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "pass": true
+  },
+  {
+   "id": "two_line_declaration_single",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": false
+  },
+  {
+   "id": "two_line_declaration_two_methods",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": false
+  },
+  {
+   "id": "two_line_declaration_qualified",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (qualified))",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (qualified))",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "pass": true
+  }
+ ]
+}
