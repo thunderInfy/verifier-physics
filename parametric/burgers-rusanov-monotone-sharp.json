@@ -1,0 +1,11 @@
+{
+ "name": "Rusanov for Burgers: no CFL bound above 1/3 keeps the update monotone",
+ "spec": "schemes/burgers-rusanov.json",
+ "claim": "monotone_cfl_sharp",
+ "above": "1/3",
+ "witness": {
+  "lam": "1",
+  "before": ["-(3*c+1)/6", "(3*c+1)/6", "-(3*c+1)/6"],
+  "after": ["-(3*c+1)/6", "c", "-(3*c+1)/6"]
+ }
+}

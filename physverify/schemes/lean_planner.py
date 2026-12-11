@@ -682,6 +682,34 @@ def refutation_proof(spec: dict, r: dict) -> str:
             "refine ⟨" + ", ".join(["?_"] * _n_identities(spec, check)) + "⟩ <;> " + STEADY)
 
 
+def sharp_proof(spec: dict, r: dict) -> str:
+    """For `lean_cert.sharp_statement`: put the row's family (Lean terms in c) into the hypothesis, prove the
+    region and order facts by nlinarith from c > above, turn each sqrt(x^2) into |x| = max x (-x) and split
+    every case (split_ifs; the branches whose conditions contradict c > above close by linarith), and close the
+    others with the powers of c - above that H(after) - H(before) has in t (all its coefficients are <= 0, so
+    their positivity contradicts H(before) <= H(after)). Not syntax-directed: the case split needs no sign
+    of any term from Python. `simp` with nlinarith as discharger made no progress on lean-build (2026-12-11),
+    hence the split (about 90 s for the Rusanov family there)."""
+    w = r["witness"]
+    fam, c0 = w["family (in c)"], Fraction(w["above"])
+    term = lambda s: real(parse(str(s)), {"c": "c"}, set(), [])
+    vals = " ".join(term(x) for x in fam["before"] + fam["after"])
+    hints = ", ".join(["hc"] + [f"pow_pos ht {k}" for k in _degrees(w["H(after) - H(before) in t"])])
+    fact = "(by nlinarith [hc])"
+    box = "(by refine ⟨?_, ?_⟩ <;> nlinarith [hc])"
+    return (f"intro c hc h\nhave ht : 0 < c - {rat(c0)} := sub_pos.mpr hc\n"
+            f"have := h {term(fam['lam'])} {fact} {vals} " + " ".join([box] * 6 + [fact] * 3) + "\n"
+            "beta_reduce at this\nsimp only [Real.sqrt_sq_eq_abs] at this\n"
+            "simp only [abs_eq_max_neg, max_def] at this\n"
+            f"split_ifs at this <;> first | linarith | nlinarith [{hints}]")
+
+
+def _degrees(shown: str) -> list[int]:
+    """The degrees in t of the non-zero terms of a polynomial printed by P.show."""
+    p = P.from_expr(parse(shown))
+    return sorted({dict(m).get(("v", checks.SHARP_T), 0) for m in p})
+
+
 def _n_identities(spec: dict, check: str) -> int:
     """How many step identities the judge states (three- or five-point tables)."""
     if check == "steady_nonentropy_step":

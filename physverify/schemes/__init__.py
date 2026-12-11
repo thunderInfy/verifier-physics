@@ -59,6 +59,23 @@ def load(path) -> dict:
     return exact_numbers(json.loads(Path(path).read_text()))
 
 
+ROOT = Path(__file__).resolve().parent.parent.parent
+PARAMETRIC = {"monotone_cfl_sharp": "monotonicity_sharp"}       # parametric claim -> its check
+
+
+def check_parametric(record: dict) -> tuple[dict, dict]:
+    """(spec, report) of a parametric claim file (parametric/*.json): a claim about every member of a family of
+    specs, here every bound c > `above` of the spec's monotone_cfl, which no single spec states. "spec" names a
+    spec file (relative to the repository), "claim" a key of PARAMETRIC, "witness" its family. The report has the
+    check's row and no named claims (a parametric claim is no claim kind of physverify/claimkinds.py); the row
+    goes through lean_cert.certify like any other."""
+    if record.get("claim") not in PARAMETRIC:
+        raise ValueError(f"unknown parametric claim {record.get('claim')!r}; known: {sorted(PARAMETRIC)}")
+    spec = load(ROOT / record["spec"])
+    row = checks.monotonicity_sharp(spec, record["above"], record["witness"])
+    return spec, {"checks": [row], "claims": []}
+
+
 # Keys under `claims` whose number is a float on purpose: the order p of a float study, compared within a
 # tolerance (convergence.verdict), never exactly. Their JSON numbers stay floats.
 FLOAT_STUDY_KEYS = ("order", "order_l1", "order_linf")

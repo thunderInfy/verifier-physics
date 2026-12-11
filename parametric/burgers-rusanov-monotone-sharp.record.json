@@ -1,0 +1,75 @@
+{
+ "claim file": "parametric/burgers-rusanov-monotone-sharp.json",
+ "theorems": [
+  {
+   "name": "s0_monotonicity_sharp",
+   "statement": "∀ c : ℝ, ((1 : ℝ) / 3) < c → ¬ (∀ lam : ℝ, 0 < lam → PhysVerify.Scheme.MonotoneOn3 (fun x : ℝ => 0 ≤ c + ((-1 : ℝ) * lam * x) ∧ 0 ≤ c + (lam * x)) (fun um1 u0 up1 : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (u0 ^ (2 : ℕ))) + (Real.sqrt (up1 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (u0 ^ (2 : ℕ))) - (Real.sqrt (up1 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (up1 - u0))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (um1 ^ (2 : ℕ))) + (Real.sqrt (u0 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (um1 ^ (2 : ℕ))) - (Real.sqrt (u0 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (u0 - um1))))))))",
+   "proof": "intro c hc h\nhave ht : 0 < c - ((1 : ℝ) / 3) := sub_pos.mpr hc\nhave := h (1 : ℝ) (by nlinarith [hc]) ((-(((3 : ℝ) * c) + (1 : ℝ))) / (6 : ℝ)) ((((3 : ℝ) * c) + (1 : ℝ)) / (6 : ℝ)) ((-(((3 : ℝ) * c) + (1 : ℝ))) / (6 : ℝ)) ((-(((3 : ℝ) * c) + (1 : ℝ))) / (6 : ℝ)) c ((-(((3 : ℝ) * c) + (1 : ℝ))) / (6 : ℝ)) (by refine ⟨?_, ?_⟩ <;> nlinarith [hc]) (by refine ⟨?_, ?_⟩ <;> nlinarith [hc]) (by refine ⟨?_, ?_⟩ <;> nlinarith [hc]) (by refine ⟨?_, ?_⟩ <;> nlinarith [hc]) (by refine ⟨?_, ?_⟩ <;> nlinarith [hc]) (by refine ⟨?_, ?_⟩ <;> nlinarith [hc]) (by nlinarith [hc]) (by nlinarith [hc]) (by nlinarith [hc])\nbeta_reduce at this\nsimp only [Real.sqrt_sq_eq_abs] at this\nsimp only [abs_eq_max_neg, max_def] at this\nsplit_ifs at this <;> first | linarith | nlinarith [hc, pow_pos ht 2]",
+   "lean": {
+    "accepted": true,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   }
+  },
+  {
+   "name": "s0_monotonicity_sharp_sqrt",
+   "statement": "∀ lam : ℝ, 0 < lam → ∀ um1 u0 up1 : ℝ, 0 ≤ (u0 ^ (2 : ℕ)) ∧ 0 ≤ (up1 ^ (2 : ℕ)) ∧ 0 ≤ (((Real.sqrt (u0 ^ (2 : ℕ))) - (Real.sqrt (up1 ^ (2 : ℕ)))) ^ (2 : ℕ)) ∧ 0 ≤ (um1 ^ (2 : ℕ)) ∧ 0 ≤ (((Real.sqrt (um1 ^ (2 : ℕ))) - (Real.sqrt (u0 ^ (2 : ℕ)))) ^ (2 : ℕ))",
+   "proof": "intros\nrefine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> positivity",
+   "lean": {
+    "accepted": true,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   }
+  }
+ ],
+ "row": {
+  "check": "monotonicity_sharp",
+  "status": "VERIFIED",
+  "guarantee": "proven (Lean)",
+  "claim": "no CFL bound above 1/3 keeps H monotone: for every c > 1/3 there are lam > 0 and stencil states s <= s' (each argument), both with lam*|f'(u)| <= c, with H(s') < H(s)",
+  "detail": "for every c > 1/3 the family gives lam > 0 and states before <= after in the CFL box of c with H(after) - H(before) = -t^2 < 0, t = c - 1/3 (exact, as polynomials in t)",
+  "witness": {
+   "above": "1/3",
+   "family (in c)": {
+    "lam": "1",
+    "before": [
+     "-(3*c+1)/6",
+     "(3*c+1)/6",
+     "-(3*c+1)/6"
+    ],
+    "after": [
+     "-(3*c+1)/6",
+     "c",
+     "-(3*c+1)/6"
+    ]
+   },
+   "parameter": "c = 1/3 + t, t > 0",
+   "H(after) - H(before) in t": "-t^2",
+   "facts (each a polynomial in t of one sign on t > 0)": [
+    "H(after) - H(before) < 0",
+    "lam > 0",
+    "lam*|f'(u0 after)| <= c",
+    "lam*|f'(u0 before)| <= c",
+    "lam*|f'(um1 after)| <= c",
+    "lam*|f'(um1 before)| <= c",
+    "lam*|f'(up1 after)| <= c",
+    "lam*|f'(up1 before)| <= c",
+    "u0 before <= u0 after",
+    "um1 before <= um1 after",
+    "up1 before <= up1 after"
+   ]
+  },
+  "assumptions": [
+   "c ranges over all reals > 1/3 (no upper end)",
+   "lam = dt/dx > 0",
+   "the region of each c is that of `monotonicity`: lam*|f'(u)| <= c at each stencil value"
+  ],
+  "lean": "2 theorems accepted"
+ }
+}
