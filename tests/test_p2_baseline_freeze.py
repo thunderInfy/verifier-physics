@@ -48,12 +48,26 @@ def test_refusal_sidecars_pass_the_o2_checks():
         assert {r["reason"] for r in refusals} <= set(FR.REFUSAL_REASONS)
 
 
+def test_adjudication_labels():
+    """The relabel split the 5 key-wrong items without moving any: 1 key-field-error, 4 unreachable kinds."""
+    by = {}
+    for i, (v, _) in FR.ADJUDICATION.items():
+        by.setdefault(v, []).append(i)
+    assert by[FR.KEY_FIELD] == ["probe:16"]
+    assert sorted(by[FR.UNREACHABLE]) == ["probe:03", "probe:05", "probe:07", "probe:20"]
+    assert len(by["baseline-wrong"]) == 15 and "ambiguous" not in by
+    assert set(FR.OUT_OF_DENOMINATOR) == {FR.KEY_FIELD, FR.UNREACHABLE, "ambiguous"}
+
+
 def test_report_numbers():
     rep = FILES["report.txt"]
     assert "the baseline states at least in part 8/31 = 25.8%" in rep and "NOT MET" in rep
     assert "C3 (dev rate B): no such sentences" in rep
-    assert "key-wrong 5, baseline-wrong 15, ambiguous 0" in rep
+    assert ("key-field-error 1, kind-unreachable-under-frozen-layer-B 4, baseline-wrong 15, ambiguous 0") in rep
+    assert "key-wrong" not in rep
     assert "in full and correct 0/15" in rep
+    assert "translator no-kind 2; kind-unreachable-under-frozen-layer-B 4: probe:03, probe:05, probe:07, probe:20" in rep
+    assert "catches 7/44 of the reader's class sentences and flags 20 the reader does not tag" in rep
     assert "UNDERPOWERED" in rep
     # refusal families are printed as separate rows and never summed
     assert "refused total" not in rep.lower() and "language gap" not in rep.lower()

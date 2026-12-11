@@ -64,11 +64,19 @@ def test_no_eval_id_or_sentence():
 def test_policy_quoted_eval_sentences_absent():
     g = _gen()
     es = g.eval_sentences()
-    assert len(g.POLICY_QUOTED) == 9 and set(g.POLICY_QUOTED) <= set(es)
+    assert len(g.POLICY_QUOTED) == 10 and set(g.POLICY_QUOTED) <= set(es)
     text = DEV.read_text()
     for i in g.POLICY_QUOTED:
         assert f'"{i}"' not in text
         assert json.dumps(es[i], ensure_ascii=False)[1:-1] not in text
+
+
+def test_r2b_check_gives_the_exposed_list():
+    """The repeated R2b check finds exactly the 10 exposed ids (the plan's 9 and triangles:10, team-confirmed in
+    the freeze relabel entry), so the code and the entries agree."""
+    g = _gen()
+    assert g.r2b_exposed() == sorted(g.POLICY_QUOTED)
+    assert "zhang_xia_shu_2012_triangles:10" in g.POLICY_QUOTED
 
 
 def test_nothing_but_the_stripped_view():

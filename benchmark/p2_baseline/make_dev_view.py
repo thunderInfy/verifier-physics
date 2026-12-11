@@ -25,11 +25,16 @@ OUT = Path(__file__).resolve().parent / "dev_sentences.json"
 STRIPPED = B / "policy_dev" / "stripped_all.jsonl"
 FIELDS = ("id", "sentence", "scheme", "hypotheses", "location")
 V2_CONTAMINATED_SOURCE = "borges_costa_don_2006_wenoz"
-# R2b: eval sentences quoted in benchmark/READING_POLICY.md (as listed in the plan entry)
+# R2b: the exposed eval ids, left out of R6, R7 (a), R7 (b) and the class count. The plan entry listed 9; the
+# freeze entry's repeat of the check (`r2b_exposed`) found a 10th, triangles:10, a near-duplicate of the
+# policy-quoted dev sentence zhang_shu_2010_maxprinciple:13, confirmed by the team in the freeze relabel entry
+# (benchmark/prereg/*-paper2-nonmodel-baseline-freeze-relabel.md) and treated like triangles:12.
 POLICY_QUOTED = ("barsukow_uzh_notes:01", "barsukow_uzh_notes:13", "barsukow_uzh_notes:14",
                  "gottlieb_shu_1998_tvdrk:04", "gottlieb_shu_1998_tvdrk:09", "gottlieb_shu_tadmor_2001_ssp:12",
                  "kurganov_tadmor_2000_central:07", "zhang_shu_2010_euler_positivity:01",
-                 "zhang_xia_shu_2012_triangles:12")
+                 "zhang_xia_shu_2012_triangles:10", "zhang_xia_shu_2012_triangles:12")
+POLICY = B / "READING_POLICY.md"
+R2B_PREFIX = 40
 
 
 def _jsonl(p: Path) -> list[dict]:
@@ -66,6 +71,15 @@ def eval_ids() -> dict[str, list[str]]:
 def eval_sentences() -> dict[str, str]:
     its = {**items("outside"), **items("outside_v2"), **items("outside_v3"), **items("outside_v4")}
     return {i: its[i]["sentence"] for ids in eval_ids().values() for i in ids}
+
+
+def r2b_exposed() -> list[str]:
+    """The R2b check as the freeze entry repeated it: an eval id is exposed if the id string occurs in the policy,
+    or the first R2B_PREFIX characters of its sentence (whitespace collapsed) occur in the whitespace-collapsed
+    policy. Sorted ids."""
+    pol = POLICY.read_text(encoding="utf-8")
+    flat = " ".join(pol.split())
+    return sorted(i for i, s in eval_sentences().items() if i in pol or " ".join(s.split())[:R2B_PREFIX] in flat)
 
 
 def build() -> str:

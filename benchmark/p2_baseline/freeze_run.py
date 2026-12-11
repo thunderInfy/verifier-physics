@@ -37,21 +37,30 @@ CLAIM_FIELDS = ("scope", "class_family", "instance_name", "class_params", "prope
                 "quantifier", "polarity", "direction", "hypotheses")
 # Per-item verdicts on the probe (freeze/probe_adjudication.md gives the reason for each; drafted by a worker, to
 # be checked by the team, no specialist). Written after the run, as the adjudication rule requires: every probe item
-# where the baseline's output and the key disagree. key-wrong and ambiguous items leave the rate-B denominator.
-# The second field: True if the baseline's output is what the corrected key gives (meaningful for key-wrong only).
+# where the baseline's output and the key disagree. The freeze relabel entry split the freeze entry's "key-wrong"
+# (same 5 items) into two labels:
+#   key-field-error: the key has a field the sentence does not print; the baseline matched the corrected key.
+#   kind-unreachable-under-frozen-layer-B: a spec-correct in-full sentence our frozen pipeline cannot type, a gap in
+#     OUR registry / layer B, not an error in the key. Reported next to no-kind as "our omissions", never summed
+#     with class-of-schemes.
+# Both, and ambiguous, leave the rate-B denominator. The second field: True if the baseline's output is what the
+# corrected key gives (meaningful for the two non-baseline-wrong labels only).
+KEY_FIELD = "key-field-error"
+UNREACHABLE = "kind-unreachable-under-frozen-layer-B"
 ADJUDICATION = {
     "probe:01": ("baseline-wrong", False), "probe:02": ("baseline-wrong", False),
-    "probe:03": ("key-wrong", True), "probe:04": ("baseline-wrong", False),
-    "probe:05": ("key-wrong", True), "probe:06": ("baseline-wrong", False),
-    "probe:07": ("key-wrong", True), "probe:08": ("baseline-wrong", False),
+    "probe:03": (UNREACHABLE, True), "probe:04": ("baseline-wrong", False),
+    "probe:05": (UNREACHABLE, True), "probe:06": ("baseline-wrong", False),
+    "probe:07": (UNREACHABLE, True), "probe:08": ("baseline-wrong", False),
     "probe:09": ("baseline-wrong", False), "probe:10": ("baseline-wrong", False),
     "probe:11": ("baseline-wrong", False), "probe:12": ("baseline-wrong", False),
     "probe:13": ("baseline-wrong", False), "probe:14": ("baseline-wrong", False),
-    "probe:15": ("baseline-wrong", False), "probe:16": ("key-wrong", True),
+    "probe:15": ("baseline-wrong", False), "probe:16": (KEY_FIELD, True),
     "probe:17": ("baseline-wrong", False), "probe:18": ("baseline-wrong", False),
-    "probe:19": ("baseline-wrong", False), "probe:20": ("key-wrong", True),
+    "probe:19": ("baseline-wrong", False), "probe:20": (UNREACHABLE, True),
 }
-VERDICTS = ("key-wrong", "baseline-wrong", "ambiguous")
+VERDICTS = (KEY_FIELD, UNREACHABLE, "baseline-wrong", "ambiguous")
+OUT_OF_DENOMINATOR = (KEY_FIELD, UNREACHABLE, "ambiguous")
 
 
 def _load(name: str, path: Path):
@@ -251,6 +260,9 @@ def build() -> dict[str, str]:
     n_entries = sum(rd.primary(u["reasons"]) == "scheme-class" for i in ids
                     for u in prim_items[i].get("unformalized") or [])
     rep.append(f"  primary reader scheme-class entries on dev: {n_entries} (in {sum(tag.values())} sentences)")
+    rep.append(f"  the class-of-schemes refusal catches {cell[True, True]}/{sum(tag.values())} of the reader's class "
+               f"sentences and flags {cell[True, False]} the reader does not tag (freeze relabel entry): a poor proxy "
+               f"for class scope; the eval class count is reported only next to these two dev numbers")
 
     # probe
     pr_r, pr_f = run_translator(tr, probe)
@@ -288,16 +300,20 @@ def build() -> dict[str, str]:
     assert sorted(ADJUDICATION) == sorted(disagree), "every disagreement needs exactly one verdict"
     v = Counter(ADJUDICATION[i][0] for i in disagree)
     assert set(v) <= set(VERDICTS)
-    den = len(probe) - v["key-wrong"] - v["ambiguous"]
+    den = len(probe) - sum(v[k] for k in OUT_OF_DENOMINATOR)
     rep.append(f"  adjudication (drafted by a worker, to be checked by the team, no specialist): "
                + ", ".join(f"{k} {v[k]}" for k in VERDICTS))
     rep.append(f"  rate B on the probe (synthetic, written from the spec, not outside text): in full and correct "
-               f"{len(agree)}/{den}; key-wrong and ambiguous items left out of the denominator "
-               f"({v['key-wrong']} + {v['ambiguous']})")
-    fixed = [i for i in disagree if ADJUDICATION[i] == ("key-wrong", True)]
+               f"{len(agree)}/{den}; {', '.join(OUT_OF_DENOMINATOR)} items left out of the denominator ("
+               + " + ".join(str(v[k]) for k in OUT_OF_DENOMINATOR) + ")")
+    no_kind = sum(r["reason"] == "no-kind" for r in pr_f)
+    rep.append(f"  our omissions on the probe (gaps in our registry / layer B, never summed with class-of-schemes), "
+               f"each its own row: translator no-kind {no_kind}; {UNREACHABLE} {v[UNREACHABLE]}: "
+               + ", ".join(i for i in disagree if ADJUDICATION[i][0] == UNREACHABLE))
+    fixed = [i for i in disagree if ADJUDICATION[i][0] in OUT_OF_DENOMINATOR and ADJUDICATION[i][1]]
     pr_out = {bt["id"]: sc.outcome_layer_a(bt) for bt in pr_t["items"]}
-    rep.append("  key-wrong items where the baseline's outcome is the corrected key's: "
-               + ", ".join(f"{i} ({pr_out[i]})" for i in fixed))
+    rep.append("  items left out of the denominator where the baseline's outcome is the corrected key's: "
+               + ", ".join(f"{i} ({ADJUDICATION[i][0]}, {pr_out[i]})" for i in fixed))
     half = 2 * len(agree) < den
     rep.append(f"  fewer than half of the {den} remaining probe items stated in full: "
                f"{'yes: reading (a) in-full clause UNDERPOWERED' if half else 'no'}")
