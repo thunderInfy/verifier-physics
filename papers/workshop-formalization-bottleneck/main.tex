@@ -65,16 +65,16 @@
 \maketitle
 
 \begin{abstract}
-Does verifying published claims about numerical schemes fail in the checking or in formalizing the sentences?
+Does verifying published claims about numerical schemes fail in checking or in formalizing the sentences?
 Blind automated readers translated sentences from four outside sets into a claim language of \rn{families.kinds}
 kinds for an exact checker. We separate translation errors
-(the language could state the claim; the reader got it wrong), expressivity gaps (the language cannot state
-it) and gap-induced mistranslations (forced by a gap, the reader states something nearby and wrong). Expressivity
-gaps are commonest: of \rn{blind.sentences} clean blind sentences the primary reader stated
-none in full, mostly for claims about a class of schemes. No failure we can locate traces to a checker verdict, but
+(the reader misstates a claim the language can state), expressivity gaps (the language cannot state
+it) and gap-induced mistranslations (a gap forces a nearby, wrong reading). The primary reader stated none of
+\rn{blind.sentences} clean blind sentences in full, mostly class-of-schemes claims the language cannot express
+(gaps plus reader misses: an upper bound on gaps). If this holds beyond these sets, a richer claim language would help more than better readers. No failure we can locate traces to a checker verdict, but
 the preregistered set decided \rn{v4.r1.printed} of \rn{v4.fields} fields as printed, so the checker is untested on
-published claims. This points first to richer languages. Limits: one model family did all reading, no specialist
-checked a reading, and there is no non-model baseline.
+published claims.
+Limits: one model family read, no specialist checked readings, no non-model baseline.
 \end{abstract}
 
 % ====================================================================================================
@@ -297,12 +297,12 @@ readings identical) and passed in round 2 by the smallest passing count, on the 
 % ====================================================================================================
 \section{Discussion and conclusion}\label{sec:discussion}\label{sec:conclusion}
 
-On these sets the failures we can locate come before the check. The commonest we observe is the \EG{} (no
-sentence stated in full; class claims the commonest reason), and most scored reading errors are \GM s
-(\rn{v2.clean.wrongreading} fields marked equivalent, \rn{v4.r2.special.wrong} with an operator dropped). Pure \TE s
+On these sets the failures we can locate come before the check. No sentence was stated in full, most often for a class
+claim, an \EG{}; that count includes reader misses, so it bounds the gaps from above. Most scored reading errors are
+\GM s (\rn{v2.clean.wrongreading} fields marked equivalent, \rn{v4.r2.special.wrong} with an operator dropped). Pure \TE s
 number \rn{v4.r1.special.wrong} scored field and \rn{printed.body.literal} unscored readings, though reader misses
-among the unstated sentences would add to them. This points first to a richer language, and to translators that
-say when a gap forces them to narrow. Agreement is no proxy for correctness: readers of one family agree more
+among the unstated sentences would add to them. If this pattern holds beyond these sets, a richer claim language would help more than better readers, as would
+translators that say when a gap forces them to narrow. Agreement is no proxy for correctness: readers of one family agree more
 than independent readers would, and two pipelines verified the same narrowing (Appendix~\ref{app:protocol}). This
 is a scoped reading, not a measurement of the checker on published claims. Missing: a non-model baseline, other
 model families and specialist readers.\label{body:end}
