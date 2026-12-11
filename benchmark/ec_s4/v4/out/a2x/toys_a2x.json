@@ -1,0 +1,3871 @@
+{
+ "a2x": [
+  {
+   "id": "g3_two_calls",
+   "entry": "X1",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "admitted",
+    "a2_viii": false,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g3_two_calls",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g3_two_calls",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_passed_on",
+   "entry": "X2",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "admitted",
+    "a2_viii": false,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_passed_on",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_passed_on",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_index_arith",
+   "entry": "X3",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "admitted",
+    "a2_viii": false,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_index_arith",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_index_arith",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_vector_rebound",
+   "entry": "X4",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "admitted",
+    "a2_viii": false,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_vector_rebound",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_vector_rebound",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g3_g4_callee_param",
+   "entry": "X5",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "admitted",
+    "a2_viii": false,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g3_g4_callee_param",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g3_g4_callee_param",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g3_wrong_component",
+   "entry": "W1",
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "admitted",
+    "a2_viii": false,
+    "main": "REFUTED"
+   },
+   "a2": {
+    "id": "g3_wrong_component",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g3_wrong_component",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g3_two_calls_wrong",
+   "entry": "W2",
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "admitted",
+    "a2_viii": false,
+    "main": "REFUTED"
+   },
+   "a2": {
+    "id": "g3_two_calls_wrong",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g3_two_calls_wrong",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_wrong_component",
+   "entry": "W3",
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "admitted",
+    "a2_viii": false,
+    "main": "REFUTED"
+   },
+   "a2": {
+    "id": "g4_wrong_component",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_wrong_component",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_swapped",
+   "entry": "W4",
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "admitted",
+    "a2_viii": false,
+    "main": "REFUTED"
+   },
+   "a2": {
+    "id": "g4_swapped",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_swapped",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_passed_on_wrong",
+   "entry": "W5",
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "admitted",
+    "a2_viii": false,
+    "main": "REFUTED"
+   },
+   "a2": {
+    "id": "g4_passed_on_wrong",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "ln of non-monomial",
+    "counted_reason": "ln of non-monomial: argument of ln_mean",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: ln of non-monomial: argument of ln_mean; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "ln of non-monomial",
+    "reader_reason": "ln of non-monomial: argument of ln_mean",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": false,
+    "counted_reason_code": true,
+    "reader": false,
+    "reader_reason_code": true,
+    "tags": false,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_passed_on_wrong",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "ln of non-monomial",
+    "counted_reason": "ln of non-monomial: argument of ln_mean",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: ln of non-monomial: argument of ln_mean; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "ln of non-monomial",
+    "reader_reason": "ln of non-monomial: argument of ln_mean",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": false,
+    "counted_reason_code": true,
+    "reader": false,
+    "reader_reason_code": true,
+    "tags": false,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": false
+  },
+  {
+   "id": "g4_passed_on_wrong_velocity",
+   "entry": "W5b",
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "admitted",
+    "a2_viii": false,
+    "main": "REFUTED"
+   },
+   "a2": {
+    "id": "g4_passed_on_wrong_velocity",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_passed_on_wrong_velocity",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g3_orientation_2_in_1d",
+   "entry": "W6",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": null,
+    "a2_viii": false,
+    "main": "UNKNOWN"
+   },
+   "a2": {
+    "id": "g3_orientation_2_in_1d",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: index out of range or not a vector",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: unparsed: index out of range or not a vector; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: index out of range or not a vector",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g3_orientation_2_in_1d",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: index out of range or not a vector",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: unparsed: index out of range or not a vector; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: index out of range or not a vector",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_out_of_range",
+   "entry": "W7",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": null,
+    "a2_viii": false,
+    "main": "UNKNOWN"
+   },
+   "a2": {
+    "id": "g4_out_of_range",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: index out of range or not a vector",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: unparsed: index out of range or not a vector; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: index out of range or not a vector",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_out_of_range",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: index out of range or not a vector",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: unparsed: index out of range or not a vector; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: index out of range or not a vector",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_rebound_float",
+   "entry": "B1",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_rebound_float",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_rebound_float",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g3_key_rebound_float",
+   "entry": "B2",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g3_key_rebound_float",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name orientation rebound in the body (assign at src/flux.jl:4))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name orientation rebound in the body (assign at src/flux.jl:4)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name orientation rebound in the body (assign at src/flux.jl:4))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name orientation rebound in the body (assign at src/flux.jl:4) at src/flux.jl:4"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g3_key_rebound_float",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name orientation rebound in the body (assign at src/flux.jl:4))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name orientation rebound in the body (assign at src/flux.jl:4)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name orientation rebound in the body (assign at src/flux.jl:4))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name orientation rebound in the body (assign at src/flux.jl:4) at src/flux.jl:4"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_rebound_let",
+   "entry": "B3",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_rebound_let",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_rebound_let",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_rebound_opassign",
+   "entry": "B4",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_rebound_opassign",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (opassign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (opassign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (opassign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (opassign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_rebound_opassign",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (opassign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (opassign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (opassign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (opassign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_rebound_tuple",
+   "entry": "B5",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_rebound_tuple",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_rebound_tuple",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_rebound_local",
+   "entry": "B6",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_rebound_local",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_rebound_local",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_rebound_int",
+   "entry": "B7",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_rebound_int",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_rebound_int",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_rebound_after_use",
+   "entry": "B8",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_rebound_after_use",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:14))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:14)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:14))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:14) at src/equations.jl:14"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_rebound_after_use",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:14))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:14)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:14))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:14) at src/equations.jl:14"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_passed_on_rebound",
+   "entry": "B9",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_passed_on_rebound",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name j rebound in the body (assign at src/equations.jl:15))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name j rebound in the body (assign at src/equations.jl:15)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name j rebound in the body (assign at src/equations.jl:15))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name j rebound in the body (assign at src/equations.jl:15) at src/equations.jl:15"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_passed_on_rebound",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name j rebound in the body (assign at src/equations.jl:15))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name j rebound in the body (assign at src/equations.jl:15)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name j rebound in the body (assign at src/equations.jl:15))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name j rebound in the body (assign at src/equations.jl:15) at src/equations.jl:15"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g3_g4_callee_param_rebound",
+   "entry": "B10",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g3_g4_callee_param_rebound",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:15))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:15)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:15))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:15) at src/equations.jl:15"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g3_g4_callee_param_rebound",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:15))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:15)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:15))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:15) at src/equations.jl:15"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_bare_local",
+   "entry": "B11",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_bare_local",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (local at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (local at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (local at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (local at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_bare_local",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (local at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (local at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (local at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (local at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_rebound_and_qualified",
+   "entry": "B12",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "UNKNOWN"
+   },
+   "a2": {
+    "id": "g4_rebound_and_qualified",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "counted_reason": "external call: SVector (A2: a qualified X.SVector(...))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: external call: SVector (A2: a qualified X.SVector(...)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason": "external call: SVector (A2: a qualified X.SVector(...))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(iii) a qualified X.SVector(...) at src/flux.jl:24",
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_rebound_and_qualified",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "counted_reason": "external call: SVector (A2: a qualified X.SVector(...))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: external call: SVector (A2: a qualified X.SVector(...)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason": "external call: SVector (A2: a qualified X.SVector(...))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(iii) a qualified X.SVector(...) at src/flux.jl:24",
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_rebound_typeassert",
+   "entry": "B13",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_rebound_typeassert",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_rebound_typeassert",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_rebound_paren",
+   "entry": "B14",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": "VERIFIED"
+   },
+   "a2": {
+    "id": "g4_rebound_paren",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_rebound_paren",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_rebound_namedtuple",
+   "entry": "B15",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "refused",
+    "a2_viii": true,
+    "main": [
+     "VERIFIED",
+     "UNKNOWN"
+    ]
+   },
+   "a2": {
+    "id": "g4_rebound_namedtuple",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math, parse:namedtuple]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_rebound_namedtuple",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math, parse:namedtuple]: unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: SVector (A2: index name i rebound in the body (assign at src/equations.jl:13))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math",
+     "parse:namedtuple"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(viii) index name i rebound in the body (assign at src/equations.jl:13) at src/equations.jl:13"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_float_arg",
+   "entry": "U1",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": null,
+    "a2_viii": false,
+    "main": "UNKNOWN"
+   },
+   "a2": {
+    "id": "g4_float_arg",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "counted_reason": "external call: pick",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: external call: pick; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason": "external call: pick",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_float_arg",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "counted_reason": "external call: pick",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: external call: pick; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason": "external call: pick",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2_viii": true
+   },
+   "pass": true
+  },
+  {
+   "id": "g4_untyped_index",
+   "entry": "U2",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment",
+     "ctor:SVector"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": null,
+    "a2_viii": false,
+    "main": "UNKNOWN"
+   },
+   "a2": {
+    "id": "g4_untyped_index",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: index that is not a literal or the orientation",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: unparsed: index that is not a literal or the orientation; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: index that is not a literal or the orientation",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2_viii": true
+   },
+   "a6": {
+    "id": "g4_untyped_index",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "counted_reason": "unparsed: index that is not a literal or the orientation",
+    "counted_tags": [
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: unparsed: index that is not a literal or the orientation; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "reader_reason": "unparsed: index that is not a literal or the orientation",
+    "reader_tags": [
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2_viii": true
+   },
+   "pass": true
+  }
+ ],
+ "a2gap": [
+  {
+   "id": "swapped_rho_p_cons2prim",
+   "entry": "G1",
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "REFUTED",
+    "a2": "admitted",
+    "a3": "inactive",
+    "a3_touched": null
+   },
+   "a2": {
+    "id": "swapped_rho_p_cons2prim",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true
+   },
+   "a6": {
+    "id": "swapped_rho_p_cons2prim",
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "REFUTED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a3": true
+   },
+   "pass": true
+  },
+  {
+   "id": "two_a2_failures",
+   "entry": "G2",
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused",
+    "a3": "inactive",
+    "a3_touched": null
+   },
+   "a2": {
+    "id": "two_a2_failures",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "counted_reason": "external call: SVector (A2: a qualified X.SVector(...))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: external call: SVector (A2: a qualified X.SVector(...)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason": "external call: SVector (A2: a qualified X.SVector(...))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(iii) a qualified X.SVector(...) at src/flux.jl:20",
+     "(vi) an SVector indexed by a non-literal at src/flux.jl:19"
+    ],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true
+   },
+   "a6": {
+    "id": "two_a2_failures",
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "counted_reason": "external call: SVector (A2: a qualified X.SVector(...))",
+    "counted_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "UNKNOWN [helper:math, overload:package-math]: external call: SVector (A2: a qualified X.SVector(...)); ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "reader_reason": "external call: SVector (A2: a qualified X.SVector(...))",
+    "reader_tags": [
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "refused",
+    "a2_failures": [
+     "(iii) a qualified X.SVector(...) at src/flux.jl:20",
+     "(vi) an SVector indexed by a non-literal at src/flux.jl:19"
+    ],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a3": true
+   },
+   "pass": true
+  },
+  {
+   "id": "orientation_index_call_result",
+   "entry": "G3",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted",
+    "a3": "inactive",
+    "a3_touched": null
+   },
+   "a2": {
+    "id": "orientation_index_call_result",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true
+   },
+   "a6": {
+    "id": "orientation_index_call_result",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a3": true
+   },
+   "pass": true
+  },
+  {
+   "id": "orientation_index_through_parameter",
+   "entry": "G4",
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted",
+    "a3": "inactive",
+    "a3_touched": null
+   },
+   "a2": {
+    "id": "orientation_index_through_parameter",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": null,
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a2": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true
+   },
+   "a6": {
+    "id": "orientation_index_through_parameter",
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "counted_reason": null,
+    "counted_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "scope_line": null,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "verdict_text": "VERIFIED [ctor:SVector, helper:math, overload:package-math]; ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)",
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "reader_reason": null,
+    "reader_tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "a1": "inactive",
+    "a2": "admitted",
+    "a2_failures": [],
+    "a3": "inactive",
+    "a3_touched": null,
+    "a3_g0": null,
+    "a3_rewritten": [],
+    "a3_left": [],
+    "a3_failures": []
+   },
+   "checks_a6": {
+    "counted": true,
+    "counted_reason_code": true,
+    "reader": true,
+    "reader_reason_code": true,
+    "tags": true,
+    "scope_line": true,
+    "scope_assumptions": true,
+    "tags_absent": true,
+    "a2": true,
+    "a3": true
+   },
+   "pass": true
+  }
+ ]
+}
