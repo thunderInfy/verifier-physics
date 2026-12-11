@@ -91,6 +91,11 @@ def test_numbers_tex_keys_are_the_record():
     got = dict(re.findall(r"^\\pnset\{(ecdispatch\.\w+)\}\{([^}]*)\}", tex, re.M))
     assert got == {"ecdispatch.n": str(s["N"]), "ecdispatch.k": str(s["K"]),
                    "ecdispatch.nc": str(s["not_checkable"])}
+    # the paper's sentence says every counted case's function has two methods
+    assert s["n_methods_max"] == {"2": s["N"]}
+    main = (ROOT / "papers" / "scheme-claims" / "main.tex").read_text()
+    assert "in every one of them the function has two\nmethods" in main or \
+        "in every one of them the function has two methods" in main
 
 
 @pytest.mark.parametrize("tid", sorted(DEAD_TOYS))

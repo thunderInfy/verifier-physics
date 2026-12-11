@@ -2298,6 +2298,23 @@ def p2_baseline() -> dict:
     return {"rate A: stated": stated, "rate A: of": of, "rate A": rate, "floor": floor, "trap id": trap[0]}
 
 
+EC_WHICH = ROOT / "benchmark" / "ec_s4" / "v4" / "out" / "a6" / "which.json"
+
+
+def ec_dispatch_which() -> dict:
+    """The Julia source reader's method choice checked against Julia's which() (benchmark/ec_s4/v4/which_a6.py, its
+    committed output out/a6/which.json only): N cases of C3 and mutation round 2 whose reading calls a function with
+    more than one method (or whose key name has more than one) and that the frozen reader decides or A6 tags; K of
+    them whose verdict rests on a method that is not Julia's pick; and the cases that could not be loaded in Julia.
+    The counts are recomputed from the per-case rows, so a summary edited by hand does not pass."""
+    d = json.loads(EC_WHICH.read_text(encoding="utf-8"))
+    s, rows = d["summary"], d["cases"]
+    n, k = len(rows), sum(1 for r in rows if r["dead_method"])
+    nc = sum(1 for r in rows if r["agree"] == "not checkable")
+    assert (s["N"], s["K"], s["not_checkable"]) == (n, k, nc), "which.json summary disagrees with its rows"
+    return {"N": n, "K": k, "not checkable": nc}
+
+
 LW_TV_TEX = HERE / "lw_tv_figure.tex"
 
 
@@ -4740,6 +4757,10 @@ NUMBERS = {
     "p2base.of": ("p2_baseline", "rate A: of"),
     "p2base.floor": ("p2_baseline", "floor", "{}\\%"),
     "p2base.trap.id": ("p2_baseline", "trap id", lambda v: _tex(v).replace("\\_", "\\_\\allowbreak{}")),
+    # the Julia source reader's method choice against Julia's which() (benchmark/ec_s4/v4/out/a6/which.json)
+    "ecdispatch.n": ("ec_dispatch_which", "N"),
+    "ecdispatch.k": ("ec_dispatch_which", "K"),
+    "ecdispatch.nc": ("ec_dispatch_which", "not checkable"),
 }
 NUMBERS_TEX = HERE / "numbers.tex"
 

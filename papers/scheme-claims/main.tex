@@ -1151,6 +1151,16 @@ its verdict and wall time; TIMEOUT is its own verdict at our limit of \rv{xc.sec
 \label{tab:xc-unknown}
 \end{table}
 
+\paragraph{A reader of Julia source (DEVELOPMENT, NOT A RESULT).} Outside this paper's benchmarks we also
+develop a reader that reads an entropy-conservative flux from Julia source code and decides its claim
+(\code{benchmark/ec\_s4/}). Where a called function has several methods, the reader must pick the one Julia
+runs. The frozen reader's most-specific rule ignores default-argument, vararg and keyword methods and can read a
+method Julia never dispatches to; on our sets, checked against Julia's \code{which()} for the \rn{ecdispatch.n}
+cases whose function has more than one method, \rn{ecdispatch.k} verdicts depend on it, and
+\rn{ecdispatch.nc} cases could not be checked (\code{benchmark/ec\_s4/v4/out/a6/WHICH\_A6.md}). This is tested
+on these sets, not proven: they are our own generated cases, and in every one of them the function has two
+methods.\repro{paper_numbers.py::ec_dispatch_which}
+
 \paragraph{Scope.} One space dimension. Scalar conservation laws, plus $2\times2$ systems for hyperbolicity,
 conservation, consistency and depth positivity. Three-point stencils, and five-point stencils for limited schemes
 of linear advection. Polynomials, $|\cdot|$, $\min$, $\max$, $\mathrm{minmod}$ and square roots of even powers;
