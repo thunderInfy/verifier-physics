@@ -4,6 +4,7 @@ Julia; no key.
 
 The pre-pass imports the v4 reader, which has the frozen reader's module names, so every test gets it from the `a1`
 fixture (sys.modules / sys.path swapped and restored, as tests/test_ec_s4_v4.py does)."""
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -15,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EC = ROOT / "benchmark" / "ec_s4"
 V4 = EC / "v4"
 ENTRY = ROOT / "benchmark" / "prereg" / "20261211T054301Z-ec-s4-v4-step1-entry-a1.md"
+ENTRY_R2 = ROOT / "benchmark" / "prereg" / "20261211T073233Z-ec-s4-v4-a1-round2-entry.md"
 FROZEN_TREE = "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"
 V4_READER_TREE = "78c16a76ac4f0dfdb98f9e69ad3718a665a7e456"     # the A5 state: A1 does not edit the reader
 NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
@@ -66,7 +68,7 @@ def test_toy_tree_is_what_make_toys_a1_writes(tmp_path):
     finally:
         sys.path.remove(str(V4))
         sys.modules.pop("make_toys_a1", None)
-    assert n == 31
+    assert n == 38
     have = {str(p.relative_to(V4 / "toys" / "a1")): p.read_bytes() for p in (V4 / "toys" / "a1").rglob("*")
             if p.is_file()}
     want = {str(p.relative_to(tmp_path / "a1")): p.read_bytes() for p in (tmp_path / "a1").rglob("*") if p.is_file()}
@@ -77,7 +79,8 @@ def test_toy_tree_is_what_make_toys_a1_writes(tmp_path):
 
 def test_a1_toys_match_the_entry(a1):
     manifest = json.loads((V4 / "toys" / "a1" / "MANIFEST.json").read_text())["toys"]
-    assert [t["entry"] for t in manifest] == [f"T{i}" for i in range(1, 16)] + [f"M{i}" for i in range(1, 17)]
+    assert [t["entry"] for t in manifest] == ([f"T{i}" for i in range(1, 16)] + [f"M{i}" for i in range(1, 17)]
+                                              + ["T16", "T17", "T18", "M17", "M18", "M19", "M20"])
     bad = {}
     for t in manifest:
         g = a1.RT.run_one(a1.TW, a1.P, a1.RT.SETS["a1"], t)
@@ -246,3 +249,65 @@ def test_prepass_mutation_record():
     assert len(m["mutants"]) == 27
     # reported in out/PREPASS_MUTATION.md and out/STEP2.md; not hidden by new toys after the run
     assert survivors == ["calls_everywhere", "scope_one_token", "splat_ok", "tag_key_only"]
+
+
+# ------------------------------------------------------------------------------------------------ round 2
+
+ROUND2 = {"T16": ("key_reached_scope_only", "tag_key_only"), "T17": ("expression_scope_extent", "scope_one_token"),
+          "T18": ("explicit_outside_scope_with_macro", "calls_everywhere"), "M17": ("splat_third_arg", "splat_ok"),
+          "M18": ("function_level_fastmath", None), "M19": ("simd_in_block", None), "M20": ("unknown_macro", None)}
+
+
+def test_round2_entry_names_toys_survivors_and_rules():
+    text = ENTRY_R2.read_text()
+    assert text.splitlines()[0].startswith("- 2026-12-11 STEP EC S4 READER V4 A1 ROUND 2 ENTRY")
+    for eid, (tid, survivor) in ROUND2.items():
+        assert f"  {eid} {tid} " in text, eid
+        if survivor:
+            assert f"Kills {survivor}" in text, survivor
+    assert "CLOSED allow-list" in text and "batch E is sealed" in text and "Kill criterion" in text
+    for name in ("@inline", "@inbounds", "@propagate_inbounds", "@noinline", "@boundscheck", "@fastmath", "@simd"):
+        assert name in text, name
+    # the round-1 entry is not edited by round 2 (the round-2 entry names its hash)
+    assert hashlib.sha256(ENTRY.read_bytes()).hexdigest() in text
+
+
+def test_allowed_nested_is_the_closed_allow_list(a1):
+    # widening ec_reader.ANNOT_MACROS must fail here, not silently widen A1 (round-2 entry, 3)
+    assert a1.P.ALLOWED_NESTED == {"inline", "inbounds", "propagate_inbounds", "noinline", "boundscheck", "muladd"}
+
+
+def test_round2_toys_expectations():
+    manifest = {t["entry"]: t for t in json.loads((V4 / "toys" / "a1" / "MANIFEST.json").read_text())["toys"]}
+    for eid, (tid, _) in ROUND2.items():
+        t, e = manifest[eid], manifest[eid]["expected"]
+        assert t["id"] == tid and e["frozen"] == "UNKNOWN", eid
+        if eid.startswith("T"):
+            assert e["counted"] == e["reader"] == "VERIFIED" and e["a1"] == "rewritten" and "macro:muladd" in e["tags"]
+        else:
+            assert e["counted"] == e["reader"] == "UNKNOWN" and e["a1"] == "refused"
+            assert e["counted_reason_code"] == "arithmetic macro" and "macro:muladd" in e["tags_absent"]
+    assert "fn:muladd" in manifest["T17"]["expected"]["tags_absent"]
+    assert "fn:muladd" in manifest["T18"]["expected"]["tags"]
+
+
+@pytest.mark.parametrize("tid,cond", [("splat_third_arg", "syntax"), ("function_level_fastmath", "iii"),
+                                      ("simd_in_block", "iii"), ("unknown_macro", "iii")])
+def test_round2_refusals_name_their_condition(a1, tid, cond):
+    pp = a1.P.prepass(toy_files(tid))
+    assert pp["state"] == "refused" and [x["cond"] for x in pp["refused"]] == [cond]
+
+
+def test_prepass_mutation_round2_record():
+    m = json.loads((V4 / "out" / "prepass_mutation_r2.json").read_text())
+    r1 = json.loads((V4 / "out" / "prepass_mutation.json").read_text())
+    assert m["baseline_failures"] == {}
+    assert [r["id"] for r in m["mutants"]] == [r["id"] for r in r1["mutants"]]
+    assert len(m["toys"]) == 38 and all(x["pass"] for x in m["toys"])
+    by = {r["id"]: set(r["failing_toys"]) for r in m["mutants"]}
+    for eid, (_, survivor) in ROUND2.items():
+        if survivor:
+            assert eid in by[survivor], (survivor, by[survivor])
+    killed = sum(r["killed"] for r in m["mutants"])
+    md = (V4 / "out" / "PREPASS_MUTATION_R2.md").read_text()
+    assert f"{killed} of 27 killed." in md and "38 / 38 as expected" in md
