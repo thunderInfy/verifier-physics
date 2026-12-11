@@ -7,6 +7,9 @@ below, which falls back to the frozen resolve outside A6's scope (entry, 2) and,
 is the ONLY one that can apply to the argument types the reading fixes (entry, 4): each method is yes / no / maybe;
 exactly one yes and no maybe -> that method (if it has no keyword, default or vararg parameter); anything else is
 refused. No specificity rule is implemented: two applicable methods refuse even when one is more specific.
+Since entry 20261211T223154Z a function with ONE method is judged by the same rule: yes -> read as before (no
+decision, no tag); no or maybe -> refused, 'A6: no applicable method shown' (single_method); and a bare declaration
+`function f end` is read from the parser's own record, so the two-line form is not counted as a method.
 
   check_key(files, path, system, claim="reals", ext=None, out_dir=None, **kw)   -> the reader's result shape
 
@@ -72,6 +75,7 @@ class Ctx:
         self.ext = dict(ext)
         self.decisions = []
         self.deferred = []
+        self.single_yes = []          # single-method calls judged yes (entry 20261211T223154Z): read as before
         self._info = {}
 
     def info(self, src, name):
@@ -93,13 +97,16 @@ def _toks(text):
 
 def bare_declaration(src, path, text, line, name) -> bool:
     """Amendment 20261211T110315Z: an unqualified `function f end` in a src/ file, recorded by index_file as a bare
-    `function` (not a method)."""
+    `function` (not a method). Read through the parser's own record (entry 20261211T223154Z, part 3): the line is in
+    ec_jl.bare_declaration_lines (so the `end` may be on a later line), and every definition of f overload_definitions
+    finds there is unqualified (bare_declaration_lines also matches `function M.f end`)."""
     fx = src.files.get(path)
     if fx is None or (line, "function") not in fx.other:
         return False
-    lines = text.splitlines()
-    s = lines[line - 1] if 0 < line <= len(lines) else ""
-    return re.fullmatch(r"\s*(?:@[\w.]+\s+)*function\s+" + re.escape(name) + r"\s+end\s*(?:#.*)?", s) is not None
+    if line not in J.bare_declaration_lines(text, name):
+        return False
+    return all(form == "unqualified" for nm, ln, form in J.overload_definitions(text, {name})
+               if nm == name and ln == line)
 
 
 def name_info(src, ext: dict, name: str) -> dict:
@@ -359,6 +366,26 @@ def _phase():
     return "scan" if isinstance(f.f_locals.get("self"), R.Scanner) else "evaluation"
 
 
+def single_method(ctx, src, name, info, types, frozen, phase):
+    """A function with one method (entry 20261211T223154Z, part 2): the frozen answer when the frozen resolve read the
+    only indexed method and A6's rule judges it yes (recorded in ctx.single_yes, not as a decision); a refusal with the
+    cause 'no applicable method shown' when the rule judges it no or maybe. Anything else (no frozen pick, no indexed
+    method, a pick that is not that method): the frozen answer, A6 does not act."""
+    fd = info["indexed"][0] if len(info["indexed"]) == 1 else None
+    if frozen[0] is None or info["count"] != 1 or fd is None or frozen[0] is not fd:
+        return frozen
+    s, why = applicable(src, fd, types)
+    if s == "yes":
+        ctx.single_yes.append({"f": name, "phase": phase, "types": types, "method": fd.loc, "why": why})
+        return frozen
+    ctx.decisions.append({"f": name, "phase": phase, "types": types,
+                          "frozen": {"method": fd.loc, "count": frozen[1]},
+                          "methods": [{"method": _sig(fd), "loc": fd.loc, "status": s, "why": why}],
+                          "outcome": "refused", "kind": "single", "count": 0,
+                          "detail": f"A6: no applicable method shown: the only method {_sig(fd)} is {s}: {why}"})
+    return None, 0
+
+
 def resolve(src, name, arg_types, constructors=False):
     """ec_reader.resolve while A6 runs: the frozen resolve outside A6's scope, A6's unique applicable method in it."""
     ctx = _CTX
@@ -367,7 +394,7 @@ def resolve(src, name, arg_types, constructors=False):
         return frozen
     info = ctx.info(src, name)
     if info["count"] < 2:
-        return frozen
+        return single_method(ctx, src, name, info, list(arg_types), frozen, _phase())
     types = list(arg_types)
     fz = {"method": frozen[0].loc if frozen[0] is not None else None, "count": frozen[1]}
     if R.type_specialised(src, name, len(types)):
@@ -464,5 +491,6 @@ def check_key(files: dict, path: str, system: str, claim: str = "reals", ext: di
     out["sha256"] = C.sha256(cert)
     out["a6"] = {"state": rec["state"], "tagged": rec.get("tagged", False),
                  "picked": sorted({d["method"] for d in ctx.decisions if d["outcome"] == "picked"}),
-                 "refused": sorted({d["f"] for d in ctx.decisions if d["outcome"] == "refused"})}
+                 "refused": sorted({d["f"] for d in ctx.decisions if d["outcome"] == "refused"}),
+                 "single_yes": ctx.single_yes}
     return out
