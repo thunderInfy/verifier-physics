@@ -30,11 +30,12 @@ import run_toys_a3 as R3  # noqa: E402  (load, checks; nothing runs on import)
 
 MAIN_COMMIT = "ac4dd8e3acddc98d9f59cf9b32044b2276016832"     # the entry's main
 SETS = {"a2x": HERE / "toys" / "a2x", "a2gap": HERE / "toys" / "a2gap"}
+ALL_SETS = SETS | {"a2": HERE / "toys" / "a2"}     # the mutation round also runs the 43 A2 toys
 STACKS = ("a2", "a6")
 
 
 def one(stack: str, which: str, module_dir: str | None = None, sets=None):
-    sets = sets or SETS
+    sets = sets or ALL_SETS
     if module_dir:
         sys.path.insert(0, module_dir)
     import tripwire_v4 as TW  # noqa: PLC0415

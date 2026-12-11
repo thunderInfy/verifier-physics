@@ -1,0 +1,247 @@
+{
+ "base_failing_toys": [
+  "a2/swapped_cons2prim",
+  "a2x/g4_passed_on_wrong"
+ ],
+ "mutants": [
+  {
+   "id": "viii_off",
+   "plan": "m1",
+   "breaks": "(viii) removed",
+   "killed": true,
+   "killed_by": [
+    "a2x/g3_g4_callee_param_rebound",
+    "a2x/g3_key_rebound_float",
+    "a2x/g4_bare_local",
+    "a2x/g4_passed_on_rebound",
+    "a2x/g4_rebound_after_use",
+    "a2x/g4_rebound_and_qualified",
+    "a2x/g4_rebound_float",
+    "a2x/g4_rebound_int",
+    "a2x/g4_rebound_let",
+    "a2x/g4_rebound_local",
+    "a2x/g4_rebound_namedtuple",
+    "a2x/g4_rebound_opassign",
+    "a2x/g4_rebound_paren",
+    "a2x/g4_rebound_tuple",
+    "a2x/g4_rebound_typeassert"
+   ],
+   "crash": null
+  },
+  {
+   "id": "key_only",
+   "plan": "m2",
+   "breaks": "(viii) only in the key's own method (the toys' key is flux_toy)",
+   "killed": true,
+   "killed_by": [
+    "a2x/g3_g4_callee_param_rebound",
+    "a2x/g4_bare_local",
+    "a2x/g4_passed_on_rebound",
+    "a2x/g4_rebound_after_use",
+    "a2x/g4_rebound_and_qualified",
+    "a2x/g4_rebound_float",
+    "a2x/g4_rebound_int",
+    "a2x/g4_rebound_let",
+    "a2x/g4_rebound_local",
+    "a2x/g4_rebound_namedtuple",
+    "a2x/g4_rebound_opassign",
+    "a2x/g4_rebound_paren",
+    "a2x/g4_rebound_tuple",
+    "a2x/g4_rebound_typeassert"
+   ],
+   "crash": null
+  },
+  {
+   "id": "callees_only",
+   "plan": "m3",
+   "breaks": "(viii) only in callees, not the key",
+   "killed": true,
+   "killed_by": [
+    "a2x/g3_key_rebound_float"
+   ],
+   "crash": null
+  },
+  {
+   "id": "opassign_off",
+   "plan": "m4",
+   "breaks": "op-assignment targets not counted",
+   "killed": true,
+   "killed_by": [
+    "a2x/g4_rebound_opassign"
+   ],
+   "crash": null
+  },
+  {
+   "id": "tuple_off",
+   "plan": "m5",
+   "breaks": "tuple targets not unwrapped",
+   "killed": true,
+   "killed_by": [
+    "a2x/g4_rebound_tuple"
+   ],
+   "crash": null
+  },
+  {
+   "id": "declaration_off",
+   "plan": "m7",
+   "breaks": "bare local / global / const declarations not counted",
+   "killed": true,
+   "killed_by": [
+    "a2x/g4_bare_local"
+   ],
+   "crash": null
+  },
+  {
+   "id": "any_param",
+   "plan": "m8",
+   "breaks": "widened: any rebound parameter, not only index names",
+   "killed": true,
+   "killed_by": [
+    "a2x/g4_vector_rebound"
+   ],
+   "crash": null
+  },
+  {
+   "id": "vi_objects_only",
+   "plan": "m9",
+   "breaks": "narrowed to (vi)'s objects: the index of an SVector application only",
+   "killed": true,
+   "killed_by": [
+    "a2x/g3_g4_callee_param_rebound",
+    "a2x/g3_key_rebound_float",
+    "a2x/g4_bare_local",
+    "a2x/g4_passed_on_rebound",
+    "a2x/g4_rebound_after_use",
+    "a2x/g4_rebound_and_qualified",
+    "a2x/g4_rebound_float",
+    "a2x/g4_rebound_int",
+    "a2x/g4_rebound_let",
+    "a2x/g4_rebound_local",
+    "a2x/g4_rebound_namedtuple",
+    "a2x/g4_rebound_opassign",
+    "a2x/g4_rebound_paren",
+    "a2x/g4_rebound_tuple",
+    "a2x/g4_rebound_typeassert"
+   ],
+   "crash": null
+  },
+  {
+   "id": "code_external",
+   "plan": "m10",
+   "breaks": "code 'external call' instead of 'unparsed'",
+   "killed": true,
+   "killed_by": [
+    "a2x/g3_g4_callee_param_rebound",
+    "a2x/g3_key_rebound_float",
+    "a2x/g4_bare_local",
+    "a2x/g4_passed_on_rebound",
+    "a2x/g4_rebound_after_use",
+    "a2x/g4_rebound_float",
+    "a2x/g4_rebound_int",
+    "a2x/g4_rebound_let",
+    "a2x/g4_rebound_local",
+    "a2x/g4_rebound_namedtuple",
+    "a2x/g4_rebound_opassign",
+    "a2x/g4_rebound_paren",
+    "a2x/g4_rebound_tuple",
+    "a2x/g4_rebound_typeassert"
+   ],
+   "crash": null
+  },
+  {
+   "id": "before_only",
+   "plan": "m11",
+   "breaks": "only bindings on a line before the first index use",
+   "killed": true,
+   "killed_by": [
+    "a2x/g4_rebound_after_use"
+   ],
+   "crash": null
+  },
+  {
+   "id": "orientation_only",
+   "plan": "m12",
+   "breaks": "index names taken from the key's Integer parameter (orientation) only",
+   "killed": true,
+   "killed_by": [
+    "a2x/g3_g4_callee_param_rebound",
+    "a2x/g4_bare_local",
+    "a2x/g4_passed_on_rebound",
+    "a2x/g4_rebound_after_use",
+    "a2x/g4_rebound_and_qualified",
+    "a2x/g4_rebound_float",
+    "a2x/g4_rebound_int",
+    "a2x/g4_rebound_let",
+    "a2x/g4_rebound_local",
+    "a2x/g4_rebound_namedtuple",
+    "a2x/g4_rebound_opassign",
+    "a2x/g4_rebound_paren",
+    "a2x/g4_rebound_tuple",
+    "a2x/g4_rebound_typeassert"
+   ],
+   "crash": null
+  },
+  {
+   "id": "viii_first",
+   "plan": "m13",
+   "breaks": "(viii) first in the failure order",
+   "killed": true,
+   "killed_by": [
+    "a2x/g4_rebound_and_qualified"
+   ],
+   "crash": null
+  },
+  {
+   "id": "assign_off",
+   "plan": "m14",
+   "breaks": "plain assignment targets not counted (let and local assignments included)",
+   "killed": true,
+   "killed_by": [
+    "a2x/g3_g4_callee_param_rebound",
+    "a2x/g3_key_rebound_float",
+    "a2x/g4_passed_on_rebound",
+    "a2x/g4_rebound_after_use",
+    "a2x/g4_rebound_and_qualified",
+    "a2x/g4_rebound_float",
+    "a2x/g4_rebound_int",
+    "a2x/g4_rebound_let",
+    "a2x/g4_rebound_local",
+    "a2x/g4_rebound_namedtuple",
+    "a2x/g4_rebound_paren",
+    "a2x/g4_rebound_tuple",
+    "a2x/g4_rebound_typeassert"
+   ],
+   "crash": null
+  },
+  {
+   "id": "typeassert_off",
+   "plan": "m15",
+   "breaks": "typeassert target not unwrapped",
+   "killed": true,
+   "killed_by": [
+    "a2x/g4_rebound_typeassert"
+   ],
+   "crash": null
+  },
+  {
+   "id": "paren_off",
+   "plan": "m16",
+   "breaks": "parenthesised target not unwrapped",
+   "killed": true,
+   "killed_by": [
+    "a2x/g4_rebound_paren"
+   ],
+   "crash": null
+  },
+  {
+   "id": "ntuple_off",
+   "plan": "m17",
+   "breaks": "named-tuple destructuring target not counted",
+   "killed": true,
+   "killed_by": [
+    "a2x/g4_rebound_namedtuple"
+   ],
+   "crash": null
+  }
+ ]
+}
