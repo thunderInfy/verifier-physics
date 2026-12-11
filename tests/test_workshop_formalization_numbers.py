@@ -6,6 +6,7 @@ inputs it copies from the long manuscript are unchanged copies. sync_numbers.py 
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import re
 from pathlib import Path
@@ -77,5 +78,14 @@ def test_rule_baseline_is_reported_from_its_result_in_the_appendix():
     for key in keys:
         assert "\\rn{" + key + "}" in para and key not in body, key
     v = dict(re.match(r"\\pnset\{([^}]+)\}\{(.*)\}\{", line).groups() for line in _lines(PAPER / "numbers.tex"))
-    assert int(v["p2base.stated"]) / int(v["p2base.of"]) < int(v["p2base.floor"].removesuffix("\\%")) / 100
-    assert v["p2base.trap.id"].replace("\\_\\allowbreak{}", "_") == "ranocha_etal_2020_rrk_entropy:03"
+    stated, of, floor = int(v["p2base.stated"]), int(v["p2base.of"]), int(v["p2base.floor"].removesuffix("\\%"))
+    assert stated / of < floor / 100
+    # the result entry pins the report the numbers come from, and says the same numbers and names the same sentence
+    entry = " ".join((ROOT / "benchmark" / "prereg" / "20261211T081307Z-paper2-nonmodel-baseline-result.md")
+                     .read_text(encoding="utf-8").split())
+    report = ROOT / "benchmark" / "p2_baseline" / "eval" / "report.txt"
+    digest = hashlib.sha256(report.read_bytes()).hexdigest()
+    assert f"`benchmark/p2_baseline/eval/report.txt` ({digest}," in entry
+    assert f"R6 is not met (rate A {stated}/{of} = {100 * stated / of:.1f}% on dev, under the {floor}% floor" in entry
+    trap = v["p2base.trap.id"].replace("\\_\\allowbreak{}", "_")
+    assert f"The source's \"conservative\" in {trap} means an entropy is conserved" in entry
