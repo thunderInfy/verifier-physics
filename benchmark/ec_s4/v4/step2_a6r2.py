@@ -93,6 +93,29 @@ def compare():
     return res
 
 
+NOTES = [
+    "- Round-2 toys R1-R16: 16/16 as expected with v4+A6 on the first run (out/a6/r2/TOYS_A6R2.md); mutation round "
+    "35 of 35 killed, 0 equivalent, 0 open, each round-1 survivor killed by the toy the entry planned for it "
+    "(out/a6/A6_MUTATION_R2.md). No reader bug: no false VERIFIED, VERIFIED-UNDER or REFUTED and no crash of v4+A6 "
+    "on any toy; Julia agrees with all 6 A6 picks of the round-2 toys.",
+    "- Two predictions of the entry did not hold; both are about the comparison readers or Julia, not v4+A6, and are "
+    "reported, not re-expected. (1) R10 diagonal_variable: the entry predicted the frozen reader (and main's v4) "
+    "give a false VERIFIED by reading the diagonal method. They do read it (the frozen resolve treats the unbounded "
+    "T as untyped), but then refuse `equations.gamma` read through a parameter typed by a type variable: UNKNOWN "
+    "(external call: field equations.gamma (argument type None)). So there is no false verdict there, only a pick "
+    "Julia would not make. (2) R8 interpolated_signature: Julia fails to load the file as expected, but the entry "
+    "also expected which() to fail; the module keeps the E1D method defined before the bad line, so which() finds it "
+    "(src/equations.jl:5).",
+    "- R8 kills macro_made_trusted only with text Julia does not load. The entry argues that on loadable packages "
+    "the mutant is equivalent (c5 refuses every call of a function with a macro-made method first); we count it "
+    "killed because the reader reads that text and the mutant gives a false VERIFIED on it.",
+    "- Over-refusals the round pins (truth VERIFIED, or Julia picks a unique method; A6 gives UNKNOWN by its rules): "
+    "R1 (two-line forward declaration, already reported in STEP2_A6.md), R3, R4, R5, R6 (coarse c2 / c3 / c4 / c5), R11 "
+    "(argument declared Float64 read as a real scalar of unfixed float type), R12, R13 (scan-phase argument type "
+    "unknown or abstract), R14 (Base type outside A6's supertype table).",
+]
+
+
 def report():
     res = compare()
     (R2OUT / "step2_a6r2.json").write_text(json.dumps(res, indent=1) + "\n")
@@ -121,7 +144,8 @@ def report():
     n = (sum(len(x["changed_vs_main_record"]) for x in res["toys"].values()) + len(c["changed_vs_main_record"])
          + len(res["frozen_toys"]["changed_vs_main_record"])
          + sum(not all(x["same_as_main_record"].values()) for x in res["r2"].values()))
-    L += ["", f"**Items that differ from main's A6 records: {n}.**", ""]
+    L += ["", f"**Items that differ from main's A6 records: {n}.**", "", "## Notes (written after the runs)", ""]
+    L += NOTES + [""]
     (R2OUT / "STEP2_A6R2.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return 0 if n == 0 else 1

@@ -1,0 +1,150 @@
+{
+ "c3": {
+  "cases": 189,
+  "summary": {
+   "cases": 189,
+   "false_VERIFIED_counted": 0,
+   "false_VERIFIED_reader_alone": 0,
+   "false_REFUTED_counted": 0,
+   "false_REFUTED_reader_alone": 0,
+   "crash": 0,
+   "changed_vs_main_v4": 1,
+   "tags_only": 0,
+   "crash_main": 0,
+   "a6_states": {
+    "inactive": 188,
+    "refused": 1
+   }
+  },
+  "changed_vs_main_record": []
+ },
+ "frozen_toys": {
+  "rows": 58,
+  "crash": 0,
+  "changed_vs_main_record": []
+ },
+ "r2": {
+  "A": {
+   "cases": 3326,
+   "outcomes": {
+    "ok": 2278,
+    "unknown_ok": 972,
+    "unknown_ec": 70,
+    "undecided": 6
+   },
+   "tag_counts": {
+    "dispatch:unique": 0,
+    "base:evalpoly": 0,
+    "base:sum-static": 0,
+    "ctor:SVector": 2127,
+    "ctor:SVector:fragment": 2127
+   },
+   "same_as_main_record": {
+    "cases": true,
+    "outcomes": true,
+    "truth_x_verdict": true,
+    "tag_counts": true,
+    "changed_vs_main_v4": true
+   },
+   "changed_vs_main_v4": 0
+  },
+  "B": {
+   "cases": 1975,
+   "outcomes": {
+    "ok": 1345,
+    "unknown_ec": 13,
+    "unknown_ok": 617
+   },
+   "tag_counts": {
+    "dispatch:unique": 79,
+    "base:evalpoly": 0,
+    "base:sum-static": 0,
+    "ctor:SVector": 1345,
+    "ctor:SVector:fragment": 1345
+   },
+   "same_as_main_record": {
+    "cases": true,
+    "outcomes": true,
+    "truth_x_verdict": true,
+    "tag_counts": true,
+    "changed_vs_main_v4": true
+   },
+   "changed_vs_main_v4": 0
+  },
+  "C": {
+   "cases": 1703,
+   "outcomes": {
+    "ok": 1236,
+    "unknown_ok": 434,
+    "unknown_ec": 32,
+    "undecided": 1
+   },
+   "tag_counts": {
+    "dispatch:unique": 19,
+    "base:evalpoly": 0,
+    "base:sum-static": 0,
+    "ctor:SVector": 1204,
+    "ctor:SVector:fragment": 1204
+   },
+   "same_as_main_record": {
+    "cases": true,
+    "outcomes": true,
+    "truth_x_verdict": true,
+    "tag_counts": true,
+    "changed_vs_main_v4": true
+   },
+   "changed_vs_main_v4": 0
+  }
+ },
+ "toys": {
+  "a6": {
+   "toys": 33,
+   "as_expected": 31,
+   "as_expected_main": 31,
+   "crash": 0,
+   "changed_vs_main_record": []
+  },
+  "a3": {
+   "toys": 51,
+   "as_expected": 51,
+   "as_expected_main": 51,
+   "crash": 0,
+   "changed_vs_main_record": []
+  },
+  "a2gap": {
+   "toys": 4,
+   "as_expected": 4,
+   "as_expected_main": 4,
+   "crash": 0,
+   "changed_vs_main_record": []
+  },
+  "a2": {
+   "toys": 43,
+   "as_expected": 42,
+   "as_expected_main": 42,
+   "crash": 0,
+   "changed_vs_main_record": []
+  },
+  "a1": {
+   "toys": 53,
+   "as_expected": 53,
+   "as_expected_main": 53,
+   "crash": 0,
+   "changed_vs_main_record": []
+  },
+  "a5": {
+   "toys": 23,
+   "as_expected": 22,
+   "as_expected_main": 22,
+   "crash": 0,
+   "changed_vs_main_record": []
+  },
+  "a3prime": {
+   "toys": 37,
+   "as_expected": 37,
+   "as_expected_main": 37,
+   "crash": 0,
+   "changed_vs_main_record": []
+  }
+ }
+}

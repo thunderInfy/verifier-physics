@@ -1,0 +1,5183 @@
+[
+ {
+  "id": "sqrt_ok_0",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_ok_1",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_ok_2",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_ok_3",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_ok_4",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_ok_5",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_ok_6",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_ok_7",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_0",
+  "group": "G1 package sqrt/log",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x <= 0` is not decided on x >= 0 (sqrt's domain))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x <= 0` is not decided on x >= 0 (sqrt's domain))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_1",
+  "group": "G1 package sqrt/log",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > 0` is not decided on x >= 0 (sqrt's domain))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > 0` is not decided on x >= 0 (sqrt's domain))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_2",
+  "group": "G1 package sqrt/log",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x <= zero(x)` is not decided on x >= 0 (sqrt's domain))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x <= zero(x)` is not decided on x >= 0 (sqrt's domain))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_3",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > 0` is not decided on x >= 0 (sqrt's domain))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: `x > 0` is not decided on x >= 0 (sqrt's domain))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_4",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_5",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_6",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < 1 is not the parameter against zero)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < 1 is not the parameter against zero)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_7",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < 1.0e-300 is not the parameter against zero)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < 1.0e-300 is not the parameter against zero)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_8",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < one(x) is not the parameter against zero)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < one(x) is not the parameter against zero)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_9",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: one(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: one(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_10",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: x is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: x is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_11",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_12",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + eps(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + eps(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_13",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) * 1.0000001) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) * 1.0000001) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_14",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: ((if) * 1.0000001) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: ((if) * 1.0000001) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_15",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + 1.0e-14) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) + 1.0e-14) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_16",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.exp(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.exp(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_17",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.log(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.log(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_18",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.cbrt(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.cbrt(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_19",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt((x + 1)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt((x + 1)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_20",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt((2 * x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt((2 * x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_21",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt((abs(x) + x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt((abs(x) + x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_22",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) ^ 2) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: (Base.sqrt(x) ^ 2) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_23",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: sqrt(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: sqrt(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_bad_24",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt(x, x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: Base.sqrt(x, x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "sqrt_ok_guard_minus_one",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < -1 is not the parameter against zero)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: branch condition x < -1 is not the parameter against zero)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_ok_0",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_ok_1",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_ok_2",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_ok_3",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_ok_4",
+  "group": "G1 package sqrt/log",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_bad_0",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_bad_1",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: NaN is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_bad_2",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: branch condition x < 1 is not the parameter against zero)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: branch condition x < 1 is not the parameter against zero)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_bad_3",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: (2 * Base.log(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: (2 * Base.log(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_bad_4",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: (Base.log(x) + 1.0e-14) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: (Base.log(x) + 1.0e-14) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_bad_5",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.exp(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.exp(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_bad_6",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log1p(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log1p(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_bad_7",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log10(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log10(x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_bad_8",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log((x + 1)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log((x + 1)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "log_bad_9",
+  "group": "G1 package sqrt/log",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log(2, x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Real) at src/math.jl:10 not reduced: Base.log(2, x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_ok_0",
+  "group": "G2 M2 intrinsics",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_ok_1",
+  "group": "G2 M2 intrinsics",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_ok_2",
+  "group": "G2 M2 intrinsics",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_ok_3",
+  "group": "G2 M2 intrinsics",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_ok_4",
+  "group": "G2 M2 intrinsics",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_ok_5",
+  "group": "G2 M2 intrinsics",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_ok_6",
+  "group": "G2 M2 intrinsics",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_ok_7",
+  "group": "G2 M2 intrinsics",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_0",
+  "group": "G2 M2 intrinsics",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.exp.f64', not an intrinsic for sqrt in the A3' whitelist)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.exp.f64', not an intrinsic for sqrt in the A3' whitelist)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_1",
+  "group": "G2 M2 intrinsics",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_2",
+  "group": "G2 M2 intrinsics",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.sqrt.f64', not an intrinsic for log in the A3' whitelist)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.sqrt.f64', not an intrinsic for log in the A3' whitelist)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_3",
+  "group": "G2 M2 intrinsics",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.exp.f64', not an intrinsic for log in the A3' whitelist)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: log at src/math.jl:10 (A3'-1: not accepted (operator overload: log (log(Float64) at src/math.jl:10 not reduced: ccall of 'llvm.exp.f64', not an intrinsic for log in the A3' whitelist)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: log",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_4",
+  "group": "G2 M2 intrinsics",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 returns Float32; the ccall's return type is Float64)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 returns Float32; the ccall's return type is Float64)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_5",
+  "group": "G2 M2 intrinsics",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 is Float32 in and out; the method's argument is Float64)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f32 is Float32 in and out; the method's argument is Float64)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_6",
+  "group": "G2 M2 intrinsics",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float32) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Float32)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float32) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Float32)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_7",
+  "group": "G2 M2 intrinsics",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the ccall's return type is Float32)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the ccall's return type is Float32)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_8",
+  "group": "G2 M2 intrinsics",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are (tuple))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are (tuple))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_9",
+  "group": "G2 M2 intrinsics",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the method's return type is Float32)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 returns Float64; the method's return type is Float32)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_10",
+  "group": "G2 M2 intrinsics",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of llvm.sqrt.f64 with 6 arguments, not (name, llvmcall, T, (T,), x))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of llvm.sqrt.f64 with 6 arguments, not (name, llvmcall, T, (T,), x))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_11",
+  "group": "G2 M2 intrinsics",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: intrinsic not applied to the parameter)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: intrinsic not applied to the parameter)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_12",
+  "group": "G2 M2 intrinsics",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of llvm.sqrt.f64 with 4 arguments, not (name, llvmcall, T, (T,), x))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: ccall of llvm.sqrt.f64 with 4 arguments, not (name, llvmcall, T, (T,), x))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_13",
+  "group": "G2 M2 intrinsics",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: (2 * ccall(str, llvmcall, Float64, (tuple), x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: (2 * ccall(str, llvmcall, Float64, (tuple), x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_14",
+  "group": "G2 M2 intrinsics",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Real)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:10 not reduced: llvm.sqrt.f64 is Float64 in and out; the method's argument is Real)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "m2_bad_15",
+  "group": "G2 M2 intrinsics",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are curly)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: llvm.sqrt.f64 takes (Float64,); the ccall's argument types are curly)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_0",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_1",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_2",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_3",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_4",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_5",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_6",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_7",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_8",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_9",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_10",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_11",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_12",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_13",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_14",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_0",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_1",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_2",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_3",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_4",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_5",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_6",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_7",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_8",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_9",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_10",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_11",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_12",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_13",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_14",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_15",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_16",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_17",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_18",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_19",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_20",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_21",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_22",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_23",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_24",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_25",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_26",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(T, T) at src/math.jl:2 not reduced: not the log mean (one path, not the formula))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(T, T) at src/math.jl:2 not reduced: not the log mean (one path, not the formula))))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_27",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(T, T) at src/math.jl:2 not reduced: at x == y the value is not x)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(T, T) at src/math.jl:2 not reduced: at x == y the value is not x)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_28",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(Real, Real) at src/math.jl:1 not reduced: inv_ln_mean(splat) in a helper)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(Real, Real) at src/math.jl:1 not reduced: inv_ln_mean(splat) in a helper)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_29",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_30",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_31",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_32",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_bad_33",
+  "group": "G3 log-mean helpers",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: inv_ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv_ln_mean",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "lm_ok_promote_swapped",
+  "group": "G3 log-mean helpers",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(Real, Real) at src/math.jl:1 not reduced: ln_mean(splat) in a helper)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: ln_mean at src/math.jl:1 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(Real, Real) at src/math.jl:1 not reduced: ln_mean(splat) in a helper)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_ok_0",
+  "group": "G4 preferences",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_ok_1",
+  "group": "G4 preferences",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_ok_2",
+  "group": "G4 preferences",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_ok_3",
+  "group": "G4 preferences",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_ok_4",
+  "group": "G4 preferences",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_ok_5",
+  "group": "G4 preferences",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: no `using StaticArrays` or `using|import StaticArrays: SVector` in src/)",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_0",
+  "group": "G4 preferences",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:13 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:13 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_1",
+  "group": "G4 preferences",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:13 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:13 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:13 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_2",
+  "group": "G4 preferences",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:11 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:11 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_3",
+  "group": "G4 preferences",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:11 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:11 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_4",
+  "group": "G4 preferences",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:15 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:15 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:15 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/math.jl:15 not reduced: (2 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_5",
+  "group": "G4 preferences",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: _P is not a preference constant with a static default (src/math.jl:10))",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: _P is not a preference constant with a static default (src/math.jl:10))",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_6",
+  "group": "G4 preferences",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: _P is not a preference constant with a static default (src/math.jl:10))",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: _P is not a preference constant with a static default (src/math.jl:10))",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_7",
+  "group": "G4 preferences",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: _P is not a preference constant with a static default (src/math.jl:10))",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: _P is not a preference constant with a static default (src/math.jl:10))",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_8",
+  "group": "G4 preferences",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (condition not read))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: condition not read (src/math.jl:10))",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (condition not read))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: condition not read (src/math.jl:10))",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_9",
+  "group": "G4 preferences",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (condition not read))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: condition not read (src/math.jl:10))",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (condition not read))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: condition not read (src/math.jl:10))",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_10",
+  "group": "G4 preferences",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (condition not read))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: condition not read (src/math.jl:10))",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (condition not read))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: condition not read (src/math.jl:10))",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_11",
+  "group": "G4 preferences",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (startswith is not a preference constant with a static default))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: startswith is not a preference constant with a static default (src/math.jl:10))",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (startswith is not a preference constant with a static default))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: startswith is not a preference constant with a static default (src/math.jl:10))",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_12",
+  "group": "G4 preferences",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (VERSION is not a preference constant with a static default))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: VERSION is not a preference constant with a static default (src/math.jl:10))",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (VERSION is not a preference constant with a static default))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: VERSION is not a preference constant with a static default (src/math.jl:10))",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "pref_bad_13",
+  "group": "G4 preferences",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: _P is not a preference constant with a static default (src/math.jl:10))",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:11 (A3'-2: inside @static if at src/math.jl:10 whose condition is not decided statically (_P is not a preference constant with a static default))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt (inside @static if not decided: _P is not a preference constant with a static default (src/math.jl:10))",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "ext_ok_0",
+  "group": "G5 extensions",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "ext_ok_1",
+  "group": "G5 extensions",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "ext_ok_2",
+  "group": "G5 extensions",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "ext_ok_3",
+  "group": "G5 extensions",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "ext_bad_0",
+  "group": "G5 extensions",
+  "truth": "wrong",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt ((2.0 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt ((2.0 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "ext_bad_1",
+  "group": "G5 extensions",
+  "truth": "wrong",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float32) at ext/ToyExt.jl:3 is not sqrt ((Base.sqrt(x) + 1.0f-7) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10; sqrt(Float32) at ext/ToyExt.jl:3 vs sqrt(Float64) at src/math.jl:11))",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float32) at ext/ToyExt.jl:3 is not sqrt ((Base.sqrt(x) + 1.0f-7) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10; sqrt(Float32) at ext/ToyExt.jl:3 vs sqrt(Float64) at src/math.jl:11))",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "ext_bad_2",
+  "group": "G5 extensions",
+  "truth": "wrong",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt (ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt (ccall of 'llvm.log.f64', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "ext_bad_3",
+  "group": "G5 extensions",
+  "truth": "wrong",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt (Toy.sqrt(x) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt (Toy.sqrt(x) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "ext_bad_4",
+  "group": "G5 extensions",
+  "truth": "wrong",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt ((2.0 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at ext/ToyExt.jl:3 (A3'-4: a CPU method in an extension, judged with src/: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at ext/ToyExt.jl:3 is not sqrt ((2.0 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at ext/ToyExt.jl:3 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "ext_bad_5",
+  "group": "G5 extensions",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: (2.0 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (operator overload: sqrt (sqrt(Float64) at src/math.jl:10 not reduced: (2.0 * Base.sqrt(x)) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: sqrt",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "ext_bad_6",
+  "group": "G5 extensions",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'extern __nv_sqrt', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'extern __nv_sqrt', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'extern __nv_sqrt', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:11 is not sqrt (ccall of 'extern __nv_sqrt', not an intrinsic for sqrt in the A3' whitelist), and a number type selects it over another method: sqrt(Float64) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "nt_ok_0",
+  "group": "G6 number types",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "nt_ok_1",
+  "group": "G6 number types",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "nt_ok_2",
+  "group": "G6 number types",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "nt_bad_0",
+  "group": "G6 number types",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Real) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Real) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "nt_bad_1",
+  "group": "G6 number types",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "nt_bad_2",
+  "group": "G6 number types",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1.0f-7) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1.0f-7) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1.0f-7) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float32) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1.0f-7) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float32) at src/math.jl:11 vs sqrt(Float64) at src/math.jl:10",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "nt_bad_3",
+  "group": "G6 number types",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(BigFloat) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(BigFloat) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(BigFloat) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(BigFloat) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(BigFloat) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(BigFloat) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(BigFloat) at src/math.jl:11 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(BigFloat) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "nt_bad_4",
+  "group": "G6 number types",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Integer) at src/math.jl:11 is not sqrt (x is none of the A3' reductions), and a number type selects it over another method: sqrt(Integer) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Integer) at src/math.jl:11 is not sqrt (x is none of the A3' reductions), and a number type selects it over another method: sqrt(Integer) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Integer) at src/math.jl:11 is not sqrt (x is none of the A3' reductions), and a number type selects it over another method: sqrt(Integer) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Integer) at src/math.jl:11 is not sqrt (x is none of the A3' reductions), and a number type selects it over another method: sqrt(Integer) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "nt_bad_5",
+  "group": "G6 number types",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:10 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at src/math.jl:10 vs sqrt(Real) at src/math.jl:11))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:10 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at src/math.jl:10 vs sqrt(Real) at src/math.jl:11",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:10 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at src/math.jl:10 vs sqrt(Real) at src/math.jl:11))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Float64) at src/math.jl:10 is not sqrt ((2 * Base.sqrt(x)) is none of the A3' reductions), and a number type selects it over another method: sqrt(Float64) at src/math.jl:10 vs sqrt(Real) at src/math.jl:11",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "nt_bad_6",
+  "group": "G6 number types",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Rational) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1) is none of the A3' reductions), and a number type selects it over another method: sqrt(Rational) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Rational) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1) is none of the A3' reductions), and a number type selects it over another method: sqrt(Rational) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: sqrt at src/math.jl:10 (A3'-1: not accepted (type-specialised dispatch: sqrt: sqrt(Rational) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1) is none of the A3' reductions), and a number type selects it over another method: sqrt(Rational) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10))",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: sqrt: sqrt(Rational) at src/math.jl:11 is not sqrt ((Base.sqrt(x) + 1) is none of the A3' reductions), and a number type selects it over another method: sqrt(Rational) at src/math.jl:11 vs sqrt(Real) at src/math.jl:10",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "un_ok_0",
+  "group": "G7 unused names",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "un_ok_1",
+  "group": "G7 unused names",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: exp at src/math.jl:10 (A3'-1: not accepted (operator overload: exp (exp(unannotated) at src/math.jl:10 not reduced: (2 * x) is none of the A3' reductions)))",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: exp at src/math.jl:10 (A3'-1: not accepted (operator overload: exp (exp(unannotated) at src/math.jl:10 not reduced: (2 * x) is none of the A3' reductions)))",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "un_ok_2",
+  "group": "G7 unused names",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "un_bad_0",
+  "group": "G7 unused names",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "un_bad_1",
+  "group": "G7 unused names",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "un_bad_2",
+  "group": "G7 unused names",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "un_bad_3",
+  "group": "G7 unused names",
+  "truth": "refuse",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "un_bad_4",
+  "group": "G7 unused names",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "un_bad_5",
+  "group": "G7 unused names",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: max",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: max",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "un_bad_6",
+  "group": "G7 unused names",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: abs",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: abs",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: abs",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: abs",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "un_bad_7",
+  "group": "G7 unused names",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "un_bad_8",
+  "group": "G7 unused names",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: inv at src/math.jl:10 (A3'-1: not accepted (operator overload: inv (inv(unannotated) at src/math.jl:10 not reduced: (2 / x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv",
+   "tags": [],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "package-level overload: inv at src/math.jl:10 (A3'-1: not accepted (operator overload: inv (inv(unannotated) at src/math.jl:10 not reduced: (2 / x) is none of the A3' reductions)))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: inv",
+   "tags": [],
+   "a6": null
+  }
+ },
+ {
+  "id": "decl_ok",
+  "group": "G8 parser fixes",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "decl_ok_long",
+  "group": "G8 parser fixes",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c2) a definition of cons2prim the reader did not index at src/equations.jl:1 (unqualified))",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "decl_bad_wrong_method",
+  "group": "G8 parser fixes",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "ln of non-monomial: argument of ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "ln of non-monomial: argument of ln_mean",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "ln of non-monomial: argument of ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "ln of non-monomial: argument of ln_mean",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "decl_bad_wrong_method_other_file",
+  "group": "G8 parser fixes",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "ln of non-monomial: argument of ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "ln of non-monomial: argument of ln_mean",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "ln of non-monomial: argument of ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "ln of non-monomial: argument of ln_mean",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "decl_bad_no_method",
+  "group": "G8 parser fixes",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: cons2prim",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim",
+   "tags": [
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "nl_ok",
+  "group": "G8 parser fixes",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "nl_ok_inv_gm1_by_division",
+  "group": "G8 parser fixes",
+  "truth": "correct",
+  "property_reader_alone": false,
+  "v4a6": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "nl_bad_0",
+  "group": "G8 parser fixes",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "nl_bad_1",
+  "group": "G8 parser fixes",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "nl_bad_2",
+  "group": "G8 parser fixes",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "denominator sign: denominator not syntactically positive",
+   "reader": "UNKNOWN",
+   "reader_reason": "denominator sign: denominator not syntactically positive",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "denominator sign: denominator not syntactically positive",
+   "reader": "UNKNOWN",
+   "reader_reason": "denominator sign: denominator not syntactically positive",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "nl_bad_3",
+  "group": "G8 parser fixes",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "nl_bad_4",
+  "group": "G8 parser fixes",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason": "external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: constructor of CompressibleEulerEquations1D does not store the parameter in .gamma",
+   "tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ },
+ {
+  "id": "nl_bad_5",
+  "group": "G8 parser fixes",
+  "truth": "wrong",
+  "property_reader_alone": true,
+  "v4a6": {
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive"
+  },
+  "v4a3": {
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason": null,
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "tags": [
+    "ctor:SVector",
+    "ctor:SVector:fragment",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null
+  }
+ }
+]
