@@ -1,0 +1,19 @@
+{
+ "state": "refused",
+ "refused": [
+  {
+   "cond": "syntax",
+   "where": "src/flux.jl:18",
+   "why": "explicit muladd call with `...` in the arguments (A1 reads muladd(a, b, c))"
+  }
+ ],
+ "scopes": [
+  {
+   "file": "src/flux.jl",
+   "line": 1,
+   "last_line": 23,
+   "form": "file"
+  }
+ ],
+ "calls": []
+}

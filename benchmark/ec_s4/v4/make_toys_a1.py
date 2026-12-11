@@ -3,7 +3,8 @@
 The toys and their expected verdicts are those of the prereg entry
 benchmark/prereg/20261211T054301Z-ec-s4-v4-step1-entry-a1.md (T1-T15, M1-M16), written before the pre-pass ran on any
 of them; round 2 adds T16-T18 and M17-M20 under entry benchmark/prereg/20261211T073233Z-ec-s4-v4-a1-round2-entry.md,
-also written before anything ran on them. They are written from the description of the run-14 family in benchmark/ec_s4/score14/UNKNOWN_REASONS.md
+also written before anything ran on them; round 3 adds T19-T29 and M21-M24 under entry
+benchmark/prereg/20261211T083105Z-ec-s4-v4-a1-round3-scope-entry.md (after a step-1 probe, before they were toys). They are written from the description of the run-14 family in benchmark/ec_s4/score14/UNKNOWN_REASONS.md
 ("@inline and @muladd", file level and block level), not from batch D's text or its run-14 output.
 
 Every toy is a mini-package: src/ToyPkg.jl (module, using lines, includes), src/math.jl (the A3' toy log mean),
@@ -245,6 +246,73 @@ TOYS = [
       "@simd loop inside a @muladd begin ... end block (in a function the key never reads): refused (iii)."),
     U("unknown_macro", "M20", files(wrap(flux(f1="    f1 = @mymacro rho_mean * v1_avg\n"))),
       "A macro unknown to the reader inside the scope: refused (iii)."),
+]
+
+# ---- round 3 (entry 20261211T083105Z): scope of `@muladd <annotation> function` and of multi-line expressions
+SIG = "equations::CompressibleEulerEquations1D)\n"
+LATE_CALL = F2_EXPLICIT          # well after the body's first statement: [fn:muladd] absent iff the scope reaches it
+CALL3 = f"muladd(f1 * 0.5, {INV}, -f1 * 0.5 * velocity_square_avg)"
+AVG = "\n@muladd @inline avg(x, y) = 0.5 * x + 0.5 * y\n"
+FM3 = f"@fastmath(f1 * 0.5 * ({INV} - velocity_square_avg))"
+
+
+def first(stmt, **kw):
+    """flux() with `stmt` as the body's first statement (right after the signature)."""
+    return flux(**kw).replace(SIG, SIG + stmt, 1)
+
+
+def avg_flux():
+    return FLUX_PLAIN.replace("v1_avg = 0.5 * (v1_ll + v1_rr)", "v1_avg = avg(v1_ll, v1_rr)")
+
+
+LET_FIRST = first("    half = let h = 0.5; h end\n", head="@muladd @inline", f2=LATE_CALL)
+NO_FN = ("fn:muladd",)
+TOYS += [
+    V("inline_function_let_first", "T19", files(LET_FIRST),
+      "DECISIVE: the first statement (a one-line let, its `end` the first after `function`) ends long before the "
+      "function's `end`; the scope is the whole definition, so the late explicit call is rewritten.", absent=NO_FN),
+    V("inline_function_assign_first", "T20",
+      files(first("    half = 0.5\n", head="@muladd @inline", f2=LATE_CALL)),
+      "A short assignment first; the scope still reaches the late explicit call.", absent=NO_FN),
+    V("inline_function_nested_blocks", "T21",
+      files(flux(head="@muladd @inline", body="    half = 0.5\n    begin\n        if orientation == 1\n    " + F1
+                 + "        end\n    " + LATE_CALL + "    end\n" + F3)),
+      "Nested begin / if blocks in an annotation-prefixed function: scope to the function's `end`.", absent=NO_FN),
+    V("inbounds_inline_function", "T22",
+      files(first("    half = 0.5\n", head="@muladd @inbounds @inline", f2=LATE_CALL)),
+      "`@muladd @inbounds @inline function`: two annotations, the same scope.", absent=NO_FN),
+    V("inline_one_line_method", "T23", files(avg_flux(), math=LN_MEAN + AVG),
+      "`@muladd @inline avg(x, y) = ...`: a one-line method, the scope is its line; the key reads it."),
+    V("one_line_method_then_fastmath", "T24", files(avg_flux(), math=LN_MEAN + AVG + "\nsq_fast(x) = @fastmath x * x\n"),
+      "The one-line method's scope ends at its line: the @fastmath statement after it is outside, not refused."),
+    V("expression_open_call_paren", "T25",
+      files(flux(f3=f"    f3 = @muladd f2 * v1_avg + muladd(f1 * 0.5, {INV},\n"
+                    "                                       -f1 * 0.5 * velocity_square_avg)\n")),
+      "An expression scope continued by an open call paren: the call on two lines is rewritten.", absent=NO_FN),
+    V("expression_open_group_paren", "T26", files(flux(f3=f"    f3 = @muladd (f2 * v1_avg +\n          {CALL3})\n")),
+      "An expression scope continued by an open grouping paren.", absent=NO_FN),
+    V("expression_trailing_operator", "T27", files(flux(f3=f"    f3 = @muladd f2 * v1_avg +\n         {CALL3}\n")),
+      "An expression scope continued by a trailing operator.", absent=NO_FN),
+    V("expression_trailing_operator_comment_line", "T28",
+      files(flux(f3=f"    f3 = @muladd f2 * v1_avg +\n         # the energy part\n         {CALL3}\n")),
+      "A trailing operator, then a comment-only line: the statement (and the scope) continues.", absent=NO_FN),
+    V("expression_trailing_operator_blank_line", "T29",
+      files(flux(f3=f"    f3 = @muladd f2 * v1_avg +\n\n         {CALL3}\n")),
+      "A trailing operator, then a blank line: the statement (and the scope) continues.", absent=NO_FN),
+    U("inline_function_fastmath_late", "M21",
+      files(first("    half = 0.5\n", head="@muladd @inline",
+                  f3=f"    f3 = @fastmath(f1 * 0.5 * ({INV} - velocity_square_avg) + f2 * v1_avg)\n")),
+      "@fastmath late in an annotation-prefixed function: inside the scope, refused (iii)."),
+    U("inline_function_float_claim", "M22", files(LET_FIRST), "T19 with a float claim: G0.",
+      reason="G0", a1="rewritten", absent=(), claim="float"),
+    V("unread_function_loop_then_fastmath", "M23",
+      files(FLUX_PLAIN + "\n@muladd @inline function sum_sq(x)\n    s = zero(eltype(x))\n    for i in eachindex(x)\n"
+            "        s += x[i] * x[i]\n    end\n    return @fastmath sqrt(s)\nend\n"),
+      "The scope of an unread annotation-prefixed function runs past its loop's `end`: the @fastmath after it is "
+      "inside, refused (iii); the key reads no scope.", tags=(HM,), absent=(MM,), frozen="VERIFIED", a1="refused"),
+    U("trailing_operator_comment_line_fastmath", "M24",
+      files(flux(f3=f"    f3 = @muladd f2 * v1_avg +\n         # the energy part\n         {FM3}\n")),
+      "A @fastmath after a trailing operator and a comment line is inside the expression scope: refused (iii)."),
 ]
 
 
