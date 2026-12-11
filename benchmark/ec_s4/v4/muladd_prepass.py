@@ -116,6 +116,44 @@ def _stmt_start(toks, i):
     return i == 0 or toks[i - 1].kind == "nl" or _is_op(toks[i - 1], ";")
 
 
+def continued(toks, e):
+    """Round-3 entry 20261211T083105Z, rule (b). J.stmt_end continues past a newline only when the token right before
+    it is a continuing operator, so a blank line or a comment-only line after `a * b +` ends the statement there
+    (two newline tokens in a row). Julia, and the reader's own expression parser (skip_newlines_only after a binary
+    operator), continue it. Extend the end past such newlines; this only ever widens a scope."""
+    while toks[e].kind == "nl":
+        p = e - 1
+        while toks[p].kind == "nl":
+            p -= 1
+        if not (_is_op(toks[p], *J.CONT_OPS) and toks[p].text != "'"):
+            return e
+        j = e
+        while toks[j].kind == "nl":
+            j += 1
+        if toks[j].kind == "eof":
+            return e
+        e = J.stmt_end(toks, j)
+    return e
+
+
+def annotated_function_cut(toks, k, e):
+    """Round-3 entry 20261211T083105Z, rule (a): `@muladd <annotation>... function ... end` (only macro tokens
+    between @muladd and `function`) does not take the `function` branch; its scope [k, e) is the statement-end parse.
+    That is the whole definition: J.stmt_end pushes a block for every opener (the same _is_opener as J.match_end),
+    pops at every `end` outside [ ], and ends the statement only at a newline / `;` with the stack empty. `function`
+    pushes, so nothing inside the body ends it; the stack is empty again exactly at the `end` J.match_end pairs with
+    `function`; so e >= that index (the rest of the `end` line may follow). A guard for that invariant: a reason to
+    refuse if the scope ever stops short of the matching `end`, else None."""
+    f = k
+    while toks[f].kind == "macro":
+        f += 1
+    if f == k or toks[f].kind != "kw" or toks[f].text != "function":
+        return None
+    if e < J.match_end(toks, f):
+        return "the statement-end scope of an annotation-prefixed function stops before its matching `end`"
+    return None
+
+
 # ------------------------------------------------------------------------------------------------ conditions
 
 def shadowing(path: str, text: str) -> list:
@@ -227,6 +265,11 @@ def scan_file(path: str, text: str):
         else:
             e = J.stmt_end(toks, k)
             form = "function" if any(x.kind == "kw" and x.text == "function" for x in toks[k:e]) else "expression"
+            e = continued(toks, e)
+            bad = annotated_function_cut(toks, k, e)
+            if bad:
+                refused.append({"cond": "syntax", "where": where, "why": bad})
+                continue
         last = toks[e - 1]
         scopes.append({"file": path, "line": t.line, "last_line": last.line, "form": form})
         covered.append((k, e))
