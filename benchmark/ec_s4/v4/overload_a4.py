@@ -1,0 +1,847 @@
+"""EC s4 reader v4, allowance A4 [overload:package-math] with discharge, and the L1 label VERIFIED-UNDER (entry
+benchmark/prereg/20261211T103408Z-ec-s4-v4-step1-entry-a4.md).
+
+Two parts.
+
+* A4's judgment of same-source methods (entry 4, 5). It wraps two functions of the v4 reader's ec_pm,
+  `_helper_method` (ln_mean / inv_ln_mean) and `_reduce_method` (math names; only sqrt changes), for the duration of
+  one call (`judgment()`, a context manager; never at import). The reader tree benchmark/ec_s4/v4/reader is not
+  edited. Helpers: A3' M4 and M5-exact (an `x == y` branch) as before; every other body, including one M5 accepts by
+  its series, is read by A4: one switch `q op thr` with q in a closed list, thr a positive literal; the series side is
+  not read; the log side must be the exact formula (hypothesis H_L) or is a "wrong log branch" (admitted for the
+  reading only; A4 then never returns VERIFIED / VERIFIED-UNDER). sqrt: M2 and M3 acceptances carry H_S ">= 0"; a guard
+  decided on x > 0 only (`x <= 0`, `x > 0`) is new and carries H_S "> 0". Refusals keep the A3' reason text.
+* A4 on the result (entry 6, 7, 8): the hypotheses the reading relied on, discharged from the key's stated domain
+  where possible; VERIFIED (discharged ones printed beside it) or VERIFIED-UNDER <label>; REFUTED kept or found by the
+  L2 search (every helper call of the witnessed residual in its log branch, the code's own log branch evaluated);
+  else UNKNOWN 'series branch'. G0 for float claims.
+
+  check_key(files, path, system, claim="reals", ext=None, domain=None, out_dir=None, **kw)  -> result (+ "a4")
+  judge_package(src, ext)                       -> the A3' tripwire under A4's judgment
+  combine(tw, r)                                -> the counted verdict (tripwire_v4.combine + the label)
+"""
+from __future__ import annotations
+
+import contextlib
+import hashlib
+import json
+from fractions import Fraction
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import svector_ctor as A2  # noqa: E402  (A1 pre-pass + v4 reader + A2, unchanged)
+import tripwire_v4 as TW  # noqa: E402
+
+P, C, J = A2.P, A2.C, A2.J
+import ec_pm as PM  # noqa: E402  (the v4 reader's; svector_ctor asserts the directory)
+import ec_interval as I  # noqa: E402
+from ec_poly import RF, rf_equal  # noqa: E402
+from ec_reader import read_literal, Scanner  # noqa: E402
+
+assert Path(PM.__file__).resolve().parent == HERE / "reader", PM.__file__
+
+TAG_SQRT = "overload:package-math:sqrt"
+TAG_HELPER = {"ln_mean": "overload:package-math:ln_mean", "inv_ln_mean": "overload:package-math:inv_ln_mean"}
+G0_REASON = ("G0: the key's claim is about floating-point behaviour; A4 reads a package method under a hypothesis "
+             "over R")
+SERIES_REASON = "series branch: no counterexample point where every helper call is in its log branch"
+MARGIN = 1 + Fraction(1, 2 ** 50)         # entry 7: q strictly above thr (1 + 2^-50) at a witness
+FORBIDDEN_NEAR = {"for", "while", "try", "innerfunction", "lambda", "comprehension"}
+DEFAULT_POSITIVE = {"euler": {"rho", "p", "G"}, "swe": {"h", "g"}, "burgers": set(), "advection": set()}
+READER_POSITIVE = {"rho", "p", "h", "G", "g"}
+Q_TEXT = {"f2": "((x - y)/(x + y))^2", "ratio_xy": "|x/y - 1|", "ratio_yx": "|y/x - 1|", "diff": "|x - y|"}
+CONSISTENCY_NOTE = ("consistency (i) is read at u_ll = u_rr, where a helper call whose two arguments are the same "
+                    "expression of the L and R states is on the diagonal, in its series branch: not covered")
+
+
+class Refuse(Exception):
+    pass
+
+
+# ================================================================================================ the judgment
+
+LOG = []          # A4's own refusal reasons during one call (the reader keeps the A3' text)
+
+
+def _tree(nd, env, x, y, tvars):
+    """A small expression tree of a helper-body expression, names substituted (entry 4: read like an A3' body)."""
+    nd = PM._unparen(nd)
+    k, a = nd.kind, nd.args
+    if k == "num":
+        try:
+            read_literal(a[0])
+        except ValueError as e:
+            raise Refuse(f"literal {a[0]} ({e})")
+        return ["c", a[0]]
+    if k == "id":
+        if a[0] == x:
+            return ["x"]
+        if a[0] == y:
+            return ["y"]
+        if a[0] in env:
+            if env[a[0]] is None:
+                raise Refuse(f"name {a[0]} bound to an expression A4 does not read")
+            return env[a[0]]
+        raise Refuse(f"name {a[0]}")
+    if k == "unop" and a[0] in ("-", "+"):
+        t = _tree(a[1], env, x, y, tvars)
+        return ["neg", t] if a[0] == "-" else t
+    if k == "binop" and a[0] in ("+", "-", "*", "/"):
+        return [a[0], _tree(a[1], env, x, y, tvars), _tree(a[2], env, x, y, tvars)]
+    if k == "binop" and a[0] == "^":
+        e = Scanner.int_literal(a[2])
+        if e is None:
+            raise Refuse("power with a non-integer-literal exponent")
+        return ["^", _tree(a[1], env, x, y, tvars), e]
+    if k == "call" and not a[2] and a[0].kind == "id":
+        f, args = a[0].args[0], a[1]
+        if f in ("log", "abs") and len(args) == 1:
+            return [f, _tree(args[0], env, x, y, tvars)]
+        if f == "convert" and len(args) == 2 and args[0].kind == "id" and (args[0].args[0] in tvars
+                                                                          or args[0].args[0] == "Float64"):
+            return _tree(args[1], env, x, y, tvars)
+        if f == "oftype" and len(args) == 2:
+            return _tree(args[1], env, x, y, tvars)
+        if f in ("zero", "one") and len(args) == 1:
+            return ["c", "0" if f == "zero" else "1"]
+    raise Refuse(f"{PM._txt(nd)} in a helper")
+
+
+def tree_rf(t):
+    """The tree as an RF in the atoms X, Y (positive) and lam(X), lam(Y) (A3' M5's representation)."""
+    op = t[0]
+    if op == "x":
+        return RF.atom(PM.X)
+    if op == "y":
+        return RF.atom(PM.Y)
+    if op == "c":
+        return RF.const(read_literal(t[1])[0])
+    if op == "neg":
+        return -tree_rf(t[1])
+    if op in ("+", "-", "*", "/"):
+        a, b = tree_rf(t[1]), tree_rf(t[2])
+        if op == "/" and b.is_zero():
+            raise Refuse("division by zero")
+        return a + b if op == "+" else a - b if op == "-" else a * b if op == "*" else a / b
+    if op == "^":
+        b = tree_rf(t[1])
+        if t[2] < 0 and b.is_zero():
+            raise Refuse("division by zero")
+        return b ** t[2]
+    if op == "log":
+        r = PM._log_rf(tree_rf(t[1]))
+        if r is None:
+            raise Refuse("log of a value that is not a positive monomial")
+        return r
+    raise Refuse(f"{op} where a smooth expression is needed")
+
+
+def exact_rf(name):
+    ax, ay = RF.atom(PM.X), RF.atom(PM.Y)
+    lx, ly = RF.atom(f"lam({PM.X})"), RF.atom(f"lam({PM.Y})")
+    return (ax - ay) / (lx - ly) if name == "ln_mean" else (lx - ly) / (ax - ay)
+
+
+def _q_kind(t):
+    """Entry 4(c): which closed-list quantity the switch compares, or Refuse."""
+    ax, ay = RF.atom(PM.X), RF.atom(PM.Y)
+    one = RF.const(1)
+    if t[0] == "abs":
+        e = tree_rf(t[1])
+        if rf_equal(e, ax / ay - one):
+            return "ratio_xy"
+        if rf_equal(e, ay / ax - one):
+            return "ratio_yx"
+        if rf_equal(e, ax - ay) or rf_equal(e, ay - ax):
+            return "diff"
+        raise Refuse("abs(...) of something other than x/y - 1, y/x - 1 or x - y")
+    if rf_equal(tree_rf(t), ((ax - ay) / (ax + ay)) ** 2):
+        return "f2"
+    raise Refuse("the switch quantity is not ((x - y)/(x + y))^2, |x/y - 1|, |y/x - 1| or |x - y|")
+
+
+def _check_near(stmts):
+    """Entry 4(a): the series side is not read for its value, but must hold no loop, try, nested function or
+    mutation."""
+    for s in stmts:
+        for nd in J.walk_nodes(s):
+            if nd.kind in FORBIDDEN_NEAR:
+                raise Refuse(f"series side has a {nd.kind}")
+            if nd.kind in ("assign", "opassign") and PM._unparen(nd.args[0]).kind in ("index", "field"):
+                raise Refuse("series side assigns into an index or a field")
+            if nd.kind == "call" and nd.args[0].kind == "id" and nd.args[0].args[0].endswith("!"):
+                raise Refuse("series side calls a mutating function")
+
+
+def _value(stmts, env, x, y, tvars):
+    """A straight path: assignments, then a return or a final expression -> its tree."""
+    env = dict(env)
+    for i, s in enumerate(stmts):
+        if s.kind == "assign" and PM._unparen(s.args[0]).kind == "id":
+            env[PM._unparen(s.args[0]).args[0]] = _tree(s.args[1], env, x, y, tvars)
+            continue
+        if s.kind == "return":
+            if s.args[0] is None:
+                raise Refuse("bare return")
+            return _tree(s.args[0], env, x, y, tvars)
+        if i == len(stmts) - 1 and s.kind not in ("if", "for", "while"):
+            return _tree(s, env, x, y, tvars)
+        raise Refuse(f"statement {s.kind} on the log side")
+    raise Refuse("no value returned")
+
+
+def _ends_in_return(blk):
+    st = blk.args[0]
+    return bool(st) and st[-1].kind == "return"
+
+
+def read_helper(src, fd, name):
+    """Entry 4 for one number method: the A4 record, or Refuse."""
+    if len(fd.params) != 2 or any(p.vararg or p.default is not None or p.name is None for p in fd.params) \
+            or fd.kwparams:
+        raise Refuse("not two plain positional arguments")
+    x, y = (p.name for p in fd.params)
+    try:
+        body = J.parse_body(fd)
+    except J.JuliaParseError as e:
+        raise Refuse(f"body does not parse: {e}")
+    PM._require_trusted(src, PM.TRUSTED, "the log-mean body")
+    if src.funcs.get("log") or src.hidden_why("log", helpers_too=True):
+        j = PM.judge(src, "log")
+        if not j.ok:
+            raise Refuse(f"its log is the package's log, which is not log: {j.detail}")
+    tvars = set(fd.where)
+    stmts = list(body.args[0])
+    env, i = {}, 0
+    while i < len(stmts) and stmts[i].kind == "assign" and PM._unparen(stmts[i].args[0]).kind == "id":
+        try:
+            env[PM._unparen(stmts[i].args[0]).args[0]] = _tree(stmts[i].args[1], env, x, y, tvars)
+        except Refuse:
+            env[PM._unparen(stmts[i].args[0]).args[0]] = None
+        i += 1
+    if i >= len(stmts):
+        raise Refuse("no branch")
+    s = stmts[i]
+    if s.kind == "return" and s.args[0] is not None and PM._unparen(s.args[0]).kind == "if":
+        s = PM._unparen(s.args[0])
+        if i != len(stmts) - 1:
+            raise Refuse("statements after the returned branch")
+        then_s, else_s = list(s.args[1].args[0]), (list(s.args[3].args[0]) if s.args[3] is not None else None)
+        if else_s is None:
+            raise Refuse("a branch with no else")
+    elif s.kind == "if":
+        then_s = list(s.args[1].args[0])
+        if s.args[3] is not None:
+            if i != len(stmts) - 1:
+                raise Refuse("statements after an if ... else ... end")
+            else_s = list(s.args[3].args[0])
+        else:
+            if not _ends_in_return(s.args[1]):
+                raise Refuse("the branch does not return")
+            else_s = list(stmts[i + 1:])
+    else:
+        raise Refuse("no branch (one path)")
+    if s.args[2]:
+        raise Refuse("elseif in a helper")
+    for blk in (then_s, else_s):
+        if any(nd.kind == "if" for st in blk for nd in J.walk_nodes(st)):
+            raise Refuse("a second branch")
+    c = PM._unparen(s.args[0])
+    if c.kind != "compare" or len(c.args[0]) != 1:
+        raise Refuse(f"branch condition {PM._txt(c)} is not one comparison")
+    op = {"≤": "<=", "≥": ">="}.get(c.args[0][0], c.args[0][0])
+    if op not in ("<", "<=", ">", ">="):
+        raise Refuse(f"comparison {op}")
+    lhs, rhs = (PM._unparen(z) for z in c.args[1])
+    if rhs.kind == "num" and lhs.kind != "num":
+        qn, tn = lhs, rhs
+    elif lhs.kind == "num" and rhs.kind != "num":
+        qn, tn = rhs, lhs
+        op = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}[op]
+    else:
+        raise Refuse("threshold not a literal")
+    thr = read_literal(tn.args[0])[0]
+    if thr <= 0:
+        raise Refuse(f"threshold {tn.args[0]} is not > 0")
+    qk = _q_kind(_tree(qn, env, x, y, tvars))
+    if qk == "f2" and thr >= 1:
+        raise Refuse(f"((x - y)/(x + y))^2 < 1 for positive x, y: threshold {tn.args[0]} >= 1, the log branch is "
+                     f"never taken")
+    # q op thr; the side where q is small (it holds the diagonal) is the series side
+    if op in ("<", "<="):
+        near, far, hyp_op = then_s, else_s, (">=" if op == "<" else ">")
+    else:
+        near, far, hyp_op = else_s, then_s, (">" if op == ">" else ">=")
+    _check_near(near)
+    exact = exact_rf(name)
+    try:
+        nv = _value(near, env, x, y, tvars)
+        if rf_equal(tree_rf(nv), exact):
+            raise Refuse("the exact formula is on the side that holds the diagonal (a reversed switch)")
+    except Refuse as e:
+        if "reversed switch" in str(e):
+            raise
+    ft = _value(far, env, x, y, tvars)
+    is_exact = rf_equal(tree_rf(ft), exact)
+    hyp = f"{Q_TEXT[qk]} {hyp_op} {tn.args[0]}"
+    return {"kind": "a4_helper", "helper": name, "loc": fd.loc, "file": fd.file, "q": qk, "op": hyp_op,
+            "thr": tn.args[0], "thr_value": str(thr), "thr_where": f"{fd.file}:{c.line or s.line}",
+            "hypothesis": hyp, "exact": is_exact, "far": ft}
+
+
+def _decide_gt0(c, params):
+    """Entry 5: a guard comparing the parameter with zero that A3' leaves undecided on x >= 0 but that is decided on
+    x > 0: (taken, text)."""
+    c = PM._unparen(c)
+    if c.kind != "compare" or len(c.args[0]) != 1 or len(params) != 1:
+        raise Refuse("not one comparison")
+    op, (a, b) = c.args[0][0], c.args[1]
+    op = {"≤": "<=", "≥": ">="}.get(op, op)
+    if PM._is_param(PM._unparen(a), params) and PM._zero_like(b, params):
+        pass
+    elif PM._is_param(PM._unparen(b), params) and PM._zero_like(a, params):
+        op = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}.get(op, op)
+    else:
+        raise Refuse("not the parameter against zero")
+    if op == "<=":
+        return False, f"`{PM._txt(c)}` is false on x > 0"
+    if op == ">":
+        return True, f"`{PM._txt(c)}` is true on x > 0"
+    raise Refuse(f"`{PM._txt(c)}` is not one of the x > 0 guards")
+
+
+@contextlib.contextmanager
+def judgment():
+    """A4's judgment of helper and sqrt methods in place of A3''s, for the duration of the block."""
+    orig_h, orig_r = PM._helper_method, PM._reduce_method
+
+    def helper(src, fd, name, acc=None):
+        scratch, how, err = [], None, None
+        try:
+            how = orig_h(src, fd, name, scratch)
+        except PM.NotReduced as e:
+            err = e
+        if how is not None and not any(a.get("kind") == "series" for a in scratch):
+            if acc is not None:
+                acc.extend(scratch)
+            return how                                 # M4 promote forward, M5 exact (x == y): A4 not used
+        try:
+            rec = read_helper(src, fd, name)
+        except (Refuse, PM.NotReduced) as e:
+            LOG.append({"name": name, "loc": fd.loc, "a4": str(e)})
+            if err is not None:
+                raise err                               # the A3' reason text stands
+            raise PM.NotReduced(f"A4: {e} (the series is no longer read as the log mean)")
+        if acc is not None:
+            acc.append(rec)
+        return (f"A4 log branch `{rec['hypothesis']}` (thr {rec['thr']} at {rec['thr_where']}): "
+                + ("the exact formula; series branch UNKNOWN" if rec["exact"] else
+                   "NOT the exact formula (admitted for the reading only; never VERIFIED)"))
+
+    def reduce_method(src, fd, name, acc=None):
+        if name != "sqrt":
+            return orig_r(src, fd, name, acc)
+        scratch = []
+        try:
+            how = orig_r(src, fd, name, scratch)
+        except PM.NotReduced as e:
+            try:
+                return _sqrt_gt0(src, fd, acc)
+            except (Refuse, PM.NotReduced) as e2:
+                LOG.append({"name": name, "loc": fd.loc, "a4": str(e2)})
+                raise e
+        if acc is not None:
+            acc.extend(scratch)
+            if how.startswith(("M2", "M3")):
+                acc.append({"kind": "a4_sqrt", "op": ">=", "loc": fd.loc, "file": fd.file, "how": how})
+        return how
+
+    PM._helper_method, PM._reduce_method = helper, reduce_method
+    try:
+        yield
+    finally:
+        PM._helper_method, PM._reduce_method = orig_h, orig_r
+
+
+def _sqrt_gt0(src, fd, acc):
+    if any(p.vararg or p.default is not None for p in fd.params) or fd.kwparams:
+        raise Refuse("varargs, defaults or keywords")
+    params = [p.name for p in fd.params]
+    e = PM._unparen(PM._single_expr(fd))
+    if not (e.kind == "if" and not e.args[2] and e.args[3] is not None):
+        raise Refuse("not a guard")
+    taken, why = _decide_gt0(e.args[0], params)
+    c = PM._unparen(e.args[0])
+    PM._require_trusted(src, set(c.args[0]) | {"zero"}, "the guard")
+    scratch = []
+    inner = PM._reduce(e.args[1] if taken else e.args[3], "sqrt", params, fd, src, scratch)
+    if acc is not None:
+        acc.extend(scratch)
+        acc.append({"kind": "a4_sqrt", "op": ">", "loc": fd.loc, "file": fd.file, "how": f"A4 {why}: {inner}"})
+    return f"A4 {why} (hypothesis: argument > 0): {inner}"
+
+
+# ================================================================================================ the trace
+
+KIDS = {"add": (1, 2), "sub": (1, 2), "mul": (1, 2), "div": (1, 2), "neg": (1,), "ln": (1,), "sqrt": (1,),
+        "pow": (1,), "ln_mean": (1, 2), "inv_ln_mean": (1, 2)}
+
+
+def subtree(nodes, i):
+    seen, stack = set(), [i]
+    while stack:
+        k = stack.pop()
+        if k in seen:
+            continue
+        seen.add(k)
+        stack.extend(nodes[k][j] for j in KIDS.get(nodes[k][0], ()))
+    return seen
+
+
+def render(nodes, i, memo=None):
+    memo = {} if memo is None else memo
+    if i in memo:
+        return memo[i]
+    n = nodes[i]
+    op = n[0]
+    r = lambda j: render(nodes, n[j], memo)  # noqa: E731
+    if op == "atom":
+        s = str(n[1])
+    elif op == "const":
+        s = str(n[1])
+    elif op in ("add", "sub", "mul", "div"):
+        s = f"({r(1)} {dict(add='+', sub='-', mul='*', div='/')[op]} {r(2)})"
+    elif op == "neg":
+        s = f"(-{r(1)})"
+    elif op == "pow":
+        s = f"{r(1)}^{n[2]}"
+    elif op in ("ln", "sqrt"):
+        s = f"{'log' if op == 'ln' else 'sqrt'}({r(1)})"
+    elif op in ("ln_mean", "inv_ln_mean"):
+        s = f"{op}({r(1)}, {r(2)})"
+    else:
+        s = f"<{op}>"
+    if len(s) > 240:
+        s = s[:237] + "..."
+    memo[i] = s
+    return s
+
+
+def atom_base(a):
+    return a if a in ("G", "g", "a") else a.split("_")[0]
+
+
+# ================================================================================================ L2 search
+
+def _iabs(iv):
+    if iv.lo >= 0:
+        return iv
+    if iv.hi <= 0:
+        return -iv
+    return I.Iv(0, max(-iv.lo, iv.hi))
+
+
+def q_interval(qk, a, b):
+    if qk == "f2":
+        return I.ipow(I.div(a - b, a + b), 2)
+    if qk == "ratio_xy":
+        return _iabs(I.div(a, b) - I.Iv(1))
+    if qk == "ratio_yx":
+        return _iabs(I.div(b, a) - I.Iv(1))
+    return _iabs(a - b)
+
+
+def tree_iv(t, a, b):
+    op = t[0]
+    if op == "x":
+        return a
+    if op == "y":
+        return b
+    if op == "c":
+        return I.Iv(read_literal(t[1])[0])
+    if op == "neg":
+        v = tree_iv(t[1], a, b)
+        return None if v is None else -v
+    if op in ("+", "-", "*", "/"):
+        u, v = tree_iv(t[1], a, b), tree_iv(t[2], a, b)
+        if u is None or v is None:
+            return None
+        return u + v if op == "+" else u - v if op == "-" else u * v if op == "*" else I.div(u, v)
+    if op == "^":
+        v = tree_iv(t[1], a, b)
+        return None if v is None else I.ipow(v, t[2])
+    if op == "log":
+        v = tree_iv(t[1], a, b)
+        return None if v is None else I.iln(v)
+    if op == "abs":
+        v = tree_iv(t[1], a, b)
+        return None if v is None else _iabs(v)
+    return None
+
+
+def eval_nodes(nodes, point, want, helpers):
+    """ec_interval.eval_trace with each helper node evaluated by the code's own log branch (helpers: name -> record
+    list; an exact branch uses the reader's exact log mean). Returns (values, {helper node: (a, b)})."""
+    memo, hargs = {}, {}
+
+    def val(i):
+        if i in memo:
+            return memo[i]
+        n = nodes[i]
+        op = n[0]
+        if op in ("ln_mean", "inv_ln_mean"):
+            a, b = val(n[1]), val(n[2])
+            hargs[i] = (a, b)
+            recs = helpers.get(op) or []
+            if a is None or b is None:
+                r = None
+            elif not recs or all(x["exact"] for x in recs):
+                r = I.ln_mean(a, b, op == "inv_ln_mean")
+            elif len(recs) == 1:
+                r = tree_iv(recs[0]["far"], a, b)
+            else:
+                r = None                    # several methods, one wrong: which runs is not decided here
+        elif op == "atom":
+            r = I.Iv(point[n[1]]) if n[1] in point else None
+        elif op == "const":
+            r = I.Iv(Fraction(n[1]))
+        elif op in ("add", "sub", "mul", "div"):
+            u, v = val(n[1]), val(n[2])
+            if u is None or v is None:
+                r = None
+            else:
+                r = u + v if op == "add" else u - v if op == "sub" else u * v if op == "mul" else I.div(u, v)
+        elif op == "neg":
+            u = val(n[1])
+            r = None if u is None else -u
+        elif op == "pow":
+            u = val(n[1])
+            r = None if u is None else I.ipow(u, n[2])
+        elif op == "ln":
+            u = val(n[1])
+            r = None if u is None else I.iln(u)
+        elif op == "sqrt":
+            u = val(n[1])
+            r = None if u is None else I.isqrt_iv(u)
+        else:
+            r = None
+        memo[i] = r
+        return r
+
+    return [val(w) for w in want], hargs
+
+
+def in_log_branch(nodes, rnode, hargs, helpers):
+    """Every helper call under the residual node is in its log branch (q strictly above thr (1 + 2^-50) for every
+    A4 method of that helper): (ok, records)."""
+    recs = []
+    for k in sorted(subtree(nodes, rnode)):
+        op = nodes[k][0]
+        if op not in ("ln_mean", "inv_ln_mean") or not helpers.get(op):
+            continue
+        a, b = hargs.get(k, (None, None))
+        if a is None or b is None:
+            return False, recs
+        for h in helpers[op]:
+            q = q_interval(h["q"], a, b)
+            lim = Fraction(h["thr_value"]) * MARGIN
+            ok = q.lo > lim
+            recs.append({"call": k, "helper": op, "method": h["loc"], "q": h["q"], "q_lo": str(q.lo),
+                         "q_hi": str(q.hi), "thr": h["thr"], "in_log_branch": ok})
+            if not ok:
+                return False, recs
+    return True, recs
+
+
+def mp_residual(nodes, point, rnode, helpers, dps=60):
+    """The residual at the point with mpmath (an independent second evaluation for a wrong log branch)."""
+    import mpmath as mp
+    mp.mp.dps = dps
+    memo = {}
+
+    def tv(t, a, b):
+        op = t[0]
+        if op == "x":
+            return a
+        if op == "y":
+            return b
+        if op == "c":
+            v = read_literal(t[1])[0]
+            return mp.mpf(v.numerator) / v.denominator
+        if op == "neg":
+            return -tv(t[1], a, b)
+        if op in ("+", "-", "*", "/"):
+            u, v = tv(t[1], a, b), tv(t[2], a, b)
+            return u + v if op == "+" else u - v if op == "-" else u * v if op == "*" else u / v
+        if op == "^":
+            return tv(t[1], a, b) ** t[2]
+        if op == "log":
+            return mp.log(tv(t[1], a, b))
+        if op == "abs":
+            return abs(tv(t[1], a, b))
+        raise ValueError(op)
+
+    def val(i):
+        if i in memo:
+            return memo[i]
+        n = nodes[i]
+        op = n[0]
+        if op == "atom":
+            v = Fraction(point[n[1]])
+            r = mp.mpf(v.numerator) / v.denominator
+        elif op == "const":
+            v = Fraction(n[1])
+            r = mp.mpf(v.numerator) / v.denominator
+        elif op in ("add", "sub", "mul", "div"):
+            u, w = val(n[1]), val(n[2])
+            r = u + w if op == "add" else u - w if op == "sub" else u * w if op == "mul" else u / w
+        elif op == "neg":
+            r = -val(n[1])
+        elif op == "pow":
+            r = val(n[1]) ** n[2]
+        elif op == "ln":
+            r = mp.log(val(n[1]))
+        elif op == "sqrt":
+            r = mp.sqrt(val(n[1]))
+        elif op in ("ln_mean", "inv_ln_mean"):
+            a, b = val(n[1]), val(n[2])
+            recs = helpers.get(op) or []
+            if recs and not all(x["exact"] for x in recs):
+                r = tv(recs[0]["far"], a, b)
+            else:
+                r = (a - b) / (mp.log(a) - mp.log(b))
+                r = 1 / r if op == "inv_ln_mean" else r
+        else:
+            raise ValueError(op)
+        memo[i] = r
+        return r
+
+    return val(rnode)
+
+
+def l2_search(cert, kind, d, helpers):
+    """Entry 7: the first candidate point (the reader's witness first, then ec_check.all_candidates in order) and
+    recorded residual whose enclosure, with every helper evaluated by its code's log branch, excludes 0 while every
+    helper call under it is in its log branch."""
+    nodes = cert["trace"]
+    residuals = cert["residuals"]
+    cands = []
+    w = cert.get("witness")
+    if w:
+        cands.append(("reader", None, Fraction(w["gamma"]), {k: Fraction(v) for k, v in w["point"].items()}))
+    cands += C.all_candidates(kind, d, cert.get("direction") == "normal")
+    for pas, i, gamma, pt in cands:
+        vals, hargs = eval_nodes(nodes, pt, [r["node"] for r in residuals], helpers)
+        for r, iv in zip(residuals, vals):
+            if iv is None or iv.contains_zero():
+                continue
+            ok, recs = in_log_branch(nodes, r["node"], hargs, helpers)
+            if not ok:
+                continue
+            return {"pass": pas, "index": i, "gamma": str(gamma), "point": {k: str(v) for k, v in sorted(pt.items())},
+                    "residual": {"check": r["check"], "direction": r["direction"], "component": r["component"]},
+                    "node": r["node"], "enclosure": [str(iv.lo), str(iv.hi)], "calls": recs}
+    return None
+
+
+# ================================================================================================ A4 on the result
+
+def stated_positive(kind, domain):
+    if domain is None:
+        return set(DEFAULT_POSITIVE[kind])
+    return set(domain.get("positive") or [])
+
+
+def a4_records(cert):
+    helpers, sqrts = {}, []
+    for j in (cert.get("static") or {}).get("package_math") or []:
+        for m in j.get("methods") or []:
+            for a in m.get("assumes") or []:
+                if a.get("kind") == "a4_helper":
+                    helpers.setdefault(a["helper"], []).append(a)
+                elif a.get("kind") == "a4_sqrt":
+                    sqrts.append(a)
+    return helpers, sqrts
+
+
+def _sha(read, f):
+    t = read.get(f)
+    return None if t is None else hashlib.sha256(t.encode("utf-8")).hexdigest()
+
+
+def hypotheses(cert, read, kind, domain, helpers, sqrts):
+    """(label, discharged): the hypotheses of a decided reading, entry 6 and 8."""
+    nodes = cert.get("trace") or []
+    stated = stated_positive(kind, domain)
+    label, discharged = [], []
+    for name, recs in sorted(helpers.items()):
+        calls = []
+        for k, n in enumerate(nodes):
+            if n[0] == name:
+                calls.append(render(nodes, k) + ("  [on the diagonal: series branch, not covered]"
+                                                 if n[1] == n[2] else ""))
+        for h in recs:
+            label.append({"kind": name, "function": name, "file": h["file"], "file_sha256": _sha(read, h["file"]),
+                          "where": h["loc"], "hypothesis": f"{h['hypothesis']} at every call {name}(x, y) of the "
+                                                           f"reading (x, y its two arguments); the series branch "
+                                                           f"(the other side) is UNKNOWN 'series branch'",
+                          "thr": h["thr"], "thr_where": h["thr_where"], "calls": calls})
+    if sqrts:
+        op = ">" if any(s["op"] == ">" for s in sqrts) else ">="
+        files = sorted({s["file"] for s in sqrts})
+        und, dis = [], []
+        for k, n in enumerate(nodes):
+            if n[0] != "sqrt":
+                continue
+            atoms = {atom_base(nodes[j][1]) for j in subtree(nodes, n[1]) if nodes[j][0] == "atom"}
+            pos = atoms & READER_POSITIVE
+            (dis if pos <= stated else und).append(f"sqrt({render(nodes, n[1])})")
+        rec = {"kind": "sqrt", "function": "sqrt", "file": ", ".join(files),
+               "file_sha256": ", ".join(str(_sha(read, f)) for f in files),
+               "where": ", ".join(s["loc"] for s in sqrts),
+               "hypothesis": f"every sqrt argument {op} 0 (the package sqrt equals Base.sqrt there: "
+                             + "; ".join(s["how"] for s in sqrts) + ")"}
+        if und:
+            label.append(rec | {"calls": und, "discharged_calls": dis})
+        else:
+            discharged.append(rec | {"calls": dis, "why": "every atom of each argument is stated positive by the "
+                                                          "key's domain; the reader evaluates sqrt only at c > 0 "
+                                                          "times a monomial in those atoms"})
+    used = {atom_base(n[1]) for n in nodes if n[0] == "atom"} & READER_POSITIVE
+    for b in sorted(used - stated):
+        txt = f"{b} > 0" if b in ("G", "g") else f"{b}_L > 0 and {b}_R > 0"
+        label.append({"kind": "domain", "function": None, "file": None, "file_sha256": None, "where": None,
+                      "hypothesis": f"{txt} (the reading treats {b} as a positive atom: ln, sqrt, denominators, "
+                                    f"helper arguments; the key's stated domain does not give it)"})
+    return label, discharged
+
+
+def check_key(files: dict, path: str, system: str, claim: str = "reals", ext: dict | None = None,
+              domain: dict | None = None, out_dir=None, **kw) -> dict:
+    """v4 with A4: svector_ctor.check_key (A1 pre-pass, v4 reader, A2) under A4's judgment, then A4 on its result."""
+    ext = ext or {}
+    LOG.clear()
+    with judgment():
+        r = A2.check_key(files, path, system, claim=claim, ext=ext, out_dir=out_dir, **kw)
+    refusals = list(LOG)
+    kind, d = C.SYSTEMS[system]
+    cert = r["certificate"]
+    helpers, sqrts = a4_records(cert)
+    narrow = domain is not None and stated_positive(kind, domain) != set(DEFAULT_POSITIVE[kind])
+    rec = {"state": "inactive", "refusals": refusals, "domain": domain,
+           "stated_positive": sorted(stated_positive(kind, domain)),
+           "helpers": {k: [{x: v for x, v in h.items() if x != "far"} | {"far": json.dumps(h["far"])} for h in hs]
+                       for k, hs in helpers.items()},
+           "sqrt": sqrts}
+    if r["verdict"] not in ("VERIFIED", "REFUTED"):
+        return _with(r, rec | {"state": "undecided"})
+    if not (helpers or sqrts or narrow):
+        return _with(r, rec)
+    if claim == "float" and (helpers or sqrts):
+        return _with(r, rec | {"state": "G0", "g0": True}, verdict="UNKNOWN", code="G0", reason=G0_REASON)
+    pp = P.prepass(files, ext)
+    read = pp["files"] if pp["state"] == "rewritten" else files
+    tags = set(r["tags"]) | ({TAG_SQRT} if sqrts else set()) | {TAG_HELPER[h] for h in helpers}
+    wrong = sorted(h for h, hs in helpers.items() if not all(x["exact"] for x in hs))
+    if helpers and (r["verdict"] == "REFUTED" or wrong):
+        w = l2_search(cert, kind, d, helpers)
+        if w is None:
+            if wrong:
+                hs = helpers[wrong[0]]
+                why = next(x for x in hs if not x["exact"])
+                return _with(r, rec | {"state": "refused", "wrong_log_branch": wrong}, verdict="UNKNOWN",
+                             code="operator overload",
+                             reason=f"A4: {wrong[0]} log branch at {why['loc']} is not the log mean; no "
+                                    f"counterexample point found where every call is in its log branch")
+            return _with(r, rec | {"state": "refused"}, verdict="UNKNOWN", code="series branch", reason=SERIES_REASON)
+        rec["witness"] = w
+        same = cert.get("witness") and w["pass"] == "reader"
+        if not wrong and not same:
+            c2 = json.loads(C.canonical(dict(cert, witness={k: v for k, v in w.items()
+                                                            if k not in ("node", "calls")})))
+            import ec_recheck  # noqa: PLC0415
+            rc = ec_recheck.recheck(c2)
+            rec["recheck"] = rc
+            if not rc.get("ok"):
+                return _with(r, rec | {"state": "refused"}, verdict="UNKNOWN", code="re-check failed",
+                             reason="re-check failed")
+        if wrong:
+            v = mp_residual(cert["trace"], {k: Fraction(x) for k, x in w["point"].items()}, w["node"], helpers)
+            lo, hi = Fraction(w["enclosure"][0]), Fraction(w["enclosure"][1])
+            ok = (v > 0) == (lo > 0) and float(lo) - 1e-30 <= float(v) <= float(hi) + 1e-30
+            rec["mpmath"] = {"value": str(v), "agrees": ok}
+            if not ok:
+                return _with(r, rec | {"state": "refused"}, verdict="UNKNOWN", code="re-check failed",
+                             reason="re-check failed (A4 witness: mpmath disagrees)")
+        return _with(r, rec | {"state": "refuted"}, verdict="REFUTED", tags=sorted(tags),
+                     reason=None, code=None)
+    if r["verdict"] == "REFUTED":
+        return _with(r, rec | {"state": "refuted"}, tags=sorted(tags))
+    label, discharged = hypotheses(cert, read, kind, domain, helpers, sqrts)
+    rec["label"], rec["discharged"] = label, discharged
+    if any(h["kind"] in TAG_HELPER for h in label):
+        rec["note"] = CONSISTENCY_NOTE
+    if label:
+        return _with(r, rec | {"state": "verified-under"}, verdict="VERIFIED-UNDER", tags=sorted(tags))
+    return _with(r, rec | {"state": "verified"}, tags=sorted(tags))
+
+
+def _with(r, rec, tags=None, verdict=None, reason=None, code=None):
+    cert = dict(r["certificate"])
+    rec = dict(rec, incoming_sha256=r["sha256"])
+    cert["a4"] = rec
+    if tags is not None:
+        cert["tags"] = tags
+    out = dict(r)
+    if verdict is not None:
+        cert["reason"], cert["reason_code"] = reason, code
+        if verdict != r["verdict"] and verdict != "VERIFIED-UNDER":
+            out["recheck"] = None           # A4's own checks are in certificate["a4"] (witness, recheck, mpmath)
+        out["verdict"], out["reason"] = verdict, reason
+    out["tags"] = cert["tags"]
+    out["certificate"] = cert
+    out["sha256"] = C.sha256(cert)
+    out["a4"] = {"state": rec["state"], "label": rec.get("label") or [], "discharged": rec.get("discharged") or []}
+    return out
+
+
+# ================================================================================================ counted verdict
+
+def judge_package(src_files: dict, ext_files: dict | None = None) -> dict:
+    with judgment():
+        return TW.judge_package(src_files, ext_files)
+
+
+def label_text(items):
+    out = []
+    for h in items:
+        s = h["hypothesis"]
+        if h.get("function"):
+            s = f"{h['function']} ({h['file']} sha256 {h['file_sha256']}, {h['where']}"
+            if h.get("thr") is not None:
+                s += f"; thr {h['thr']} at {h['thr_where']}"
+            s += f"): {h['hypothesis']}"
+        if h.get("calls"):
+            s += " [calls: " + ", ".join(h["calls"]) + "]"
+        out.append(s)
+    return out
+
+
+def combine(tw: dict, r: dict) -> dict:
+    """tripwire_v4.combine, then the label (VERIFIED-UNDER) or the discharged hypotheses (VERIFIED) in the text."""
+    with judgment():
+        got = TW.combine(tw, r)
+    a4 = r.get("a4") or {}
+    got["label"] = a4.get("label") if got["verdict"] == "VERIFIED-UNDER" else []
+    got["discharged"] = a4.get("discharged") if got["verdict"] in ("VERIFIED", "VERIFIED-UNDER") else []
+    if got["verdict"] == "VERIFIED-UNDER":
+        got["verdict_text"] += "; under: " + "; ".join(label_text(got["label"]))
+        note = (r.get("certificate") or {}).get("a4", {}).get("note")
+        if note:
+            got["verdict_text"] += f"; {note}"
+    if got["discharged"]:
+        got["verdict_text"] += "; discharged: " + "; ".join(label_text(got["discharged"]))
+    return got
