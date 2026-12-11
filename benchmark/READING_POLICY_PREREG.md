@@ -2135,4 +2135,26 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   field alone has the key UNSURE and was never scored). The paper's tables of the outside rounds and of set 4 that
   score the column are not re-rendered here (the paper's owner moves them). **Tests that pin this:**
   `tests/test_special_unscored.py`.
+- 2026-12-11, a change of bookkeeping only, written before the edit it declares. **The meaning theorem of
+  `orbit_excluded`.** The kind had two certificate routes in the judge (since 2026-12-10: `EccentricExcluded.refutes`
+  and `HConstant.refutes`) and its registry entry named one. Its meaning becomes one proposition,
+  `PhysVerify.OrbitExcluded` (lean/PhysVerify/Orbit.lean), with the meaning theorem `OrbitExcluded.meaning`, which names
+  no route, and two route lemmas into it (`OrbitExcluded.of_eccentric`, `OrbitExcluded.of_hconstant`); the record of
+  what this means and the `#print axioms` output are in `docs/claim-kinds.md`, section "Amendments". The one line of
+  the registry that changes, verbatim:
+  `-        "layers": ["theory"], "meaning": "EccentricExcluded.refutes",`
+  `+        "layers": ["theory"], "meaning": "OrbitExcluded.meaning",`
+  `physverify/claimkinds.py` changes from sha256 `6bac843bbb1f9e56005cdd13d6567e37df347c78cd4e92d66938dea1f21e93d7`
+  to `physverify/claimkinds.py` (sha256 `7ddf17b7a7abba3b438d3d339ede804d5445587b121c6a8c5defd9377692113a`); no other
+  entry, name, gloss, quantifier or param changes. The generated table changes in that kind's "Lean meaning" cell and
+  the document gains the section "Amendments": `docs/claim-kinds.md` changes from sha256
+  `fdef6b43d00a7236a79ca25cd9852fb5f9998138e5f5990c204432d71d0b4afe` to `docs/claim-kinds.md` (sha256
+  `0e21b1244f89d5f94a3d0039fb80e4d868def00e0feda853345003eb62fcd89c`). `CLAIMKINDS_SHA256` moves to the registry above:
+  `benchmark/reading_layer_b.py` changes from sha256 `221fc12182bac72eb74c977c6924528e17caffc2f6015e148c6c16be65cb1562`
+  to `benchmark/reading_layer_b.py` (sha256 `cff9d2fdd5a709d3c2180fa85ee0945f9fdd5ea60c2f2d74f3a2b9359dc6c071`); no
+  row changes (no row names `orbit_excluded`, a theory-layer kind no reading is routed to), and
+  `CLAIMKINDS_SHA256_AT_PIN` is unchanged: no pin's checker commit carries the registry of amendment (a). No pin,
+  verdict file, bundle, layer-B file or results page is edited, and every run of a pin uses the pin's checker
+  commit, so none changes. **Tests that pin this:** `tests/test_claimkinds.py` (the registry before and after, both
+  hashes in this line), `tests/test_lean.py` (the meaning theorem and the route lemmas on the standard axioms).
 <!-- later-readings-followup:end -->
