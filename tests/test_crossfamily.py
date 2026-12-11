@@ -134,8 +134,21 @@ def test_within_family_file_is_current():
     assert M.WITHIN.read_text(encoding="utf-8") == M.within_text()
 
 
-def test_no_reader_output_yet():
-    assert not (S.HERE / "out").exists()
+# STEP 0's guard was `assert not (S.HERE / "out").exists()` ("no output before the pilot"). The STEP 1 dev pilot
+# (office worker w1237, commit 70b17b8a, cherry-picked unchanged) is now recorded, so the guard becomes: until the
+# STEP 3 eval sessions, out/ holds only dev/ with the pilot's two files, byte for byte (disclosed in the STEP 1 entry).
+PILOT_FILES = {
+    "readings.json": "a4314d18a0ba5b0575ba2e35e178cc08dfd9baedbeee9a9ab6c9faf32050ba4e",
+    "readings.json.clean.json": "bb3a2e2828e0b7188783a43c934dc79c5239675737504f1168e8f430e754a759",
+}
+
+
+def test_out_holds_only_the_dev_pilot_until_the_eval_sessions():
+    out = S.HERE / "out"
+    assert sorted(p.relative_to(out).as_posix() for p in out.rglob("*")) == ["dev", *(f"dev/{n}" for n in
+                                                                                     sorted(PILOT_FILES))]
+    for name, sha in PILOT_FILES.items():
+        assert S.file_sha(f"benchmark/crossfamily/out/dev/{name}") == sha, name
 
 
 # ------------------------------------------------------------------ reading an output: counted, never repaired
