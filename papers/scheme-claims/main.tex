@@ -81,8 +81,8 @@ condition. Given a scheme's update formula and one such claim in a fixed formal 
 rational counterexample. Against the SMT solvers z3 and cvc5, on \rn{diff.cases} generated cases in
 \rn{diff.kinds} of the \rn{diff.schemekinds} claim kinds its update-formula layer then had, no answer disagreed:
 \rn{diff.agree} agreed, \rn{diff.weaker} was consistent on a weaker sentence, and \rn{diff.notcompared} could not
-be compared. This tests only the logic of a sentence already stated: on \rn{diff.empty.agree} of \rn{diff.empty}
-claims over an empty domain the solvers share the checker's wrong \V{}; the checker now answers such input as
+be compared. This tests only the logic of a sentence already stated: on \rn{diff.empty.domain.agree} of
+\rn{diff.empty.domain} claims over an empty domain the solvers share the checker's wrong \V{}; the checker now answers such input as
 ill-posed. We know of \rn{faults.told} faults in the checking itself, one a false \V{} (fixed). Of \rn{blind.sentences} clean published sentences, one blind reader stated \rn{blind.stated},
 each only in part or as a special case; most often the sentence speaks of every scheme of some kind, and a
 verified special case leaves it open, so none is decided as printed. The readers, the checker's authors and the
@@ -481,7 +481,8 @@ reading). Most gaps are claims about limits, such as the global order of a nonli
 
 \paragraph{What is compared.} A \emph{case} is a spec and a claim kind with its parameters. A generator of ours
 (\code{benchmark/differential/gen.py}, its seed fixed) writes \rn{diff.generated} cases in the \rn{diff.kinds}
-kinds: \rn{diff.cases} to compare, and \rn{diff.empty} spellings built to empty the domain of the claim. The
+kinds: \rn{diff.cases} to compare, and \rn{diff.empty} ill-posed spellings: \rn{diff.empty.domain} empty the domain of
+the claim and \rn{diff.undefined} (\code{uR/uR}) leave it non-empty but make a term undefined at $u_R = 0$. The
 preregistration (\code{PREREG\_FULL.md}) fixed the generator, the counts, the comparison table and the stop rules;
 it was committed before the first generated-case result and not changed after it, which a test checks from the git
 history, and none of the cases comes from the outside sets. The
@@ -541,8 +542,8 @@ not compared & \rv{diff.notcompared} \\
 at least one solver timed out & \rv{diff.timeout.any} \\
 \quad decided by the other solver and compared & \rv{diff.timeout.other} \\
 \quad undecided by both & \rv{diff.timeout.both} \\ \addlinespace
-\multicolumn{2}{@{}l}{\emph{Claims over an empty domain (a known wrong answer; not in the compared run)}} \\
-spellings that empty a domain & \rv{diff.empty} \\
+\multicolumn{2}{@{}l}{\emph{Ill-posed spellings (an empty domain or an undefined term; not in the compared run)}} \\
+ill-posed spellings, both groups & \rv{diff.empty} \\
 \quad the solvers agree with the checker's wrong \V & \rv{diff.empty.agree} \\
 \quad flagged by the test's well-formedness rule & \rv{diff.empty.flagged} \\
 \quad of them, a reversed range or a negative bound (the domain is empty) & \rv{diff.empty.domain} \\
@@ -604,12 +605,14 @@ in sample.
     \code{positive\_cfl}, \code{von\_neumann\_cfl} and \code{tvd\_cfl}, $\lambda > 0$ is not assumed
     (convention 6).
   \end{itemize}
-\item \emph{The blind spot.} On \rn{diff.empty.agree} of \rn{diff.empty} spellings that empty a domain, the solvers
-  agree with the checker's wrong \V; the well-formedness rule flags all \rn{diff.empty.flagged}. Of these spellings,
-  \rn{diff.empty.domain} empty the domain (a reversed range or a negative bound: every wrong \V, \rn{diff.empty.domain.agree},
-  is among them; flagged: \rn{diff.empty.domain.flagged}) and \rn{diff.undefined} (\code{uR/uR}) leave it non-empty
-  but make a term undefined where $u_R = 0$ (the checker's \V: \rn{diff.undefined.verified}; flagged:
-  \rn{diff.undefined.flagged}; no solver is asked such a sentence). A universal
+\item \emph{The blind spot.} On \rn{diff.empty.domain.agree} of the \rn{diff.empty.domain} spellings with an empty
+  domain (a reversed range or a negative bound), the solvers agree with the checker's wrong \V;
+  the well-formedness rule flags all \rn{diff.empty.domain.flagged}. The \rn{diff.undefined} \code{uR/uR} spellings have an undefined
+  term, not an empty domain: the domain is not empty, but a term is undefined where $u_R = 0$ (the checker said \U,
+  \V{} on \rn{diff.undefined.verified}; flagged by the rule: \rn{diff.undefined.flagged}; no solver is asked such a
+  sentence). The run's report (\code{RESULTS\_FULL.md}) counts the two groups together as \rn{diff.empty} spellings
+  that empty a domain (\rn{diff.empty.agree} wrong \V{} shared, all \rn{diff.empty.flagged} flagged); only the
+  first group does. A universal
   statement over an empty set is vacuously true, so the checker and both solvers can agree while the \V{} says
   nothing about the scheme; no decision procedure can see the empty domain from the sentence. These agreements are with a known wrong answer of the checker at the run's
   commit (fault 6, Section~\ref{sec:trust}: found on 2026-11-30; fixed in the key-path batch: such inputs are now

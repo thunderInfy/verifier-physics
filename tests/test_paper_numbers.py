@@ -3361,7 +3361,8 @@ def test_the_fault_of_the_empty_set_is_counted_from_the_sweep():
                  "(tested, not proven), fault 6, fixed in the key-path batch (now ill-posed), and fault 7, latent and fixed.",
                  # rev2: the abstract's clause, compressed; the count flagged is in sec:differential's generated sentence
                  "the solvers share the checker's wrong \\V{}; the checker now answers such input as ill-posed.",
-                 "the well-formedness rule flags all \\rn{diff.empty.flagged}"):
+                 # 2026-12-11: the blind spot counts only the spellings with an empty domain; uR/uR stand apart
+                 "the well-formedness rule flags all \\rn{diff.empty.domain.flagged}."):
         assert said in body, said
 
 
@@ -4156,18 +4157,37 @@ def test_the_differential_sentences_are_the_generated_ones():
     for said in ("on 486 generated cases in 8 of the 27 claim kinds its update-formula layer then had, no answer disagreed: "
                  "428 agreed, 1 was consistent on a weaker sentence, and 57 could not be compared.",
                  "This tests only the logic of a sentence already stated",
-                 "on 12 of 30 claims over an empty domain the solvers share the checker's wrong VERIFIED"):
+                 "on 12 of 24 claims over an empty domain the solvers share the checker's wrong VERIFIED"):
         assert said in abstract, said
+    # 2026-12-11: of the 30 emptying spellings only 24 have an empty domain; the 6 uR/uR have an undefined term
+    assert "of 30 claims over an empty domain" not in abstract
     assert "coverage loss" not in abstract and "entropy pair" not in abstract
     intro = _section("sec:differential")
     rintro = _rendered(intro)
-    for s in generated:
+    # 2026-12-11: generated[3] (RESULTS_FULL.md, a historical record not edited) calls all 30 emptying spellings
+    # "spellings that empty a domain"; 6 of them (uR/uR) have a non-empty domain and an undefined term. The paper
+    # prints the blind spot from the split keys of paper_numbers.differential instead, checked here against the
+    # same rows the generated sentence counts
+    d = _out("differential")
+    assert (d["emptying spellings"], d["emptying: agreement with a wrong VERIFIED"], d["emptying: flagged by well-formedness"],
+            d["emptying: empty domain"], d["emptying: empty domain, agreement with a wrong VERIFIED"],
+            d["emptying: empty domain, flagged"], d["emptying: undefined term"],
+            d["emptying: undefined term, flagged"], d["emptying: undefined term, VERIFIED"]) == (
+        "30", "12", "30", "24", "12", "24", "6", "6", "none")
+    assert generated[3] == ("On 12 of 30 spellings that empty a domain, the solvers agree with the checker's wrong "
+                            "VERIFIED; the well-formedness rule flags all 30.")
+    blind = ("On 12 of the 24 spellings with an empty domain (a reversed range or a negative bound), the solvers agree "
+             "with the checker's wrong VERIFIED; the well-formedness rule flags all 24. The 6 \\code{uR/uR} spellings have an "
+             "undefined term, not an empty domain: the domain is not empty, but a term is undefined where $u_R = 0$ (the "
+             "checker said UNKNOWN, VERIFIED on none; flagged by the rule: 6;")
+    assert generated[3] not in rintro and rintro.count(blind) == 1, blind
+    for s in generated[:3]:
         assert s in rintro, s
         assert rintro.count(s) == 1, s
     assert generated[0] + " " + generated[1] in rintro                     # the split follows (i) directly
     assert "\\label{tab:diff}" in intro and "Table~\\ref{tab:diff}" in front
     # the three sentences stand next to each other in the section, with their clauses between them
-    at = [rintro.index(s) for s in generated]
+    at = [rintro.index(s) for s in generated[:3]] + [rintro.index(blind)]
     assert at[0] < at[1] < at[3] < at[2] and at[2] - at[0] < 7000
     for clause in ("the solvers answer fails on a sentence that is only sufficient for the claim",
                    "a coverage loss of the checker; the solvers did better there",
