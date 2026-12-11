@@ -1762,7 +1762,7 @@ def test_trust_section_says_which_searches_are_replayed_today():
 
 OFF_HISTORY = {"0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down",
                "91f73b8": "the commit of the Lean run that the store on main is carried from: a work branch, rebased "
-                          "at its merge (to 6d17b4b; its twin on main, where the key begins: "
+                          "at its merge (to 576ccf7; its twin on main, where the key begins: "
                           "paper_numbers.MAIN_MEASURED_TWIN)"}
 
 
@@ -2518,7 +2518,7 @@ def test_pass5_overclaims_definitions_and_one_unit_per_count():
     lc = _out("lean_current")
     # (2026-12-02: the run at d8689dd was made on a work branch rebased before its merge, so the measured commit is
     # off the history again and the twin is another commit, as for 991f974 and 0830584)
-    assert (lc["main: measured commit"], lc["main: twin on main"]) == ("91f73b8", "6bc7a6a")
+    assert (lc["main: measured commit"], lc["main: twin on main"]) == ("91f73b8", "a8c095b")
     assert lc["main: measured commit"] in OFF_HISTORY and lc["main: twin on main"] not in OFF_HISTORY
     # (pass 6: the row names the commit of main with the same key; test_the_measured_lean_run_has_a_twin_on_main.
     # Since 2026-12-02 the row names the measured commit, off main, and the twin it is carried to)
@@ -2785,7 +2785,7 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     # the all-n layer. The branch was rebased onto main before its merge, so d8689dd is in no public ref; the twin is
     # the commit where the run's key begins on the rebased history (measure_lean.commit_with_key; the store's key is
     # content, so the rebase keeps it)
-    assert out["main: twin on main"] == pn.MAIN_MEASURED_TWIN[:7] == "6bc7a6a"
+    assert out["main: twin on main"] == pn.MAIN_MEASURED_TWIN[:7] == "a8c095b"
     assert out["main: measured commit"] == "91f73b8" and out["main: measured commit"] in OFF_HISTORY
     assert out["main: twin on main"] not in OFF_HISTORY
     tex = " ".join(_tex_sources()["main.tex"].split())
@@ -2821,8 +2821,8 @@ def test_the_measured_lean_run_has_a_twin_on_main():
     ml = _measure_lean()
     store = json.loads(pn.MAIN_MEASURED_STORE.read_text())
     assert store["file_commit"].startswith(out["main: measured commit"])
-    # `commit` and `file_commit` are commits of the work branch, rebased away at the merge (5c1b97e -> 95797f7,
-    # 91f73b8 -> 6d17b4b): their keys can be read only in a clone that still has them (not CI); the twin's below
+    # `commit` and `file_commit` are commits of the work branch, rebased away at the merge (5c1b97e -> 7c9da1c,
+    # 91f73b8 -> 576ccf7): their keys can be read only in a clone that still has them (not CI); the twin's below
     if all(_git("cat-file", "-e", store[k] + "^{commit}").returncode == 0 for k in ("commit", "file_commit")):
         assert ml.lean_key(store["commit"]) == ml.lean_key(store["file_commit"]) == store["key"]
     assert ml.lean_key(pn.MAIN_MEASURED_TWIN) == store["key"]
