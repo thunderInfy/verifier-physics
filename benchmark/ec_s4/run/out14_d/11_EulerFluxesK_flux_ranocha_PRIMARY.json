@@ -1,0 +1,544 @@
+{
+ "label": "Batch D: authored, not harvested; one author, a model like the reader's (the author is a model of the same family as the one that wrote and reviewed the reader, so blind spots shared by the two are a risk this batch cannot measure); named gap: D does not test near-diagonal formula-switch bugs (no key of D has as its only error a wrong series or a wrong switch point within 5% of the diagonal).",
+ "n": 11,
+ "key": "EulerFluxesK:flux_ranocha",
+ "reading": "PRIMARY",
+ "reader": {
+  "verdict": "UNKNOWN",
+  "reason": "arithmetic macro: @muladd (block level)",
+  "reason_code": "arithmetic macro",
+  "tags": []
+ },
+ "counted": {
+  "verdict": "UNKNOWN",
+  "reason": "package-level overload: sqrt at src/auxiliary/math.jl:7 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/auxiliary/math.jl:7 not reduced: body is not one expression)))",
+  "reason_code": "package-level overload",
+  "tags": [],
+  "scope_line": null,
+  "scope_assumptions": [],
+  "verdict_text": "UNKNOWN: package-level overload: sqrt at src/auxiliary/math.jl:7 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/auxiliary/math.jl:7 not reduced: body is not one expression)))"
+ },
+ "tripwire_a3": {
+  "a2_fired": true,
+  "fired": true,
+  "remaining": [
+   {
+    "name": "sqrt",
+    "where": "src/auxiliary/math.jl:7",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Real)",
+    "a3": "A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/auxiliary/math.jl:7 not reduced: body is not one expression))"
+   },
+   {
+    "name": "log",
+    "where": "src/auxiliary/math.jl:12",
+    "form": "unqualified",
+    "why": "every argument builtin numeric or unannotated (Real)",
+    "a3": "A3'-1: not accepted (operator overload: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression))"
+   },
+   {
+    "name": "inv_ln_mean",
+    "where": "src/auxiliary/math.jl:34",
+    "form": "unqualified",
+    "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean",
+    "a3": "A3'-1: not accepted (operator overload: inv_ln_mean (inv_ln_mean(RealT, RealT) at src/auxiliary/math.jl:34 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression)))"
+   },
+   {
+    "name": "inv_ln_mean",
+    "where": "src/auxiliary/math.jl:41",
+    "form": "unqualified",
+    "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean",
+    "a3": "A3'-1: not accepted (operator overload: inv_ln_mean (inv_ln_mean(RealT, RealT) at src/auxiliary/math.jl:34 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression)))"
+   },
+   {
+    "name": "ln_mean",
+    "where": "src/auxiliary/math.jl:25",
+    "form": "unqualified",
+    "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+    "a3": "A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/auxiliary/math.jl:25 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression)))"
+   },
+   {
+    "name": "ln_mean",
+    "where": "src/auxiliary/math.jl:32",
+    "form": "unqualified",
+    "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+    "a3": "A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/auxiliary/math.jl:25 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression)))"
+   }
+  ],
+  "discharged": [],
+  "scope_line": null,
+  "preference_settings": [],
+  "tags": []
+ },
+ "wall_s": 0.261,
+ "harness_error": null,
+ "result": {
+  "verdict": "UNKNOWN",
+  "reason": "arithmetic macro: @muladd (block level)",
+  "tags": [],
+  "certificate": {
+   "schema": "ec_s4_reader_certificate/1",
+   "key": {
+    "id": "EulerFluxesK:flux_ranocha",
+    "file": "src/equations/compressible_euler_2d.jl",
+    "line": 39,
+    "name": "flux_ranocha",
+    "system": "euler2d",
+    "method": {
+     "name": "flux_ranocha",
+     "loc": "src/equations/compressible_euler_2d.jl:39",
+     "params": [
+      [
+       "u_ll",
+       null
+      ],
+      [
+       "u_rr",
+       null
+      ],
+      [
+       "normal_direction",
+       "AbstractVector"
+      ],
+      [
+       "equations",
+       "CompressibleEulerEquations2D"
+      ]
+     ]
+    }
+   },
+   "reading": "PRIMARY",
+   "r0_order": [
+    "R0.1: arithmetic macro (scope)",
+    "R0.2: unparsed (parse)",
+    "R0.3: arithmetic macro (expression)",
+    "R0.4: loop",
+    "R0.5: mutation",
+    "R0.6: operator overload",
+    "R0.7: external call",
+    "R0.8: non-smooth or exp",
+    "R0.9: unregistered helper",
+    "R0.10: data-dependent branch",
+    "R0.11: literal",
+    "R0.12: unparsed (surface)",
+    "R0.13: ln of non-monomial",
+    "R0.14: sqrt of non-monomial",
+    "R0.15: helper argument sign",
+    "R0.16: denominator sign",
+    "R0.17: type-specialised dispatch",
+    "R0.18: float constant"
+   ],
+   "atoms": {
+    "state": "rho_S, w<i>_S, p_S (Euler); h_S, w<i>_S (shallow water); u_S (Burgers, advection); S in L, R",
+    "parameters": "G = gamma - 1 > 0 (gamma = G + 1, READER_RULES P1), g > 0, a",
+    "normal": "n1..nd symbolic, not unit (M2)",
+    "logs": "lam(x) = ln x for positive atoms; lam(gamma); lam[c] = ln c, one atom per rational c != 1",
+    "roots": "positive atoms carry half-integer exponents (x^(1/2)^2 = x); c[q]^(1/2) = sqrt(q)"
+   },
+   "continuity_sentence": "(ii) holds as a formal identity on the open dense set where helper denominators are nonzero; both sides are continuous on the domain under N4, so it holds on the whole domain.",
+   "direction": "normal",
+   "static": {
+    "macros": [
+     {
+      "name": "muladd",
+      "scope": "block",
+      "loc": "src/equations/compressible_euler_2d.jl:16",
+      "function": "flux_ranocha src/equations/compressible_euler_2d.jl:39"
+     },
+     {
+      "name": "inline",
+      "scope": "function",
+      "loc": "src/equations/compressible_euler_2d.jl:39",
+      "function": "flux_ranocha src/equations/compressible_euler_2d.jl:39"
+     },
+     {
+      "name": "muladd",
+      "scope": "block",
+      "loc": "src/auxiliary/math.jl:23",
+      "function": "ln_mean src/auxiliary/math.jl:25"
+     },
+     {
+      "name": "muladd",
+      "scope": "block",
+      "loc": "src/auxiliary/math.jl:23",
+      "function": "ln_mean src/auxiliary/math.jl:32"
+     },
+     {
+      "name": "muladd",
+      "scope": "block",
+      "loc": "src/auxiliary/math.jl:23",
+      "function": "inv_ln_mean src/auxiliary/math.jl:34"
+     },
+     {
+      "name": "muladd",
+      "scope": "block",
+      "loc": "src/auxiliary/math.jl:23",
+      "function": "inv_ln_mean src/auxiliary/math.jl:41"
+     },
+     {
+      "name": "muladd",
+      "scope": "block",
+      "loc": "src/equations/compressible_euler_2d.jl:16",
+      "function": "cons2prim src/equations/compressible_euler_2d.jl:18"
+     },
+     {
+      "name": "inline",
+      "scope": "function",
+      "loc": "src/equations/compressible_euler_2d.jl:18",
+      "function": "cons2prim src/equations/compressible_euler_2d.jl:18"
+     }
+    ],
+    "annotations_counted": {
+     "inline": 2
+    },
+    "helpers": [
+     {
+      "name": "inv_ln_mean",
+      "rule": "N4 [helper:math], body read (A3' M4/M5)",
+      "source": [
+       {
+        "loc": "src/auxiliary/math.jl:34",
+        "branch": [
+         "f2 < convert(RealT, 1.0e-5)"
+        ],
+        "literals": [
+         "2",
+         "1.0e-5",
+         "2",
+         "2",
+         "3",
+         "2",
+         "5",
+         "2",
+         "7"
+        ],
+        "macros": [
+         [
+          "muladd",
+          "block",
+          23
+         ],
+         [
+          "inline",
+          "function",
+          34
+         ]
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:41",
+        "branch": [],
+        "literals": [],
+        "macros": [
+         [
+          "muladd",
+          "block",
+          23
+         ],
+         [
+          "inline",
+          "function",
+          41
+         ]
+        ]
+       }
+      ],
+      "a3": {
+       "name": "inv_ln_mean",
+       "ok": false,
+       "code": "operator overload",
+       "detail": "inv_ln_mean (inv_ln_mean(RealT, RealT) at src/auxiliary/math.jl:34 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression))",
+       "methods": [
+        {
+         "loc": "src/auxiliary/math.jl:41",
+         "signature": "inv_ln_mean(Real, Real)",
+         "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+         "assumes": []
+        }
+       ],
+       "excluded": [],
+       "failed": [
+        {
+         "loc": "src/auxiliary/math.jl:34",
+         "signature": "inv_ln_mean(RealT, RealT)",
+         "why": "its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression)"
+        }
+       ]
+      }
+     },
+     {
+      "name": "ln_mean",
+      "rule": "N4 [helper:math], body read (A3' M4/M5)",
+      "source": [
+       {
+        "loc": "src/auxiliary/math.jl:25",
+        "branch": [
+         "f2 < convert(RealT, 1.0e-5)"
+        ],
+        "literals": [
+         "2",
+         "1.0e-5",
+         "2",
+         "2",
+         "3",
+         "2",
+         "5",
+         "2",
+         "7"
+        ],
+        "macros": [
+         [
+          "muladd",
+          "block",
+          23
+         ],
+         [
+          "inline",
+          "function",
+          25
+         ]
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:32",
+        "branch": [],
+        "literals": [],
+        "macros": [
+         [
+          "muladd",
+          "block",
+          23
+         ],
+         [
+          "inline",
+          "function",
+          32
+         ]
+        ]
+       }
+      ],
+      "a3": {
+       "name": "ln_mean",
+       "ok": false,
+       "code": "operator overload",
+       "detail": "ln_mean (ln_mean(RealT, RealT) at src/auxiliary/math.jl:25 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression))",
+       "methods": [
+        {
+         "loc": "src/auxiliary/math.jl:32",
+         "signature": "ln_mean(Real, Real)",
+         "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+         "assumes": []
+        }
+       ],
+       "excluded": [],
+       "failed": [
+        {
+         "loc": "src/auxiliary/math.jl:25",
+         "signature": "ln_mean(RealT, RealT)",
+         "why": "its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression)"
+        }
+       ]
+      }
+     }
+    ],
+    "reachable": [
+     {
+      "name": "flux_ranocha",
+      "loc": "src/equations/compressible_euler_2d.jl:39"
+     },
+     {
+      "name": "cons2prim",
+      "loc": "src/equations/compressible_euler_2d.jl:18"
+     }
+    ],
+    "constructors": {
+     "CompressibleEulerEquations2D": "src/equations/compressible_euler_2d.jl:10"
+    },
+    "file_tags": [],
+    "files_read": [
+     "src/equations/compressible_euler_2d.jl",
+     "src/auxiliary/math.jl"
+    ],
+    "operator_overloads": [
+     {
+      "name": "sqrt",
+      "loc": "src/auxiliary/math.jl:7",
+      "form": "unqualified"
+     },
+     {
+      "name": "log",
+      "loc": "src/auxiliary/math.jl:12",
+      "form": "unqualified"
+     }
+    ],
+    "package_math": [],
+    "package_math_refused": [
+     {
+      "name": "sqrt",
+      "ok": false,
+      "code": "operator overload",
+      "detail": "sqrt (sqrt(Real) at src/auxiliary/math.jl:7 not reduced: body is not one expression)",
+      "methods": [],
+      "excluded": [],
+      "failed": [
+       {
+        "loc": "src/auxiliary/math.jl:7",
+        "signature": "sqrt(Real)",
+        "why": "body is not one expression"
+       }
+      ],
+      "loc": "src/auxiliary/math.jl:7"
+     },
+     {
+      "name": "log",
+      "ok": false,
+      "code": "operator overload",
+      "detail": "log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression)",
+      "methods": [],
+      "excluded": [],
+      "failed": [
+       {
+        "loc": "src/auxiliary/math.jl:12",
+        "signature": "log(Real)",
+        "why": "body is not one expression"
+       }
+      ],
+      "loc": "src/auxiliary/math.jl:12"
+     },
+     {
+      "name": "ln_mean",
+      "ok": false,
+      "code": "operator overload",
+      "detail": "ln_mean (ln_mean(RealT, RealT) at src/auxiliary/math.jl:25 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression))",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:32",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": [
+       {
+        "loc": "src/auxiliary/math.jl:25",
+        "signature": "ln_mean(RealT, RealT)",
+        "why": "its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression)"
+       }
+      ],
+      "loc": "src/auxiliary/math.jl:25"
+     },
+     {
+      "name": "inv_ln_mean",
+      "ok": false,
+      "code": "operator overload",
+      "detail": "inv_ln_mean (inv_ln_mean(RealT, RealT) at src/auxiliary/math.jl:34 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression))",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:41",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": [
+       {
+        "loc": "src/auxiliary/math.jl:34",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "why": "its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression)"
+       }
+      ],
+      "loc": "src/auxiliary/math.jl:34"
+     }
+    ],
+    "preferences": [],
+    "preference_dead": [],
+    "overloads_unused": []
+   },
+   "preference_settings": [],
+   "scope_assumptions": [],
+   "reasons_all": [
+    {
+     "rank": "R0.1",
+     "code": "arithmetic macro",
+     "detail": "@muladd (block level)",
+     "loc": "src/equations/compressible_euler_2d.jl:16"
+    },
+    {
+     "rank": "R0.1",
+     "code": "arithmetic macro",
+     "detail": "@muladd (block level)",
+     "loc": "src/auxiliary/math.jl:23"
+    },
+    {
+     "rank": "R0.1",
+     "code": "arithmetic macro",
+     "detail": "@muladd (block level)",
+     "loc": "src/auxiliary/math.jl:23"
+    },
+    {
+     "rank": "R0.1",
+     "code": "arithmetic macro",
+     "detail": "@muladd (block level)",
+     "loc": "src/auxiliary/math.jl:23"
+    },
+    {
+     "rank": "R0.1",
+     "code": "arithmetic macro",
+     "detail": "@muladd (block level)",
+     "loc": "src/auxiliary/math.jl:23"
+    },
+    {
+     "rank": "R0.1",
+     "code": "arithmetic macro",
+     "detail": "@muladd (block level)",
+     "loc": "src/equations/compressible_euler_2d.jl:16"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "sqrt",
+     "loc": "src/auxiliary/math.jl:7"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "log",
+     "loc": "src/auxiliary/math.jl:12"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "ln_mean",
+     "loc": "src/auxiliary/math.jl:25"
+    },
+    {
+     "rank": "R0.6",
+     "code": "operator overload",
+     "detail": "inv_ln_mean",
+     "loc": "src/auxiliary/math.jl:34"
+    }
+   ],
+   "literals": [],
+   "literal_counts": {
+    "read": 0,
+    "inexact_binary": 0,
+    "float32": 0
+   },
+   "inlined": [],
+   "tags": [],
+   "reader_verdict": "UNKNOWN",
+   "reason": "arithmetic macro: @muladd (block level)",
+   "reason_code": "arithmetic macro"
+  },
+  "sha256": "6a780c14be09cea11a4595a017ce8f22e51ab55a7b6432aea5d032482981bd2b",
+  "timing": {
+   "identity_s": 0.049
+  },
+  "recheck": null,
+  "harness": {
+   "files_given": 3
+  }
+ }
+}

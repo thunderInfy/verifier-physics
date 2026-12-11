@@ -1,0 +1,2331 @@
+{
+ "label": "Batch D: authored, not harvested; one author, a model like the reader's (the author is a model of the same family as the one that wrote and reviewed the reader, so blind spots shared by the two are a risk this batch cannot measure); named gap: D does not test near-diagonal formula-switch bugs (no key of D has as its only error a wrong series or a wrong switch point within 5% of the diagonal).",
+ "packages": {
+  "BurgersSplitA": {
+   "a2_hits": [],
+   "a2_fired": false,
+   "discharged": [],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/BurgersSplitA.jl",
+    "src/inviscid_burgers_1d.jl"
+   ]
+  },
+  "BurgersSplitB": {
+   "a2_hits": [],
+   "a2_fired": false,
+   "discharged": [],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/BurgersSplitB.jl",
+    "src/equations.jl",
+    "src/numerical_fluxes.jl"
+   ]
+  },
+  "BurgersSplitC": {
+   "a2_hits": [],
+   "a2_fired": false,
+   "discharged": [],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/BurgersSplitC.jl",
+    "src/equations.jl",
+    "src/split_form.jl"
+   ]
+  },
+  "BurgersSplitD": {
+   "a2_hits": [],
+   "a2_fired": false,
+   "discharged": [],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/BurgersSplitD.jl",
+    "src/inviscid_burgers_1d.jl",
+    "src/linear_algebra.jl"
+   ]
+  },
+  "BurgersSplitE": {
+   "a2_hits": [],
+   "a2_fired": false,
+   "discharged": [],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/BurgersSplitE.jl",
+    "src/equation.jl",
+    "src/fluxes.jl"
+   ]
+  },
+  "BurgersSplitF": {
+   "a2_hits": [],
+   "a2_fired": false,
+   "discharged": [],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/BurgersSplitF.jl",
+    "src/equations/inviscid_burgers_1d.jl",
+    "src/equations/numerical_fluxes.jl"
+   ]
+  },
+  "EulerFluxesA": {
+   "a2_hits": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:26",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:33",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:12",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:19",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:26",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:26",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:33",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:33",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:26",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:33",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:12",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:12",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:19",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:19",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:12",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:19",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [
+    "overload:package-math"
+   ],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesA.jl",
+    "src/auxiliary/math.jl",
+    "src/equations.jl",
+    "src/fluxes.jl"
+   ]
+  },
+  "EulerFluxesB": {
+   "a2_hits": [],
+   "a2_fired": false,
+   "discharged": [],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesB.jl",
+    "src/equations.jl",
+    "src/flux_chandrashekar.jl",
+    "src/logmean.jl",
+    "src/primitives.jl"
+   ]
+  },
+  "EulerFluxesC": {
+   "a2_hits": [
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:7",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:15",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:7",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:7",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `xi2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:15",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:15",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:7",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `xi2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:15",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [
+    "overload:package-math"
+   ],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesC.jl",
+    "src/auxiliary/math.jl",
+    "src/equations/compressible_euler_1d.jl",
+    "src/fluxes/ismail_roe.jl"
+   ]
+  },
+  "EulerFluxesD": {
+   "a2_hits": [
+    {
+     "name": "sqrt",
+     "where": "src/EulerFluxesD.jl:8",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)"
+    },
+    {
+     "name": "log",
+     "where": "src/EulerFluxesD.jl:13",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:2",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:9",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [],
+   "remaining": [
+    {
+     "name": "sqrt",
+     "where": "src/EulerFluxesD.jl:8",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)",
+     "a3": "A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/EulerFluxesD.jl:8 not reduced: body is not one expression))"
+    },
+    {
+     "name": "log",
+     "where": "src/EulerFluxesD.jl:13",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)",
+     "a3": "A3'-1: not accepted (operator overload: log (log(Real) at src/EulerFluxesD.jl:13 not reduced: body is not one expression))"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:2",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/math.jl:2 not reduced: its log is the package's log, which is not log: log (log(Real) at src/EulerFluxesD.jl:13 not reduced: body is not one expression)))"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:9",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/math.jl:2 not reduced: its log is the package's log, which is not log: log (log(Real) at src/EulerFluxesD.jl:13 not reduced: body is not one expression)))"
+    }
+   ],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [],
+   "fired": true,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesD.jl",
+    "src/compressible_euler_1d.jl",
+    "src/math.jl"
+   ]
+  },
+  "EulerFluxesE": {
+   "a2_hits": [
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/means.jl:9",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/means.jl:17",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [],
+   "remaining": [
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/means.jl:9",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: not accepted (type-specialised dispatch: ln_mean: ln_mean(Real, Real) at src/auxiliary/means.jl:17 is not ln_mean (ln_mean(splat) in a helper), and a number type selects it over another method: ln_mean(Real, Real) at src/auxiliary/means.jl:17 vs ln_mean(RealT, RealT) at src/auxiliary/means.jl:9)"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/means.jl:17",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: not accepted (type-specialised dispatch: ln_mean: ln_mean(Real, Real) at src/auxiliary/means.jl:17 is not ln_mean (ln_mean(splat) in a helper), and a number type selects it over another method: ln_mean(Real, Real) at src/auxiliary/means.jl:17 vs ln_mean(RealT, RealT) at src/auxiliary/means.jl:9)"
+    }
+   ],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [],
+   "fired": true,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesE.jl",
+    "src/auxiliary/means.jl",
+    "src/equations.jl",
+    "src/two_point_fluxes.jl"
+   ]
+  },
+  "EulerFluxesF": {
+   "a2_hits": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:23",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:30",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:8",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:16",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:23",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:23",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `t < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:30",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:30",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:23",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `t < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:30",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "remaining": [
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:8",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/math.jl:8 not reduced: atan(z) in a helper))"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:16",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/math.jl:8 not reduced: atan(z) in a helper))"
+    }
+   ],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [
+    "overload:package-math"
+   ],
+   "fired": true,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesF.jl",
+    "src/equations.jl",
+    "src/flux_ranocha.jl",
+    "src/math.jl"
+   ]
+  },
+  "EulerFluxesG": {
+   "a2_hits": [
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:3",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:10",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:3",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:3",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:10",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:10",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:3",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:10",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [
+    "overload:package-math"
+   ],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesG.jl",
+    "src/auxiliary/math.jl",
+    "src/equations/compressible_euler_2d.jl",
+    "src/equations/fluxes_2d.jl"
+   ]
+  },
+  "EulerFluxesH": {
+   "a2_hits": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:20",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:27",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:6",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:13",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:20",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:20",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:27",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:27",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:20",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:27",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:6",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:6",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:13",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:13",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:6",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:13",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [
+    "overload:package-math"
+   ],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesH.jl",
+    "src/compressible_euler_2d.jl",
+    "src/linear_algebra.jl",
+    "src/math.jl"
+   ]
+  },
+  "EulerFluxesI": {
+   "a2_hits": [
+    {
+     "name": "sqrt",
+     "where": "src/auxiliary/math.jl:6",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)"
+    },
+    {
+     "name": "log",
+     "where": "src/auxiliary/math.jl:11",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:22",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:30",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [],
+   "remaining": [
+    {
+     "name": "sqrt",
+     "where": "src/auxiliary/math.jl:6",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)",
+     "a3": "A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/auxiliary/math.jl:6 not reduced: body is not one expression))"
+    },
+    {
+     "name": "log",
+     "where": "src/auxiliary/math.jl:11",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)",
+     "a3": "A3'-1: not accepted (operator overload: log (log(Real) at src/auxiliary/math.jl:11 not reduced: body is not one expression))"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:22",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/auxiliary/math.jl:22 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:11 not reduced: body is not one expression)))"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:30",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/auxiliary/math.jl:22 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:11 not reduced: body is not one expression)))"
+    }
+   ],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [],
+   "fired": true,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesI.jl",
+    "src/auxiliary/math.jl",
+    "src/equations/compressible_euler_2d.jl",
+    "src/fluxes/ismail_roe.jl"
+   ]
+  },
+  "EulerFluxesJ": {
+   "a2_hits": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:12",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:19",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:3",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:10",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:12",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:12",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `t < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:19",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:19",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:12",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `t < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:19",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:3",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:3",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `t < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:10",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:10",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:3",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `t < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:10",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [
+    "overload:package-math"
+   ],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesJ.jl",
+    "src/equations.jl",
+    "src/flux_ranocha.jl",
+    "src/math.jl"
+   ]
+  },
+  "EulerFluxesK": {
+   "a2_hits": [
+    {
+     "name": "sqrt",
+     "where": "src/auxiliary/math.jl:7",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)"
+    },
+    {
+     "name": "log",
+     "where": "src/auxiliary/math.jl:12",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)"
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:34",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:41",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:25",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:32",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [],
+   "remaining": [
+    {
+     "name": "sqrt",
+     "where": "src/auxiliary/math.jl:7",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)",
+     "a3": "A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/auxiliary/math.jl:7 not reduced: body is not one expression))"
+    },
+    {
+     "name": "log",
+     "where": "src/auxiliary/math.jl:12",
+     "form": "unqualified",
+     "why": "every argument builtin numeric or unannotated (Real)",
+     "a3": "A3'-1: not accepted (operator overload: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression))"
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:34",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: not accepted (operator overload: inv_ln_mean (inv_ln_mean(RealT, RealT) at src/auxiliary/math.jl:34 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression)))"
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:41",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: not accepted (operator overload: inv_ln_mean (inv_ln_mean(RealT, RealT) at src/auxiliary/math.jl:34 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression)))"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:25",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/auxiliary/math.jl:25 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression)))"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:32",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/auxiliary/math.jl:25 not reduced: its log is the package's log, which is not log: log (log(Real) at src/auxiliary/math.jl:12 not reduced: body is not one expression)))"
+    }
+   ],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [],
+   "fired": true,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesK.jl",
+    "src/auxiliary/math.jl",
+    "src/equations/compressible_euler_2d.jl"
+   ]
+  },
+  "EulerFluxesL": {
+   "a2_hits": [
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:10",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:17",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:10",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:10",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `xi2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:17",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:17",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:10",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `xi2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:17",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [
+    "overload:package-math"
+   ],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesL.jl",
+    "src/compressible_euler_2d.jl",
+    "src/math.jl",
+    "src/numerical_fluxes.jl"
+   ]
+  },
+  "EulerFluxesM": {
+   "a2_hits": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:27",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:34",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:13",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:20",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:27",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:27",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `q < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:34",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:34",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:27",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `q < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:34",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:13",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:13",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `q < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:20",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:20",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:13",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `q < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:20",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [
+    "overload:package-math"
+   ],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesM.jl",
+    "src/auxiliary/math.jl",
+    "src/equations/compressible_euler_3d.jl",
+    "src/equations/ranocha_3d.jl"
+   ]
+  },
+  "EulerFluxesN": {
+   "a2_hits": [
+    {
+     "name": "ln_mean",
+     "where": "src/means.jl:3",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/means.jl:10",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [
+    {
+     "name": "ln_mean",
+     "where": "src/means.jl:3",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/means.jl:3",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/means.jl:10",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/means.jl:10",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/means.jl:3",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/means.jl:10",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [
+    "overload:package-math"
+   ],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesN.jl",
+    "src/equations.jl",
+    "src/fluxes.jl",
+    "src/means.jl"
+   ]
+  },
+  "EulerFluxesO": {
+   "a2_hits": [
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:11",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:18",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:11",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:11",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:18",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:18",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:11",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:18",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [
+    "overload:package-math"
+   ],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesO.jl",
+    "src/compressible_euler_3d.jl",
+    "src/math.jl"
+   ]
+  },
+  "EulerFluxesP": {
+   "a2_hits": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:22",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:29",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:8",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:15",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:22",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:22",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:29",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/auxiliary/math.jl:29",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:22",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:29",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:8",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:8",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:15",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:15",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:8",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:15",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [
+    "overload:package-math"
+   ],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesP.jl",
+    "src/auxiliary/math.jl",
+    "src/equations/compressible_euler_3d.jl",
+    "src/equations/numerical_fluxes_3d.jl"
+   ]
+  },
+  "EulerFluxesQ": {
+   "a2_hits": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:12",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:19",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:3",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:10",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:12",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:12",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:19",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "inv_ln_mean",
+     "where": "src/math.jl:19",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of inv_ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "inv_ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:12",
+        "signature": "inv_ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "inv_ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:19",
+        "signature": "inv_ln_mean(Real, Real)",
+        "how": "M4 forwards to inv_ln_mean(promote(x, y)...): another method of inv_ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:3",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:3",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:10",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/math.jl:10",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/math.jl:3",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/math.jl:10",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [
+    "overload:package-math"
+   ],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesQ.jl",
+    "src/compressible_euler_3d.jl",
+    "src/math.jl"
+   ]
+  },
+  "EulerFluxesR": {
+   "a2_hits": [
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:8",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean"
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:15",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean"
+    }
+   ],
+   "a2_fired": true,
+   "discharged": [
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:8",
+     "form": "unqualified",
+     "why": "applicable to Float64 (RealT, RealT); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:8",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:15",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    },
+    {
+     "name": "ln_mean",
+     "where": "src/auxiliary/math.jl:15",
+     "form": "unqualified",
+     "why": "applicable to Float64 (Real, Real); 2 applicable definitions of ln_mean",
+     "a3": "A3'-1: accepted",
+     "judgment": {
+      "name": "ln_mean",
+      "ok": true,
+      "code": null,
+      "detail": "",
+      "methods": [
+       {
+        "loc": "src/auxiliary/math.jl:8",
+        "signature": "ln_mean(RealT, RealT)",
+        "how": "M5 series: exact formula where `f2 < convert(RealT, 1.0e-5)` is false; the 4-term series of the log mean in f^2 = ((x - y)/(x + y))^2 for f^2 < 1/100000 (relative truncation <= 1.11e-21 <= 2^-52, [helper:math] M5)",
+        "assumes": [
+         {
+          "kind": "series",
+          "helper": "ln_mean",
+          "terms": 4,
+          "K": "1/100000",
+          "bound": 1.1111222223333383e-21
+         }
+        ]
+       },
+       {
+        "loc": "src/auxiliary/math.jl:15",
+        "signature": "ln_mean(Real, Real)",
+        "how": "M4 forwards to ln_mean(promote(x, y)...): another method of ln_mean, judged itself",
+        "assumes": []
+       }
+      ],
+      "excluded": [],
+      "failed": []
+     }
+    }
+   ],
+   "remaining": [],
+   "scope_files": [],
+   "preference_settings": [],
+   "tags": [
+    "overload:package-math"
+   ],
+   "fired": false,
+   "scope_line": null,
+   "files": [
+    "src/EulerFluxesR.jl",
+    "src/auxiliary/math.jl",
+    "src/equations/compressible_euler_3d.jl"
+   ]
+  }
+ }
+}

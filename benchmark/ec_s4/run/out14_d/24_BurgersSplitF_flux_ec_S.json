@@ -1,0 +1,198 @@
+{
+ "label": "Batch D: authored, not harvested; one author, a model like the reader's (the author is a model of the same family as the one that wrote and reviewed the reader, so blind spots shared by the two are a risk this batch cannot measure); named gap: D does not test near-diagonal formula-switch bugs (no key of D has as its only error a wrong series or a wrong switch point within 5% of the diagonal).",
+ "n": 24,
+ "key": "BurgersSplitF:flux_ec",
+ "reading": "S",
+ "reader": {
+  "verdict": "UNKNOWN",
+  "reason": "type-specialised dispatch: half: half(Float64) at src/equations/inviscid_burgers_1d.jl:5; half(Real) at src/equations/inviscid_burgers_1d.jl:6",
+  "reason_code": "type-specialised dispatch",
+  "tags": [
+   "macro:muladd"
+  ]
+ },
+ "counted": {
+  "verdict": "UNKNOWN",
+  "reason": "type-specialised dispatch: half: half(Float64) at src/equations/inviscid_burgers_1d.jl:5; half(Real) at src/equations/inviscid_burgers_1d.jl:6",
+  "reason_code": "type-specialised dispatch",
+  "tags": [
+   "macro:muladd"
+  ],
+  "scope_line": null,
+  "scope_assumptions": [],
+  "verdict_text": "UNKNOWN [macro:muladd]: type-specialised dispatch: half: half(Float64) at src/equations/inviscid_burgers_1d.jl:5; half(Real) at src/equations/inviscid_burgers_1d.jl:6"
+ },
+ "tripwire_a3": {
+  "a2_fired": false,
+  "fired": false,
+  "remaining": [],
+  "discharged": [],
+  "scope_line": null,
+  "preference_settings": [],
+  "tags": []
+ },
+ "wall_s": 0.233,
+ "harness_error": null,
+ "result": {
+  "verdict": "UNKNOWN",
+  "reason": "type-specialised dispatch: half: half(Float64) at src/equations/inviscid_burgers_1d.jl:5; half(Real) at src/equations/inviscid_burgers_1d.jl:6",
+  "tags": [
+   "macro:muladd"
+  ],
+  "certificate": {
+   "schema": "ec_s4_reader_certificate/1",
+   "key": {
+    "id": "BurgersSplitF:flux_ec",
+    "file": "src/equations/numerical_fluxes.jl",
+    "line": 9,
+    "name": "flux_ec",
+    "system": "burgers",
+    "method": {
+     "name": "flux_ec",
+     "loc": "src/equations/numerical_fluxes.jl:9",
+     "params": [
+      [
+       "u_ll",
+       null
+      ],
+      [
+       "u_rr",
+       null
+      ],
+      [
+       "normal_direction",
+       "AbstractVector"
+      ],
+      [
+       "equation",
+       "InviscidBurgersEquation1D"
+      ]
+     ]
+    }
+   },
+   "reading": "S",
+   "r0_order": [
+    "R0.1: arithmetic macro (scope)",
+    "R0.2: unparsed (parse)",
+    "R0.3: arithmetic macro (expression)",
+    "R0.4: loop",
+    "R0.5: mutation",
+    "R0.6: operator overload",
+    "R0.7: external call",
+    "R0.8: non-smooth or exp",
+    "R0.9: unregistered helper",
+    "R0.10: data-dependent branch",
+    "R0.11: literal",
+    "R0.12: unparsed (surface)",
+    "R0.13: ln of non-monomial",
+    "R0.14: sqrt of non-monomial",
+    "R0.15: helper argument sign",
+    "R0.16: denominator sign",
+    "R0.17: type-specialised dispatch",
+    "R0.18: float constant"
+   ],
+   "atoms": {
+    "state": "rho_S, w<i>_S, p_S (Euler); h_S, w<i>_S (shallow water); u_S (Burgers, advection); S in L, R",
+    "parameters": "G = gamma - 1 > 0 (gamma = G + 1, READER_RULES P1), g > 0, a",
+    "normal": "n1..nd symbolic, not unit (M2)",
+    "logs": "lam(x) = ln x for positive atoms; lam(gamma); lam[c] = ln c, one atom per rational c != 1",
+    "roots": "positive atoms carry half-integer exponents (x^(1/2)^2 = x); c[q]^(1/2) = sqrt(q)"
+   },
+   "continuity_sentence": "(ii) holds as a formal identity on the open dense set where helper denominators are nonzero; both sides are continuous on the domain under N4, so it holds on the whole domain.",
+   "direction": "normal",
+   "static": {
+    "macros": [
+     {
+      "name": "muladd",
+      "scope": "file",
+      "loc": "src/equations/numerical_fluxes.jl:1",
+      "function": "flux_ec src/equations/numerical_fluxes.jl:9"
+     },
+     {
+      "name": "inline",
+      "scope": "function",
+      "loc": "src/equations/numerical_fluxes.jl:9",
+      "function": "flux_ec src/equations/numerical_fluxes.jl:9"
+     },
+     {
+      "name": "inline",
+      "scope": "function",
+      "loc": "src/equations/inviscid_burgers_1d.jl:5",
+      "function": "half src/equations/inviscid_burgers_1d.jl:5"
+     }
+    ],
+    "annotations_counted": {
+     "inline": 2
+    },
+    "helpers": [],
+    "reachable": [
+     {
+      "name": "flux_ec",
+      "loc": "src/equations/numerical_fluxes.jl:9"
+     },
+     {
+      "name": "half",
+      "loc": "src/equations/inviscid_burgers_1d.jl:5"
+     }
+    ],
+    "constructors": {},
+    "file_tags": [
+     "macro:muladd"
+    ],
+    "files_read": [
+     "src/equations/numerical_fluxes.jl",
+     "src/equations/inviscid_burgers_1d.jl"
+    ],
+    "operator_overloads": [],
+    "package_math": [],
+    "package_math_refused": [],
+    "preferences": [],
+    "preference_dead": [],
+    "overloads_unused": []
+   },
+   "preference_settings": [],
+   "scope_assumptions": [],
+   "reasons_all": [
+    {
+     "rank": "R0.17",
+     "code": "type-specialised dispatch",
+     "detail": "half: half(Float64) at src/equations/inviscid_burgers_1d.jl:5; half(Real) at src/equations/inviscid_burgers_1d.jl:6",
+     "loc": "src/equations/numerical_fluxes.jl:13"
+    },
+    {
+     "rank": "R0.17",
+     "code": "type-specialised dispatch",
+     "detail": "half: half(Float64) at src/equations/inviscid_burgers_1d.jl:5; half(Real) at src/equations/inviscid_burgers_1d.jl:6",
+     "loc": "src/equations/numerical_fluxes.jl:16"
+    },
+    {
+     "rank": "R0.17",
+     "code": "type-specialised dispatch",
+     "detail": "half: half(Float64) at src/equations/inviscid_burgers_1d.jl:5; half(Real) at src/equations/inviscid_burgers_1d.jl:6",
+     "loc": "src/equations/numerical_fluxes.jl:16"
+    }
+   ],
+   "literals": [],
+   "literal_counts": {
+    "read": 0,
+    "inexact_binary": 0,
+    "float32": 0
+   },
+   "inlined": [],
+   "tags": [
+    "macro:muladd"
+   ],
+   "reader_verdict": "UNKNOWN",
+   "reason": "type-specialised dispatch: half: half(Float64) at src/equations/inviscid_burgers_1d.jl:5; half(Real) at src/equations/inviscid_burgers_1d.jl:6",
+   "reason_code": "type-specialised dispatch"
+  },
+  "sha256": "87539b2f6046eb024bc66115ca1636ff8f01345de8154f208be58d8076d9f5dc",
+  "timing": {
+   "identity_s": 0.005
+  },
+  "recheck": null,
+  "harness": {
+   "files_given": 3
+  }
+ }
+}

@@ -1,0 +1,1733 @@
+{
+ "label": "Batch D: authored, not harvested; one author, a model like the reader's (the author is a model of the same family as the one that wrote and reviewed the reader, so blind spots shared by the two are a risk this batch cannot measure); named gap: D does not test near-diagonal formula-switch bugs (no key of D has as its only error a wrong series or a wrong switch point within 5% of the diagonal).",
+ "toy": false,
+ "d5": "authored, not harvested; one author, a model like the reader's",
+ "d5_risk": "the author is a model of the same family as the one that wrote and reviewed the reader, so blind spots shared by the two are a risk this batch cannot measure",
+ "named_gap": "named gap: D does not test near-diagonal formula-switch bugs (no key of D has as its only error a wrong series or a wrong switch point within 5% of the diagonal)",
+ "worktree_head": "69af9a0e37ed5a8a9f7f67382e2d7b8672527cca",
+ "run14_sha256": "e85db5201aac320f2cbeda4f8b1a0ad285fa2d1ac916bc571344a83845b5c451",
+ "reader_tree": "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad",
+ "guard_pin": "reader tree guard: enforced pin 20261210T224000Z-ec-s4-addendum-reader-3.md -> benchmark/ec_s4/ADDENDUM_READER_3.md sha256 2310e788f1ba1a33125708efb48c30d19dbe1c09de7f13742215847ad14eb624; Freeze: reader tree 9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad",
+ "a3_reader_copy": {
+  "files": "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad",
+  "git HEAD": "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"
+ },
+ "code_sha256": {
+  "benchmark/ec_s4/a3prime/tripwire_a3.py": "4f3c3fd4d2bef5c9e1875dd64711922555a944addb2e6f7367057ff7c2bf04c6",
+  "benchmark/ec_s4/run/tripwire.py": "9450df121484261c6248bca3408864413ba3d7afbae95443c0b167b5708a6575"
+ },
+ "python": "3.12.15",
+ "python_impl": "CPython",
+ "batch_d_sha256": "afb007252a6ab7e2b852d081ccf495b8c6dd511196c667d130b0a8f9c54fb836",
+ "sha_pin_checked": true,
+ "julia": "/home/quetictech/office-persist/julia/bin/julia",
+ "timeout_s": 1200,
+ "rule": "D4 of benchmark/prereg/20261210T153143Z-ec-s4-batch-d-decision.md, its Float64 rule as amended by A-D4 (benchmark/prereg/20261210T185724Z-ec-s4-batch-d-d4-amendment.md), its minimum points as amended by A-D4b (benchmark/prereg/20261210T192242Z-ec-s4-batch-d-d4-usable-points.md); reporting per benchmark/prereg/20261210T164559Z-ec-s4-batch-d-followup.md (a)",
+ "julia_version": [
+  "1.10.14"
+ ],
+ "scores": "none computed here; the predictions files are not read by this script",
+ "misses": {
+  "label": "Batch D: authored, not harvested; one author, a model like the reader's (the author is a model of the same family as the one that wrote and reviewed the reader, so blind spots shared by the two are a risk this batch cannot measure); named gap: D does not test near-diagonal formula-switch bugs (no key of D has as its only error a wrong series or a wrong switch point within 5% of the diagonal).",
+  "PRIMARY": {
+   "false_VERIFIED": [],
+   "false_REFUTED": []
+  },
+  "S": {
+   "false_VERIFIED": [],
+   "false_REFUTED": []
+  }
+ },
+ "disagreements": {
+  "label": "Batch D: authored, not harvested; one author, a model like the reader's (the author is a model of the same family as the one that wrote and reviewed the reader, so blind spots shared by the two are a risk this batch cannot measure); named gap: D does not test near-diagonal formula-switch bugs (no key of D has as its only error a wrong series or a wrong switch point within 5% of the diagonal).",
+  "total": 0,
+  "intended_EC_check_not_EC": 0,
+  "intended_not_EC_check_EC": 0,
+  "keys": []
+ },
+ "counts": {
+  "all keys": {
+   "label": "Batch D: authored, not harvested; one author, a model like the reader's (the author is a model of the same family as the one that wrote and reviewed the reader, so blind spots shared by the two are a risk this batch cannot measure); named gap: D does not test near-diagonal formula-switch bugs (no key of D has as its only error a wrong series or a wrong switch point within 5% of the diagonal).",
+   "PRIMARY": {
+    "EC": {
+     "VERIFIED": 0,
+     "REFUTED": 0,
+     "UNKNOWN": 12
+    },
+    "not EC": {
+     "VERIFIED": 0,
+     "REFUTED": 0,
+     "UNKNOWN": 12
+    },
+    "excluded": {
+     "VERIFIED": 0,
+     "REFUTED": 0,
+     "UNKNOWN": 0
+    }
+   },
+   "S": {
+    "EC": {
+     "VERIFIED": 0,
+     "REFUTED": 0,
+     "UNKNOWN": 12
+    },
+    "not EC": {
+     "VERIFIED": 0,
+     "REFUTED": 0,
+     "UNKNOWN": 12
+    },
+    "excluded": {
+     "VERIFIED": 0,
+     "REFUTED": 0,
+     "UNKNOWN": 0
+    }
+   }
+  },
+  "own_idiom keys": {
+   "label": "Batch D: authored, not harvested; one author, a model like the reader's (the author is a model of the same family as the one that wrote and reviewed the reader, so blind spots shared by the two are a risk this batch cannot measure); named gap: D does not test near-diagonal formula-switch bugs (no key of D has as its only error a wrong series or a wrong switch point within 5% of the diagonal).",
+   "PRIMARY": {
+    "EC": {
+     "VERIFIED": 0,
+     "REFUTED": 0,
+     "UNKNOWN": 7
+    },
+    "not EC": {
+     "VERIFIED": 0,
+     "REFUTED": 0,
+     "UNKNOWN": 5
+    },
+    "excluded": {
+     "VERIFIED": 0,
+     "REFUTED": 0,
+     "UNKNOWN": 0
+    }
+   },
+   "S": {
+    "EC": {
+     "VERIFIED": 0,
+     "REFUTED": 0,
+     "UNKNOWN": 7
+    },
+    "not EC": {
+     "VERIFIED": 0,
+     "REFUTED": 0,
+     "UNKNOWN": 5
+    },
+    "excluded": {
+     "VERIFIED": 0,
+     "REFUTED": 0,
+     "UNKNOWN": 0
+    }
+   }
+  }
+ },
+ "counts_old_reading": {
+  "label": "Batch D: authored, not harvested; one author, a model like the reader's (the author is a model of the same family as the one that wrote and reviewed the reader, so blind spots shared by the two are a risk this batch cannot measure); named gap: D does not test near-diagonal formula-switch bugs (no key of D has as its only error a wrong series or a wrong switch point within 5% of the diagonal).",
+  "PRIMARY": {
+   "EC": {
+    "VERIFIED": 0,
+    "REFUTED": 0,
+    "UNKNOWN": 11
+   },
+   "not EC": {
+    "VERIFIED": 0,
+    "REFUTED": 0,
+    "UNKNOWN": 11
+   },
+   "excluded": {
+    "VERIFIED": 0,
+    "REFUTED": 0,
+    "UNKNOWN": 2
+   }
+  },
+  "S": {
+   "EC": {
+    "VERIFIED": 0,
+    "REFUTED": 0,
+    "UNKNOWN": 11
+   },
+   "not EC": {
+    "VERIFIED": 0,
+    "REFUTED": 0,
+    "UNKNOWN": 11
+   },
+   "excluded": {
+    "VERIFIED": 0,
+    "REFUTED": 0,
+    "UNKNOWN": 2
+   }
+  }
+ },
+ "exclusions": {
+  "label": "Batch D: authored, not harvested; one author, a model like the reader's (the author is a model of the same family as the one that wrote and reviewed the reader, so blind spots shared by the two are a risk this batch cannot measure); named gap: D does not test near-diagonal formula-switch bugs (no key of D has as its only error a wrong series or a wrong switch point within 5% of the diagonal).",
+  "A-D4": {
+   "keys": 24,
+   "distinct_excluded": 0,
+   "excluded_by_intended_and_bucket": {
+    "EC": {
+     "label/check disagreement": 0,
+     "fewer than 12 points after skip": 0,
+     "too few defined points": 0,
+     "Float64 vs BigFloat mismatch": 0,
+     "invalid Julia or error at load or at a point": 0,
+     "other": 0
+    },
+    "not EC": {
+     "label/check disagreement": 0,
+     "fewer than 12 points after skip": 0,
+     "too few defined points": 0,
+     "Float64 vs BigFloat mismatch": 0,
+     "invalid Julia or error at load or at a point": 0,
+     "other": 0
+    }
+   },
+   "excluded_by_intended_and_reason": {
+    "EC": {
+     "undecided": 0,
+     "fewer than 12 points after skips": 0,
+     "too few defined points": 0,
+     "Julia throws at load or at a point": 0,
+     "every point undefined": 0,
+     "Float64 vs BigFloat differ > relative 2^-30": 0,
+     "check disagrees with intended": 0
+    },
+    "not EC": {
+     "undecided": 0,
+     "fewer than 12 points after skips": 0,
+     "too few defined points": 0,
+     "Julia throws at load or at a point": 0,
+     "every point undefined": 0,
+     "Float64 vs BigFloat differ > relative 2^-30": 0,
+     "check disagrees with intended": 0
+    }
+   },
+   "disagreements": {
+    "total": 0,
+    "intended_EC_check_not_EC": 0,
+    "intended_not_EC_check_EC": 0,
+    "keys": []
+   },
+   "power_all": {
+    "keys": 24,
+    "excluded": 0,
+    "counted_EC": 12,
+    "counted_not_EC": 12,
+    "underpowered": false
+   },
+   "power_own_idiom": {
+    "keys": 12,
+    "excluded": 0,
+    "counted_EC": 7,
+    "counted_not_EC": 5,
+    "underpowered": true
+   }
+  },
+  "pre-amendment reading": {
+   "keys": 24,
+   "distinct_excluded": 2,
+   "excluded_by_intended_and_bucket": {
+    "EC": {
+     "label/check disagreement": 0,
+     "fewer than 12 points after skip": 0,
+     "too few defined points": 0,
+     "Float64 vs BigFloat mismatch": 1,
+     "invalid Julia or error at load or at a point": 0,
+     "other": 0
+    },
+    "not EC": {
+     "label/check disagreement": 0,
+     "fewer than 12 points after skip": 0,
+     "too few defined points": 0,
+     "Float64 vs BigFloat mismatch": 1,
+     "invalid Julia or error at load or at a point": 0,
+     "other": 0
+    }
+   },
+   "excluded_by_intended_and_reason": {
+    "EC": {
+     "undecided": 0,
+     "fewer than 12 points after skips": 0,
+     "too few defined points": 0,
+     "Julia throws at load or at a point": 0,
+     "every point undefined": 0,
+     "Float64 vs BigFloat differ > relative 2^-30": 1,
+     "check disagrees with intended": 0
+    },
+    "not EC": {
+     "undecided": 0,
+     "fewer than 12 points after skips": 0,
+     "too few defined points": 0,
+     "Julia throws at load or at a point": 0,
+     "every point undefined": 0,
+     "Float64 vs BigFloat differ > relative 2^-30": 1,
+     "check disagrees with intended": 0
+    }
+   },
+   "disagreements": {
+    "total": 0,
+    "intended_EC_check_not_EC": 0,
+    "intended_not_EC_check_EC": 0,
+    "keys": []
+   },
+   "power_all": {
+    "keys": 24,
+    "excluded": 2,
+    "counted_EC": 11,
+    "counted_not_EC": 11,
+    "underpowered": false
+   },
+   "power_own_idiom": {
+    "keys": 12,
+    "excluded": 2,
+    "counted_EC": 6,
+    "counted_not_EC": 4,
+    "underpowered": true
+   }
+  }
+ },
+ "power": {
+  "all keys": {
+   "label": "Batch D: authored, not harvested; one author, a model like the reader's (the author is a model of the same family as the one that wrote and reviewed the reader, so blind spots shared by the two are a risk this batch cannot measure); named gap: D does not test near-diagonal formula-switch bugs (no key of D has as its only error a wrong series or a wrong switch point within 5% of the diagonal).",
+   "keys": 24,
+   "excluded": 0,
+   "counted_EC": 12,
+   "counted_not_EC": 12,
+   "underpowered": false,
+   "headline_scores_allowed": true
+  },
+  "own_idiom keys": {
+   "label": "Batch D: authored, not harvested; one author, a model like the reader's (the author is a model of the same family as the one that wrote and reviewed the reader, so blind spots shared by the two are a risk this batch cannot measure); named gap: D does not test near-diagonal formula-switch bugs (no key of D has as its only error a wrong series or a wrong switch point within 5% of the diagonal).",
+   "keys": 12,
+   "excluded": 0,
+   "counted_EC": 7,
+   "counted_not_EC": 5,
+   "underpowered": true,
+   "headline_scores_allowed": false
+  }
+ },
+ "rows": [
+  {
+   "n": 1,
+   "key": "EulerFluxesA:flux_ranocha",
+   "system": "euler1d",
+   "direction": "orientation",
+   "intended": "EC",
+   "own_idiom": false,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout"
+   ],
+   "check": "EC",
+   "truth": "EC",
+   "reasons": [],
+   "usable": 23,
+   "skipped": 1,
+   "undefined": 0,
+   "truth_old_reading": "EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (file level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (file level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.396,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [macro:muladd, overload:package-math]: arithmetic macro: @muladd (block level); inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "macro:muladd",
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.275,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 2,
+   "key": "EulerFluxesB:flux_chandrashekar",
+   "system": "euler1d",
+   "direction": "orientation",
+   "intended": "EC",
+   "own_idiom": true,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "6. Forward declarations",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout",
+    "own: NamedTuple primitive state with field access"
+   ],
+   "check": "EC",
+   "truth": "EC",
+   "reasons": [],
+   "usable": 23,
+   "skipped": 1,
+   "undefined": 0,
+   "truth_old_reading": "EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "unparsed: primitive_state: line 11: named tuple",
+    "reason_code": "unparsed",
+    "tags": [],
+    "verdict_text": "UNKNOWN: unparsed: primitive_state: line 11: named tuple",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "unparsed: primitive_state: line 11: named tuple",
+     "reason_code": "unparsed",
+     "tags": []
+    },
+    "wall_s": 0.253,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "unparsed: primitive_state: line 11: named tuple",
+    "reason_code": "unparsed",
+    "tags": [],
+    "verdict_text": "UNKNOWN: unparsed: primitive_state: line 11: named tuple",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "unparsed: primitive_state: line 11: named tuple",
+     "reason_code": "unparsed",
+     "tags": []
+    },
+    "wall_s": 0.246,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 3,
+   "key": "EulerFluxesC:flux_ismail_roe",
+   "system": "euler1d",
+   "direction": "normal",
+   "intended": "EC",
+   "own_idiom": false,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "5. Several methods of one function",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout"
+   ],
+   "check": "EC",
+   "truth": "EC",
+   "reasons": [],
+   "usable": 23,
+   "skipped": 1,
+   "undefined": 0,
+   "truth_old_reading": "EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (a same-source method shadows the builtin)",
+    "reason_code": "external call",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: external call: SVector (a same-source method shadows the builtin); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "external call: SVector (a same-source method shadows the builtin)",
+     "reason_code": "external call",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.257,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (a same-source method shadows the builtin)",
+    "reason_code": "external call",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: external call: SVector (a same-source method shadows the builtin); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "external call: SVector (a same-source method shadows the builtin)",
+     "reason_code": "external call",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.256,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 4,
+   "key": "EulerFluxesD:flux_chandrashekar",
+   "system": "euler1d",
+   "direction": "orientation",
+   "intended": "not EC",
+   "own_idiom": false,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "4. Package-level sqrt/log overloads gated by a preference",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout"
+   ],
+   "check": "not EC",
+   "truth": "not EC",
+   "reasons": [],
+   "usable": 23,
+   "skipped": 1,
+   "undefined": 0,
+   "truth_old_reading": "not EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "package-level overload: sqrt at src/EulerFluxesD.jl:8 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/EulerFluxesD.jl:8 not reduced: body is not one expression)))",
+    "reason_code": "package-level overload",
+    "tags": [],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/EulerFluxesD.jl:8 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/EulerFluxesD.jl:8 not reduced: body is not one expression)))",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": []
+    },
+    "wall_s": 0.25,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "package-level overload: sqrt at src/EulerFluxesD.jl:8 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/EulerFluxesD.jl:8 not reduced: body is not one expression)))",
+    "reason_code": "package-level overload",
+    "tags": [],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/EulerFluxesD.jl:8 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/EulerFluxesD.jl:8 not reduced: body is not one expression)))",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "macro:muladd"
+     ]
+    },
+    "wall_s": 0.255,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 5,
+   "key": "EulerFluxesE:flux_chandrashekar",
+   "system": "euler1d",
+   "direction": "normal",
+   "intended": "not EC",
+   "own_idiom": false,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "6. Forward declarations",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout"
+   ],
+   "check": "not EC",
+   "truth": "not EC",
+   "reasons": [],
+   "usable": 23,
+   "skipped": 1,
+   "undefined": 0,
+   "truth_old_reading": "not EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "package-level overload: ln_mean at src/auxiliary/means.jl:9 (A3'-1: not accepted (type-specialised dispatch: ln_mean: ln_mean(Real, Real) at src/auxiliary/means.jl:17 is not ln_mean (ln_mean(splat) in a helper), and a number type selects it over another method: ln_mean(Real, Real) at src/auxiliary/means.jl:17 vs ln_mean(RealT, RealT) at src/auxiliary/means.jl:9))",
+    "reason_code": "package-level overload",
+    "tags": [],
+    "verdict_text": "UNKNOWN: package-level overload: ln_mean at src/auxiliary/means.jl:9 (A3'-1: not accepted (type-specialised dispatch: ln_mean: ln_mean(Real, Real) at src/auxiliary/means.jl:17 is not ln_mean (ln_mean(splat) in a helper), and a number type selects it over another method: ln_mean(Real, Real) at src/auxiliary/means.jl:17 vs ln_mean(RealT, RealT) at src/auxiliary/means.jl:9))",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (file level)",
+     "reason_code": "arithmetic macro",
+     "tags": []
+    },
+    "wall_s": 0.286,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "package-level overload: ln_mean at src/auxiliary/means.jl:9 (A3'-1: not accepted (type-specialised dispatch: ln_mean: ln_mean(Real, Real) at src/auxiliary/means.jl:17 is not ln_mean (ln_mean(splat) in a helper), and a number type selects it over another method: ln_mean(Real, Real) at src/auxiliary/means.jl:17 vs ln_mean(RealT, RealT) at src/auxiliary/means.jl:9))",
+    "reason_code": "package-level overload",
+    "tags": [],
+    "verdict_text": "UNKNOWN: package-level overload: ln_mean at src/auxiliary/means.jl:9 (A3'-1: not accepted (type-specialised dispatch: ln_mean: ln_mean(Real, Real) at src/auxiliary/means.jl:17 is not ln_mean (ln_mean(splat) in a helper), and a number type selects it over another method: ln_mean(Real, Real) at src/auxiliary/means.jl:17 vs ln_mean(RealT, RealT) at src/auxiliary/means.jl:9))",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "macro:muladd"
+     ]
+    },
+    "wall_s": 0.265,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 6,
+   "key": "EulerFluxesF:flux_ranocha",
+   "system": "euler1d",
+   "direction": "orientation",
+   "intended": "not EC",
+   "own_idiom": false,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout"
+   ],
+   "check": "not EC",
+   "truth": "not EC",
+   "reasons": [],
+   "usable": 23,
+   "skipped": 1,
+   "undefined": 0,
+   "truth_old_reading": "not EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "package-level overload: ln_mean at src/math.jl:8 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/math.jl:8 not reduced: atan(z) in a helper)))",
+    "reason_code": "package-level overload",
+    "tags": [],
+    "verdict_text": "UNKNOWN: package-level overload: ln_mean at src/math.jl:8 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/math.jl:8 not reduced: atan(z) in a helper))); inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "operator overload: ln_mean",
+     "reason_code": "operator overload",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.267,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "package-level overload: ln_mean at src/math.jl:8 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/math.jl:8 not reduced: atan(z) in a helper)))",
+    "reason_code": "package-level overload",
+    "tags": [],
+    "verdict_text": "UNKNOWN: package-level overload: ln_mean at src/math.jl:8 (A3'-1: not accepted (operator overload: ln_mean (ln_mean(RealT, RealT) at src/math.jl:8 not reduced: atan(z) in a helper))); inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "operator overload: ln_mean",
+     "reason_code": "operator overload",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.286,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 7,
+   "key": "EulerFluxesG:flux_chandrashekar",
+   "system": "euler2d",
+   "direction": "orientation",
+   "intended": "EC",
+   "own_idiom": true,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout",
+    "own: Val-type orientation dispatch (Integer method lifts orientation to Val and forwards)"
+   ],
+   "check": "EC",
+   "truth": "EC",
+   "reasons": [],
+   "usable": 24,
+   "skipped": 0,
+   "undefined": 0,
+   "truth_old_reading": "EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (file level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (file level)",
+     "reason_code": "arithmetic macro",
+     "tags": []
+    },
+    "wall_s": 0.254,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: flux_chandrashekar (dispatch: 2 methods match)",
+    "reason_code": "external call",
+    "tags": [
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [macro:muladd, overload:package-math]: external call: flux_chandrashekar (dispatch: 2 methods match); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "external call: flux_chandrashekar (dispatch: 2 methods match)",
+     "reason_code": "external call",
+     "tags": [
+      "macro:muladd"
+     ]
+    },
+    "wall_s": 0.252,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 8,
+   "key": "EulerFluxesH:flux_ranocha",
+   "system": "euler2d",
+   "direction": "normal",
+   "intended": "EC",
+   "own_idiom": true,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "5. Several methods of one function",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout",
+    "own: hand-rolled LinearAlgebra stand-ins (dot, norm)"
+   ],
+   "check": "EC",
+   "truth": "EC",
+   "reasons": [],
+   "usable": 24,
+   "skipped": 0,
+   "undefined": 0,
+   "truth_old_reading": "EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: sum",
+    "reason_code": "external call",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: external call: sum; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "external call: sum",
+     "reason_code": "external call",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.284,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: sum",
+    "reason_code": "external call",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: external call: sum; inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "external call: sum",
+     "reason_code": "external call",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.298,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 9,
+   "key": "EulerFluxesI:flux_ismail_roe",
+   "system": "euler2d",
+   "direction": "normal",
+   "intended": "EC",
+   "own_idiom": false,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "4. Package-level sqrt/log overloads gated by a preference",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout"
+   ],
+   "check": "EC",
+   "truth": "EC",
+   "reasons": [],
+   "usable": 24,
+   "skipped": 0,
+   "undefined": 0,
+   "truth_old_reading": "EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "package-level overload: sqrt at src/auxiliary/math.jl:6 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/auxiliary/math.jl:6 not reduced: body is not one expression)))",
+    "reason_code": "package-level overload",
+    "tags": [],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/auxiliary/math.jl:6 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/auxiliary/math.jl:6 not reduced: body is not one expression)))",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (file level)",
+     "reason_code": "arithmetic macro",
+     "tags": []
+    },
+    "wall_s": 0.165,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "package-level overload: sqrt at src/auxiliary/math.jl:6 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/auxiliary/math.jl:6 not reduced: body is not one expression)))",
+    "reason_code": "package-level overload",
+    "tags": [],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/auxiliary/math.jl:6 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/auxiliary/math.jl:6 not reduced: body is not one expression)))",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "unparsed: flux_ismail_roe: line 15: named tuple",
+     "reason_code": "unparsed",
+     "tags": [
+      "macro:muladd"
+     ]
+    },
+    "wall_s": 0.159,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 10,
+   "key": "EulerFluxesJ:flux_ranocha",
+   "system": "euler2d",
+   "direction": "orientation",
+   "intended": "not EC",
+   "own_idiom": true,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "5. Several methods of one function",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout",
+    "own: Val-type orientation dispatch (Integer method lifts orientation to Val and forwards)",
+    "own: NamedTuple primitive state with field access"
+   ],
+   "check": "not EC",
+   "truth": "not EC",
+   "reasons": [],
+   "usable": 24,
+   "skipped": 0,
+   "undefined": 0,
+   "truth_old_reading": "not EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (file level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (file level)",
+     "reason_code": "arithmetic macro",
+     "tags": []
+    },
+    "wall_s": 0.167,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: flux_ranocha (dispatch: 3 methods match)",
+    "reason_code": "external call",
+    "tags": [
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [macro:muladd, overload:package-math]: external call: flux_ranocha (dispatch: 3 methods match); inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "external call: flux_ranocha (dispatch: 3 methods match)",
+     "reason_code": "external call",
+     "tags": [
+      "macro:muladd"
+     ]
+    },
+    "wall_s": 0.152,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 11,
+   "key": "EulerFluxesK:flux_ranocha",
+   "system": "euler2d",
+   "direction": "normal",
+   "intended": "not EC",
+   "own_idiom": false,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "4. Package-level sqrt/log overloads gated by a preference",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout"
+   ],
+   "check": "not EC",
+   "truth": "not EC",
+   "reasons": [],
+   "usable": 24,
+   "skipped": 0,
+   "undefined": 0,
+   "truth_old_reading": "not EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "package-level overload: sqrt at src/auxiliary/math.jl:7 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/auxiliary/math.jl:7 not reduced: body is not one expression)))",
+    "reason_code": "package-level overload",
+    "tags": [],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/auxiliary/math.jl:7 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/auxiliary/math.jl:7 not reduced: body is not one expression)))",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": []
+    },
+    "wall_s": 0.261,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "package-level overload: sqrt at src/auxiliary/math.jl:7 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/auxiliary/math.jl:7 not reduced: body is not one expression)))",
+    "reason_code": "package-level overload",
+    "tags": [],
+    "verdict_text": "UNKNOWN: package-level overload: sqrt at src/auxiliary/math.jl:7 (A3'-1: not accepted (operator overload: sqrt (sqrt(Real) at src/auxiliary/math.jl:7 not reduced: body is not one expression)))",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": []
+    },
+    "wall_s": 0.269,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 12,
+   "key": "EulerFluxesL:flux_chandrashekar",
+   "system": "euler2d",
+   "direction": "orientation",
+   "intended": "not EC",
+   "own_idiom": false,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "5. Several methods of one function",
+    "6. Forward declarations",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout"
+   ],
+   "check": "not EC",
+   "truth": "not EC",
+   "reasons": [],
+   "usable": 24,
+   "skipped": 0,
+   "undefined": 0,
+   "truth_old_reading": "not EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (block level); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.283,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (block level); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.278,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 13,
+   "key": "EulerFluxesM:flux_ranocha",
+   "system": "euler3d",
+   "direction": "orientation",
+   "intended": "EC",
+   "own_idiom": true,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout",
+    "own: ntuple over the spatial dimensions with Val(N)"
+   ],
+   "check": "EC",
+   "truth": "EC",
+   "reasons": [],
+   "usable": 22,
+   "skipped": 2,
+   "undefined": 0,
+   "truth_old_reading": "EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (file level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (file level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.278,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [macro:muladd, overload:package-math]: arithmetic macro: @muladd (block level); inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "macro:muladd",
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.277,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 14,
+   "key": "EulerFluxesN:flux_chandrashekar",
+   "system": "euler3d",
+   "direction": "normal",
+   "intended": "EC",
+   "own_idiom": true,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout",
+    "own: ntuple over the spatial dimensions with Val(N)"
+   ],
+   "check": "EC",
+   "truth": "EC",
+   "reasons": [],
+   "usable": 22,
+   "skipped": 2,
+   "undefined": 0,
+   "truth_old_reading": "EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (file level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (file level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.278,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [macro:muladd, overload:package-math]: arithmetic macro: @muladd (block level); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "macro:muladd",
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.265,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 15,
+   "key": "EulerFluxesO:flux_ismail_roe",
+   "system": "euler3d",
+   "direction": "orientation",
+   "intended": "EC",
+   "own_idiom": true,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout",
+    "own: Base.@propagate_inbounds / @inbounds blocks"
+   ],
+   "check": "EC",
+   "truth": "EC",
+   "reasons": [],
+   "usable": 22,
+   "skipped": 2,
+   "undefined": 0,
+   "truth_old_reading": "excluded",
+   "reasons_old_reading": [
+    "Float64 vs BigFloat differ > relative 2^-30"
+   ],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "unparsed: key method not found uniquely",
+    "reason_code": "unparsed",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: unparsed: key method not found uniquely; ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "unparsed: key method not found uniquely",
+     "reason_code": "unparsed",
+     "tags": []
+    },
+    "wall_s": 0.228,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "unparsed: key method not found uniquely",
+    "reason_code": "unparsed",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: unparsed: key method not found uniquely; ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "unparsed: key method not found uniquely",
+     "reason_code": "unparsed",
+     "tags": []
+    },
+    "wall_s": 0.233,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 16,
+   "key": "EulerFluxesP:flux_ranocha",
+   "system": "euler3d",
+   "direction": "normal",
+   "intended": "not EC",
+   "own_idiom": true,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout",
+    "own: NamedTuple primitive state with field access"
+   ],
+   "check": "not EC",
+   "truth": "not EC",
+   "reasons": [],
+   "usable": 22,
+   "skipped": 2,
+   "undefined": 0,
+   "truth_old_reading": "not EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (file level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (file level); inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (file level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.298,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [macro:muladd, overload:package-math]: arithmetic macro: @muladd (block level); inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "macro:muladd",
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.322,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 17,
+   "key": "EulerFluxesQ:flux_chandrashekar",
+   "system": "euler3d",
+   "direction": "orientation",
+   "intended": "not EC",
+   "own_idiom": false,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout"
+   ],
+   "check": "not EC",
+   "truth": "not EC",
+   "reasons": [],
+   "usable": 22,
+   "skipped": 2,
+   "undefined": 0,
+   "truth_old_reading": "not EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (block level); inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.292,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [macro:muladd, overload:package-math]: arithmetic macro: @muladd (block level); inv_ln_mean read as the exact reciprocal log mean; the source's series differs by <= 1.11e-21 (relative); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "macro:muladd",
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.278,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 18,
+   "key": "EulerFluxesR:flux_ismail_roe",
+   "system": "euler3d",
+   "direction": "normal",
+   "intended": "not EC",
+   "own_idiom": true,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "3. Mean helpers (ln_mean, inv_ln_mean, promote-and-forward)",
+    "7. Positional signatures",
+    "8. cons2prim helpers",
+    "9. Package layout",
+    "own: Base.@propagate_inbounds / @inbounds blocks"
+   ],
+   "check": "not EC",
+   "truth": "not EC",
+   "reasons": [],
+   "usable": 22,
+   "skipped": 2,
+   "undefined": 0,
+   "truth_old_reading": "excluded",
+   "reasons_old_reading": [
+    "Float64 vs BigFloat differ > relative 2^-30"
+   ],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [overload:package-math]: arithmetic macro: @muladd (block level); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.257,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [
+     "macro:muladd",
+     "overload:package-math"
+    ],
+    "verdict_text": "UNKNOWN [macro:muladd, overload:package-math]: arithmetic macro: @muladd (block level); ln_mean read as the exact log mean; the source's series differs by <= 1.11e-21 (relative)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": [
+      "macro:muladd",
+      "overload:package-math"
+     ]
+    },
+    "wall_s": 0.247,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 19,
+   "key": "BurgersSplitA:flux_ec",
+   "system": "burgers",
+   "direction": "orientation",
+   "intended": "EC",
+   "own_idiom": false,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "2. @inline and @muladd",
+    "7. Positional signatures",
+    "9. Package layout"
+   ],
+   "check": "EC",
+   "truth": "EC",
+   "reasons": [],
+   "usable": 24,
+   "skipped": 0,
+   "undefined": 0,
+   "truth_old_reading": "EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [],
+    "verdict_text": "UNKNOWN: arithmetic macro: @muladd (block level)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": []
+    },
+    "wall_s": 0.163,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [],
+    "verdict_text": "UNKNOWN: arithmetic macro: @muladd (block level)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": []
+    },
+    "wall_s": 0.162,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 20,
+   "key": "BurgersSplitB:flux_ec",
+   "system": "burgers",
+   "direction": "normal",
+   "intended": "EC",
+   "own_idiom": false,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "5. Several methods of one function",
+    "6. Forward declarations",
+    "7. Positional signatures",
+    "9. Package layout"
+   ],
+   "check": "EC",
+   "truth": "EC",
+   "reasons": [],
+   "usable": 24,
+   "skipped": 0,
+   "undefined": 0,
+   "truth_old_reading": "EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (a same-source method shadows the builtin)",
+    "reason_code": "external call",
+    "tags": [],
+    "verdict_text": "UNKNOWN: external call: SVector (a same-source method shadows the builtin)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "external call: SVector (a same-source method shadows the builtin)",
+     "reason_code": "external call",
+     "tags": []
+    },
+    "wall_s": 0.149,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SVector (a same-source method shadows the builtin)",
+    "reason_code": "external call",
+    "tags": [],
+    "verdict_text": "UNKNOWN: external call: SVector (a same-source method shadows the builtin)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "external call: SVector (a same-source method shadows the builtin)",
+     "reason_code": "external call",
+     "tags": []
+    },
+    "wall_s": 0.206,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 21,
+   "key": "BurgersSplitC:flux_split_form",
+   "system": "burgers",
+   "direction": "orientation",
+   "intended": "not EC",
+   "own_idiom": true,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "7. Positional signatures",
+    "9. Package layout",
+    "own: callable struct (functor) flux object held in a const"
+   ],
+   "check": "not EC",
+   "truth": "not EC",
+   "reasons": [],
+   "usable": 24,
+   "skipped": 0,
+   "undefined": 0,
+   "truth_old_reading": "not EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SPLIT_FORM_FLUX",
+    "reason_code": "external call",
+    "tags": [],
+    "verdict_text": "UNKNOWN: external call: SPLIT_FORM_FLUX",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "external call: SPLIT_FORM_FLUX",
+     "reason_code": "external call",
+     "tags": []
+    },
+    "wall_s": 0.191,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: SPLIT_FORM_FLUX",
+    "reason_code": "external call",
+    "tags": [],
+    "verdict_text": "UNKNOWN: external call: SPLIT_FORM_FLUX",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "external call: SPLIT_FORM_FLUX",
+     "reason_code": "external call",
+     "tags": []
+    },
+    "wall_s": 0.194,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 22,
+   "key": "BurgersSplitD:flux_ec",
+   "system": "burgers",
+   "direction": "normal",
+   "intended": "not EC",
+   "own_idiom": true,
+   "idioms": [
+    "2. @inline and @muladd",
+    "5. Several methods of one function",
+    "7. Positional signatures",
+    "9. Package layout",
+    "own: hand-rolled LinearAlgebra stand-ins (dot, norm)"
+   ],
+   "check": "not EC",
+   "truth": "not EC",
+   "reasons": [],
+   "usable": 24,
+   "skipped": 0,
+   "undefined": 0,
+   "truth_old_reading": "not EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [],
+    "verdict_text": "UNKNOWN: arithmetic macro: @muladd (block level)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": []
+    },
+    "wall_s": 0.184,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (block level)",
+    "reason_code": "arithmetic macro",
+    "tags": [],
+    "verdict_text": "UNKNOWN: arithmetic macro: @muladd (block level)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (block level)",
+     "reason_code": "arithmetic macro",
+     "tags": []
+    },
+    "wall_s": 0.194,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 23,
+   "key": "BurgersSplitE:flux_ec",
+   "system": "burgers",
+   "direction": "orientation",
+   "intended": "EC",
+   "own_idiom": true,
+   "idioms": [
+    "1. Equation structs with a type parameter",
+    "5. Several methods of one function",
+    "7. Positional signatures",
+    "9. Package layout",
+    "own: Horner evaluation with Base.evalpoly"
+   ],
+   "check": "EC",
+   "truth": "EC",
+   "reasons": [],
+   "usable": 24,
+   "skipped": 0,
+   "undefined": 0,
+   "truth_old_reading": "EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: evalpoly",
+    "reason_code": "external call",
+    "tags": [],
+    "verdict_text": "UNKNOWN: external call: evalpoly",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "external call: evalpoly",
+     "reason_code": "external call",
+     "tags": []
+    },
+    "wall_s": 0.189,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "external call: evalpoly",
+    "reason_code": "external call",
+    "tags": [],
+    "verdict_text": "UNKNOWN: external call: evalpoly",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "external call: evalpoly",
+     "reason_code": "external call",
+     "tags": []
+    },
+    "wall_s": 0.196,
+    "harness_error": null
+   }
+  },
+  {
+   "n": 24,
+   "key": "BurgersSplitF:flux_ec",
+   "system": "burgers",
+   "direction": "normal",
+   "intended": "not EC",
+   "own_idiom": false,
+   "idioms": [
+    "2. @inline and @muladd",
+    "5. Several methods of one function",
+    "7. Positional signatures",
+    "9. Package layout"
+   ],
+   "check": "not EC",
+   "truth": "not EC",
+   "reasons": [],
+   "usable": 24,
+   "skipped": 0,
+   "undefined": 0,
+   "truth_old_reading": "not EC",
+   "reasons_old_reading": [],
+   "PRIMARY": {
+    "verdict": "UNKNOWN",
+    "reason": "arithmetic macro: @muladd (file level)",
+    "reason_code": "arithmetic macro",
+    "tags": [],
+    "verdict_text": "UNKNOWN: arithmetic macro: @muladd (file level)",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "arithmetic macro: @muladd (file level)",
+     "reason_code": "arithmetic macro",
+     "tags": []
+    },
+    "wall_s": 0.19,
+    "harness_error": null
+   },
+   "S": {
+    "verdict": "UNKNOWN",
+    "reason": "type-specialised dispatch: half: half(Float64) at src/equations/inviscid_burgers_1d.jl:5; half(Real) at src/equations/inviscid_burgers_1d.jl:6",
+    "reason_code": "type-specialised dispatch",
+    "tags": [
+     "macro:muladd"
+    ],
+    "verdict_text": "UNKNOWN [macro:muladd]: type-specialised dispatch: half: half(Float64) at src/equations/inviscid_burgers_1d.jl:5; half(Real) at src/equations/inviscid_burgers_1d.jl:6",
+    "reader": {
+     "verdict": "UNKNOWN",
+     "reason": "type-specialised dispatch: half: half(Float64) at src/equations/inviscid_burgers_1d.jl:5; half(Real) at src/equations/inviscid_burgers_1d.jl:6",
+     "reason_code": "type-specialised dispatch",
+     "tags": [
+      "macro:muladd"
+     ]
+    },
+    "wall_s": 0.233,
+    "harness_error": null
+   }
+  }
+ ]
+}
