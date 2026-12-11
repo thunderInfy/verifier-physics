@@ -175,7 +175,10 @@ def _check_near(stmts):
         for nd in J.walk_nodes(s):
             if nd.kind in FORBIDDEN_NEAR:
                 raise Refuse(f"series side has a {nd.kind}")
-            if nd.kind in ("assign", "opassign") and PM._unparen(nd.args[0]).kind in ("index", "field"):
+            # an opassign node is (op, target, value): its target is args[1] (amendment 20261211T165642Z: reading
+            # args[0], the operator text, crashed on `s += ...` in the series side)
+            target = nd.args[0] if nd.kind == "assign" else nd.args[1] if nd.kind == "opassign" else None
+            if target is not None and PM._unparen(target).kind in ("index", "field"):
                 raise Refuse("series side assigns into an index or a field")
             if nd.kind == "call" and nd.args[0].kind == "id" and nd.args[0].args[0].endswith("!"):
                 raise Refuse("series side calls a mutating function")
@@ -1057,7 +1060,8 @@ def label_text(items):
                     s += (f", bound to {h['thr_name']} = {h['thr_assign']} at {h['thr_assign_where']}, exactly "
                           f"{h['thr_exact']} for T = {h['thr_types']}")
                 elif h.get("thr_exact"):
-                    s += f", exactly {h['thr_exact']} ({h['thr_literal_type']} literal)"
+                    s += f", exactly {h['thr_exact']}" + (f" ({h['thr_literal_type']} literal)"
+                                                          if h.get("thr_literal_type") else "")
                 if h.get("thr_cmp"):
                     s += f", compared in {h['thr_cmp']}"
             s += f"): {h['hypothesis']}"
