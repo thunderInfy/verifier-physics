@@ -2315,6 +2315,105 @@ def ec_dispatch_which() -> dict:
     return {"N": n, "K": k, "not checkable": nc}
 
 
+EC_STEP2_A4 = ROOT / "benchmark" / "ec_s4" / "v4" / "out" / "STEP2_A4.md"
+
+
+def ec_a4_record() -> dict:
+    """The Julia source reader's A4 (VERIFIED-UNDER on a log-mean helper's log branch) from its committed STEP 2
+    record only (benchmark/ec_s4/v4/out/STEP2_A4.md): the round-2 refutations lost to the series branch, per batch,
+    as the last comparison (the amendment of entry 20261211T165642Z against main's record) gives them, each equal to
+    the record it compares with; the V1 sliver point, where Julia takes the series branch (its relative distance
+    from the log mean); and the four amendment toys on which A4 as merged gave VERIFIED-UNDER and the amended A4
+    UNKNOWN (W1, W2, W7, W8), with no verdict, reason, tag or label-head change on any set. No entry under
+    benchmark/prereg/ is read here."""
+    text = EC_STEP2_A4.read_text(encoding="utf-8")
+    last = text.split("## Amendment 20261211T165642Z: every change against the record", 1)[1]
+    loss = {}
+    for b, rec, now in re.findall(r"^- round 2 batch ([ABC]): 0 changed; REFUTED -> UNKNOWN 'series branch' "
+                                  r"\(a loss\): (\d+) in the record, (\d+) now$", last, re.M):
+        assert rec == now, (b, rec, now)
+        loss[b] = int(now)
+    assert sorted(loss) == ["A", "B", "C"], loss
+    changed = re.findall(r"^- [^:\n]+: (\d+) changed;", last, re.M)
+    assert len(changed) >= 11 and set(changed) == {"0"}, changed
+    sliver = re.search(r"^- V1 sliver point S \(x = 101/99, y = 1, q = 1/10000 exactly over the reals\).*?`u < 1\.0e-4` "
+                       r"true, the value is the series branch's \(true\), which differs from the log mean there by "
+                       r"([\d.]+)e-(\d+) \(relative\)", text, re.M)
+    assert sliver, "no V1 sliver line"
+    rows = {r[1]: r for r in (l.split(" | ") for l in text.splitlines() if re.match(r"\| \w+ \| [VW]\d \| ", l))}
+    merged_wrong = [e for e, r in rows.items() if e.startswith("W") and r[3] == "UNKNOWN"
+                    and r[-1].startswith("VERIFIED-UNDER;")]
+    assert merged_wrong == ["W1", "W2", "W7", "W8"], merged_wrong
+    assert all("argument y is rebound" in rows[w][-2] for w in ("W7", "W8"))
+    return {"loss A": str(loss["A"]), "loss B": str(loss["B"]), "loss C": str(loss["C"]),
+            "loss": str(sum(loss.values())),
+            "sliver mantissa": f"{float(sliver.group(1)):.2f}", "sliver exponent": sliver.group(2),
+            "merged wrong": str(len(merged_wrong)), "toys": str(len(rows))}
+
+
+CROSSFAMILY = ROOT / "benchmark" / "crossfamily"
+
+
+def crossfamily_p2() -> dict:
+    """The cross-family reader of the second paper (benchmark/crossfamily), from its committed STEP 5 report
+    (out/REPORT_STEP5.md) and the team's C2 verdict files (c2/): the four pinned headline rows (set 4 against its
+    readers r1 and r2, set 3 against its re-reads r1 and r2): same outcome, of how many, and how many of the same
+    outcomes are both readers stating none (the 3x3 table's corner); the "lower" rule per set (STEP 0: lower only
+    where the Wilson intervals do not overlap): the sets on which every flag says they overlap; and C2: the two
+    blind verdict files compared id by id (agreement before reconciliation, overall, on (c) and on (c')), and the
+    final tallies of the reconciliation file, which must equal the lead (research)'s blind tallies. No entry under
+    benchmark/prereg/ is read here."""
+    report = (CROSSFAMILY / "out" / "REPORT_STEP5.md").read_text(encoding="utf-8")
+    primary = report.split("## STEP 5 comparison rows, primary typing", 1)[1].split("## STEP 5 comparison rows, "
+                                                                                    "secondary typing", 1)[0]
+    out = {}
+    for key, head in (("s4r1", "set 4 vs set 4 r1 (primary)"), ("s4r2", "set 4 vs set 4 r2 (second reader)"),
+                      ("s3r1", "set 3 vs set 3 re-read r1"), ("s3r2", "set 3 vs set 3 re-read r2")):
+        block = primary.split(f"### {head}, typing primary", 1)[1].split("\n### ", 1)[0]
+        assert "pinned: true. Label: brief pinned to the primary's (same prompt sha256)" in block, head
+        m = re.search(r"^- \(a\) same outcome (\d+)/(\d+) \(Wilson 95% ([\d.]+)-([\d.]+)\)", block, re.M)
+        none = re.search(r"^\| none \| (\d+) \| (\d+) \| (\d+) \|$", block, re.M)
+        kinds = re.search(r"^- \(b\) same set of kinds where both state: (\d+)/(\d+);", block, re.M)
+        assert m and none and kinds, head
+        out[f"{key} same"], out[f"{key} n"], out[f"{key} none"] = m.group(1), m.group(2), none.group(3)
+        out[f"{key} b n"] = kinds.group(2)                     # (b): how many sentences both readers state
+    flags = re.findall(r"^- set (\d), ids where .*?\n((?:  - cross-family .*\n)+)", primary.split(
+        "### (a) on the within-family pair's ids, primary typing", 1)[1], re.M)
+    sets = sorted({s for s, _ in flags})
+    overlap = [s for s in sets if all(l.endswith("overlap the within-family one: True")
+                                      for s2, b in flags if s2 == s for l in b.strip().splitlines())]
+    out["sets"], out["sets not distinguishable"] = str(len(sets)), str(len(overlap))
+
+    def verdicts(path):
+        tables, cur = [], None
+        for line in (CROSSFAMILY / "c2" / path).read_text(encoding="utf-8").splitlines():
+            if re.match(r"^\| (set|id) \| ", line):
+                cur = {}
+                tables.append(cur)
+            elif cur is not None and line.startswith("| ") and not line.startswith("|---"):
+                cells = [c.strip() for c in line.strip("|").split(" | ")]
+                ident = next(c for c in cells[:2] if re.match(r"^[a-z0-9_]+:\d\d$", c))
+                cur[ident] = re.match(r"\W*(\w+)", cells[2]).group(1).upper()     # "**wrong**", "correct, ..."
+            elif not line.startswith("|"):
+                cur = None
+        assert len(tables) == 2, path
+        return tables
+    (rc, rcp), (tc, tcp) = verdicts("c2_verdicts_lead_research.md"), verdicts("c2_verdicts_lead_technical.md")
+    assert set(rc) == set(tc) and set(rcp) == set(tcp) and not set(rc) & set(rcp)
+    agree_c, agree_cp = sum(rc[i] == tc[i] for i in rc), sum(rcp[i] == tcp[i] for i in rcp)
+    out.update({"c": str(len(rc)), "c agree": str(agree_c), "c' n": str(len(rcp)), "c' agree": str(agree_cp),
+                "agree": str(agree_c + agree_cp), "of": str(len(rc) + len(rcp))})
+    rec = (CROSSFAMILY / "c2" / "c2_reconciliation.md").read_text(encoding="utf-8")
+    fin = re.search(r"^- Final: \(c\) CORRECT (\d+), WRONG (\d+)\. \(c'\) CORRECT (\d+) \([^)]*\), WRONG (\d+) ", rec, re.M)
+    assert fin, "no final line in c2_reconciliation.md"
+    c_ok, c_bad, cp_ok, cp_bad = fin.groups()
+    assert (int(c_ok), int(c_bad)) == (sum(v == "CORRECT" for v in rc.values()), sum(v == "WRONG" for v in rc.values()))
+    assert (int(cp_ok), int(cp_bad)) == (sum(v == "CORRECT" for v in rcp.values()),
+                                         sum(v == "WRONG" for v in rcp.values()))
+    out.update({"final c correct": c_ok, "final c wrong": c_bad, "final c' correct": cp_ok, "final c' wrong": cp_bad})
+    return out
+
+
 LW_TV_TEX = HERE / "lw_tv_figure.tex"
 
 
@@ -3513,6 +3612,9 @@ FAULT_ROWS = (
     # our benchmark code again: the round 6 environment comparison checked packages, not interpreters (no verdict of
     # the checker involved; the probe rerun agreed on all 23 claims)
     ("2026-12-08", "Our environment comparison, not the checker", "test harness"),
+    # a false VERIFIED-UNDER (and labels not true over their region) of the Julia source reader's A4, found by our own
+    # toys, fixed by refusing (amendment 20261211T165642Z): fault 8 of the trust section, in the checking itself
+    ("2026-12-11", "A fault of the Julia source reader under development", "told: Julia reader"),
 )
 
 
@@ -4761,6 +4863,28 @@ NUMBERS = {
     "ecdispatch.n": ("ec_dispatch_which", "N"),
     "ecdispatch.k": ("ec_dispatch_which", "K"),
     "ecdispatch.nc": ("ec_dispatch_which", "not checkable"),
+    # the reader's A4 (VERIFIED-UNDER) and its amendment of 2026-12-11 (benchmark/ec_s4/v4/out/STEP2_A4.md)
+    "eca4.loss.a": ("ec_a4_record", "loss A"),
+    "eca4.loss.b": ("ec_a4_record", "loss B"),
+    "eca4.loss.c": ("ec_a4_record", "loss C"),
+    "eca4.loss": ("ec_a4_record", "loss"),
+    "eca4.sliver": ("ec_a4_record", lambda o: f"${o['sliver mantissa']}\\times 10^{{-{o['sliver exponent']}}}$"),
+    "eca4.merged.wrong": ("ec_a4_record", "merged wrong"),
+    # the cross-family reader of the second paper (benchmark/crossfamily/out/REPORT_STEP5.md, c2/)
+    **{f"xfam.{k}.{f}": ("crossfamily_p2", f"{k} {g}") for k in ("s4r1", "s4r2", "s3r1", "s3r2")
+       for f, g in (("same", "same"), ("n", "n"), ("none", "none"), ("b", "b n"))},
+    "xfam.sets": ("crossfamily_p2", "sets"),
+    "xfam.sets.nd": ("crossfamily_p2", "sets not distinguishable"),
+    "xfam.c2.agree": ("crossfamily_p2", "agree"),
+    "xfam.c2.of": ("crossfamily_p2", "of"),
+    "xfam.c2.c": ("crossfamily_p2", "c"),
+    "xfam.c2.c.agree": ("crossfamily_p2", "c agree"),
+    "xfam.c2.cp": ("crossfamily_p2", "c' n"),
+    "xfam.c2.cp.agree": ("crossfamily_p2", "c' agree"),
+    "xfam.c2.c.correct": ("crossfamily_p2", "final c correct"),
+    "xfam.c2.c.wrong": ("crossfamily_p2", "final c wrong"),
+    "xfam.c2.cp.correct": ("crossfamily_p2", "final c' correct"),
+    "xfam.c2.cp.wrong": ("crossfamily_p2", "final c' wrong"),
 }
 NUMBERS_TEX = HERE / "numbers.tex"
 

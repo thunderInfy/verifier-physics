@@ -1685,8 +1685,8 @@ def test_related_fault_is_described_as_the_checker_answers_now():
     assert ("Known: faults 1 to 3 below, each now \\U{} (tested, not proven), fault 6, fixed in the key-path batch (now "
             "ill-posed), and fault 7, latent and fixed.") in body
     assert "the verdict now prints the assumption" not in tex and "now prints the line" not in tex
-    assert ("five fixed (one of them latent), one closed by a deny-list for the forms we tried, one padded and not "
-            "proven.") in body
+    assert ("six fixed (one of them latent, one in a reader under development), one closed by a deny-list for the "
+            "forms we tried, one padded and not proven.") in body
     assert "a related fault is open" not in tex and "(open)" not in tex and "Still open" not in tex
 
 
@@ -2709,7 +2709,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     t = _out("known_faults")
     text = pn.FAULTS_MD.read_text()
     table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
-    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 36
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 37
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
     assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("4", "1", "1")
@@ -2720,7 +2720,12 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
         "The scheme checker does not refuse `claims.positive_cfl`",
         "The cell-average checker took `reconstruction.hypotheses`",
         "The empty-set family"] and t["told: empty set"] == "3" and pn.ONE_FAULT == ("told: empty set",)
-    assert (t["told"], t["told rows"]) == ("7", "9") and 4 + 1 + 1 + 1 == 7 and 4 + 1 + 1 + 3 == 9
+    # the row of 2026-12-11: a false VERIFIED-UNDER of the Julia source reader's A4 (and labels not true over their
+    # region), found by our own toys and fixed by refusing: fault 8, its own class
+    assert [start for _, start, c in pn.FAULT_ROWS if c == "told: Julia reader"] == [
+        "A fault of the Julia source reader under development"] and t["told: Julia reader"] == "1"
+    assert "\\emph{Fault 8 (2026-12-11): a false \\textsf{VERIFIED-UNDER} in the Julia source reader.}" in _body()
+    assert (t["told"], t["told rows"]) == ("8", "10") and 4 + 1 + 1 + 1 + 1 == 8 and 4 + 1 + 1 + 3 + 1 == 10
     assert "not told yet" not in t and not [c for *_, c in pn.FAULT_ROWS if c == "not told yet"]
     # the row of 2026-11-30 on the convexity that `selects_entropy_solution_semidiscrete` assumes and does not
     # check is a fault of an assumption line (the verdict lists the assumption; no verdict of the paper has a
@@ -2763,7 +2768,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     assert [start for _, start, c in pn.FAULT_ROWS if c == "lost refutation"] == [
         "A lost refutation: `checks.positivity`", "A lost refutation, of the same cause as the row above",
         "A lost refutation, of the same cause: `linear.negative_coefficient`"] and t["lost refutation"] == "3"
-    assert 9 + 3 + 14 + 2 + 3 + 5 == 36                                              # the classes sum to the rows
+    assert 10 + 3 + 14 + 2 + 3 + 5 == 37                                              # the classes sum to the rows
     assert "And \\rn{faults.harness} rows are faults of our own test and scoring code, not of the checker" in " ".join(
         _tex_sources()["main.tex"].split())
     family = next(l for l in table if "The empty-set family" in l)
@@ -2787,8 +2792,9 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     body = _body()
     appendix = tex[tex.index("\\appendix"):]
     for said in ("the \\rn{faults.told} faults we know of in the checking itself (Section~\\ref{sec:trust})",  # introduction
-                 "with the \\rn{faults.told} faults we know of in the checking itself: five fixed (one of them "
-                 "latent), one closed by a deny-list for the forms we tried, one padded and not proven.",
+                 "with the \\rn{faults.told} faults we know of in the checking itself: six fixed (one of them "
+                 "latent, one in a reader under development), one closed by a deny-list for the forms we tried, one "
+                 "padded and not proven.",
                  "\\paragraph{The faults we know of in the checking itself.} There are \\rn{faults.told}, "
                  "among the \\rn{faults.rows} rows of \\code{docs/FAULTS.md}",
                  "We know of no verdict reported in this paper that any of them changes; the verdicts of the blind "
@@ -2824,7 +2830,8 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
                  "are wrong verdicts or a wrong headline of other parts of the verifier",
                  "The \\rn{faults.told} faults numbered in Section~\\ref{sec:trust} are \\rn{faults.told.rows} rows: "
                  "\\rn{faults.told.scheme} on the exact scheme checks (faults 1 to 3 and 7), one on the Lean path, one on the "
-                 "trajectory tool, and \\rn{faults.told.emptyset} that we count as one fault, fault 6, because they "
+                 "trajectory tool, one on the Julia source reader (fault 8), and \\rn{faults.told.emptyset} that we count "
+                 "as one fault, fault 6, because they "
                  "have one cause",
                  "\\rn{faults.noverdict} are rows on which the checker gives no verdict at all (no answer within the "
                  "sweep's limit of 10 s, or an exception), not a wrong one.",
@@ -4691,3 +4698,60 @@ def test_the_rerun_section_after_the_outsider_read():
     assert "signs off" not in out and "A person" not in out
     assert ("For such an artifact no reading step is needed, because the artifact is itself the question. The prose "
             "reader stays on only as a proposer: what it proposes is never scored and never becomes a verdict.") in out
+
+
+def test_julia_reader_and_cross_family_text_rest_on_their_entries():
+    """The text of 2026-12-11 on the Julia source reader (M6, the VERIFIED-UNDER condition, fault 8) and on the
+    cross-family reader. paper_numbers reads only committed outputs (STEP2_A4.md, REPORT_STEP5.md, c2/); here the
+    result entries are read and must state the same numbers, the quotes the paper takes from them are in the entry
+    word for word, and the commits the fault paragraph names are on main's history, A4's first one dated as said."""
+    a4, x = _out("ec_a4_record"), _out("crossfamily_p2")
+    prereg = ROOT / "benchmark" / "prereg"
+    amend = " ".join((prereg / "20261211T165642Z-ec-s4-v4-a4-amendment-executed-threshold.md").read_text().split())
+    for said in ("W7 arg_rebound_before_switch", "W8 arg_rebound_after_q", "Main: VERIFIED-UNDER (false",
+                 "W1 thr_lit_rounds_to_one", "W2 thr_type_unreadable", "x = 101/99, y = 1"):
+        assert said in amend, said
+    assert (a4["loss A"], a4["loss B"], a4["loss C"], a4["loss"]) == ("27", "12", "7", "46")
+    assert (a4["merged wrong"], a4["sliver mantissa"], a4["sliver exponent"]) == ("4", "1.43", "13")
+    # the commits: A4 as merged (the first commit of overload_a4.py, 2026-12-11), the entry, the fix
+    for rev in ("64d9d4df", "9b781ce3", "42e9caca", "47ffca02"):
+        assert_on_history(rev)
+    log = subprocess.run(["git", "log", "--reverse", "--format=%h %ad", "--date=short", "--",
+                          "benchmark/ec_s4/v4/overload_a4.py"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    assert log[:2] and log[0].startswith("64d9d4d") and log[1] == "2026-12-11", log[:2]
+    result = " ".join((prereg / "20261211T173533Z-p2-cross-family-reader-result.md").read_text().split())
+    rows = {"s4r1": "set 4 vs r1 (primary)", "s4r2": "set 4 vs r2 (second reader)", "s3r1": "set 3 vs re-read r1",
+            "s3r2": "set 3 vs re-read r2"}
+    for k, label in rows.items():
+        assert f"| {label} | {x[k + ' same']}/{x[k + ' n']} (" in result, k
+    none = [x[k + " none"] for k in rows]
+    same = [x[k + " same"] for k in rows]
+    assert (f"{none[0]} of {same[0]}, {none[1]} of {same[1]}, {none[2]} of {same[2]} and {none[3]} of {same[3]} "
+            "are both readers stating none") in result
+    cp, cpn = x["c' agree"], x["c' n"]
+    assert (f"the two checkers agreed on {x['agree']} of {x['of']} verdicts ((c) {x['c agree']}/{x['c']}, "
+            f"(c') {cp}/{cpn})") in result
+    assert f"Final, (c), {x['c']} ids: CORRECT {x['final c correct']}, WRONG {x['final c wrong']}." in result
+    final = re.findall(r"\| [a-z0-9_]+:\d\d \| (CORRECT|WRONG) \|", result)
+    assert (final.count("CORRECT"), final.count("WRONG")) == (int(x["final c' correct"]), int(x["final c' wrong"]))
+    assert result.count("not distinguishable at this n") >= 4 and x["sets"] == x["sets not distinguishable"] == "4"
+    n = ", ".join(x[k + " b n"] for k in rows)
+    assert f"for which (b) has n = {n}." in result
+    body = " ".join(_body().split())
+    for q in ("model + CLI + effort (gpt-6.2-sol via Codex CLI at effort high vs claude-opus-5-5 via Claude Code at "
+              "effort medium)",
+              "So (a) here mostly measures agreement on refusing, as STEP 0 said it would; it says little about "
+              "agreement on what a stated sentence means, for which (b) has n",
+              "settled by one exchange from the policy text; all four by the lead (technical)'s concession",
+              "It is not independent confirmation. A full concession on all four splits could as well be deference "
+              "as being wrong four times, and the reader should weigh it so: the robust number is the "
+              "pre-reconciliation one,"):
+        assert q in body and q in result, q
+    assert f"the robust number is the pre-reconciliation one, {cp} of {cpn} on (c'), and the final (c') tally" in result
+    for said in ("not distinguishable at this n", "two sessions of one model", "with no specialist",
+                 "misses only in that format sense", "need a checker outside the team",
+                 "\\emph{Fault 8 (2026-12-11)", "found by our own toys and fixed by refusing",
+                 "on our toy M6", "refuses that case (\\U)", "nearly equal neighbouring states, that is smooth flow",
+                 "We never put the frozen reader's (v3) and the newer reader's (v4) \\V{} counts side by side without "
+                 "the \\textsf{VERIFIED-UNDER} row"):
+        assert said in body, said

@@ -115,8 +115,8 @@ reads.
 | `lean.pin.notaccepted` = 2 | main.tex:222 | `lean_current`: papers/scheme-claims/lean_measured_b2cafbe.json (pin), lean_measured_fee9d14.json (fixed run) | matches |
 | `trust.size.percent` = 74 | main.tex:258 | `trust_size`: docs/TRUST.md, Size table, total row | matches |
 | `replay.lines` = 149 | main.tex:134 | `replay_module`: physverify/schemes/replay.py, counted by docs/TRUST.md's rule | matches |
-| `faults.rows` = 36 | main.tex:242 | `known_faults`: docs/FAULTS.md table, classified by FAULT_ROWS | matches |
-| `faults.told` = 7 | main.tex:242 | `known_faults`: docs/FAULTS.md table, classified by FAULT_ROWS | matches |
+| `faults.rows` = 37 | main.tex:242 | `known_faults`: docs/FAULTS.md table, classified by FAULT_ROWS | matches |
+| `faults.told` = 8 | main.tex:242 | `known_faults`: docs/FAULTS.md table, classified by FAULT_ROWS | matches |
 | `emptyset.wrong.main` = 18 | main.tex:247 | `empty_set_fault`: the committed empty-set sweep table (fault of 2026-11-30) | matches |
 | `judge.lines` = 86 | main.tex:127 | `judge_size`: physverify/schemes/claims.py, functions listed in docs/TRUST.md | matches |
 | `judge.functions` = 11 | main.tex:127 | `judge_size`: physverify/schemes/claims.py, functions listed in docs/TRUST.md | matches |

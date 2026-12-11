@@ -716,6 +716,17 @@ Parsing and statement text:
 - `tools/binding.py:bind` silently drops an evidence quantity whose dimension differs from the symbol's; the
   assumption line does not say which quantities were bound.
 
+### Known failures of the checking outside the package
+
+- 2026-12-11, the Julia source reader under development (`benchmark/ec_s4/v4/overload_a4.py`, A4 as merged in
+  `64d9d4df`): a false `VERIFIED-UNDER` on toys W7 and W8 (a helper that rebinds its own argument, `y = 2 * y`, read
+  as the log mean of the call's (x, y)), and labels not true over their whole region on W1 (a literal that rounds to
+  1.0), W2 (a package number type) and at V1's sliver point (BigFloat x = 101/99, y = 1, where Julia takes the
+  series branch, 1.43e-13 from the log mean). Found by our own toys, on no eval-set target (STEP 2: no verdict,
+  reason, tag or label-head change on any set); fixed by refusing, under amendment entry
+  `benchmark/prereg/20261211T165642Z-ec-s4-v4-a4-amendment-executed-threshold.md` (`9b781ce3`, code `42e9caca`).
+  A fault in the checking itself: its row of 2026-12-11 in the first table of [FAULTS.md](FAULTS.md), fault 8 of the paper.
+
 ## Move list for phase 2
 
 SPLIT marks a file that goes to more than one place; the table above says which function goes where. New names are
