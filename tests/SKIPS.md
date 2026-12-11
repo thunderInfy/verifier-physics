@@ -53,6 +53,7 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_ec_s4_v4_a4v.py:141` | `test_sliver_point_takes_the_series_branch_in_julia` | expected | No Julia binary (CI has none); the check needs Julia 1.10.14 by design. |
 | `test_ec_s4_v4_a4l.py:172` | `test_julia_on_the_toys_main_read_wrongly` | expected | No Julia binary (CI has none); the committed record is checked before the skip, the rerun needs Julia 1.10.14 by design. |
 | `test_ec_s4_v4_a6.py:277` | `test_julia_cross_check_live` | expected | No Julia binary (CI has none). |
+| `test_ec_s4_v4_a6r2.py:151` | `test_julia_live_r2` | expected | No Julia binary (CI has none). |
 | `test_ec_s4_v4_a6_which.py:123` | `test_which_harness_sees_the_dead_method_of_the_toys` | expected | No Julia binary (CI has none). |
 | `test_exec_r2_manifest.py:89` | `test_python_adapter_rerun_matches_committed_output` | expected | The route (b) venv under `/tmp/w0708` and bwrap (not in CI). |
 | `test_exec_r2_manifest.py:94` | `test_python_adapter_rerun_matches_committed_output` | expected | The upstream source archive under `/tmp/w0708/src` (not in CI). |
