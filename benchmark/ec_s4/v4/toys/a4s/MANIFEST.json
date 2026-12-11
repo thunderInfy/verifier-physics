@@ -1,0 +1,260 @@
+{
+ "entry": "20261211T220131Z-ec-s4-v4-a4-amendment-survivors-rank-refusal.md",
+ "toys": [
+  {
+   "id": "narrow_domain_no_allowance",
+   "rule": "A4 amendment: survivors closed",
+   "entry": "Y1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals",
+    "domain": {
+     "positive": [
+      "rho",
+      "G"
+     ]
+    }
+   },
+   "expected": {
+    "counted": "VERIFIED-UNDER",
+    "counted_reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math",
+     "overload:package-math"
+    ],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [
+     {
+      "kind": "domain",
+      "text": [
+       "p_L > 0",
+       "p_R > 0"
+      ]
+     }
+    ],
+    "label_exact": 1,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "No A4 helper or package sqrt, but the key states pressure of any sign: the reading's p > 0 is listed (H_D), VERIFIED-UNDER.",
+   "julia": "none",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "switch_not_in_q_list",
+   "rule": "A4 amendment: survivors closed",
+   "entry": "Y2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "the switch quantity is not ((x - y)/(x + y))^2",
+    "a3_refusal": "is neither x == y nor ((x - y)/(x + y))^2 < K"
+   },
+   "why": "The switch quantity is (x - y)^2, not in the closed list: refused; the A3' refusal text is kept.",
+   "julia": "refusal-only",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "region_series_branch_witness",
+   "rule": "A4 amendment: survivors closed",
+   "entry": "Y3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "series branch",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "series branch",
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Wrong f2 and thr 0.8: at every L2 candidate some helper call is in its series branch: UNKNOWN 'series branch'.",
+   "julia": "JR",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "margin_boundary_witness",
+   "rule": "A4 amendment: survivors closed",
+   "entry": "Y4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "series branch",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "series branch",
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "Wrong f2 and thr the Float64 just below 169/225 (op <=): the one candidate whose calls are all above thr is above it by less than 2^-50 (relative): UNKNOWN 'series branch'.",
+   "julia": "JM",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "mpmath_disagrees",
+   "rule": "A4 amendment: survivors closed",
+   "entry": "Y5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "re-check failed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "re-check failed",
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null
+   },
+   "why": "A wrong log branch (log mean + 10^-45): the interval witness's residual excludes 0, mpmath at 60 digits loses the 10^-45 and disagrees: UNKNOWN 're-check failed'.",
+   "julia": "JP",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "package_macro_on_definition",
+   "rule": "A4 amendment: survivors closed",
+   "entry": "Y6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": null,
+    "reader": "UNKNOWN",
+    "reader_reason_code": null,
+    "tags": [],
+    "tags_absent": [
+     "overload:package-math:sqrt",
+     "overload:package-math:ln_mean",
+     "overload:package-math:inv_ln_mean"
+    ],
+    "label": [],
+    "label_exact": 0,
+    "discharged": [],
+    "frozen": null,
+    "frozen_reason_kept": false,
+    "point": null,
+    "a4_refusal": "macro @twice on the definition"
+   },
+   "why": "A package macro on the definition (it replaces the method by 2 (x - y)/log(x/y)): refused.",
+   "julia": "JD",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  }
+ ]
+}
