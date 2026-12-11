@@ -130,6 +130,14 @@
    "as_expected": true
   },
   {
+   "id": "g4_passed_on_wrong_velocity",
+   "entry": "W5b",
+   "expected": "differs from the reference",
+   "got": "differs from the reference",
+   "detail": "13.543827313488782\t(1.0421148400719444, 1.9328662409254902, 3.6131491406815606)",
+   "as_expected": true
+  },
+  {
    "id": "g3_orientation_2_in_1d",
    "entry": "W6",
    "expected": "BoundsError",

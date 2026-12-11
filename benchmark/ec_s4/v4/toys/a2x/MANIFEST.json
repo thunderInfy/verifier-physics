@@ -432,6 +432,49 @@
    ]
   },
   {
+   "id": "g4_passed_on_wrong_velocity",
+   "rule": "A2 amendment: orientation index across a call or parameter",
+   "entry": "W5b",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "admitted",
+    "a2_viii": false,
+    "main": "REFUTED"
+   },
+   "julia": "differs from the reference",
+   "why": "One index off, two calls deep: the pressure read as the velocity.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
    "id": "g3_orientation_2_in_1d",
    "rule": "A2 amendment: orientation index across a call or parameter",
    "entry": "W6",
@@ -453,8 +496,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,
@@ -493,8 +535,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,
@@ -533,8 +574,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,
@@ -573,8 +613,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,
@@ -613,8 +652,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,
@@ -653,8 +691,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,
@@ -693,8 +730,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,
@@ -733,8 +769,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,
@@ -773,8 +808,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,
@@ -813,8 +847,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,
@@ -853,8 +886,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,
@@ -893,8 +925,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,
@@ -933,8 +964,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,
@@ -973,8 +1003,7 @@
      "base:evalpoly",
      "base:sum-static",
      "ctor:SVector:fragment",
-     "ctor:SVector",
-     "helper:math"
+     "ctor:SVector"
     ],
     "scope_line": false,
     "scope_assumptions": null,

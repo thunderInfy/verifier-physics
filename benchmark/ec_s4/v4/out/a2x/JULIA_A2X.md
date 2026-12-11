@@ -30,6 +30,7 @@ Julia and StaticArrays: 1.10.14 StaticArrays 1.9.26. Each toy in its own process
 | W3 | g4_wrong_component | differs from the reference | differs from the reference | 16.568786831615416	(1.206659288504357, 2.270182360211936, 4. | yes |
 | W4 | g4_swapped | differs from the reference | differs from the reference | 0.15279367816945535	(0.07118416185772423, 1.091053097853615, | yes |
 | W5 | g4_passed_on_wrong | differs from the reference | differs from the reference | 0.9342413985415515	(0.005410106403333614, 0.9646914722659644 | yes |
+| W5b | g4_passed_on_wrong_velocity | differs from the reference | differs from the reference | 13.543827313488782	(1.0421148400719444, 1.9328662409254902,  | yes |
 | W6 | g3_orientation_2_in_1d | BoundsError | throws BoundsError |  | yes |
 | W7 | g4_out_of_range | BoundsError | throws BoundsError |  | yes |
 | B1 | g4_rebound_float | ArgumentError | throws ArgumentError |  | yes |
@@ -45,5 +46,5 @@ Julia and StaticArrays: 1.10.14 StaticArrays 1.9.26. Each toy in its own process
 | U1 | g4_float_arg | MethodError | throws MethodError |  | yes |
 | U2 | g4_untyped_index | reference | reference | 0.0	(0.08227222421620616, 0.9490275596733585, 0.248431796032 | yes |
 
-24 of 24 as the entry says.
+25 of 25 as the entry says.
 

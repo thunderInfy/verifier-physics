@@ -71,7 +71,8 @@ def toy(id_, entry, files, verdict, code, why, a2, viii, main, julia):
             "key": KEY, "files_text": files,
             "expected": {"counted": verdict, "counted_reason_code": code, "reader": verdict,
                          "reader_reason_code": code, "tags": DECIDED_TAGS if decided else [],
-                         "tags_absent": ABSENT if decided else ABSENT + ["ctor:SVector", "helper:math"],
+                         # correction 20261211T212939Z, 1: an UNKNOWN may keep the reader's own tags
+                         "tags_absent": ABSENT if decided else ABSENT + ["ctor:SVector"],
                          "scope_line": False, "scope_assumptions": SCOPE if decided else None,
                          "a2": a2, "a2_viii": viii, "main": main},
             "julia": julia, "why": why}
@@ -127,6 +128,12 @@ TOYS = [
         g4(*both("rho_ll = pick(prim_ll, orientation)", "rho_ll = pick_next(prim_ll, orientation)"),
            eq=[(PICK, PICK + "\n\n@inline pick_next(v, i::Integer) = pick2(v, i + 1)" + PICK2)]),
         "REFUTED", None, "One index off, two calls deep: the velocity read as the density.", "admitted", False,
+        "REFUTED", WRONG),
+    # correction 20261211T212939Z, 2: W5 is a miss on main (UNKNOWN 'ln of non-monomial'); W5b added
+    toy("g4_passed_on_wrong_velocity", "W5b",
+        g4(*both("v1_ll = pick(prim_ll, 2)", "v1_ll = pick_next(prim_ll, orientation + 1)"),
+           eq=[(PICK, PICK + "\n\n@inline pick_next(v, i::Integer) = pick2(v, i + 1)" + PICK2)]),
+        "REFUTED", None, "One index off, two calls deep: the pressure read as the velocity.", "admitted", False,
         "REFUTED", WRONG),
     toy("g3_orientation_2_in_1d", "W6",
         g3(*both("v1_ll = velocity(u_ll, equations)[orientation]",
