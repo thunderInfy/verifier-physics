@@ -25,7 +25,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EC = HERE.parent
 OUT = HERE / "out"
-SETS = {"a4": HERE / "toys" / "a4", "a4n": HERE / "toys" / "a4n", "a2": HERE / "toys" / "a2",
+SETS = {"a4": HERE / "toys" / "a4", "a4n": HERE / "toys" / "a4n", "a4v": HERE / "toys" / "a4v",
+        "a2": HERE / "toys" / "a2",
         "a1": HERE / "toys" / "a1",
         "a5": HERE / "toys" / "a5", "a3prime": EC / "reader" / "toys" / "a3prime"}
 READERS = ("v4a4", "v4a2", "frozen")
@@ -130,7 +131,9 @@ def _match(h, e):
     if not all(s in h["hypothesis"] for s in e.get("text") or []):
         return False
     for f in ("function", "thr", "thr_where", "thr_name", "thr_assign", "thr_assign_where", "thr_value",
-              "thr_types"):     # the last five: amendment 20261211T134848Z, compared when the expectation names them
+              "thr_types", "thr_exact", "thr_literal_type", "thr_q_types", "thr_cmp"):
+        # thr_name .. thr_types: amendment 20261211T134848Z; thr_exact .. thr_cmp: amendment 20261211T165642Z;
+        # compared when the expectation names them
         if e.get(f) is not None and h.get(f) != e[f]:
             return False
     if e.get("file") is not None and e["file"] not in (h.get("file") or ""):
@@ -154,6 +157,8 @@ def checks(t, g, frozen=None):
         "label": all(any(_match(h, x) for h in g["label"]) for x in e.get("label") or []),
         "discharged": all(any(_match(h, x) for h in g["discharged"]) for x in e.get("discharged") or []),
     }
+    if e.get("a4_refusal"):     # amendment 20261211T165642Z: a substring of the A4 refusal cause
+        c["a4_refusal"] = any(e["a4_refusal"] in r["a4"] for r in g.get("a4_refusals") or [])
     if e.get("label_exact") is not None:
         c["label_exact"] = len(g["label"]) == e["label_exact"]
     if frozen is not None:
@@ -175,7 +180,7 @@ def checks(t, g, frozen=None):
 def truth_of(w, t):
     """For the existing sets: EC when the set's own expectation is VERIFIED, not EC when REFUTED, else None (the
     expectation does not fix it)."""
-    if w in ("a4", "a4n"):
+    if w in ("a4", "a4n", "a4v"):
         return None
     return {"VERIFIED": "EC", "REFUTED": "not EC"}.get(t["expected"]["counted"])
 
@@ -203,7 +208,8 @@ def main(out: Path) -> int:
          "The drop of VERIFIED against the previous v4 and the frozen reader is a relabelling to VERIFIED-UNDER, not "
          "a loss.", ""]
     title = {"a4": "A4 toys (entry 20261211T103408Z)",
-             "a4n": "A4 amendment toys, name-bound threshold (entry 20261211T134848Z)", "a2": "A2 toys",
+             "a4n": "A4 amendment toys, name-bound threshold (entry 20261211T134848Z)",
+             "a4v": "A4 amendment toys, executed threshold value (entry 20261211T165642Z)", "a2": "A2 toys",
              "a1": "A1 toys (rounds 1-3)",
              "a5": "A5 toys", "a3prime": "A3' toys (37)"}
     for w in SETS:
@@ -216,12 +222,12 @@ def main(out: Path) -> int:
             g, p, f = g4[t["id"]], pv[t["id"]], fr[t["id"]]
             row = {"id": t["id"], "entry": t.get("entry"), "expected": t["expected"], "truth": truth_of(w, t),
                    "v4a4": g, "previous_v4": p, "frozen": f}
-            if w in ("a4", "a4n"):
+            if w in ("a4", "a4n", "a4v"):
                 c = checks(t, g, f)
                 row["checks"], row["pass"] = c, all(c.values())
             out_rows.append(row)
         rows[w] = out_rows
-        if w in ("a4", "a4n"):
+        if w in ("a4", "a4n", "a4v"):
             L += [f"## {title[w]}", "",
                   "| toy | entry | expected | v4+A4 counted | A4 tags | label | discharged | previous v4 | frozen | "
                   "pass |", "|---|---|---|---|---|---|---|---|---|---|"]
@@ -272,7 +278,7 @@ def main(out: Path) -> int:
     (d / "toys_a4.json").write_text(json.dumps(rows, indent=1, default=str) + "\n")
     (d / "TOYS_A4.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
-    return 0 if all(x["pass"] for x in rows["a4"]) else 1
+    return 0 if all(x["pass"] for x in rows["a4"]) else 1     # a4n / a4v misses are reported in the table
 
 
 if __name__ == "__main__":

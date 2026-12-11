@@ -9,7 +9,10 @@ Two parts.
   edited. Helpers: A3' M4 and M5-exact (an `x == y` branch) as before; every other body, including one M5 accepts by
   its series, is read by A4: one switch `q op thr` with q in a closed list, thr a positive literal or (amendment
   20261211T134848Z) a local name assigned exactly once before the switch to a float literal, convert(T, literal) or
-  T(literal), read as the exact value of its rounding (`_nb_threshold`); the series side is
+  T(literal), read as the exact value of its rounding (`_nb_threshold`); amendment 20261211T165642Z: an inline
+  literal too is read at the value the comparison executes with (`_inline_threshold`), the comparison's type is read
+  from the argument types (`q_types`; another type refused) and recorded, and a body that rebinds an argument is
+  refused (`_rebinds`); the series side is
   not read; the log side must be the exact formula (hypothesis H_L) or is a "wrong log branch" (admitted for the
   reading only; A4 then never returns VERIFIED / VERIFIED-UNDER). sqrt: M2 and M3 acceptances carry H_S ">= 0"; a guard
   decided on x > 0 only (`x <= 0`, `x > 0`) is new and carries H_S "> 0". Refusals keep the A3' reason text.
@@ -206,6 +209,12 @@ FLOAT_FORMATS = {"Float64": (53, -1022, 1023), "Float32": (24, -126, 127), "Floa
 FLOAT_TYPES = ("Float64", "Float32", "Float16", "BigFloat")
 TYPES_PARAM = "Float64 or BigFloat (another T is not covered)"
 NB_FIELDS = ("thr_name", "thr_assign", "thr_assign_where", "thr_exact", "thr_types")
+# amendment 20261211T165642Z (the executed value): every H_L record carries these
+EV_FIELDS = ("thr_value", "thr_exact", "thr_literal_type", "thr_q_types", "thr_cmp")
+LIT_FORMAT = {"float64": "Float64", "float32": "Float32"}
+UNANNOTATED_Q = ("Float16", "Float32", "Float64", "BigFloat")      # part 2(a): q of an unannotated / Real argument
+READ_AS_UNANNOTATED = (None, "Any", "Number", "Real", "AbstractFloat")
+RANK = {"Int64": 0, "Float16": 1, "Float32": 2, "Float64": 3, "BigFloat": 4}
 
 
 def round_float(v: Fraction, fmt: str) -> Fraction:
@@ -309,7 +318,77 @@ def _nb_threshold(fd, body, lead, nd, tvars):
         val = round_float(val, conv)
     types = "any" if conv is None else TYPES_PARAM if conv in tvars else conv
     return {"thr_name": n, "thr_text": lit.args[0], "value": val, "thr_assign": PM._txt(r),
-            "thr_assign_where": f"{fd.file}:{a.line}", "thr_exact": exact_text(val), "thr_types": types}
+            "thr_assign_where": f"{fd.file}:{a.line}", "thr_exact": exact_text(val), "thr_types": types,
+            "thr_literal_type": LIT_FORMAT[info["kind"]],
+            "thr_types_set": ({LIT_FORMAT[info["kind"]]} if conv is None else {"Float64", "BigFloat"} if conv in tvars
+                              else {conv})}
+
+
+# ------------------------------------------------------------------ amendment 20261211T165642Z: the executed value
+
+def _inline_threshold(tn):
+    """Part 2(b): an inline literal threshold at the value the comparison executes with (a Float64 literal at its
+    Float64 rounding, a Float32 one at its Float32 rounding, an integer exactly), and its type."""
+    try:
+        v, info = read_literal(tn.args[0])
+    except ValueError as e:
+        raise Refuse(f"threshold literal {tn.args[0]} ({e})")
+    kind = info["kind"]
+    if kind == "int":
+        return {"value": v, "ltype": "Int64"}
+    val = round_float(v, LIT_FORMAT[kind])
+    return {"value": val, "ltype": LIT_FORMAT[kind]}
+
+
+def _consts(t):
+    if t[0] == "c":
+        yield t[1]
+    for k in t[1:]:
+        if isinstance(k, list):
+            yield from _consts(k)
+
+
+def q_types(fd, qtree):
+    """Part 2(a): the possible types of the switch quantity, from the declared types of the two arguments (a type
+    variable already read as its bound by the parser) and the float literals in q's own expression; Refuse when an
+    argument's type has a promotion the rule cannot read."""
+    per = []
+    for p in fd.params:
+        if p.type in READ_AS_UNANNOTATED:
+            per.append(UNANNOTATED_Q)
+        elif p.type in FLOAT_TYPES:
+            per.append((p.type,))
+        else:
+            raise Refuse(f"the switch quantity's type cannot be read (argument {p.name}::{p.type_text}): its "
+                         f"promotion and comparison are not read")
+    lits = set()
+    for c in _consts(qtree):
+        k = read_literal(c)[1]["kind"]
+        if k in LIT_FORMAT:
+            lits.add(LIT_FORMAT[k])
+    return {max((a, b, *lits), key=RANK.get) for a in per[0] for b in per[1]}
+
+
+def types_text(ts):
+    s = sorted(ts, key=RANK.get)
+    return s[0] if len(s) == 1 else ", ".join(s[:-1]) + " or " + s[-1]
+
+
+def _rebinds(body, n):
+    """Part 3: where the body rebinds the name n (an argument), or None."""
+    for z in J.walk_nodes(body):
+        if z.kind == "assign" and n in _ids(z.args[0]):
+            return f"assignment at line {z.line}"
+        if z.kind == "opassign" and n in _ids(z.args[1]):
+            return f"op-assignment at line {z.line}"
+        if z.kind == "let" and any((b.kind == "id" and b.args[0] == n)
+                                   or (b.kind == "assign" and n in _ids(b.args[0])) for b in z.args[0]):
+            return f"let binding at line {z.line}"
+        if z.kind in ("local", "global", "const"):
+            d = z.args[0]
+            if n in _ids(d.args[0] if d.kind == "assign" else d):
+                return f"{z.kind} declaration at line {z.line}"
+    return None
 
 
 def read_helper(src, fd, name):
@@ -394,10 +473,17 @@ def read_helper(src, fd, name):
             qn, tn = rhs, lhs
             op = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}[op]
     thr_text = tn.args[0] if nb is None else nb["thr_text"]
-    thr = read_literal(tn.args[0])[0] if nb is None else nb["value"]
+    lit = _inline_threshold(tn) if nb is None else None     # amendment 20261211T165642Z: the executed value
+    thr = lit["value"] if nb is None else nb["value"]
     if thr <= 0:
         raise Refuse(f"threshold {thr_text} is not > 0")
-    qk = _q_kind(_tree(qn, env, x, y, tvars))
+    qtree = _tree(qn, env, x, y, tvars)
+    qk = _q_kind(qtree)
+    qtypes = q_types(fd, qtree)
+    ttypes = {lit["ltype"]} if nb is None else nb["thr_types_set"]
+    cmp_text = types_text({max(a, b, key=RANK.get) for a in qtypes for b in ttypes})
+    ev = {"thr_exact": exact_text(thr), "thr_literal_type": lit["ltype"] if nb is None else nb["thr_literal_type"],
+          "thr_q_types": types_text(qtypes), "thr_cmp": cmp_text}
     if qk == "f2" and thr >= 1:
         raise Refuse(f"((x - y)/(x + y))^2 < 1 for positive x, y: threshold {thr_text} >= 1, the log branch is "
                      f"never taken")
@@ -417,16 +503,21 @@ def read_helper(src, fd, name):
             raise
     ft = _value(far, env, x, y, tvars)
     is_exact = rf_equal(tree_rf(ft), exact)
-    hyp = f"{Q_TEXT[qk]} {hyp_op} {tn.args[0]}"
+    hyp = (f"{Q_TEXT[qk]} {hyp_op} {tn.args[0]} ({ev['thr_literal_type']} literal; exactly {ev['thr_exact']}; "
+           f"compared in {cmp_text})")
     extra = {}
     if nb is not None:
         n = nb["thr_name"]
         hyp = (f"{Q_TEXT[qk]} {hyp_op} {n} ({n} = {nb['thr_assign']} at {nb['thr_assign_where']}; exactly "
-               f"{nb['thr_exact']}, for T = {nb['thr_types']})")
+               f"{nb['thr_exact']}, for T = {nb['thr_types']}; compared in {cmp_text})")
         extra = {k: nb[k] for k in NB_FIELDS}
+    for p in (x, y):        # amendment 20261211T165642Z part 3: _tree reads x, y as the call's arguments
+        where = _rebinds(body, p)
+        if where:
+            raise Refuse(f"argument {p} is rebound in the body ({where}): A4 reads {x}, {y} as the call's arguments")
     return {"kind": "a4_helper", "helper": name, "loc": fd.loc, "file": fd.file, "q": qk, "op": hyp_op,
             "thr": thr_text, "thr_value": str(thr), "thr_where": f"{fd.file}:{c.line or s.line}",
-            "hypothesis": hyp, "exact": is_exact, "far": ft} | extra
+            "hypothesis": hyp, "exact": is_exact, "far": ft} | ev | extra
 
 
 def _decide_gt0(c, params):
@@ -826,7 +917,8 @@ def hypotheses(cert, read, kind, domain, helpers, sqrts):
                                                            f"reading (x, y its two arguments); the series branch "
                                                            f"(the other side) is UNKNOWN 'series branch'",
                           "thr": h["thr"], "thr_where": h["thr_where"], "calls": calls}
-                         | {k: h[k] for k in NB_FIELDS + ("thr_value",) if k in h and "thr_name" in h})
+                         | {k: h[k] for k in NB_FIELDS + ("thr_value",) if k in h and "thr_name" in h}
+                         | {k: h[k] for k in EV_FIELDS if k in h})
     if sqrts:
         op = ">" if any(s["op"] == ">" for s in sqrts) else ">="
         files = sorted({s["file"] for s in sqrts})
@@ -964,6 +1056,10 @@ def label_text(items):
                 if h.get("thr_name"):
                     s += (f", bound to {h['thr_name']} = {h['thr_assign']} at {h['thr_assign_where']}, exactly "
                           f"{h['thr_exact']} for T = {h['thr_types']}")
+                elif h.get("thr_exact"):
+                    s += f", exactly {h['thr_exact']} ({h['thr_literal_type']} literal)"
+                if h.get("thr_cmp"):
+                    s += f", compared in {h['thr_cmp']}"
             s += f"): {h['hypothesis']}"
         if h.get("calls"):
             s += " [calls: " + ", ".join(h["calls"]) + "]"
