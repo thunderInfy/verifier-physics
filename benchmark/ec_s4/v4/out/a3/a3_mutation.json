@@ -1,0 +1,827 @@
+{
+ "a3_toys": 51,
+ "a3_base_failing_toys": [],
+ "a3_mutants": [
+  {
+   "id": "method_check_off",
+   "breaks": "(i) a same-source method of evalpoly / sum not seen",
+   "killed": true,
+   "killed_by": [
+    "a3:base_sum_method",
+    "a3:ext_method",
+    "a3:same_source_evalpoly",
+    "a3:same_source_sum"
+   ],
+   "crash": null
+  },
+  {
+   "id": "other_use_off",
+   "breaks": "(ii) the name used other than as a callee not seen",
+   "killed": true,
+   "killed_by": [
+    "a3:binding_sum",
+    "a3:local_named_sum",
+    "a3:sum_as_value"
+   ],
+   "crash": null
+  },
+  {
+   "id": "import_use_off",
+   "breaks": "(ii) the name in a using / import not seen",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "no toy names evalpoly or sum in a using / import statement (e.g. `import Base: sum`); a same-source method after such an import is still caught by (i)."
+  },
+  {
+   "id": "ext_not_scanned",
+   "breaks": "(i)-(ii) ext/ not scanned",
+   "killed": true,
+   "killed_by": [
+    "a3:ext_method"
+   ],
+   "crash": null
+  },
+  {
+   "id": "source_conditions_ignored",
+   "breaks": "a source-wide failure recorded but the rewrite done anyway",
+   "killed": true,
+   "killed_by": [
+    "a3:base_sum_method",
+    "a3:binding_sum",
+    "a3:ext_method",
+    "a3:local_named_sum",
+    "a3:same_source_evalpoly",
+    "a3:same_source_sum",
+    "a3:sum_as_value"
+   ],
+   "crash": null
+  },
+  {
+   "id": "qualifier_any",
+   "breaks": "(a) any qualifier X.name admitted, not only Base",
+   "killed": true,
+   "killed_by": [
+    "a3:qualified_other"
+   ],
+   "crash": null
+  },
+  {
+   "id": "splat_ok",
+   "breaks": "(b) a splat in the call admitted",
+   "killed": true,
+   "killed_by": [
+    "a3:evalpoly_splat"
+   ],
+   "crash": null
+  },
+  {
+   "id": "semicolon_ok",
+   "breaks": "(b) top-level `;` (keyword arguments) admitted",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "the only `;` toy (M21) is also refused by the top-level `=` check (`init = 0.0`), so the `;` check is not tested alone."
+  },
+  {
+   "id": "keyword_eq_ok",
+   "breaks": "(b) a top-level `name = value` argument admitted",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "the only keyword toy (M21) is refused first by the `;` check; a keyword passed after a comma (`sum(t, init = 0.0)`) is also refused as a two-argument sum."
+  },
+  {
+   "id": "evalpoly_any_coefficients",
+   "breaks": "(c) any second argument read as a one-coefficient tuple",
+   "killed": true,
+   "killed_by": [
+    "a3:coeffs_variable",
+    "a3:empty_tuple_evalpoly",
+    "a3:evalpoly_vector_coeffs"
+   ],
+   "crash": null
+  },
+  {
+   "id": "evalpoly_extra_args_ok",
+   "breaks": "(c) evalpoly with more than two arguments admitted",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "no toy calls evalpoly with three or more arguments (Julia has no such method)."
+  },
+  {
+   "id": "empty_tuple_ok",
+   "breaks": "(c)/(d) the empty tuple admitted (read as `()`)",
+   "killed": true,
+   "killed_by": [
+    "a3:empty_tuple_evalpoly",
+    "a3:empty_tuple_sum"
+   ],
+   "crash": null
+  },
+  {
+   "id": "vector_literal_ok",
+   "breaks": "(c)/(d) a vector literal [a, b] read as a tuple",
+   "killed": true,
+   "killed_by": [
+    "a3:evalpoly_vector_coeffs"
+   ],
+   "crash": null
+  },
+  {
+   "id": "coefficients_reversed",
+   "breaks": "meaning: evalpoly's coefficients taken in reverse order",
+   "killed": true,
+   "killed_by": [
+    "a3:base_evalpoly",
+    "a3:evalpoly_linear",
+    "a3:evalpoly_multiline",
+    "a3:evalpoly_quadratic",
+    "a3:evalpoly_reversed",
+    "a3:fragment",
+    "a3:muladd_scope",
+    "a3:nested",
+    "a3:reading_s",
+    "a3:svector_arguments"
+   ],
+   "crash": null
+  },
+  {
+   "id": "power_off_by_one",
+   "breaks": "meaning: c_i multiplied by x^(i+1) for i >= 2",
+   "killed": true,
+   "killed_by": [
+    "a3:evalpoly_quadratic",
+    "a3:nested"
+   ],
+   "crash": null
+  },
+  {
+   "id": "sum_function_arg_ok",
+   "breaks": "(d) sum(f, itr) read as sum(itr), f dropped",
+   "killed": true,
+   "killed_by": [
+    "a3:sum_function_argument"
+   ],
+   "crash": null
+  },
+  {
+   "id": "nonliteral_bound_ok",
+   "breaks": "(d) a non-literal bound read as 1:2",
+   "killed": true,
+   "killed_by": [
+    "a3:generator_length_bound",
+    "a3:generator_nonliteral_bound"
+   ],
+   "crash": null
+  },
+  {
+   "id": "negative_bound_sign_lost",
+   "breaks": "(d) a negative bound read without its minus",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "no toy has a negative generator bound."
+  },
+  {
+   "id": "empty_range_ok",
+   "breaks": "(d) an empty range admitted (read as `()`)",
+   "killed": true,
+   "killed_by": [
+    "a3:empty_range_sum"
+   ],
+   "crash": null
+  },
+  {
+   "id": "filter_ok",
+   "breaks": "(d) an `if` filter or a second `for` clause not refused by its own check",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "with the filter check dropped, `1:2 if i > 0` still fails the bound check (`2 if i > 0` is not an integer literal): two checks guard the same toy."
+  },
+  {
+   "id": "step_ok",
+   "breaks": "(d) the one-colon check dropped (a step range reaches the bound check)",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "with one colon not required, `1:1:2` still fails the bound check (`1:2` is not an integer literal)."
+  },
+  {
+   "id": "in_only",
+   "breaks": "(d) only `for v in`, not `=` or `\u2208`",
+   "killed": true,
+   "killed_by": [
+    "a3:sum_generator_elem",
+    "a3:sum_generator_eq"
+   ],
+   "crash": null
+  },
+  {
+   "id": "cap_off",
+   "breaks": "(d) the 64-term cap dropped",
+   "killed": true,
+   "killed_by": [
+    "a3:too_many_terms"
+   ],
+   "crash": null
+  },
+  {
+   "id": "body_keywords_ok",
+   "breaks": "(d) keywords in the generator body admitted",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "no toy has a keyword (let, if, begin, ...) in a generator body; the nested generator of T23 is rewritten before its outer one, so its `for` is gone by then."
+  },
+  {
+   "id": "body_lambda_ok",
+   "breaks": "(d) `->` and `=` in the generator body admitted",
+   "killed": true,
+   "killed_by": [
+    "a3:generator_body_lambda"
+   ],
+   "crash": null
+  },
+  {
+   "id": "loopvar_call_ok",
+   "breaks": "(d) the loop variable followed by ( [ { . admitted",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "no toy follows the loop variable by `(`, `[`, `{` or `.`."
+  },
+  {
+   "id": "juxtaposition_bare",
+   "breaks": "rewrite: a juxtaposed loop variable substituted bare (2i -> 21)",
+   "killed": true,
+   "killed_by": [
+    "a3:sum_generator_juxtaposed"
+   ],
+   "crash": null
+  },
+  {
+   "id": "field_substituted",
+   "breaks": "rewrite: a field name equal to the loop variable substituted too",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "no toy has a field name equal to the loop variable (e.g. `eq.i`)."
+  },
+  {
+   "id": "single_pass",
+   "breaks": "rewrite: one pass only (an outer application around an inner one is not reached)",
+   "killed": true,
+   "killed_by": [
+    "a3:nested",
+    "a3:nested_generator_shadow"
+   ],
+   "crash": null
+  },
+  {
+   "id": "outermost_first",
+   "breaks": "rewrite: outermost in-scope applications first instead of innermost",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "equivalent on these toys: an outer application whose body still holds an inner generator is refused (its body has `for`), so the inner one is rewritten first either way; for a sum of evalpolys (T14) both orders give the same text."
+  },
+  {
+   "id": "inactive_always",
+   "breaks": "A3 never active",
+   "killed": true,
+   "killed_by": [
+    "a3:base_evalpoly",
+    "a3:base_sum",
+    "a3:base_sum_method",
+    "a3:binding_sum",
+    "a3:callee_sum",
+    "a3:coeffs_variable",
+    "a3:empty_range_sum",
+    "a3:empty_tuple_evalpoly",
+    "a3:empty_tuple_sum",
+    "a3:evalpoly_linear",
+    "a3:evalpoly_multiline",
+    "a3:evalpoly_one_coefficient",
+    "a3:evalpoly_quadratic",
+    "a3:evalpoly_reversed",
+    "a3:evalpoly_splat",
+    "a3:evalpoly_vector_coeffs",
+    "a3:ext_method",
+    "a3:fragment",
+    "a3:g0_evalpoly",
+    "a3:g0_sum",
+    "a3:generator_body_lambda",
+    "a3:generator_filter",
+    "a3:generator_length_bound",
+    "a3:generator_nonliteral_bound",
+    "a3:generator_over_tuple",
+    "a3:generator_step",
+    "a3:local_named_sum",
+    "a3:muladd_g0",
+    "a3:muladd_scope",
+    "a3:nested",
+    "a3:nested_generator_shadow",
+    "a3:not_used",
+    "a3:qualified_other",
+    "a3:reading_s",
+    "a3:same_source_evalpoly",
+    "a3:same_source_sum",
+    "a3:sum_as_value",
+    "a3:sum_function_argument",
+    "a3:sum_generator_arith",
+    "a3:sum_generator_elem",
+    "a3:sum_generator_eq",
+    "a3:sum_generator_in",
+    "a3:sum_generator_juxtaposed",
+    "a3:sum_generator_short",
+    "a3:sum_keyword",
+    "a3:sum_one_term",
+    "a3:sum_tuple",
+    "a3:sum_vector_literal",
+    "a3:svector_arguments",
+    "a3:too_many_terms"
+   ],
+   "crash": null
+  },
+  {
+   "id": "touched_always",
+   "breaks": "tags whenever something was rewritten, read or not",
+   "killed": true,
+   "killed_by": [
+    "a3:not_used"
+   ],
+   "crash": null
+  },
+  {
+   "id": "touched_never",
+   "breaks": "no A3 tag ever",
+   "killed": true,
+   "killed_by": [
+    "a3:base_evalpoly",
+    "a3:base_sum",
+    "a3:callee_sum",
+    "a3:evalpoly_linear",
+    "a3:evalpoly_multiline",
+    "a3:evalpoly_one_coefficient",
+    "a3:evalpoly_quadratic",
+    "a3:evalpoly_reversed",
+    "a3:fragment",
+    "a3:g0_evalpoly",
+    "a3:g0_sum",
+    "a3:muladd_g0",
+    "a3:muladd_scope",
+    "a3:nested",
+    "a3:nested_generator_shadow",
+    "a3:reading_s",
+    "a3:sum_generator_arith",
+    "a3:sum_generator_elem",
+    "a3:sum_generator_eq",
+    "a3:sum_generator_in",
+    "a3:sum_generator_juxtaposed",
+    "a3:sum_generator_short",
+    "a3:sum_one_term",
+    "a3:sum_tuple",
+    "a3:svector_arguments"
+   ],
+   "crash": null
+  },
+  {
+   "id": "tag_on_unknown",
+   "breaks": "A3 tags on a touched UNKNOWN too",
+   "killed": true,
+   "killed_by": [
+    "a3:muladd_g0"
+   ],
+   "crash": null
+  },
+  {
+   "id": "unknown_tag_strip_off",
+   "breaks": "a G0 UNKNOWN keeps the A2 / A3 tags it had",
+   "killed": true,
+   "killed_by": [
+    "a3:g0_evalpoly",
+    "a3:g0_sum"
+   ],
+   "crash": null
+  },
+  {
+   "id": "g0_off",
+   "breaks": "G0 never applied",
+   "killed": true,
+   "killed_by": [
+    "a3:g0_evalpoly",
+    "a3:g0_sum"
+   ],
+   "crash": null
+  },
+  {
+   "id": "g0_untouched",
+   "breaks": "G0 (and the tags) also when A3 rewrote only functions the reading did not read",
+   "killed": false,
+   "killed_by": [],
+   "crash": null,
+   "meaning": "every float-claim toy (M10, M11, M25) has A3 touching the reading; none has a float claim with A3 rewriting only an unread function."
+  }
+ ],
+ "a2_toys": 47,
+ "a2_base_failing_toys": [
+  "a2:swapped_cons2prim",
+  "a2gap:orientation_index_call_result",
+  "a2gap:orientation_index_through_parameter",
+  "a2gap:swapped_rho_p_cons2prim",
+  "a2gap:two_a2_failures"
+ ],
+ "a2_mutants": [
+  {
+   "id": "shadow_method_off",
+   "breaks": "(i) a same-source method of SVector not seen",
+   "killed": true,
+   "killed_by": [
+    "a2:ext_shadow",
+    "a2:fragment_shadow",
+    "a2:shadow_method_other_arity",
+    "a2:shadow_method_same_arity"
+   ],
+   "crash": null
+  },
+  {
+   "id": "shadow_type_off",
+   "breaks": "(i) a same-source struct / type SVector not seen",
+   "killed": true,
+   "killed_by": [
+    "a2:shadow_struct"
+   ],
+   "crash": null
+  },
+  {
+   "id": "shadow_binding_off",
+   "breaks": "(i) a binding `SVector = ...` not seen",
+   "killed": true,
+   "killed_by": [
+    "a2:shadow_binding"
+   ],
+   "crash": null
+  },
+  {
+   "id": "shadow_typector_off",
+   "breaks": "(i) a `(::Type{SVector})(...)` method not seen",
+   "killed": true,
+   "killed_by": [
+    "a2:type_ctor_shadow"
+   ],
+   "crash": null
+  },
+  {
+   "id": "shadow_import_other_off",
+   "breaks": "(i) SVector imported from another module not seen",
+   "killed": true,
+   "killed_by": [
+    "a2:other_module_svector"
+   ],
+   "crash": null
+  },
+  {
+   "id": "shadow_src_only",
+   "breaks": "(i) ext/ not checked",
+   "killed": true,
+   "killed_by": [
+    "a2:ext_shadow"
+   ],
+   "crash": null
+  },
+  {
+   "id": "import_always",
+   "breaks": "(ii) the import condition always holds",
+   "killed": true,
+   "killed_by": [
+    "a2:fragment_with_using_other",
+    "a2:import_module_only",
+    "a2:muladd_svector_no_import",
+    "a2:no_import",
+    "a2:using_other_name",
+    "a2:using_renamed"
+   ],
+   "crash": null
+  },
+  {
+   "id": "import_module_counts",
+   "breaks": "(ii) plain `import StaticArrays` accepted",
+   "killed": true,
+   "killed_by": [
+    "a2:import_module_only"
+   ],
+   "crash": null
+  },
+  {
+   "id": "import_alias_ignored",
+   "breaks": "(ii) `using StaticArrays: SVector as SV` accepted",
+   "killed": true,
+   "killed_by": [
+    "a2:using_renamed"
+   ],
+   "crash": null
+  },
+  {
+   "id": "import_any_name",
+   "breaks": "(ii) `using StaticArrays: <any name>` accepted",
+   "killed": true,
+   "killed_by": [
+    "a2:using_other_name",
+    "a2:using_renamed"
+   ],
+   "crash": null
+  },
+  {
+   "id": "fragment_always",
+   "breaks": "fragment rule always on (imports never checked, fragment tag everywhere)",
+   "killed": true,
+   "killed_by": [
+    "a2:fragment_with_using_other",
+    "a2:import_module_only",
+    "a2:muladd_svector_no_import",
+    "a2:no_import",
+    "a2:using_other_name",
+    "a2:using_renamed"
+   ],
+   "crash": null
+  },
+  {
+   "id": "fragment_never",
+   "breaks": "fragment rule off (the plan's letter: import required in fragments too)",
+   "killed": true,
+   "killed_by": [
+    "a2:fragment"
+   ],
+   "crash": null
+  },
+  {
+   "id": "fragment_any_using",
+   "breaks": "a fragment with any using/import still counted a fragment",
+   "killed": true,
+   "killed_by": [
+    "a2:fragment_with_using_other"
+   ],
+   "crash": null
+  },
+  {
+   "id": "n_check_off",
+   "breaks": "(iv) SVector{n} with n != argument count admitted",
+   "killed": true,
+   "killed_by": [
+    "a2:curly_n_mismatch"
+   ],
+   "crash": null
+  },
+  {
+   "id": "n_only_too_large",
+   "breaks": "(iv) only n larger than the argument count refused",
+   "killed": true,
+   "killed_by": [
+    "a2:curly_n_mismatch"
+   ],
+   "crash": null
+  },
+  {
+   "id": "n_literal_off",
+   "breaks": "(iv) a non-literal n admitted",
+   "killed": true,
+   "killed_by": [
+    "a2:curly_n_not_literal"
+   ],
+   "crash": null
+  },
+  {
+   "id": "t_any",
+   "breaks": "(iv) any element type T admitted",
+   "killed": true,
+   "killed_by": [
+    "a2:t_expression",
+    "a2:t_integer"
+   ],
+   "crash": null
+  },
+  {
+   "id": "qualified_ok",
+   "breaks": "(iii) a qualified X.SVector(...) admitted",
+   "killed": true,
+   "killed_by": [
+    "a2:qualified",
+    "a2gap:two_a2_failures"
+   ],
+   "crash": null
+  },
+  {
+   "id": "args_check_off",
+   "breaks": "(v) splat / keyword arguments not refused by A2",
+   "killed": true,
+   "killed_by": [
+    "a2:splat"
+   ],
+   "crash": null
+  },
+  {
+   "id": "index_off",
+   "breaks": "(vi) non-literal indexing of an SVector admitted",
+   "killed": true,
+   "killed_by": [
+    "a2:nonliteral_index_local"
+   ],
+   "crash": null
+  },
+  {
+   "id": "index_names_ok",
+   "breaks": "(vi) an index that is a name (the orientation) admitted",
+   "killed": true,
+   "killed_by": [
+    "a2:nonliteral_index_local"
+   ],
+   "crash": null
+  },
+  {
+   "id": "index_locals_off",
+   "breaks": "(vi) only a direct SVector(...)[i] checked, not a local bound to one",
+   "killed": true,
+   "killed_by": [
+    "a2:nonliteral_index_local"
+   ],
+   "crash": null
+  },
+  {
+   "id": "value_check_off",
+   "breaks": "(vii) SVector named other than as a callee admitted",
+   "killed": true,
+   "killed_by": [
+    "a2:ctor_as_value"
+   ],
+   "crash": null
+  },
+  {
+   "id": "g0_off",
+   "breaks": "G0 never applied",
+   "killed": true,
+   "killed_by": [
+    "a2:g0_float_claim_float32"
+   ],
+   "crash": null
+  },
+  {
+   "id": "g0_float64",
+   "breaks": "G0 applied to T = Float64 too",
+   "killed": true,
+   "killed_by": [
+    "a2:g0_float_claim_float64"
+   ],
+   "crash": null
+  },
+  {
+   "id": "used_never",
+   "breaks": "A2 never used (always inactive)",
+   "killed": true,
+   "killed_by": [
+    "a2:ctor_as_value",
+    "a2:curly_n",
+    "a2:curly_n_float32",
+    "a2:curly_n_float64",
+    "a2:curly_n_mismatch",
+    "a2:curly_n_not_literal",
+    "a2:ext_shadow",
+    "a2:fragment",
+    "a2:fragment_shadow",
+    "a2:fragment_with_using_other",
+    "a2:g0_float_claim_float32",
+    "a2:g0_float_claim_float64",
+    "a2:import_module_only",
+    "a2:import_selective",
+    "a2:index_out_of_range",
+    "a2:literal_index_callee",
+    "a2:literal_index_local",
+    "a2:muladd_and_svector",
+    "a2:muladd_and_svector_wrong",
+    "a2:muladd_svector_no_import",
+    "a2:no_import",
+    "a2:nonliteral_index_callee",
+    "a2:nonliteral_index_local",
+    "a2:other_module_svector",
+    "a2:plain",
+    "a2:qualified",
+    "a2:reading_s",
+    "a2:shadow_binding",
+    "a2:shadow_method_other_arity",
+    "a2:shadow_method_same_arity",
+    "a2:shadow_struct",
+    "a2:splat",
+    "a2:svector_macro",
+    "a2:swapped_cons2prim",
+    "a2:swapped_return",
+    "a2:t_expression",
+    "a2:t_integer",
+    "a2:type_ctor_shadow",
+    "a2:using_other_name",
+    "a2:using_renamed",
+    "a2:using_selective",
+    "a2:wrong_flux",
+    "a2gap:orientation_index_call_result",
+    "a2gap:orientation_index_through_parameter",
+    "a2gap:swapped_rho_p_cons2prim",
+    "a2gap:two_a2_failures"
+   ],
+   "crash": null
+  },
+  {
+   "id": "used_key_only",
+   "breaks": "only the key's method counted as read (cons2prim, helpers not)",
+   "killed": true,
+   "killed_by": [
+    "a2:ctor_as_value",
+    "a2:svector_macro"
+   ],
+   "crash": null
+  },
+  {
+   "id": "refusal_ignored",
+   "breaks": "a refusal recorded but the verdict kept and tagged",
+   "killed": true,
+   "killed_by": [
+    "a2:curly_n_mismatch",
+    "a2:curly_n_not_literal",
+    "a2:ext_shadow",
+    "a2:fragment_shadow",
+    "a2:fragment_with_using_other",
+    "a2:import_module_only",
+    "a2:muladd_svector_no_import",
+    "a2:no_import",
+    "a2:nonliteral_index_local",
+    "a2:other_module_svector",
+    "a2:qualified",
+    "a2:shadow_binding",
+    "a2:shadow_method_other_arity",
+    "a2:t_expression",
+    "a2:t_integer",
+    "a2:type_ctor_shadow",
+    "a2:using_other_name",
+    "a2:using_renamed",
+    "a2gap:two_a2_failures"
+   ],
+   "crash": null
+  },
+  {
+   "id": "refusal_keeps_decided",
+   "breaks": "a refused decided verdict kept (untagged)",
+   "killed": true,
+   "killed_by": [
+    "a2:curly_n_mismatch",
+    "a2:curly_n_not_literal",
+    "a2:ext_shadow",
+    "a2:fragment_shadow",
+    "a2:fragment_with_using_other",
+    "a2:import_module_only",
+    "a2:muladd_svector_no_import",
+    "a2:no_import",
+    "a2:nonliteral_index_local",
+    "a2:other_module_svector",
+    "a2:qualified",
+    "a2:shadow_binding",
+    "a2:shadow_method_other_arity",
+    "a2:t_expression",
+    "a2:t_integer",
+    "a2:type_ctor_shadow",
+    "a2:using_other_name",
+    "a2:using_renamed",
+    "a2gap:two_a2_failures"
+   ],
+   "crash": null
+  },
+  {
+   "id": "tag_on_unknown",
+   "breaks": "[ctor:SVector] on UNKNOWN verdicts too",
+   "killed": true,
+   "killed_by": [
+    "a2:index_out_of_range",
+    "a2:svector_macro",
+    "a2:swapped_cons2prim"
+   ],
+   "crash": null
+  },
+  {
+   "id": "fragment_tag_off",
+   "breaks": "[ctor:SVector:fragment] never added",
+   "killed": true,
+   "killed_by": [
+    "a2:fragment"
+   ],
+   "crash": null
+  },
+  {
+   "id": "failure_order_off",
+   "breaks": "the reason code from the first failure found, not the first by (i)-(vii)",
+   "killed": true,
+   "killed_by": [
+    "a2gap:two_a2_failures"
+   ],
+   "crash": null
+  }
+ ]
+}
