@@ -1233,8 +1233,8 @@ exactly where the series branch runs, and the series branch's accuracy is not ch
 branch''). So a \textsf{VERIFIED-UNDER} says nothing about smooth flow. We never put the frozen reader's (v3) and
 the newer reader's (v4) \V{} counts side by side without the \textsf{VERIFIED-UNDER} row: the drop in v4's \V{}
 is a relabelling to \textsf{VERIFIED-UNDER}, the same reading with its hypothesis now stated, not a loss. The refutations lost to the series branch are a real loss
-and are counted as one: on our second mutation round, \rn{eca4.loss} cases that were \R{} are now \U{} ``series
-branch'' (\rn{eca4.loss.a}, \rn{eca4.loss.b} and \rn{eca4.loss.c} in its three batches), with no false verdict
+and are counted as one: on the not-EC cases of our second round of generated cases, \rn{eca4.loss} that were \R{}
+are now \U{} ``series branch'' (\rn{eca4.loss.a}, \rn{eca4.loss.b} and \rn{eca4.loss.c} in its three batches), with no false verdict
 among them. The first version of this step gave a false \textsf{VERIFIED-UNDER} on two of our toys; it is fault 8
 above, found by our own toys and fixed by
 refusing.\repro{paper_numbers.py::ec_a4_record}\repro{tests/test_ec_s4_v4_a4v.py::test_step2_record_against_main}
