@@ -351,16 +351,29 @@ def test_lean_stores_are_named_explicitly():
     the same, and no verdict and no label differs. Since 2026-12-10 the store on main is carried from a real run at
     91f73b8 (the orbit check's HConstant theorem changed the Lean project, so no carry was possible):
     lean_measured_key_ed2b2d7092a6.json, in one link at the same code, no theorem re-run and no verdict changed; the
-    stores of d8689dd stay as the record of that run. The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
+    stores of d8689dd stay as the record of that run. Since 2026-12-11 the store on main is carried from a real run
+    at ff34f79 (orbit_excluded's meaning as one proposition, OrbitExcluded, changed the Lean project):
+    lean_measured_key_7e7607526bbd.json, in one link at the same code, no theorem re-run and no verdict changed; the
+    run at 91f73b8 and its carried store lean_measured_key_ed2b2d7092a6.json stay as the record of that run (the same
+    686 theorem files). The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_ed2b2d7092a6.json"
-    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_91f73b8.json"
-    real, now = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("91f73b8", "key_ed2b2d7092a6"))
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_7e7607526bbd.json"
+    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_ff34f79.json"
+    real, now = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("ff34f79", "key_7e7607526bbd"))
     c0 = now["carried"]
     assert (c0["from"], c0["measured_store"], c0["theorems_rerun"], len(c0["chain"])) == (
-        "lean_measured_91f73b8.json", "lean_measured_91f73b8.json", 0, 1)
+        "lean_measured_ff34f79.json", "lean_measured_ff34f79.json", 0, 1)
     assert c0["from_key"] == real["key"] == now["key"] and "carried" not in real
     assert (c0["claims_changed"], c0["checks_changed"]) == ([], [])
+    before = json.loads((PAPER / "lean_measured_91f73b8.json").read_text())      # the run before: same theorem files
+    assert set(before["theorems"]) == set(real["theorems"])
+    assert {k: v for k, v in before["registry"]["theorems"].items() if k != "orbit_excluded"} == \
+        {k: v for k, v in real["registry"]["theorems"].items() if k != "orbit_excluded"}
+    assert (before["registry"]["theorems"]["orbit_excluded"]["theorem"], real["registry"]["theorems"]["orbit_excluded"]
+            ["theorem"]) == ("PhysVerify.EccentricExcluded.refutes", "PhysVerify.OrbitExcluded.meaning")
+    old = json.loads((PAPER / "lean_measured_key_ed2b2d7092a6.json").read_text())["carried"]
+    assert (old["from"], old["theorems_rerun"], old["claims_changed"], old["checks_changed"]) == (
+        "lean_measured_91f73b8.json", 0, [], [])
     prev, run_ = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("key_ef0b8276dd4a", "d8689dd"))
     cc = prev["carried"]
     assert (cc["from"], cc["measured_store"], cc["theorems_rerun"], len(cc["chain"])) == (
@@ -864,7 +877,7 @@ def test_the_store_on_main_is_carried_to_the_code_at_hand():
     assert pn.MAIN_STORE == ml.carried_path(store["key"]) and pn.MAIN_STORE.name.startswith("lean_measured_key_")
     assert ml.structure_problems(store, pn.MAIN_STORE.name) == []
     c = store["carried"]
-    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "91f73b8")
+    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "ff34f79")
     assert str(pn.MAIN_MEASURED_STORE.relative_to(ROOT)) in pn.DATA and str(pn.MAIN_STORE.relative_to(ROOT)) not in pn.DATA
     out = _out("lean_current")
     assert "main: commit" not in out and "main: file commit" not in out
@@ -1241,9 +1254,9 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_ed2b2d7092a6.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_7e7607526bbd.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
-    assert (out["main: measured commit"], out["main: carried from"]) == ("91f73b8", "91f73b8")
+    assert (out["main: measured commit"], out["main: carried from"]) == ("ff34f79", "ff34f79")
     assert out["main: theorems re-run since the measured commit"] == "0"
     assert (out["fixed: measured commit"], out["fixed: carried from"]) == ("fee9d14", "not carried")
     assert out["main: machine"] == out["fixed: machine"] == out["b2cafbe: machine"]
@@ -1819,7 +1832,7 @@ def test_trust_section_says_which_searches_are_replayed_today():
 OFF_HISTORY = {"0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down",
                # the measured run's own commit (lean.main.measured.commit), made on a work branch that the merge gate
                # rebases; its twin on main is computed (paper_numbers.measured_twin), so a rebase edits nothing here
-               "91f73b8": "the commit of the Lean run that the store on main is carried from: a work-branch commit, "
+               "ff34f79": "the commit of the Lean run that the store on main is carried from: a work-branch commit, "
                           "off main after the merge's rebase; its twin on main is paper_numbers.measured_twin()"}
 
 
