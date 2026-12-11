@@ -62,18 +62,23 @@ def test_no_number_is_typed_into_a_macro_by_hand():
 
 
 def test_rule_baseline_is_reported_from_its_result_in_the_appendix():
-    # The rule-based (non-model) baseline (benchmark/p2_baseline): the paper no longer says there is none; its R6
+    # The rule-based baseline (benchmark/p2_baseline): the paper no longer says there is none; its R6
     # numbers and the "conservative" sentence id come from numbers.tex (paper_numbers.py::p2_baseline reads the
     # report.txt the result entry pins), and the paragraph is in the appendix, not the body.
     flat = " ".join((PAPER / "main.tex").read_text(encoding="utf-8").split())
     assert "no non-model baseline" not in flat and "or non-model baseline" not in flat
-    assert ("a rule-based (non-model) baseline was built but is too weak to separate the language's limit from "
+    # its rules came from a model session, so the paper calls it model-free at run time only, never "non-model"
+    assert "non-model" not in flat
+    assert ("a rule-based (model-free at run time) baseline was built but is too weak to separate the language's limit from "
             "reader error.") in flat
     assert "Missing: a baseline strong enough to compare against (the rule baseline is underpowered)" in flat
     body, appendix = flat.split("\\appendix", 1)
-    assert "there is no human baseline, and the non-model one" in appendix
+    assert "there is no human baseline, and the rule one (model-free at run time)" in appendix
     assert "\\ref{app:rulebaseline}" in appendix
     para = appendix.split("\\label{app:rulebaseline}", 1)[1].split("\\subsection", 1)[0]
+    assert ("The rules were written by a model session that was given no evaluation sentence except the few the "
+            "reading policy quotes as examples, which are left out of every count; the translator that ran is "
+            "model-free.") in para
     keys = ("p2base.of", "p2base.stated", "p2base.floor", "p2base.trap.id")
     for key in keys:
         assert "\\rn{" + key + "}" in para and key not in body, key
