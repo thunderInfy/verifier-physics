@@ -1,0 +1,172 @@
+{
+ "toys": [
+  {
+   "id": "swapped_rho_p_cons2prim",
+   "rule": "A2 [ctor:SVector] gap toy",
+   "entry": "G1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "REFUTED",
+    "counted_reason_code": null,
+    "reader": "REFUTED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "REFUTED",
+    "a2": "admitted",
+    "a3": "inactive",
+    "a3_touched": null
+   },
+   "why": "cons2prim returns (p, v1, rho); density and pressure trade places, positivity survives; not EC, not consistent.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "two_a2_failures",
+   "rule": "A2 [ctor:SVector] gap toy",
+   "entry": "G2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "frozen": "VERIFIED",
+    "a2": "refused",
+    "a3": "inactive",
+    "a3_touched": null
+   },
+   "why": "(vi) found before (iii) in one function; the reported code is (iii)'s, the first in the order (i)-(vii).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "orientation_index_call_result",
+   "rule": "A2 [ctor:SVector] gap toy",
+   "entry": "G3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted",
+    "a3": "inactive",
+    "a3_touched": null
+   },
+   "why": "The known gap: an orientation index on a callee's SVector result is not followed by (vi); the frozen reading (Julia's, orientation = 1) stands.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "orientation_index_through_parameter",
+   "rule": "A2 [ctor:SVector] gap toy",
+   "entry": "G4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "ctor:SVector",
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "frozen": "VERIFIED",
+    "a2": "admitted",
+    "a3": "inactive",
+    "a3_touched": null
+   },
+   "why": "The known gap: the orientation index reaches the SVector through another function's parameter.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  }
+ ]
+}
