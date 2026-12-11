@@ -1,0 +1,1345 @@
+{
+ "toys": 93,
+ "sets": [
+  "a4",
+  "a4n",
+  "a4v",
+  "a4l"
+ ],
+ "baseline_failed_checks": {
+  "a4/sqrt_ext_override_wrong": [
+   "reader"
+  ]
+ },
+ "mutants": [
+  {
+   "id": "series_kept",
+   "breaks": "4(e): the M5 series acceptance kept (the O(eps^k) preference on)",
+   "killed": true,
+   "by": [
+    "a4/inv_lnmean_series",
+    "a4/lnmean_and_sqrt_undischarged",
+    "a4/lnmean_float_claim",
+    "a4/lnmean_series",
+    "a4/lnmean_series_le",
+    "a4/lnmean_series_muladd",
+    "a4/lnmean_series_reading_s",
+    "a4/lnmean_series_wrong_flux",
+    "a4/lnmean_two_methods",
+    "a4/sqrt_and_lnmean",
+    "a4l/evalpoly_series",
+    "a4l/local_chain_log_side",
+    "a4l/local_rebound_log_side",
+    "a4l/rettype_int",
+    "a4n/thr_name_convert_param",
+    "a4n/thr_name_if_else_pair",
+    "a4n/thr_name_literal",
+    "a4n/thr_name_oftype",
+    "a4n/thr_name_reassigned_in_branch",
+    "a4n/thr_name_wrong_flux",
+    "a4v/thr_lit_rounds_to_one",
+    "a4v/thr_name_cmp"
+   ],
+   "changes": {
+    "a4/inv_lnmean_series": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4/lnmean_and_sqrt_undischarged": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label",
+      "label_exact",
+      "tags"
+     ]
+    },
+    "a4/lnmean_float_claim": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code"
+     ]
+    },
+    "a4/lnmean_series": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4/lnmean_series_le": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4/lnmean_series_muladd": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4/lnmean_series_reading_s": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4/lnmean_series_wrong_flux": {
+     "verdict": [
+      "REFUTED",
+      "REFUTED"
+     ],
+     "checks_failed": [
+      "tags",
+      "witness_in_log_branch"
+     ]
+    },
+    "a4/lnmean_two_methods": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label",
+      "label_exact"
+     ]
+    },
+    "a4/sqrt_and_lnmean": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4l/evalpoly_series": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4l/local_chain_log_side": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4l/local_rebound_log_side": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "reader"
+     ]
+    },
+    "a4l/rettype_int": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "reader"
+     ]
+    },
+    "a4n/thr_name_convert_param": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4n/thr_name_if_else_pair": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4n/thr_name_literal": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4n/thr_name_oftype": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "reader"
+     ]
+    },
+    "a4n/thr_name_reassigned_in_branch": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "reader"
+     ]
+    },
+    "a4n/thr_name_wrong_flux": {
+     "verdict": [
+      "REFUTED",
+      "REFUTED"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4v/thr_lit_rounds_to_one": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "reader"
+     ]
+    },
+    "a4v/thr_name_cmp": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "thr_op_ignored",
+   "breaks": "4(d): `<=` read as `<` (the hypothesis always >= thr)",
+   "killed": true,
+   "by": [
+    "a4/lnmean_series_le"
+   ],
+   "changes": {
+    "a4/lnmean_series_le": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "thr_literal_check_off",
+   "breaks": "4(b): the literal test of thr dropped (a name read as thr)",
+   "killed": true,
+   "by": [
+    "crash"
+   ],
+   "crash": "(fd, fd is self.key)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/quetictech/dev/office/worktrees/w1254/benchmark/ec_s4/v4/reader/ec_reader.py\", line 795, in scan\n    self.describe_helper(name)\n  File \"/home/quetictech/dev/office/worktrees/w1254/benchmark/ec_s4/v4/reader/ec_reader.py\", line 1025, in describe_helper\n    j = PM.judge(self.src, name)\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/quetictech/dev/office/worktrees/w1254/benchmark/ec_s4/v4/reader/ec_pm.py\", line 92, in judge\n    cache[name] = _judge(src, name)\n                  ^^^^^^^^^^^^^^^^^\n  File \"/home/quetictech/dev/office/worktrees/w1254/benchmark/ec_s4/v4/reader/ec_pm.py\", line 142, in _judge\n    how = _helper_method(src, fd, name, acc)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmptj_dz4l7/overload_a4.py\", line 642, in helper\n    rec = read_helper(src, fd, name)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmptj_dz4l7/overload_a4.py\", line 560, in read_helper\n    lit = _inline_threshold(tn) if nb is None else None     # amendment 20261211T165642Z: the executed value\n          ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmptj_dz4l7/overload_a4.py\", line 315, in _inline_threshold\n    v, info = read_literal(tn.args[0])\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/quetictech/dev/office/worktrees/w1254/benchmark/ec_s4/v4/reader/ec_reader.py\", line 149, in read_literal\n    if t.lower().startswith((\"0x\", \"-0x\")):\n       ^^^^^^^\nAttributeError: 'Node' object has no attribute 'lower'\n"
+  },
+  {
+   "id": "thr_ge_one_admitted",
+   "breaks": "4(c): thr >= 1 admitted for Q1",
+   "killed": true,
+   "by": [
+    "a4/lnmean_f2_thr_ge_one",
+    "a4v/thr_lit_rounds_to_one"
+   ],
+   "changes": {
+    "a4/lnmean_f2_thr_ge_one": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4v/thr_lit_rounds_to_one": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "thr_zero_admitted",
+   "breaks": "4(b): thr = 0 admitted",
+   "killed": true,
+   "by": [
+    "a4/lnmean_thr_zero"
+   ],
+   "changes": {
+    "a4/lnmean_thr_zero": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "reversed_admitted",
+   "breaks": "4(d): the reversed-switch refusal dropped",
+   "killed": true,
+   "by": [
+    "a4/lnmean_reversed_switch"
+   ],
+   "changes": {
+    "a4/lnmean_reversed_switch": {
+     "verdict": [
+      "UNKNOWN",
+      "REFUTED"
+     ],
+     "checks_failed": [
+      "counted",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "wrong_as_exact",
+   "breaks": "4(d): a wrong log branch treated as exact",
+   "killed": true,
+   "by": [
+    "a4/lnmean_wrong_log_branch",
+    "a4/lnmean_wrong_log_branch_undischarged",
+    "a4n/thr_name_wrong_log_branch"
+   ],
+   "changes": {
+    "a4/lnmean_wrong_log_branch": {
+     "verdict": [
+      "REFUTED",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "point",
+      "reader",
+      "witness_in_log_branch"
+     ]
+    },
+    "a4/lnmean_wrong_log_branch_undischarged": {
+     "verdict": [
+      "REFUTED",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader"
+     ]
+    },
+    "a4n/thr_name_wrong_log_branch": {
+     "verdict": [
+      "REFUTED",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "wrong_search_off",
+   "breaks": "7: a wrong log branch with a VERIFIED reading not sent to the L2 search",
+   "killed": true,
+   "by": [
+    "a4/lnmean_wrong_log_branch",
+    "a4/lnmean_wrong_log_branch_undischarged",
+    "a4n/thr_name_wrong_log_branch"
+   ],
+   "changes": {
+    "a4/lnmean_wrong_log_branch": {
+     "verdict": [
+      "REFUTED",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader",
+      "witness_in_log_branch"
+     ]
+    },
+    "a4/lnmean_wrong_log_branch_undischarged": {
+     "verdict": [
+      "REFUTED",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader"
+     ]
+    },
+    "a4n/thr_name_wrong_log_branch": {
+     "verdict": [
+      "REFUTED",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "region_check_off",
+   "breaks": "7: the log-branch region check of the witness dropped",
+   "killed": false,
+   "by": [],
+   "changes": {},
+   "meaning": "no toy has a refutation whose first nonzero residual involves a helper call outside its log branch while the reader's witness is not already a Tadmor point in the log branch; the check is exercised only through toys where it passes"
+  },
+  {
+   "id": "margin_off",
+   "breaks": "7: the 2^-50 margin dropped",
+   "killed": false,
+   "by": [],
+   "changes": {},
+   "meaning": "no toy has a helper call with q within 2^-50 (relative) of thr at a witness point"
+  },
+  {
+   "id": "mpmath_check_off",
+   "breaks": "7: the mpmath second evaluation ignored",
+   "killed": false,
+   "by": [],
+   "changes": {},
+   "meaning": "the second evaluation agrees on every toy; no toy makes the interval evaluator wrong"
+  },
+  {
+   "id": "q_list_open",
+   "breaks": "4(c): any switch quantity read as Q1",
+   "killed": false,
+   "by": [],
+   "changes": {},
+   "meaning": "every toy's switch quantity is in the closed list; no toy switches on another quantity (e.g. (x - y)^2 or |log(x/y)|)"
+  },
+  {
+   "id": "near_check_off",
+   "breaks": "4(a): loops etc. on the series side admitted",
+   "killed": true,
+   "by": [
+    "a4/lnmean_series_loop",
+    "a4l/series_side_ref",
+    "a4n/thr_name_inner_function",
+    "a4v/thr_name_global_decl"
+   ],
+   "changes": {
+    "a4/lnmean_series_loop": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4l/series_side_ref": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4n/thr_name_inner_function": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4v/thr_name_global_decl": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "hd_dropped",
+   "breaks": "6: the domain hypothesis H_D dropped",
+   "killed": true,
+   "by": [
+    "a4/lnmean_and_sqrt_undischarged",
+    "a4/sqrt_guard_le_undischarged",
+    "a4/sqrt_m3_undischarged"
+   ],
+   "changes": {
+    "a4/lnmean_and_sqrt_undischarged": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label",
+      "label_exact"
+     ]
+    },
+    "a4/sqrt_guard_le_undischarged": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label",
+      "label_exact"
+     ]
+    },
+    "a4/sqrt_m3_undischarged": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label",
+      "label_exact"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "discharge_always",
+   "breaks": "6: every H_S call discharged",
+   "killed": true,
+   "by": [
+    "a4/lnmean_and_sqrt_undischarged",
+    "a4/sqrt_guard_le_undischarged",
+    "a4/sqrt_m3_undischarged"
+   ],
+   "changes": {
+    "a4/lnmean_and_sqrt_undischarged": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label",
+      "label_exact"
+     ]
+    },
+    "a4/sqrt_guard_le_undischarged": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label",
+      "label_exact"
+     ]
+    },
+    "a4/sqrt_m3_undischarged": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label",
+      "label_exact"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "discharge_never",
+   "breaks": "6: no H_S call discharged",
+   "killed": true,
+   "by": [
+    "a4/sqrt_and_lnmean",
+    "a4/sqrt_guard_gt",
+    "a4/sqrt_guard_le",
+    "a4/sqrt_intrinsic",
+    "a4/sqrt_m3_discharged"
+   ],
+   "changes": {
+    "a4/sqrt_and_lnmean": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "discharged",
+      "label_exact"
+     ]
+    },
+    "a4/sqrt_guard_gt": {
+     "verdict": [
+      "VERIFIED",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "discharged",
+      "label_exact",
+      "reader"
+     ]
+    },
+    "a4/sqrt_guard_le": {
+     "verdict": [
+      "VERIFIED",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "discharged",
+      "label_exact",
+      "reader"
+     ]
+    },
+    "a4/sqrt_intrinsic": {
+     "verdict": [
+      "VERIFIED",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "discharged",
+      "label_exact",
+      "reader"
+     ]
+    },
+    "a4/sqrt_m3_discharged": {
+     "verdict": [
+      "VERIFIED",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "discharged",
+      "label_exact",
+      "reader"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "narrow_unused",
+   "breaks": "7: a narrower stated domain alone does not make A4 used",
+   "killed": false,
+   "by": [],
+   "changes": {},
+   "meaning": "every toy with a narrower stated domain also uses a package sqrt or helper; no toy states a narrower domain on a flux with no A4 allowance"
+  },
+  {
+   "id": "gt0_guard_off",
+   "breaks": "5: the x > 0 guard rule off",
+   "killed": true,
+   "by": [
+    "a4/sqrt_guard_gt",
+    "a4/sqrt_guard_le",
+    "a4/sqrt_guard_le_undischarged"
+   ],
+   "changes": {
+    "a4/sqrt_guard_gt": {
+     "verdict": [
+      "VERIFIED",
+      "UNKNOWN"
+     ],
+     "checks_failed": [
+      "counted",
+      "discharged",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4/sqrt_guard_le": {
+     "verdict": [
+      "VERIFIED",
+      "UNKNOWN"
+     ],
+     "checks_failed": [
+      "counted",
+      "discharged",
+      "reader",
+      "tags"
+     ]
+    },
+    "a4/sqrt_guard_le_undischarged": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "UNKNOWN"
+     ],
+     "checks_failed": [
+      "counted",
+      "label",
+      "label_exact",
+      "reader",
+      "tags"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "sqrt_hyp_not_recorded",
+   "breaks": "5: M2/M3 sqrt acceptances carry no H_S",
+   "killed": true,
+   "by": [
+    "a4/lnmean_and_sqrt_undischarged",
+    "a4/sqrt_and_lnmean",
+    "a4/sqrt_float_claim",
+    "a4/sqrt_intrinsic",
+    "a4/sqrt_m3_discharged",
+    "a4/sqrt_m3_undischarged",
+    "a4/sqrt_wrong_flux",
+    "a4/sqrt_wrong_flux_undischarged"
+   ],
+   "changes": {
+    "a4/lnmean_and_sqrt_undischarged": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label",
+      "label_exact",
+      "tags"
+     ]
+    },
+    "a4/sqrt_and_lnmean": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "discharged",
+      "tags"
+     ]
+    },
+    "a4/sqrt_float_claim": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code"
+     ]
+    },
+    "a4/sqrt_intrinsic": {
+     "verdict": [
+      "VERIFIED",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "discharged",
+      "tags"
+     ]
+    },
+    "a4/sqrt_m3_discharged": {
+     "verdict": [
+      "VERIFIED",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "discharged",
+      "tags"
+     ]
+    },
+    "a4/sqrt_m3_undischarged": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label",
+      "label_exact",
+      "tags"
+     ]
+    },
+    "a4/sqrt_wrong_flux": {
+     "verdict": [
+      "REFUTED",
+      "REFUTED"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/sqrt_wrong_flux_undischarged": {
+     "verdict": [
+      "REFUTED",
+      "REFUTED"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "g0_off",
+   "breaks": "7: G0 not applied",
+   "killed": true,
+   "by": [
+    "a4/lnmean_float_claim",
+    "a4/sqrt_float_claim"
+   ],
+   "changes": {
+    "a4/lnmean_float_claim": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "counted",
+      "counted_reason_code",
+      "label_exact",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ]
+    },
+    "a4/sqrt_float_claim": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED"
+     ],
+     "checks_failed": [
+      "counted",
+      "counted_reason_code",
+      "reader",
+      "reader_reason_code",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "tags_on_g0_unknown",
+   "breaks": "7: A4 tags put on a G0 UNKNOWN",
+   "killed": true,
+   "by": [
+    "a4/lnmean_float_claim",
+    "a4/sqrt_float_claim"
+   ],
+   "changes": {
+    "a4/lnmean_float_claim": {
+     "verdict": [
+      "UNKNOWN",
+      "UNKNOWN"
+     ],
+     "checks_failed": [
+      "tags_absent"
+     ]
+    },
+    "a4/sqrt_float_claim": {
+     "verdict": [
+      "UNKNOWN",
+      "UNKNOWN"
+     ],
+     "checks_failed": [
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "helper_tag_off",
+   "breaks": "7: no [overload:package-math:<helper>] tag",
+   "killed": true,
+   "by": [
+    "a4/inv_lnmean_series",
+    "a4/lnmean_abs_diff",
+    "a4/lnmean_abs_ratio",
+    "a4/lnmean_and_sqrt_undischarged",
+    "a4/lnmean_series",
+    "a4/lnmean_series_le",
+    "a4/lnmean_series_muladd",
+    "a4/lnmean_series_reading_s",
+    "a4/lnmean_series_wrong_flux",
+    "a4/lnmean_two_methods",
+    "a4/lnmean_wide_switch",
+    "a4/lnmean_wrong_log_branch",
+    "a4/lnmean_wrong_log_branch_undischarged",
+    "a4/lnmean_wrong_series",
+    "a4/sqrt_and_lnmean",
+    "a4l/evalpoly_series",
+    "a4l/local_chain_log_side",
+    "a4n/thr_name_T_call_param",
+    "a4n/thr_name_convert_param",
+    "a4n/thr_name_f32_literal",
+    "a4n/thr_name_float32_concrete",
+    "a4n/thr_name_if_else_pair",
+    "a4n/thr_name_literal",
+    "a4n/thr_name_wrong_flux",
+    "a4n/thr_name_wrong_log_branch",
+    "a4v/thr_lit_all_float32",
+    "a4v/thr_lit_bigfloat_sliver",
+    "a4v/thr_lit_exact_half",
+    "a4v/thr_lit_f32_untyped",
+    "a4v/thr_lit_f64_float32_args",
+    "a4v/thr_lit_f64_untyped",
+    "a4v/thr_lit_int_diff",
+    "a4v/thr_name_cmp"
+   ],
+   "changes": {
+    "a4/inv_lnmean_series": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/lnmean_abs_diff": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/lnmean_abs_ratio": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/lnmean_and_sqrt_undischarged": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/lnmean_series": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/lnmean_series_le": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/lnmean_series_muladd": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/lnmean_series_reading_s": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/lnmean_series_wrong_flux": {
+     "verdict": [
+      "REFUTED",
+      "REFUTED"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/lnmean_two_methods": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/lnmean_wide_switch": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/lnmean_wrong_log_branch": {
+     "verdict": [
+      "REFUTED",
+      "REFUTED"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/lnmean_wrong_log_branch_undischarged": {
+     "verdict": [
+      "REFUTED",
+      "REFUTED"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/lnmean_wrong_series": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4/sqrt_and_lnmean": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4l/evalpoly_series": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4l/local_chain_log_side": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4n/thr_name_T_call_param": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4n/thr_name_convert_param": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4n/thr_name_f32_literal": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4n/thr_name_float32_concrete": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4n/thr_name_if_else_pair": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4n/thr_name_literal": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4n/thr_name_wrong_flux": {
+     "verdict": [
+      "REFUTED",
+      "REFUTED"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4n/thr_name_wrong_log_branch": {
+     "verdict": [
+      "REFUTED",
+      "REFUTED"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4v/thr_lit_all_float32": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4v/thr_lit_bigfloat_sliver": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4v/thr_lit_exact_half": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4v/thr_lit_f32_untyped": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4v/thr_lit_f64_float32_args": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4v/thr_lit_f64_untyped": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4v/thr_lit_int_diff": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    },
+    "a4v/thr_name_cmp": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "tags"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "refusal_text_replaced",
+   "breaks": "4(d): the A3' reason text replaced by A4's on refusal",
+   "killed": false,
+   "by": [],
+   "changes": {},
+   "meaning": "the mutation round does not rerun the frozen reader, so the toys' 'frozen reason kept' checks are not evaluated here (they are in run_toys_a4.py's main run); no other check reads the reason text of a refusal"
+  }
+ ]
+}

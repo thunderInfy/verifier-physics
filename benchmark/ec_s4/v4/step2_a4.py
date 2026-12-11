@@ -1090,6 +1090,33 @@ def al_report():
                                               for r in surv) if surv else "none") + ".",
               "Killed by a crash, not a toy check: " + (", ".join(r["id"] for r in m["mutants"]
                                                                if r.get("by") == ["crash"]) or "none") + ".", ""]
+    sup = OUT4 / "nb_type_open_a4l_only.json"
+    if sup.exists():
+        s = json.loads(sup.read_text())
+        L += ["## Supplementary (written after the results): nb_type_open on the a4l toys alone", "",
+              "The entry (part 6(b)) predicted that nb_type_open would be killed by Z10's checks, not by a crash. In "
+              "the four-set round it is STILL killed by a crash: the a4v toy W3 (`threshold = Foo(1.0e-6)`) gives Foo "
+              "no rank in the comparison-type computation, the TypeError ends the a4v run, and the crash is recorded "
+              "before Z10 is compared. The prediction was wrong as stated. Run on the a4l toys alone "
+              "(mutate_a4n_a4l_only.py): killed by " + ", ".join(s["by"]) + " through its checks ("
+              + "; ".join(f"{t}: {' -> '.join(v['verdict'])}, failed {', '.join(v['checks_failed'])}"
+                          for t, v in (s.get("changes") or {}).items()) + "). So a toy check now distinguishes the "
+              "mutant; the crash path on W3 remains.", ""]
+    L += ["## Process notes", "",
+          "- Entry, toys and code committed in that order before any run; the first run of the 12 new toys gave 12 "
+          "as expected; the a4, a4n, a4v toys as in the record (a4: 40/41, the miss M6 that A4's record reports).",
+          "- thr_literal_check_off (A4's own round): in A4's original record (out/a4/a4_mutation.json) a crash kill. "
+          "On set a4 it now SURVIVES. It survives on set a4 with main's module (07fdab64) as well (checked with the "
+          "same harness), so the executed-value amendment caused this, not the allowlist: _inline_threshold refuses an "
+          "unreadable threshold instead of raising. On the four sets it is again a crash kill (a field threshold "
+          "`LN.thr`, a4n, passes a Node to read_literal). No toy check kills it on set a4: no a4 toy has a name-bound "
+          "threshold that the unmutated code admits.",
+          "- Round 2 ran with step2_a4.py as committed in the harness commit, except batch A, which imported it before "
+          "a docstring and the al-* phases were added (the r2 code path is unchanged).",
+          "- One test of the executed-value amendment (tests/test_ec_s4_v4_a4v.py::test_series_side_op_assignment_is_"
+          "read_not_a_crash) asserted that `s += u` on the series side is admitted; the allowlist refuses an "
+          "op-assignment (entry part 2(c)), so the test now asserts the refusal and its node kind (neither source "
+          "crashes, as before).", ""]
     (OUT4 / "RESULTS_AL.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return 0

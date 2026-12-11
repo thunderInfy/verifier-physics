@@ -1,0 +1,63 @@
+{
+ "checks": {
+  "J1": {
+   "toy": "closure_rebinds_local",
+   "x": "2.0",
+   "y": "1.0",
+   "instead": "2 * (x - y) / log(x / y)",
+   "version": "1.10.14",
+   "log_mean": "1.4426950408889634",
+   "value": "2.8853900817779268",
+   "alt": "2.8853900817779268",
+   "is_log_mean": false,
+   "is_instead": true
+  },
+  "J2": {
+   "toy": "let_rebinds_local",
+   "x": "2.0",
+   "y": "1.0",
+   "instead": "2 * (x - y) / log(x / y)",
+   "version": "1.10.14",
+   "log_mean": "1.4426950408889634",
+   "value": "2.8853900817779268",
+   "alt": "2.8853900817779268",
+   "is_log_mean": false,
+   "is_instead": true
+  },
+  "J3": {
+   "toy": "nested_function_rebinds_arg",
+   "x": "3.0",
+   "y": "1.0",
+   "instead": "(x - 2y) / log(x / (2y))",
+   "version": "1.10.14",
+   "log_mean": "1.8204784532536746",
+   "value": "2.4663034623764317",
+   "alt": "2.4663034623764317",
+   "is_log_mean": false,
+   "is_instead": true
+  },
+  "J4": {
+   "toy": "rettype_int",
+   "x": "2.0",
+   "y": "1.0",
+   "instead": "throws",
+   "version": "1.10.14",
+   "log_mean": "1.4426950408889634",
+   "throws": "InexactError"
+  },
+  "J5": {
+   "toy": "package_abs",
+   "x": "1.0",
+   "y": "2.0",
+   "instead": "x",
+   "version": "1.10.14",
+   "log_mean": "1.4426950408889634",
+   "value": "1.0",
+   "alt": "1.0",
+   "is_log_mean": false,
+   "is_instead": true
+  }
+ },
+ "version": "1.10.14",
+ "ran": true
+}

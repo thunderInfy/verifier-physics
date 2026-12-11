@@ -1,0 +1,147 @@
+{
+ "record": "07fdab641085e92683f89d0b8ef91b6c728e9f00",
+ "toys": {
+  "a4": [],
+  "a4n": [],
+  "a4v": [],
+  "a2": [],
+  "a1": [],
+  "a5": [],
+  "a3prime": []
+ },
+ "a4_refusal_changed": {
+  "a4": [
+   {
+    "id": "lnmean_series_loop",
+    "record": [
+     "series side has a for"
+    ],
+    "now": [
+     "for at line 6 (a scope, binding or effect) is outside the A4 allowlist"
+    ]
+   }
+  ],
+  "a4n": [
+   {
+    "id": "thr_name_let_shadow",
+    "record": [
+     "threshold not a literal: threshold is bound more than once (let binding at line 6; assignment at line 6); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+    ],
+    "now": [
+     "threshold not a literal: threshold is bound more than once (assignment at line 6); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+    ]
+   },
+   {
+    "id": "thr_name_inner_function",
+    "record": [
+     "threshold not a literal: the body holds a nested function, which the parser does not open: a rebinding of threshold cannot be ruled out; the body holds a nested function, which the parser does not open: a rebinding of u cannot be ruled out"
+    ],
+    "now": [
+     "innerfunction at line 6 (a scope, binding or effect) is outside the A4 allowlist"
+    ]
+   }
+  ],
+  "a4v": [
+   {
+    "id": "thr_name_global_decl",
+    "record": [
+     "threshold not a literal: threshold is bound more than once (global at line 6); u is assigned from (z * z), not a literal, convert(T, literal) or T(literal)"
+    ],
+    "now": [
+     "global at line 6 (a scope, binding or effect) is outside the A4 allowlist"
+    ]
+   },
+   {
+    "id": "arg_rebound_before_switch",
+    "record": [
+     "argument y is rebound in the body (assignment at line 2): A4 reads x, y as the call's arguments"
+    ],
+    "now": [
+     "argument y is rebound in the body (assignment at line 2) is outside the A4 allowlist"
+    ]
+   },
+   {
+    "id": "arg_rebound_after_q",
+    "record": [
+     "argument y is rebound in the body (assignment at line 4): A4 reads x, y as the call's arguments"
+    ],
+    "now": [
+     "argument y is rebound in the body (assignment at line 4) is outside the A4 allowlist"
+    ]
+   }
+  ],
+  "a2": [],
+  "a1": [],
+  "a5": [],
+  "a3prime": []
+ },
+ "label_text_changed": {
+  "a4": 0,
+  "a4n": 0,
+  "a4v": 0,
+  "a2": 0,
+  "a1": 0,
+  "a5": 0,
+  "a3prime": 0
+ },
+ "coverage_loss": [],
+ "frozen_toys": [],
+ "c3": [],
+ "r2": {
+  "A": [],
+  "B": [],
+  "C": []
+ },
+ "series_branch_lost": {
+  "A": {
+   "record": 27,
+   "now": 27
+  },
+  "B": {
+   "record": 12,
+   "now": 12
+  },
+  "C": {
+   "record": 7,
+   "now": 7
+  }
+ },
+ "r2_tag_counts": {
+  "A": [
+   {
+    "overload:package-math:sqrt": 0,
+    "overload:package-math:ln_mean": 1455,
+    "overload:package-math:inv_ln_mean": 723
+   },
+   {
+    "overload:package-math:sqrt": 0,
+    "overload:package-math:ln_mean": 1455,
+    "overload:package-math:inv_ln_mean": 723
+   }
+  ],
+  "B": [
+   {
+    "overload:package-math:sqrt": 0,
+    "overload:package-math:ln_mean": 851,
+    "overload:package-math:inv_ln_mean": 388
+   },
+   {
+    "overload:package-math:sqrt": 0,
+    "overload:package-math:ln_mean": 851,
+    "overload:package-math:inv_ln_mean": 388
+   }
+  ],
+  "C": [
+   {
+    "overload:package-math:sqrt": 0,
+    "overload:package-math:ln_mean": 1206,
+    "overload:package-math:inv_ln_mean": 602
+   },
+   {
+    "overload:package-math:sqrt": 0,
+    "overload:package-math:ln_mean": 1206,
+    "overload:package-math:inv_ln_mean": 602
+   }
+  ]
+ }
+}

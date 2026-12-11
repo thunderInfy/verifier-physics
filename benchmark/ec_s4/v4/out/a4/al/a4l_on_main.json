@@ -1,0 +1,125 @@
+{
+ "record": "07fdab641085e92683f89d0b8ef91b6c728e9f00",
+ "rows": [
+  {
+   "id": "closure_ref_counter",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat)"
+   ],
+   "a4_refusals": []
+  },
+  {
+   "id": "closure_rebinds_local",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat)"
+   ],
+   "a4_refusals": []
+  },
+  {
+   "id": "mutating_call_local_array",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat)"
+   ],
+   "a4_refusals": []
+  },
+  {
+   "id": "let_rebinds_local",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat)"
+   ],
+   "a4_refusals": []
+  },
+  {
+   "id": "nested_function_rebinds_arg",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat)"
+   ],
+   "a4_refusals": []
+  },
+  {
+   "id": "rettype_int",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat)"
+   ],
+   "a4_refusals": []
+  },
+  {
+   "id": "package_abs",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "label": [
+    "|x - y| >= 1.0e-8 (Float64 literal; exactly 1.0000000000000000209225608301284726753266340892878361046314239501953125E-8 = 0x1.5798ee2308c3ap-27; compared in Float64 or BigFloat)"
+   ],
+   "a4_refusals": []
+  },
+  {
+   "id": "evalpoly_series",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat)"
+   ],
+   "a4_refusals": []
+  },
+  {
+   "id": "local_chain_log_side",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat)"
+   ],
+   "a4_refusals": []
+  },
+  {
+   "id": "thr_name_int64_call",
+   "counted": "UNKNOWN",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "label": [],
+   "a4_refusals": [
+    "threshold not a literal: threshold = Int64(1.0): Int64 is neither a type parameter nor a concrete float type; abs((x - y)) is not an identifier"
+   ]
+  },
+  {
+   "id": "local_rebound_log_side",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat)"
+   ],
+   "a4_refusals": []
+  },
+  {
+   "id": "series_side_ref",
+   "counted": "VERIFIED-UNDER",
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat)"
+   ],
+   "a4_refusals": []
+  }
+ ]
+}

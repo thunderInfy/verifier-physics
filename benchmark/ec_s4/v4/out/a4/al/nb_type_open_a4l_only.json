@@ -1,0 +1,25 @@
+{
+ "id": "nb_type_open",
+ "sets": [
+  "a4l"
+ ],
+ "killed": true,
+ "by": [
+  "a4l/thr_name_int64_call"
+ ],
+ "changes": {
+  "a4l/thr_name_int64_call": {
+   "verdict": [
+    "UNKNOWN",
+    "VERIFIED-UNDER"
+   ],
+   "checks_failed": [
+    "a4_refusal",
+    "counted",
+    "label_exact",
+    "reader",
+    "tags_absent"
+   ]
+  }
+ }
+}

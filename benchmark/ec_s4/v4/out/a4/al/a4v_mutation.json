@@ -1,0 +1,556 @@
+{
+ "toys": 93,
+ "sets": [
+  "a4",
+  "a4n",
+  "a4v",
+  "a4l"
+ ],
+ "baseline_failed_checks": {
+  "a4/sqrt_ext_override_wrong": [
+   "reader"
+  ]
+ },
+ "mutants": [
+  {
+   "id": "ev_inline_decimal",
+   "breaks": "2(b): an inline literal at its decimal value (A4's old reading)",
+   "killed": true,
+   "by": [
+    "a4l/evalpoly_series",
+    "a4l/local_chain_log_side",
+    "a4v/thr_lit_all_float32",
+    "a4v/thr_lit_bigfloat_sliver",
+    "a4v/thr_lit_f32_untyped",
+    "a4v/thr_lit_f64_float32_args",
+    "a4v/thr_lit_f64_untyped",
+    "a4v/thr_lit_rounds_to_one"
+   ],
+   "changes": {
+    "a4l/evalpoly_series": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4l/local_chain_log_side": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_all_float32": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_bigfloat_sliver": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_f32_untyped": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_f64_float32_args": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_f64_untyped": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_rounds_to_one": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "ev_f32_as_f64",
+   "breaks": "2(b): a Float32 literal at the Float64 rounding of its decimal",
+   "killed": true,
+   "by": [
+    "a4v/thr_lit_all_float32",
+    "a4v/thr_lit_f32_untyped"
+   ],
+   "changes": {
+    "a4v/thr_lit_all_float32": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_f32_untyped": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "ev_round_to_args",
+   "breaks": "2(c): a Float64 literal rounded to Float32 when q is Float32",
+   "killed": true,
+   "by": [
+    "a4v/thr_lit_f64_float32_args"
+   ],
+   "changes": {
+    "a4v/thr_lit_f64_float32_args": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "ev_type_open",
+   "breaks": "2(a): an unreadable argument type read as unannotated",
+   "killed": true,
+   "by": [
+    "a4v/thr_type_unreadable"
+   ],
+   "changes": {
+    "a4v/thr_type_unreadable": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "ev_bigfloat_dropped",
+   "breaks": "2(a): an unannotated q read as Float16 / Float32 / Float64 only",
+   "killed": true,
+   "by": [
+    "a4l/evalpoly_series",
+    "a4l/local_chain_log_side",
+    "a4v/thr_lit_exact_half",
+    "a4v/thr_lit_f32_untyped",
+    "a4v/thr_lit_f64_untyped",
+    "a4v/thr_lit_int_diff",
+    "a4v/thr_name_cmp"
+   ],
+   "changes": {
+    "a4l/evalpoly_series": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4l/local_chain_log_side": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_exact_half": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_f32_untyped": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_f64_untyped": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_int_diff": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_name_cmp": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "ev_cmp_off",
+   "breaks": "4: thr_literal_type, thr_q_types, thr_cmp dropped from the record",
+   "killed": true,
+   "by": [
+    "a4l/evalpoly_series",
+    "a4l/local_chain_log_side",
+    "a4v/thr_lit_all_float32",
+    "a4v/thr_lit_bigfloat_sliver",
+    "a4v/thr_lit_exact_half",
+    "a4v/thr_lit_f32_untyped",
+    "a4v/thr_lit_f64_float32_args",
+    "a4v/thr_lit_f64_untyped",
+    "a4v/thr_lit_int_diff",
+    "a4v/thr_name_cmp"
+   ],
+   "changes": {
+    "a4l/evalpoly_series": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4l/local_chain_log_side": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_all_float32": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_bigfloat_sliver": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_exact_half": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_f32_untyped": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_f64_float32_args": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_f64_untyped": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_int_diff": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_name_cmp": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "ev_exact_text_off",
+   "breaks": "4: the inline hypothesis without its exact value and comparison type",
+   "killed": true,
+   "by": [
+    "a4l/evalpoly_series",
+    "a4l/local_chain_log_side",
+    "a4v/thr_lit_all_float32",
+    "a4v/thr_lit_bigfloat_sliver",
+    "a4v/thr_lit_exact_half",
+    "a4v/thr_lit_f32_untyped",
+    "a4v/thr_lit_f64_float32_args",
+    "a4v/thr_lit_f64_untyped",
+    "a4v/thr_lit_int_diff"
+   ],
+   "changes": {
+    "a4l/evalpoly_series": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4l/local_chain_log_side": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_all_float32": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_bigfloat_sliver": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_exact_half": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_f32_untyped": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_f64_float32_args": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_f64_untyped": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    },
+    "a4v/thr_lit_int_diff": {
+     "verdict": [
+      "VERIFIED-UNDER",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "label"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "ev_q1_decimal",
+   "breaks": "2(b): V > 0 and Q1's V < 1 checked on the decimal value (the record keeps V)",
+   "killed": true,
+   "by": [
+    "a4v/thr_lit_rounds_to_one"
+   ],
+   "changes": {
+    "a4v/thr_lit_rounds_to_one": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "ev_rebound_off",
+   "breaks": "3: a body that rebinds an argument admitted",
+   "killed": true,
+   "by": [
+    "a4v/arg_rebound_after_q",
+    "a4v/arg_rebound_before_switch"
+   ],
+   "changes": {
+    "a4v/arg_rebound_after_q": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    },
+    "a4v/arg_rebound_before_switch": {
+     "verdict": [
+      "UNKNOWN",
+      "VERIFIED-UNDER"
+     ],
+     "checks_failed": [
+      "a4_refusal",
+      "counted",
+      "label_exact",
+      "reader",
+      "tags_absent"
+     ]
+    }
+   },
+   "meaning": ""
+  },
+  {
+   "id": "ev_opassign_off",
+   "breaks": "N4 (amendment 20261211T134848Z): the op-assignment scan of a name-bound threshold off",
+   "killed": true,
+   "by": [
+    "a4v/thr_name_opassign_series"
+   ],
+   "changes": {
+    "a4v/thr_name_opassign_series": {
+     "verdict": [
+      "UNKNOWN",
+      "UNKNOWN"
+     ],
+     "checks_failed": [
+      "a4_refusal"
+     ]
+    }
+   },
+   "meaning": ""
+  }
+ ]
+}

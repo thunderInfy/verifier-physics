@@ -185,8 +185,10 @@ def test_julia_promotion_record():
 
 def test_series_side_op_assignment_is_read_not_a_crash(a4):
     """Found by the mutation round (ev_opassign_off, nb_count_off crashed): _check_near read an op-assignment's
-    operator text as its target. Scratch sources (not toys): `s += u` on the series side is admitted (the series is
-    not read), `c[1] += u` is refused (assignment into an index), neither crashes."""
+    operator text as its target. Scratch sources (not toys), neither of which may crash. Amendment 20261211T201116Z
+    (the body allowlist) replaced _check_near and refuses an op-assignment anywhere: `s += u` on the series side, which
+    this test first asserted admitted (the series is not read), is now refused with its node kind, and `c[1] += u` is
+    refused at its array literal."""
     sys.path.insert(0, str(V4))
     try:
         import make_toys_a4 as MT
@@ -195,10 +197,12 @@ def test_series_side_op_assignment_is_read_not_a_crash(a4):
         sys.path.remove(str(V4))
     ok = MT.files(MN.helper(assign="", cond="u < 1.0e-6", near="        s = u\n        s += u\n"))
     bad = MT.files(MN.helper(assign="", cond="u < 1.0e-6", near="        c = [0.0]\n        c[1] += u\n"))
-    assert a4.A.check_key(ok, "src/flux.jl", "euler1d", **KW)["verdict"] == "VERIFIED-UNDER"
+    r = a4.A.check_key(ok, "src/flux.jl", "euler1d", **KW)
+    assert r["verdict"] == "UNKNOWN"
+    assert any("opassign at line 6" in x["a4"] for x in r["certificate"]["a4"]["refusals"])
     r = a4.A.check_key(bad, "src/flux.jl", "euler1d", **KW)
     assert r["verdict"] == "UNKNOWN"
-    assert any("index or a field" in x["a4"] for x in r["certificate"]["a4"]["refusals"])
+    assert any("vect at line 5" in x["a4"] for x in r["certificate"]["a4"]["refusals"])
 
 
 # ------------------------------------------------------------------------------------------------ records
