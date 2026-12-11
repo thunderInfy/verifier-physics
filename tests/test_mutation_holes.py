@@ -123,8 +123,10 @@ def test_resited_mutants_are_the_run_s_operator_on_the_current_line():
     column, with the run's operator, and it makes the same token change as the run's mutant (e.g. `>=` -> `>`).
     That the line carries the same logic as the run's line is a reading (its `how` and `rewritten_in`), not
     something this test can decide."""
-    sys.path.insert(0, str(ROOT / "tools"))
-    import mutate
+    import importlib.util                     # loaded by path: `import mutate` would shadow another tool's module
+    spec = importlib.util.spec_from_file_location("_holes_mutate", ROOT / "tools" / "mutate.py")
+    mutate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mutate)
     assert len(RESITED) == 3
     for ident, r in RESITED.items():
         path, line, col, op = r["id"].rsplit(":", 3)
