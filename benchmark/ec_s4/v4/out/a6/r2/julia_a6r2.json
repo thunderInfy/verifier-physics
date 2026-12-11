@@ -1,0 +1,556 @@
+{
+ "julia": "1.10.14",
+ "toys": [
+  {
+   "id": "two_line_declaration",
+   "entry": "R1",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "src/equations.jl:8"
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::CompressibleEulerEquations1D)",
+    "julia": "src/equations.jl:8",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "qualified_definition",
+   "entry": "R2",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "src/equations.jl:5"
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::CompressibleEulerEquations1D)",
+    "julia": "src/equations.jl:5",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "interpolated_quote",
+   "entry": "R3",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "src/equations.jl:5"
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::CompressibleEulerEquations1D)",
+    "julia": "src/equations.jl:5",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "macro_definition",
+   "entry": "R4",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "src/equations.jl:5"
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::CompressibleEulerEquations1D)",
+    "julia": "src/equations.jl:5",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "eval_other_name",
+   "entry": "R5",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "src/equations.jl:5"
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::CompressibleEulerEquations1D)",
+    "julia": "src/equations.jl:5",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "macro_call_names",
+   "entry": "R6",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "src/equations.jl:5"
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::CompressibleEulerEquations1D)",
+    "julia": "src/equations.jl:5",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "one_line_declaration",
+   "entry": "R7",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "picked",
+     "a6_method": "src/equations.jl:7",
+     "julia": "src/equations.jl:7",
+     "agree": true
+    },
+    {
+     "f": "cons2prim",
+     "types": [
+      "SVector",
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "evaluation",
+     "a6": "picked",
+     "a6_method": "src/equations.jl:7",
+     "julia": "src/equations.jl:7",
+     "agree": true
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::CompressibleEulerEquations1D)",
+    "julia": "src/equations.jl:7",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "interpolated_signature",
+   "entry": "R8",
+   "load": "load error: LoadError: syntax: \"$\" expression outside quote around /tmp/a6jl_o60rqtm1/src/equations.jl:16",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "src/equations.jl:5"
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "error",
+    "julia": "src/equations.jl:5",
+    "as_expected": false
+   },
+   "soundness_failures": [],
+   "load_expected": "error",
+   "load_as_expected": true
+  },
+  {
+   "id": "bounded_variable_disjoint",
+   "entry": "R9",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "picked",
+     "a6_method": "src/equations.jl:7",
+     "julia": "src/equations.jl:7",
+     "agree": true
+    },
+    {
+     "f": "cons2prim",
+     "types": [
+      "SVector",
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "evaluation",
+     "a6": "picked",
+     "a6_method": "src/equations.jl:7",
+     "julia": "src/equations.jl:7",
+     "agree": true
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::CompressibleEulerEquations1D)",
+    "julia": "src/equations.jl:7",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "diagonal_variable",
+   "entry": "R10",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "error: no unique matching method found for the specified argument types"
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "error",
+    "julia": "error: no unique matching method found for the specified argument types",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "float_specific_declared",
+   "entry": "R11",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "picked",
+     "a6_method": "src/equations.jl:5",
+     "julia": "src/equations.jl:5",
+     "agree": true
+    },
+    {
+     "f": "kinetic",
+     "types": [
+      "Float64",
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "src/equations.jl:24"
+    }
+   ],
+   "expected": {
+    "f": "kinetic",
+    "types": [
+     "Float64",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline kinetic(v::AbstractFloat, equations::CompressibleEulerEquations1D) = 0.5 * v^2",
+    "julia": "src/equations.jl:24",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "unknown_argument",
+   "entry": "R12",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "velocity",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "error: no unique matching method found for the specified argument types"
+    }
+   ],
+   "expected": {
+    "f": "velocity",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline velocity(u::SVector, equations::CompressibleEulerEquations1D) = u[2] / u[1]",
+    "julia": "src/equations.jl:9",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "abstract_declared_below",
+   "entry": "R13",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "velocity",
+     "types": [
+      "AbstractVector",
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "error: no unique matching method found for the specified argument types"
+    }
+   ],
+   "expected": {
+    "f": "velocity",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline velocity(u::SVector, equations::CompressibleEulerEquations1D) = u[2] / u[1]",
+    "julia": "src/equations.jl:9",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "unknown_supertype_chain",
+   "entry": "R14",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "src/equations.jl:5"
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::CompressibleEulerEquations1D)",
+    "julia": "src/equations.jl:5",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "no_method",
+   "entry": "R15",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "refused",
+     "a6_method": null,
+     "julia": "error: no unique matching method found for the specified argument types"
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "error",
+    "julia": "error: no unique matching method found for the specified argument types",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  },
+  {
+   "id": "picked_then_unknown",
+   "entry": "R16",
+   "load": "ok",
+   "stderr_tail": "",
+   "decisions": [
+    {
+     "f": "cons2prim",
+     "types": [
+      null,
+      "CompressibleEulerEquations1D"
+     ],
+     "phase": "scan",
+     "a6": "picked",
+     "a6_method": "src/equations.jl:5",
+     "julia": "src/equations.jl:5",
+     "agree": true
+    }
+   ],
+   "expected": {
+    "f": "cons2prim",
+    "types": [
+     "SVector",
+     "CompressibleEulerEquations1D"
+    ],
+    "pick": "src/equations.jl|@inline function cons2prim(u, equations::CompressibleEulerEquations1D)",
+    "julia": "src/equations.jl:5",
+    "as_expected": true
+   },
+   "soundness_failures": [],
+   "load_expected": "ok",
+   "load_as_expected": true
+  }
+ ]
+}
