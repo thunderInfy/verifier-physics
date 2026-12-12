@@ -2719,7 +2719,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     t = _out("known_faults")
     text = pn.FAULTS_MD.read_text()
     table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
-    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 44
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 45
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
     assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("4", "1", "1")
@@ -2773,13 +2773,14 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     # 2026-12-02 on soundness end to end (the later-readings pipeline, not one check), and the row of 2026-12-08 (the
     # round 6 environment comparison checked packages, not interpreters), and the row of 2026-12-12 (the false-verdict
     # rule of the Julia reader's toy sweeps left a toy whose Julia driver died unscored; no count moved), and two
-    # more rows of 2026-12-12: round 2's cases were never stored, so J0 could not run them (the run cannot be audited
-    # after the fact), and J0 run 1's Julia depot lacked MuladdMacro (34 yes verdicts refused for the environment)
+    # more rows of 2026-12-12: round 2's cases were never stored, so J0 could not run them (fixed by round 2, stored),
+    # and J0 run 1's Julia depot lacked MuladdMacro (34 yes verdicts refused for the environment); and one more: J0's
+    # driver does not call the normal-direction signature (33 round-2-stored cases untested; recorded, not fixed)
     assert [start for _, start, c in pn.FAULT_ROWS if c == "test harness"] == [
         "Our test harness, not the checker", "Our scorer, not the checker", "Our scorer, not the checker",
         "Soundness end to end, not of one check", "Our environment comparison, not the checker",
         "Our scorer, not the checker", "Our record, not the reader",
-        "Our harness, not the reader"] and t["test harness"] == "8"
+        "Our harness, not the reader", "Our J0 driver, not the reader"] and t["test harness"] == "9"
     # the row of 2026-12-02 on a binary float for a printed decimal is a fault of the exact scheme checks, latent (no
     # recorded verdict went through it): fault 7 of the trust section, the fourth row of class "told: scheme checks"
     assert [start for _, start, c in pn.FAULT_ROWS if c == "told: scheme checks"][-1] == (
@@ -2798,7 +2799,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     assert [start for _, start, c in pn.FAULT_ROWS if c == "lost refutation"] == [
         "A lost refutation: `checks.positivity`", "A lost refutation, of the same cause as the row above",
         "A lost refutation, of the same cause: `linear.negative_coefficient`"] and t["lost refutation"] == "3"
-    assert 12 + 3 + 14 + 2 + 3 + 8 == 42                                              # the classes sum to the rows
+    assert 12 + 3 + 14 + 2 + 3 + 9 == 43                                              # the classes sum to the rows
     assert "And \\rn{faults.harness} rows are faults of our own test and scoring code, not of the checker" in " ".join(
         _tex_sources()["main.tex"].split())
     family = next(l for l in table if "The empty-set family" in l)
@@ -5121,7 +5122,8 @@ def test_fault_12_rests_on_its_records():
             "fault-finding) that certified code it had not read or Julia would not run (a rebound argument, skipped "
             "statements, a rebound index name, a method Julia would not dispatch to; types and package code it never "
             "read). Found 2026-12-11/12, four by our toy sweeps; each closed by default refusal; at the text level (no "
-            "package load), the only check of the unstored round-2 cases, no claim changed; a blind adversarial set "
+            "package load), and end to end on \\rn{ecj0.rtwos.kept} stored round-2 cases, no claim changed; a blind "
+            "adversarial set "
             "found more (see the long paper).") in workshop
     assert "Each fix moved the reader" not in workshop
     reader = body[body.index("\\paragraph{A reader of Julia source (DEVELOPMENT, NOT A RESULT).}"):]
@@ -5129,40 +5131,56 @@ def test_fault_12_rests_on_its_records():
             "faults 8 to 12 of Section~\\ref{sec:trust}") in reader
 
 
-ROUND2_LABEL = ("Round 2's \\rn{ecj0.rtwo} yes verdicts have no end-to-end check: the cases were generated in memory "
-                "and not stored, so J0 could not run them; the only check is the text-level differential of fault 8.")
+ROUND2_STORED = ("Round 2 gave a yes on \\rn{ecj0.rtwos.yes} cases (the same cases under every reader stack). J0 "
+                 "checked \\rn{ecj0.rtwos.kept} of them end to end and kept all \\rn{ecj0.rtwos.kept}; the other "
+                 "\\rn{ecj0.rtwos.untested} are untested, not failed: \\rn{ecj0.rtwos.nopoints} are on equations J0 has "
+                 "no point builder for (2D/3D Euler, shallow water), \\rn{ecj0.rtwos.normal} use the normal-direction "
+                 "signature J0's driver does not call (harness fault, FAULTS row). \\rn{ecj0.rtwos.false} false yes "
+                 "among those checked.")
 
 
-def test_j0_replaces_the_hedge_and_round_two_is_labelled():
-    """The Julia gate J0 (benchmark/ec_s4/v4/out/j0/j0_results.json): the paper says it is a precondition and not a
-    proof and names its Julia version wherever it reports it, prints its counts from ec_j0, and labels round 2 (the
-    team's sentence, verbatim) where its yes count is used. No round-2 number is in either abstract, and the old hedge
-    ("no end-to-end recheck has been run") is gone."""
+def test_j0_counts_cases_and_round_two_is_stored():
+    """The Julia gate J0, counted in CASES (a set and a key id; benchmark/ec_s4/v4/j0_cases.py): the paper says it
+    is a precondition and not a proof and names its Julia version, prints its counts from ec_j0 (rows only in
+    brackets: every \\rn{ecj0.*.rows} sits inside parentheses), and prints the team's round-2 sentence (verbatim,
+    numbers through \\rn) wherever round 2's J0 result is used: fault 8, the J0 paragraph and the harness rows. No
+    round-2 number is in either abstract; the old hedges ("no end-to-end recheck has been run", "not stored, so J0
+    could not run them") are gone."""
     o = _out("ec_j0")
-    assert (o["yes"], o["kept"], o["r2 yes"], o["rest yes"]) == ("2436", "358", "1939", "497")
-    assert (o["false before"], o["false after"], o["cited"], o["cited refused"], o["over refusals"]) == (
-        "103", "0", "104", "102", "0")
-    assert (o["no load"], o["depot rows"]) == ("19", "34")
+    assert (o["yes"], o["rest"], o["rest kept"], o["r2"]) == ("1302", "339", "259", "963")
+    assert (o["false"], o["false after"], o["cited"], o["cited refused"], o["over refusals"]) == (
+        "57", "0", "79", "77", "0")
+    assert (o["r2s yes"], o["r2s kept"], o["r2s untested"], o["r2s no points"], o["r2s normal direction"],
+            o["r2s false checked"], o["r2s series checked"]) == ("963", "162", "801", "768", "33", "0", "0")
     tex = " ".join(_tex_sources()["main.tex"].split())
-    assert tex.count(ROUND2_LABEL) >= 1
-    assert "no end-to-end recheck has been run" not in tex and "No end-to-end recheck" not in tex
+    assert tex.count(ROUND2_STORED) == 3
+    for gone in ("no end-to-end recheck has been run", "No end-to-end recheck", "so J0 could not run them",
+                 "nothing loads and runs them", "whose cases are stored", "yes verdicts whose"):
+        assert gone not in tex, gone
+    for m in re.finditer(r"\\rn\{ecj0\.[a-z.]*rows\}", tex):
+        before = tex[:m.start()]
+        assert before.count("(") > before.count(")"), tex[m.start() - 80:m.end()]
     para = tex[tex.index("\\paragraph{A Julia gate on every yes (J0; a precondition, not a proof).}"):]
     para = para[:para.index("\\section{")]
-    for said in ("J0 is a precondition, not a proof", "Julia 1.10.14 (StaticArrays 1.9.26)", ROUND2_LABEL,
+    for said in ("J0 is a precondition, not a proof", "Julia 1.10.14 (StaticArrays 1.9.26)", ROUND2_STORED,
+                 "We count cases, a case being a set and a key id", "\\code{benchmark/ec\\_s4/v4/out/r2\\_stored/}",
+                 "no case is kept in one stack and refused in another",
                  "refused: fragment does not load as written", "no count here includes them as refusals",
                  "What J0 cannot catch: behaviour off its 28 points", "code under \\code{ext/}",
-                 "the region a \\textsf{VERIFIED-UNDER} excludes", "whose bytes are not on record"):
+                 "the region a \\textsf{VERIFIED-UNDER} excludes", "whose bytes are not on record",
+                 "the A4 toys Z8 and Z9"):
         assert said in para, said
     assert "over-refusal" not in para.replace("(over-refusals: \\rn{ecj0.over})", "")
-    # every round-2 number of the long paper carries the label (or its pointer to it)
-    for key in ("ecj0.rtwo", "eca4.loss"):
-        for i in [m.start() for m in re.finditer(re.escape("\\rn{" + key + "}"), tex)]:
-            near = tex[max(0, i - 900):i + 900]
-            assert "not stored" in near, (key, tex[i - 80:i + 80])
+    # the series-branch loss: stored now, and J0 checked none of it (it gates yes verdicts only)
+    assert ("but J0 gates only yes verdicts, so it checked \\rn{ecj0.rtwos.series.checked} of them: the text-level "
+            "check is still their only one.") in tex
     abstract = tex[tex.index("\\begin{abstract}"):tex.index("\\end{abstract}")]
     assert "ecj0.rtwo" not in abstract and "eca4." not in abstract and "round 2" not in abstract.lower()
     assert "Julia 1.10.14" in abstract and "a precondition and not a proof" in abstract
+    assert ("of the \\rn{ecj0.rest} cases given a yes on our toy sets and smaller generated sets, it keeps "
+            "\\rn{ecj0.kept}, and of the \\rn{ecj0.false} on our toy sets") in abstract
     work = (ROOT / "papers" / "workshop-exact-checker" / "main.tex").read_text()
     wab = work[work.index("\\begin{abstract}"):work.index("\\end{abstract}")]
     assert "round" not in wab.lower() and "Julia" not in wab
-    assert "the only check of the unstored round-2 cases, no claim changed" in " ".join(work.split())
+    assert ("at the text level (no package load), and end to end on \\rn{ecj0.rtwos.kept} stored round-2 cases, no "
+            "claim changed") in " ".join(work.split())

@@ -83,7 +83,7 @@ rational counterexample. Against the SMT solvers z3 and cvc5, on \rn{diff.cases}
 \rn{diff.agree} agreed, \rn{diff.weaker} was consistent on a weaker sentence, and \rn{diff.notcompared} could not
 be compared. This tests only the logic of a sentence already stated: on \rn{diff.empty.domain.agree} of
 \rn{diff.empty.domain} claims over an empty domain the solvers share the checker's wrong \V{}; the checker now answers such input as
-ill-posed. We know of \rn{faults.told} faults in the checking itself, one a false \V{}, and five in a reader under development, which were fixed by refusing. On our own toys those five gave false yes verdicts (\V{} or \textsf{VERIFIED-UNDER}; for the fifth, 17 of 53 sweep toys in each of the reader's two stacks) and two false \R{}, each in both stacks it ran in: R16 of the 40 index-allowlist toys and D17 of A7's own 35 toys. On 40 adversarial toys written blind by another model family, the reader with these fixes gives a false yes on 22 and 25 and a false \R{} on 4 and 4 in its two stacks. A later gate keeps a yes only if Julia 1.10.14 loads and runs the flux at 28 fixed points and agrees with the reader's exact value there, a precondition and not a proof: of the \rn{ecj0.rest} yes verdicts whose cases are stored, it keeps \rn{ecj0.kept}, and of the \rn{ecj0.false} on our toy sets that Julia's records show false it keeps none. Of \rn{blind.sentences} clean published sentences, one blind reader stated \rn{blind.stated},
+ill-posed. We know of \rn{faults.told} faults in the checking itself, one a false \V{}, and five in a reader under development, which were fixed by refusing. On our own toys those five gave false yes verdicts (\V{} or \textsf{VERIFIED-UNDER}; for the fifth, 17 of 53 sweep toys in each of the reader's two stacks) and two false \R{}, each in both stacks it ran in: R16 of the 40 index-allowlist toys and D17 of A7's own 35 toys. On 40 adversarial toys written blind by another model family, the reader with these fixes gives a false yes on 22 and 25 and a false \R{} on 4 and 4 in its two stacks. A later gate keeps a yes only if Julia 1.10.14 loads and runs the flux at 28 fixed points and agrees with the reader's exact value there, a precondition and not a proof: of the \rn{ecj0.rest} cases given a yes on our toy sets and smaller generated sets, it keeps \rn{ecj0.kept}, and of the \rn{ecj0.false} on our toy sets that Julia's records show false it keeps none. Of \rn{blind.sentences} clean published sentences, one blind reader stated \rn{blind.stated},
 each only in part or as a special case; most often the sentence speaks of every scheme of some kind, and a
 verified special case leaves it open, so none is decided as printed. The readers, the checker's authors and the
 generator were automated sessions of one model family; no specialist read any reading.
@@ -1126,9 +1126,9 @@ its decimal value and not at the value Julia's comparison executes with. Our own
 the amendment below was being written; none was found on an evaluation-set target, and on rerunning every set no
 verdict, reason, tag or label head changed. Whether round 2's unchanged verdicts are right was checked only by a
 text-level differential against Julia: Julia evaluated each case's printed text at 20 points, with \code{ln\_mean}
-replaced by the exact log mean, without loading the package. Round 2's \rn{ecj0.rtwo} yes verdicts have no
-end-to-end check: the cases were generated in memory and not stored, so J0 (paragraph ``A Julia gate on every yes''
-below) could not run them; the only check is this text-level differential. Each is fixed by refusing, in amendment entry
+replaced by the exact log mean, without loading the package. Round 2's cases were first generated in memory and not stored; we
+have since rerun it on regenerated, stored cases (\code{benchmark/ec\_s4/v4/out/r2\_stored/}, a new dated run that
+does not re-label the first) and put every yes through J0 (paragraph ``A Julia gate on every yes'' below). Round 2 gave a yes on \rn{ecj0.rtwos.yes} cases (the same cases under every reader stack). J0 checked \rn{ecj0.rtwos.kept} of them end to end and kept all \rn{ecj0.rtwos.kept}; the other \rn{ecj0.rtwos.untested} are untested, not failed: \rn{ecj0.rtwos.nopoints} are on equations J0 has no point builder for (2D/3D Euler, shallow water), \rn{ecj0.rtwos.normal} use the normal-direction signature J0's driver does not call (harness fault, FAULTS row). \rn{ecj0.rtwos.false} false yes among those checked. Each is fixed by refusing, in amendment entry
 \code{benchmark/prereg/20261211T165642Z-ec-s4-v4-a4-amendment-executed-threshold.md} (commit \code{9b781ce3}; its
 code in \code{42e9caca} and \code{47ffca02}): a body that rebinds an argument and an argument type whose promotion
 the reader cannot read are \U, and a threshold is read at its executed value, so W1 is \U{} and V1's label
@@ -1322,7 +1322,7 @@ develop a reader that reads an entropy-conservative flux from Julia source code 
 fault families in it, faults 8 to 12 of Section~\ref{sec:trust}: faults 8 to 11 on 2026-12-11 (fault 10 widened on
 2026-12-12) and fault 12 on 2026-12-12. Four of them first showed on toy sets we wrote to find faults, and fault 10
 on scratch sources; none changed an evaluated claim under round 2's text-level check (Julia evaluated each case's
-printed text at 20 points, with \code{ln\_mean} replaced by the exact log mean, without loading the package). Round 2's \rn{ecj0.rtwo} yes verdicts have no end-to-end check: the cases were generated in memory and not stored, so J0 could not run them; the only check is the text-level differential of fault 8.
+printed text at 20 points, with \code{ln\_mean} replaced by the exact log mean, without loading the package). Round 2 has since been rerun on stored cases, and J0 checked its yes verdicts end to end where it can run them (fault 8; the paragraph on J0 below).
 Checks that do not load and run the package miss whole families of faults: on
 40 adversarial toys written blind by another model family, the reader with A7 (main at \code{f8817824}) gave a false yes on 22 in the
 full reader and 25 in the reader with A4, and a false \R{} on 4 in each, where Julia loaded and ran each package;
@@ -1349,8 +1349,9 @@ the newer reader's (v4) \V{} counts side by side without the \textsf{VERIFIED-UN
 is a relabelling to \textsf{VERIFIED-UNDER}, the same reading with its hypothesis now stated, not a loss. The refutations lost to the series branch are a real loss
 and are counted as one: on the not-EC cases of our second round of generated cases, \rn{eca4.loss} that were \R{}
 are now \U{} ``series branch'' (\rn{eca4.loss.a}, \rn{eca4.loss.b} and \rn{eca4.loss.c} in its three batches), with no false verdict
-among them under the text-level check of fault 8, the only check those cases have: round 2's cases were generated
-in memory and not stored, so nothing loads and runs them. This step gave a false \textsf{VERIFIED-UNDER} on two of our toys in its first version (fault 8
+among them under the text-level check of fault 8. These cases are now stored (\code{benchmark/ec\_s4/v4/out/r2\_stored/}),
+but J0 gates only yes verdicts, so it checked \rn{ecj0.rtwos.series.checked} of them: the text-level check is still
+their only one. This step gave a false \textsf{VERIFIED-UNDER} on two of our toys in its first version (fault 8
 above) and on five more until its helper body was read by an allowlist (fault 9), and the reader's index rule gave
 a wrong verdict on 27 (fault 10), its method resolution on three (fault 11), and its reading of dispatch types,
 type annotations and package code on 17 of the 53 toys of a sweep in each stack and on three of this step's own
@@ -1363,33 +1364,47 @@ in front of every yes of the reader (\code{benchmark/ec\_s4/v4/j0\_gate.py}, wit
 evaluates the flux at 28 fixed published points, Julia's \code{which()} names the method the reader read, and
 Julia's value agrees with the reader's exact value at every point counted (for \textsf{VERIFIED-UNDER}, the points
 where its hypothesis holds, at least 12 of them). Otherwise the verdict is \U. J0 is a precondition, not a proof:
-it checks the flux at those points only. Applied retroactively to all \rn{ecj0.yes} recorded yes verdicts
-(\rn{ecj0.keys} keys; both stacks, \code{benchmark/ec\_s4/v4/out/j0/J0\_RESULTS.md}), it keeps \rn{ecj0.kept} and
-refuses \rn{ecj0.refused}. Of these, \rn{ecj0.rtwo} are round 2's, all refused as not materialisable. Round 2's \rn{ecj0.rtwo} yes verdicts have no end-to-end check: the cases were generated in memory and not stored, so J0 could not run them; the only check is the text-level differential of fault 8.
-The other \rn{ecj0.rest} yes verdicts are on toy and generated sets whose bytes are on record; J0 refuses
-\rn{ecj0.rest.refused} of them: \rn{ecj0.threw} because Julia threw (on loading, building the equations or at a
-point), \rn{ecj0.differential} because Julia's value differs from the reading's, \rn{ecj0.toofew} with too few
-points inside the stated hypothesis, and \rn{ecj0.nopoints} on systems the harness does not build. The sets and
-stacks where the count moved are: \rn{ecj0.moved}; in the other \rn{ecj0.samepairs} it did not (the full table,
-per verdict, is in the record). Before J0, the toy sets with Julia records had \rn{ecj0.false} false yes verdicts
-(f5 \rn{ecj0.false.f5} in each stack, A7's toys \rn{ecj0.false.a7} in each, the blind set \rn{ecj0.false.blind.a6}
-and \rn{ecj0.false.blind.a4}); after J0 they have \rn{ecj0.false.after}, in both stacks. Of the
-\rn{ecj0.cited} yes verdicts on the toys that faults 8 to 12 cite (in the stack each was cited in), J0 refuses
+it checks the flux at those points only. We count cases, a case being a set and a key id: \rn{ecj0.ids.multi} key
+ids occur in more than one set, so ids alone would give \rn{ecj0.ids} with a yes and \rn{ecj0.ids.kept} kept. Applied
+retroactively to every recorded yes, on \rn{ecj0.yes} cases (\rn{ecj0.yes.rows} rows of a case and a stack;
+\code{benchmark/ec\_s4/v4/out/j0/J0\_RESULTS.md}, counted by \code{benchmark/ec\_s4/v4/j0\_cases.py}), J0 refused
+all \rn{ecj0.rtwo} of round 2's first run (\rn{ecj0.rtwo.rows} rows) as not materialisable: those cases were
+generated in memory and not stored. Round 2 was then rerun on regenerated, stored cases
+(\code{benchmark/ec\_s4/v4/out/r2\_stored/}; a new dated run, which does not re-label the first) and J0 gated every
+yes of it. Round 2 gave a yes on \rn{ecj0.rtwos.yes} cases (the same cases under every reader stack). J0 checked
+\rn{ecj0.rtwos.kept} of them end to end and kept all \rn{ecj0.rtwos.kept}; the other \rn{ecj0.rtwos.untested} are
+untested, not failed: \rn{ecj0.rtwos.nopoints} are on equations J0 has no point builder for (2D/3D Euler, shallow
+water), \rn{ecj0.rtwos.normal} use the normal-direction signature J0's driver does not call (harness fault, FAULTS
+row). \rn{ecj0.rtwos.false} false yes among those checked.
+The other \rn{ecj0.rest} cases (\rn{ecj0.rest.rows} rows) are on toy and generated sets whose bytes are on record.
+J0 keeps \rn{ecj0.kept} of them (\rn{ecj0.kept.rows} rows: \rn{ecj0.kept.v} \V{} only, \rn{ecj0.kept.vu}
+\textsf{VERIFIED-UNDER} only, and \rn{ecj0.kept.both} \V{} in one stack and \textsf{VERIFIED-UNDER} in the other)
+and refuses \rn{ecj0.rest.refused}; no case is kept in one stack and refused in another. It refuses
+\rn{ecj0.threw} because Julia threw (on loading, building the equations or at a point), \rn{ecj0.differential}
+because Julia's value differs from the reading's, \rn{ecj0.toofew} with too few points inside the stated hypothesis,
+and \rn{ecj0.nopoints} on systems the harness does not build. The sets where the number of cases with a yes moved
+are: \rn{ecj0.moved}; in the other \rn{ecj0.samesets} it did not (the full table, per stack and verdict, is in the
+record). Before J0, the toy sets with Julia records had \rn{ecj0.false} cases with a false yes
+(\rn{ecj0.false.rows} rows): f5 \rn{ecj0.false.f5}, A7's toys \rn{ecj0.false.a7} and the blind set
+\rn{ecj0.false.blind}; after J0 they have \rn{ecj0.false.after} in either stack, and J0 keeps a yes on
+\rn{ecj0.after.f5}, \rn{ecj0.after.a7} and \rn{ecj0.after.blind} of their cases. Of the \rn{ecj0.cited} cases with a
+yes among the toys that faults 8 to 12 cite (in the stack each was cited in; \rn{ecj0.cited.rows} rows), J0 refuses
 \rn{ecj0.cited.refused}. The \rn{ecj0.cited.kept} it keeps are the A4 toys Z8 and Z9, which fault 9 tested but does
 not call false (it names Z2 and Z4--Z7): Julia's run of each is entropy conservative at the points and agrees with
 the reading. Among those it refuses, \rn{ecj0.cited.ecrefused} are also toys the paper does not call false (W2 of
 fault 8; Z1, Z3, Z11 and Z12 of fault 9), on which Julia's run is entropy conservative but J0 found no exact value
-for the reading: a refusal, not a check. Among the recorded yes verdicts in scope, J0 refused none on which its own
+for the reading: a refusal, not a check. Among the recorded yes cases in scope, J0 refused none on which its own
 Julia run, or an earlier Julia record, says entropy conservative (over-refusals: \rn{ecj0.over}). Among the
-refusals, \rn{ecj0.noload} are the reader saying yes to code that cannot load: the fragment uses a macro it never imports (\code{@load\_preference}, or \code{@muladd} imported only in a
+refusals, \rn{ecj0.noload} cases (\rn{ecj0.noload.rows} rows) are the reader saying yes to code that cannot load: the fragment uses a macro it never imports (\code{@load\_preference}, or \code{@muladd} imported only in a
 file nothing includes) or a type no file defines; we label them ``refused: fragment does not load as written''. A
-further \rn{ecj0.depot} yes verdicts were refused in J0's first run only because our Julia depot lacked
+further \rn{ecj0.depot} cases were refused in J0's first run only because our Julia depot lacked
 MuladdMacro, a fault of our harness (Appendix~\ref{app:trust}); after the fix all pass, and no count here includes
 them as refusals. What J0 cannot catch: behaviour off its 28 points; which method a callee dispatches to (only the
 flux's own method is compared); code under \code{ext/}; the region a \textsf{VERIFIED-UNDER} excludes (nearly equal
 states, the series branch); anything Julia computes identically wrong in Float64 and BigFloat within its loose bound;
-and any case whose bytes are not on record, which J0 refuses and does not check. It also compares values with the
-reading, not entropy conservation: on \rn{ecj0.keptnotec} kept verdicts J0's own Float64 run at the points is not
+any case whose bytes are not on record, which J0 refuses and does not check; and an equation it has no point
+builder for or a signature its driver does not call, which it leaves untested. It also compares values with the
+reading, not entropy conservation: on \rn{ecj0.keptnotec} kept cases (\rn{ecj0.keptnotec.rows} rows) J0's own Float64 run at the points is not
 entropy conservative. Whether J0's outcomes hold on Julia 1.13.4, the version of the next reader, is not
 measured.\repro{paper_numbers.py::ec_j0}\repro{tests/test_ec_s4_v4_j0.py::test_record_counts}
 
@@ -3204,12 +3219,17 @@ pins, so the v4 pin's own check failed once rows were added; it now reads the la
 checked packages and not interpreters, so one probe ran on Python 3.12.15 where 3.12.3 was recorded; it now checks every interpreter and fails when none is recorded, and a rerun on the corrected environment agreed
 on every claim. Last, the false-verdict rule of the Julia source reader's toy sweeps left a toy unscored when its
 Julia driver died or timed out; no record held such a case, so no count moved, and the rule now counts it as a
-throw. Two rows of the same family, on the reader's runs and not the checker: round 2's generated cases were not
-stored, so no run of them can be audited after the fact (recorded, not fixed: Round 2's \rn{ecj0.rtwo} yes verdicts have no
-end-to-end check: the cases were generated in memory and not stored, so J0 could not run them; the only check is the
-text-level differential of fault 8); and J0's first
-Julia depot lacked MuladdMacro, so \rn{ecj0.depot} yes verdicts were refused for the environment alone (fixed; all
-pass, and none is counted as a J0 refusal).\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
+throw. Three rows of the same family, on the reader's runs and not the checker: round 2's generated cases were not
+stored, so its first run cannot be audited after the fact (fixed by a new dated run on regenerated, stored cases,
+\code{benchmark/ec\_s4/v4/out/r2\_stored/}, which does not re-label the first: Round 2 gave a yes on
+\rn{ecj0.rtwos.yes} cases (the same cases under every reader stack). J0 checked \rn{ecj0.rtwos.kept} of them end to
+end and kept all \rn{ecj0.rtwos.kept}; the other \rn{ecj0.rtwos.untested} are untested, not failed:
+\rn{ecj0.rtwos.nopoints} are on equations J0 has no point builder for (2D/3D Euler, shallow water),
+\rn{ecj0.rtwos.normal} use the normal-direction signature J0's driver does not call (harness fault, FAULTS row).
+\rn{ecj0.rtwos.false} false yes among those checked.); J0's first Julia depot lacked MuladdMacro, so
+\rn{ecj0.depot} cases were refused for the environment alone (fixed; all pass, and none is counted as a J0
+refusal); and J0's driver calls the flux with orientation 1, so the \rn{ecj0.rtwos.normal} round-2 cases with the
+normal-direction signature are untested by J0 (recorded, not fixed).\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
 
 \paragraph{Fault 1: the family and the fixes.} What was checked for ``no reported verdict changes'': of the
 \rn{fault.specs} spec files behind the paper's verdicts, none divides by an identically zero expression

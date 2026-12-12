@@ -229,24 +229,42 @@ def test_faults_row_for_the_scorer_hole():
 
 
 def test_faults_rows_for_round_two_unstored_and_the_j0_depot():
-    """Two harness rows of 2026-12-12, the scorer hole's family: round 2's cases were never stored (all 1939 of its
-    yes verdicts 'not materialisable' in J0, recorded, not fixed), and J0 run 1's depot lacked MuladdMacro (34 yes
-    verdicts refused for the environment alone, all kept after the correction)."""
+    """Three harness rows of 2026-12-12, the scorer hole's family: round 2's cases were not stored (all 963 of its
+    cases with a yes 'not materialisable' in J0; fixed by round 2, stored, out/r2_stored/), J0 run 1's depot lacked
+    MuladdMacro (34 yes verdicts refused for the environment alone, all kept after the correction), and J0's driver
+    does not call the normal-direction signature (33 round-2-stored cases untested; recorded, not fixed)."""
     t = (ROOT / "docs" / "FAULTS.md").read_text()
     r2 = next(l for l in t.splitlines() if l.startswith("| 2026-12-12 | Our record, not the reader"))
-    for said in ("1939", "not materialisable", "Round 2's 1,939 yes verdicts have no end-to-end check: the cases were "
-                 "generated in memory and not stored, so J0 could not run them; the only check is the text-level "
-                 "differential of fault 8."):
+    for said in ("963 cases with a yes (1939 (key, stack) rows)", "not materialisable", R2S_SENTENCE,
+                 "benchmark/prereg/20261212T095148Z-ec-s4-v4-round-2-stored.md",
+                 "benchmark/prereg/20261212T115759Z-ec-s4-v4-round-2-stored-record.md",
+                 "benchmark/prereg/20261212T124725Z-ec-s4-v4-round-2-stored-storage-note.md",
+                 "`benchmark/ec_s4/v4/out/r2_stored/`", "does not re-label the original run"):
         assert said in r2, said
-    assert r2.endswith("| recorded, not fixed |")
+    assert r2.endswith("| fixed |")
+    for f in ("20261212T095148Z-ec-s4-v4-round-2-stored.md", "20261212T115759Z-ec-s4-v4-round-2-stored-record.md",
+              "20261212T124725Z-ec-s4-v4-round-2-stored-storage-note.md"):
+        assert (ROOT / "benchmark" / "prereg" / f).exists(), f
     dep = next(l for l in t.splitlines() if l.startswith("| 2026-12-12 | Our harness, not the reader"))
     assert "20261212T101500Z-ec-s4-v4-j0-depot-correction.md" in dep and dep.endswith("| fixed |")
+    nd = next(l for l in t.splitlines() if l.startswith("| 2026-12-12 | Our J0 driver, not the reader"))
+    assert "33 cases of round 2, stored (99 rows" in nd and nd.endswith("| recorded, not fixed |")
+    res = (OUTJ.parent / "r2_stored" / "RESULTS.md").read_text()
+    assert "burgers_n / J0: threw MethodError: 99" in res and "f(u_ll, u_rr, 1, equations)" in res
     rows = json.loads((OUTJ / "j0_results.json").read_text())["rows"]
     yes = [r for r in rows if r["group"] in ("yes", "blind1") and r["verdict"] in ("VERIFIED", "VERIFIED-UNDER")]
-    assert sum(r["set"].startswith("r2") and r["j0_reason"] == "J0: not materialisable" for r in yes) == 1939
+    r2 = [r for r in yes if r["set"].startswith("r2")]
+    assert all(r["j0_reason"] == "J0: not materialisable" for r in r2)
+    assert (len(r2), len({(r["set"], r["id"]) for r in r2})) == (1939, 963)
     depot = [r for r in yes if "20261212T101500Z" in r["julia_env_source"]]
     assert len(depot) == 34 and all(r["j0_verdict"] in ("VERIFIED", "VERIFIED-UNDER") for r in depot)
     assert len(list((OUTJ / "run" / "julia_run1").glob("*.json"))) == 31
+
+
+R2S_SENTENCE = ("Round 2 gave a yes on 963 cases (the same cases under every reader stack). J0 checked 162 of them end "
+                "to end and kept all 162; the other 801 are untested, not failed: 768 are on equations J0 has no point "
+                "builder for (2D/3D Euler, shallow water), 33 use the normal-direction signature J0's driver does not "
+                "call (harness fault, FAULTS row). 0 false yes among those checked.")
 
 
 # ------------------------------------------------------------------------------------------------ live Julia

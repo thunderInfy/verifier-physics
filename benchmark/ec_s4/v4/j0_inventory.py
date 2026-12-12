@@ -219,11 +219,11 @@ PAPER_ITEMS = [
               "not read or Julia would not run ... Found 2026-12-11/12, four by our toy sweeps.",
          macros=["faults.told", "faults.rows"], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
          records=["docs/FAULTS.md"]),
-    dict(file=WS, anchor=r"sweeps; each closed by default refusal; at the text level \(no package load\), the only check of the unstored round-2 cases",
+    dict(file=WS, anchor=r"sweeps; each closed by default refusal; at the text level \(no package load\), and end to end on",
          kind="yes-true", section="Known faults",
-         text="at the text level (no package load), the only check of the unstored round-2 cases, no claim "
-              "changed. Each was closed by a refuse-by-default rule.",
-         macros=[], rests=["sets@a4-executed-threshold", "sets@a4-allowlist", "sets@ix", "sets@a6s", "sets@a7", "r2"],
+         text="at the text level (no package load), and end to end on \\rn{ecj0.rtwos.kept} stored round-2 cases, "
+              "no claim changed. Each was closed by a refuse-by-default rule.",
+         macros=["ecj0.rtwos.kept"], rests=["sets@a4-executed-threshold", "sets@a4-allowlist", "sets@ix", "sets@a6s", "sets@a7", "r2"],
          records=[A4REC, "benchmark/ec_s4/v4/out/ix/STEP2_IX.md", "benchmark/ec_s4/v4/out/a6/s/STEP2_A6S.md",
                   "benchmark/ec_s4/v4/out/a7/STEP2_A7.md"]),
     dict(file=WS, anchor=r"\\code\{faults\.rows\}, \\code\{faults\.told\} & the table of", kind="count",

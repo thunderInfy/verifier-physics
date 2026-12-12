@@ -725,11 +725,16 @@ Parsing and statement text:
 
 "No evaluated claim affected at the text level" below means: round 2's verdicts did not change, and round 2 was
 checked against Julia only by a text-level differential (the printed text evaluated at 20 points, `ln_mean` replaced
-by the exact log mean, the package not loaded). Round 2's 1,939 yes verdicts have no end-to-end check: the cases were
-generated in memory and not stored, so J0 could not run them; the only check is the text-level differential of fault
-8 (`docs/FAULTS.md`, row "Our record, not the reader"). J0 (`benchmark/ec_s4/v4/j0_gate.py`, Julia 1.10.14; a
-precondition, not a proof: it runs the flux at 28 fixed points and compares with the reading there) keeps 358 of the
-497 yes verdicts whose cases are stored and leaves no false yes on f5, a7 or blind1 in either stack
+by the exact log mean, the package not loaded). Round 2's first run was not stored (`docs/FAULTS.md`, row "Our
+record, not the reader", now fixed); it has been rerun on regenerated, stored cases
+(`benchmark/ec_s4/v4/out/r2_stored/`, a new dated run that does not re-label the first). Round 2 gave a yes on 963
+cases (the same cases under every reader stack). J0 checked 162 of them end to end and kept all 162; the other 801 are
+untested, not failed: 768 are on equations J0 has no point builder for (2D/3D Euler, shallow water), 33 use the
+normal-direction signature J0's driver does not call (harness fault, FAULTS row). 0 false yes among those checked. J0
+(`benchmark/ec_s4/v4/j0_gate.py`, Julia 1.10.14; a precondition, not a proof: it runs the flux at 28 fixed points and
+compares with the reading there), counted in cases (a set and a key id; `benchmark/ec_s4/v4/j0_cases.py`), keeps 259
+of the 339 cases with a yes outside round 2 (358 of 497 rows) and leaves no false yes on f5, a7 or blind1 in either
+stack (57 cases with a false yes before)
 (`benchmark/ec_s4/v4/out/j0/J0_RESULTS.md`). On 40 adversarial toys written
 blind by another model family, where Julia loaded and ran each package, the reader with A7 gave a false yes on 22
 (v4+A6) and 25 (v4+A4) and a false `REFUTED` on 4 in each stack
