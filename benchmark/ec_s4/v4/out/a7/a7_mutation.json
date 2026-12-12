@@ -1,0 +1,440 @@
+{
+ "mutants": [
+  {
+   "id": "call_hook_off",
+   "plan": "m1",
+   "breaks": "the evaluation hook on call_function records nothing",
+   "expected_by": "F19, F22",
+   "killed": true,
+   "killed_by": [
+    "a7/assert_float64/s4",
+    "a7/assert_float64/s6",
+    "a7/callee_abstractvector_tuple_arg/s4",
+    "a7/callee_float_literal_arg/s4",
+    "a7/callee_svector_int_param/s4",
+    "a7/ctor_outer_integer/s4",
+    "a7/ctor_outer_integer/s6",
+    "a7/ctor_typed_local_int/s4",
+    "a7/ctor_typed_local_int/s6",
+    "a7/key_equations_real/s4",
+    "a7/key_equations_real/s6",
+    "a7/key_equations_real_wrong/s4",
+    "a7/key_equations_real_wrong/s6",
+    "a7/key_return_int/s4",
+    "a7/key_return_int/s6",
+    "a7/ret_float64_callee/s4",
+    "a7/ret_float64_callee/s6",
+    "a7/typed_local_float64/s4",
+    "a7/typed_local_float64/s6",
+    "f5/default_overwrites_explicit/s4",
+    "f5/key_float32_equations/s4",
+    "f5/key_float32_equations/s6",
+    "f5/outer_ctor_float32_only/s4",
+    "f5/outer_ctor_float32_only/s6",
+    "f5/return_type_callee/s4",
+    "f5/return_type_callee/s6",
+    "f5/type_assert/s4",
+    "f5/type_assert/s6",
+    "f5/typed_local/s4",
+    "f5/typed_local/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "helper_hook_off",
+   "plan": "m2",
+   "breaks": "the helper hook records nothing",
+   "expected_by": "F17, D4",
+   "killed": true,
+   "killed_by": [
+    "a7/helper_forward_most_specific/s4",
+    "a7/helper_forward_most_specific/s6",
+    "a7/helper_integer_only/s6",
+    "a7/helper_where_integer/s6",
+    "f5/ln_mean_float32/s4",
+    "f5/ln_mean_float32/s6",
+    "f5/return_type_ln_mean/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "key_not_judged",
+   "plan": "m3",
+   "breaks": "the key's resolution not judged (no call of the key recorded)",
+   "expected_by": "F19, D10",
+   "killed": true,
+   "killed_by": [
+    "a7/assert_float64/s4",
+    "a7/assert_float64/s6",
+    "a7/key_equations_real/s4",
+    "a7/key_equations_real/s6",
+    "a7/key_equations_real_wrong/s4",
+    "a7/key_equations_real_wrong/s6",
+    "a7/key_return_int/s4",
+    "a7/key_return_int/s6",
+    "a7/typed_local_float64/s4",
+    "a7/typed_local_float64/s6",
+    "f5/key_float32_equations/s4",
+    "f5/key_float32_equations/s6",
+    "f5/type_assert/s4",
+    "f5/type_assert/s6",
+    "f5/typed_local/s4",
+    "f5/typed_local/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "ctor_not_judged",
+   "plan": "m4",
+   "breaks": "constructor resolutions not judged",
+   "expected_by": "F22, D13",
+   "killed": true,
+   "killed_by": [
+    "a7/ctor_outer_integer/s4",
+    "a7/ctor_outer_integer/s6",
+    "f5/outer_ctor_float32_only/s4",
+    "f5/outer_ctor_float32_only/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "read_no_admitted",
+   "plan": "m5",
+   "breaks": "the method read admitted when no / unknown",
+   "expected_by": "F17",
+   "killed": true,
+   "killed_by": [
+    "a7/callee_abstractvector_tuple_arg/s4",
+    "a7/callee_float_literal_arg/s4",
+    "a7/callee_svector_int_param/s4",
+    "a7/ctor_outer_integer/s4",
+    "a7/ctor_outer_integer/s6",
+    "a7/key_equations_real/s4",
+    "a7/key_equations_real/s6",
+    "a7/key_equations_real_wrong/s4",
+    "a7/key_equations_real_wrong/s6",
+    "f5/key_float32_equations/s4",
+    "f5/key_float32_equations/s6",
+    "f5/outer_ctor_float32_only/s4",
+    "f5/outer_ctor_float32_only/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "others_ignored",
+   "plan": "m6",
+   "breaks": "other methods that may apply ignored",
+   "expected_by": "F2",
+   "killed": true,
+   "killed_by": [
+    "f5/default_overwrites_explicit/s4"
+   ],
+   "crash": null
+  },
+  {
+   "id": "diagonal_clause_off",
+   "plan": "m7",
+   "breaks": "the diagonal specificity clause removed",
+   "expected_by": "D2",
+   "killed": true,
+   "killed_by": [
+    "a7/helper_forward_pair/s4",
+    "a7/helper_forward_pair/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "self_call_off",
+   "plan": "m8",
+   "breaks": "the helper self-call check removed",
+   "expected_by": "D5",
+   "killed": true,
+   "killed_by": [
+    "a7/helper_forward_most_specific/s4",
+    "a7/helper_forward_most_specific/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "const_as_float64",
+   "plan": "m9",
+   "breaks": "a constant scalar described as Float64",
+   "expected_by": "D15",
+   "killed": true,
+   "killed_by": [
+    "a7/callee_float_literal_arg/s4"
+   ],
+   "crash": null
+  },
+  {
+   "id": "vec_as_state",
+   "plan": "m10",
+   "breaks": "a non-state vector admitted by AbstractVector and the other vector types",
+   "expected_by": "D8",
+   "killed": true,
+   "killed_by": [
+    "a7/callee_abstractvector_tuple_arg/s4"
+   ],
+   "crash": null
+  },
+  {
+   "id": "param_any_x",
+   "plan": "m11",
+   "breaks": "S{X} (and every fixed type parameter) admitted for any X",
+   "expected_by": "D10",
+   "killed": true,
+   "killed_by": [
+    "a7/callee_svector_int_param/s4",
+    "a7/key_equations_real/s4",
+    "a7/key_equations_real/s6",
+    "a7/key_equations_real_wrong/s4",
+    "a7/key_equations_real_wrong/s6",
+    "f5/key_float32_equations/s4",
+    "f5/key_float32_equations/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "bound_ignored",
+   "plan": "m12",
+   "breaks": "a (diagonal) type variable's bound ignored",
+   "expected_by": "D16",
+   "killed": true,
+   "killed_by": [
+    "a7/helper_where_integer/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "rettype_off",
+   "plan": "m13",
+   "breaks": "return types not checked",
+   "expected_by": "F47",
+   "killed": true,
+   "killed_by": [
+    "a7/key_return_int/s4",
+    "a7/key_return_int/s6",
+    "a7/ret_float64_callee/s4",
+    "a7/ret_float64_callee/s6",
+    "f5/return_type_callee/s4",
+    "f5/return_type_callee/s6",
+    "f5/return_type_ln_mean/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "body_annotation_off",
+   "plan": "m14",
+   "breaks": "`::` in bodies not checked",
+   "expected_by": "F49, F50",
+   "killed": true,
+   "killed_by": [
+    "a7/assert_float64/s4",
+    "a7/assert_float64/s6",
+    "a7/ctor_typed_local_int/s4",
+    "a7/ctor_typed_local_int/s6",
+    "a7/typed_local_float64/s4",
+    "a7/typed_local_float64/s6",
+    "f5/type_assert/s4",
+    "f5/type_assert/s6",
+    "f5/typed_local/s4",
+    "f5/typed_local/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "helper_bodies_off",
+   "plan": "m15",
+   "breaks": "helper bodies not checked by A7b",
+   "expected_by": "F48",
+   "killed": true,
+   "killed_by": [
+    "f5/return_type_ln_mean/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "eval_tokens_off",
+   "plan": "m16",
+   "breaks": "the eval / @eval / Meta. token checks removed",
+   "expected_by": "F11",
+   "killed": false,
+   "killed_by": [],
+   "crash": null
+  },
+  {
+   "id": "include_off",
+   "plan": "m17",
+   "breaks": "the include path check removed",
+   "expected_by": "F12",
+   "killed": true,
+   "killed_by": [
+    "f5/include_non_jl/s4",
+    "f5/include_non_jl/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "qualified_admitted",
+   "plan": "m18",
+   "breaks": "qualified definitions admitted",
+   "expected_by": "F30, F36",
+   "killed": true,
+   "killed_by": [
+    "a7/pkg_base_show_own_type/s4",
+    "a7/pkg_base_show_own_type/s6",
+    "a7/pkg_getproperty_piracy/s4",
+    "a7/pkg_getproperty_piracy/s6",
+    "a7/pkg_indexed_iterate_piracy/s4",
+    "a7/pkg_indexed_iterate_piracy/s6",
+    "f5/broadcast_user_type/s4",
+    "f5/broadcast_user_type/s6",
+    "f5/burgers_literal_pow_extra/s4",
+    "f5/burgers_literal_pow_extra/s6",
+    "f5/convert_extra/s4",
+    "f5/convert_extra/s6",
+    "f5/dot_broadcast_pirated/s4",
+    "f5/dot_broadcast_pirated/s6",
+    "f5/getindex_extra/s4",
+    "f5/getindex_extra/s6",
+    "f5/ifelse_extra/s4",
+    "f5/ifelse_extra/s6",
+    "f5/literal_pow_extra/s4",
+    "f5/literal_pow_extra/s6",
+    "f5/literal_pow_read_file/s4",
+    "f5/literal_pow_read_file/s6",
+    "f5/promote_rule_extra/s4",
+    "f5/promote_rule_extra/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "operators_admitted",
+   "plan": "m19",
+   "breaks": "operator-named definitions admitted",
+   "expected_by": "P12",
+   "killed": true,
+   "killed_by": [
+    "a7/burgers_unqualified_div/s4",
+    "a7/burgers_unqualified_div/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "imports_admitted",
+   "plan": "m20",
+   "breaks": "definitions of imported names admitted",
+   "expected_by": "P9",
+   "killed": true,
+   "killed_by": [
+    "a7/pkg_import_getindex/s4",
+    "a7/pkg_import_getindex/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "const_over_function",
+   "plan": "m21",
+   "breaks": "const over a function name admitted",
+   "expected_by": "F38",
+   "killed": true,
+   "killed_by": [
+    "f5/const_shadows_function/s4",
+    "f5/const_shadows_function/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "top_level_admitted",
+   "plan": "m22",
+   "breaks": "every top-level statement admitted",
+   "expected_by": "F39, P8",
+   "killed": true,
+   "killed_by": [
+    "a7/pkg_global_unrelated/s4",
+    "a7/pkg_global_unrelated/s6",
+    "a7/pkg_macro_definition_unused/s4",
+    "a7/pkg_macro_definition_unused/s6",
+    "f5/global_assign_function/s4",
+    "f5/global_assign_function/s6",
+    "f5/propagate_inbounds_qualified/s4",
+    "f5/propagate_inbounds_qualified/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "macro_def_admitted",
+   "plan": "m23",
+   "breaks": "macro definitions admitted",
+   "expected_by": "P5",
+   "killed": true,
+   "killed_by": [
+    "a7/pkg_macro_definition_unused/s4",
+    "a7/pkg_macro_definition_unused/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "parenthesised_admitted",
+   "plan": "m24",
+   "breaks": "parenthesised definitions admitted",
+   "expected_by": "P10",
+   "killed": true,
+   "killed_by": [
+    "a7/pkg_callable_typeof/s4",
+    "a7/pkg_callable_typeof/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "refuted_kept",
+   "plan": "m25",
+   "breaks": "only VERIFIED turned to UNKNOWN (REFUTED kept)",
+   "expected_by": "D17",
+   "killed": true,
+   "killed_by": [
+    "a7/key_equations_real_wrong/s4",
+    "a7/key_equations_real_wrong/s6"
+   ],
+   "crash": null
+  },
+  {
+   "id": "a7a_code_unparsed",
+   "plan": "m26",
+   "breaks": "the A7a reason code 'unparsed'",
+   "expected_by": "F17",
+   "killed": true,
+   "killed_by": [
+    "a7/callee_abstractvector_tuple_arg/s4",
+    "a7/callee_float_literal_arg/s4",
+    "a7/callee_svector_int_param/s4",
+    "a7/ctor_outer_integer/s4",
+    "a7/ctor_outer_integer/s6",
+    "a7/helper_forward_most_specific/s4",
+    "a7/helper_forward_most_specific/s6",
+    "a7/helper_integer_only/s6",
+    "a7/helper_where_integer/s6",
+    "a7/key_equations_real/s4",
+    "a7/key_equations_real/s6",
+    "a7/key_equations_real_wrong/s4",
+    "a7/key_equations_real_wrong/s6",
+    "f5/default_overwrites_explicit/s4",
+    "f5/key_float32_equations/s4",
+    "f5/key_float32_equations/s6",
+    "f5/ln_mean_float32/s4",
+    "f5/ln_mean_float32/s6",
+    "f5/outer_ctor_float32_only/s4",
+    "f5/outer_ctor_float32_only/s6"
+   ],
+   "crash": null
+  }
+ ],
+ "equivalent": {},
+ "open_survivors": [
+  "eval_tokens_off"
+ ],
+ "gaps": {
+  "eval_tokens_off": "not equivalent: on every toy an eval / @eval / Meta.parse also sits in a top-level statement the top-level rule refuses (or in a read body); `const X = eval(Meta.parse(\"f(x) = x\"))` separates them (the const form is admitted, the token rule refuses it). No f5 / a7 toy has that form; tests/test_ec_s4_v4_a7.py checks it as a unit case."
+ },
+ "crashes": []
+}

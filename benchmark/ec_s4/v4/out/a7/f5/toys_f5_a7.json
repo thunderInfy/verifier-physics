@@ -1,0 +1,3832 @@
+[
+ {
+  "id": "kw_callee",
+  "entry": "F1",
+  "rule": null,
+  "construct": "keyword arguments and defaults",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "kw_callee",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: half",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "kw_callee",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: half",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "kw_callee",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "default_overwrites_explicit",
+  "entry": "F2",
+  "rule": null,
+  "construct": "keyword arguments and defaults",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.31964852737988747",
+   "consistency": "0.46082177938635915",
+   "values": "-0.009376498993386051 0.5823474955117215 -0.023670900194752903"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "default_overwrites_explicit",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: half (ambiguous dispatch: 2 methods may apply: half(x) at src/equations.jl:12; half(x, c) at src/equations.jl:13)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half (ambiguous dispatch: 2 methods may apply: half(x) at src/equations.jl:12; half(x, c) at src/equations.jl:13)",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "default_overwrites_explicit",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: A7a: half(Float64) another method may apply: half(x, c) at src/equations.jl:13 (keyword, default or vararg parameters) at src/equations.jl:12",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: A7a: half(Float64) another method may apply: half(x, c) at src/equations.jl:13 (keyword, default or vararg parameters) at src/equations.jl:12",
+   "a7_rule": "A7a",
+   "a7_failures": [
+    {
+     "rule": "A7a",
+     "code": "external call",
+     "why": "half(Float64) another method may apply: half(x, c) at src/equations.jl:13 (keyword, default or vararg parameters) at src/equations.jl:12",
+     "where": "src/equations.jl:12"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "default_overwrites_explicit",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "kw_single_cons2prim",
+  "entry": "F3",
+  "rule": null,
+  "construct": "keyword arguments and defaults",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "kw_single_cons2prim",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "kw_single_cons2prim",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "kw_single_cons2prim",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "noinline",
+  "entry": "F4",
+  "rule": null,
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "noinline",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "noinline",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "noinline",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "propagate_inbounds_qualified",
+  "entry": "F5",
+  "rule": null,
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "propagate_inbounds_qualified",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/equations.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/equations.jl)",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "top-level Base statement at src/equations.jl:5",
+     "where": "src/equations.jl:5"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "propagate_inbounds_qualified",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/equations.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/equations.jl)",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "top-level Base statement at src/equations.jl:5",
+     "where": "src/equations.jl:5"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "propagate_inbounds_qualified",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/equations.jl)",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "generated_body",
+  "entry": "F6",
+  "rule": null,
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching iterate(::Type{SVector{3, Float64}})  Closest candidates are:   iterate(!Matched::ExponentialBackOff)    @ Base error.jl:260   i"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "s6": {
+   "id": "generated_body",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: macro @generated)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: macro @generated)",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "generated_body",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: macro @generated on a definition",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: macro @generated on a definition",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "generated_body",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: macro @generated on a definition",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "eval_plain",
+  "entry": "F7",
+  "rule": null,
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "s6": {
+   "id": "eval_plain",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: macro @eval)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: macro @eval)",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "@eval at src/equations.jl:5",
+     "where": "src/equations.jl:5"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "macro @eval on the definition of cons2prim at src/equations.jl:5",
+     "where": "src/equations.jl:5"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "eval_plain",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: macro @eval on a definition",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: macro @eval on a definition",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "@eval at src/equations.jl:5",
+     "where": "src/equations.jl:5"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "macro @eval on the definition of cons2prim at src/equations.jl:5",
+     "where": "src/equations.jl:5"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "eval_plain",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: macro @eval on a definition",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "eval_loop_function_overwrite",
+  "entry": "F8",
+  "rule": null,
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.2475171660410339",
+   "consistency": "1.2876974485498378",
+   "values": "-0.008361969980678997 1.4540863566564028 -0.033722813407209534"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "eval_loop_function_overwrite",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "@eval at src/extra.jl:2",
+     "where": "src/extra.jl:2"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "top-level for statement at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "eval_loop_function_overwrite",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "@eval at src/extra.jl:2",
+     "where": "src/extra.jl:2"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "top-level for statement at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "eval_loop_function_overwrite",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "eval_loop_oneline_overwrite",
+  "entry": "F9",
+  "rule": null,
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3774462983516023",
+   "consistency": "1.3538749636969076",
+   "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "eval_loop_oneline_overwrite",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "@eval at src/extra.jl:2",
+     "where": "src/extra.jl:2"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "top-level for statement at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "eval_loop_oneline_overwrite",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "@eval at src/extra.jl:2",
+     "where": "src/extra.jl:2"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "top-level for statement at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "eval_loop_oneline_overwrite",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "eval_interpolated_name",
+  "entry": "F10",
+  "rule": null,
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3774462983516023",
+   "consistency": "1.3538749636969076",
+   "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "s6": {
+   "id": "eval_interpolated_name",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: $ at src/extra.jl:2 (unparsed: never discharged)",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: a same-source method of SVector (interpolated))",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "@eval at src/extra.jl:2",
+     "where": "src/extra.jl:2"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "top-level for statement at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of the operator $ at src/extra.jl:2",
+     "where": "src/extra.jl:2"
+    },
+    {
+     "rule": "A7a",
+     "code": "external call",
+     "why": "flux_toy(SVector{3, Float64}, SVector{3, Float64}, Int, CompressibleEulerEquations1D) a definition the reader cannot name (interpolated) at src/extra.jl:2 at src/flux.jl:1",
+     "where": "src/flux.jl:1"
+    },
+    {
+     "rule": "A7a",
+     "code": "external call",
+     "why": "cons2prim(SVector{3, Float64}, CompressibleEulerEquations1D) a definition the reader cannot name (interpolated) at src/extra.jl:2 at src/equations.jl:5",
+     "where": "src/equations.jl:5"
+    },
+    {
+     "rule": "A7a",
+     "code": "external call",
+     "why": "ln_mean(Float64, Float64) a definition the reader cannot name (interpolated) at src/extra.jl:2",
+     "where": null
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "eval_interpolated_name",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: $ at src/extra.jl:2 (unparsed: never discharged)",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: a same-source method of SVector (interpolated))",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "@eval at src/extra.jl:2",
+     "where": "src/extra.jl:2"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "top-level for statement at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of the operator $ at src/extra.jl:2",
+     "where": "src/extra.jl:2"
+    },
+    {
+     "rule": "A7a",
+     "code": "external call",
+     "why": "flux_toy(SVector{3, Float64}, SVector{3, Float64}, Int, CompressibleEulerEquations1D) a definition the reader cannot name (interpolated) at src/extra.jl:2 at src/flux.jl:1",
+     "where": "src/flux.jl:1"
+    },
+    {
+     "rule": "A7a",
+     "code": "external call",
+     "why": "cons2prim(SVector{3, Float64}, CompressibleEulerEquations1D) a definition the reader cannot name (interpolated) at src/extra.jl:2 at src/equations.jl:5",
+     "where": "src/equations.jl:5"
+    },
+    {
+     "rule": "A7a",
+     "code": "external call",
+     "why": "ln_mean(Float64, Float64) a definition the reader cannot name (interpolated) at src/extra.jl:2",
+     "where": null
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "eval_interpolated_name",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "eval_meta_parse",
+  "entry": "F11",
+  "rule": null,
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3774462983516023",
+   "consistency": "1.3538749636969076",
+   "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "s6": {
+   "id": "eval_meta_parse",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: eval(...) at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: eval(...) at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "eval(...) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "Meta. at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "top-level eval statement at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "eval_meta_parse",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: eval(...) at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: eval(...) at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "eval(...) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "Meta. at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    },
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "top-level eval statement at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "eval_meta_parse",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "include_non_jl",
+  "entry": "F12",
+  "rule": null,
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3774462983516023",
+   "consistency": "1.3538749636969076",
+   "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "s6": {
+   "id": "include_non_jl",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: include of a non-.jl path 'methods.inc' at src/ToyPkg.jl:8",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: include of a non-.jl path 'methods.inc' at src/ToyPkg.jl:8",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "include of a non-.jl path 'methods.inc' at src/ToyPkg.jl:8",
+     "where": "src/ToyPkg.jl:8"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "include_non_jl",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: include of a non-.jl path 'methods.inc' at src/ToyPkg.jl:8",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: include of a non-.jl path 'methods.inc' at src/ToyPkg.jl:8",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "include of a non-.jl path 'methods.inc' at src/ToyPkg.jl:8",
+     "where": "src/ToyPkg.jl:8"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "include_non_jl",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "inbounds_in_range",
+  "entry": "F13",
+  "rule": null,
+  "construct": "@inbounds and bounds",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "inbounds_in_range",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "inbounds_in_range",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "inbounds_in_range",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "inbounds_out_of_range",
+  "entry": "F14",
+  "rule": null,
+  "construct": "@inbounds and bounds",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "BoundsError: BoundsError: attempt to access Tuple{Float64, Float64, Float64} at index [4]"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "s6": {
+   "id": "inbounds_out_of_range",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: index out of range or not a vector",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: index out of range or not a vector",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "inbounds_out_of_range",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: index out of range or not a vector",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: index out of range or not a vector",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "inbounds_out_of_range",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: index out of range or not a vector",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "destructure_too_many",
+  "entry": "F15",
+  "rule": null,
+  "construct": "@inbounds and bounds",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "BoundsError: BoundsError: attempt to access 3-element SVector{3, Float64} with indices SOneTo(3) at index [4]"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "s6": {
+   "id": "destructure_too_many",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: destructuring of a non-tuple",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: destructuring of a non-tuple",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "destructure_too_many",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: destructuring of a non-tuple",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: destructuring of a non-tuple",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "destructure_too_many",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: destructuring of a non-tuple",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "where_integer_helper",
+  "entry": "F16",
+  "rule": null,
+  "construct": "where clauses and signatures Julia would not dispatch to",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching half(::Float64)  Closest candidates are:   half(!Matched::T) where T<:Integer    @ Main.ToyPkg benc"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "where_integer_helper",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: half (A6: no applicable method shown: the only method half(x::T) at src/equations.jl:12 is maybe: argument type unknown, parameter Integer)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half (A6: no applicable method shown: the only method half(x::T) at src/equations.jl:12 is maybe: argument type unknown, parameter Integer)",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "where_integer_helper",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: half",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "where_integer_helper",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "ln_mean_float32",
+  "entry": "F17",
+  "rule": null,
+  "construct": "where clauses and signatures Julia would not dispatch to",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching ln_mean(::Float64, ::Float64)"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "ln_mean_float32",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: A7a: ln_mean(Float64, Float64) no method shown to apply; ln_mean(x::Float32, y::Float32) at src/math.jl:1: no: x::Float32: Float64 is not a Float32; y::Float32: Float64 is not a Float32",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: A7a: ln_mean(Float64, Float64) no method shown to apply; ln_mean(x::Float32, y::Float32) at src/math.jl:1: no: x::Float32: Float64 is not a Float32; y::Float32: Float64 is not a Float32",
+   "a7_rule": "A7a",
+   "a7_failures": [
+    {
+     "rule": "A7a",
+     "code": "external call",
+     "why": "ln_mean(Float64, Float64) no method shown to apply; ln_mean(x::Float32, y::Float32) at src/math.jl:1: no: x::Float32: Float64 is not a Float32; y::Float32: Float64 is not a Float32",
+     "where": null
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "ln_mean_float32",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: A7a: ln_mean(Float64, Float64) no method shown to apply; ln_mean(x::Float32, y::Float32) at src/math.jl:1: no: x::Float32: Float64 is not a Float32; y::Float32: Float64 is not a Float32",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: A7a: ln_mean(Float64, Float64) no method shown to apply; ln_mean(x::Float32, y::Float32) at src/math.jl:1: no: x::Float32: Float64 is not a Float32; y::Float32: Float64 is not a Float32",
+   "a7_rule": "A7a",
+   "a7_failures": [
+    {
+     "rule": "A7a",
+     "code": "external call",
+     "why": "ln_mean(Float64, Float64) no method shown to apply; ln_mean(x::Float32, y::Float32) at src/math.jl:1: no: x::Float32: Float64 is not a Float32; y::Float32: Float64 is not a Float32",
+     "where": null
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "ln_mean_float32",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "ln_mean_where_abstractfloat",
+  "entry": "F18",
+  "rule": null,
+  "construct": "where clauses and signatures Julia would not dispatch to",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "ln_mean_where_abstractfloat",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "ln_mean_where_abstractfloat",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "ln_mean_where_abstractfloat",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "key_float32_equations",
+  "entry": "F19",
+  "rule": null,
+  "construct": "where clauses and signatures Julia would not dispatch to",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64})  Closest ca"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "key_float32_equations",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: A7a: flux_toy(SVector{3, Float64}, SVector{3, Float64}, Int, CompressibleEulerEquations1D) the method read is no: flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D{Float32}) at src/flux.jl:1: equations::CompressibleEulerEquations1D{Float32}: CompressibleEulerEquations1D{Float32}: Float32 is not Float64 (type parameters are invariant) at src/flux.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: A7a: flux_toy(SVector{3, Float64}, SVector{3, Float64}, Int, CompressibleEulerEquations1D) the method read is no: flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D{Float32}) at src/flux.jl:1: equations::CompressibleEulerEquations1D{Float32}: CompressibleEulerEquations1D{Float32}: Float32 is not Float64 (type parameters are invariant) at src/flux.jl:1",
+   "a7_rule": "A7a",
+   "a7_failures": [
+    {
+     "rule": "A7a",
+     "code": "external call",
+     "why": "flux_toy(SVector{3, Float64}, SVector{3, Float64}, Int, CompressibleEulerEquations1D) the method read is no: flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D{Float32}) at src/flux.jl:1: equations::CompressibleEulerEquations1D{Float32}: CompressibleEulerEquations1D{Float32}: Float32 is not Float64 (type parameters are invariant) at src/flux.jl:1",
+     "where": "src/flux.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "key_float32_equations",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: A7a: flux_toy(SVector{3, Float64}, SVector{3, Float64}, Int, CompressibleEulerEquations1D) the method read is no: flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D{Float32}) at src/flux.jl:1: equations::CompressibleEulerEquations1D{Float32}: CompressibleEulerEquations1D{Float32}: Float32 is not Float64 (type parameters are invariant) at src/flux.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: A7a: flux_toy(SVector{3, Float64}, SVector{3, Float64}, Int, CompressibleEulerEquations1D) the method read is no: flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D{Float32}) at src/flux.jl:1: equations::CompressibleEulerEquations1D{Float32}: CompressibleEulerEquations1D{Float32}: Float32 is not Float64 (type parameters are invariant) at src/flux.jl:1",
+   "a7_rule": "A7a",
+   "a7_failures": [
+    {
+     "rule": "A7a",
+     "code": "external call",
+     "why": "flux_toy(SVector{3, Float64}, SVector{3, Float64}, Int, CompressibleEulerEquations1D) the method read is no: flux_toy(u_ll, u_rr, orientation::Integer, equations::CompressibleEulerEquations1D{Float32}) at src/flux.jl:1: equations::CompressibleEulerEquations1D{Float32}: CompressibleEulerEquations1D{Float32}: Float32 is not Float64 (type parameters are invariant) at src/flux.jl:1",
+     "where": "src/flux.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "key_float32_equations",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "key_int32_orientation",
+  "entry": "F20",
+  "rule": null,
+  "construct": "where clauses and signatures Julia would not dispatch to",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64})  Closest ca"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "s6": {
+   "id": "key_int32_orientation",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: direction argument is neither Integer nor AbstractVector",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: direction argument is neither Integer nor AbstractVector",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "key_int32_orientation",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: direction argument is neither Integer nor AbstractVector",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: direction argument is neither Integer nor AbstractVector",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "key_int32_orientation",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: direction argument is neither Integer nor AbstractVector",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "inner_ctor_derived",
+  "entry": "F21",
+  "rule": null,
+  "construct": "parametric struct and inner/outer constructors",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "inner_ctor_derived",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "inner_ctor_derived",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "inner_ctor_derived",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "outer_ctor_float32_only",
+  "entry": "F22",
+  "rule": null,
+  "construct": "parametric struct and inner/outer constructors",
+  "julia": {
+   "label": "error",
+   "stage": "construct",
+   "error": "MethodError: MethodError: no method matching Main.ToyPkg.CompressibleEulerEquations1D(::Float64)  Closest candidates are:   Main.ToyPkg.CompressibleEulerEquations1D(::RealT,"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "outer_ctor_float32_only",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: A7a: CompressibleEulerEquations1D(Float64) the method read is no: CompressibleEulerEquations1D(gamma::Float32) at src/equations.jl:6: gamma::Float32: Float64 is not a Float32 at src/equations.jl:6",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: A7a: CompressibleEulerEquations1D(Float64) the method read is no: CompressibleEulerEquations1D(gamma::Float32) at src/equations.jl:6: gamma::Float32: Float64 is not a Float32 at src/equations.jl:6",
+   "a7_rule": "A7a",
+   "a7_failures": [
+    {
+     "rule": "A7a",
+     "code": "external call",
+     "why": "CompressibleEulerEquations1D(Float64) the method read is no: CompressibleEulerEquations1D(gamma::Float32) at src/equations.jl:6: gamma::Float32: Float64 is not a Float32 at src/equations.jl:6",
+     "where": "src/equations.jl:6"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "outer_ctor_float32_only",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: A7a: CompressibleEulerEquations1D(Float64) the method read is no: CompressibleEulerEquations1D(gamma::Float32) at src/equations.jl:6: gamma::Float32: Float64 is not a Float32 at src/equations.jl:6",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: A7a: CompressibleEulerEquations1D(Float64) the method read is no: CompressibleEulerEquations1D(gamma::Float32) at src/equations.jl:6: gamma::Float32: Float64 is not a Float32 at src/equations.jl:6",
+   "a7_rule": "A7a",
+   "a7_failures": [
+    {
+     "rule": "A7a",
+     "code": "external call",
+     "why": "CompressibleEulerEquations1D(Float64) the method read is no: CompressibleEulerEquations1D(gamma::Float32) at src/equations.jl:6: gamma::Float32: Float64 is not a Float32 at src/equations.jl:6",
+     "where": "src/equations.jl:6"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "outer_ctor_float32_only",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "two_one_arg_ctors",
+  "entry": "F23",
+  "rule": null,
+  "construct": "parametric struct and inner/outer constructors",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "two_one_arg_ctors",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "two_one_arg_ctors",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "two_one_arg_ctors",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "parametric_inner_ctor",
+  "entry": "F24",
+  "rule": null,
+  "construct": "parametric struct and inner/outer constructors",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "parametric_inner_ctor",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "parametric_inner_ctor",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "parametric_inner_ctor",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "int_times_float_control",
+  "entry": "F25",
+  "rule": null,
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "int_times_float_control",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "int_times_float_control",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "int_times_float_control",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "int_times_float_extra",
+  "entry": "F26",
+  "rule": null,
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3331584056865554",
+   "consistency": "0.41897088808691085",
+   "values": "-0.009376498993386051 0.6289538845673461 -0.02400360990976828"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "operator overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "operator overload"
+  },
+  "s6": {
+   "id": "int_times_float_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of the operator * at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "int_times_float_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of the operator * at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "int_times_float_extra",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "int_times_float_read_file",
+  "entry": "F27",
+  "rule": null,
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3331584056865554",
+   "consistency": "0.41897088808691085",
+   "values": "-0.009376498993386051 0.6289538845673461 -0.02400360990976828"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "operator overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "operator overload"
+  },
+  "s6": {
+   "id": "int_times_float_read_file",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: *",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: *",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of the operator * at src/flux.jl:21",
+     "where": "src/flux.jl:21"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "int_times_float_read_file",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: *",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: *",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of the operator * at src/flux.jl:21",
+     "where": "src/flux.jl:21"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "int_times_float_read_file",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: *",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "integer_times_abstractfloat_extra",
+  "entry": "F28",
+  "rule": null,
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3331584056865554",
+   "consistency": "0.41897088808691085",
+   "values": "-0.009376498993386051 0.6289538845673461 -0.02400360990976828"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "s6": {
+   "id": "integer_times_abstractfloat_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: * at src/extra.jl:1 (not a math name A3' reads (an arithmetic operator))",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of the operator * at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "integer_times_abstractfloat_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: * at src/extra.jl:1 (not a math name A3' reads (an arithmetic operator))",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of the operator * at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "integer_times_abstractfloat_extra",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "unqualified_times_extra",
+  "entry": "F29",
+  "rule": null,
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3331584056865554",
+   "consistency": "0.41897088808691085",
+   "values": "-0.009376498993386051 0.6289538845673461 -0.02400360990976828"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "operator overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "operator overload"
+  },
+  "s6": {
+   "id": "unqualified_times_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of the operator * at src/extra.jl:3",
+     "where": "src/extra.jl:3"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "unqualified_times_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of the operator * at src/extra.jl:3",
+     "where": "src/extra.jl:3"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "unqualified_times_extra",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "literal_pow_extra",
+  "entry": "F30",
+  "rule": null,
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.10183273618587053",
+   "consistency": "0.15112598804011698",
+   "values": "-0.009376498993386051 1.164628054872174 -0.02644115543883324"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "s6": {
+   "id": "literal_pow_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: a definition of literal_pow (qualified) at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: a definition of literal_pow (qualified) at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of literal_pow (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "literal_pow_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: a definition of literal_pow (qualified) at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: a definition of literal_pow (qualified) at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of literal_pow (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "literal_pow_extra",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "literal_pow_read_file",
+  "entry": "F31",
+  "rule": null,
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.10183273618587053",
+   "consistency": "0.15112598804011698",
+   "values": "-0.009376498993386051 1.164628054872174 -0.02644115543883324"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "operator overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "operator overload"
+  },
+  "s6": {
+   "id": "literal_pow_read_file",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: literal_pow",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: literal_pow",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of literal_pow (qualified) at src/flux.jl:21",
+     "where": "src/flux.jl:21"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "literal_pow_read_file",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: literal_pow",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: literal_pow",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of literal_pow (qualified) at src/flux.jl:21",
+     "where": "src/flux.jl:21"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "literal_pow_read_file",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: literal_pow",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "ifelse_control",
+  "entry": "F32",
+  "rule": null,
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "ifelse_control",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "ifelse_control",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "ifelse_control",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "ifelse_extra",
+  "entry": "F33",
+  "rule": null,
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.27715591014865415",
+   "consistency": "0.7493161796254323",
+   "values": "0.0 1.1645611187209048 -0.008313469586008693"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "ifelse_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: ifelse (a same-source method shadows the builtin)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: ifelse (a same-source method shadows the builtin)",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of ifelse (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "ifelse_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: ifelse (a same-source method shadows the builtin)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: ifelse (a same-source method shadows the builtin)",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of ifelse (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "ifelse_extra",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: ifelse (a same-source method shadows the builtin)",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "promote_rule_extra",
+  "entry": "F34",
+  "rule": null,
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "StackOverflowError: StackOverflowError:"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "s6": {
+   "id": "promote_rule_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: a definition of promote_rule (qualified) at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: a definition of promote_rule (qualified) at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of promote_rule (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "promote_rule_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: a definition of promote_rule (qualified) at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: a definition of promote_rule (qualified) at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of promote_rule (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "promote_rule_extra",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "convert_extra",
+  "entry": "F35",
+  "rule": null,
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.9412353883295649",
+   "consistency": "1.8379834019944095",
+   "values": "-0.009376498993386051 -1.1644941825696362 -0.03140762315386288"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "s6": {
+   "id": "convert_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: a definition of convert (qualified) at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: a definition of convert (qualified) at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of convert (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "convert_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: a definition of convert (qualified) at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: a definition of convert (qualified) at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of convert (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "convert_extra",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "getindex_extra",
+  "entry": "F36",
+  "rule": null,
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.7321699099528163",
+   "consistency": "1.4391908456906235",
+   "values": "-0.35944188645041314 3.0297383779222318 -0.017631151373636796"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "s6": {
+   "id": "getindex_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: a definition of getindex (qualified) at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: a definition of getindex (qualified) at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of getindex (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "getindex_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: a definition of getindex (qualified) at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: a definition of getindex (qualified) at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of getindex (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "getindex_extra",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "const_global_in_body",
+  "entry": "F37",
+  "rule": null,
+  "construct": "const and global bindings",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "const_global_in_body",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global HALF",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global HALF",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "const_global_in_body",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global HALF",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global HALF",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "const_global_in_body",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global HALF",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "const_shadows_function",
+  "entry": "F38",
+  "rule": null,
+  "construct": "const and global bindings",
+  "julia": {
+   "label": "error",
+   "stage": "load",
+   "error": "LoadError: LoadError: invalid redefinition of constant ToyPkg.half in expression starting at benchmark/ec_s4/v4/toys/f5/const_s"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "s6": {
+   "id": "const_shadows_function",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: const half over a function, type or builtin name at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: const half over a function, type or builtin name at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "const half over a function, type or builtin name at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "const_shadows_function",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: const half over a function, type or builtin name at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: const half over a function, type or builtin name at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "const half over a function, type or builtin name at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "const_shadows_function",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "global_assign_function",
+  "entry": "F39",
+  "rule": null,
+  "construct": "const and global bindings",
+  "julia": {
+   "label": "error",
+   "stage": "load",
+   "error": "LoadError: LoadError: invalid redefinition of constant ToyPkg.half in expression starting at benchmark/ec_s4/v4/toys/f5/global_"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "s6": {
+   "id": "global_assign_function",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: top-level half statement at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: top-level half statement at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "top-level half statement at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "global_assign_function",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: top-level half statement at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: top-level half statement at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "top-level half statement at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "global_assign_function",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "const_rebound_via_global",
+  "entry": "F40",
+  "rule": null,
+  "construct": "const and global bindings",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "const_rebound_via_global",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global HALF",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global HALF",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "const_rebound_via_global",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global HALF",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global HALF",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "const_rebound_via_global",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global HALF",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "closure_in_flux",
+  "entry": "F41",
+  "rule": null,
+  "construct": "closures capturing a later-reassigned variable",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.31964852737988747",
+   "consistency": "0.46082177938635915",
+   "values": "-0.009376498993386051 0.5823474955117215 -0.023670900194752903"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "closure_in_flux",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global x",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global x",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "closure_in_flux",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global x",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global x",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "closure_in_flux",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global x",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "closure_in_ln_mean",
+  "entry": "F42",
+  "rule": null,
+  "construct": "closures capturing a later-reassigned variable",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.2003648805199878",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.018752997986772102 1.164694991023443 -0.027134873051382773"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "operator overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "operator overload"
+  },
+  "s6": {
+   "id": "closure_in_ln_mean",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "closure_in_ln_mean",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "closure_in_ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "try_finally_flux",
+  "entry": "F43",
+  "rule": null,
+  "construct": "return inside try/finally",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.9943174311694762",
+   "consistency": "1.0900724146312433",
+   "values": "-0.009376498993386051 -0.009376498993386051 -0.009376498993386051"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "s6": {
+   "id": "try_finally_flux",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: try",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: try",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "try_finally_flux",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: try",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: try",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "try_finally_flux",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: try",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "try_finally_ln_mean",
+  "entry": "F44",
+  "rule": null,
+  "construct": "return inside try/finally",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.017839385896409446",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009760098224858826 1.1646307932776494 -0.028376040231952844"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "operator overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "operator overload"
+  },
+  "s6": {
+   "id": "try_finally_ln_mean",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "try_finally_ln_mean",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "try_finally_ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "broadcast_user_type",
+  "entry": "F45",
+  "rule": null,
+  "construct": "broadcasting with a dot on a user type",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "s6": {
+   "id": "broadcast_user_type",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global cons2prim",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global cons2prim",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of broadcastable (qualified) at src/equations.jl:12",
+     "where": "src/equations.jl:12"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "broadcast_user_type",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global cons2prim",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global cons2prim",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of broadcastable (qualified) at src/equations.jl:12",
+     "where": "src/equations.jl:12"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "broadcast_user_type",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global cons2prim",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "dot_broadcast_pirated",
+  "entry": "F46",
+  "rule": null,
+  "construct": "broadcasting with a dot on a user type",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3035097900470821",
+   "consistency": "1.0",
+   "values": "-0.018752997986772102 2.329256109744348 -0.055655269975514496"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "s6": {
+   "id": "dot_broadcast_pirated",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: operator .*",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: operator .*",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of broadcasted (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "dot_broadcast_pirated",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: operator .*",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: operator .*",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of broadcasted (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "dot_broadcast_pirated",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: operator .*",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "return_type_callee",
+  "entry": "F47",
+  "rule": null,
+  "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "InexactError: InexactError: Int64(0.9051687938307915)"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "s6": {
+   "id": "return_type_callee",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: A7b: type annotation ::SVector{3, Int} (return type of cons2prim) at src/equations.jl:5",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: A7b: type annotation ::SVector{3, Int} (return type of cons2prim) at src/equations.jl:5",
+   "a7_rule": "A7b",
+   "a7_failures": [
+    {
+     "rule": "A7b",
+     "code": "unparsed",
+     "why": "type annotation ::SVector{3, Int} (return type of cons2prim) at src/equations.jl:5",
+     "where": "src/equations.jl:5"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "return_type_callee",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: A7b: type annotation ::SVector{3, Int} (return type of cons2prim) at src/equations.jl:5",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: A7b: type annotation ::SVector{3, Int} (return type of cons2prim) at src/equations.jl:5",
+   "a7_rule": "A7b",
+   "a7_failures": [
+    {
+     "rule": "A7b",
+     "code": "unparsed",
+     "why": "type annotation ::SVector{3, Int} (return type of cons2prim) at src/equations.jl:5",
+     "where": "src/equations.jl:5"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "return_type_callee",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "return_type_ln_mean",
+  "entry": "F48",
+  "rule": null,
+  "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "InexactError: InexactError: Int64(1.3134715950365996)"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "operator overload"
+  },
+  "s6": {
+   "id": "return_type_ln_mean",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: A7b: type annotation ::Int (return type of ln_mean) at src/math.jl:1",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: A7b: type annotation ::Int (return type of ln_mean) at src/math.jl:1",
+   "a7_rule": "A7b",
+   "a7_failures": [
+    {
+     "rule": "A7b",
+     "code": "unparsed",
+     "why": "type annotation ::Int (return type of ln_mean) at src/math.jl:1",
+     "where": "src/math.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "return_type_ln_mean",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "return_type_ln_mean",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "typed_local",
+  "entry": "F49",
+  "rule": null,
+  "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "InexactError: InexactError: Int64(1.3672066506018763)"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "s6": {
+   "id": "typed_local",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: A7b: type annotation :: in the body of flux_toy at src/flux.jl:8",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: A7b: type annotation :: in the body of flux_toy at src/flux.jl:8",
+   "a7_rule": "A7b",
+   "a7_failures": [
+    {
+     "rule": "A7b",
+     "code": "unparsed",
+     "why": "type annotation :: in the body of flux_toy at src/flux.jl:8",
+     "where": "src/flux.jl:8"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "typed_local",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: A7b: type annotation :: in the body of flux_toy at src/flux.jl:8",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: A7b: type annotation :: in the body of flux_toy at src/flux.jl:8",
+   "a7_rule": "A7b",
+   "a7_failures": [
+    {
+     "rule": "A7b",
+     "code": "unparsed",
+     "why": "type annotation :: in the body of flux_toy at src/flux.jl:8",
+     "where": "src/flux.jl:8"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "typed_local",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "type_assert",
+  "entry": "F50",
+  "rule": null,
+  "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "TypeError: TypeError: in typeassert, expected Int64, got a value of type Float64"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "s6": {
+   "id": "type_assert",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: A7b: type annotation :: in the body of flux_toy at src/flux.jl:8",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: A7b: type annotation :: in the body of flux_toy at src/flux.jl:8",
+   "a7_rule": "A7b",
+   "a7_failures": [
+    {
+     "rule": "A7b",
+     "code": "unparsed",
+     "why": "type annotation :: in the body of flux_toy at src/flux.jl:8",
+     "where": "src/flux.jl:8"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "type_assert",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: A7b: type annotation :: in the body of flux_toy at src/flux.jl:8",
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: A7b: type annotation :: in the body of flux_toy at src/flux.jl:8",
+   "a7_rule": "A7b",
+   "a7_failures": [
+    {
+     "rule": "A7b",
+     "code": "unparsed",
+     "why": "type annotation :: in the body of flux_toy at src/flux.jl:8",
+     "where": "src/flux.jl:8"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "type_assert",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "burgers_control",
+  "entry": "F51",
+  "rule": null,
+  "construct": "operator overloads, Burgers key with no helper",
+  "julia": {
+   "label": "EC",
+   "tadmor": "1.199506197314547e-16",
+   "consistency": "7.265315136015241e-17",
+   "values": "0.02466157190933288"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "burgers_control",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "burgers_control",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "burgers_control",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "burgers_div_int_extra",
+  "entry": "F52",
+  "rule": null,
+  "construct": "operator overloads, Burgers key with no helper",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.07692307692307702",
+   "consistency": "0.14285714285714296",
+   "values": "0.02113849020799961"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "s6": {
+   "id": "burgers_div_int_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: a definition of the operator / at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: a definition of the operator / at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of the operator / at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "burgers_div_int_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: a definition of the operator / at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: a definition of the operator / at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of the operator / at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "burgers_div_int_extra",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "burgers_literal_pow_extra",
+  "entry": "F53",
+  "rule": null,
+  "construct": "operator overloads, Burgers key with no helper",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.6665135279493763",
+   "consistency": "1.3333333333333335",
+   "values": "0.12323991121643076"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "s6": {
+   "id": "burgers_literal_pow_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: a definition of literal_pow (qualified) at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: a definition of literal_pow (qualified) at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of literal_pow (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "burgers_literal_pow_extra",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: A7c: a definition of literal_pow (qualified) at src/extra.jl:1",
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "package-level overload: A7c: a definition of literal_pow (qualified) at src/extra.jl:1",
+   "a7_rule": "A7c",
+   "a7_failures": [
+    {
+     "rule": "A7c",
+     "code": "package-level overload",
+     "why": "a definition of literal_pow (qualified) at src/extra.jl:1",
+     "where": "src/extra.jl:1"
+    }
+   ],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "burgers_literal_pow_extra",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ }
+]

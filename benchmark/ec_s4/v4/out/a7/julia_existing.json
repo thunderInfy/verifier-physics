@@ -1,0 +1,40 @@
+{
+ "julia": "1.10.14 StaticArrays 1.9.26",
+ "rows": [
+  {
+   "set": "a3prime",
+   "id": "lnmean_promote_forward",
+   "got": {
+    "label": "not a package",
+    "why": "no src/ToyPkg.jl: the toy is a fragment Julia cannot load as written"
+   }
+  },
+  {
+   "set": "a4v",
+   "id": "thr_lit_bigfloat_sliver",
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching ln_mean(::Float64, ::Float64)"
+   }
+  },
+  {
+   "set": "a4v",
+   "id": "thr_lit_all_float32",
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching ln_mean(::Float64, ::Float64)"
+   }
+  },
+  {
+   "set": "a4v",
+   "id": "thr_lit_f64_float32_args",
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching ln_mean(::Float64, ::Float64)"
+   }
+  }
+ ]
+}

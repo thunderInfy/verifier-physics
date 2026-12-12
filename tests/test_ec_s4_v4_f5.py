@@ -198,13 +198,14 @@ def test_julia_record():
 def test_toys_live_match_the_record(tmp_path):
     cp = run("run_toys_f5.py", "--out", tmp_path)
     assert cp.returncode == 0, cp.stdout[-2000:] + cp.stderr[-2000:]
-    now = {x["id"]: x for x in json.loads((tmp_path / "toys_f5.json").read_text())}
-    rec = {x["id"]: x for x in json.loads((OUT / "toys_f5.json").read_text())}
-    assert now.keys() == rec.keys()
+    now = {x["id"]: x for x in json.loads((tmp_path / "toys_f5.json").read_text())}   # since A7: the A7 record
+    rec = {x["id"]: x for x in json.loads((V4 / "out" / "a7" / "f5" / "toys_f5_a7.json").read_text())}
+    old = {x["id"]: x for x in json.loads((OUT / "toys_f5.json").read_text())}       # frozen reader: main's
+    assert now.keys() == rec.keys() == old.keys()
     for k in now:
-        for s in ("s6", "s4", "frozen"):
-            for f in ("counted", "counted_reason_code", "counted_reason", "reader", "reader_reason"):
-                assert now[k][s][f] == rec[k][s][f], (k, s, f)
+        for s, f in [(s, f) for s in ("s6", "s4") for f in ("counted", "counted_reason_code", "counted_reason",
+                                                             "reader", "reader_reason")] + [("frozen", "reader")]:
+            assert now[k][s][f] == (old if s == "frozen" else rec)[k][s][f], (k, s, f)
 
 
 def _julia_ready():
