@@ -594,20 +594,31 @@ def level(v: dict, whole_ok: bool) -> str:
     return "other"
 
 
-def whole_status(store: dict, results: dict) -> dict:
-    """{unit id: (accepted, seconds or None, note)} for the per-cell monotonicity units."""
+def whole_theorems(store: dict, results: dict) -> dict:
+    """{unit id: {"status", "seconds", "name", "theorems", "note"}} for the per-cell monotonicity units: the unit's
+    whole-domain theorem (looked up in `results` by the sha of its text) and what the Lean run did with it. status:
+    "accepted" or "rejected" (the record's, with its seconds and its count of Lean theorems in the file), "not run"
+    (no record for this text) or "not stated" (no theorem); the last two have seconds None."""
     out = {}
     for uid, ob in obligations(store).items():
         if isinstance(ob, str):
-            out[uid] = (False, None, ob)
+            out[uid] = {"status": "not stated", "seconds": None, "name": None, "theorems": None, "note": ob}
             continue
         t = results["theorems"].get(sha(source(ob)))
         if t is None:
-            out[uid] = (False, None, "not run in Lean for this text")
+            out[uid] = {"status": "not run", "seconds": None, "name": ob[-1][0], "theorems": len(ob),
+                        "note": "not run in Lean for this text"}
         else:
-            out[uid] = (t["status"] == "accepted", t["seconds"],
-                        "accepted" if t["status"] == "accepted" else "rejected: " + "; ".join(t.get("errors", []))[:300])
+            ok = t["status"] == "accepted"
+            out[uid] = {"status": "accepted" if ok else "rejected", "seconds": t["seconds"], "name": t["name"],
+                        "theorems": t["theorems"],
+                        "note": "accepted" if ok else "rejected: " + "; ".join(t.get("errors", []))[:300]}
     return out
+
+
+def whole_status(store: dict, results: dict) -> dict:
+    """{unit id: (accepted, seconds or None, note)} for the per-cell monotonicity units."""
+    return {uid: (w["status"] == "accepted", w["seconds"], w["note"]) for uid, w in whole_theorems(store, results).items()}
 
 
 def _other_cell_checks(store: dict, uid: str, claim: str) -> bool:
@@ -617,6 +628,28 @@ def _other_cell_checks(store: dict, uid: str, claim: str) -> bool:
     return any(by.get(c, "").startswith(lean_cert.LEAN_CELLS) for c in C.rests_on(claim, ["monotonicity"]) if c != "monotonicity")
 
 
+def lifted(store: dict, uid: str, v: dict) -> bool:
+    """True if the stored verdict v of unit uid is one the unit's whole-domain theorem lifts to `Lean, whole domain
+    (new)` when Lean accepts it: a decided verdict with the per-cell label that rests on monotonicity and on no other
+    per-cell check (the condition of table_text and level)."""
+    return (v["verdict"] != "UNKNOWN" and v["guarantee"].startswith(lean_cert.LEAN_CELLS)
+            and v.get("lean_check") == "monotonicity" and not _other_cell_checks(store, uid, v["claim"]))
+
+
+def whole_by_kind(store: dict, results: dict) -> dict:
+    """{claim kind: {unit id: whole_theorems entry, plus "verdicts": that kind's verdicts on the unit}}: which
+    whole-domain theorem each lifted verdict rests on, by the verdict's claim kind (as the assurance table names it).
+    Verdicts of one kind on one unit share the unit's theorem, so it is listed once; one theorem may serve several
+    kinds (e.g. monotone_under_cfl and selects_entropy_solution on burgers-rusanov.json)."""
+    whole, out = whole_theorems(store, results), {}
+    for uid, rec in store["specs"].items():
+        for v in rec.get("claims", []):
+            if lifted(store, uid, v):
+                e = out.setdefault(v.get("kind") or v["claim"], {}).setdefault(uid, {**whole[uid], "verdicts": []})
+                e["verdicts"].append(v["verdict"])
+    return out
+
+
 def table_text() -> str:
     path, store = main_store()
     results = json.loads(RESULTS.read_text()) if RESULTS.exists() else {"theorems": {}}
@@ -624,8 +657,7 @@ def table_text() -> str:
     rows, by_unit = [], Counter()
     for uid, rec in store["specs"].items():
         for v in rec.get("claims", []):
-            ok = (v.get("lean_check") == "monotonicity" and whole.get(uid, (False,))[0]
-                  and not _other_cell_checks(store, uid, v["claim"]))
+            ok = lifted(store, uid, v) and whole.get(uid, (False,))[0]
             lv = level(v, ok)
             rows.append((rec["kind"], v.get("kind") or v["claim"], v["verdict"], lv))
             by_unit[rec["kind"], lv] += 1

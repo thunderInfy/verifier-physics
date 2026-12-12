@@ -4,6 +4,7 @@ and judged again by lean_backend.check_batch; the live runs are in tests/test_le
 import importlib.util
 import json
 import random
+import re
 import subprocess
 import sys
 from fractions import Fraction
@@ -134,6 +135,31 @@ def test_lean_results_are_for_the_current_text_and_judged_by_check_batch(obligat
     status = {shas[h]: t["status"] for h, t in rec["theorems"].items()}
     assert all(v == "rejected" for k, v in status.items() if " without cell " in k)
     assert sum(" without cell " in k for k in status) == len(S.NEGATIVE)
+
+
+def test_whole_by_kind_maps_each_lifted_verdict_to_its_units_theorem(obligations, monkeypatch):
+    """whole_by_kind (the join p1_tables' Lean column uses): per claim kind, the verdicts it lists are exactly the
+    ones ASSURANCE.md counts as `Lean, whole domain (new)` (8 monotone_under_cfl, 4 selects_entropy_solution), each
+    with its unit's theorem record; a theorem whose record is missing is "not run" with no seconds, a rejected one
+    "rejected", and neither is lifted in the table."""
+    monkeypatch.setattr(S, "obligations", lambda store, negative=False: obligations)
+    store, rec = _store(), json.loads(S.RESULTS.read_text())
+    by = S.whole_by_kind(store, rec)
+    counts = {k: sum(len(e["verdicts"]) for e in us.values()) for k, us in by.items()}
+    table = dict(re.findall(r"^\| (\w+) \| VERIFIED \| Lean, whole domain \(new\) \| (\d+) \|$", S.TABLE.read_text(), re.M))
+    assert counts == {k: int(n) for k, n in table.items()} == {"monotone_under_cfl": 8, "selects_entropy_solution": 4}
+    by_name = {t["name"]: t for t in rec["theorems"].values()}
+    for us in by.values():
+        for uid, e in us.items():
+            assert uid in S.cell_units(store) and e["status"] == "accepted"
+            assert e["seconds"] == by_name[e["name"]]["seconds"] and e["theorems"] == by_name[e["name"]]["theorems"]
+    rus = next(h for h, t in rec["theorems"].items() if t["unit"] == "schemes/burgers-rusanov.json")
+    eo = next(h for h, t in rec["theorems"].items() if t["unit"] == "schemes/burgers-engquist-osher.json")
+    broken = {**rec, "theorems": {h: ({**t, "status": "rejected"} if h == eo else t)
+                                  for h, t in rec["theorems"].items() if h != rus}}
+    mono = S.whole_by_kind(store, broken)["monotone_under_cfl"]
+    assert (mono["schemes/burgers-rusanov.json"]["status"], mono["schemes/burgers-rusanov.json"]["seconds"]) == ("not run", None)
+    assert mono["schemes/burgers-engquist-osher.json"]["status"] == "rejected"
 
 
 def test_the_generic_lemmas_are_in_every_file(obligations):
