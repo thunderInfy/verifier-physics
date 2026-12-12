@@ -858,7 +858,9 @@ def scope() -> list:
     d = json.loads(SCOPE.read_text())
     out = []
     for x in d["yes"]:
-        v = next((v for v in reversed(list(x["verdicts"].values())) if v in YES), None)
+        # the latest yes on record; 'VERIFIED (reader alone)' (the reader's own verdict where the counted one is not
+        # a yes) is a yes of the reader and is gated the same way
+        v = next((v.split(" (")[0] for v in reversed(list(x["verdicts"].values())) if v.split(" (")[0] in YES), None)
         out.append({"set": x["set"], "id": x["id"], "entry": x.get("entry"), "stack": STACK_OF[x["stack"]],
                     "stack_label": x["stack"], "verdict": v, "verdicts": x["verdicts"], "record": x["records"][0],
                     "group": "yes"})
