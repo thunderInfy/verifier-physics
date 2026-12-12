@@ -1,12 +1,16 @@
-% Figure 1: the checker's pipeline (TikZ; written by hand, no numbers). Input by main.tex.
-\begin{tikzpicture}[font=\scriptsize, node distance=3mm,
-    box/.style={draw, rounded corners=2pt, align=center, text width=21.5mm, minimum height=13mm, inner sep=2pt},
-    arr/.style={-{Stealth[length=1.6mm]}, semithick}]
-  \node[box] (claim) {\textbf{input claim}\\ spec + claim kind (fixed formal statement)};
-  \node[box, right=of claim] (proc) {\textbf{verification procedures}\\ exact checks; empirical (float64) never verify};
-  \node[box, right=of proc] (rel) {\textbf{relation table}\\ check $\to$ claim: \SUF, \NEC{} or \EQV, with a theorem};
-  \node[box, right=of rel] (judge) {\textbf{judge}\\ \V, \R{} or \U, with premises};
-  \node[box, right=of judge] (cert) {\textbf{certificate}\\ counterexample or identities};
-  \node[box, dashed, right=of cert] (lean) {\textbf{Lean replay} (optional)\\ label only; never changes a verdict};
-  \foreach \a/\b in {claim/proc, proc/rel, rel/judge, judge/cert, cert/lean} \draw[arr] (\a) -- (\b);
+% Figure 1: the checker's pipeline, at column width (TikZ; written by hand, no numbers). Input by main.tex.
+\begin{tikzpicture}[font=\scriptsize, node distance=2.5mm and 3mm,
+    box/.style={draw, rounded corners=2pt, align=center, text width=22mm, minimum height=11mm, inner sep=1.5pt},
+    arr/.style={-{Stealth[length=1.4mm]}, semithick}]
+  \node[box] (claim) {\textbf{named claim}\\ spec + claim kind (one fixed formal statement)};
+  \node[box, right=of claim] (proc) {\textbf{checks}\\ exact; empirical (float64) never verify};
+  \node[box, right=of proc] (rel) {\textbf{relation table}\\ check $\to$ claim, with a theorem};
+  \node[box, below=of rel] (judge) {\textbf{judge}\\ \V, \R{} or \U{} (or ill-posed), with premises};
+  \node[box, left=of judge] (cert) {\textbf{certificate}\\ counterexample or identities};
+  \node[box, dashed, left=of cert] (lean) {\textbf{Lean replay}\\ label only; never changes a verdict};
+  \draw[arr] (claim) -- (proc);
+  \draw[arr] (proc) -- (rel);
+  \draw[arr] (rel) -- (judge);
+  \draw[arr] (judge) -- (cert);
+  \draw[arr] (cert) -- (lean);
 \end{tikzpicture}

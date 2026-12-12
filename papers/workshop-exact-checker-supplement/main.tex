@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.3ex}
+
+% ---------------------------------------------------------------- generated numbers
+% As in the paper (papers/workshop-exact-checker/main.tex): \rn{KEY} and \rv{KEY} print the value of KEY from
+% numbers.tex, which ../workshop-exact-checker/sync_numbers.py copies line by line from
+% papers/scheme-claims/numbers.tex (each \pnset line names the function that produces the value). This directory is
+% built on its own (the office builds `git archive main papers/<name>`), so the files it inputs from the paper's
+% directory (rusanov_prop.tex, p1_eval_table.tex) are copies that sync_numbers.py keeps identical, and
+% assurance_by_kind.tex is written by tools/sign_cover.py. No result number is typed into this text.
+\newcounter{repro}
+\makeatletter
+\newcommand{\reprorec}[2]{\refstepcounter{repro}}
+\newcommand{\pnset}[3]{\@namedef{pn@#1}{{#2}{#3}}}
+\newcommand{\rn@}[2]{#1\reprorec{#1}{#2}}
+\newcommand{\rn}[1]{\@ifundefined{pn@#1}{\PackageError{main}{no generated number `#1' in numbers.tex}{}\textbf{??}}%
+  {\expandafter\expandafter\expandafter\rn@\csname pn@#1\endcsname}}
+\newcommand{\rv}[1]{\@ifundefined{pn@#1}{\PackageError{main}{no generated number `#1' in numbers.tex}{}\textbf{??}}%
+  {\expandafter\expandafter\expandafter\@firstoftwo\csname pn@#1\endcsname}}
+\makeatother
+\input{numbers.tex}
+\input{rusanov_prop.tex}% a copy of ../workshop-exact-checker/proofs/rusanov_prop.tex (sync_numbers.py keeps it identical)
+\def\UrlBreaks{\do\/\do\.\do\:\do\_}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\V}{\textsf{VERIFIED}}
+\newcommand{\R}{\textsf{REFUTED}}
+\newcommand{\U}{\textsf{UNKNOWN}}
+\newcommand{\NR}{\textsf{NOT\_REFUTED}}
+
+\title{Supplement to ``Claim Kinds: A Small Specification Language and an Exact Checker for Properties of Numerical
+Schemes''}
+\author{Author names to be added}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This supplement holds what the six-page paper cuts: the source of every number (A), the full proof of
+the Rusanov proposition and what Lean checks of it (B), the full per-kind evaluation table (C), the assurance level
+of every verdict of the pinned run (D), why the claim-kind counts read \rn{diff.schemekinds}, \rn{table.claims} and
+\rn{families.kinds} (E), the full list of known faults (F), and text the paper shortened (G). Sections, tables and
+paragraphs of ``the paper'' are those of the paper. Paths are relative to the repository's root.
+
+% ====================================================================================================
+\section*{A. Where each number comes from}\label{app:sources}
+
+Every number the paper and this supplement print is a generated value, printed through a key of
+\code{numbers.tex}. That file is copied line by line from the long manuscript's (\code{sync\_numbers.py}), which
+\code{papers/\allowbreak{}scheme-claims/\allowbreak{}paper\_numbers.py} writes. Each key is produced by a function
+of that file, which reads the record named below; \code{tests/\allowbreak{}test\_paper\_numbers.py} runs every
+function again and compares its value with the printed one. The one exception is the table of
+Section~D by claim kind (\code{assurance\_by\_kind.tex}): \code{tools/\allowbreak{}sign\_cover.py} writes it with
+its numbers, and \code{tests/\allowbreak{}test\_sign\_cover.py} writes it again and compares.
+
+\medskip
+{\footnotesize\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\toprule
+numbers (keys) & record read & function (\code{paper\_numbers.py}) and script or test \\ \midrule
+Rusanov at $c = 1$ and $c = 1/3$: \code{rusanov.c1.state}, \code{.before}, \code{.after}, \code{rusanov.third.cells},
+\code{.partials} & \code{schemes/\allowbreak{}burgers-rusanov.json}, run by the monotonicity check at each bound &
+\code{rusanov\_bounds} \\
+\code{rusanov.c1.raised}; the Farkas identity of the paper's Section~3 & the same spec's update, evaluated
+exactly & \code{rusanov\_c1\_mechanism}; \code{farkas\_identity} (writes \code{farkas\_identity.tex}) \\
+\code{sharp.facts}, \code{sharp.theorems}, \code{sharp.tested} &
+\code{parametric/\allowbreak{}burgers-rusanov-monotone-sharp.record.json} (written by
+\code{tools/\allowbreak{}parametric\_record.py}); the values of $c$ listed in
+\code{tests/\allowbreak{}test\_monotone\_sharp.py} & \code{rusanov\_monotone\_sharp} \\
+the whole-domain Lean theorems of the paper's Section~3 (no key) & \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_results.json}
+(Lean's output per generated file, judged by the checker's own rule) & \code{tools/\allowbreak{}sign\_cover.py}
+(\code{emit}, \code{ingest}); \code{tests/\allowbreak{}test\_sign\_cover.py} \\
+\code{families.kinds}, \code{families.other} & \code{physverify/\allowbreak{}claimkinds.py} (the claim-kind registry) &
+\code{claim\_families} \\
+\code{kinds} & the same registry & \code{claim\_kinds} \\
+\code{table.claims}, \code{table.rows}, \code{judge.lines}, \code{judge.functions} &
+\code{physverify/\allowbreak{}schemes/\allowbreak{}claims.py}; the judge's functions as
+\code{docs/\allowbreak{}TRUST.md} lists them & \code{table\_size}, \code{judge\_size} \\
+\code{cert.superbee.cells} & \code{schemes/\allowbreak{}limiters/\allowbreak{}advection-superbee.json}, run by the
+TVD check & \code{certificate\_examples} \\
+\code{replay.lines}, \code{trust.size.percent} & \code{physverify/\allowbreak{}schemes/\allowbreak{}replay.py};
+the Size table of \code{docs/\allowbreak{}TRUST.md} & \code{replay\_module}, \code{trust\_size} \\
+every \code{diff.*} key (the paper's Table~1) & \code{benchmark/\allowbreak{}differential/\allowbreak{}results\_full.json},
+\code{full\_rows.jsonl}, \code{unknown\_classes.json}, \code{RESULTS\_FULL.md} (written by the run,
+\code{benchmark/\allowbreak{}differential/\allowbreak{}full.py}) & \code{differential} \\
+every \code{p1.*} key but \code{p1.assure.*} (the paper's Table~2, Table~\ref{tab:p1kinds} here) &
+\code{benchmark/\allowbreak{}differential/\allowbreak{}rerun\_20261212T170849Z/\allowbreak{}rerun.json} (written by
+\code{benchmark/\allowbreak{}differential/\allowbreak{}p1.py render}); the Lean column from
+\code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_results.json} through \code{tools/\allowbreak{}sign\_cover.py}'s
+\code{whole\_by\_kind} over the long paper's main store & \code{p1\_eval}; \code{tests/\allowbreak{}test\_p1\_rerun.py} \\
+every \code{p1.assure.*} key (the paper's Table~3, Table~\ref{tab:assure} here) &
+\code{papers/\allowbreak{}scheme-claims/\allowbreak{}lean\_measured\_b2cafbe.json} (the pinned run) and
+\code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_results.json}, levelled by
+\code{tools/\allowbreak{}sign\_cover.py}'s \code{level\_rows} (also written to
+\code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}ASSURANCE\_PIN.md}) & \code{p1\_eval};
+\code{tests/\allowbreak{}test\_sign\_cover.py} \\
+every \code{lean.pin.*} and \code{lean.fixed.*} key, \code{lean.all.limit} &
+\code{papers/\allowbreak{}scheme-claims/\allowbreak{}lean\_measured\_b2cafbe.json} (the pinned run),
+\code{lean\_measured\_fee9d14.json} (the run after the planner fixes), written by \code{measure\_lean.py} &
+\code{lean\_current}, \code{lean\_replay\_all} \\
+\code{faults.rows}, \code{faults.told} & the table of \code{docs/\allowbreak{}FAULTS.md} &
+\code{known\_faults} \\
+\code{emptyset.wrong.main} & \code{benchmark/\allowbreak{}later\_readings/\allowbreak{}empty\_set\_sweep.json} &
+\code{empty\_set\_fault} \\
+every \code{ecj0b.*} key & \code{benchmark/\allowbreak{}ec\_s4/\allowbreak{}v4/\allowbreak{}out/\allowbreak{}r2\_stored/\allowbreak{}j0b/\allowbreak{}j0b\_r2.json}
+(round~2, stored) and \code{out/\allowbreak{}j0b/\allowbreak{}j0b\_results.json} & \code{ec\_j0b} \\
+\bottomrule
+\end{tabularx}}
+
+% ====================================================================================================
+\section*{B. The Rusanov proposition: proof, and what Lean checks}\label{app:rusanov}
+
+\RusanovSetting
+
+\smallskip\RusanovProposition
+
+\smallskip\RusanovExample
+
+\medskip\noindent Steps tagged [S1]--[S4] below, and the counterexample above ([S5]), are checked exactly
+(rational and symbolic arithmetic) by
+\code{papers/\allowbreak{}workshop-exact-checker/\allowbreak{}proofs/\allowbreak{}rusanov\_check.py}; the Lemma,
+the reduction to one coordinate, the covering of each coordinate segment and the inequality chains are checked by
+hand (\code{proofs/\allowbreak{}README.md} lists which is which).
+
+\medskip\RusanovProof
+
+\subsection*{What Lean checks of it}
+
+For the spec \code{schemes/\allowbreak{}burgers-rusanov.json} at $c = 1/3$, \code{tools/\allowbreak{}sign\_cover.py}
+(trusted Python) states one theorem per sign cell of the monotonicity check (\rn{rusanov.third.cells} cells) and one
+whole-domain theorem; Lean accepted the file with the standard axioms only (propext, Classical.choice, Quot.sound),
+by the checker's own acceptance rule (\code{lean\_backend.check\_batch}), on the record in
+\code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}lean\_results.json}. With $H$ written as in the spec (each
+$|x|$ as \code{Real.sqrt (x\^{}2)}, the maximum through $|\cdot|$), $P_k$ the polynomial the check derives for
+cell $C_k$ and $\partial_j$ the partial derivative in the $j$-th stencil value:
+\begin{itemize}
+\item \emph{cell theorem $k$}: for all real $\lambda, u_{i-1}, u_i, u_{i+1}$ with $\lambda > 0$, the six CFL
+  inequalities $0 \le \tfrac13 \mp \lambda u_j$ and the sign conditions of $C_k$: the sign conditions of $C_k$ hold,
+  $H(u) = P_k(u)$, and $\partial_j P_k(u) \ge 0$ for $j = 1, 2, 3$;
+\item \emph{whole-domain theorem}: for all real $\lambda, u_{i-1}, u_i, u_{i+1}$ with $\lambda > 0$ and the six CFL
+  inequalities: the disjunction over $k$ of the conclusions above. Its proof applies a generic lemma
+  (\code{SignCover.whole}, through \code{SignCover.cover}: every point lies on the closed cell of some leaf of a
+  binary sign-split tree, by induction with \code{le\_total}) to the split tree that
+  \code{tools/\allowbreak{}sign\_cover.py} rebuilds from the cells, and cites the cell theorems.
+\end{itemize}
+The statements are over $u$ and every $\lambda > 0$; inside each cell proof the check's per-cell Farkas fact is proved
+in the scaled variables $w = \lambda u$ and moved back. $c$ is fixed at $1/3$. The same holds for the copy of this
+spec in the benchmark (\code{benchmark/\allowbreak{}scheme-claims}) and for six further per-cell units
+(Section~D). \code{uv run python tools/\allowbreak{}sign\_cover.py emit DIR} writes the exact files Lean ran; the
+record holds each file's hash, Lean's output and the wall time. Two negative files, each with one cell left out of the
+statement, are rejected, as they must be.
+
+\emph{Not in Lean}: the step from these facts to monotonicity of $H$ on $B_{\lambda,c}$, i.e.\ the Lemma above and
+its use coordinate by coordinate, including that a coordinate segment meets the cells in closed intervals; the
+symbolic bounds $\partial_y G \ge 1 - 3c$ for every $c$ (checked by the script, [S3]); and the scaling to every
+$\lambda$ in the proposition's own proof (Lean's statement quantifies over $\lambda$ directly).
+Part~(ii) is replayed separately: \code{s0\_monotonicity\_sharp} (statement and proof in
+\code{parametric/\allowbreak{}burgers-\allowbreak{}rusanov-\allowbreak{}monotone-\allowbreak{}sharp.record.json};
+\code{MonotoneOn3} in \code{lean/\allowbreak{}PhysVerify/\allowbreak{}Scheme.lean}) says that for every real $c >
+1/3$, $H$ is not monotone on $B_{\lambda,c}$ for some $\lambda > 0$; Lean accepts it and a side theorem on $H$'s
+square-root arguments (\rn{sharp.theorems} theorems, standard axioms only), and a parametric check outside the
+preregistered claim kinds decides the same \rn{sharp.facts} facts exactly as polynomials in $c - 1/3$. Tests at
+\rn{sharp.tested} rational $c$ are tests only.
+
+% ====================================================================================================
+\section*{C. The full per-kind evaluation}\label{app:perkind}
+
+The paper's Table~2 is a column-width cut of Table~\ref{tab:p1kinds}. The rerun (physverify/ tree
+\code{\rn{p1.rerun.tree}}; preregistered in \code{benchmark/\allowbreak{}prereg/\allowbreak{}20261212T170451Z-p1-rerun-on-head.md})
+covered three sets: feasibility (\rn{p1.feasibility.cases} cases, \rn{p1.feasibility.changed} verdicts changed,
+\rn{p1.feasibility.unexplained} unexplained, \rn{p1.feasibility.disagreements} disagreements on head), full
+(\rn{p1.full.cases}, \rn{p1.full.changed}, \rn{p1.full.unexplained}, \rn{p1.full.disagreements}) and the set after
+fix~1 (\rn{p1.fix1.cases}, \rn{p1.fix1.changed}, \rn{p1.fix1.unexplained}, \rn{p1.fix1.disagreements}); it took
+\rn{p1.rerun.minutes} minutes of wall clock. Each changed verdict, with the commit that first made it, is listed in
+\code{benchmark/\allowbreak{}differential/\allowbreak{}rerun\_20261212T170849Z/\allowbreak{}RERUN.md} (causes in
+\code{CAUSES.json}); the original preregistered results are the primary result and are not edited. Seconds are wall
+clock on a shared VM, so upper bounds. The Lean column counts the whole-domain theorems over the long paper's main
+store; the same eight files serve the pinned run's verdicts (Section~D).
+
+\input{p1_eval_table.tex}
+
+% ====================================================================================================
+\section*{D. Assurance of every verdict of the pinned run}\label{app:assurance}
+
+The paper's Table~3 counts the verdicts of the pinned run, \code{papers/\allowbreak{}scheme-claims/\allowbreak{}lean\_measured\_b2cafbe.json}
+(\rn{p1.assure.units} specs, \rn{p1.assure.total} verdicts), the run whose Lean numbers the paper's Section~4.4
+reports. The long paper's main store, a larger set, has its own table
+(\code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}ASSURANCE.md}); its counts are not these and are not printed
+here. Levels, as \code{tools/\allowbreak{}sign\_cover.py} assigns them from each stored label and the recorded Lean
+runs (no judgement per verdict):
+\begin{itemize}
+\item \emph{Lean, whole domain}: one Lean theorem over $\lambda > 0$ and the CFL region: at every point some sign
+  cell holds (the split tree and \code{SignCover.cover}), $H$ with its square roots equals that cell's polynomial
+  there, and every partial of the polynomial is $\ge 0$ there (the check's per-cell certificate). Not in Lean: that
+  this makes $H$ non-decreasing (the gluing step; Section~B).
+\item \emph{Lean, whole statement}: ``proven (Lean)'' on a \V{} or \NR{} verdict: the claim itself (or its class
+  statement) is the Lean theorem.
+\item \emph{Lean, per cell; cover in exact Python}: the per-cell facts are Lean theorems; that the cells cover the
+  domain is argued in Python only. Verdicts decided by Harten's conditions (cells pruned when lower-dimensional, so
+  the leaves are not a full split tree) or by exact depth positivity (square roots of $gh$ kept as variables, so $H$
+  is only bounded through the cell polynomial) stay here.
+\item \emph{exact Python only}: an exact (rational, symbolic) Python check, no Lean theorem.
+\item \emph{exact rational counterexample}: \R{} at an exact rational witness; ``Lean replays it'' when the negated
+  claim (or the step identities) is a Lean theorem at that point.
+\item \emph{coefficient identities Lean-checked}, \emph{empirical} (\NR, empirical refutations and empirical
+  labels), \emph{\U}: as the store labels them.
+\end{itemize}
+The whole-domain theorems are stated from each unit's spec as it is now; the eight per-cell units of the pinned run
+are those of the main store, and their spec files are byte for byte those of the pin's commits
+(\code{tests/\allowbreak{}test\_sign\_cover.py} checks both), so the same theorem texts apply to the pinned verdicts.
+
+\begin{table}[h]\small\centering
+\caption{The pinned run's verdicts by level (the paper's Table~3).}\label{tab:assure}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Lean, whole domain (cell theorems + cover; gluing Lemma by hand) & \rv{p1.assure.wholedomain} \\
+Lean, whole statement & \rv{p1.assure.wholestatement} \\
+Lean, per cell; cover in exact Python & \rv{p1.assure.percell} \\
+exact Python only & \rv{p1.assure.python} \\
+exact rational counterexample, Lean replays it & \rv{p1.assure.cexlean} \\
+exact rational counterexample, not replayed & \rv{p1.assure.cexpython} \\
+coefficient identities Lean-checked & \rv{p1.assure.coefficients} \\
+empirical & \rv{p1.assure.empirical} \\
+\U & \rv{p1.assure.unknown} \\
+other (no level) & \rv{p1.assure.other} \\ \midrule
+total & \rv{p1.assure.total} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The same verdicts by claim kind and verdict, as \code{tools/\allowbreak{}sign\_cover.py} writes them
+(the rows of \code{benchmark/\allowbreak{}sign\_cover/\allowbreak{}ASSURANCE\_PIN.md}):\par
+{\small
+\input{assurance_by_kind.tex}}
+
+% ====================================================================================================
+\section*{E. Why the claim-kind counts read \rv{diff.schemekinds}, \rv{table.claims} and \rv{families.kinds}}\label{app:kinds}
+
+From \code{docs/\allowbreak{}claim-kind-counts.md} (section ``Summary''):
+\begin{enumerate}
+\item \rn{diff.schemekinds} (\code{diff.schemekinds}) is the number of update-formula (\code{schemes}-layer) kinds on
+  2026-12-01, the day of the full differential (SMT) run. The run's report counted it when it wrote
+  \code{results\_full.json}, and the stored file is never recomputed. The papers word it as ``the claim kinds its
+  update-formula layer then had''.
+\item \rn{table.claims} (\code{table.claims}) is today's number of named claims in the relation table
+  (\code{physverify/\allowbreak{}schemes/\allowbreak{}claims.py}, \code{CLAIMS}); today this is the same set as the
+  \code{schemes}-layer kinds of the registry.
+\item The difference was added on 2026-12-01 and 2026-12-02: class kinds and incremental-form kinds. All were added
+  after the differential run, and none was tested by it.
+\item \rn{families.kinds} (\code{families.kinds}) is the \rn{table.claims} scheme kinds plus the
+  \code{reconstruction} kinds and the \code{all\_n} kinds (\code{CHECKER\_LAYERS} in
+  \code{papers/\allowbreak{}scheme-claims/\allowbreak{}paper\_numbers.py}).
+\item The registry holds \rn{kinds} kinds; the \rn{families.other} not counted belong to other parts of the verifier
+  (variational, conserved, derivation and theory layers). The differential runs tested \rn{diff.kinds} of the
+  \rn{diff.schemekinds} scheme kinds, plus one reconstruction kind in the feasibility run only.
+\end{enumerate}
+The commits that added each kind are listed in that file.
+
+% ====================================================================================================
+\section*{F. Known faults}\label{app:faults}
+
+We know of \rn{faults.told} faults in the checking itself (of \rn{faults.rows} fault-log rows,
+\code{docs/\allowbreak{}FAULTS.md}): (1)~a slope defined at no state got \V{} (fixed: \U); (2)~$u_L/u_L$ cancelled
+without $u_L \ne 0$ (fixed: a \V{} needs a value at every state); (3)~a true amplification factor got \R, caught by
+the replay (fixed: \U); (4)~a proof text could make Lean accept a later, false statement (a deny-list refuses forms we
+tried); (5)~another tool's interval exp/log could round the wrong way (fixed: padded outward; tested, not proven);
+(6)~claims over an empty set were vacuously \V{} (a separate sweep, of our keys only, found \rn{emptyset.wrong.main}
+such inputs on main before the fix; fixed: ill-posed); (7)~latent: a JSON decimal read as a binary float (no recorded
+verdict used it); (8)--(12)~Five faults of one shape in a prototype Julia-source reader (outside this paper; under
+active fault-finding) that certified code it had not read or Julia would not run (a rebound argument, skipped
+statements, a rebound index name, a method Julia would not dispatch to; types and package code it never read). Found
+2026-12-11/12, four by our toy sweeps; each closed by default refusal; at the text level (no package load), no claim
+changed. The reader's gate J0b, run end to end on round~2's stored cases, keeps all \rn{ecj0b.rtwos.kept} of the
+\rn{ecj0b.rtwos.yes} yes cases and refuses \rn{ecj0b.rtwos.refused}, but all \rn{ecj0b.rtwos.ec} of these yes cases
+are labelled EC, so the run measures J0b's coverage, not its power to refuse a false yes; a blind adversarial set found
+more (see the long paper). Beyond the wrong empty-domain \V{}s of the paper's Section~5, we know of no verdict in the
+paper that they change.
+
+% ====================================================================================================
+\section*{G. Text the paper shortened}\label{app:cut}
+
+\paragraph{The differential result, in full.} No answer disagreed; \rn{diff.notcompared} could not be compared. In
+\rn{diff.fails.unchecked} agreeing cases no solver model could be checked exactly (irrational values), so agreement
+there rests on the sat answer (as preregistered; the checker's witness is exact). Of the \rn{diff.nc.unknown} cases
+the checker left at \U{} and the solvers decided, \rn{diff.nc.unknown.coverage} are a coverage loss of the checker;
+in \rn{diff.nc.unknown.pair} our encoding counts an invalid entropy pair as \emph{fails} where both sides should say
+ill-posed (an encoding fault, kept as preregistered). The test's own rule, written after faults 1, 2 and 6 were
+known, checks before any solver runs that the domain is non-empty and every term defined.
+
+\paragraph{The judge and well-formedness.} Whether a claim is well-formed (a non-empty set of states, every term
+defined on it) is a separate layer, tested less than the checks; a claim with an ill-posed row is ill-posed
+(\textsf{MALFORMED}) whatever its other rows say.
+
+\paragraph{Lean labels.} A verdict is labelled ``proven (Lean)'' only if every theorem its deciding check needs is
+accepted (for the per-cell label, per cell, with the cover in Python), else ``exact''. Some checks are never
+replayed. In the pinned run the planner failed on \rn{lean.pin.notaccepted} theorems (\rn{lean.pin.tactic} tactic
+error, \rn{lean.pin.heartbeat} heartbeat cap); no verdict changed, and after two planner fixes the run at
+\code{\rn{lean.fixed.commit}} accepted \rn{lean.fixed.pin.accepted} of \rn{lean.fixed.pin.theorems} over the pin's
+specs.
+
+\end{document}

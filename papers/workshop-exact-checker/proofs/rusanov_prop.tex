@@ -1,7 +1,9 @@
 % Rusanov's scheme on Burgers: the sharp CFL bound 1/3, as a proposition with a proof.
 % The single source of the proposition: main.tex \input's this file in its preamble and prints the parts where
-% they belong (Section "One claim: Rusanov's scheme" prints \RusanovSetting, \RusanovProposition and
-% \RusanovExample; the appendix "Proof of the Rusanov proposition" prints \RusanovProof).
+% they belong (Section "One claim: Rusanov's scheme" prints \RusanovSetting, \RusanovProposition, \RusanovExample
+% and \RusanovLemma, the gluing step Lean does not check); the supplement
+% (papers/workshop-exact-checker-supplement/, which inputs a copy of this file that sync_numbers.py keeps identical)
+% prints \RusanovProof, which starts with \RusanovLemma.
 % Needs only amsmath/amssymb (no amsthm). Every algebraic step marked [S1]-[S4] is checked exactly by
 % proofs/rusanov_check.py; its S5 is \RusanovExample (untagged, since the body prints it), S6 a grid test.
 
@@ -24,13 +26,16 @@ $(0,\tfrac12,0) \le (0,c,0)$ works the same way, since $y - y^2$ decreases for $
 $(0,y,0) \le (0,y',0)$ works ($y - y|y|$ is non-decreasing on $[-\tfrac12,\tfrac12]$); the family in the proof
 of (ii) covers $(1/3, 1/2]$.}
 
-\newcommand{\RusanovProof}{%
+\newcommand{\RusanovLemma}{%
 \noindent\textbf{Lemma.} Let $h : [p,q] \to \mathbb{R}$, $p = t_0 < t_1 < \dots < t_k = q$, and on each
 closed piece $[t_{i-1}, t_i]$ let $h$ coincide with a polynomial $P_i$ with $P_i' \ge 0$ there. Then $h$ is
 non-decreasing on $[p,q]$.
 \emph{Proof.} For $s < t$ in one piece, $h(t) - h(s) = P_i(t) - P_i(s) = P_i'(\xi)(t-s) \ge 0$ (mean value
 theorem). For $s < t$ in different pieces, insert the breakpoints between them and add the non-negative
-increments of the consecutive pieces. \hfill$\square$
+increments of the consecutive pieces. \hfill$\square$}
+
+\newcommand{\RusanovProof}{%
+\RusanovLemma
 
 \smallskip\noindent\emph{Proof of the proposition.}
 \emph{Scaling} [S1, S2]. Put $w = \lambda u$. Since $M(\lambda p, \lambda q) = \lambda M(p,q)$ for $\lambda > 0$,

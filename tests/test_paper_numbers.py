@@ -4937,7 +4937,8 @@ def test_fault_10_rests_on_its_records():
                  "a false `REFUTED` on R16", "`16d5fda4`, code `3881ea14`", "All 27 toys are UNKNOWN on the fixed code"):
         assert said in trust, said
     assert "## Addendum 2026-12-12" in (ROOT / "benchmark" / "ec_s4" / "v4" / "out" / "a2x" / "STEP2_A2X.md").read_text()
-    workshop = " ".join((ROOT / "papers" / "workshop-exact-checker" / "main.tex").read_text().split())
+    # the workshop paper's full fault list is in its supplement (the paper keeps a compact paragraph)
+    workshop = " ".join((ROOT / "papers" / "workshop-exact-checker-supplement" / "main.tex").read_text().split())
     assert "a rebound index name" in workshop and "(8)--(10)" not in workshop   # the item (8)--(11): fault 11's test
 
 
@@ -5001,7 +5002,7 @@ def test_fault_11_rests_on_its_records():
     for said in [f"`{r}`" for r in commits.values()] + [entry_name, "toys only, no evaluated claim affected",
                                                         "toys K1, S1 (K1's copy), S2 (3)"]:
         assert said in row, said
-    workshop = " ".join((ROOT / "papers" / "workshop-exact-checker" / "main.tex").read_text().split())
+    workshop = " ".join((ROOT / "papers" / "workshop-exact-checker-supplement" / "main.tex").read_text().split())
     assert "(8)--(11)" not in workshop and "a method Julia would not dispatch to" in workshop  # the item (8)--(12): fault 12's test
 
 
@@ -5124,15 +5125,19 @@ def test_fault_12_rests_on_its_records():
     for said in ("a false yes on 17 of 53 toys in each stack", "`e4b5a4b4`, code `7238732f`",
                  "fault 12 of the paper", "three existing a4v toys (V1, V4, V5: Julia MethodError)"):
         assert said in trust, said
-    workshop = " ".join((ROOT / "papers" / "workshop-exact-checker" / "main.tex").read_text().split())
+    # the workshop paper's full item is in its supplement; the end-to-end run it cites is J0b's on round 2, stored,
+    # whose yes cases are all labelled EC, said in the same sentence (as in this paper's J0b paragraph)
+    workshop = " ".join((ROOT / "papers" / "workshop-exact-checker-supplement" / "main.tex").read_text().split())
     assert ("(8)--(12)~Five faults of one shape in a prototype Julia-source reader (outside this paper; under active "
             "fault-finding) that certified code it had not read or Julia would not run (a rebound argument, skipped "
             "statements, a rebound index name, a method Julia would not dispatch to; types and package code it never "
             "read). Found 2026-12-11/12, four by our toy sweeps; each closed by default refusal; at the text level (no "
-            "package load), and end to end on \\rn{ecj0.rtwos.kept} stored round-2 cases, no claim changed; a blind "
-            "adversarial set "
-            "found more (see the long paper).") in workshop
+            "package load), no claim changed. The reader's gate J0b, run end to end on round~2's stored cases, keeps "
+            "all \\rn{ecj0b.rtwos.kept} of the \\rn{ecj0b.rtwos.yes} yes cases and refuses \\rn{ecj0b.rtwos.refused}, "
+            "but all \\rn{ecj0b.rtwos.ec} of these yes cases are labelled EC, so the run measures J0b's coverage, not "
+            "its power to refuse a false yes; a blind adversarial set found more (see the long paper).") in workshop
     assert "Each fix moved the reader" not in workshop
+    assert "ecj0.rtwos.kept" not in workshop
     reader = body[body.index("\\paragraph{A reader of Julia source (DEVELOPMENT, NOT A RESULT).}"):]
     assert ("This reader is a prototype under active fault-finding. In two days we found five fault families in it, "
             "faults 8 to 12 of Section~\\ref{sec:trust}") in reader
@@ -5217,8 +5222,11 @@ def test_j0_counts_cases_and_round_two_is_stored():
     work = (ROOT / "papers" / "workshop-exact-checker" / "main.tex").read_text()
     wab = work[work.index("\\begin{abstract}"):work.index("\\end{abstract}")]
     assert "round" not in wab.lower() and "Julia" not in wab
-    assert ("at the text level (no package load), and end to end on \\rn{ecj0.rtwos.kept} stored round-2 cases, no "
-            "claim changed") in " ".join(work.split())
+    # the workshop paper cites J0b's run on round 2, stored (not J0's 162), with the EC caveat in the same sentence
+    assert ("keeps all \\rn{ecj0b.rtwos.kept} of the \\rn{ecj0b.rtwos.yes} yes cases and refuses "
+            "\\rn{ecj0b.rtwos.refused}, but all \\rn{ecj0b.rtwos.ec} of them are labelled EC, so the run measures "
+            "J0b's coverage, not its power to refuse a false yes.") in " ".join(work.split())
+    assert "ecj0.rtwos.kept" not in work
 
 
 def test_j0b_counts_next_to_j0_alone():

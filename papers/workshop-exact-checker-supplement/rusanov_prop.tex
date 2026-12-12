@@ -1,0 +1,80 @@
+% Rusanov's scheme on Burgers: the sharp CFL bound 1/3, as a proposition with a proof.
+% The single source of the proposition: main.tex \input's this file in its preamble and prints the parts where
+% they belong (Section "One claim: Rusanov's scheme" prints \RusanovSetting, \RusanovProposition, \RusanovExample
+% and \RusanovLemma, the gluing step Lean does not check); the supplement
+% (papers/workshop-exact-checker-supplement/, which inputs a copy of this file that sync_numbers.py keeps identical)
+% prints \RusanovProof, which starts with \RusanovLemma.
+% Needs only amsmath/amssymb (no amsthm). Every algebraic step marked [S1]-[S4] is checked exactly by
+% proofs/rusanov_check.py; its S5 is \RusanovExample (untagged, since the body prints it), S6 a grid test.
+
+\newcommand{\RusanovSetting}{%
+\noindent\textbf{Setting.} $f(u) = u^2/2$, $F(u_L,u_R) = \tfrac12(f(u_L)+f(u_R)) - \tfrac12 M(u_L,u_R)(u_R-u_L)$
+with $M(p,q) = \max(|p|,|q|)$, and $H(a,b,d) = b - \lambda\bigl(F(b,d) - F(a,b)\bigr)$. For $c > 0$ and
+$\lambda > 0$ the \emph{CFL box} is $B_{\lambda,c} = \{u \in \mathbb{R}^3 : \lambda|u_j| \le c,\ j = 1,2,3\}$.
+$H$ is \emph{monotone} on $B_{\lambda,c}$ if $u \le v$ (componentwise) with $u, v \in B_{\lambda,c}$ implies
+$H(u) \le H(v)$; no differentiability is assumed.}
+
+\newcommand{\RusanovProposition}{%
+\noindent\textbf{Proposition.} (i) If $c \le 1/3$, $H$ is monotone on $B_{\lambda,c}$ for every
+$\lambda > 0$. (ii) If $c > 1/3$, then for every $\lambda > 0$ there are $u \le v$ in $B_{\lambda,c}$ with
+$H(v) < H(u)$. Hence $1/3$ is the largest $c$ for which $H$ is monotone on the CFL box for all $\lambda$.}
+
+\newcommand{\RusanovExample}{%
+\noindent\textbf{Simplest counterexample at CFL 1.} At $\lambda = 1$, $H(0,y,0) = y - y|y|$, so
+$H(0,\tfrac12,0) = \tfrac14 > H(0,1,0) = 0$, both states in $B_{1,1}$. For every $c > 1/2$ the pair
+$(0,\tfrac12,0) \le (0,c,0)$ works the same way, since $y - y^2$ decreases for $y > 1/2$. For $c \le 1/2$ no pair of the form
+$(0,y,0) \le (0,y',0)$ works ($y - y|y|$ is non-decreasing on $[-\tfrac12,\tfrac12]$); the family in the proof
+of (ii) covers $(1/3, 1/2]$.}
+
+\newcommand{\RusanovLemma}{%
+\noindent\textbf{Lemma.} Let $h : [p,q] \to \mathbb{R}$, $p = t_0 < t_1 < \dots < t_k = q$, and on each
+closed piece $[t_{i-1}, t_i]$ let $h$ coincide with a polynomial $P_i$ with $P_i' \ge 0$ there. Then $h$ is
+non-decreasing on $[p,q]$.
+\emph{Proof.} For $s < t$ in one piece, $h(t) - h(s) = P_i(t) - P_i(s) = P_i'(\xi)(t-s) \ge 0$ (mean value
+theorem). For $s < t$ in different pieces, insert the breakpoints between them and add the non-negative
+increments of the consecutive pieces. \hfill$\square$}
+
+\newcommand{\RusanovProof}{%
+\RusanovLemma
+
+\smallskip\noindent\emph{Proof of the proposition.}
+\emph{Scaling} [S1, S2]. Put $w = \lambda u$. Since $M(\lambda p, \lambda q) = \lambda M(p,q)$ for $\lambda > 0$,
+$\lambda H(u) = G(w)$ with
+\[
+  G(x,y,z) = y + \tfrac14(x^2 - z^2) + \tfrac12 M(y,z)(z-y) - \tfrac12 M(x,y)(y-x),
+\]
+and $u \in B_{\lambda,c}$ iff $w \in Q_c = [-c,c]^3$. So $\lambda$ drops out: $H$ is monotone on $B_{\lambda,c}$ iff
+$G$ is monotone on $Q_c$.
+
+\emph{One coordinate at a time.} $Q_c$ is a product of intervals, so for $u \le v$ in $Q_c$ the points
+$(v_1,u_2,u_3)$ and $(v_1,v_2,u_3)$ lie in $Q_c$, and $G(u) \le G(v_1,u_2,u_3) \le G(v_1,v_2,u_3) \le G(v)$ follows
+once $G$ is non-decreasing in each argument with the other two fixed.
+
+\emph{Cells cover each segment.} Fix two coordinates and let the third, $t$, run over $[-c,c]$. The kinks of
+$|t|$ and of $M$ in $t$ are at the points of $\{0, \pm r\}$ inside $(-c,c)$, where $r$ ranges over the absolute values of the fixed
+neighbouring coordinate(s) ($|y|$ for $t = x$ or $z$; $|x|$ and $|z|$ for $t = y$). These finitely many points cut
+$[-c,c]$ into closed intervals covering it; on each, $t$ has one sign $\sigma$ ($\sigma t = |t|$) and each
+comparison $|t| \ge r$ or $|t| \le r$ holds throughout, so $M$ is one of $\sigma t$ or $r$ and $G$ is a polynomial
+in $t$ there. By the Lemma it suffices that this polynomial has non-negative derivative on its closed interval
+[S3: the same bounds, on all 32 sign-and-order cells of $Q_c$].
+
+\emph{$x$ and $z$.} If $|x| \ge |y|$: $\partial_x G = \tfrac x2 + |x| - \tfrac{\sigma_x y}{2} \ge \tfrac{|x| -
+|y|}{2} \ge 0$; if $|x| \le |y|$: $\partial_x G = \tfrac{x + |y|}{2} \ge 0$. Symmetrically, if $|z| \ge |y|$:
+$\partial_z G = -\tfrac z2 + |z| - \tfrac{\sigma_z y}{2} \ge 0$; if $|z| \le |y|$: $\partial_z G = \tfrac{|y| -
+z}{2} \ge 0$. (No CFL condition is needed in $x$ and $z$.)
+
+\emph{$y$.} $\partial_y G = 1 + \tfrac12\partial_y[M(y,z)(z-y)] - \tfrac12\partial_y[M(x,y)(y-x)]$. If $|y| \le
+|z|$ the first bracket's derivative is $-|z| \ge -c$; if $|y| \ge |z|$ it is $\sigma_y z - 2|y| \ge -3c$. If $|y|
+\le |x|$ the second is $|x| \le c$; if $|y| \ge |x|$ it is $2|y| - \sigma_y x \le 3c$. So $\partial_y G \ge 1 - 3c
+\ge 0$ for $c \le 1/3$, which proves (i). The bound is attained at $y = c$, $x = z = -c$ [S3].
+
+\emph{(ii)} [S4]. Let $c > 1/3$, $a = (3c+1)/6$, so $0 < a$ and $c - a = \tfrac12(c - \tfrac13) > 0$. The states
+$w = (-a, a, -a) \le w' = (-a, c, -a)$ lie in $Q_c$. With $x = z = -a$, $G(-a,y,-a) = y - M(y,a)(y+a)$, so
+$G(w) = a - 2a^2$ and $G(w') = c - c^2 - ac$, and with $c = \tfrac13 + s$, $a = \tfrac13 + \tfrac s2$:
+$G(w') - G(w) = -s^2 = -(c - \tfrac13)^2 < 0$. For any $\lambda > 0$ take $u = w/\lambda \le v = w'/\lambda$ in
+$B_{\lambda,c}$: $H(v) - H(u) = -(c-\tfrac13)^2/\lambda < 0$. \hfill$\square$
+
+\smallskip\noindent\textbf{Remark.} A pointwise condition ``every partial $\ge 0$'' is not defined at the kinks
+$\{t = 0\}$, $\{|t| = r\}$; the Lemma and the covering by closed intervals are what turn per-cell partial bounds
+into monotonicity on the box. An exact checker that certifies the partials cell by cell does not by itself certify
+this covering; the argument above does.}

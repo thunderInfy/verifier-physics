@@ -1,8 +1,10 @@
 # Proofs for the workshop paper
 
-`main.tex` inputs `rusanov_prop.tex` in its preamble: Section 3.1 prints the setting, the proposition and the
-simplest counterexample (`\RusanovSetting`, `\RusanovProposition`, `\RusanovExample`), and the appendix "Proof of
-the Rusanov proposition" prints the lemma, the proof and the remark (`\RusanovProof`).
+`main.tex` inputs `rusanov_prop.tex` in its preamble: Section 3 prints the setting, the proposition, the simplest
+counterexample and the Lemma (`\RusanovSetting`, `\RusanovProposition`, `\RusanovExample`, `\RusanovLemma`: the
+gluing step Lean does not check). The public supplement (`papers/workshop-exact-checker-supplement/`, section B)
+inputs a copy of this file, kept identical by `../sync_numbers.py` and its test, and prints the lemma, the proof and
+the remark (`\RusanovProof`).
 
 ## Rusanov's scheme: the sharp CFL bound 1/3
 
@@ -36,8 +38,12 @@ not a proof.
 - **Covering**: for each coordinate with the other two fixed, the kink points {0, +-r} cut [-c, c] into
   finitely many closed intervals on which the sign of t and each comparison \|t\| vs r are fixed, so G is
   one polynomial on each and these intervals cover [-c, c]. The checker (and S3) bound partials cell by
-  cell; that the cells cover the box and that per-cell bounds give monotonicity across kinks is this
-  hand argument plus the Lemma.
+  cell; that per-cell bounds give monotonicity across kinks is this hand argument plus the Lemma.
+  Since 2026-12-12 Lean checks part of this at c = 1/3 (benchmark/sign_cover/, tools/sign_cover.py): one
+  theorem per sign cell and one whole-domain theorem saying that every point of the CFL box (every lambda > 0)
+  lies on some cell, where H equals that cell's polynomial and its partials are >= 0. The step from there to
+  "H is non-decreasing" (the Lemma, the reduction to one coordinate, a segment meeting the cells in closed
+  intervals) is still by hand only.
 - The short inequality chains for each partial in the .tex (S3 confirms the resulting bounds on every
   cell independently, so an error in a chain would not hide a false bound).
 - G continuous (composition of continuous maps); only used to say G agrees with each cell polynomial on

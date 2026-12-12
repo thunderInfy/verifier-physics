@@ -1,45 +1,64 @@
-"""The workshop paper papers/workshop-exact-checker prints no number typed by hand.
+"""The workshop paper papers/workshop-exact-checker (SCLIT 2027: acmart sigconf, 6 pages in all) and its public
+supplement papers/workshop-exact-checker-supplement print no number typed by hand.
 
-Its numbers.tex holds only \\pnset lines copied byte for byte from the long manuscript's numbers.tex (same key,
-value and source), one for every key its .tex files print with \\rn or \\rv, and nothing else; the generated
-inputs it copies from the long manuscript are unchanged copies. sync_numbers.py regenerates all of them.
+Each directory's numbers.tex holds only \\pnset lines copied byte for byte from the long manuscript's numbers.tex (same
+key, value and source), one for every key its .tex files print with \\rn or \\rv, and nothing else; the generated
+inputs the paper copies from the long manuscript, and the inputs the supplement copies from the paper's directory, are
+unchanged copies. sync_numbers.py regenerates all of them. Also checked here: the caveats the paper must keep, the
+one definition of the supplement's commit, and the Lean record behind the paper's statement of what Lean proves of
+Rusanov's scheme.
 """
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 PAPER = ROOT / "papers" / "workshop-exact-checker"
+SUPPLEMENT = ROOT / "papers" / "workshop-exact-checker-supplement"
 LONG = ROOT / "papers" / "scheme-claims"
+DIRS = pytest.mark.parametrize("directory", [PAPER, SUPPLEMENT], ids=["paper", "supplement"])
 
 
-def _sync():
-    spec = importlib.util.spec_from_file_location("workshop_sync_numbers", PAPER / "sync_numbers.py")
+def _load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def _sync():
+    return _load("workshop_sync_numbers", PAPER / "sync_numbers.py")
 
 
 def _lines(path: Path) -> list[str]:
     return path.read_text(encoding="utf-8").splitlines()
 
 
-def test_every_line_is_a_pnset_line_of_the_long_paper():
+def _flat(path: Path) -> str:
+    return " ".join(path.read_text(encoding="utf-8").split())
+
+
+@DIRS
+def test_every_line_is_a_pnset_line_of_the_long_paper(directory):
     long_lines = set(_lines(LONG / "numbers.tex"))
-    ours = _lines(PAPER / "numbers.tex")
+    ours = _lines(directory / "numbers.tex")
     assert ours, "numbers.tex is empty"
     for line in ours:
         assert line.startswith("\\pnset{"), f"not a \\pnset line: {line!r}"
         assert line in long_lines, f"differs from the long paper's numbers.tex: {line!r}"
 
 
-def test_every_used_key_is_set_and_no_other():
+@DIRS
+def test_every_used_key_is_set_and_no_other(directory):
     sync = _sync()
-    used = sync.used_keys()
+    used = sync.used_keys(directory)
     assert used, "main.tex prints no generated number"
-    keys = [re.match(r"\\pnset\{([^}]+)\}", line).group(1) for line in _lines(PAPER / "numbers.tex")]
+    keys = [re.match(r"\\pnset\{([^}]+)\}", line).group(1) for line in _lines(directory / "numbers.tex")]
     assert len(keys) == len(set(keys)), "a key is set twice"
     missing = sorted(used - set(keys))
     assert not missing, f"keys used but not in numbers.tex: {missing}"
@@ -49,12 +68,109 @@ def test_every_used_key_is_set_and_no_other():
 
 def test_numbers_and_copied_inputs_are_what_sync_numbers_writes():
     sync = _sync()
-    for path, text in sync.expected().items():
-        assert path.read_text(encoding="utf-8") == text, f"{path.name} is out of date: run sync_numbers.py"
+    files = sync.expected()
+    assert SUPPLEMENT / "rusanov_prop.tex" in files and SUPPLEMENT / "numbers.tex" in files
+    for path, text in files.items():
+        assert path.read_text(encoding="utf-8") == text, f"{path} is out of date: run sync_numbers.py"
 
 
-def test_no_number_is_typed_into_a_macro_by_hand():
+@DIRS
+def test_no_number_is_typed_into_a_macro_by_hand(directory):
     # \rn and \rv take a key; a literal value in their place would bypass numbers.tex.
-    text = (PAPER / "main.tex").read_text(encoding="utf-8").split("\\begin{document}", 1)[1]
+    text = (directory / "main.tex").read_text(encoding="utf-8").split("\\begin{document}", 1)[1]
     for key in re.findall(r"\\r[nv]\{([^}]*)\}", text):
-        assert re.fullmatch(r"[a-z0-9.]+", key), f"not a key: {key!r}"
+        assert re.fullmatch(r"[a-z][A-Za-z0-9.]*", key), f"not a key: {key!r}"   # e.g. p1.full.cons.orig.V
+
+
+def test_the_paper_is_acmart_sigconf_without_acm_reference_block():
+    tex = (PAPER / "main.tex").read_text(encoding="utf-8")
+    assert tex.startswith("\\documentclass[sigconf]{acmart}")
+    for line in ("\\settopmatter{printacmref=false}", "\\setcopyright{none}",
+                 "\\renewcommand\\footnotetextcopyrightpermission[1]{}", "\\bibliographystyle{ACM-Reference-Format}"):
+        assert line in tex, line
+    assert tex.count("\\author{") == 1 and "Author names to be added" in tex
+    assert "\\appendix" not in tex and "\\AIuse" not in tex and "cknowledg" not in tex
+
+
+def test_the_supplement_commit_is_defined_once_and_cited():
+    tex, bib = (PAPER / "main.tex").read_text(encoding="utf-8"), (PAPER / "refs.bib").read_text(encoding="utf-8")
+    assert len(re.findall(r"\\newcommand\{\\artifactcommit\}", tex)) == 1
+    assert "\\artifactcommit" not in (SUPPLEMENT / "main.tex").read_text(encoding="utf-8")
+    entry = bib[bib.index("@misc{supplement,"):].split("\n}\n", 1)[0]
+    for said in ("https://github.com/thunderInfy/verifier-physics", "papers/workshop-exact-checker-supplement/",
+                 "commit \\artifactcommit"):
+        assert said in entry, said
+    assert "\\cite{supplement}" in tex
+
+
+def test_the_published_claims_slot_is_left_empty():
+    tex = (PAPER / "main.tex").read_text(encoding="utf-8")
+    assert tex.count("% SLOT: published claims (stage 2), ~0.4 page") == 1
+    after = tex.split("% SLOT: published claims (stage 2), ~0.4 page", 1)[1].lstrip()
+    assert after.startswith("% ===="), "something was written into the slot"
+
+
+def test_the_caveats_that_must_stay_in_the_paper():
+    paper = _flat(PAPER / "main.tex")
+    for said in (
+            # the gluing step is the hand-proved Lemma, not Lean
+            "\\emph{Not in Lean:} the gluing step from these facts to ``$H$ is non-decreasing on the box'', i.e.\\ the "
+            "Lemma", "which we prove by hand",
+            # the differential test checks only a stated sentence's logic
+            "The test checks only a stated sentence's logic",
+            # the formal reading: chosen by a session, no specialist review
+            "the formal reading, which a session chose and no specialist reviewed",
+            # J0b's yes cases are all labelled EC: coverage, not refusal power (one sentence)
+            "keeps all \\rn{ecj0b.rtwos.kept} of the \\rn{ecj0b.rtwos.yes} yes cases and refuses "
+            "\\rn{ecj0b.rtwos.refused}, but all \\rn{ecj0b.rtwos.ec} of them are labelled EC, so the run measures J0b's "
+            "coverage, not its power to refuse a false yes.",
+            "Automated sessions of one model family wrote much of the checker, the test and this text, with no "
+            "specialist review",
+            # the lecture-notes sentence, unchanged in substance
+            "We found no source that states this constant for the local-speed flux. That search (December 2026) was "
+            "narrow: the lecture notes \\cite{mishranotes2023} assert that the Rusanov scheme is monotone, without a "
+            "constant (Sec.~4.4.4, p.~50; Sec.~4.5.1, p.~51 lists it among schemes monotone ``under a CFL condition "
+            "like (4.10)'', and their (4.10) bounds $\\max_j|f'(U_j)|\\,\\Delta t/\\Delta x$ by $1/2$, where part (ii) "
+            "gives a decreasing pair). We claim nothing about textbooks, which we are still examining."):
+        assert said in paper, said
+    assert "checked mechanically nowhere" not in paper
+    assert "NodePy computes SSP coefficients" not in paper
+    # the assurance counts are the pinned run's, named as such, and not the main store's
+    assert "Table~\\ref{tab:assure} counts the verdicts of the pinned run" in paper
+    assert "\\rv{p1.assure.total}" in paper and "These are not the long paper's main-store counts" in paper
+
+
+def test_cut_caveats_survive_in_the_supplement():
+    supp = _flat(SUPPLEMENT / "main.tex")
+    for said in ("a rebound index name", "a method Julia would not dispatch to", "(8)--(12)~Five faults of one shape",
+                 "all \\rn{ecj0b.rtwos.ec} of these yes cases are labelled EC, so the run measures J0b's coverage, not "
+                 "its power to refuse a false yes", "\\RusanovProof", "\\input{p1_eval_table.tex}",
+                 "\\input{assurance_by_kind.tex}", "\\emph{Not in Lean}:", "tested less than the checks"):
+        assert said in supp, said
+    proof = (PAPER / "proofs" / "rusanov_prop.tex").read_text(encoding="utf-8")
+    assert "\\newcommand{\\RusanovProof}{%\n\\RusanovLemma" in proof    # the paper prints the Lemma; the proof starts with it
+
+
+def test_what_the_paper_says_lean_proves_of_rusanov_is_on_record():
+    """Section 3: for schemes/burgers-rusanov.json at c = 1/3, one theorem per cell of the check (rusanov.third.cells)
+    plus one whole-domain theorem over every lam > 0, accepted by Lean on the record; the statement fixes c = 1/3 and
+    states the cover, H = P_k and the partials, and nothing about H being non-decreasing."""
+    S = _load("sign_cover_ws", ROOT / "tools" / "sign_cover.py")
+    _, store = S.main_store()
+    uid = "schemes/burgers-rusanov.json"
+    units = S.cell_units(store)
+    spec, r = S._checked(S.unit_specs({uid})[uid])
+    assert spec["claims"]["monotone_cfl"] == "1/3"
+    items = S.whole_obligation(spec, r, f"u{units.index(uid)}")
+    cells = re.search(r"\\pnset\{rusanov\.third\.cells\}\{(\d+)\}", (PAPER / "numbers.tex").read_text()).group(1)
+    assert len(items) == int(cells) + 1
+    rec = json.loads(S.RESULTS.read_text())["theorems"][S.sha(S.source(items))]
+    assert rec["unit"] == uid and rec["status"] == "accepted" and rec["theorems"] == len(items)
+    whole = items[-1][1]
+    assert whole.startswith("∀ lam um1 u0 up1 : ℝ, 0 < lam → ") and whole.count(" ∨ (") == int(cells) - 1
+    assert whole.count("((1 : ℝ) / 3)") == 6 and "Monotone" not in whole
+
+
+def test_build_checks_six_pages_and_the_slot():
+    sh = (PAPER / "build.sh").read_text(encoding="utf-8")
+    assert "pages > 6" in sh and "MIN_FREE" in sh and "/tmp/" in sh and "sync_numbers.py --check" in sh
