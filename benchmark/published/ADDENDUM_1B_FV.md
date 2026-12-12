@@ -80,9 +80,10 @@ outside the run set are marked "IN, not in run set" in CANDIDATES_1B_FV.md, with
 
 ## 4. Copyright
 
-The books are not committed. Quotes are one sentence or one displayed formula, with book, edition, printed page, PDF
-page and equation or theorem number. OUT sentences in CANDIDATES_1B_FV.md are paraphrased (marked *(paraphrase)*),
-not quoted.
+The books are for reading and short citation only; they are not committed. Only the run set is quoted: one sentence
+or one displayed formula per claim, with book, edition, printed page, PDF page and equation or theorem number. Every
+other row of CANDIDATES_1B_FV.md gives its page, verdict and a reason category, with no quote and no paraphrase
+(trimmed at 2026-12-12T21:14:13Z; [CORRECTIONS.md](CORRECTIONS.md)).
 
 ## 5. What collecting gave
 
@@ -116,10 +117,9 @@ the others do not name a topic.
 
 **Merges after reading (disclosed).** Within a block, each reader marked a sentence that restates an earlier IN
 sentence of the same book as "IN, merged", as stage 1 did. Splitting a book between two readers left three such
-restatements across blocks, which we merged after reading by the same rule: HES-21 ("Theorem 4.5 states that a
-monotone scheme is also total variation diminishing", p. 175) restates HES-07 (Theorem 4.5); HES-22 (p. 175) restates,
-in its only kind-covered part, HES-14 (Theorem 4.11); TORO-21 (p. 457, phi = -s gives "the downwind method,
-unconditionally unstable") restates TORO-02 ((5.18), p. 169). One of the three moved a run-set slot: HES-21 was the
+restatements across blocks, which we merged after reading by the same rule: HES-21 (p. 175) restates HES-07 (Theorem
+4.5); HES-22 (p. 175) restates, in its only kind-covered part, HES-14 (Theorem 4.11); TORO-21 (p. 457) restates TORO-02
+((5.18), p. 169). One of the three moved a run-set slot: HES-21 was the
 first IN sentence of Hesthaven 8.2.1; after the merge the slot went to HES-23 (Theorem 8.4, Harten's conditions, the
 next IN sentence of 8.2.1). Both were proposed with the same prediction (VERIFIED). No other change to the scope, the
 cap or a reader's IN/OUT verdict was made after reading; the readers' borderline IN calls that we kept are listed in
@@ -233,27 +233,17 @@ No disagreement is predicted. Specs: 16 new under `specs/1b_fv/`, 5 stage-1 spec
 - **Instances of universal sentences.** LV92-08, LV92-10, TORO-07, TORO-12, HES-19 fix one member (Burgers f = u^2/2,
   Hesthaven's f = u^2, a three-point monotone-flux class); a VERIFIED does not verify the sentence.
 - **Hesthaven's Burgers is f = u^2**, so none of stage 1's Burgers specs is reused for it.
-- **Hesthaven misprints** read off the page images (none in a run-set quote): p. 124 prints the CFL condition as
-  k/(|a| h) <= 1; p. 126 prints f(f^-1(0)) for the sonic value; (6.8) on p. 134 has A+ and A- swapped, so HES-19's
-  flux is transcribed from (6.9). The p. 134 image is small; a sharper rendering would settle it.
+- **Hesthaven transcriptions.** HES-19's flux is transcribed from (6.9) (p. 134); the chapter-6 CFL convention is
+  abs(a) k/h <= 1 (p. 124). The readers' notes on how pp. 124, 126 and 134 are printed are kept privately with the
+  observations of 5.5.
 - **LV02-15.c1** writes "not one of these special methods" as the positive claim C = 0 (as stage 1's GS-03), so
   agreement is VERIFIED.
 
-### 5.5 Observations while collecting (not predictions; sentences outside the run set)
+### 5.5 Observations while collecting (sentences outside the run set)
 
-These were noticed by the readers on IN or OUT sentences that have no reading here; they are listed so that a later
-stage can test them, not as results:
-
-- Hesthaven HES-36 (p. 186, Example 8.11): the TVD condition 0 <= phi <= 2(1 ∧ r^+) is recalled for a limiter that
-  multiplies Delta^+ U, while 8.2.1 derived it for one that multiplies Delta^+ U / 2; read as sufficient, a reader
-  found a candidate witness (U = 0, 2, 3, 5/2). HES-37 (p. 188): the printed numerical entropy flux equals
-  U_j F_{j+1/2} and appears to fail the entropy balance. HES-43 (Theorem 8.16, pp. 196-197): with p = 1 the printed
-  condition 2 alpha_1 = 1 gives F = F*/2, not consistent. HES-47 (Example 9.4): the printed second form has weights
-  summing to 5/4.
-- Toro Theorem 13.61 (TORO-19, p. 453) states no conservation hypothesis; without one, H = 2 u_i is monotone and
-  doubles the total variation. Toro Theorem 13.69 (13.7.4, p. 475, OUT (b)) may fail as stated for epsilon = 1 with C, D free.
-- LeVeque 1992 p. 180 (LV92-18) and LeVeque 2002 Fig. 6.6 (LV02-12): whether "the second order TVD region" asserts TVD
-  or names a region is open.
+Seven observations on sentences outside the run set were recorded before any checker run; they are kept privately
+(sha256 `4d99a1b1a7bb622c9d420703fbabd21f08de97368d8eef88bf68b1c9c0a5e0c4`) for a later, separately preregistered stage. The same private file holds the readers' notes on
+printed text removed from 5.4 and from CANDIDATES_1B_FV.md at the trim ([CORRECTIONS.md](CORRECTIONS.md)).
 
 ## 6. Stage 2: the exact command
 
@@ -265,7 +255,9 @@ uv run python benchmark/published/build_1b_fv.py --check
 uv run python -m physverify.schemes $(python3 -c "import json; print(' '.join(sorted({'benchmark/published/' + r['spec'] for c in json.load(open('benchmark/published/claims_1b_FV.json'))['claims'] for r in c['readings']})))") --json > /tmp/published-stage2-1b-fv.jsonl; echo "exit $?"
 ```
 
-The first two lines must pass; otherwise stop. The third runs the checker once on the 21 spec files the readings
+The first two lines must pass; otherwise stop. (Since the trim of 2026-12-12T21:14:13Z the first line reports
+CANDIDATES_1B_FV.md as changed, by design: its pin is that of the untrimmed file, kept privately. The check that
+replaces the first line is in [CORRECTIONS.md](CORRECTIONS.md).) The third runs the checker once on the 21 spec files the readings
 use (16 new, 5 of stage 1), without `--lean`. Exit 1 is expected (6 readings predicted REFUTED). Stage 2 commits the
 output under `benchmark/published/run/` with the checker commit and maps each reading to the verdict of its kind in
 its spec's report. The stage-1 specs it reuses are run here again; their stage-1 verdicts are scored for stage 1,
@@ -295,7 +287,8 @@ over claims, per source, conjuncts not pooled with alternatives. A mismatch is c
 
 SHA256SUMS_1B_FV lists build_1b_fv.py, claims_1b_FV.json, CANDIDATES_1B_FV.md and the 16 new specs, with paths from
 the repository root, so `sha256sum -c benchmark/published/SHA256SUMS_1B_FV` passes from there. This file is not in
-the list. Stage 1's SHA256SUMS is unchanged and all 37 of its sums match; note that its paths are relative to
+the list (the CANDIDATES_1B_FV.md line pins the untrimmed file; see [CORRECTIONS.md](CORRECTIONS.md) and
+[SHA256SUMS_TRIM](SHA256SUMS_TRIM)). Stage 1's SHA256SUMS is unchanged and all 37 of its sums match; note that its paths are relative to
 `benchmark/published/`, so the first line of PREREG.md's section 5 command, run from the repository root as written,
 cannot find its files: it passes when run inside `benchmark/published/` (`sha256sum -c SHA256SUMS`). We did not edit
 the pinned stage-1 files to fix this.

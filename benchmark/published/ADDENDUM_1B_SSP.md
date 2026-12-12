@@ -69,8 +69,10 @@ true` for every claim; `run_set()` in build_1b_ssp.py implements the rule).
 
 The copies are not committed (copyright). Their sha256 is **not recorded**: this session could open the folder only
 through a page-image reader (no shell access to it), so it could not hash the files. A reviewer with shell access
-should add the hashes in a dated note. Quotes are verbatim up to formula typesetting (plain text); only one sentence
-or one table row per claim is quoted.
+should add the hashes in a dated note. The sources are for reading and short citation only. Only the run set is
+quoted: one sentence or one table row per claim, verbatim up to formula typesetting (plain text), with its page. The
+other rows of CANDIDATES_1B_SSP.md give page, verdict and a reason category, with no quote and no paraphrase (trimmed
+at 2026-12-12T21:14:13Z; [CORRECTIONS.md](CORRECTIONS.md)).
 
 ## 4. Conventions every reading uses
 
@@ -245,10 +247,10 @@ at the margins 0.315, 0.32, 0.325 unless C sits on one of them).
   as 6c^2 and z_1: with these the tableau satisfies the first three order conditions to 1e-45; with 6c*2 = 12c it is
   not even consistent (sum b - 1 = -66). Script: build_1b_ssp.py `gst_low_storage` (the tableau), our order check in
   /tmp (not committed).
-- Program misprints noted by the readers and not used: GKS11 Program 6.2 omits dt in two lines; Program 6.5 has "for
-  i=1:4" where 1:5 is needed; Example 6.2's u_2^{n+1} has a misplaced parenthesis. The specs take the coefficient
-  lists, not the programs, except GKS-18/19, which take Program 6.3 (consistent with the SSPRK(n^2,3) formula at n =
-  2: build_1b_ssp.py asserts it).
+- The specs take the coefficient lists, not the programs, except GKS-18/19, which take Program 6.3 (consistent with
+  the SSPRK(n^2,3) formula at n = 2: build_1b_ssp.py asserts it). Three observations on text outside the run set (on
+  programs and an example no reading uses) were recorded before any checker run; they are kept privately (sha256
+  `24590c178d969baa5b59e6d3781671e325972ea7fd1ae49b074c895d9a60203b`) for a later, separately preregistered stage ([CORRECTIONS.md](CORRECTIONS.md)).
 - No OCR source of this share was quoted (HNW87 contributed only its table of contents).
 
 ## 8. Counts per source
@@ -283,7 +285,9 @@ uv run python benchmark/published/build_1b_ssp.py --check
 uv run python -m physverify.schemes $(ls benchmark/published/specs/1b_ssp/*.json | LC_ALL=C sort) benchmark/published/specs/gs98-rk32-coefficient.json benchmark/published/specs/gs98-rk33-coefficient.json benchmark/published/specs/gs98-rk32-class.json benchmark/published/specs/gs98-rk33-class.json --json > /tmp/published-stage2-1b-ssp.jsonl; echo "exit $?"
 ```
 
-The first two lines must pass; otherwise stop. (The paths in the SHA256SUMS files are relative to
+The first two lines must pass; otherwise stop. (Since the trim of 2026-12-12T21:14:13Z the first line reports
+CANDIDATES_1B_SSP.md and ADDENDUM_1B_SSP.md as changed, by design: their pins are those of the untrimmed files, kept
+privately. The check that replaces the first line is in [CORRECTIONS.md](CORRECTIONS.md).) (The paths in the SHA256SUMS files are relative to
 `benchmark/published/`; stage 1's command `sha256sum -c benchmark/published/SHA256SUMS`, run from the root, fails to
 open its files for that reason, though the sums themselves hold: `sha256sum -c SHA256SUMS` inside the directory passes
 at this commit. Stage 2 should run it from inside the directory.) The third runs the checker on every spec the readings use, in one
@@ -319,7 +323,7 @@ stage-1 files, and the GKS11, GKS09, GST01, KGM11 counts reported separately.
 - GST-01: whether "c = 0.32" is a rounded C or the ratio of one form (a lower bound); both are readings.
 - GKS-14, GKS-15: written in Butcher coordinates; and Observation 5.2's announcement on p. 63 says b > 0, which holds
   only for irreducible methods (not a linear condition): that part is not covered.
-- The three "yields C(alpha,beta) = 0" rows (OUT (a), our change of the readers' IN), and GKS09 Section 1.4.2 (not
+- The three rows giving C(alpha,beta) = 0 for one Shu-Osher form (OUT (a), our change of the readers' IN), and GKS09 Section 1.4.2 (not
   chosen by its heading).
 - Representation sentences (GKS-03, GKS-04): read both at the level of the printed form (one-member class) and of
   the method.
