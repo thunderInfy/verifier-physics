@@ -34,6 +34,8 @@ J0 = OUT / "j0"
 YES = ("VERIFIED", "VERIFIED-UNDER")
 SC = "papers/scheme-claims/main.tex"
 WS = "papers/workshop-exact-checker/main.tex"
+WSS = "papers/workshop-exact-checker-supplement/main.tex"   # the workshop paper's public supplement (its own numbers.tex)
+PAPERS = (SC, WS, WSS)
 # The reporting rule for VERIFIED-UNDER (amendment 20261211T134848Z part 5): every report naming that verdict carries
 # this sentence verbatim (tests/test_ec_s4_v4_a4n.py, PHYSICAL).
 PHYSICAL = ("hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common "
@@ -212,22 +214,45 @@ PAPER_ITEMS = [
          macros=["faults.told", "faults.told.rows", "faults.rows"],
          rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
          records=["docs/FAULTS.md"]),
-    dict(file=WS, anchor=r"We know of \\rn\{faults\.told\} in the checking itself", kind="count",
+    # The workshop paper (SCLIT draft, w1311, 2026-12-12) keeps a compact "Known faults" paragraph; its full list and
+    # its number sources moved to the supplement (WSS). Re-traced by hand: the same sentence groups, the same groups
+    # rested on; the end-to-end run cited is now J0b's on round 2, stored (all yes cases labelled EC).
+    dict(file=WS, anchor=r"We know of \\rn\{faults\.told\} faults in the checking itself", kind="count",
          section="Known faults",
-         text="We know of \\rn{faults.told} in the checking itself (of \\rn{faults.rows} fault-log rows): ... "
+         text="We know of \\rn{faults.told} faults in the checking itself (of \\rn{faults.rows} fault-log rows; the "
+              "full list: Supplement F). ... Faults (8)--(12) are in a prototype reader of Julia source outside this "
+              "paper.",
+         macros=["faults.told", "faults.rows"], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
+         records=["docs/FAULTS.md"]),
+    dict(file=WS, anchor=r"Its gate J0b, run on round~2's stored cases, keeps all", kind="yes-true",
+         section="Known faults",
+         text="Its gate J0b, run on round 2's stored cases, keeps all \\rn{ecj0b.rtwos.kept} of the "
+              "\\rn{ecj0b.rtwos.yes} yes cases and refuses \\rn{ecj0b.rtwos.refused}, but all \\rn{ecj0b.rtwos.ec} of "
+              "them are labelled EC, so the run measures J0b's coverage, not its power to refuse a false yes. Beyond "
+              "the wrong empty-domain VERIFIEDs above, we know of no verdict in this paper that these faults change.",
+         macros=["ecj0b.rtwos.kept", "ecj0b.rtwos.yes", "ecj0b.rtwos.refused", "ecj0b.rtwos.ec"],
+         rests=["sets@a4-executed-threshold", "sets@a4-allowlist", "sets@ix", "sets@a6s", "sets@a7", "r2"],
+         records=[A4REC, "benchmark/ec_s4/v4/out/ix/STEP2_IX.md", "benchmark/ec_s4/v4/out/a6/s/STEP2_A6S.md",
+                  "benchmark/ec_s4/v4/out/a7/STEP2_A7.md", "benchmark/ec_s4/v4/out/r2_stored/j0b/j0b_r2.json"]),
+    dict(file=WSS, anchor=r"We know of \\rn\{faults\.told\} faults in the checking itself", kind="count",
+         section="F. Known faults",
+         text="We know of \\rn{faults.told} faults in the checking itself (of \\rn{faults.rows} fault-log rows): ... "
               "(8)--(12) Five faults of one shape in a prototype Julia-source reader ... that certified code it had "
               "not read or Julia would not run ... Found 2026-12-11/12, four by our toy sweeps.",
          macros=["faults.told", "faults.rows"], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
          records=["docs/FAULTS.md"]),
-    dict(file=WS, anchor=r"sweeps; each closed by default refusal; at the text level \(no package load\), and end to end on",
-         kind="yes-true", section="Known faults",
-         text="at the text level (no package load), and end to end on \\rn{ecj0.rtwos.kept} stored round-2 cases, "
-              "no claim changed. Each was closed by a refuse-by-default rule.",
-         macros=["ecj0.rtwos.kept"], rests=["sets@a4-executed-threshold", "sets@a4-allowlist", "sets@ix", "sets@a6s", "sets@a7", "r2"],
+    dict(file=WSS, anchor=r"The reader's gate J0b, run end to end on round~2's stored cases", kind="yes-true",
+         section="F. Known faults",
+         text="each closed by default refusal; at the text level (no package load), no claim changed. The reader's "
+              "gate J0b, run end to end on round 2's stored cases, keeps all \\rn{ecj0b.rtwos.kept} of the "
+              "\\rn{ecj0b.rtwos.yes} yes cases and refuses \\rn{ecj0b.rtwos.refused}, but all \\rn{ecj0b.rtwos.ec} of "
+              "these yes cases are labelled EC, so the run measures J0b's coverage, not its power to refuse a false yes.",
+         macros=["ecj0b.rtwos.kept", "ecj0b.rtwos.yes", "ecj0b.rtwos.refused", "ecj0b.rtwos.ec"],
+         rests=["sets@a4-executed-threshold", "sets@a4-allowlist", "sets@ix", "sets@a6s", "sets@a7", "r2"],
          records=[A4REC, "benchmark/ec_s4/v4/out/ix/STEP2_IX.md", "benchmark/ec_s4/v4/out/a6/s/STEP2_A6S.md",
-                  "benchmark/ec_s4/v4/out/a7/STEP2_A7.md"]),
-    dict(file=WS, anchor=r"\\code\{faults\.rows\}, \\code\{faults\.told\} & the table of", kind="count",
-         section="Appendix: sources of numbers",
+                  "benchmark/ec_s4/v4/out/a7/STEP2_A7.md", "benchmark/ec_s4/v4/out/r2_stored/j0b/j0b_r2.json"]),
+    dict(file=WSS, anchor=r"\\code\{faults\.rows\}, \\code\{faults\.told\} & the table of", kind="count",
+         section="A. Where each number comes from",
          text="faults.rows, faults.told: the table of docs/FAULTS.md (known_faults).",
          macros=["faults.rows", "faults.told"], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
          records=["docs/FAULTS.md"]),
@@ -511,7 +536,7 @@ def is_bad(ls) -> bool:
 def build():
     labels = julia_labels()
     rows, cited = yes_rows()
-    nums = {SC: numbers(SC), WS: numbers(WS)}
+    nums = {p: numbers(p) for p in PAPERS}
     out = []
     w = out.append
     w("# J0 inventory: what in the papers and docs rests on a verdict of the Julia-source reader")
@@ -558,14 +583,14 @@ def build():
         return n_lit
 
     intro_end = len(out)
-    w("## 1. The two papers")
+    w("## 1. The two papers (and the workshop paper's supplement)")
     w("")
     w("Traced by hand (every occurrence of Julia, ec_s4, VERIFIED-UNDER, run 14 and the reader's macros in both "
       "main.tex files, their numbers.tex and every \\input table); line numbers are found by anchor at build time. "
       "No table, figure or generated \\input file of either paper rests on a reader verdict; only the macros named "
       "below do. Groups (`rests on`) are listed under section 3.")
     w("")
-    for paper in (SC, WS):
+    for paper in PAPERS:
         w(f"### {paper}")
         w("")
         item_table([i for i in PAPER_ITEMS if i["file"] == paper])
@@ -734,7 +759,7 @@ def build():
     kinds = collections.Counter((i["file"], i["kind"]) for i in PAPER_ITEMS)
     c.append("## Counts")
     c.append("")
-    for paper in (SC, WS):
+    for paper in PAPERS:
         its = [i for i in PAPER_ITEMS if i["file"] == paper]
         ms = sorted({m for i in its for m in i.get("macros", [])})
         c.append(f"- `{paper}`: {len(its)} locations (sentence groups) ("
