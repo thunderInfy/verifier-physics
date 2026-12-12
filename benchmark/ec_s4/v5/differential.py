@@ -21,6 +21,11 @@ from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import export_ir as E  # noqa: E402
+import verdict as V  # noqa: E402  (imports translate, which puts v4/reader on sys.path)
+
+from ec_reader import SYSTEMS  # noqa: E402
 DIFF_BOUND = 1e-6          # julia_blind1.NOT_EC_F64, as verdict.DIFF_BOUND
 GAMMA = 1.4
 G_EXACT = Fraction(GAMMA) - 1
@@ -188,9 +193,9 @@ def _f(h: str) -> float:
 def trixi_runs(keys: list[dict], tmp: Path) -> dict:
     """One Julia 1.13.4 process for every key: {key id: {"outcome", "points": [...], "method_loc"}}.
     keys: [{"id", "name", "system", "direction"}] (the export's job)."""
-    import export_ir as E  # noqa: PLC0415
-    import ec_reader  # noqa: PLC0415, F401  (v4/reader on sys.path via translate)
-    from ec_reader import SYSTEMS  # noqa: PLC0415
+
+
+
     env = E.RVS.env113(tmp / "env113")
     lines, plan = [], {}
     for k in keys:
@@ -250,7 +255,7 @@ def _jb():
 def toy_run(toy_dir: Path, system: str, tmp: Path) -> dict:
     """J0's driver and point set P on Julia 1.13.4, one record per point (orientation 1). The caller sets the
     environment (toy_runs: real_vs_slice.env113, once for the whole batch)."""
-    import export_ir as E  # noqa: PLC0415
+
     JB = _jb()
     sets = JB.point_sets(system)
     pairs, nd = sets["P"]
@@ -275,8 +280,8 @@ def toy_runs(toys: list[tuple[str, Path, str]], parallel: int = 2) -> dict:
     set once for the batch (julia_blind1.run_process inherits os.environ)."""
     import concurrent.futures as cf  # noqa: PLC0415
 
-    import export_ir as E  # noqa: PLC0415
-    import verdict as V  # noqa: PLC0415
+
+
 
     def one(t):
         with tempfile.TemporaryDirectory() as td:
