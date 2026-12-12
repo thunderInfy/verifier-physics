@@ -69,8 +69,8 @@ Against z3 and cvc5, on \rn{diff.cases} generated cases in \rn{diff.kinds} of th
 kinds the checker then had, no answer disagreed: \rn{diff.agree} agreed, \rn{diff.weaker} was consistent on a
 weaker sentence, \rn{diff.notcompared} were not compared. Lean accepted \rn{lean.pin.accepted} of
 \rn{lean.pin.theorems} certificate theorems of a pinned run, and \rn{lean.fixed.pin.accepted} of
-\rn{lean.fixed.pin.theorems} after two fixes to our proof planner; this shows that a proof matches our formal
-statement, not that the statement means the claim. The solver test checks only a stated sentence's logic: on
+\rn{lean.fixed.pin.theorems} after two fixes to our proof planner. Lean checks that each proof proves our formal
+statement; whether that statement captures the claim is a separate question (Section~\ref{sec:lean}). The solver test checks only a stated sentence's logic: on
 \rn{diff.empty.domain.agree} of \rn{diff.empty.domain} claims over an empty domain the checker wrongly said \V{} and
 the solvers agreed; the checker now calls such input ill-posed.
 \end{abstract}
@@ -119,7 +119,7 @@ the printed premises.
 
 \begin{figure}[t]\centering
 \input{arch_figure.tex}
-\caption{The checker's pipeline. Up to the certificate it is exact Python (trusted and tested, not proven); a
+\caption{The checker's pipeline. Up to the certificate it is exact Python (trusted; tested, unproven); a
 separate module re-evaluates point counterexamples; Lean replays parts of the certificate.}\label{fig:arch}
 \end{figure}
 
@@ -128,7 +128,7 @@ separate module re-evaluates point counterexamples; Lean replays parts of the ce
 \rn{table.rows} rows) lists its checks, each with the theorem it rests on and a relation (Figure~\ref{fig:arch}): if
 check $A$ is \SUF{} for claim $B$, \V{} passes from $A$ to $B$ and \R{} does not; \NEC{} is the reverse (a pass gives
 only \NR: no counterexample, nothing verified); \EQV{} passes both. The \emph{judge} is trusted code
-(\rn{judge.lines} lines in \rn{judge.functions} functions; tested, not proven). Whether a claim is well-formed (a
+(\rn{judge.lines} lines in \rn{judge.functions} functions; tested, unproven). Whether a claim is well-formed (a
 non-empty set of states, every term defined on it) is a separate layer, tested less.
 
 \paragraph{Certificates.} Some checks have no witness, and nothing certifies the \emph{cover}, that the cells leave
@@ -136,7 +136,7 @@ no state out. Elsewhere, as in certifying algorithms \cite{mcconnell2011}, a sim
 program confirms an untrusted search's witness:
 \begin{itemize}
 \item any exact \R: a rational counterexample; for a point, a separate module (\rn{replay.lines} lines; tested,
-  not proven) first re-evaluates the spec there;
+  unproven) first re-evaluates the spec there;
 \item positivity (linear schemes), von Neumann stability: Bernstein coefficients \cite{bernstein-farouki2012} on
   boxes over the CFL range, bisected up to a budget, then \U{} if no counterexample is found;
 \item conservation: a telescoping identity; monotonicity: Farkas identities \cite{farkas1902} on sign cells
@@ -193,7 +193,7 @@ upper end on $c$; with the \V{} at $c = 1/3$, $1/3$ is the largest bound under o
 \paragraph{Design.} A seeded generator wrote \rn{diff.generated} cases in \rn{diff.kinds} kinds: \rn{diff.cases}
 to compare and \rn{diff.empty} ill-posed ones: \rn{diff.empty.domain} empty the claim's domain (a
 reversed CFL range or a negative bound) and \rn{diff.undefined} (\code{uR/uR}) make a term undefined at $u_R = 0$.
-A preregistration, committed before the first result and unchanged since, fixed the design. An encoding written from each kind's statement, not from the checker's checks, turns a case
+A preregistration, committed before the first result and unchanged since, fixed the design. An encoding written from each kind's statement, independently of the checker's checks, turns a case
 into a universal sentence over $+, -, \times, /, |\cdot|$; it shares the checker's expression parser, whose faults
 would reach both sides. z3 \cite{z3} and cvc5 \cite{cvc5} each decide,
 within \rn{diff.limit}~s, whether the negation has a solution (\emph{holds} or \emph{fails}; a rational model is
@@ -271,7 +271,7 @@ of even powers, division only by monomials (except in \code{stated\_identity}). 
 \U{} (fault 1 was a breach); the global order of a nonlinear scheme is empirical only.
 
 \paragraph{What is trusted.} A small program replays search output for the class kinds' linear programs, the Lean
-planner and point counterexamples, not yet elsewhere (e.g.\ cell splitting). Trusted and tested, not proven: the
+planner and point counterexamples; cell splitting has no such replay. Trusted and tested, unproven: the
 exact checks (\rn{trust.size.percent}\% of the package's lines), the relation table and judge, and the Lean statement writer. Checked by
 nothing: the formal reading, which a session chose and no specialist reviewed; the data files; four unformalised
 theorems behind rows (Lax--Richtmyer \cite{laxrichtmyer1956}, Lax--Wendroff, Crandall--Majda, Tadmor's entropy
