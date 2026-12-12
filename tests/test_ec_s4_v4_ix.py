@@ -198,6 +198,30 @@ def test_mutation_round():
     assert surv == ["parse_admitted"] and set(m["equivalent"]) == {"parse_admitted"}
 
 
+def test_step2_changes_only_where_explained():
+    t = json.loads((OUTX / "step2_toys.json").read_text())
+    for k, s in t.items():
+        assert s["crash"] == 0 and not s["tags_only"], k
+        if k.endswith("/ix"):
+            assert len(s["changed"]) == 19, k       # 15 false verdicts on main + R7, R8, T1, U1 by design
+        elif k.endswith("/a2x"):
+            assert len(s["changed"]) == 13, k       # reason text only
+            assert all(c["main"][0] == c["new"][0] == "UNKNOWN"
+                       and c["main"][1].split(":")[0] == c["new"][1].split(":")[0] for c in s["changed"]), k
+        else:
+            assert not s["changed"], k
+    c = json.loads((OUTX / "step2_c3.json").read_text())
+    assert all(not s["changed"] and not s["tags_only"] and s["crash"] == 0 for s in c.values())
+    f = json.loads((OUTX / "step2_frozen_toys.json").read_text())
+    assert f["cases"] == 58 and not f["changed"] and not f["tags_only"]
+    r = json.loads((OUTX / "step2_r2.json").read_text())
+    assert sorted(r) == ["A", "B", "C"]
+    for b, x in r.items():
+        assert not x["changed_vs_main"] and x["tag_counts_equal_main"] and x["viii_reasons"] == 0, b
+        assert all(x["outcomes"].get(k, 0) == 0 for k in ("false_verified", "false_refuted", "crash")), b
+    assert "0 change(s) without an explanation." in (OUTX / "STEP2_IX.md").read_text()
+
+
 # ------------------------------------------------------------------------------------------------ Julia (live)
 
 def test_julia_live_rebound_index_throws():
