@@ -1,17 +1,31 @@
 % Rusanov's scheme on Burgers: the sharp CFL bound 1/3, as a proposition with a proof.
-% \input-able fragment (needs only amsmath/amssymb); not wired into main.tex.
-% Every algebraic step marked [S1]-[S6] is checked exactly by proofs/rusanov_check.py.
+% The single source of the proposition: main.tex \input's this file in its preamble and prints the parts where
+% they belong (Section "One claim: Rusanov's scheme" prints \RusanovSetting, \RusanovProposition and
+% \RusanovExample; the appendix "Proof of the Rusanov proposition" prints \RusanovProof).
+% Needs only amsmath/amssymb (no amsthm). Every algebraic step marked [S1]-[S6] is checked exactly by
+% proofs/rusanov_check.py.
+
+\newcommand{\RusanovSetting}{%
 \noindent\textbf{Setting.} $f(u) = u^2/2$, $F(u_L,u_R) = \tfrac12(f(u_L)+f(u_R)) - \tfrac12 M(u_L,u_R)(u_R-u_L)$
 with $M(p,q) = \max(|p|,|q|)$, and $H(a,b,d) = b - \lambda\bigl(F(b,d) - F(a,b)\bigr)$. For $c > 0$ and
 $\lambda > 0$ the \emph{CFL box} is $B_{\lambda,c} = \{u \in \mathbb{R}^3 : \lambda|u_j| \le c,\ j = 1,2,3\}$.
 $H$ is \emph{monotone} on $B_{\lambda,c}$ if $u \le v$ (componentwise) with $u, v \in B_{\lambda,c}$ implies
-$H(u) \le H(v)$; no differentiability is assumed.
+$H(u) \le H(v)$; no differentiability is assumed.}
 
-\smallskip\noindent\textbf{Proposition.} (i) If $c \le 1/3$, $H$ is monotone on $B_{\lambda,c}$ for every
+\newcommand{\RusanovProposition}{%
+\noindent\textbf{Proposition.} (i) If $c \le 1/3$, $H$ is monotone on $B_{\lambda,c}$ for every
 $\lambda > 0$. (ii) If $c > 1/3$, then for every $\lambda > 0$ there are $u \le v$ in $B_{\lambda,c}$ with
-$H(v) < H(u)$. Hence $1/3$ is the largest $c$ for which $H$ is monotone on the CFL box for all $\lambda$.
+$H(v) < H(u)$. Hence $1/3$ is the largest $c$ for which $H$ is monotone on the CFL box for all $\lambda$.}
 
-\smallskip\noindent\textbf{Lemma.} Let $h : [p,q] \to \mathbb{R}$, $p = t_0 < t_1 < \dots < t_k = q$, and on each
+\newcommand{\RusanovExample}{%
+\noindent\textbf{Simplest counterexample at CFL 1} [S5]. At $\lambda = 1$, $H(0,y,0) = y - y|y|$, so
+$H(0,\tfrac12,0) = \tfrac14 > H(0,1,0) = 0$, both states in $B_{1,1}$. For every $c > 1/2$ the pair
+$(0,\tfrac12,0) \le (0,c,0)$ works the same way, since $y - y^2$ decreases for $y > 1/2$. For $c \le 1/2$ no pair of the form
+$(0,y,0) \le (0,y',0)$ works ($y - y|y|$ is non-decreasing on $[-\tfrac12,\tfrac12]$); the family in the proof
+of (ii) covers $(1/3, 1/2]$.}
+
+\newcommand{\RusanovProof}{%
+\noindent\textbf{Lemma.} Let $h : [p,q] \to \mathbb{R}$, $p = t_0 < t_1 < \dots < t_k = q$, and on each
 closed piece $[t_{i-1}, t_i]$ let $h$ coincide with a polynomial $P_i$ with $P_i' \ge 0$ there. Then $h$ is
 non-decreasing on $[p,q]$.
 \emph{Proof.} For $s < t$ in one piece, $h(t) - h(s) = P_i(t) - P_i(s) = P_i'(\xi)(t-s) \ge 0$ (mean value
@@ -55,11 +69,7 @@ $G(w) = a - 2a^2$ and $G(w') = c - c^2 - ac$, and with $c = \tfrac13 + s$, $a = 
 $G(w') - G(w) = -s^2 = -(c - \tfrac13)^2 < 0$. For any $\lambda > 0$ take $u = w/\lambda \le v = w'/\lambda$ in
 $B_{\lambda,c}$: $H(v) - H(u) = -(c-\tfrac13)^2/\lambda < 0$. \hfill$\square$
 
-\smallskip\noindent\textbf{Simplest counterexample at CFL 1} [S5]. $\lambda = 1$: $H(0,\tfrac12,0) = \tfrac14 >
-H(0,1,0) = 0$, both states in $B_{1,1}$, since $G(0,y,0) = y - y|y|$. This pair works only for $c > 1/2$ (where
-$y - y^2$ decreases); on $(1/3, 1/2]$ the family in (ii) is needed.
-
 \smallskip\noindent\textbf{Remark.} A pointwise condition ``every partial $\ge 0$'' is not defined at the kinks
 $\{t = 0\}$, $\{|t| = r\}$; the Lemma and the covering by closed intervals are what turn per-cell partial bounds
 into monotonicity on the box. An exact checker that certifies the partials cell by cell does not by itself certify
-this covering; the argument above does.
+this covering; the argument above does.}

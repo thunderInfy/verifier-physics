@@ -1,10 +1,12 @@
 # Proofs for the workshop paper
 
-Draft material, not wired into `main.tex`.
+`main.tex` inputs `rusanov_prop.tex` in its preamble: Section 3.1 prints the setting, the proposition and the
+simplest counterexample (`\RusanovSetting`, `\RusanovProposition`, `\RusanovExample`), and the appendix "Proof of
+the Rusanov proposition" prints the lemma, the proof and the remark (`\RusanovProof`).
 
 ## Rusanov's scheme: the sharp CFL bound 1/3
 
-- `rusanov_prop.tex`: an `\input`-able fragment (amsmath/amssymb only, no amsthm) with the proposition
+- `rusanov_prop.tex`: the single source, four macros (amsmath/amssymb only, no amsthm) with the proposition
   (monotone on the CFL box for c <= 1/3 and every lambda; for every c > 1/3 and every lambda an ordered
   pair in the box with H decreasing), a lemma for piecewise-polynomial functions with closed pieces, the
   proof, the simplest counterexample at CFL 1, and a remark on kinks. About one page at 11pt, A4, 2.5 cm.
@@ -49,5 +51,9 @@ global wave speed taken over the whole grid instead of the local max(\|uL\|, \|u
 
 ### Literature
 
-prior literature: pending (a separate search is running). We claim no novelty for the constant 1/3 or for
-the local-vs-global speed issue; no source found while writing this note.
+We found no source that states the constant 1/3 for the local-speed (Rusanov) flux. The search (December 2026)
+was narrow: the lecture notes by Mishra, Fjordholm and Abgrall (MAT4301 PDF, University of Oslo, autumn 2023
+course page) say in Sec. 4.4.4 (p. 50) that the Rusanov scheme is monotone, "The proof follows as above", with no
+constant; Sec. 4.5.1 (p. 51) lists it among three-point monotone schemes "under a CFL condition like (4.10)", and
+(4.10) is max_j |f'(U_j)| dt/dx <= 1/2, where part (ii) gives a decreasing pair. Textbooks are being examined
+separately; the paper claims nothing about them, and no novelty.
