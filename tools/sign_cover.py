@@ -364,6 +364,26 @@ theorem monotoneOn_of_cells {f : ℝ → ℝ} {a b : ℝ} (hf : ContinuousOn f (
     (fun a ha => hcell a ha s ⟨hs.1.le, hs.2⟩)
   exact ⟨hQ.1, (hasDerivAt_horner _ s).differentiableAt, by rw [(hasDerivAt_horner _ s).deriv]; exact hQ.2⟩
 
+/-- Step 3, from the axes to the componentwise order: C order-convex (its truth set an interval) and H monotone on
+every segment of each axis inside C × C × C, the other two arguments fixed, give `MonotoneOn3 C H`:
+H a b c ≤ H a' b c ≤ H a' b' c ≤ H a' b' c', each step on one axis segment inside the box. -/
+theorem monotoneOn3_of_axes {C : ℝ → Prop} {H : ℝ → ℝ → ℝ → ℝ}
+    (hC : ∀ x y z : ℝ, C x → C z → x ≤ y → y ≤ z → C y)
+    (h1 : ∀ v w a b : ℝ, (∀ s ∈ Icc a b, C s ∧ C v ∧ C w) → MonotoneOn (fun s => H s v w) (Icc a b))
+    (h2 : ∀ u w a b : ℝ, (∀ s ∈ Icc a b, C u ∧ C s ∧ C w) → MonotoneOn (fun s => H u s w) (Icc a b))
+    (h3 : ∀ u v a b : ℝ, (∀ s ∈ Icc a b, C u ∧ C v ∧ C s) → MonotoneOn (fun s => H u v s) (Icc a b)) :
+    MonotoneOn3 C H := by
+  intro a b c a' b' c' ha hb hc ha' hb' hc' haa hbb hcc
+  have seg : ∀ x x' : ℝ, C x → C x' → ∀ s ∈ Icc x x', C s :=
+    fun x x' hx hx' s hs => hC x s x' hx hx' hs.1 hs.2
+  have e1 : H a b c ≤ H a' b c :=
+    h1 b c a a' (fun s hs => ⟨seg a a' ha ha' s hs, hb, hc⟩) ⟨le_rfl, haa⟩ ⟨haa, le_rfl⟩ haa
+  have e2 : H a' b c ≤ H a' b' c :=
+    h2 a' c b b' (fun s hs => ⟨ha', seg b b' hb hb' s hs, hc⟩) ⟨le_rfl, hbb⟩ ⟨hbb, le_rfl⟩ hbb
+  have e3 : H a' b' c ≤ H a' b' c' :=
+    h3 a' b' c c' (fun s hs => ⟨ha', hb', seg c c' hc hc' s hs⟩) ⟨le_rfl, hcc⟩ ⟨hcc, le_rfl⟩ hcc
+  exact e1.trans (e2.trans e3)
+
 end SignCover
 """
 GIMPORTS = ("Mathlib.Analysis.Calculus.Deriv.MeanValue", "Mathlib.Algebra.Polynomial.Roots",
@@ -796,13 +816,77 @@ def monotone_proof(tag: str) -> str:
     return "intro lam hlam\nexact ⟨" + ", ".join(terms) + "⟩"
 
 
+def per_value_cfl(M: dict) -> list | None:
+    """The CFL atoms as one per-value condition C(u) (atoms in lam and u), when the region is C(um1) ∧ C(u0) ∧
+    C(up1) in the order `_cfl_conj` prints it: three equal blocks, block k in lam and the k-th stencil argument only,
+    each atom affine in it (so C's truth set is an interval for lam > 0). None otherwise."""
+    cfl = M["cfl"]
+    if not cfl or len(cfl) % len(checks.STENCIL):
+        return None
+    m = len(cfl) // len(checks.STENCIL)
+    blocks = []
+    for k, x in enumerate(checks.STENCIL):
+        block = cfl[k * m:(k + 1) * m]
+        if any(P.variables(a) - {"lam", x} for a in block):
+            return None
+        if any(dict(mono).get(("v", x), 0) > 1 for a in block for mono in a):
+            return None
+        blocks.append([P.subst(a, {x: P.var("u")}) for a in block])
+    return blocks[0] if all(b == blocks[0] for b in blocks) else None
+
+
+def _c_text(atoms: list) -> str:
+    return " ∧ ".join(f"0 ≤ {poly_lean(a, {'lam': 'lam', 'u': 'u'})}" for a in atoms)
+
+
+def monotone3_statement(M: dict, atoms: list) -> str:
+    """H monotone in the componentwise order on C × C × C (`MonotoneOn3`, PhysVerify.Scheme), for every lam > 0."""
+    stencil = " ".join(checks.STENCIL)
+    return (f"∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => {_c_text(atoms)}) "
+            f"(fun {stencil} : ℝ => {_h_text(M, {x: x for x in ORDER})})")
+
+
+def monotone3_proof(tag: str, atoms: list) -> str:
+    """`SignCover.monotoneOn3_of_axes` from `<tag>_monotone`: C order-convex (each atom affine in u with slope a
+    rational multiple of lam > 0), and each axis hypothesis from the conjunct of `<tag>_monotone`, the box
+    C s ∧ C v ∧ C w regrouped into the flat CFL conjunction it states."""
+    m = len(atoms)
+    grp = lambda p: p[0] if m == 1 else "⟨" + ", ".join(p) + "⟩"
+    hx, hz = [f"hx{j}" for j in range(m)], [f"hz{j}" for j in range(m)]
+    conv = "first | linarith | nlinarith [k1, k2, hlam]"
+    lines = ["intro lam hlam",
+             f"obtain ⟨m1, m2, m3⟩ := {tag}_monotone lam hlam",
+             "refine SignCover.monotoneOn3_of_axes ?_ ?_ ?_ ?_",
+             "· intro x y z hx hz hxy hyz",
+             "  try dsimp only at hx hz ⊢",
+             "  have k1 := mul_le_mul_of_nonneg_left hxy hlam.le",
+             "  have k2 := mul_le_mul_of_nonneg_left hyz hlam.le",
+             f"  obtain {grp(hx)} := hx",
+             f"  obtain {grp(hz)} := hz",
+             f"  exact {conv}" if m == 1 else "  exact ⟨" + ", ".join(f"by {conv}" for _ in range(m)) + "⟩"]
+    for k in range(len(checks.STENCIL)):
+        cs = [[f"c{k2 * m + j}" for j in range(m)] for k2 in range(len(checks.STENCIL))]
+        flat = [c for block in cs for c in block]
+        lines += [f"· intro v w a b h",
+                  f"  exact m{k + 1} v w a b (fun s hs => by",
+                  f"    obtain ⟨{', '.join(grp(b) for b in cs)}⟩ := h s hs",
+                  f"    exact ⟨{', '.join(flat)}⟩)"]
+    return "\n".join(lines)
+
+
 def gluing_obligation(spec: dict, r: dict, tag: str) -> list:
     """`whole_obligation`'s theorems, then one theorem per stencil argument (H non-decreasing in it on every
-    segment of its axis inside the CFL region) and `<tag>_monotone`, the three together, last."""
+    segment of its axis inside the CFL region), `<tag>_monotone`, the three together, and, when the CFL region is
+    a product of one per-value condition C (`per_value_cfl`), `<tag>_monotone3`: H monotone in the componentwise
+    order on C × C × C, last."""
     M = monotone_parts(spec, r)
     items = whole_obligation(spec, r, tag)
     items += [(_mono_name(tag, x), mono_statement(M, x), mono_proof(M, x, tag)) for x in checks.STENCIL]
-    return items + [(f"{tag}_monotone", monotone_statement(M), monotone_proof(tag))]
+    items += [(f"{tag}_monotone", monotone_statement(M), monotone_proof(tag))]
+    atoms = per_value_cfl(M)
+    if atoms is not None:
+        items += [(f"{tag}_monotone3", monotone3_statement(M, atoms), monotone3_proof(tag, atoms))]
+    return items
 
 
 def gluing_source(items: list) -> str:
@@ -1029,15 +1113,18 @@ def ingest_gluing(results: Path) -> None:
 
 
 def gluing_status(store: dict, results: dict) -> dict:
-    """{unit id: {"status", "seconds", "name", "statement"}} for the units of `gluing_obligations`."""
+    """{unit id: {"status", "seconds", "name", "statement", "conclusions"}} for the units of `gluing_obligations`
+    (name, statement: the file's last theorem; conclusions: [(name, statement)] of `<tag>_monotone` and, when
+    stated, `<tag>_monotone3`)."""
     out = {}
     for uid, ob in gluing_obligations(store).items():
         if isinstance(ob, str):
-            out[uid] = {"status": "not stated", "seconds": None, "name": None, "statement": None}
+            out[uid] = {"status": "not stated", "seconds": None, "name": None, "statement": None, "conclusions": []}
             continue
         t = results["theorems"].get(sha(gluing_source(ob)))
         out[uid] = {"status": "not run" if t is None else t["status"], "seconds": None if t is None else t["seconds"],
-                    "name": ob[-1][0], "statement": ob[-1][1]}
+                    "name": ob[-1][0], "statement": ob[-1][1],
+                    "conclusions": [(n, s) for n, s, _ in ob if re.fullmatch(r"u\d+_monotone3?", n)]}
     return out
 
 
@@ -1238,8 +1325,12 @@ def _gluing_section(store: dict) -> list:
            "polynomials along a line has, at every t, one cell containing all of [t, t + eps)), joined in "
            "`SignCover.monotoneOn_of_cells`, applied to each unit's split tree restricted to the axis of each stencil "
            "argument, with each leaf's facts from the leaf theorems the whole-domain theorem cites. For fixed lam the "
-           "CFL region is a box, so a segment of an axis inside it is any part of that axis's slice of it. The levels "
-           "and counts above are not changed by this section.", "",
+           "CFL region is a box, so a segment of an axis inside it is any part of that axis's slice of it. Where that "
+           "box is C x C x C for one per-value condition C (the CFL atoms of one stencil value), "
+           "`SignCover.monotoneOn3_of_axes` (C order-convex and H monotone on every axis segment inside the box give "
+           "H a b c <= H a' b c <= H a' b' c <= H a' b' c') turns the three axes into `<tag>_monotone3`: H monotone in "
+           "the componentwise order on the box, `MonotoneOn3` of PhysVerify.Scheme. The levels and counts above are "
+           "not changed by this section.", "",
            "| unit | theorem | Lean | wall s |", "|---|---|---|---:|"]
     for uid, w in sorted(st.items()):
         out.append(f"| {uid} | {w['name'] or '-'} | {w['status']} | {'' if w['seconds'] is None else w['seconds']} |")
@@ -1252,7 +1343,9 @@ def _gluing_section(store: dict) -> list:
     if done:
         out += ["", "Statements of the accepted theorems (`#print axioms`: propext, Classical.choice, Quot.sound only):"]
         for uid, w in done:
-            out += ["", f"{uid}:", "", "```lean", f"theorem {w['name']} : {w['statement']}", "```"]
+            out += ["", f"{uid}:", "", "```lean"]
+            out += [f"theorem {n} : {s}" for n, s in w["conclusions"]]
+            out += ["```"]
     return out
 
 

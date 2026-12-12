@@ -169,6 +169,72 @@ def test_the_generic_lemmas_are_in_every_file(obligations):
         assert "SignCover.whole" in ob[-1][2]
 
 
+@pytest.fixture(scope="module")
+def gluing():
+    return S.gluing_obligations(_store())
+
+
+def test_every_gluing_unit_gets_monotone3_on_its_per_value_box(gluing):
+    """Every unit's CFL region is C(um1) ∧ C(u0) ∧ C(up1) for one per-value condition C (c ± lam*f'(u) >= 0), so
+    each gluing file ends with `<tag>_monotone3`: MonotoneOn3 C H, from `<tag>_monotone` and the generic lemma."""
+    assert len(gluing) == 8 and all(not isinstance(ob, str) for ob in gluing.values()), gluing
+    for uid, ob in gluing.items():
+        tag = ob[-1][0].removesuffix("_monotone3")
+        assert ob[-1][0] == f"{tag}_monotone3" and ob[-2][0] == f"{tag}_monotone", uid
+        stmt, proof = ob[-1][1], ob[-1][2]
+        assert stmt.startswith("∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ")
+        assert "(fun um1 u0 up1 : ℝ => " in stmt
+        assert f"{tag}_monotone lam hlam" in proof and "SignCover.monotoneOn3_of_axes" in proof
+    rus = gluing["schemes/burgers-rusanov.json"][-1]
+    assert rus[0] == "u7_monotone3"
+    assert rus[1].startswith("∀ lam : ℝ, 0 < lam → MonotoneOn3 (fun u : ℝ => 0 ≤ ((-1 : ℝ) * lam * u + ((1 : ℝ) / 3)) "
+                             "∧ 0 ≤ (lam * u + ((1 : ℝ) / 3))) (fun um1 u0 up1 : ℝ => ")
+
+
+def test_per_value_cfl_is_the_block_of_one_stencil_value():
+    """C is read off the CFL atoms only when they are three equal blocks, block k in lam and the k-th stencil value,
+    affine in it; otherwise no `_monotone3` is stated."""
+    lam, u = P.var("lam"), P.var("u")
+    atom = lambda x, s: P.add(P.const(Fraction(1, 3)), P.mul(lam, P.var(x)), s)
+    box = [atom(x, s) for x in checks.STENCIL for s in (-1, 1)]
+    assert S.per_value_cfl({"cfl": box}) == [P.add(P.const(Fraction(1, 3)), P.mul(lam, u), s) for s in (-1, 1)]
+    assert S.per_value_cfl({"cfl": []}) is None
+    assert S.per_value_cfl({"cfl": box[:5]}) is None                         # not three blocks
+    assert S.per_value_cfl({"cfl": [box[2], box[3], box[0], box[1], *box[4:]]}) is None   # blocks out of order
+    assert S.per_value_cfl({"cfl": [*box[:5], atom("um1", 1)]}) is None      # an up1 atom in another value
+    mixed = P.add(P.const(1), P.mul(lam, P.add(P.var("um1"), P.var("u0"))), 1)
+    assert S.per_value_cfl({"cfl": [box[0], mixed, *box[2:]]}) is None       # an atom in two values
+    sq = P.add(P.const(1), P.mul(lam, P.mul(P.var("um1"), P.var("um1"))), -1)
+    assert S.per_value_cfl({"cfl": [sq, box[1], *box[2:]]}) is None           # not affine
+
+
+def test_gluing_files_have_no_escape_hatch(gluing):
+    """The generic lemmas (with `monotoneOn3_of_axes`) are in every gluing file, and no file has sorry, admit,
+    native_decide or an axiom declaration."""
+    assert "theorem monotoneOn3_of_axes {C : ℝ → Prop} {H : ℝ → ℝ → ℝ → ℝ}" in S.GLUING
+    for uid, ob in gluing.items():
+        src = S.gluing_source(ob)
+        assert "theorem monotoneOn3_of_axes" in src and f"#print axioms {ob[-1][0]}" in src, uid
+        for bad in (r"\bsorry\b", r"\badmit\b", r"native_decide", r"^\s*(private\s+)?axiom\s", r"\bsorryAx\b"):
+            assert not re.search(bad, src, re.M), (uid, bad)
+
+
+def test_gluing_results_are_for_the_current_text(gluing):
+    """Every record in lean_gluing_results.json is for the current text of its unit's gluing file and check_batch,
+    fed the recorded output, gives its status; Rusanov's (with `u7_monotone3`) is accepted, with only propext,
+    Classical.choice and Quot.sound."""
+    rec = json.loads(S.GLUE_RESULTS.read_text())
+    by_sha = {S.sha(S.gluing_source(ob)): (uid, ob) for uid, ob in gluing.items()}
+    assert set(rec["theorems"]) <= set(by_sha)
+    for h, t in rec["theorems"].items():
+        uid, ob = by_sha[h]
+        assert t["unit"] == uid and t["name"] == ob[-1][0] and t["theorems"] == len(ob)
+        assert S.judge(ob, t, gluing=True) == (t["status"] == "accepted")
+    rus = next(t for t in rec["theorems"].values() if t["unit"] == "schemes/burgers-rusanov.json")
+    assert rus["status"] == "accepted" and rus["name"] == "u7_monotone3"
+    assert "'u7_monotone3' depends on axioms: [propext, Classical.choice, Quot.sound]" in rus["log"]
+
+
 def test_assurance_table_is_generated():
     out = subprocess.run([sys.executable, str(ROOT / "tools" / "sign_cover.py"), "table", "--check"], cwd=ROOT,
                          capture_output=True, text=True)
