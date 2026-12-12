@@ -62,7 +62,7 @@ the pinned blind-spot sentence.
 
 | claim | location | source record | status |
 |---|---|---|---|
-| no tool returns a counterexample or a prover-checked identity for scheme claims | main.tex:81-83 | the old text said "in two literature searches"; the search reports are not in this repository | **could not trace**: softened to "we know of no tool ...; our searches could have missed one" |
+| no tool takes a given scheme and a named property and returns an exact counterexample or a certificate a proof assistant replays; tools exist for parts (Phocus, the DSL pipeline of arXiv:2503.13877, CAD von Neumann conditions, NodePy) | intro (review r1, N1) | a literature search of December 2026 (the review brief; results not stored in this repository); each new reference checked against its DOI record, arXiv or JOSS page | **narrowed** (review r1): scope stated as that search; the old "our searches could have missed one" is dropped |
 | preregistration committed before the first result, unchanged since | main.tex:183 | `git log` of `benchmark/differential/PREREG_FULL.md`: one commit 4e2f53f, 2026-12-01 02:06 UTC; first results f95ee10, 03:59 UTC; the long paper says a test checks this | matches |
 | the test's well-formedness rule written after faults 1, 2 and 6 were known | main.tex:189-190 | `ENCODING.md` first commit 77a79b7, 2026-11-30 23:25 UTC; FAULTS.md rows of 2026-11-29 (zero denominators) and fault 6 found 2026-11-30 | matches |
 | the encoding shares the checker's expression parser | main.tex:184-185 | `benchmark/differential/ENCODING.md`, `encode.py` | matches (as the long paper states) |
@@ -73,11 +73,11 @@ the pinned blind-spot sentence.
 | every bound c > 1/3 fails: parametric check `monotonicity_sharp`, proven (Lean), standard axioms; family ours, untrusted; rational values tests only | the paragraph "Every bound above 1/3 fails" (review r1, N6) | `parametric/burgers-rusanov-monotone-sharp.record.json`, `tests/test_monotone_sharp.py`, `paper_numbers.py::rusanov_monotone_sharp` (keys `sharp.facts`, `sharp.theorems`, `sharp.tested`); `test_sharpness_of_one_third_is_printed_as_the_parametric_check_proven_in_lean` | matches (replaces the old row "the bound 1/3 is our derivation, not a verdict") |
 | relation table says the c = 1 check is EQUIVALENT to the claim | main.tex:163-164 | relation table in `physverify/schemes/claims.py` (as in the long paper) | matches (not re-read row by row here) |
 | fault list (1)-(9) and their status | main.tex:242-253 | `docs/FAULTS.md` rows classified by `FAULT_ROWS`; the long paper's fault paragraphs | matches; "fault 1 below is a known breach" (Scope) said "is" while the list says fault 1 is fixed (now UNKNOWN): **fixed** to "was" |
-| fault 6 fixed; the checker now calls such input ill-posed | abstract; main.tex:236-237 | long paper, fault 6 paragraph (fixed in the key-path batch); `tests/test_differential_fix1.py::test_no_emptying_spelling_reads_verified_or_raises_after_the_fix` | matches |
+| fault 6 fixed; the fixed checker calls such input ill-posed | abstract; blind-spot paragraph ("fixed before the commit Section 3 describes") | long paper, fault 6 paragraph (fixed in the key-path batch); `tests/test_differential_fix1.py::test_no_emptying_spelling_reads_verified_or_raises_after_the_fix` | matches (review r1, N5: no status "now") |
 | Harten's lemma proved in Lean | main.tex:265 | `lean/PhysVerify/Harten.lean` | matches |
 | four unformalised theorems printed as premises | main.tex:263-265 | long paper, trust section (Lax-Richtmyer, Lax-Wendroff, Crandall-Majda, Tadmor) | matches |
-| "we add no decision power" (solvers decided cases the checker left UNKNOWN) | main.tex:94-96 | `diff.nc.unknown.coverage` = 11 | matches |
-| what the checker adds over CAS / SMT / proof assistants | main.tex:99-103 | design (named claims, three-valued judge, counterexamples, Lean replay); results of section 4 | new text; limited to "the cases tested"; all citations from the existing refs.bib |
+| "We contribute no new decision procedure" (two solvers decided cases the checker left UNKNOWN) | related work (review r1, N3) | `diff.nc.unknown.coverage` = 11 | matches |
+| what the paper contributes, (a)-(d), scoped to the cases tested | related work (review r1, N3) | design (claim-kind registry, three-valued judge with premises, counterexamples, Lean replay of Farkas certificates); the blind spot of section 5 | new text; (a) says the statements are written once "in one place a reviewer can read", not that a specialist reviewed them (none did; see What is trusted) |
 
 ## 4. Generated numbers
 
