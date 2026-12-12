@@ -1,0 +1,53 @@
+# Proofs for the workshop paper
+
+Draft material, not wired into `main.tex`.
+
+## Rusanov's scheme: the sharp CFL bound 1/3
+
+- `rusanov_prop.tex`: an `\input`-able fragment (amsmath/amssymb only, no amsthm) with the proposition
+  (monotone on the CFL box for c <= 1/3 and every lambda; for every c > 1/3 and every lambda an ordered
+  pair in the box with H decreasing), a lemma for piecewise-polynomial functions with closed pieces, the
+  proof, the simplest counterexample at CFL 1, and a remark on kinks. About one page at 11pt, A4, 2.5 cm.
+- `rusanov_check.py`: exact checks (`uv run python papers/workshop-exact-checker/proofs/rusanov_check.py`,
+  ~1 min). sympy is not a project dependency; the script re-runs itself under `uv run --with sympy` if
+  it is missing. Exits non-zero on the first failed check.
+
+### Checked by the script (tags as in the .tex)
+
+| tag | what |
+|-----|------|
+| S1 | `lambda^2 F(uL,uR) = Ft(lambda uL, lambda uR)` and `lambda H(u) = G(lambda u)`, exactly, on a rational grid for 4 values of lambda |
+| S2 | the expanded form of `G` as a polynomial identity (the two maxima as free symbols) |
+| S3 | on each of the 32 closed cells (signs of x, y, z; order of \|x\| vs \|y\| and \|y\| vs \|z\|) the partials of the cell polynomial, in A=\|x\|, B=\|y\|, C=\|z\|: min over the cell polytope (exact vertex enumeration) is 0 for d/dx and d/dz, and -3c for dG/dy - 1, i.e. dG/dy >= 1 - 3c, attained |
+| S4 | the family: c - a = (c - 1/3)/2, H(after) - H(before) = -(c - 1/3)^2 symbolically; and from the definition of H (no G) at 7 rational c |
+| S5 | H(0, 1/2, 0) = 1/4 > H(0, 1, 0) = 0 at lambda = 1 |
+| S6 | brute force from the definition of H (no G, no cells): on a 25^3 rational grid of the box, no decreasing step at c = 1/3 for lambda in {1, 2, 1/3}; decreasing steps at c = 1/3 + 1/100, 1/2, 1 (lambda in {1, 2}) |
+
+S6 note: at c = 103/300 the uniform 25-point grid finds no decreasing step (the decrease lives only where
+\|x\|, \|z\| < y <= c, a thin slab); the grid with the family's points +-a added finds 6. The grid is a test,
+not a proof.
+
+### Checked by hand only
+
+- The Lemma (mean value theorem on each closed piece, then chaining through breakpoints).
+- Reduction to one coordinate at a time (the box is a product of intervals).
+- **Covering**: for each coordinate with the other two fixed, the kink points {0, +-r} cut [-c, c] into
+  finitely many closed intervals on which the sign of t and each comparison \|t\| vs r are fixed, so G is
+  one polynomial on each and these intervals cover [-c, c]. The checker (and S3) bound partials cell by
+  cell; that the cells cover the box and that per-cell bounds give monotonicity across kinks is this
+  hand argument plus the Lemma.
+- The short inequality chains for each partial in the .tex (S3 confirms the resulting bounds on every
+  cell independently, so an error in a chain would not hide a false bound).
+- G continuous (composition of continuous maps); only used to say G agrees with each cell polynomial on
+  the closed interval.
+
+### Not proven / open
+
+Nothing in the proposition is left unproven. Not addressed: whether 1/3 is also sharp for a fixed lambda
+(by scaling it is: (ii) holds for every lambda), monotonicity under other readings of "CFL <= 1" (e.g. a
+global wave speed taken over the whole grid instead of the local max(\|uL\|, \|uR\|)).
+
+### Literature
+
+prior literature: pending (a separate search is running). We claim no novelty for the constant 1/3 or for
+the local-vs-global speed issue; no source found while writing this note.
