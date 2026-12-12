@@ -740,6 +740,15 @@ Parsing and statement text:
   `benchmark/prereg/20261211T201116Z-ec-s4-v4-a4-amendment-body-allowlist.md` (`109ffd64`, code `0c1a5a29`).
   A fault in the checking itself: its second row of 2026-12-11 in the first table of [FAULTS.md](FAULTS.md), fault 9
   of the paper.
+- 2026-12-11, the same reader's step A2 (`benchmark/ec_s4/v4/svector_ctor.py`, since `2cb78f9f`): a false `VERIFIED`
+  on 12 toys (B1-B6, B9-B11, B13-B15, checked in Julia, in both the A2-only and the full v4 stack): an index name
+  declared as an Integer parameter and then rebound in the body (`i = i / 1`, `/=`, tuple, parenthesised, typeassert
+  or named-tuple targets, `let`, `local`, `orientation = orientation / 1` in the key) was evaluated as the Float64
+  1.0 and read as index 1, where Julia throws ArgumentError or does not load the method. Found on scratch sources
+  and then on the toys of amendment entry `benchmark/prereg/20261211T212426Z-ec-s4-v4-a2-cross-function-index.md`,
+  on no eval-set target (STEP 2: the new condition fires on no existing set; no evaluated claim affected); fixed by
+  refusing: A2 condition (viii) refuses a rebound index name (`@ENTRY@`, code `@FIX@`). A fault in the checking
+  itself: its third row of 2026-12-11 in the first table of [FAULTS.md](FAULTS.md), fault 10 of the paper.
 
 ## Move list for phase 2
 
