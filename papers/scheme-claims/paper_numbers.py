@@ -2371,6 +2371,75 @@ def ec_a4_record() -> dict:
             "merged wrong": str(len(merged_wrong)), "toys": str(len(rows))}
 
 
+EC_J0 = ROOT / "benchmark" / "ec_s4" / "v4" / "out" / "j0" / "j0_results.json"
+# The rows whose fragment does not load as written (labelled so by the J0 prereg entries after the RECORD; the label
+# is the team's, the outcome is the run's): 12 `@load_preference` and 2 `@muladd` (the macro rerun), 3 `MyVec`, and
+# blind1 B07's 2 `@muladd`. Each is checked here to be a load failure with UndefVarError for that name.
+J0_NO_LOAD = (("a3prime", "c2_pref_bool_default", "@load_preference"),
+              ("a3prime", "pref_default_selects_true_sqrt", "@load_preference"),
+              *(("c3", f"pref_ok_{i}", "@load_preference") for i in range(5)),
+              ("frozen-toys", "euler_1d_muladd.jl:flux_ranocha:S", "@muladd"),
+              ("a3prime", "lnmean_promote_forward", "MyVec"), ("c3", "lm_ok_11", "MyVec"),
+              ("blind1", "B07", "@muladd"))
+# the toy sets written to find faults, whose Julia records give a false-yes count before J0
+J0_FALSE_SETS = (("f5", "a6"), ("f5", "a4"), ("a7", "a6"), ("a7", "a4"), ("blind1", "a6"), ("blind1", "a4"))
+
+
+def ec_j0() -> dict:
+    """J0 (a Julia gate on every recorded yes of the Julia source reader: a precondition, not a proof) from its
+    committed report only (benchmark/ec_s4/v4/out/j0/j0_results.json): the yes verdicts before and after, round 2's
+    (all 'not materialisable': its cases were generated in memory and not stored), the refusals by first reason, the
+    rows whose fragment does not load as written, the rows refused in run 1 only for the depot fault (all kept now),
+    the false yes before and after on the toy sets with Julia records, the yes verdicts the papers cite as false,
+    over-refusals, and the per-set moves outside round 2. No entry under benchmark/prereg/ is read here."""
+    d = json.loads(EC_J0.read_text(encoding="utf-8"))
+    s, rows = d["summary"], d["rows"]
+    # the scope: the recorded yes rows and blind codex1's (the cited-false rows are a view on these keys)
+    yes = [r for r in rows if r["group"] in ("yes", "blind1") and r["verdict"] in ("VERIFIED", "VERIFIED-UNDER")]
+    assert len(yes) == s["rows_yes"] == s["kept"] + s["refused"]
+    kept = [r for r in yes if r["j0_verdict"] in ("VERIFIED", "VERIFIED-UNDER")]
+    assert len(kept) == s["kept"]
+    assert {r["julia_version"] for r in rows} == {"1.10.14"} and {r["staticarrays_version"] for r in rows} == {"1.9.26"}
+    r2 = [r for r in yes if r["set"].startswith("r2")]
+    assert all(r["j0_reason"] == "J0: not materialisable" for r in r2) and len(r2) == s["reasons"]["not materialisable"]
+    rest = [r for r in yes if not r["set"].startswith("r2")]
+    noload = []
+    for st, i, name in J0_NO_LOAD:
+        got = [r for r in yes if (r["set"], r["id"]) == (st, i)]
+        assert got and all(r["julia_outcome"] == "failed to load" and r["j0_reason"] == "J0: threw UndefVarError"
+                           and f"`{name}` not defined" in r["j0_detail"] for r in got), (st, i)
+        noload += got
+    depot = [r for r in yes if "20261212T101500Z" in r["julia_env_source"]]
+    assert depot and all(r in kept for r in depot)          # refused in run 1 for the depot alone; all pass now
+    fy = s["false_yes"]
+    assert all(v["after"] == 0 for v in fy.values())
+    assert {k for k, v in fy.items() if v["before"]} == {f"{a} / {b}" for a, b in J0_FALSE_SETS}
+    per = s["per_set"]
+    moved = [(k, v) for k, v in per.items() if not k.startswith("r2") and v["before"] != v["after"]]
+    same = [k for k, v in per.items() if not k.startswith("r2") and v["before"] == v["after"]]
+    assert sum(v["before"] for k, v in per.items() if not k.startswith("r2")) == len(rest)
+    cited = s["cited_false_yes"]
+    # the cited rows (the toys faults 8 to 12 and M6 cite, at the stack the paper cites them in) that J0 refuses
+    # although its own Julia run is EC at the points: refused for want of an exact value of the reading
+    cy = [r for r in rows if r["group"].startswith("cited_false") and r["verdict"] in ("VERIFIED", "VERIFIED-UNDER")]
+    assert len(cy) == cited
+    cited_ec = [r for r in cy if r["j0_verdict"] == "UNKNOWN" and r["own_julia_ec"] == "EC"]
+    assert all(r["j0_reason"] == "J0: no exact value" for r in cited_ec)
+    return {"yes": str(len(yes)), "keys": str(s["keys_yes"]), "kept": str(len(kept)), "refused": str(s["refused"]),
+            "r2 yes": str(len(r2)), "rest yes": str(len(rest)), "rest refused": str(len(rest) - len(kept)),
+            **{f"reason {k}": str(v) for k, v in s["reasons"].items()},
+            "no load": str(len(noload)), "depot rows": str(len(depot)),
+            "false before": str(sum(v["before"] for v in fy.values())),
+            **{f"false {a} {b}": str(fy[f"{a} / {b}"]["before"]) for a, b in J0_FALSE_SETS},
+            "false after": str(sum(v["after"] for v in fy.values())),
+            "cited": str(cited), "cited kept": str(len(s["cited_false_not_refused"])),
+            "cited refused": str(cited - len(s["cited_false_not_refused"])), "cited ec refused": str(len(cited_ec)),
+            "over refusals": str(s["over_refusals"]), "kept not ec": str(len(s["kept_but_own_julia_not_ec"])),
+            "moved": "; ".join(f"{k.split(' / ')[0]} ({k.split(' / ')[1]}) {v['before']}$\\to${v['after']}"
+                               for k, v in moved),
+            "moved pairs": str(len(moved)), "same pairs": str(len(same))}
+
+
 CROSSFAMILY = ROOT / "benchmark" / "crossfamily"
 
 
@@ -3658,6 +3727,12 @@ FAULT_ROWS = (
     # toy whose Julia driver died or timed out unscored; no record held such a label, no count moved (correction
     # 20261212T083000Z)
     ("2026-12-12", "Our scorer, not the checker", "test harness"),
+    # our record again: round 2's generated cases (r2A-r2C) were never stored, so J0 could not run any of its 1939 yes
+    # verdicts (all 'not materialisable'); the run cannot be audited after the fact, the scorer hole's family
+    ("2026-12-12", "Our record, not the reader", "test harness"),
+    # our harness again: J0 run 1's Julia depot lacked MuladdMacro, so 34 yes verdicts were refused for the
+    # environment alone; all 34 pass after the fix (correction 20261212T101500Z), and no J0 count includes them
+    ("2026-12-12", "Our harness, not the reader", "test harness"),
 )
 
 
@@ -4916,6 +4991,19 @@ NUMBERS = {
     "eca4.loss": ("ec_a4_record", "loss"),
     "eca4.sliver": ("ec_a4_record", lambda o: f"${o['sliver mantissa']}\\times 10^{{-{o['sliver exponent']}}}$"),
     "eca4.merged.wrong": ("ec_a4_record", "merged wrong"),
+    # J0, the Julia gate on every recorded reader yes (Julia 1.10.14; a precondition, not a proof)
+    **{f"ecj0.{k}": ("ec_j0", v) for k, v in (
+        ("yes", "yes"), ("keys", "keys"), ("kept", "kept"), ("refused", "refused"), ("rtwo", "r2 yes"),
+        ("rest", "rest yes"), ("rest.refused", "rest refused"), ("differential", "reason differential"),
+        ("threw", "reason threw"), ("toofew", "reason too few points"), ("nopoints", "reason no points"),
+        ("noload", "no load"), ("depot", "depot rows"), ("false", "false before"),
+        ("false.f5", "false f5 a6"), ("false.a7", "false a7 a6"), ("false.blind.a6", "false blind1 a6"),
+        ("false.blind.a4", "false blind1 a4"), ("false.after", "false after"), ("cited", "cited"),
+        ("cited.refused", "cited refused"), ("cited.kept", "cited kept"), ("cited.ecrefused", "cited ec refused"), ("over", "over refusals"),
+        ("keptnotec", "kept not ec"), ("moved", "moved"), ("samepairs", "same pairs"))
+       if k not in ("yes", "rtwo")},
+    "ecj0.yes": ("ec_j0", "yes", lambda v: _thousands(v)),
+    "ecj0.rtwo": ("ec_j0", "r2 yes", lambda v: _thousands(v)),
     # the cross-family reader of the second paper (benchmark/crossfamily/out/REPORT_STEP5.md, c2/)
     **{f"xfam.{k}.{f}": ("crossfamily_p2", f"{k} {g}") for k in ("s4r1", "s4r2", "s3r1", "s3r2")
        for f, g in (("same", "same"), ("n", "n"), ("none", "none"), ("b", "b n"))},

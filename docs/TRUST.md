@@ -725,7 +725,12 @@ Parsing and statement text:
 
 "No evaluated claim affected at the text level" below means: round 2's verdicts did not change, and round 2 was
 checked against Julia only by a text-level differential (the printed text evaluated at 20 points, `ln_mean` replaced
-by the exact log mean, the package not loaded); no end-to-end recheck has been run. On 40 adversarial toys written
+by the exact log mean, the package not loaded). Round 2's 1,939 yes verdicts have no end-to-end check: the cases were
+generated in memory and not stored, so J0 could not run them; the only check is the text-level differential of fault
+8 (`docs/FAULTS.md`, row "Our record, not the reader"). J0 (`benchmark/ec_s4/v4/j0_gate.py`, Julia 1.10.14; a
+precondition, not a proof: it runs the flux at 28 fixed points and compares with the reading there) keeps 358 of the
+497 yes verdicts whose cases are stored and leaves no false yes on f5, a7 or blind1 in either stack
+(`benchmark/ec_s4/v4/out/j0/J0_RESULTS.md`). On 40 adversarial toys written
 blind by another model family, where Julia loaded and ran each package, the reader with A7 gave a false yes on 22
 (v4+A6) and 25 (v4+A4) and a false `REFUTED` on 4 in each stack
 (`benchmark/prereg/20261212T062203Z-ec-s4-v4-blind-codex1-record.md`, `benchmark/ec_s4/v4/out/blind1/`).

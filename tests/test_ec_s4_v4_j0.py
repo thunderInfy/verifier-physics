@@ -227,6 +227,28 @@ def test_faults_row_for_the_scorer_hole():
     assert "RESCORE_SCORER_HOLE.md" in row and "0 false-verdict flags changed" in row and row.endswith("| fixed |")
 
 
+
+def test_faults_rows_for_round_two_unstored_and_the_j0_depot():
+    """Two harness rows of 2026-12-12, the scorer hole's family: round 2's cases were never stored (all 1939 of its
+    yes verdicts 'not materialisable' in J0, recorded, not fixed), and J0 run 1's depot lacked MuladdMacro (34 yes
+    verdicts refused for the environment alone, all kept after the correction)."""
+    t = (ROOT / "docs" / "FAULTS.md").read_text()
+    r2 = next(l for l in t.splitlines() if l.startswith("| 2026-12-12 | Our record, not the reader"))
+    for said in ("1939", "not materialisable", "Round 2's 1,939 yes verdicts have no end-to-end check: the cases were "
+                 "generated in memory and not stored, so J0 could not run them; the only check is the text-level "
+                 "differential of fault 8."):
+        assert said in r2, said
+    assert r2.endswith("| recorded, not fixed |")
+    dep = next(l for l in t.splitlines() if l.startswith("| 2026-12-12 | Our harness, not the reader"))
+    assert "20261212T101500Z-ec-s4-v4-j0-depot-correction.md" in dep and dep.endswith("| fixed |")
+    rows = json.loads((OUTJ / "j0_results.json").read_text())["rows"]
+    yes = [r for r in rows if r["group"] in ("yes", "blind1") and r["verdict"] in ("VERIFIED", "VERIFIED-UNDER")]
+    assert sum(r["set"].startswith("r2") and r["j0_reason"] == "J0: not materialisable" for r in yes) == 1939
+    depot = [r for r in yes if "20261212T101500Z" in r["julia_env_source"]]
+    assert len(depot) == 34 and all(r["j0_verdict"] in ("VERIFIED", "VERIFIED-UNDER") for r in depot)
+    assert len(list((OUTJ / "run" / "julia_run1").glob("*.json"))) == 31
+
+
 # ------------------------------------------------------------------------------------------------ live Julia
 
 def _julia_ready(G):
