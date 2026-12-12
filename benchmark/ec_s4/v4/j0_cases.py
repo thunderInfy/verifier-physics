@@ -175,8 +175,131 @@ def r2_stored(gated: Path = R2S_GATED, a4: Path = R2S_A4) -> dict | None:
             "series": len(series), "series checked": len(series & set(cases))}
 
 
+# J0 reasons under which J0 ran no Julia on the case: untested, not refused on a check. Round 2, stored adds the
+# normal-direction signature its driver does not call (J0: threw MethodError on burgers; harness fault, FAULTS row).
+UNTESTED = {"not materialisable": "bytes not on record", "no points": "no point builder"}
+
+
+def _julia_ec(r) -> bool:
+    """Julia says entropy conservative: J0's own Float64 run at the points, or an earlier Julia record (EC or the
+    reference flux), as j0_report.py's over-refusal rule reads them."""
+    return r["own_julia_ec"] == "EC" or r["record_julia_label"] in ("EC", "reference")
+
+
+def _split(rows) -> tuple[dict, dict]:
+    """(over-refusals, untested) among refused yes rows, each {reason: (cases, rows)}. An over-refusal is a yes J0
+    refuses although Julia (its own run, or an earlier record) says entropy conservative; untested (J0 ran no Julia
+    on it) is kept apart and is never an over-refusal."""
+    over, untested = collections.defaultdict(list), collections.defaultdict(list)
+    for r in rows:
+        x = _reason(r)
+        if x in UNTESTED:
+            untested[UNTESTED[x]].append(r)
+        elif _julia_ec(r):
+            over[x].append(r)
+    return {k: _n(v) for k, v in over.items()}, {k: _n(v) for k, v in untested.items()}
+
+
+def refusals(path: Path = J0_RESULTS, gated: Path = R2S_GATED) -> dict:
+    """Over-refusals and untested yeses, per population the papers report and per J0 reason, in (cases, rows):
+    'retroactive' (every recorded yes incl. blind1 and round 2's first run), 'cited' (the yeses faults 8 to 12 cite,
+    in the stack each was cited in) and 'r2 stored' (round 2, stored)."""
+    d = json.loads(path.read_text(encoding="utf-8"))
+    ref = [r for r in d["rows"] if r["verdict"] in YES and not _kept(r)]
+    pops = {"retroactive": [r for r in ref if r["group"] in ("yes", "blind1")],
+            "cited": [r for r in ref if r["group"].startswith("cited_false")]}
+    out = {}
+    for name, rows in pops.items():
+        over, untested = _split(rows)
+        out[name] = {"over": over, "untested": untested,
+                     "over names": sorted({f"{r['set']} {r['entry'] or r['id']}" for r in rows
+                                           if _reason(r) not in UNTESTED and _julia_ec(r)})}
+    # J0's over-refusal list in its own summary covers the retroactive population only
+    assert sum(v[1] for v in out["retroactive"]["over"].values()) == d["summary"]["over_refusals"]
+    if gated.exists():
+        g = [r for r in json.loads(gated.read_text(encoding="utf-8")) if r["j0"]["verdict"] not in YES]
+        why = {"J0: no points": "no point builder", "J0: threw MethodError": "signature not called"}
+        assert {r["j0"]["reason"] for r in g} <= set(why)
+        un = collections.defaultdict(list)
+        for r in g:
+            un[why[r["j0"]["reason"]]].append(r)
+        # every refusal of round 2, stored is untested: J0 ran no flux evaluation on it, so none is an over-refusal
+        out["r2 stored"] = {"over": {}, "untested": {k: _n(v) for k, v in un.items()}, "over names": [],
+                            "untested truth": dict(collections.Counter(r["truth"] for r in g))}
+    over = {(n, r["set"], r["id"]) for n, rows in pops.items() for r in rows
+            if _reason(r) not in UNTESTED and _julia_ec(r)}
+    out["over cases"] = len({k[1:] for k in over})
+    out["over rows"] = len([r for rows in pops.values() for r in rows if _reason(r) not in UNTESTED and _julia_ec(r)])
+    return out
+
+
+EXACT_VANISH = 1e-40      # julia_blind1.py: a residual below this in exact / BigFloat arithmetic is zero (rounding only)
+
+
+def kept_not_ec(path: Path = J0_RESULTS) -> dict:
+    """The yeses J0 keeps although its own Float64 run at the points is not EC (j0_report.py: own_julia_ec), each
+    re-read from J0's committed Julia run (out/j0/run/julia/: the Float64 AND the BigFloat (256-bit) value of the same
+    method at the same points) and the reader's exact value (out/j0/run/reader__*.json). Residuals as julia_blind1.py
+    (relative; the tadmor residual on the 24 distinct pairs, consistency on the 4 equal pairs) over the points the
+    claim covers: all 28 for VERIFIED, for VERIFIED-UNDER the tadmor residual where its hypothesis holds. Each case is
+    'outside the hypothesis' (Float64 EC on the points the claim covers; not EC only where the hypothesis excludes),
+    'rounding' (Float64 not EC there, BigFloat and exact below 1e-40) or 'not EC in BigFloat' (a false yes)."""
+    sys.path.insert(0, str(HERE))
+    import j0_gate as G  # noqa: PLC0415
+    import julia_blind1 as JB  # noqa: PLC0415
+    import mpmath as mp  # noqa: PLC0415
+    d = json.loads(path.read_text(encoding="utf-8"))
+    rows = [r for r in d["rows"] if r["group"] in ("yes", "blind1") and _kept(r) and r["own_julia_ec"] != "EC"]
+    jd, rd = G.load_julia_side(), G.load_reader_side()
+    out = []
+    with mp.workprec(300):
+        for r in rows:
+            j = jd[(r["set"], r["id"], r["record"])]
+            system, jr = j["package"]["system"], j["julia"]
+            assert jr["bigfloat"].get("which") == jr["float64"].get("which") == r["which"]
+            ex = rd[(r["stack"], r["set"], r["id"])]["exact"]
+            ex = ex.get(r["verdict"], ex)
+            pts = G.points(system)
+            n_d = len(pts) - 4
+            holds = [q.get("holds") for q in ex["points"]]
+            cover = [i for i in range(len(pts)) if r["verdict"] == "VERIFIED" or (holds[i] and i < n_d)]
+
+            def vec(p, num):
+                v = [num(s) for s in p["ok"]] if "ok" in p else None
+                return None if v is None or any(x is None for x in v) else [G._f(x) for x in v]
+
+            vals = {"float64": [vec(p, G._num_f64) for p in jr["float64"]["points"]],
+                    "bigfloat": [vec(p, G._num_big) for p in jr["bigfloat"]["points"]],
+                    "exact": [[mp.mpf(x) for x in q["e"]] if "e" in q else None for q in ex["points"]]}
+
+            def res(i, v):
+                if v is None:
+                    return mp.inf
+                t, c = JB.residuals(system, [pts[i]], [v], 1 if i < n_d else 0, 90)
+                return t if i < n_d else c
+
+            m = {k: max(float(res(i, v[i])) for i in cover) for k, v in vals.items()}
+            outside = max(float(res(i, vals["float64"][i])) for i in range(len(pts)) if i not in cover) \
+                if len(cover) < len(pts) else None
+            kind = ("not EC in BigFloat" if max(m["bigfloat"], m["exact"]) >= EXACT_VANISH
+                    else "outside the hypothesis" if m["float64"] < JB.EC_BELOW else "rounding")
+            out.append({"set": r["set"], "id": r["entry"] or r["id"], "stack": r["stack"], "verdict": r["verdict"],
+                        "system": system, "truth": r["c3_truth"] or r["record_julia_label"],
+                        "points": len(cover), "float64": m["float64"], "bigfloat": m["bigfloat"],
+                        "exact": m["exact"], "float64 outside": outside, "kind": kind})
+    by = collections.defaultdict(list)
+    for x in out:
+        by[x["kind"]].append(x)
+    s = {k: (len({(x["set"], x["id"]) for x in v}), len(v)) for k, v in by.items()}
+    return {"rows": out, "by kind": s, "tolerance": JB.EC_BELOW,
+            "names": {k: sorted({f"{x['set']} {x['id']}" for x in v}) for k, v in by.items()},
+            "max float64 rounding": max((x["float64"] for x in by["rounding"]), default=None),
+            "max float64 outside": max((x["float64"] for x in by["outside the hypothesis"]), default=None),
+            "max bigfloat": max(x["bigfloat"] for x in out), "max exact": max(x["exact"] for x in out)}
+
+
 def counts() -> dict:
-    return {"retro": retro(), "r2 stored": r2_stored()}
+    return {"retro": retro(), "r2 stored": r2_stored(), "refusals": refusals(), "kept not ec": kept_not_ec()}
 
 
 def main() -> int:

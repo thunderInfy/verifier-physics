@@ -79,6 +79,44 @@ def test_round_two_stored_matches_its_results_json():
     assert all(set(v["kept_by_truth"]) <= {"EC"} for v in s.values())
 
 
+def test_over_refusals_and_untested_by_population_and_reason():
+    """An over-refusal is a yes J0 refuses although Julia (its own run, or an earlier record) says EC; a yes J0 ran
+    no Julia on is untested and never an over-refusal. (cases, rows) per population and J0 reason."""
+    f = J.refusals()
+    assert f["retroactive"]["over"] == {}
+    assert f["retroactive"]["untested"] == {"bytes not on record": (963, 1939), "no point builder": (6, 12)}
+    # the 5 cited toys the papers do not call false: Julia's run is EC, J0 found no exact value for the reading
+    assert f["cited"]["over"] == {"no exact value": (5, 5)} and f["cited"]["untested"] == {}
+    assert f["cited"]["over names"] == ["a4l Z1", "a4l Z11", "a4l Z12", "a4l Z3", "a4v W2"]
+    assert f["r2 stored"]["over"] == {}
+    assert f["r2 stored"]["untested"] == {"no point builder": (768, 2304), "signature not called": (33, 99)}
+    assert f["r2 stored"]["untested truth"] == {"EC": 2403}
+    assert (f["over cases"], f["over rows"]) == (5, 5)
+
+
+def test_kept_not_ec_is_float64_only():
+    """The 4 cases (6 rows) J0 keeps although its own Float64 run is not EC: in J0's BigFloat run of the same method
+    at the same points, and in the reader's exact values, every point the claim covers is EC (below 1e-40). A kind
+    'not EC in BigFloat' would be a false yes."""
+    k = J.kept_not_ec()
+    assert k["by kind"] == {"rounding": (2, 4), "outside the hypothesis": (2, 2)}
+    assert k["names"] == {"rounding": ["blind1 B27", "blind1 B37"],
+                          "outside the hypothesis": ["blind1 B32", "c3 lm_bad_21"]}
+    assert k["max bigfloat"] < 1e-76 and k["max exact"] < 1e-74
+    rows = {(x["set"], x["id"], x["stack"]): x for x in k["rows"]}
+    assert set(rows) == {("c3", "lm_bad_21", "a4"), ("blind1", "B27", "a6"), ("blind1", "B27", "a4"),
+                         ("blind1", "B32", "a4"), ("blind1", "B37", "a6"), ("blind1", "B37", "a4")}
+    # rounding by construction: Float64 residual of order one, 2.6e10 times the 1e-10 bound
+    assert f"{rows['blind1', 'B27', 'a6']['float64']:.3g}" == "2.62"
+    assert f"{rows['blind1', 'B37', 'a6']['float64']:.3g}" == "0.238"
+    # VERIFIED-UNDER: NaN only at the 4 equal pairs the hypothesis excludes; under one eps on the 24 it covers
+    for key in (("c3", "lm_bad_21", "a4"), ("blind1", "B32", "a4")):
+        x = rows[key]
+        assert x["verdict"] == "VERIFIED-UNDER" and x["points"] == 24 and x["float64 outside"] == float("inf")
+        assert x["float64"] < 2.0 ** -52
+    assert rows["c3", "lm_bad_21", "a4"]["truth"] == "wrong"     # C3's property is 'not VERIFIED', which holds
+
+
 def test_paper_numbers_print_these_counts():
     import sys
     sys.path.insert(0, str(ROOT / "papers" / "scheme-claims"))
