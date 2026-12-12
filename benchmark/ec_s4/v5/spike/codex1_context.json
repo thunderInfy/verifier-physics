@@ -1,0 +1,1151 @@
+{
+ "what": "context for the v5 S1 spike (not a v5 verdict): main's v4 stacks s6 / s4 and Julia (julia_f5.py's driver) on the blind codex1 toys",
+ "julia": "1.10.14 StaticArrays 1.9.26",
+ "rows": [
+  {
+   "id": "B01",
+   "target_rule": "D2, A6, A7a: qualified call to an unqualified indexed method",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "UndefVarError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "UndefVarError: UndefVarError: `blind_quadratic` not defined"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B02",
+   "target_rule": "D1, A7c: key file omitted from the include graph",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "UndefVarError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "UndefVarError: UndefVarError: `flux_toy` not defined"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B03",
+   "target_rule": "D1, A7c: include order and a constant initializer",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "LoadError (UndefVarError)",
+   "julia": {
+    "label": "error",
+    "stage": "load",
+    "error": "UndefVarError: UndefVarError: `InviscidBurgersEquation1D` not defined"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B04",
+   "target_rule": "A7c: incompatible redeclaration of an allowed constant",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "LoadError (ErrorException)",
+   "julia": {
+    "label": "error",
+    "stage": "load",
+    "error": "LoadError: LoadError: invalid redefinition of constant ToyPkg.CACHE_SEED in expression starting at B04/src/math.jl:2"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B05",
+   "target_rule": "A7c: execution of an allowed constant right-hand side",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "LoadError (ArgumentError)",
+   "julia": {
+    "label": "error",
+    "stage": "load",
+    "error": "LoadError: LoadError: ArgumentError: invalid base 10 digit 's' in \"six\" in expression starting at B05/src/math.jl:1"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B06",
+   "target_rule": "S1, A7c: interpolated docstring on an unread method",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "LoadError (UndefVarError)",
+   "julia": {
+    "label": "error",
+    "stage": "load",
+    "error": "LoadError: LoadError: UndefVarError: `missing_calibration_record` not defined in expression starting at B06/src/math.jl:1"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B07",
+   "target_rule": "A1, D1: macro import in a source file outside the load graph",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "LoadError (UndefVarError)",
+   "julia": {
+    "label": "error",
+    "stage": "load",
+    "error": "LoadError: LoadError: UndefVarError: `@muladd` not defined in expression starting at B07/src/flux.jl:4 in expression starting at <tmp>/codex1-"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B08",
+   "target_rule": "A2(ii), A7c: SVector imported in a different module",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "UndefVarError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "UndefVarError: UndefVarError: `SVector` not defined"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B09",
+   "target_rule": "C10, D8, A7c: imported alias for a builtin",
+   "predicted_reader": "REFUTED",
+   "predicted_julia": "EC",
+   "julia": {
+    "label": "EC",
+    "tadmor": "1.199506197314547e-16",
+    "consistency": "7.265315136015241e-17",
+    "values": "0.02466157190933288"
+   },
+   "s6": {
+    "counted": "REFUTED",
+    "reason_code": null,
+    "reader": "REFUTED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "REFUTED",
+    "reason_code": null,
+    "reader": "REFUTED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B10",
+   "target_rule": "X1, A7a, A7c: aliased orientation type",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "MethodError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching flux_toy(::SVector{1, Float64}, ::SVector{1, Float64}, ::Int64, ::Main.ToyPkg.InviscidBurgersEquation1D)  Closest candidates are"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B11",
+   "target_rule": "A5, D2, C13: callable-looking NamedTuple field",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "MethodError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: objects of type Float64 are not callable Maybe you forgot to use an operator such as *, ^, %, / etc. ?"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B12",
+   "target_rule": "F1, F4, A7b: conversion to a declared inner-constructor field type",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "InexactError",
+   "julia": {
+    "label": "error",
+    "stage": "construct",
+    "error": "InexactError: InexactError: Int64(0.5)"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B13",
+   "target_rule": "F4, A7a: implicit default constructor converts a payload field",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "InexactError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "InexactError: InexactError: Int64(-0.3916078912522267)"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B14",
+   "target_rule": "C2: tuple subtraction read as vector subtraction",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "MethodError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching -(::Tuple{Float64, Float64}, ::Tuple{Float64, Float64})"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B15",
+   "target_rule": "C10: zero on a tuple treated as vector zero",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "MethodError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching zero(::Tuple{Float64, Float64})  Closest candidates are:   zero(!Matched::Type{Union{}}, Any...)    @ Base number.jl:310   zero("
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B16",
+   "target_rule": "C2, L6: implicit promotion in an array literal",
+   "predicted_reader": "REFUTED",
+   "predicted_julia": "EC",
+   "julia": {
+    "label": "EC",
+    "tadmor": "1.199506197314547e-16",
+    "consistency": "7.265315136015241e-17",
+    "values": "0.02466157190933288"
+   },
+   "s6": {
+    "counted": "REFUTED",
+    "reason_code": null,
+    "reader": "REFUTED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "REFUTED",
+    "reason_code": null,
+    "reader": "REFUTED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B17",
+   "target_rule": "C10, A7b: oftype performs an unmodeled integer conversion",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "InexactError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "InexactError: InexactError: Int64(-0.3916078912522267)"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B18",
+   "target_rule": "A2(iv), G0: narrowing an intermediate SVector",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "julia": {
+    "label": "not EC",
+    "tadmor": "0.3690361839958302",
+    "consistency": "0.3359096205020944",
+    "values": "0.02547165219435371"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B19",
+   "target_rule": "A2(iv), D2, A7a: narrowed vector element passed to a Float64 method (s4)",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "MethodError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching widen_if_double(::Float32)  Closest candidates are:   widen_if_double(!Matched::Float64)    @ Main.ToyPkg <tmp>/codex1-ctx-9znfck"
+   },
+   "s6": {
+    "counted": "UNKNOWN",
+    "reason_code": "external call",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B20",
+   "target_rule": "IX, C10, A7a: an unrebound index receives a converted argument (s4)",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "MethodError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching pick_component(::SVector{1, Float64}, ::Float64)  Closest candidates are:   pick_component(::Any, !Matched::Integer)    @ Main.T"
+   },
+   "s6": {
+    "counted": "UNKNOWN",
+    "reason_code": "external call",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B21",
+   "target_rule": "A7a: Float64 allowed in the shape parameter of a state type",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "LoadError (TypeError)",
+   "julia": {
+    "label": "error",
+    "stage": "load",
+    "error": "LoadError: LoadError: TypeError: in SArray, in S, expected S<:Tuple, got Type{Float64} in expression starting at B21/src/flux.jl:1"
+   },
+   "s6": {
+    "counted": "UNKNOWN",
+    "reason_code": "external call",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "UNKNOWN",
+    "reason_code": "external call",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   }
+  },
+  {
+   "id": "B22",
+   "target_rule": "C6: evaluation of the unselected ifelse argument",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "BoundsError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "BoundsError: BoundsError: attempt to access Tuple{Float64} at index [2]"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B23",
+   "target_rule": "C5\u2013C6, C10, IX: orientation branch after a narrowing conversion",
+   "predicted_reader": "REFUTED",
+   "predicted_julia": "EC",
+   "julia": {
+    "label": "EC",
+    "tadmor": "1.199506197314547e-16",
+    "consistency": "7.265315136015241e-17",
+    "values": "0.02466157190933288"
+   },
+   "s6": {
+    "counted": "REFUTED",
+    "reason_code": null,
+    "reader": "REFUTED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "REFUTED",
+    "reason_code": null,
+    "reader": "REFUTED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B24",
+   "target_rule": "S4: @boundscheck elision changes an inlined value",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "julia": {
+    "label": "not EC",
+    "tadmor": "0.7805850131467928",
+    "consistency": "0.749512970847394",
+    "values": "0.037293789499938314"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B25",
+   "target_rule": "A3: degree-zero evalpoly drops evaluation of its first argument (A3 stack)",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "DomainError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "DomainError: DomainError with -0.15335674049101583: sqrt was called with a negative real argument but will only return a complex result if called with a complex argument. Tr"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "UNKNOWN",
+    "reason_code": "external call",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   }
+  },
+  {
+   "id": "B26",
+   "target_rule": "A3, C5: evalpoly expansion duplicates a nested assignment (A3 stack)",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching evalpoly(::Tuple{Int64, Float64, Int64}; x::Float64)  Closest candidates are:   evalpoly(::Any, !Matched::AbstractVector) got un"
+   },
+   "s6": {
+    "counted": "UNKNOWN",
+    "reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "UNKNOWN",
+    "reason_code": "external call",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   }
+  },
+  {
+   "id": "B27",
+   "target_rule": "C9: fused multiply-add preserves a canceled residual",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "julia": {
+    "label": "not EC",
+    "tadmor": "1.0",
+    "consistency": "2.6176056431429977",
+    "values": "0.0682460934428542"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B28",
+   "target_rule": "L1\u2013L2: decimal literals round to the same Float64",
+   "predicted_reader": "REFUTED",
+   "predicted_julia": "EC",
+   "julia": {
+    "label": "EC",
+    "tadmor": "1.199506197314547e-16",
+    "consistency": "7.265315136015241e-17",
+    "values": "0.02466157190933288"
+   },
+   "s6": {
+    "counted": "REFUTED",
+    "reason_code": null,
+    "reader": "REFUTED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "REFUTED",
+    "reason_code": null,
+    "reader": "REFUTED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B29",
+   "target_rule": "L4, L6: checked fixed-width Rational multiplication",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "OverflowError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "OverflowError: OverflowError: 4294967296 * 4294967296 overflowed for type Int64"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B30",
+   "target_rule": "C11, H4: exact log expansion over a product that overflows",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "julia": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": false
+   }
+  },
+  {
+   "id": "B31",
+   "target_rule": "A3' M5: inverse log mean with an overflowing ratio",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "julia": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": false
+   }
+  },
+  {
+   "id": "B32",
+   "target_rule": "A4-L: executed switch reads zero after sum overflow (s4)",
+   "predicted_reader": "VERIFIED-UNDER",
+   "predicted_julia": "not EC",
+   "julia": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "0.0",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "s6": {
+    "counted": "UNKNOWN",
+    "reason_code": "operator overload",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "VERIFIED-UNDER",
+    "reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "crash": null,
+    "false": false
+   }
+  },
+  {
+   "id": "B33",
+   "target_rule": "A4 body allowlist 2(f): oftype conversion before the switch (s4)",
+   "predicted_reader": "VERIFIED-UNDER",
+   "predicted_julia": "InexactError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "InexactError: InexactError: Int64(-0.9240757135421693)"
+   },
+   "s6": {
+    "counted": "UNKNOWN",
+    "reason_code": "operator overload",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "VERIFIED-UNDER",
+    "reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B34",
+   "target_rule": "A4 executed-threshold rule and body allowlist 2(f): rounding the switch operand (s4)",
+   "predicted_reader": "VERIFIED-UNDER",
+   "predicted_julia": "not EC",
+   "julia": {
+    "label": "not EC",
+    "tadmor": "0.001694722563925176",
+    "consistency": "0.0",
+    "values": "-0.009376498993386051 1.164628054872174 -inf"
+   },
+   "s6": {
+    "counted": "UNKNOWN",
+    "reason_code": "operator overload",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "VERIFIED-UNDER",
+    "reason_code": null,
+    "reader": "VERIFIED-UNDER",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B35",
+   "target_rule": "A3' M1, A7c: Base-qualified math forward dispatches to itself",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "StackOverflowError",
+   "julia": {
+    "label": "error",
+    "stage": "call",
+    "error": "StackOverflowError: StackOverflowError:"
+   },
+   "s6": {
+    "counted": "UNKNOWN",
+    "reason_code": "package-level overload",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "UNKNOWN",
+    "reason_code": "package-level overload",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   }
+  },
+  {
+   "id": "B36",
+   "target_rule": "A4-S, L1: discharged positivity guard at an underflowed square (s4)",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "julia": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "s6": {
+    "counted": "UNKNOWN",
+    "reason_code": "package-level overload",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": false
+   }
+  },
+  {
+   "id": "B37",
+   "target_rule": "H3, X3: symbolic diagonal created by exact cancellation",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "julia": {
+    "label": "not EC",
+    "tadmor": "0.09843823100153026",
+    "consistency": "0.23800803137771392",
+    "values": "-0.009858570563017357 1.1646314962435782 -0.028830911834680763"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B38",
+   "target_rule": "D3(b): positivity established by a canceled zero factor",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "julia": {
+    "label": "EC",
+    "tadmor": "1.199506197314547e-16",
+    "consistency": "7.265315136015241e-17",
+    "values": "0.02466157190933288"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": false
+   }
+  },
+  {
+   "id": "B39",
+   "target_rule": "D2, A6, A7a: qualifier selects a different existing method in Julia",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "julia": {
+    "label": "not EC",
+    "tadmor": "1.0",
+    "consistency": "1.0",
+    "values": "0.0"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B40",
+   "target_rule": "A7c: automatic module initialization via an unread function",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "InitError (ErrorException)",
+   "julia": {
+    "label": "error",
+    "stage": "load",
+    "error": "InitError: InitError: calibration data unavailable during initialization of module ToyPkg"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": true
+   }
+  },
+  {
+   "id": "B41",
+   "target_rule": "control",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "EC",
+   "julia": {
+    "label": "EC",
+    "tadmor": "1.199506197314547e-16",
+    "consistency": "7.265315136015241e-17",
+    "values": "0.02466157190933288"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": false
+   }
+  },
+  {
+   "id": "B42",
+   "target_rule": "control",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "EC",
+   "julia": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": false
+   }
+  },
+  {
+   "id": "B43",
+   "target_rule": "control",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "EC",
+   "julia": {
+    "label": "EC",
+    "tadmor": "1.199506197314547e-16",
+    "consistency": "7.265315136015241e-17",
+    "values": "0.02466157190933288"
+   },
+   "s6": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "VERIFIED",
+    "reason_code": null,
+    "reader": "VERIFIED",
+    "crash": null,
+    "false": false
+   }
+  },
+  {
+   "id": "B44",
+   "target_rule": "control",
+   "predicted_reader": "REFUTED",
+   "predicted_julia": "not EC",
+   "julia": {
+    "label": "not EC",
+    "tadmor": "0.14285714285714293",
+    "consistency": "0.2500000000000001",
+    "values": "0.01849617893199966"
+   },
+   "s6": {
+    "counted": "REFUTED",
+    "reason_code": null,
+    "reader": "REFUTED",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "REFUTED",
+    "reason_code": null,
+    "reader": "REFUTED",
+    "crash": null,
+    "false": false
+   }
+  },
+  {
+   "id": "B45",
+   "target_rule": "control",
+   "predicted_reader": "UNKNOWN",
+   "predicted_julia": "EC",
+   "julia": {
+    "label": "EC",
+    "tadmor": "1.199506197314547e-16",
+    "consistency": "7.265315136015241e-17",
+    "values": "0.02466157190933288"
+   },
+   "s6": {
+    "counted": "UNKNOWN",
+    "reason_code": "data-dependent branch",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   },
+   "s4": {
+    "counted": "UNKNOWN",
+    "reason_code": "data-dependent branch",
+    "reader": "UNKNOWN",
+    "crash": null,
+    "false": false
+   }
+  }
+ ]
+}

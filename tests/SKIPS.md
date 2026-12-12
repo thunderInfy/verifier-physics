@@ -53,6 +53,7 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_ec_s4_v4_a2x.py:193` | `test_julia_live_rebound_index_throws` | expected | No Julia binary, or StaticArrays not loadable in its environment (CI has neither; the check needs the real package by design). |
 | `test_ec_s4_v4_ix.py:214` | `test_julia_live_rebound_index_throws` | expected | No Julia binary, or StaticArrays not loadable in its environment (CI has neither; the check needs the real package by design). |
 | `test_ec_s4_v4_a4v.py:141` | `test_sliver_point_takes_the_series_branch_in_julia` | expected | No Julia binary (CI has none); the check needs Julia 1.10.14 by design. |
+| `test_ec_s4_v5_spike.py:116` | `needs_julia` | expected | No Julia binary, no StaticArrays depot under `office-persist/w0708`, or no Trixi.jl clone under `office-persist` (CI has none); the live IR-hash check needs all three by design. |
 | `test_ec_s4_v4_a4l.py:172` | `test_julia_on_the_toys_main_read_wrongly` | expected | No Julia binary (CI has none); the committed record is checked before the skip, the rerun needs Julia 1.10.14 by design. |
 | `test_ec_s4_v4_a4s.py:154` | `test_julia_on_the_boundary_toys` | expected | No Julia binary (CI has none); the committed record is checked before the skip, the rerun needs Julia 1.10.14 by design. |
 | `test_ec_s4_v4_a6.py:285` | `test_julia_cross_check_live` | expected | No Julia binary (CI has none). |
