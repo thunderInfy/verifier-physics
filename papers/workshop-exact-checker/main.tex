@@ -78,37 +78,46 @@ the solvers agreed; the fixed checker calls such input ill-posed.
 % ====================================================================================================
 \section{Introduction}\label{sec:intro}
 
-Claims about numerical schemes (``monotone under CFL $\le c$'') are checked by reviewers reading the paper. We know of no tool that, given a scheme and such a claim, returns a counterexample or an identity a proof
-assistant checks; our searches could have missed one. Many such claims concern one finite formula, the scheme's
+Claims about numerical schemes (``monotone under CFL $\le c$'') are checked by reviewers reading the paper. Tools
+exist for parts of this: abstract interpretation certifies CFL and total-variation bounds for some nonlinear schemes
+\cite{laurel2025phocus}, a DSL pipeline proves stability and conservation of the solvers it constructs
+\cite{shockconfidence2025}, cylindrical algebraic decomposition derives von Neumann conditions \cite{martin2012},
+and NodePy computes SSP coefficients \cite{nodepy2020}. In a literature search (December 2026) we found none that
+takes a given scheme and a named property and returns an exact counterexample or a certificate a proof assistant
+replays. Many such claims concern one finite formula, the scheme's
 update: conservation is an identity, monotonicity or TVD under a CFL condition an inequality, and classical
 theorems carry these to the limit of fine grids \cite{laxwendroff1960,crandallmajda1980}. We describe an exact
 checker for them (Section~\ref{sec:method}), test it (Section~\ref{sec:results}), and say what failed and what is
-not shown (Section~\ref{sec:limits}). Every number is generated from the records; Appendix~\ref{app:sources}
+not shown (Section~\ref{sec:limits}). Appendix~\ref{app:sources}
 lists the record and script behind every number.
 
 % ====================================================================================================
 \section{Related work}\label{sec:related}
 
-Computer algebra automates stability analysis of schemes \cite{wirth1980,ganzha1999,martin2012};
-quantifier elimination \cite{hongliskasteinberg1997} decides our inequality claims and can return the sharp bound,
-where our checker takes the bound as given. In proof assistants, Coq proofs cover one scheme \cite{boldo2010} and
-the Lax equivalence theorem \cite{tekriwal2021}, and nonlinear real inequalities have been proved from certificates
-a prover checks \cite{harrison2007,solovyev2013}. SMT solvers \cite{dreal2013,z3,cvc5} and quantifier elimination decide the same sentences as
-our checker once they are written, and two SMT solvers \cite{z3,cvc5} decided \rn{diff.nc.unknown.coverage} cases
-our checker left at \U{} (Section~\ref{sec:differential}). We contribute no new decision procedure. The paper
-contributes four things. (a)~A library of claim kinds whose formal statements are written once, in one place a
-reviewer can read: a user names a property (``monotone under CFL $\le c$'') and writes no logic, and a
-formalisation error lives in that one place. (b)~An answer that is \V, \R{} or \U, printed with the premises it
-used. (c)~Evidence a third party can check without trusting us: an exact rational counterexample for each \R{} and,
-for many \V{}s, a Farkas certificate that Lean replays. (d)~An evaluation against z3 and cvc5 that found a blind
-spot all three shared, claims over an empty domain read as \V{} (Section~\ref{sec:limits}); a differential test of
-the logic alone cannot catch it. These are supported on the cases tested.
+Computer algebra automates stability analysis of schemes \cite{wirth1980,ganzha1999,martin2012}, and quantifier
+elimination \cite{hongliskasteinberg1997} can return the sharp bound where our checker takes a bound as given. Coq
+proofs cover one scheme \cite{boldo2010} and the Lax equivalence theorem \cite{tekriwal2021}; nonlinear real
+inequalities have been proved from certificates a prover checks \cite{harrison2007,solovyev2013}; generated
+finite-difference code has been verified against its specification \cite{hueckelheim2017}. Phocus
+\cite{laurel2025phocus} returns sound bounds for the schemes its abstract transformers support, and the DSL pipeline
+\cite{shockconfidence2025} proves properties of the solvers built in its DSL; our checker takes a given update
+formula and returns an exact counterexample, a Farkas certificate that Lean replays, or \U{} when it has neither.
+SMT solvers \cite{dreal2013,z3,cvc5} and quantifier elimination decide the same sentences once they are written,
+and z3 and cvc5 decided \rn{diff.nc.unknown.coverage} cases our checker left at \U{}
+(Section~\ref{sec:differential}). We contribute no new decision procedure. The paper contributes four things.
+(a)~A library of claim kinds whose formal statements are written once, in one place a reviewer can read: a user
+names a property (``monotone under CFL $\le c$'') and writes no logic, and a formalisation error lives in that one
+place. (b)~An answer that is \V, \R{} or \U, printed with the premises it used. (c)~Evidence a third party can
+check without trusting us: an exact rational counterexample for each \R{} and, for many \V{}s, a Farkas certificate
+that Lean replays. (d)~An evaluation against z3 and cvc5 that found a blind spot all three shared, claims over an
+empty domain read as \V{} (Section~\ref{sec:limits}); a differential test of the logic alone cannot catch it. These
+are supported on the cases tested.
 
 % ====================================================================================================
 \section{The checker}\label{sec:method}
 
-\paragraph{Claims.} This section describes the checker at commit \code{cfae29c} (12 December 2026); the runs of
-Section~\ref{sec:results} were made earlier, and the Lean runs name their commits. The input is a \emph{named
+\paragraph{Claims.} We describe the checker at commit \code{cfae29c} (12 December 2026); the runs of
+Section~\ref{sec:results} are earlier. The input is a \emph{named
 claim}: a \emph{claim kind}, a named property with a fixed formal statement (\rn{families.kinds} kinds, e.g.\ \code{conservative}, \code{monotone\_\allowbreak{}under\_\allowbreak{}cfl},
 \code{entropy\_\allowbreak{}stable\_\allowbreak{}tadmor}, \code{ssp\_\allowbreak{}coefficient}), applied to a \emph{spec}, the file holding a
 scheme's numerical flux and the equation's flux. Expressions are normalised with $|x| = \sqrt{x^2}$, and $\max$,
@@ -121,7 +130,7 @@ the printed premises.
 \begin{figure}[t]\centering
 \input{arch_figure.tex}
 \caption{The checker's pipeline. Up to the certificate it is exact Python (trusted; tested, unproven); a
-separate module re-evaluates point counterexamples; Lean replays parts of the certificate.}\label{fig:arch}
+separate module re-evaluates point counterexamples; Lean replays certificate parts.}\label{fig:arch}
 \end{figure}
 
 \paragraph{The relation table and the judge.} A \emph{check} is \emph{exact} (\code{Fraction} arithmetic) or
@@ -159,7 +168,7 @@ u^2/2$, the scheme is $u_i^{n+1} = H(u_{i-1}, u_i, u_{i+1}) = u_i - \lambda\bigl
 u_i)\bigr)$, $\lambda = \Delta t/\Delta x$, with $F(u_L, u_R) = \tfrac12(f(u_L) + f(u_R)) - \tfrac12\max(|u_L|,
 |u_R|)(u_R - u_L)$ \cite{rusanov1961}. We read the sentence as \code{monotone\_under\_cfl} with $c = 1$: for every
 $\lambda > 0$ and all states with $\lambda|u_j| \le 1$ (the \emph{CFL box}), $H$ is non-decreasing in each
-argument. This is our reading; another intended meaning needs another reading.
+argument. Another intended meaning needs another reading.
 
 \paragraph{\R{} at $c = 1$.} The check splits each $|x|$ into closed \emph{sign cells} $x \ge 0$, $x \le 0$,
 where $H$ and its partials are polynomials, and tries to prove every partial $\ge 0$ on each. At $c = 1$ that
@@ -171,8 +180,8 @@ fails, and a search returns, exactly, $\lambda = 1$ and the state $(u_{i-1}, u_i
 \paragraph{\V{} at $c = 1/3$.} On each of \rn{rusanov.third.cells} sign cells the check writes each partial
 derivative (\rn{rusanov.third.partials} in all) as a non-negative constant plus a non-negative combination of the
 inequalities defining the cell and the CFL box: a \emph{Farkas identity}, checked by expanding both sides. On the
-cell $u_i \ge u_{i\pm1} \ge 0$, with $w_j = \lambda u_j$, the certificate for the middle partial is (the last
-constraint is the CFL box)
+cell $u_i \ge u_{i\pm1} \ge 0$, with $w_j = \lambda u_j$, the middle partial's certificate is (last
+constraint: the CFL box)
 \input{farkas_identity.tex}
 At $c = 334/1000$ and $c = 1/2$ it returns \R, each with its own pair.
 
@@ -187,7 +196,7 @@ update and $\code{MonotoneOn3}\ C\ H$ saying that $H$ is ordered on every ordere
 (\rn{sharp.theorems} theorems with a side condition, standard axioms only). The label is ``proven (Lean)'', with no
 upper end on $c$; with the \V{} at $c = 1/3$, $1/3$ is the largest bound under our reading. The family is ours
 (from the partial $1 - 3c$ at $w_i = c$, $w_{i\pm1} = -c$), and neither the check nor Lean trusts it. Tests at
-\rn{sharp.tested} rational values of $c$, in the spec's $H$ and in an independent one, are tests only.
+\rn{sharp.tested} rational values of $c$, in the spec's $H$ and an independent one, are tests only.
 
 \subsection{Differential test against z3 and cvc5}\label{sec:differential}
 
@@ -224,7 +233,7 @@ not compared: both solvers timed out at \rv{diff.limit}\,s & \rv{diff.nc.timeout
 \end{table}
 
 \paragraph{Result.} No answer disagreed (Table~\ref{tab:diff}); \rn{diff.notcompared} could not be compared. In
-\rn{diff.fails.unchecked} agreeing cases no solver model could be checked exactly (it held irrational values), so
+\rn{diff.fails.unchecked} agreeing cases no solver model could be checked exactly (irrational values), so
 agreement there rests on the sat answer (as preregistered; the checker's witness is exact). Of the
 \rn{diff.nc.unknown} cases the checker left at \U{} and the solvers decided, \rn{diff.nc.unknown.coverage} are a
 coverage loss of the checker; in \rn{diff.nc.unknown.pair} our encoding counts an invalid entropy pair as
@@ -238,7 +247,7 @@ theorems. The planner failed on the other \rn{lean.pin.notaccepted} (\rn{lean.pi
 \rn{lean.pin.heartbeat} heartbeat cap); no verdict changed. After two planner fixes, the run at commit \code{\rn{lean.fixed.commit}} accepted
 \rn{lean.fixed.pin.accepted} of \rn{lean.fixed.pin.theorems} over the pin's specs, and \rn{lean.fixed.accepted} of
 \rn{lean.fixed.theorems} over all \rn{lean.fixed.specs} specs. \emph{Acceptance guarantees} that the statement our
-Python wrote type-checks in Lean and is proved from Lean's standard axioms alone. \emph{It does not guarantee} that
+Python wrote type-checks in Lean and is proved from the standard axioms alone. \emph{It does not guarantee} that
 the statement is the right reading of the claim (no independent reader checked our readings), that the cells cover
 every state, or anything about float64 code: empirical checks are never replayed.
 
@@ -268,7 +277,7 @@ reader, statements it could not read were skipped and the rest certified: a fals
 empty-domain \V{}s above, we know of no verdict in this paper that they change.
 
 \paragraph{Scope.} One space dimension; scalar laws (plus $2\times2$ systems for a few kinds); three-point stencils
-(five-point for limited schemes of linear advection); polynomials, $|\cdot|$, $\min$, $\max$, minmod, square roots
+(five-point for limited linear advection); polynomials, $|\cdot|$, $\min$, $\max$, minmod, square roots
 of even powers, division only by monomials (except in \code{stated\_identity}). Anything else is meant to return
 \U{} (fault 1 was a breach); the global order of a nonlinear scheme is empirical only.
 
