@@ -129,4 +129,19 @@ Levels:
 
 Wall time: `lake env lean` on one file per unit (the generic lemmas, the per-cell facts and the whole-domain theorem), import included, on lean-build (8 CPUs).
 
+## Lean-proved monotonicity of H (the gluing step)
+
+Generated from `benchmark/sign_cover/lean_gluing_results.json`. The step the levels above leave out, from the per-cell facts to H non-decreasing, is a Lean theorem here: the generic lemmas `SignCover.monotoneOn_of_local_deriv` (a function continuous on [a, b] that equals, to the right of every point, a differentiable function with derivative >= 0 is monotone on [a, b]) and `SignCover.SplitTree.right_cell` (a split tree whose nodes are polynomials along a line has, at every t, one cell containing all of [t, t + eps)), joined in `SignCover.monotoneOn_of_cells`, applied to each unit's split tree restricted to the axis of each stencil argument, with each leaf's facts from the leaf theorems the whole-domain theorem cites. For fixed lam the CFL region is a box, so a segment of an axis inside it is any part of that axis's slice of it. The levels and counts above are not changed by this section.
+
+| unit | theorem | Lean | wall s |
+|---|---|---|---:|
+| benchmark/scheme-claims ["../../schemes/burgers-engquist-osher.json", {}] | u0_monotone | not run |  |
+| benchmark/scheme-claims ["../../schemes/burgers-rusanov.json", {}] | u1_monotone | not run |  |
+| schemes/advection-lax-friedrichs.json | u2_monotone | not run |  |
+| schemes/advection-upwind.json | u3_monotone | not run |  |
+| schemes/broken-burgers-nonconservative.json | u4_monotone | not run |  |
+| schemes/burgers-engquist-osher.json | u5_monotone | not run |  |
+| schemes/burgers-lax-friedrichs.json | u6_monotone | not run |  |
+| schemes/burgers-rusanov.json | u7_monotone | not run |  |
+
 Not covered: the per-cell label of `tvd_harten` (cells pruned when lower-dimensional, so the leaves are not a full split tree) and of `depth_positivity_exact` (square roots of g*h kept as variables, so H is not equal to the cell polynomial, only bounded through it) stays `Lean, per cell + cover in Python`.

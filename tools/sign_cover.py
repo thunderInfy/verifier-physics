@@ -125,6 +125,254 @@ end SignCover
 """
 PREAMBLE = lean_cert.PREAMBLE + "\n\n" + GENERIC
 
+# The gluing step (H non-decreasing from the per-cell facts), stated once, in front of the gluing files only (not in
+# lean/, for the same reason as GENERIC); it needs more of Mathlib than PhysVerify.Scheme imports.
+GLUING = """\
+namespace SignCover
+
+open Set Filter Topology
+
+/-- Step 1, local monotonicity glued: f continuous on [a, b] and monotone on some [t, c], c > t, at every
+t ∈ [a, b) is monotone on [a, b]. -/
+theorem monotoneOn_of_local_mono {f : ℝ → ℝ} {a b : ℝ} (hf : ContinuousOn f (Icc a b))
+    (h : ∀ t ∈ Ico a b, ∃ c, t < c ∧ MonotoneOn f (Icc t c)) : MonotoneOn f (Icc a b) := by
+  intro x hx y hy hxy
+  have hsub : Icc x b ⊆ {z | f x ≤ f z} := by
+    apply IsClosed.Icc_subset_of_forall_mem_nhdsWithin
+    · have hc := (hf.mono (Icc_subset_Icc hx.1 le_rfl)).preimage_isClosed_of_isClosed isClosed_Icc
+        (isClosed_Ici (a := f x))
+      rw [inter_comm]
+      exact hc
+    · exact le_refl (f x)
+    · rintro z ⟨hz, hzI⟩
+      obtain ⟨c, hzc, hmono⟩ := h z ⟨le_trans hx.1 hzI.1, hzI.2⟩
+      rw [mem_nhdsGT_iff_exists_Ioo_subset]
+      refine ⟨c, hzc, fun w hw => ?_⟩
+      have : f z ≤ f w := hmono ⟨le_rfl, hzc.le⟩ ⟨hw.1.le, hw.2.le⟩ hw.1.le
+      exact le_trans hz this
+  exact hsub ⟨hxy, hy.2⟩
+
+/-- Step 1 (the generic 1D gluing lemma): f continuous on [a, b]; at every t ∈ [a, b) some p agrees with f on
+(t, t + ε) ∩ (-∞, b] and is differentiable there with derivative ≥ 0. Then f is monotone on [a, b]. -/
+theorem monotoneOn_of_local_deriv {f : ℝ → ℝ} {a b : ℝ} (hf : ContinuousOn f (Icc a b))
+    (h : ∀ t ∈ Ico a b, ∃ ε > 0, ∃ p : ℝ → ℝ, ∀ s ∈ Ioo t (t + ε), s ≤ b →
+      f s = p s ∧ DifferentiableAt ℝ p s ∧ 0 ≤ deriv p s) : MonotoneOn f (Icc a b) := by
+  apply monotoneOn_of_local_mono hf
+  intro t ht
+  obtain ⟨ε, hε, p, hp⟩ := h t ht
+  refine ⟨min (t + ε / 2) b, lt_min (by linarith) ht.2, ?_⟩
+  have hin : ∀ s ∈ Ioo t (min (t + ε / 2) b), s ∈ Ioo t (t + ε) ∧ s ≤ b := fun s hs =>
+    ⟨⟨hs.1, by linarith [hs.2.trans_le (min_le_left _ _)]⟩, (hs.2.trans_le (min_le_right _ _)).le⟩
+  have heq : ∀ s ∈ Ioo t (min (t + ε / 2) b), f =ᶠ[𝓝 s] p := fun s hs =>
+    Filter.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hs) (fun w hw => (hp w (hin w hw).1 (hin w hw).2).1)
+  apply monotoneOn_of_deriv_nonneg (convex_Icc _ _)
+  · exact hf.mono (Icc_subset_Icc ht.1 (min_le_right _ _))
+  · rw [interior_Icc]
+    intro s hs
+    exact ((hp s (hin s hs).1 (hin s hs).2).2.1.congr_of_eventuallyEq (heq s hs)).differentiableWithinAt
+  · rw [interior_Icc]
+    intro s hs
+    rw [(heq s hs).deriv_eq]
+    exact (hp s (hin s hs).1 (hin s hs).2).2.2
+
+/-- Horner evaluation c₀ + t (c₁ + t (c₂ + …)): a univariate polynomial with real coefficients. -/
+def horner : List ℝ → ℝ → ℝ
+  | [], _ => 0
+  | c :: cs, t => c + t * horner cs t
+
+/-- Its derivative. -/
+def hornerD : List ℝ → ℝ → ℝ
+  | [], _ => 0
+  | _ :: cs, t => horner cs t + t * hornerD cs t
+
+theorem hasDerivAt_horner (cs : List ℝ) (t : ℝ) : HasDerivAt (horner cs) (hornerD cs t) t := by
+  induction cs with
+  | nil => simpa [horner, hornerD] using hasDerivAt_const t (0 : ℝ)
+  | cons c cs ih =>
+    have h : HasDerivAt (fun x => c + x * horner cs x) (horner cs t + t * hornerD cs t) t := by
+      have h0 := ((hasDerivAt_id' t).mul ih).const_add c
+      simpa using h0
+    have e : horner (c :: cs) = fun x => c + x * horner cs x := by
+      funext x
+      simp [horner]
+    rw [e]
+    exact h
+
+theorem continuous_horner (cs : List ℝ) : Continuous (horner cs) :=
+  continuous_iff_continuousAt.mpr fun t => (hasDerivAt_horner cs t).continuousAt
+
+noncomputable def toPoly : List ℝ → Polynomial ℝ
+  | [] => 0
+  | c :: cs => Polynomial.C c + Polynomial.X * toPoly cs
+
+theorem eval_toPoly (cs : List ℝ) (t : ℝ) : (toPoly cs).eval t = horner cs t := by
+  induction cs with
+  | nil => simp [toPoly, horner]
+  | cons c cs ih => simp [toPoly, horner, ih]
+
+/-- A polynomial that is not identically zero has no zero on some (t, t + ε). -/
+theorem horner_right_isolated (cs : List ℝ) (t : ℝ) :
+    ∃ ε > 0, (∀ s ∈ Ioo t (t + ε), horner cs s ≠ 0) ∨ (∀ s, horner cs s = 0) := by
+  by_cases h : ∀ s, horner cs s = 0
+  · exact ⟨1, one_pos, Or.inr h⟩
+  · obtain ⟨s0, hs0⟩ := not_forall.mp h
+    have hp : toPoly cs ≠ 0 := by
+      intro hp
+      apply hs0
+      rw [← eval_toPoly, hp, Polynomial.eval_zero]
+    have hfin : {x | horner cs x = 0}.Finite := by
+      refine (Polynomial.finite_setOf_isRoot hp).subset ?_
+      intro x hx
+      simp only [Set.mem_setOf_eq] at hx ⊢
+      rw [Polynomial.IsRoot, eval_toPoly]
+      exact hx
+    have hcl : IsClosed ({x | horner cs x = 0} \\ {t}) := (hfin.subset diff_subset).isClosed
+    have hnot : t ∉ ({x | horner cs x = 0} \\ {t}) := fun h => h.2 rfl
+    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hcl.isOpen_compl t hnot
+    refine ⟨ε, hε, Or.inl ?_⟩
+    intro s hs hzero
+    have hsb : s ∈ Metric.ball t ε := by
+      rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+      constructor <;> linarith [hs.1, hs.2]
+    exact hball hsb ⟨hzero, fun h' => by rw [mem_singleton_iff] at h'; linarith [hs.1]⟩
+
+/-- A continuous function with no zero on (t, t + ε) (or none at all) that is ≥ 0 at t + ε/2 is ≥ 0 on [t, t + ε). -/
+theorem nonneg_on_Ico {g : ℝ → ℝ} {t ε : ℝ} (hε : 0 < ε) (hc : Continuous g)
+    (h : (∀ s ∈ Ioo t (t + ε), g s ≠ 0) ∨ (∀ s, g s = 0)) (hm : 0 ≤ g (t + ε / 2)) :
+    ∀ s ∈ Ico t (t + ε), 0 ≤ g s := by
+  rcases h with h | h
+  · have hmI : t + ε / 2 ∈ Ioo t (t + ε) := ⟨by linarith, by linarith⟩
+    have hpos : 0 < g (t + ε / 2) := lt_of_le_of_ne hm (fun e => h _ hmI e.symm)
+    intro s hs
+    by_contra hneg'
+    have hneg : g s < 0 := not_le.mp hneg'
+    have h0 : (0 : ℝ) ∈ uIcc (g s) (g (t + ε / 2)) := mem_uIcc.mpr (Or.inl ⟨hneg.le, hpos.le⟩)
+    obtain ⟨r, hr, hr0⟩ := intermediate_value_uIcc hc.continuousOn h0
+    have hrs : r ≠ s := fun e => by rw [e] at hr0; linarith
+    have hrm : r ≠ t + ε / 2 := fun e => by rw [e] at hr0; linarith
+    apply h r _ hr0
+    rcases mem_uIcc.mp hr with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · exact ⟨lt_of_le_of_lt hs.1 (lt_of_le_of_ne h1 (Ne.symm hrs)), by linarith⟩
+    · exact ⟨by linarith, lt_of_lt_of_le (lt_of_le_of_ne h2 hrs) hs.2.le⟩
+  · intro s _
+    rw [h s]
+
+/-- Every node of a split tree over ℝ is a polynomial. -/
+def SplitTree.AllPoly : SplitTree ℝ → Prop
+  | .leaf _ => True
+  | .node x p n => (∃ cs : List ℝ, ∀ s, x s = horner cs s) ∧ p.AllPoly ∧ n.AllPoly
+
+/-- No node changes sign on (t, t + ε) (or it is identically zero). -/
+def SplitTree.Tame (t ε : ℝ) : SplitTree ℝ → Prop
+  | .leaf _ => True
+  | .node x p n => ((∀ s ∈ Ioo t (t + ε), x s ≠ 0) ∨ (∀ s, x s = 0)) ∧ p.Tame t ε ∧ n.Tame t ε
+
+theorem SplitTree.tame_mono (T : SplitTree ℝ) {t ε δ : ℝ} (hδ : δ ≤ ε) (h : T.Tame t ε) : T.Tame t δ := by
+  induction T with
+  | leaf i => trivial
+  | node x p n ihp ihn =>
+    refine ⟨?_, ihp h.2.1, ihn h.2.2⟩
+    rcases h.1 with h1 | h1
+    · exact Or.inl fun s hs => h1 s ⟨hs.1, by linarith [hs.2]⟩
+    · exact Or.inr h1
+
+theorem SplitTree.tame_exists (T : SplitTree ℝ) (hT : T.AllPoly) (t : ℝ) : ∃ ε > 0, T.Tame t ε := by
+  induction T with
+  | leaf i => exact ⟨1, one_pos, trivial⟩
+  | node x p n ihp ihn =>
+    obtain ⟨⟨cs, hx⟩, hp, hn⟩ := hT
+    obtain ⟨ε0, h0, hx0⟩ := horner_right_isolated cs t
+    obtain ⟨ε1, h1, hp1⟩ := ihp hp
+    obtain ⟨ε2, h2, hn2⟩ := ihn hn
+    refine ⟨min ε0 (min ε1 ε2), lt_min h0 (lt_min h1 h2), ?_, ?_, ?_⟩
+    · rcases hx0 with h | h
+      · exact Or.inl fun s hs => by
+          rw [hx s]
+          exact h s ⟨hs.1, by linarith [hs.2, min_le_left ε0 (min ε1 ε2)]⟩
+      · exact Or.inr fun s => by rw [hx s]; exact h s
+    · exact p.tame_mono (le_trans (min_le_right _ _) (min_le_left _ _)) hp1
+    · exact n.tame_mono (le_trans (min_le_right _ _) (min_le_right _ _)) hn2
+
+theorem SplitTree.atoms_tame (T : SplitTree ℝ) (hT : T.AllPoly) {t ε : ℝ} (h : T.Tame t ε) :
+    ∀ c ∈ T.paths, ∀ a ∈ c.2, Continuous a ∧ ((∀ s ∈ Ioo t (t + ε), a s ≠ 0) ∨ (∀ s, a s = 0)) := by
+  induction T with
+  | leaf i =>
+    intro c hc a ha
+    simp [SplitTree.paths] at hc
+    subst hc
+    simp at ha
+  | node x p n ihp ihn =>
+    obtain ⟨⟨cs, hx⟩, hp, hn⟩ := hT
+    have hxc : Continuous x := by
+      have : x = horner cs := funext hx
+      rw [this]
+      exact continuous_horner cs
+    intro c hc a ha
+    simp only [SplitTree.paths, List.mem_append, List.mem_map] at hc
+    rcases hc with ⟨d, hd, rfl⟩ | ⟨d, hd, rfl⟩
+    · rcases List.mem_cons.mp ha with rfl | ha'
+      · exact ⟨hxc, h.1⟩
+      · exact ihp hp h.2.1 d hd a ha'
+    · rcases List.mem_cons.mp ha with rfl | ha'
+      · refine ⟨hxc.neg, ?_⟩
+        rcases h.1 with h1 | h1
+        · exact Or.inl fun s hs e => h1 s hs (neg_eq_zero.mp e)
+        · exact Or.inr fun s => by simp [h1 s]
+      · exact ihn hn h.2.2 d hd a ha'
+
+/-- Step 2 (the cell lemma): for a split tree whose nodes are polynomials along the line, at every t some cell
+holds on all of [t, t + ε). -/
+theorem SplitTree.right_cell (T : SplitTree ℝ) (hT : T.AllPoly) (t : ℝ) :
+    ∃ ε > 0, ∃ c ∈ T.paths, ∀ a ∈ c.2, ∀ s ∈ Ico t (t + ε), 0 ≤ a s := by
+  obtain ⟨ε, hε, hTame⟩ := T.tame_exists hT t
+  obtain ⟨c, hc, ha⟩ := cover T (t + ε / 2)
+  refine ⟨ε, hε, c, hc, fun a hac => ?_⟩
+  obtain ⟨hcont, htame⟩ := T.atoms_tame hT hTame c hc a hac
+  exact nonneg_on_Ico hε hcont htame (ha a hac)
+
+/-- Q i on the cell of every leaf i. -/
+def SplitTree.UnderI {V : Type} (Q : Nat → V → Prop) : SplitTree V → (V → Prop) → Prop
+  | .leaf i, ctx => ∀ v, ctx v → Q i v
+  | .node x p n, ctx => p.UnderI Q (fun v => ctx v ∧ 0 ≤ x v) ∧ n.UnderI Q (fun v => ctx v ∧ 0 ≤ -x v)
+
+theorem underI_paths {V : Type} (t : SplitTree V) (Q : Nat → V → Prop) (ctx : V → Prop) (h : t.UnderI Q ctx) :
+    ∀ c ∈ t.paths, ∀ v, ctx v → (∀ a ∈ c.2, 0 ≤ a v) → Q c.1 v := by
+  induction t generalizing ctx with
+  | leaf i =>
+    intro c hc v hv _
+    simp [SplitTree.paths] at hc
+    subst hc
+    exact h v hv
+  | node x p n ihp ihn =>
+    intro c hc v hv ha
+    simp only [SplitTree.paths, List.mem_append, List.mem_map] at hc
+    rcases hc with ⟨d, hd, rfl⟩ | ⟨d, hd, rfl⟩
+    · exact ihp _ h.1 d hd v ⟨hv, ha x (by simp)⟩ (fun a ha' => ha a (List.mem_cons_of_mem _ ha'))
+    · exact ihn _ h.2 d hd v ⟨hv, ha (fun v => -x v) (by simp)⟩ (fun a ha' => ha a (List.mem_cons_of_mem _ ha'))
+
+/-- Steps 1 and 2 together: f continuous on [a, b]; a split tree over ℝ with polynomial nodes; on the cell of each
+leaf i (within [a, b]) f equals the polynomial CS i and its derivative is ≥ 0. Then f is monotone on [a, b]. -/
+theorem monotoneOn_of_cells {f : ℝ → ℝ} {a b : ℝ} (hf : ContinuousOn f (Icc a b)) (T : SplitTree ℝ)
+    (hT : T.AllPoly) (CS : Nat → List ℝ)
+    (hU : T.UnderI (fun i s => f s = horner (CS i) s ∧ 0 ≤ hornerD (CS i) s) (fun s => s ∈ Icc a b)) :
+    MonotoneOn f (Icc a b) := by
+  apply monotoneOn_of_local_deriv hf
+  intro t ht
+  obtain ⟨ε, hε, c, hc, hcell⟩ := T.right_cell hT t
+  refine ⟨ε, hε, horner (CS c.1), fun s hs hsb => ?_⟩
+  have hQ := underI_paths T _ _ hU c hc s ⟨le_trans ht.1 hs.1.le, hsb⟩
+    (fun a ha => hcell a ha s ⟨hs.1.le, hs.2⟩)
+  exact ⟨hQ.1, (hasDerivAt_horner _ s).differentiableAt, by rw [(hasDerivAt_horner _ s).deriv]; exact hQ.2⟩
+
+end SignCover
+"""
+GIMPORTS = ("Mathlib.Analysis.Calculus.Deriv.MeanValue", "Mathlib.Algebra.Polynomial.Roots",
+            "Mathlib.Topology.Order.IntermediateValue", "Mathlib.Topology.Algebra.Order.Field",
+            "Mathlib.Tactic.LinearCombination")
+GMODULE = MODULE + "".join(f"\nimport {m}" for m in GIMPORTS)      # check_batch writes `import {module}`
+GPREAMBLE = PREAMBLE + "\n\n" + GLUING
+GLUE_RESULTS = OUT / "lean_gluing_results.json"
+
 
 # ---------------------------------------------------------------- the split tree
 
@@ -419,6 +667,150 @@ def source(items: list) -> str:
     return f"import {MODULE}\nopen {OPENS}\n\n{PREAMBLE}\n" + "".join(lean_backend._theorem(*it) + "\n" for it in items)
 
 
+# ---------------------------------------------------------------- the gluing: H non-decreasing (monotonicity)
+
+def _line_coeffs(p: P.Poly, x: str) -> list:
+    """[c_0, c_1, ...] with p = sum c_j * x^j, each c_j a polynomial in the other variables."""
+    by: dict = {}
+    for m, c in p.items():
+        j = dict(m).get(("v", x), 0)
+        rest = tuple((a, k) for a, k in m if a != ("v", x))
+        by.setdefault(j, {})[rest] = by.setdefault(j, {}).get(rest, 0) + c
+    return [by.get(j, {}) for j in range(max(by, default=-1) + 1)]
+
+
+def _horner(p: P.Poly, x: str, names: dict) -> str:
+    """The Lean list of `_line_coeffs` (each coefficient printed with `names`)."""
+    return "[" + ", ".join(poly_lean(c, names) for c in _line_coeffs(p, x)) + "]"
+
+
+def _line_names(x: str) -> dict:
+    return {v: ("s" if v == x else v) for v in ORDER}
+
+
+def _line_tree(tree, x: str) -> str:
+    """The split tree restricted to the line through the point in direction x (x -> s), over ℝ."""
+    if tree[0] == "leaf":
+        return f"(SignCover.SplitTree.leaf {tree[1]})"
+    _, a, pos, neg = tree
+    return (f"(SignCover.SplitTree.node (fun s : ℝ => {poly_lean(a, _line_names(x))}) "
+            f"{_line_tree(pos, x)} {_line_tree(neg, x)})")
+
+
+def _allpoly_proof(tree, x: str) -> str:
+    """Proof of `SplitTree.AllPoly` for `_line_tree`: each node equals the Horner form of its coefficients in s."""
+    if tree[0] == "leaf":
+        return "trivial"
+    _, a, pos, neg = tree
+    names = _line_names(x)
+    return (f"refine ⟨⟨{_horner(a, x, names)}, fun s => by simp only [SignCover.horner]; ring⟩, ?_, ?_⟩\n"
+            "· " + _indent(_allpoly_proof(pos, x), 2)[2:] + "\n· " + _indent(_allpoly_proof(neg, x), 2)[2:])
+
+
+def _cfl_conj(M: dict, names: dict) -> str:
+    return " ∧ ".join(f"0 ≤ {poly_lean(a, names)}" for a in M["cfl"]) or "True"
+
+
+def _h_text(M: dict, names: dict) -> str:
+    roots: list = []
+    return real(M["e"], names, {"lam"}, roots)
+
+
+def _mono_name(tag: str, x: str) -> str:
+    return f"{tag}_monotone_{x}"
+
+
+def mono_statement(M: dict, x: str) -> str:
+    """H non-decreasing in x on every segment [a, b] of the x-axis (the other arguments and lam > 0 fixed) on
+    which the CFL atoms hold."""
+    names = _line_names(x)
+    fixed = [v for v in ORDER if v != x]
+    return (f"∀ {' '.join(fixed)} a b : ℝ, 0 < lam → (∀ s ∈ Set.Icc a b, {_cfl_conj(M, names)}) → "
+            f"MonotoneOn (fun s : ℝ => {_h_text(M, names)}) (Set.Icc a b)")
+
+
+def _mono_leaf(M: dict, i: int, path: list, x: str, g: int, tag: str) -> str:
+    """The leaf goal of `UnderI`: on cell i of the line, H = the Horner form of cell i's polynomial in s and its
+    derivative is >= 0, from the leaf theorem at (lam, ..., s, ...)."""
+    ctx = "hs"
+    for j in range(len(path)):
+        ctx = f"⟨{ctx}, ha{j}⟩"
+    nc = len(M["cfl"])
+    lines = [f"rintro s {ctx}", "try dsimp only at *"]
+    if nc:
+        lines.append(f"obtain ⟨{', '.join(f'hc{j}' for j in range(nc))}⟩ := hseg s hs")
+    args = " ".join(["lam" if v == "lam" else ("s" if v == x else v) for v in ORDER] + ["hlam"]
+                    + [f"hc{j}" for j in range(nc)] + [f"(by linarith [ha{j}])" for j in range(len(path))])
+    drops = ", ".join(["-"] * len(M["cells"][i]["atoms"]) + ["heq", "d0", "d1", "d2"])
+    lines.append(f"obtain ⟨{drops}⟩ := {_leaf_name(tag, i)} {args}")
+    lines += ["refine ⟨?_, ?_⟩",
+              "· simp only [List.getD_cons_succ, List.getD_cons_zero, SignCover.horner]",
+              "  linear_combination heq",
+              "· simp only [List.getD_cons_succ, List.getD_cons_zero, SignCover.hornerD, SignCover.horner]",
+              # a partial that is the zero polynomial is printed `0 ≤ (0)`, which Lean reads over ℕ: then the
+              # derivative of the Horner form is 0 + s * 0 (or 0) and simp closes it
+              f"  first | linear_combination d{g} | simp"]
+    return "\n".join(lines)
+
+
+def _underI_proof(M: dict, tree, x: str, g: int, tag: str, path=()) -> str:
+    if tree[0] == "leaf":
+        return _mono_leaf(M, tree[1], list(path), x, g, tag)
+    _, a, pos, neg = tree
+    return ("refine ⟨?_, ?_⟩\n· " + _indent(_underI_proof(M, pos, x, g, tag, (*path, a)), 2)[2:]
+            + "\n· " + _indent(_underI_proof(M, neg, x, g, tag, (*path, P.scale(a, -1))), 2)[2:])
+
+
+def mono_proof(M: dict, x: str, tag: str) -> str:
+    """Proof of `mono_statement`: `SignCover.monotoneOn_of_cells` on the split tree restricted to the line, with
+    each leaf's facts from its leaf theorem (the theorems the whole-domain theorem cites)."""
+    names = _line_names(x)
+    fixed = [v for v in ORDER if v != x]
+    g = checks.STENCIL.index(x)
+    cs = "[" + ", ".join(_horner(c["poly"], x, names) for c in M["cells"]) + "]"
+    return (f"intro {' '.join(fixed)} a b hlam hseg\n"
+            f"refine SignCover.monotoneOn_of_cells (f := fun s : ℝ => {_h_text(M, names)})\n"
+            f"  (Continuous.continuousOn (by fun_prop))\n"
+            f"  {_line_tree(M['tree'], x)}\n"
+            f"  ?_ (fun i => List.getD {cs} i []) ?_\n"
+            "· " + _indent(_allpoly_proof(M["tree"], x), 2)[2:] + "\n"
+            "· " + _indent(_underI_proof(M, M["tree"], x, g, tag), 2)[2:])
+
+
+def monotone_statement(M: dict) -> str:
+    """The three directions together, for every lam > 0."""
+    parts = []
+    for x in checks.STENCIL:
+        names = _line_names(x)
+        fixed = [v for v in ORDER if v not in ("lam", x)]
+        parts.append(f"(∀ {' '.join(fixed)} a b : ℝ, (∀ s ∈ Set.Icc a b, {_cfl_conj(M, names)}) → "
+                     f"MonotoneOn (fun s : ℝ => {_h_text(M, names)}) (Set.Icc a b))")
+    return "∀ lam : ℝ, 0 < lam → " + " ∧ ".join(parts)
+
+
+def monotone_proof(tag: str) -> str:
+    terms = []
+    for x in checks.STENCIL:
+        fixed = [v for v in ORDER if v not in ("lam", x)]
+        terms.append(f"fun {' '.join(fixed)} a b h => {_mono_name(tag, x)} lam {' '.join(fixed)} a b hlam h")
+    return "intro lam hlam\nexact ⟨" + ", ".join(terms) + "⟩"
+
+
+def gluing_obligation(spec: dict, r: dict, tag: str) -> list:
+    """`whole_obligation`'s theorems, then one theorem per stencil argument (H non-decreasing in it on every
+    segment of its axis inside the CFL region) and `<tag>_monotone`, the three together, last."""
+    M = monotone_parts(spec, r)
+    items = whole_obligation(spec, r, tag)
+    items += [(_mono_name(tag, x), mono_statement(M, x), mono_proof(M, x, tag)) for x in checks.STENCIL]
+    return items + [(f"{tag}_monotone", monotone_statement(M), monotone_proof(tag))]
+
+
+def gluing_source(items: list) -> str:
+    """The file `check_batch` writes for the gluing theorems (more Mathlib imports and the GLUING lemmas)."""
+    return (f"import {GMODULE}\nopen {OPENS}\n\n{GPREAMBLE}\n"
+            + "".join(lean_backend._theorem(*it) + "\n" for it in items))
+
+
 def sha(src: str) -> str:
     return hashlib.sha256(src.encode()).hexdigest()[:20]
 
@@ -527,13 +919,14 @@ def emit(dest: Path) -> None:
     (dest / "jobs.json").write_text(json.dumps(jobs, indent=1, ensure_ascii=False))
 
 
-def judge(items: list, rec: dict) -> bool:
+def judge(items: list, rec: dict, gluing: bool = False) -> bool:
     """Acceptance by `lean_backend.check_batch` itself, its `_run` answered from the record: every theorem of
-    the file accepted."""
+    the file accepted. gluing: the file of `gluing_source` (its imports and preamble)."""
     saved = lean_backend._run
     lean_backend._run = lambda src, timeout: (rec["exit"] == 0, rec["log"])
     try:
-        out = lean_backend.check_batch(items, preamble=PREAMBLE, module=MODULE, opens=OPENS)
+        out = lean_backend.check_batch(items, preamble=GPREAMBLE if gluing else PREAMBLE,
+                                       module=GMODULE if gluing else MODULE, opens=OPENS)
         return all(out[n].ok for n, _, _ in items)
     finally:
         lean_backend._run = saved
@@ -567,6 +960,85 @@ def ingest(results: Path) -> None:
     RESULTS.parent.mkdir(parents=True, exist_ok=True)
     RESULTS.write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
     print(f"wrote {RESULTS}: {sum(t['status'] == 'accepted' for t in out['theorems'].values())} accepted of {len(out['theorems'])}")
+
+
+def gluing_obligations(store: dict) -> dict:
+    """{unit id: [(name, statement, proof)]} (`gluing_obligation`) or {unit id: "not stated: ..."}, for the units
+    of `obligations` (same tags)."""
+    ids = cell_units(store)
+    specs = unit_specs(set(ids))
+    out = {}
+    for n, uid in enumerate(ids):
+        spec, r = _checked(specs[uid])
+        if r["status"] != checks.VERIFIED:
+            out[uid] = f"not stated: monotonicity is {r['status']} now"
+            continue
+        try:
+            out[uid] = gluing_obligation(spec, r, f"u{n}")
+        except (Unsupported, P.Undecided, ValueError, KeyError) as ex:
+            out[uid] = f"not stated: {ex}"
+    return out
+
+
+def emit_gluing(dest: Path, only: str | None = None) -> None:
+    """One .lean file per unit (`gluing_source`), and jobs.json; `only`: the units whose id contains it."""
+    _, store = main_store()
+    dest.mkdir(parents=True, exist_ok=True)
+    jobs = {}
+    for uid, ob in gluing_obligations(store).items():
+        if only and only not in uid:
+            continue
+        if isinstance(ob, str):
+            print(f"{uid}: {ob}")
+            continue
+        src = gluing_source(ob)
+        h = sha(src)
+        (dest / f"{h}.lean").write_text(src)
+        jobs[h] = {"unit": uid, "name": ob[-1][0]}
+        print(f"{uid}: {ob[-1][0]} -> {h}.lean ({len(src)} chars, {len(ob)} theorems)")
+    (dest / "jobs.json").write_text(json.dumps(jobs, indent=1, ensure_ascii=False))
+
+
+def ingest_gluing(results: Path) -> None:
+    """As `ingest`, into GLUE_RESULTS (results/host.json names the machine; records of another host are not
+    mixed in: a host change starts the file afresh)."""
+    _, store = main_store()
+    host = json.loads((results / "host.json").read_text())
+    old = json.loads(GLUE_RESULTS.read_text()) if GLUE_RESULTS.exists() else {"theorems": {}}
+    obs = gluing_obligations(store)
+    current = {sha(gluing_source(ob)) for ob in obs.values() if not isinstance(ob, str)}
+    keep = old["theorems"] if old.get("host") == host else {}
+    out = {"host": host, "theorems": {h: t for h, t in keep.items() if h in current}}
+    for uid, ob in obs.items():
+        if isinstance(ob, str):
+            continue
+        h = sha(gluing_source(ob))
+        if not (results / f"{h}.exit").exists():
+            continue
+        rec = {"exit": int((results / f"{h}.exit").read_text().strip()), "log": (results / f"{h}.log").read_text(),
+               "seconds": round(float((results / f"{h}.time").read_text().strip()), 1)}
+        ok = judge(ob, rec, gluing=True)
+        errors = [ln for ln in rec["log"].splitlines() if ": error" in ln][:5]
+        out["theorems"][h] = {"unit": uid, "name": ob[-1][0], "theorems": len(ob), "status": "accepted" if ok else "rejected",
+                              "exit": rec["exit"], "seconds": rec["seconds"],
+                              "log": rec["log"] if ok else "\n".join(
+                                  ln for ln in rec["log"].splitlines() if ": error" in ln or "depends on axioms" in ln),
+                              **({"errors": errors} if errors else {})}
+    GLUE_RESULTS.write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+    print(f"wrote {GLUE_RESULTS}: {sum(t['status'] == 'accepted' for t in out['theorems'].values())} accepted of {len(out['theorems'])}")
+
+
+def gluing_status(store: dict, results: dict) -> dict:
+    """{unit id: {"status", "seconds", "name", "statement"}} for the units of `gluing_obligations`."""
+    out = {}
+    for uid, ob in gluing_obligations(store).items():
+        if isinstance(ob, str):
+            out[uid] = {"status": "not stated", "seconds": None, "name": None, "statement": None}
+            continue
+        t = results["theorems"].get(sha(gluing_source(ob)))
+        out[uid] = {"status": "not run" if t is None else t["status"], "seconds": None if t is None else t["seconds"],
+                    "name": ob[-1][0], "statement": ob[-1][1]}
+    return out
 
 
 # ---------------------------------------------------------------- the assurance table
@@ -723,6 +1195,7 @@ def table_text(path: Path | None = None) -> str:
     if host:
         out += ["", f"Wall time: `lake env lean` on one file per unit (the generic lemmas, the per-cell facts and the "
                 f"whole-domain theorem), import included, on {host.get('name', '?')} ({host.get('cpus', '?')} CPUs)."]
+    out += _gluing_section(store)
     out += ["", "Not covered: the per-cell label of `tvd_harten` (cells pruned when lower-dimensional, so the leaves are "
             "not a full split tree) and of `depth_positivity_exact` (square roots of g*h kept as variables, so H is not "
             "equal to the cell polynomial, only bounded through it) stays `Lean, per cell + cover in Python`.", ""]
@@ -750,6 +1223,37 @@ def tex_table(path: Path) -> str:
     out += [rf"\code{{{_tex(c)}}} & {_tex(vd)} & {lv} & {n} \\" for (c, vd, lv), n in sorted(per_claim.items())]
     out += [rf"\midrule total & & & {len(rows)} \\", r"\end{longtable}", ""]
     return "\n".join(out)
+
+
+def _gluing_section(store: dict) -> list:
+    """The units whose monotonicity conclusion (H non-decreasing in each argument) is a Lean theorem: the gluing
+    file of each unit and its Lean record (GLUE_RESULTS, timed on its own host). It changes no level above."""
+    results = json.loads(GLUE_RESULTS.read_text()) if GLUE_RESULTS.exists() else {"theorems": {}}
+    st = gluing_status(store, results)
+    out = ["", "## Lean-proved monotonicity of H (the gluing step)", "",
+           f"Generated from `{GLUE_RESULTS.relative_to(ROOT)}`. The step the levels above leave out, from the per-cell "
+           "facts to H non-decreasing, is a Lean theorem here: the generic lemmas `SignCover.monotoneOn_of_local_deriv` "
+           "(a function continuous on [a, b] that equals, to the right of every point, a differentiable function with "
+           "derivative >= 0 is monotone on [a, b]) and `SignCover.SplitTree.right_cell` (a split tree whose nodes are "
+           "polynomials along a line has, at every t, one cell containing all of [t, t + eps)), joined in "
+           "`SignCover.monotoneOn_of_cells`, applied to each unit's split tree restricted to the axis of each stencil "
+           "argument, with each leaf's facts from the leaf theorems the whole-domain theorem cites. For fixed lam the "
+           "CFL region is a box, so a segment of an axis inside it is any part of that axis's slice of it. The levels "
+           "and counts above are not changed by this section.", "",
+           "| unit | theorem | Lean | wall s |", "|---|---|---|---:|"]
+    for uid, w in sorted(st.items()):
+        out.append(f"| {uid} | {w['name'] or '-'} | {w['status']} | {'' if w['seconds'] is None else w['seconds']} |")
+    host = results.get("host")
+    if host:
+        out += ["", f"Wall time: `lake env lean` on one file per unit (the generic lemmas, the leaf and whole-domain "
+                f"theorems again, and the gluing theorems), import included, on {host.get('name', '?')} "
+                f"({host.get('cpus', '?')} CPUs), not the host of the table above."]
+    done = [(uid, w) for uid, w in sorted(st.items()) if w["status"] == "accepted"]
+    if done:
+        out += ["", "Statements of the accepted theorems (`#print axioms`: propext, Classical.choice, Quot.sound only):"]
+        for uid, w in done:
+            out += ["", f"{uid}:", "", "```lean", f"theorem {w['name']} : {w['statement']}", "```"]
+    return out
 
 
 _CELLS: dict = {}
@@ -796,6 +1300,10 @@ if __name__ == "__main__":
         emit(Path(sys.argv[2]))
     elif cmd == "ingest":
         ingest(Path(sys.argv[2]))
+    elif cmd == "emit-gluing":
+        emit_gluing(Path(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None)
+    elif cmd == "ingest-gluing":
+        ingest_gluing(Path(sys.argv[2]))
     elif cmd == "table":
         st = Path(sys.argv[sys.argv.index("--store") + 1]) if "--store" in sys.argv else None
         sys.exit(table("--check" in sys.argv, (ROOT / st) if st and not st.is_absolute() else st))
