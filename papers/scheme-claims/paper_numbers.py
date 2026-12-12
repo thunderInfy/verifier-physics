@@ -5217,7 +5217,25 @@ def p1_eval() -> dict:
         for n in ("z3", "cvc5"):
             out[f"{i} {n} med"], out[f"{i} {n} max"] = (_p1_seconds(k[n]["solve_seconds"][x]) for x in ("median", "max"))
             out[f"{i} {n} decided"], out[f"{i} {n} asked"] = str(k[n]["decided"]), str(k[n]["asked"])
+    # the Lean column: the whole-domain theorems of the store's verdicts of the kind (p1_tables.lean_cover, joined
+    # from benchmark/sign_cover/lean_results.json by tools/sign_cover.py), timed on the Lean host, not this VM;
+    # median / max over the accepted ones, n of them, and how many are not accepted (never counted as a time)
+    T = _p1_tables()
+    lean = T.lean_cover()
+    out["lean host"], out["lean cpus"] = lean["host"]["name"], str(lean["host"]["cpus"])
+    for k in kinds:
+        i, st = P1_KIND_IDS[k["kind"]], T.lean_stats(lean["kinds"].get(k["kind"], []))
+        out[f"{i} lean med"], out[f"{i} lean max"] = _p1_seconds(st["median"]), _p1_seconds(st["max"])
+        out[f"{i} lean n"], out[f"{i} lean notacc"] = str(st["n"]), str(len(st["not accepted"]))
     return out
+
+
+def _p1_tables():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("p1_tables_pn", DIFFERENTIAL / "p1_tables.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def _p1_keys() -> dict:
@@ -5233,6 +5251,10 @@ def _p1_keys() -> dict:
         fields += [f"{n}.{x}" for n in ("z3", "cvc5") for x in ("med", "max", "decided", "asked")]
         for f in fields:
             keys[f"p1.full.{i}.{f}"] = ("p1_eval", f"{i} {f.replace('.', ' ')}")
+    keys["p1.lean.host"], keys["p1.lean.cpus"] = ("p1_eval", "lean host"), ("p1_eval", "lean cpus")
+    for i in P1_KIND_IDS.values():
+        for f in ("med", "max", "n", "notacc"):
+            keys[f"p1.lean.{i}.{f}"] = ("p1_eval", f"{i} lean {f}")
     return keys
 
 

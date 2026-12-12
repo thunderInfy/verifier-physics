@@ -1,9 +1,12 @@
 """The P1 rerun of the workshop paper's preregistered differential sets on head (benchmark/differential/p1.py,
 benchmark/prereg/20261212T170451Z-p1-rerun-on-head.md): the stored summary, report and tables are what the scripts
 make from the committed row files; the preregistration was committed before the script; every changed verdict has a
-cause entry or is listed as unexplained; the original records are not touched. No checker or solver runs here."""
+cause entry or is listed as unexplained; the original records are not touched; the Lean column is
+benchmark/sign_cover/lean_results.json joined by claim kind. No solver or Lean runs here; the Lean column's join runs
+tools/sign_cover.py's monotonicity checks once (~15 s) to find the theorem texts."""
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -77,6 +80,57 @@ def test_tree_ids_are_the_physverify_trees_of_the_main_commits_the_record_names(
         assert f"{branch} in rerun.json is the work-branch commit" in text or \
             f"{branch}, is the work-branch commit the run started from" in text
         assert f"on commit {branch}" not in text
+
+
+def test_lean_column_is_lean_results_json_joined_by_kind():
+    """The Lean column regenerates from benchmark/sign_cover/lean_results.json: the monotone_under_cfl cell is the
+    median / max over exactly the accepted records there that serve a verdict (today all eight u*_monotonicity_whole
+    files; the two n* NEGATIVE records are rejected and serve none), every other row of the full set is "–", and
+    the numbers keys of the column print the same values."""
+    results = json.loads((ROOT / "benchmark" / "sign_cover" / "lean_results.json").read_text())
+    lean = TABLES.lean_cover()
+    accepted = {t["name"]: t["seconds"] for t in results["theorems"].values() if t["status"] == "accepted"}
+    mono = {e["name"]: e["seconds"] for e in lean["kinds"]["monotone_under_cfl"]}
+    assert mono == accepted and len(mono) == 8
+    assert {n for n, _, s in lean["unused"]} == {t["name"] for t in results["theorems"].values()
+                                                 if t["status"] != "accepted"}
+    secs = sorted(accepted.values())
+    med = (secs[3] + secs[4]) / 2
+    assert TABLES.lean_cell("monotone_under_cfl", lean) == f"{med:.3g} / {secs[-1]:.3g} (8)"
+    res = json.loads((OUT / "rerun.json").read_text())
+    for k in res["sets"]["full"]["per_kind"]:
+        if k["kind"] != "monotone_under_cfl":
+            assert k["kind"] not in lean["kinds"] and TABLES.lean_cell(k["kind"], lean) == "–", k["kind"]
+    assert "selects_entropy_solution" in lean["kinds"] and "selects_entropy_solution" not in {
+        k["kind"] for s in res["sets"].values() for k in s["per_kind"]}
+    numbers = dict(re.findall(r"^\\pnset\{([^}]+)\}\{([^}]*)\}", (ROOT / "papers" / "scheme-claims" / "numbers.tex")
+                              .read_text(), re.M))
+    assert (numbers["p1.lean.mono.med"], numbers["p1.lean.mono.max"], numbers["p1.lean.mono.n"],
+            numbers["p1.lean.mono.notacc"]) == (PN._p1_seconds(med), PN._p1_seconds(secs[-1]), "8", "0")
+    assert numbers["p1.lean.host"] == results["host"]["name"] and numbers["p1.lean.cpus"] == str(results["host"]["cpus"])
+    assert all(numbers[f"p1.lean.{i}.med"] == "--" and numbers[f"p1.lean.{i}.n"] == "0"
+               for i in PN.P1_KIND_IDS.values() if i != "mono")
+
+
+def test_a_theorem_not_accepted_shows_its_status_not_a_time():
+    """A rejected theorem keeps its record's seconds, but the column counts it by status; one with no record (not
+    run for this text) or no statement has no time at all. Synthetic entries, then the rendered table."""
+    e = lambda unit, status, s: {"unit": unit, "status": status, "seconds": s, "name": f"{unit}_whole",
+                                 "theorems": 2, "verdicts": ["VERIFIED"]}
+    entries = [e("a", "accepted", 3.0), e("b", "rejected", 11.6), e("c", "not run", None), e("d", "not stated", None)]
+    st = TABLES.lean_stats(entries)
+    assert (st["n"], st["median"], st["max"]) == (1, 3.0, 3.0)
+    assert st["not accepted"] == [("b", "rejected"), ("c", "not run"), ("d", "not stated")]
+    lean = {"host": {"name": "h", "machine": "m", "cpus": 8}, "unused": [],
+            "kinds": {"monotone_under_cfl": entries, "positive_under_cfl": [e("b", "rejected", 11.6)]}}
+    assert TABLES.lean_cell("monotone_under_cfl", lean) == "3 / 3 (1); 1 rejected; 1 not run; 1 not stated"
+    assert TABLES.lean_cell("positive_under_cfl", lean) == "no accepted theorem; 1 rejected"
+    res = json.loads((OUT / "rerun.json").read_text())
+    md = TABLES.markdown(res, OUT, lean)
+    assert "11.6" not in md and "`b` (b_whole, 1 cell + 1 whole-domain; VERIFIED): rejected" in md
+    assert "| no accepted theorem; 1 rejected |" in md
+    tex = TABLES.tex(res, lean)
+    assert r"(\rv{p1.lean.mono.n}); \rv{p1.lean.mono.notacc} not accepted" in tex
 
 
 def test_kind_ids_agree():

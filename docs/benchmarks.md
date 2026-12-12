@@ -74,7 +74,11 @@ vCPUs, shared with other jobs) the checker phase took about 25 minutes and the s
 `paper_numbers.py::p1_eval`) read the rerun named by `paper_numbers.P1_RERUN`; after a new rerun, point it at the
 new directory, regenerate `numbers.tex` and run `papers/workshop-exact-checker/sync_numbers.py`. Causes of changed
 verdicts are found by running the checker at intermediate commits (`attribute.py`, `causes.py` in the record of
-2026-12-12); a new rerun needs that step again. The Lean replay costs are not part of this rerun.
+2026-12-12); a new rerun needs that step again. The Lean replay costs are not part of this rerun: `TABLES.md`'s
+*Lean s* column joins the recorded runs of the whole-domain Lean theorems (`benchmark/sign_cover/lean_results.json`,
+on the lean-build host, not this VM) to the rows by claim kind through `tools/sign_cover.py` (`whole_by_kind`); they
+are theorems about the paper's stored verdicts of that kind, not about the cases of these sets, and only
+`monotone_under_cfl` has them today.
 
 The record of 2026-12-12 is `benchmark/differential/rerun_20261212T170849Z/`.
 
