@@ -59,6 +59,7 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_ec_s4_v4_a6r2.py:168` | `test_julia_live_r2` | expected | No Julia binary (CI has none). |
 | `test_ec_s4_v4_a6_which.py:123` | `test_which_harness_sees_the_dead_method_of_the_toys` | expected | No Julia binary (CI has none). |
 | `test_ec_s4_v4_a6s.py:111` | `test_julia_live` | expected | No Julia binary (CI has none). |
+| `test_ec_s4_v4_f5.py:228` | `test_julia_live_on_the_false_yes_toys` | expected | No Julia binary, or StaticArrays not loadable in its environment (CI has neither); the committed Julia record is checked by `test_julia_record` without Julia. |
 | `test_exec_r2_manifest.py:89` | `test_python_adapter_rerun_matches_committed_output` | expected | The route (b) venv under `/tmp/w0708` and bwrap (not in CI). |
 | `test_exec_r2_manifest.py:94` | `test_python_adapter_rerun_matches_committed_output` | expected | The upstream source archive under `/tmp/w0708/src` (not in CI). |
 | `test_g1_member_r7.py:135` | `needs_r7` | expected | The round 7 Trixi.jl source tree (an upstream clone, not in CI). |
