@@ -59,10 +59,7 @@ def test_there_are_split_trees_to_test():
 @pytest.mark.parametrize("name,spec,e", MONO, ids=[n for n, _, _ in MONO])
 def test_tree_leaves_are_the_cells(name, spec, e):
     """sign_tree returns sign_cells' list unchanged, and the tree's leaves, by index, are exactly those cells."""
-    try:
-        cells = checks.sign_cells(e)
-    except P.Undecided:
-        pytest.skip("sign_cells is undecided on this update")   # not reached by the specs of schemes/ today
+    cells = checks.sign_cells(e)
     got, tree = S.sign_tree(e)
     assert got == cells
     leaves = S.leaves(tree)
