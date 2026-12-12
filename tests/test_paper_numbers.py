@@ -4246,7 +4246,8 @@ def test_pass9_corrections_of_fact():
         assert record in sources, record
         for number in re.findall(r"\d{3,4}–\d{3,4}", record):
             assert number.replace("–", "--") in bib, number
-    assert "doi" not in bib[bib.index("@article{hongliskasteinberg1997"):]        # no second source in the repository for it
+    hls = bib[bib.index("@article{hongliskasteinberg1997"):]
+    assert "doi" not in hls[:hls.index("\n}") + 2]        # no second source in the repository for it
     # 10. related work and novelty
     for gone in ("we know of no tool that checks them", "none decides monotonicity, TVD or positivity"):
         assert gone not in tex, gone
@@ -4255,11 +4256,22 @@ def test_pass9_corrections_of_fact():
                  "stability of difference schemes in the 1990s \\cite{hongliskasteinberg1997}",
                  "General tools (cylindrical algebraic decomposition) can return the sharp bound; ours only certifies or "
                  "refutes given bounds",
-                 "We found no tool that returns a counterexample or an identity that a proof assistant checks for such a "
-                 "claim (two literature searches, below)."):
+                 "In our literature searches (the last in December 2026), which can miss things, we found no tool that "
+                 "takes a given scheme and a named property and returns an exact counterexample or a certificate a proof "
+                 "assistant replays.",
+                 "In the same searches we found no benchmark of true/false claims about properties of numerical methods."):
         assert said in related, said
-    assert ("we did not find a tool that, given a scheme and such a claim, returns a counterexample or an identity that "
-            "a proof assistant checks (Section~\\ref{sec:related})") in intro
+    assert ("In our literature searches (the last in December 2026) we found none that takes a given scheme and a named "
+            "property and returns an exact counterexample or a certificate a proof assistant replays "
+            "(Section~\\ref{sec:related})") in intro
+    # the closer prior work is cited where the prior-tool claim is made (workshop paper review note N1)
+    for key in ("laurel2025phocus", "shockconfidence2025", "nodepy2020", "martin2012"):
+        assert "\\cite{" + key + "}" in intro, key
+        assert re.search(r"^@\w+\{" + key + ",", bib, re.M), key
+    for key in ("laurel2025phocus", "shockconfidence2025", "nodepy2020", "hueckelheim2017"):
+        assert "\\cite{" + key + "}" in related, key
+    for gone in ("we did not find a tool that", "We found no tool that returns", "we found no such checker"):
+        assert gone not in tex, gone
     # the restructure replaced the sentence on quantifier elimination with the generated sentence of the differential
     # test (test_the_differential_sentences_are_the_generated_ones)
     assert "quantifier-elimination tool" not in _section("sec:trust")

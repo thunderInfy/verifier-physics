@@ -94,9 +94,13 @@ generator were automated sessions of one model family; no specialist read any re
 
 Compilers check code, and proof assistants check mathematics. Claims about numerical schemes in computational
 physics papers (``our scheme is conservative and second order, and it captures shocks at the right speed'') are,
-as far as we know, checked by reviewers reading the paper: we did not find a tool that, given a scheme and such a
-claim, returns a counterexample or an identity that a proof assistant checks (Section~\ref{sec:related}), and have
-no survey of how reviewers work. Many such claims are statements about one finite formula, the update of a scheme
+as far as we know, checked by reviewers reading the paper; we have no survey of how reviewers work. Tools exist for
+parts of this: abstract interpretation certifies CFL and total-variation bounds for some nonlinear schemes
+\cite{laurel2025phocus}, a DSL pipeline proves stability and conservation of the solvers it constructs
+\cite{shockconfidence2025}, cylindrical algebraic decomposition derives von Neumann conditions \cite{martin2012},
+and NodePy computes SSP coefficients \cite{nodepy2020}. In our literature searches (the last in December 2026) we
+found none that takes a given scheme and a named property and returns an exact counterexample or a certificate a
+proof assistant replays (Section~\ref{sec:related}). Many such claims are statements about one finite formula, the update of a scheme
 (Figure~\ref{fig:scheme}): conservation is an identity, and monotonicity or the TVD property under a CFL condition
 is an inequality. Classical theorems carry these to the limit of fine
 grids: a conservative, consistent scheme that converges does so to a weak solution, with shocks at the right speed
@@ -1321,8 +1325,13 @@ conditions or expressions. Monotonicity, positivity or Harten's conditions for a
 CFL constraint are sentences of the first-order theory of the reals, decidable by quantifier elimination,
 applied to the stability of difference schemes in the 1990s \cite{hongliskasteinberg1997}. General
 tools (cylindrical algebraic decomposition) can return the sharp bound; ours only certifies or refutes given bounds, within its scope (one space dimension, scalar laws, three-point stencils:
-Section~\ref{sec:trust}). We found no tool that returns a counterexample or an identity that a proof assistant checks for such a claim (two
-literature searches, below). SMT solvers such as z3 \cite{z3} and cvc5 \cite{cvc5} decide these sentences too, and
+Section~\ref{sec:trust}). Closer to our aim, Phocus \cite{laurel2025phocus} returns sound CFL and total-variation
+bounds for the nonlinear schemes its abstract transformers support, a DSL pipeline \cite{shockconfidence2025}
+proves stability and conservation of the solvers built in its DSL, generated finite-difference code has been
+verified against its specification \cite{hueckelheim2017}, and NodePy \cite{nodepy2020} computes SSP coefficients.
+In our literature searches (the last in December 2026), which can miss things, we found
+no tool that takes a given scheme and a named property and returns an exact counterexample or a certificate a proof
+assistant replays. SMT solvers such as z3 \cite{z3} and cvc5 \cite{cvc5} decide these sentences too, and
 they are the reference of our test (Section~\ref{sec:differential}). What ours adds is an exact verdict with a
 witness or an identity that a proof assistant can replay, in a language that states the scheme (a spec and a named
 claim) and not the sentence. What it does not add is reach: on \rn{diff.nc.unknown.coverage} generated cases that the
@@ -1339,8 +1348,7 @@ polarity for each check. The pattern of a witness with a simple checker is that 
 
 \paragraph{Benchmarks.} CFDLLMBench \cite{cfdllmbench2025} evaluates language models on CFD knowledge and solver
 workflows by running code, and QuanTemp \cite{quantemp2024} is a benchmark of real-world numerical claims; neither
-asks for verdicts on claims about scheme properties. In two literature searches, which can miss things, we found no such checker and no benchmark of true/false
-claims about properties of numerical methods. The textbook treatments we follow are LeVeque \cite{leveque2002} and Toro
+asks for verdicts on claims about scheme properties. In the same searches we found no benchmark of true/false claims about properties of numerical methods. The textbook treatments we follow are LeVeque \cite{leveque2002} and Toro
 \cite{toro2009}.
 
 % ====================================================================================================
