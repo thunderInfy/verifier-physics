@@ -84,7 +84,7 @@ def markdown(res: dict) -> str:
          "would have been silently left out of the false-verdict counts (a harness fault, not a reader fault). Both "
          "now count 'driver failed' / 'timeout' as a throw and raise on any other unknown label, as "
          "run_toys_blind1.false_verdict does. Every committed record they scored, rescored from the record alone:", "",
-         "| record (sha256) | rows | Julia labels | false flags as stored (all readers of the record) | false flags rescored | flags changed |",
+         "| record (sha256) | rows | Julia labels | false as stored | false rescored | flags changed |",
          "|---|---|---|---|---|---|"]
     for rec, r in res.items():
         lab = ", ".join(f"{k} {v}" for k, v in sorted(r.get("julia_labels", {}).items(), key=str)) or "(julia_ix.json)"

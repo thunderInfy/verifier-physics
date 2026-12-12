@@ -2,7 +2,7 @@
 
 run_toys_f5.false_verdict returned None (not scored) for the Julia labels 'driver failed' and 'timeout', and run_toys_ix.false_verdict for any label it did not know, so a toy whose Julia driver died or timed out would have been silently left out of the false-verdict counts (a harness fault, not a reader fault). Both now count 'driver failed' / 'timeout' as a throw and raise on any other unknown label, as run_toys_blind1.false_verdict does. Every committed record they scored, rescored from the record alone:
 
-| record (sha256) | rows | Julia labels | false flags as stored (all readers of the record) | false flags rescored | flags changed |
+| record (sha256) | rows | Julia labels | false as stored | false rescored | flags changed |
 |---|---|---|---|---|---|
 | `out/f5/main/toys_f5.json` (1f7b2c9a84732da9) | 53 | EC 16, error 15, not EC 22 | 53 | 53 | 0 |
 | `out/a7/main/toys_a7_main.json` (065aae449c864198) | 35 | EC 20, error 11, not EC 4 | 38 | 38 | 0 |
