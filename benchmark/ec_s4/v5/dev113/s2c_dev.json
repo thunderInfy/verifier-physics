@@ -1,0 +1,661 @@
+{
+ "rows": [
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "annotation_unread_function",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "assert_float64",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "callee_abstractvector_state",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "callee_float_literal_arg",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "callee_two_ordered",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "ctor_outer_real",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "helper_float32_and_real",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "helper_forward_pair",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "helper_real_typed",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "key_equations_float64",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "key_equations_subtype",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "pkg_allowlisted_extra",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "pkg_base_show_own_type",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "pkg_eval_unused",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 5,
+   "id": "pkg_getproperty_piracy",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 119",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 97"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "pkg_global_unrelated",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "pkg_include_subdir",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "pkg_macro_definition_unused",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "ret_float64_callee",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "typed_local_float64",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 102",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 124"
+   ],
+   "set": "a7"
+  },
+  {
+   "bounded": 0,
+   "failing": 4,
+   "id": "B30",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 1,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path"
+   ],
+   "set": "codex1"
+  },
+  {
+   "bounded": 0,
+   "failing": 4,
+   "id": "B31",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 1,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path"
+   ],
+   "set": "codex1"
+  },
+  {
+   "bounded": 0,
+   "failing": 4,
+   "id": "B37",
+   "julia_label_110": "ROUNDING-ONLY",
+   "outcome": "bound on none",
+   "paths_proved": 1,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path"
+   ],
+   "set": "codex1"
+  },
+  {
+   "bounded": 0,
+   "failing": 2,
+   "id": "B44",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path"
+   ],
+   "set": "codex1"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "broadcast_user_type",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 75",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 97"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 2,
+   "id": "burgers_div_int_extra",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 2,
+   "id": "burgers_literal_pow_extra",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 5,
+   "id": "convert_extra",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 5,
+   "id": "default_overwrites_explicit",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 5,
+   "id": "dot_broadcast_pirated",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 5,
+   "id": "eval_loop_function_overwrite",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "eval_plain",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 5,
+   "id": "ifelse_extra",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path",
+    "[series polynomial not identified] 0 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 111"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "inbounds_in_range",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 75",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 97"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "inner_ctor_derived",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "int_times_float_control",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 5,
+   "id": "int_times_float_extra",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 125"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 5,
+   "id": "int_times_float_read_file",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 125"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 5,
+   "id": "integer_times_abstractfloat_extra",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 125"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "kw_callee",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "kw_single_cons2prim",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 103",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 125"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 5,
+   "id": "literal_pow_extra",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 103",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 125"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 5,
+   "id": "literal_pow_read_file",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 103",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 125"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "ln_mean_where_abstractfloat",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "noinline",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 63",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 85"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "parametric_inner_ctor",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "propagate_inbounds_qualified",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 5,
+   "id": "try_finally_flux",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path",
+    "[series polynomial not identified] 0 maximal polynomials in the f2 of ROOT stmt 117",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 95"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 3,
+   "id": "two_one_arg_ctors",
+   "julia_label_110": "EC",
+   "outcome": "bound on none",
+   "paths_proved": 2,
+   "reasons": [
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 123"
+   ],
+   "set": "f5"
+  },
+  {
+   "bounded": 0,
+   "failing": 5,
+   "id": "unqualified_times_extra",
+   "julia_label_110": "not EC",
+   "outcome": "bound on none",
+   "paths_proved": 0,
+   "reasons": [
+    "[not a series path] no series log-mean literal on the path",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 101",
+    "[series polynomial not identified] 2 maximal polynomials in the f2 of ROOT stmt 125"
+   ],
+   "set": "f5"
+  }
+ ],
+ "what": "v5 S2c series-bound outcomes on the dev toys with a failing path (dev; not a result; no differential). Generated by benchmark/ec_s4/v5/s2c.py toys; do not edit by hand."
+}
