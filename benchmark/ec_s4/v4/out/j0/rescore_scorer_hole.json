@@ -1,0 +1,70 @@
+{
+ "out/f5/main/toys_f5.json": {
+  "sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+  "rows": 53,
+  "julia_labels": {
+   "EC": 16,
+   "not EC": 22,
+   "error": 15
+  },
+  "false_stored": 53,
+  "false_rescored": 53,
+  "changed": 0,
+  "diffs": []
+ },
+ "out/a7/main/toys_a7_main.json": {
+  "sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+  "rows": 35,
+  "julia_labels": {
+   "EC": 20,
+   "error": 11,
+   "not EC": 4
+  },
+  "false_stored": 38,
+  "false_rescored": 38,
+  "changed": 0,
+  "diffs": []
+ },
+ "out/a7/toys_a7.json": {
+  "sha256": "540794aab15c379470f5d5f7b1d713551e43392674565205926d70e66b4160e1",
+  "rows": 35,
+  "julia_labels": {
+   "EC": 20,
+   "error": 11,
+   "not EC": 4
+  },
+  "false_stored": 14,
+  "false_rescored": 14,
+  "changed": 0,
+  "diffs": []
+ },
+ "out/a7/f5/toys_f5_a7.json": {
+  "sha256": "91b1665ba9236cf4fd26da058870d01193efd42f6e143a73faad06c14640bf82",
+  "rows": 53,
+  "julia_labels": {
+   "EC": 16,
+   "not EC": 22,
+   "error": 15
+  },
+  "false_stored": 19,
+  "false_rescored": 19,
+  "changed": 0,
+  "diffs": []
+ },
+ "out/ix/toys_ix_main.json": {
+  "sha256": "82d153578f041f1ce8a311bf8c3978f91e556ffbaadbac63ca598b46f5228a4a",
+  "rows": 40,
+  "false_stored": 30,
+  "false_rescored": 30,
+  "changed": 0,
+  "diffs": []
+ },
+ "out/ix/toys_ix.json": {
+  "sha256": "cd25e172e1ca496f785d49ef8bfe7dfc8f682590bd4e291c9e61a485787ea06b",
+  "rows": 74,
+  "false_stored": 0,
+  "false_rescored": 0,
+  "changed": 0,
+  "diffs": []
+ }
+}
