@@ -728,9 +728,15 @@ checked against Julia only by a text-level differential (the printed text evalua
 by the exact log mean, the package not loaded). Round 2's first run was not stored (`docs/FAULTS.md`, row "Our
 record, not the reader", now fixed); it has been rerun on regenerated, stored cases
 (`benchmark/ec_s4/v4/out/r2_stored/`, a new dated run that does not re-label the first). Round 2 gave a yes on 963
-cases (the same cases under every reader stack). J0 checked 162 of them end to end and kept all 162; the other 801 are
-untested, not failed: 768 are on equations J0 has no point builder for (2D/3D Euler, shallow water), 33 use the
-normal-direction signature J0's driver does not call (harness fault, FAULTS row). 0 false yes among those checked. J0
+cases (the same cases under every reader stack). J0 alone checked 162 of them end to end and kept all 162; the other
+801 are untested by J0 alone, not failed: 768 are on equations J0 has no point builder for (2D/3D Euler, shallow
+water), 33 use the normal-direction signature J0's driver does not call (harness fault, FAULTS row). 0 false yes among
+those J0 checked. J0b (`benchmark/ec_s4/v4/j0b_gate.py`: J0 with point builders for 2D/3D Euler, 1D/2D shallow water
+and advection and the normal-direction call; RECORD `benchmark/prereg/20261212T172939Z-ec-s4-v4-j0b-r2-record.md`)
+then ran all 963 yes cases (2889 rows) and kept all 963, refusing 0, but every one of the 963 yes cases is labelled
+EC, so this run measures J0b's coverage, not its power to refuse a false yes (shown only on fixtures,
+`tests/test_ec_s4_v4_j0b.py`). On the other sets J0b keeps 265 cases (370 rows) where J0 kept 259, the 6 more being
+frozen-toys keys J0 had no point builder for (RECORD `benchmark/prereg/20261212T140022Z-ec-s4-v4-j0b-record.md`). J0
 (`benchmark/ec_s4/v4/j0_gate.py`, Julia 1.10.14; a precondition, not a proof: it runs the flux at 28 fixed points and
 compares with the reading there), counted in cases (a set and a key id; `benchmark/ec_s4/v4/j0_cases.py`), keeps 259
 of the 339 cases with a yes outside round 2 (358 of 497 rows) and leaves no false yes on f5, a7 or blind1 in either

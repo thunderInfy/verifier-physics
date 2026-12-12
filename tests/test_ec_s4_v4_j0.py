@@ -232,10 +232,13 @@ def test_faults_rows_for_round_two_unstored_and_the_j0_depot():
     """Three harness rows of 2026-12-12, the scorer hole's family: round 2's cases were not stored (all 963 of its
     cases with a yes 'not materialisable' in J0; fixed by round 2, stored, out/r2_stored/), J0 run 1's depot lacked
     MuladdMacro (34 yes verdicts refused for the environment alone, all kept after the correction), and J0's driver
-    does not call the normal-direction signature (33 round-2-stored cases untested; recorded, not fixed)."""
+    does not call the normal-direction signature (33 round-2-stored cases untested by J0 alone; fixed for round 2,
+    stored, by J0b, RECORD 20261212T172939Z). J0's figures stay, labelled J0 alone, and J0b's sit next to them; the
+    same in docs/TRUST.md."""
     t = (ROOT / "docs" / "FAULTS.md").read_text()
     r2 = next(l for l in t.splitlines() if l.startswith("| 2026-12-12 | Our record, not the reader"))
-    for said in ("963 cases with a yes (1939 (key, stack) rows)", "not materialisable", R2S_SENTENCE,
+    for said in ("963 cases with a yes (1939 (key, stack) rows)", "not materialisable", R2S_SENTENCE, R2S_J0B_SENTENCE,
+                 "benchmark/prereg/20261212T172939Z-ec-s4-v4-j0b-r2-record.md",
                  "benchmark/prereg/20261212T095148Z-ec-s4-v4-round-2-stored.md",
                  "benchmark/prereg/20261212T115759Z-ec-s4-v4-round-2-stored-record.md",
                  "benchmark/prereg/20261212T124725Z-ec-s4-v4-round-2-stored-storage-note.md",
@@ -248,7 +251,15 @@ def test_faults_rows_for_round_two_unstored_and_the_j0_depot():
     dep = next(l for l in t.splitlines() if l.startswith("| 2026-12-12 | Our harness, not the reader"))
     assert "20261212T101500Z-ec-s4-v4-j0-depot-correction.md" in dep and dep.endswith("| fixed |")
     nd = next(l for l in t.splitlines() if l.startswith("| 2026-12-12 | Our J0 driver, not the reader"))
-    assert "33 cases of round 2, stored (99 rows" in nd and nd.endswith("| recorded, not fixed |")
+    assert "33 cases of round 2, stored (99 rows" in nd and nd.endswith("| fixed for round 2, stored |")
+    for said in ("untested by J0 alone", "`benchmark/ec_s4/v4/j0b_gate.py`", "`benchmark/ec_s4/v4/r2_stored_j0b.py`",
+                 "benchmark/prereg/20261212T172939Z-ec-s4-v4-j0b-r2-record.md", "item 5", "all are kept",
+                 "All 33 are labelled EC"):
+        assert said in nd, said
+    trust = " ".join((ROOT / "docs" / "TRUST.md").read_text().split())
+    assert R2S_SENTENCE in trust and R2S_J0B_SENTENCE in trust
+    for doc in (t, trust):     # the round-2 untested count is J0's alone wherever it is said
+        assert "801 are untested, not failed" not in doc and "among those checked." not in doc
     res = (OUTJ.parent / "r2_stored" / "RESULTS.md").read_text()
     assert "burgers_n / J0: threw MethodError: 99" in res and "f(u_ll, u_rr, 1, equations)" in res
     rows = json.loads((OUTJ / "j0_results.json").read_text())["rows"]
@@ -261,10 +272,14 @@ def test_faults_rows_for_round_two_unstored_and_the_j0_depot():
     assert len(list((OUTJ / "run" / "julia_run1").glob("*.json"))) == 31
 
 
-R2S_SENTENCE = ("Round 2 gave a yes on 963 cases (the same cases under every reader stack). J0 checked 162 of them end "
-                "to end and kept all 162; the other 801 are untested, not failed: 768 are on equations J0 has no point "
-                "builder for (2D/3D Euler, shallow water), 33 use the normal-direction signature J0's driver does not "
-                "call (harness fault, FAULTS row). 0 false yes among those checked.")
+R2S_SENTENCE = ("Round 2 gave a yes on 963 cases (the same cases under every reader stack). J0 alone checked 162 of "
+                "them end to end and kept all 162; the other 801 are untested by J0 alone, not failed: 768 are on "
+                "equations J0 has no point builder for (2D/3D Euler, shallow water), 33 use the normal-direction "
+                "signature J0's driver does not call (harness fault, FAULTS row). 0 false yes among those J0 checked.")
+# J0b on round 2, stored (RECORD 20261212T172939Z): every sentence citing its 963 of 963 kept says, in the same
+# sentence, that all 963 yes cases are labelled EC (coverage, not the power to refuse a false yes)
+R2S_J0B_SENTENCE = ("then ran all 963 yes cases (2889 rows) and kept all 963, refusing 0, but every one of the 963 yes "
+                    "cases is labelled EC, so this run measures J0b's coverage, not its power to refuse a false yes")
 
 
 # ------------------------------------------------------------------------------------------------ live Julia

@@ -5132,11 +5132,16 @@ def test_fault_12_rests_on_its_records():
 
 
 ROUND2_STORED = ("Round 2 gave a yes on \\rn{ecj0.rtwos.yes} cases (the same cases under every reader stack). J0 "
-                 "checked \\rn{ecj0.rtwos.kept} of them end to end and kept all \\rn{ecj0.rtwos.kept}; the other "
-                 "\\rn{ecj0.rtwos.untested} are untested, not failed: \\rn{ecj0.rtwos.nopoints} are on equations J0 has "
-                 "no point builder for (2D/3D Euler, shallow water), \\rn{ecj0.rtwos.normal} use the normal-direction "
-                 "signature J0's driver does not call (harness fault, FAULTS row). \\rn{ecj0.rtwos.false} false yes "
-                 "among those checked.")
+                 "alone checked \\rn{ecj0.rtwos.kept} of them end to end and kept all \\rn{ecj0.rtwos.kept}; the "
+                 "other \\rn{ecj0.rtwos.untested} are untested by J0 alone, not failed: \\rn{ecj0.rtwos.nopoints} are "
+                 "on equations J0 has no point builder for (2D/3D Euler, shallow water), \\rn{ecj0.rtwos.normal} use "
+                 "the normal-direction signature J0's driver does not call (harness fault, FAULTS row). "
+                 "\\rn{ecj0.rtwos.false} false yes among those J0 checked. J0b, the next paragraph, runs all of them.")
+# J0b on round 2, stored keeps every yes case, but every yes case is labelled EC: the sentence that cites it says so
+ROUND2_STORED_J0B = ("J0b keeps all \\rn{ecj0b.rtwos.kept} of the \\rn{ecj0b.rtwos.yes} yes cases "
+                     "(\\rn{ecj0b.rtwos.kept.rows} rows) and refuses \\rn{ecj0b.rtwos.refused}, but all "
+                     "\\rn{ecj0b.rtwos.ec} of these yes cases are labelled EC, so the run had no not-EC yes it could "
+                     "catch: it measures J0b's coverage, not its power to refuse a false yes.")
 
 
 def test_j0_counts_cases_and_round_two_is_stored():
@@ -5158,7 +5163,9 @@ def test_j0_counts_cases_and_round_two_is_stored():
     assert ("put every yes through J0, which kept every case it checked end to end and left the rest untested "
             "(paragraph ``A Julia gate on every yes'' below).") in tex
     assert ("which does not re-label the first; J0 kept every case of it that it checked end to end and left the "
-            "rest untested, paragraph ``A Julia gate on every yes'' of Section~\\ref{sec:trust}); J0's") in tex
+            "rest untested, and J0b then kept every yes case of it, each one labelled EC, which measures J0b's "
+            "coverage and not its power to refuse a false yes; paragraphs ``A Julia gate on every yes'' and ``J0b'' "
+            "of Section~\\ref{sec:trust}); J0's") in tex
     assert ".);" not in tex and ": Round 2" not in tex
     for gone in ("no end-to-end recheck has been run", "No end-to-end recheck", "so J0 could not run them",
                  "nothing loads and runs them", "whose cases are stored", "yes verdicts whose"):
@@ -5205,3 +5212,51 @@ def test_j0_counts_cases_and_round_two_is_stored():
     assert "round" not in wab.lower() and "Julia" not in wab
     assert ("at the text level (no package load), and end to end on \\rn{ecj0.rtwos.kept} stored round-2 cases, no "
             "claim changed") in " ".join(work.split())
+
+
+def test_j0b_counts_next_to_j0_alone():
+    """J0b (J0 with more point builders and the normal-direction call; RECORDs 20261212T140022Z and
+    20261212T172939Z), counted in cases by ec_j0b from its results files: on J0's sets 259 -> 265 kept cases (the 6
+    frozen-toys keys J0 had no point builder for), on round 2, stored 162 -> 963 of 963, every one labelled EC. J0's
+    own figures stay, labelled J0 alone; a sentence citing J0b keeping every round-2 yes says, in that sentence, that
+    all are labelled EC; the limits of RECORD 172939Z item 6 are printed; J0's normal-direction harness fault is
+    closed for round 2, stored in the appendix."""
+    o, j = _out("ec_j0b"), _out("ec_j0")
+    assert (j["rest"], j["rest kept"], j["rest kept rows"], j["r2s kept"], j["r2s untested"]) == (
+        "339", "259", "358", "162", "801")                       # J0 alone, unchanged
+    assert (o["kept"], o["kept rows"], o["changed"], o["changed rows"], o["no points"], o["false kept"]) == (
+        "265", "370", "6", "12", "0", "0")
+    assert o["moved"] == "frozen-toys 10$\\to$9" and (o["untested"], o["untested rows"]) == ("963", "1939")
+    assert (o["r2s yes"], o["r2s yes rows"], o["r2s kept"], o["r2s kept rows"], o["r2s refused"], o["r2s untested"],
+            o["r2s ec"], o["r2s fixed"], o["r2s fixed rows"], o["r2s normal form"]) == (
+        "963", "2889", "963", "2889", "0", "0", "963", "33", "99", "374")
+    tex = " ".join(_tex_sources()["main.tex"].split())
+    para = tex[tex.index("\\paragraph{J0b: J0 on more systems and in the normal direction (a precondition, not a "
+                         "proof).}"):]
+    para = para[:para.index("\\section{")]
+    assert tex.count(ROUND2_STORED_J0B) == 1 and ROUND2_STORED_J0B in para
+    for said in ("RECORD \\code{20261212T140022Z}", "RECORD \\code{20261212T172939Z}",
+                 "where J0 alone kept \\rn{ecj0.kept}", "\\code{flux\\_chandrashekar}", "\\code{flux\\_central\\_adv}",
+                 "\\code{flux\\_fjordholm\\_toy}", "\\code{tests/test\\_ec\\_s4\\_v4\\_j0b.py}",
+                 "J0b checks 28 fixed points per system, the listed orientations or normals, $\\gamma = 1.4$, "
+                 "gravity $9.81$", "nor the series branch that a \\textsf{VERIFIED-UNDER} excludes",
+                 "does not re-label the first, in-memory run"):
+        assert said in para, said
+    # a sentence saying J0b kept every round-2 yes says, in that sentence, that every yes is labelled EC
+    for s in re.split(r"(?<=\.)\s+(?=[A-Z\\])", tex):
+        if "J0b" in s and re.search(r"(kept|keeps) all|kept every|ran every yes case", s):
+            assert "labelled EC" in s and "coverage" in s, s
+    # J0's untested counts are labelled J0 alone; J0b's next to them
+    assert ("under J0 alone \\rn{ecj0.untested} are untested (\\rn{ecj0.untested.rows} rows" in tex
+            and "its \\rn{ecj0.rtwos.untested} refusals by J0 alone all being untested" in tex)
+    assert ("With J0b (next paragraph) the untested retroactive cases are \\rn{ecj0b.untested} "
+            "(\\rn{ecj0b.untested.rows} rows), round 2's first run only, and round 2, stored has "
+            "\\rn{ecj0b.rtwos.untested} untested and \\rn{ecj0b.rtwos.refused} refused.") in tex
+    said = [tex[m.end():m.end() + 40] for m in re.finditer(r"\\rn\{ecj0\.rtwos\.untested\}", tex)]
+    assert len(said) == 2 and all("by J0 alone" in s for s in said), said
+    assert ("are untested by J0 alone (fixed for round 2, stored, by J0b, which calls them in the normal form and "
+            "keeps all of them: RECORD \\code{20261212T172939Z}, item 5).") in tex
+    assert "(recorded, not fixed)" not in tex
+    for m in re.finditer(r"\\rn\{ecj0b\.[a-z.]*rows\}", tex):
+        before = tex[:m.start()]
+        assert before.count("(") > before.count(")"), tex[m.start() - 80:m.end()]

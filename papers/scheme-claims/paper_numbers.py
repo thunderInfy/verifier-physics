@@ -2455,6 +2455,98 @@ def ec_j0() -> dict:
     return out
 
 
+EC_J0B = ROOT / "benchmark" / "ec_s4" / "v4" / "out" / "j0b" / "j0b_results.json"
+EC_J0B_R2 = ROOT / "benchmark" / "ec_s4" / "v4" / "out" / "r2_stored" / "j0b" / "j0b_r2.json"
+
+
+def ec_j0b() -> dict:
+    """J0b (J0 with point builders for euler2d, euler3d, swe1d, swe2d and advection and the normal-direction call;
+    a precondition, not a proof), counted in CASES as ec_j0 counts J0, from J0b's committed results only: on the sets
+    J0 covers (out/j0b/j0b_results.json, the same rows as out/j0/j0_results.json) and on round 2, stored
+    (out/r2_stored/j0b/j0b_r2.json). J0's own figures stay in ec_j0 (J0 alone); every J0 outcome J0b's files restate
+    is checked here against J0's records. No entry under benchmark/prereg/ is read here."""
+    J = _load_module(ROOT / "benchmark" / "ec_s4" / "v4" / "j0_cases.py", "pn_j0b_cases")
+    yes_v = ("VERIFIED", "VERIFIED-UNDER")
+    d = json.loads(EC_J0B.read_text(encoding="utf-8"))
+    j0 = {(r["set"], r["id"], r["stack"], r["group"]): r
+          for r in json.loads(EC_J0.read_text(encoding="utf-8"))["rows"]}
+    rows = d["rows"]
+    assert len(rows) == len(j0) and all((r["set"], r["id"], r["stack"], r["group"]) in j0 for r in rows)
+    # J0's population of ec_j0 ("rest"): every recorded yes (groups yes and blind1) outside round 2's first run
+    yes = [r for r in rows if r["group"] in ("yes", "blind1") and r["verdict"] in yes_v]
+    rest = [r for r in yes if not r["set"].startswith("r2")]
+    old = lambda r: j0[(r["set"], r["id"], r["stack"], r["group"])]
+    kept = lambda r: r["j0b"]["verdict"] in yes_v
+    cases = lambda rs: {(r["set"], r["id"]) for r in rs}
+    c = J.retro(EC_J0)
+    assert (len(cases(rest)), len(rest)) == c["rest"]
+    assert (len(cases([r for r in rest if old(r)["j0_verdict"] in yes_v])),
+            len([r for r in rest if old(r)["j0_verdict"] in yes_v])) == c["rest kept"]
+    # a case is kept or refused as a whole, as under J0
+    by_case = collections.defaultdict(set)
+    for r in rest:
+        by_case[(r["set"], r["id"])].add(kept(r))
+    assert all(len(v) == 1 for v in by_case.values())
+    rest_kept = [r for r in rest if kept(r)]
+    changed = [r for r in rest if kept(r) != (old(r)["j0_verdict"] in yes_v)]
+    # every changed row: J0 'no points' -> kept, on frozen-toys; no row J0 kept is refused by J0b
+    assert changed and all(old(r)["j0_reason"] == "J0: no points" and kept(r) for r in changed)
+    assert {r["set"] for r in changed} == {"frozen-toys"}
+    # every other row keeps J0's verdict and reason
+    assert all(r["j0b"]["verdict"] == old(r)["j0_verdict"] and r["j0b"]["reason"] == old(r)["j0_reason"]
+               for r in rest if r not in changed)
+    # the differential refusals are J0's, case for case
+    diff = lambda rs, f: cases([r for r in rs if f(r) == "J0: differential"])
+    assert diff(rest, lambda r: r["j0b"]["reason"]) == diff(rest, lambda r: old(r)["j0_reason"])
+    assert len(diff(rest, lambda r: r["j0b"]["reason"])) == c["reason differential"][0]
+    nopoints = [r for r in rest if r["j0b"]["reason"] == "J0: no points"]
+    false_kept = [r for r in rest_kept if old(r)["false_yes_before"] or old(r)["false_yes_after"]]
+    per_set = {s: (sum(k[0] == s for k in cases(rest)), sum(k[0] == s for k in cases(rest_kept)))
+               for s in sorted({r["set"] for r in rest})}
+    assert all(b == c["per set"][s][0] for s, (b, _) in per_set.items())
+    moved = [(s, b, a) for s, (b, a) in per_set.items() if a != c["per set"][s][1]]
+    assert [s for s, *_ in moved] == ["frozen-toys"]
+    # untested among the retroactive yeses under J0b: round 2's first run only (bytes not on record)
+    r2first = [r for r in yes if r["set"].startswith("r2")]
+    assert all(r["j0b"]["reason"] == "J0: not materialisable" for r in r2first)
+    assert (len(cases(r2first)), len(r2first)) == c["r2"]
+    out = {"kept": str(len(cases(rest_kept))), "kept rows": str(len(rest_kept)),
+           "changed": str(len(cases(changed))), "changed rows": str(len(changed)),
+           "no points": str(len(cases(nopoints))), "false kept": str(len(cases(false_kept))),
+           "moved": "; ".join(f"{s} {b}$\\to${a}" for s, b, a in moved),
+           "untested": str(len(cases(r2first) | cases(nopoints))),
+           "untested rows": str(len(r2first) + len(nopoints))}
+    # round 2, stored: every yes of the three stacks
+    g = json.loads(EC_J0B_R2.read_text(encoding="utf-8"))["rows"]
+    r2 = J.r2_stored()
+    assert all(r["verdict_run"] in yes_v and r["verdict_now"] == r["verdict_run"] for r in g)
+    assert (len(cases(g)), len(g)) == r2["yes"]
+    j0_kept = [r for r in g if r["j0"] == "kept"]
+    assert (len(cases(j0_kept)), len(j0_kept)) == r2["kept"]           # J0's outcome as J0's own record has it
+    r2_kept = [r for r in g if r["j0b"] == "kept"]
+    r2_ref = [r for r in g if r["j0b"] != "kept"]
+    # one outcome and one call form per case over its three stacks
+    by_case = collections.defaultdict(set)
+    for r in g:
+        by_case[(r["set"], r["id"])].add((r["j0b"], r["form"]))
+    assert all(len(v) == 1 for v in by_case.values())
+    ec = [r for r in g if r["truth"] == "EC"]
+    fixed = [r for r in g if r["j0"] == "J0: threw MethodError" and r["j0b"] == "kept"]
+    assert {r["system"] for r in fixed} == {"burgers"} and {r["form"] for r in fixed} == {"normal"}
+    assert len(cases(fixed)) == r2["normal direction"]
+    normal = [r for r in g if r["form"] == "normal"]
+    out.update({
+        "r2s yes": str(len(cases(g))), "r2s yes rows": str(len(g)),
+        "r2s kept": str(len(cases(r2_kept))), "r2s kept rows": str(len(r2_kept)),
+        "r2s refused": str(len(cases(r2_ref))),
+        # untested: a refusal on which J0b ran no Julia (no point builder, bytes not on record)
+        "r2s untested": str(len(cases([r for r in r2_ref if r["j0b"] in ("J0: no points", "J0: not materialisable")]))),
+        "r2s ec": str(len(cases(ec))),
+        "r2s fixed": str(len(cases(fixed))), "r2s fixed rows": str(len(fixed)),
+        "r2s normal form": str(len(cases(normal)))})
+    return out
+
+
 CROSSFAMILY = ROOT / "benchmark" / "crossfamily"
 
 
@@ -3749,7 +3841,8 @@ FAULT_ROWS = (
     # environment alone; all 34 pass after the fix (correction 20261212T101500Z), and no J0 count includes them
     ("2026-12-12", "Our harness, not the reader", "test harness"),
     # our harness again: J0's driver calls the flux with orientation 1, so the 33 normal-direction Burgers cases of
-    # round 2, stored have no matching method: untested by J0, not failed (recorded, not fixed)
+    # round 2, stored have no matching method: untested by J0, not failed; fixed for round 2, stored by J0b, which
+    # calls the normal-direction form and keeps all 33 (RECORD 20261212T172939Z)
     ("2026-12-12", "Our J0 driver, not the reader", "test harness"),
 )
 
@@ -5042,6 +5135,19 @@ NUMBERS = {
     "ecj0.ectol": ("ec_j0", "ec tolerance exp", lambda v: f"$10^{{{v}}}$"),
     "ecj0.keptnotec.ratio": ("ec_j0", "kept not ec ratio", lambda v: _sci(v)),
     "ecj0.keptnotec.under": ("ec_j0", "kept not ec under", lambda v: _sci(v)),
+    # J0b, J0 extended to more systems and the normal-direction call (a precondition, not a proof); in CASES as ecj0.*,
+    # from out/j0b/j0b_results.json and out/r2_stored/j0b/j0b_r2.json. The ecj0.* keys stay J0 alone.
+    **{f"ecj0b.{k}": ("ec_j0b", v) for k, v in (
+        ("kept", "kept"), ("kept.rows", "kept rows"), ("changed", "changed"), ("changed.rows", "changed rows"),
+        ("false.kept", "false kept"), ("moved", "moved"),
+        ("rtwos.refused", "r2s refused"), ("rtwos.untested", "r2s untested"), ("rtwos.ec", "r2s ec"),
+        ("rtwos.fixed", "r2s fixed"), ("rtwos.fixed.rows", "r2s fixed rows"),
+        ("rtwos.normalform", "r2s normal form"))},
+    "ecj0b.untested": ("ec_j0b", "untested", lambda v: _thousands(v)),
+    "ecj0b.untested.rows": ("ec_j0b", "untested rows", lambda v: _thousands(v)),
+    "ecj0b.rtwos.yes": ("ec_j0b", "r2s yes", lambda v: _thousands(v)),
+    "ecj0b.rtwos.kept": ("ec_j0b", "r2s kept", lambda v: _thousands(v)),
+    "ecj0b.rtwos.kept.rows": ("ec_j0b", "r2s kept rows", lambda v: _thousands(v)),
     # the cross-family reader of the second paper (benchmark/crossfamily/out/REPORT_STEP5.md, c2/)
     **{f"xfam.{k}.{f}": ("crossfamily_p2", f"{k} {g}") for k in ("s4r1", "s4r2", "s3r1", "s3r2")
        for f, g in (("same", "same"), ("n", "n"), ("none", "none"), ("b", "b n"))},

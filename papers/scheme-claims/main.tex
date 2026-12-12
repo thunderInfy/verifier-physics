@@ -1129,7 +1129,9 @@ text-level differential against Julia: Julia evaluated each case's printed text 
 replaced by the exact log mean, without loading the package. Round 2's cases were first generated in memory and not stored; we
 have since rerun it on regenerated, stored cases (\code{benchmark/ec\_s4/v4/out/r2\_stored/}, a new dated run that
 does not re-label the first) and put every yes through J0, which kept every case it checked end to end and left
-the rest untested (paragraph ``A Julia gate on every yes'' below). Each is fixed by refusing, in amendment entry
+the rest untested (paragraph ``A Julia gate on every yes'' below). Its extension J0b then ran every yes case and
+kept all of them, but every one of them is labelled EC, so that run measures J0b's coverage, not its power to
+refuse a false yes (paragraph on J0b below). Each is fixed by refusing, in amendment entry
 \code{benchmark/prereg/20261211T165642Z-ec-s4-v4-a4-amendment-executed-threshold.md} (commit \code{9b781ce3}; its
 code in \code{42e9caca} and \code{47ffca02}): a body that rebinds an argument and an argument type whose promotion
 the reader cannot read are \U, and a threshold is read at its executed value, so W1 is \U{} and V1's label
@@ -1323,7 +1325,7 @@ develop a reader that reads an entropy-conservative flux from Julia source code 
 fault families in it, faults 8 to 12 of Section~\ref{sec:trust}: faults 8 to 11 on 2026-12-11 (fault 10 widened on
 2026-12-12) and fault 12 on 2026-12-12. Four of them first showed on toy sets we wrote to find faults, and fault 10
 on scratch sources; none changed an evaluated claim under round 2's text-level check (Julia evaluated each case's
-printed text at 20 points, with \code{ln\_mean} replaced by the exact log mean, without loading the package). Round 2 has since been rerun on stored cases, and J0 checked its yes verdicts end to end where it can run them (fault 8; the paragraph on J0 below).
+printed text at 20 points, with \code{ln\_mean} replaced by the exact log mean, without loading the package). Round 2 has since been rerun on stored cases, and J0 checked its yes verdicts end to end where it can run them, and its extension J0b all of them (fault 8; the paragraphs on J0 and J0b below).
 Checks that do not load and run the package miss whole families of faults: on
 40 adversarial toys written blind by another model family, the reader with A7 (main at \code{f8817824}) gave a false yes on 22 in the
 full reader and 25 in the reader with A4, and a false \R{} on 4 in each, where Julia loaded and ran each package;
@@ -1372,19 +1374,20 @@ retroactively to every recorded yes, on \rn{ecj0.yes} cases (\rn{ecj0.yes.rows} 
 all \rn{ecj0.rtwo} of round 2's first run (\rn{ecj0.rtwo.rows} rows) as not materialisable: those cases were
 generated in memory and not stored. Round 2 was then rerun on regenerated, stored cases
 (\code{benchmark/ec\_s4/v4/out/r2\_stored/}; a new dated run, which does not re-label the first) and J0 gated every
-yes of it. Round 2 gave a yes on \rn{ecj0.rtwos.yes} cases (the same cases under every reader stack). J0 checked
-\rn{ecj0.rtwos.kept} of them end to end and kept all \rn{ecj0.rtwos.kept}; the other \rn{ecj0.rtwos.untested} are
-untested, not failed: \rn{ecj0.rtwos.nopoints} are on equations J0 has no point builder for (2D/3D Euler, shallow
-water), \rn{ecj0.rtwos.normal} use the normal-direction signature J0's driver does not call (harness fault, FAULTS
-row). \rn{ecj0.rtwos.false} false yes among those checked.
+yes of it. Round 2 gave a yes on \rn{ecj0.rtwos.yes} cases (the same cases under every reader stack). J0 alone
+checked \rn{ecj0.rtwos.kept} of them end to end and kept all \rn{ecj0.rtwos.kept}; the other
+\rn{ecj0.rtwos.untested} are untested by J0 alone, not failed: \rn{ecj0.rtwos.nopoints} are on equations J0 has no
+point builder for (2D/3D Euler, shallow water), \rn{ecj0.rtwos.normal} use the normal-direction signature J0's
+driver does not call (harness fault, FAULTS row). \rn{ecj0.rtwos.false} false yes among those J0 checked. J0b,
+the next paragraph, runs all of them.
 The other \rn{ecj0.rest} cases (\rn{ecj0.rest.rows} rows) are on toy and generated sets whose bytes are on record.
 J0 keeps \rn{ecj0.kept} of them (\rn{ecj0.kept.rows} rows: \rn{ecj0.kept.v} \V{} only, \rn{ecj0.kept.vu}
 \textsf{VERIFIED-UNDER} only, and \rn{ecj0.kept.both} \V{} in one stack and \textsf{VERIFIED-UNDER} in the other)
 and refuses \rn{ecj0.rest.refused}; no case is kept in one stack and refused in another. It refuses
 \rn{ecj0.threw} because Julia threw (on loading, building the equations or at a point), \rn{ecj0.differential}
 because Julia's value differs from the reading's, \rn{ecj0.toofew} with too few points inside the stated hypothesis,
-and \rn{ecj0.nopoints} on systems the harness does not build. The sets where the number of cases with a yes moved
-are: \rn{ecj0.moved}; in the other \rn{ecj0.samesets} it did not (the full table, per stack and verdict, is in the
+and \rn{ecj0.nopoints} on systems J0's harness does not build (J0b builds them; next paragraph). The sets where the number of cases with a yes moved
+under J0 alone are: \rn{ecj0.moved}; in the other \rn{ecj0.samesets} it did not (the full table, per stack and verdict, is in the
 record). Before J0, the toy sets with Julia records had \rn{ecj0.false} cases with a false yes
 (\rn{ecj0.false.rows} rows): f5 \rn{ecj0.false.f5}, A7's toys \rn{ecj0.false.a7} and the blind set
 \rn{ecj0.false.blind}; after J0 they have \rn{ecj0.false.after} in either stack, and J0 keeps a yes on
@@ -1400,9 +1403,12 @@ signature its driver does not call, bytes not on record) is untested, and an unt
 over-refusal. Over every population this paragraph reports there are \rn{ecj0.over} over-refusals
 (\rn{ecj0.over.rows} rows), all \rn{ecj0.over.noexact} of them these cited toys, refused for want of an exact value
 for the reading; none is refused because Julia threw, because its value differs from the reading's, or for too few
-points. Among the retroactive yes cases there are \rn{ecj0.over.retro}, and \rn{ecj0.untested} are untested
-(\rn{ecj0.untested.rows} rows: round 2's first run and the \rn{ecj0.nopoints} without a point builder); round 2,
-stored has \rn{ecj0.over.rtwos}, its \rn{ecj0.rtwos.untested} refusals all being untested. Among the
+points. Among the retroactive yes cases there are \rn{ecj0.over.retro}, and under J0 alone \rn{ecj0.untested} are
+untested (\rn{ecj0.untested.rows} rows: round 2's first run and the \rn{ecj0.nopoints} without a point builder);
+round 2, stored has \rn{ecj0.over.rtwos}, its \rn{ecj0.rtwos.untested} refusals by J0 alone all being untested.
+With J0b (next paragraph) the untested retroactive cases are \rn{ecj0b.untested} (\rn{ecj0b.untested.rows} rows),
+round 2's first run only, and round 2, stored has \rn{ecj0b.rtwos.untested} untested and
+\rn{ecj0b.rtwos.refused} refused. Among the
 refusals, \rn{ecj0.noload} cases (\rn{ecj0.noload.rows} rows) are the reader saying yes to code that cannot load: the fragment uses a macro it never imports (\code{@load\_preference}, or \code{@muladd} imported only in a
 file nothing includes) or a type no file defines; we label them ``refused: fragment does not load as written''. A
 further \rn{ecj0.depot} cases were refused in J0's first run only because our Julia depot lacked
@@ -1425,6 +1431,33 @@ blind set and lm\_bad\_21 of C3, both \textsf{VERIFIED-UNDER}) give NaN only at 
 excludes; at the \rn{ecj0.keptnotec.hyp.points} points it covers the Float64 residual is at most
 \rn{ecj0.keptnotec.under}, below Float64's machine epsilon. Whether J0's outcomes hold on Julia 1.13.4, the version of the next reader, is not
 measured.\repro{paper_numbers.py::ec_j0}\repro{tests/test_ec_s4_v4_j0.py::test_record_counts}
+
+\paragraph{J0b: J0 on more systems and in the normal direction (a precondition, not a proof).} J0b is J0 with point
+builders for 2D and 3D Euler, 1D and 2D shallow water and linear advection, 28 fixed points per system as for J0,
+and a second call path for a flux written with the normal-direction signature, called at a fixed list of normals
+(\code{benchmark/ec\_s4/v4/j0b\_gate.py}, with its preregistration entry; J0's own gate is unchanged and decides
+each call). On the sets J0 covers (RECORD \code{20261212T140022Z}), J0b keeps \rn{ecj0b.kept} of the
+\rn{ecj0.rest} cases (\rn{ecj0b.kept.rows} rows), where J0 alone kept \rn{ecj0.kept}. The \rn{ecj0b.changed} it
+adds (\rn{ecj0b.changed.rows} rows) are frozen-toys keys that J0 had no point builder for: a primary and an S key
+each of \code{flux\_chandrashekar} (2D Euler, normal form), \code{flux\_central\_adv} (advection, normal form) and
+\code{flux\_fjordholm\_toy} (1D shallow water, orientation form). So frozen-toys moves \rn{ecj0b.moved}, and no
+other set moves. Every other case keeps J0's verdict and reason; the \rn{ecj0.differential} cases refused on the
+differential are J0's; J0b refuses no case J0 kept, and it keeps \rn{ecj0b.false.kept} cases with a false yes on
+record. On round 2, stored (RECORD \code{20261212T172939Z}), J0b keeps all \rn{ecj0b.rtwos.kept} of the
+\rn{ecj0b.rtwos.yes} yes cases (\rn{ecj0b.rtwos.kept.rows} rows) and refuses \rn{ecj0b.rtwos.refused}, but all
+\rn{ecj0b.rtwos.ec} of these yes cases are labelled EC, so the run had no not-EC yes it could catch: it measures
+J0b's coverage, not its power to refuse a false yes. That power is shown only on fixtures and recorded rows: a
+perturbed normal-form flux fails the differential (\code{tests/test\_ec\_s4\_v4\_j0b.py}), and in the orientation
+form J0b gives J0's outcome, differential refusals included, on every 1D Euler and Burgers row of J0's sets whose
+bytes are on record. Of the
+round-2 cases, \rn{ecj0b.rtwos.normalform} are called in the normal form, among them the \rn{ecj0b.rtwos.fixed}
+Burgers cases (\rn{ecj0b.rtwos.fixed.rows} rows) that J0 refused with a MethodError; J0b keeps them, which closes
+J0's harness fault for round 2, stored (Appendix~\ref{app:trust}). What this does not show: J0b checks 28 fixed
+points per system, the listed orientations or normals, $\gamma = 1.4$, gravity $9.81$ and advection velocity
+$1.25$; it does not check other points, normals or parameter values, nor the series branch that a
+\textsf{VERIFIED-UNDER} excludes (nearly equal states, the common case in smooth flow). Round 2, stored is a new
+run on regenerated cases and does not re-label the first, in-memory run, whose \rn{ecj0.rtwo} cases stay
+untested.\repro{paper_numbers.py::ec_j0b}\repro{tests/test_ec_s4_v4_j0b.py::test_perturbed_flux_fails_the_differential}\repro{tests/test_ec_s4_v4_r2_stored_j0b.py::test_counts_are_the_recorded_ones}
 
 % ====================================================================================================
 \section{Related work}\label{sec:related}
@@ -3240,11 +3273,14 @@ Julia driver died or timed out; no record held such a case, so no count moved, a
 throw. Three rows of the same family, on the reader's runs and not the checker: round 2's generated cases were not
 stored, so its first run cannot be audited after the fact (fixed by a new dated run on regenerated, stored cases,
 \code{benchmark/ec\_s4/v4/out/r2\_stored/}, which does not re-label the first; J0 kept every case of it that it
-checked end to end and left the rest untested, paragraph ``A Julia gate on every yes'' of Section~\ref{sec:trust});
+checked end to end and left the rest untested, and J0b then kept every yes case of it, each one labelled EC, which
+measures J0b's coverage and not its power to refuse a false yes; paragraphs ``A Julia gate on every yes'' and
+``J0b'' of Section~\ref{sec:trust});
 J0's first Julia depot lacked MuladdMacro, so
 \rn{ecj0.depot} cases were refused for the environment alone (fixed; all pass, and none is counted as a J0
 refusal); and J0's driver calls the flux with orientation 1, so the \rn{ecj0.rtwos.normal} round-2 cases with the
-normal-direction signature are untested by J0 (recorded, not fixed).\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
+normal-direction signature are untested by J0 alone (fixed for round 2, stored, by J0b, which calls them in the
+normal form and keeps all of them: RECORD \code{20261212T172939Z}, item 5).\repro{tests/test_paper_numbers.py::test_the_faults_the_paper_counts_are_rows_of_faults_md}
 
 \paragraph{Fault 1: the family and the fixes.} What was checked for ``no reported verdict changes'': of the
 \rn{fault.specs} spec files behind the paper's verdicts, none divides by an identically zero expression
