@@ -252,12 +252,17 @@ def test_julia_live_on_fixtures(G):
 
 RECORD = PREREG / "20261212T101600Z-ec-s4-v4-j0-record.md"
 DEPOT_CORRECTION = PREREG / "20261212T101500Z-ec-s4-v4-j0-depot-correction.md"
+ADDENDUM = PREREG / "20261212T101700Z-ec-s4-v4-j0-julia-version-addendum.md"
+MYVEC_CORRECTION = PREREG / "20261212T101800Z-ec-s4-v4-j0-myvec-correction.md"
 OUTJ = V4 / "out" / "j0"
-RECORDS = {"J0_RESULTS.md": "53c7272c154cc07cc1c569fff3febebff409d00bfaafc1581f5e26c0b9286b6a",
-           "j0_results.json": "9a023970d2cfa20ddedc6ba172d03125868a7a905636a48f0810425c1e5678bf",
+# the report as the RECORD saw it is kept in out/j0/record_20261212T101600Z/ (the addendum regenerated it with the
+# Julia version on every row; nothing else moved)
+RECORDS = {"record_20261212T101600Z/J0_RESULTS.md": "53c7272c154cc07cc1c569fff3febebff409d00bfaafc1581f5e26c0b9286b6a",
+           "record_20261212T101600Z/j0_results.json": "9a023970d2cfa20ddedc6ba172d03125868a7a905636a48f0810425c1e5678bf",
            "run/packages.json": "d41cc30eed546fcd9cbb2bdd4f8695673165fa3310d87428ce01d3018fbc6d2a",
            "RESCORE_SCORER_HOLE.md": "47daee9c8bfe4e9308ca0c7aeeaa22ec083ec8fdda3f3fc5badd4776c473ae00",
            "rescore_scorer_hole.json": "f80f7233c8e01ff81c816b719958af311ae58429c58ad976bb56798dfa8cdb40"}
+VERSION_FIELDS = ("julia_version", "staticarrays_version", "depot_manifest_sha256", "julia_env_source")
 
 
 def test_records_by_sha256():
@@ -267,6 +272,111 @@ def test_records_by_sha256():
         assert h in r, f
     assert sha(V4 / "j0_env_rerun.py") in DEPOT_CORRECTION.read_text()
     assert len(list((OUTJ / "run" / "julia_run1").glob("*.json"))) == 31
+    a = ADDENDUM.read_text()
+    for f in ("J0_RESULTS.md", "j0_results.json"):
+        assert sha(OUTJ / f) in a, f
+    for f in ("j0_gate.py", "j0_report.py"):
+        assert sha(V4 / f) in a, f
+
+
+def test_regenerated_report_moved_only_the_version_fields():
+    """The addendum's report equals the RECORD's row for row, apart from the four version fields (and the summary's
+    julia_envs)."""
+    old = json.loads((OUTJ / "record_20261212T101600Z" / "j0_results.json").read_text())
+    new = json.loads((OUTJ / "j0_results.json").read_text())
+    assert [{k: v for k, v in r.items() if k not in VERSION_FIELDS} for r in new["rows"]] == old["rows"]
+    s = dict(new["summary"])
+    s.pop("julia_envs")
+    assert s == old["summary"]
+
+
+def test_julia_version_on_every_verdict(G):
+    d =json.loads((OUTJ / "j0_results.json").read_text())
+    rows = d["rows"]
+    assert all(r["julia_version"] == "1.10.14" and r["staticarrays_version"] == "1.9.26" for r in rows)
+    ran = [r for r in rows if not r["julia_env_source"].startswith("no Julia process")]
+    assert {r["depot_manifest_sha256"] for r in ran} == {G.MANIFEST_RUN1, G.MANIFEST_CORRECTED}
+    assert sum(r["depot_manifest_sha256"] == G.MANIFEST_CORRECTED for r in ran) == 34   # the depot correction's rerun
+    pinned = [r for r in rows if r not in ran]
+    assert len(pinned) == 1951 and all(r["depot_manifest_sha256"] is None for r in pinned)
+    assert all(r["j0_reason"] in ("J0: not materialisable", "J0: no points") for r in pinned)
+    md = (OUTJ / "J0_RESULTS.md").read_text()
+    head = md.split("## ")[0]
+    assert "Julia 1.10.14, StaticArrays 1.9.26" in head and "Julia 1.13.4" in head and "not measured" in head
+    assert "| set | entry | id | stack | group | recorded | J0 | Julia | detail |" in md
+    assert _mod("j0_report").PIN_NOTE in ADDENDUM.read_text().replace("\n  ", " ")
+
+
+def test_gate_writes_the_version_into_every_new_result(G, tmp_path, monkeypatch):
+    """run_julia_side (Julia and the run replaced by stand-ins) writes the environment into the result file, and
+    results() carries it to the row as recorded."""
+    env = {"julia_version": "1.10.14", "staticarrays_version": "1.9.26", "depot_manifest_sha256": "ab" * 32,
+           "julia_version_output": "julia version 1.10.14"}
+    monkeypatch.setattr(G, "RUN", tmp_path)
+    monkeypatch.setattr(G, "julia_bin", lambda: "julia")
+    monkeypatch.setattr(G, "julia_env_record", lambda jl: env)
+    monkeypatch.setattr(G, "run_julia", lambda *a: {"outcome": "failed to load", "error": "UndefVarError: x"})
+    row = next(s for s in G.scope() if (s["set"], s["id"], s["stack"]) == ("a3prime", "lnmean_promote_forward", "a6"))
+    G.run_julia_side([row])
+    (f,) = list((tmp_path / "julia").glob("*.json"))
+    obj = json.loads(f.read_text())
+    assert obj["env"] == env and obj["julia_version"] == "1.10.14 StaticArrays 1.9.26"
+    (r,) = G.results([row])
+    assert r["julia_env"] == env | {"source": "recorded by the run (env)"}
+    # a run-1 file (version string only): Julia / StaticArrays recorded, the Manifest stamped and labelled so
+    e = G.env_of_result({"julia_version": "1.10.14 StaticArrays 1.9.26"}, "no-such-run1-copy")
+    assert e["depot_manifest_sha256"] == G.MANIFEST_RUN1 and "stamped" in e["source"]
+    with pytest.raises(ValueError):
+        G.parse_versions("1.10.14")
+
+
+def test_julia_env_live(G):
+    if not _julia_ready(G):
+        pytest.skip("no Julia, or StaticArrays not loadable in the J0 depot")
+    env = G.julia_env_record(G.julia_bin())
+    assert (env["julia_version"], env["staticarrays_version"]) == (G.JULIA_PIN, G.STATICARRAYS_PIN)
+    assert env["julia_version_output"] == f"julia version {G.JULIA_PIN}"
+    assert env["depot_manifest_sha256"] == G.MANIFEST_CORRECTED
+
+
+# ------------------------------------------------------------------------------------------------ MyVec rows
+
+MYVEC_KEYS = (("a3prime", "lnmean_promote_forward"), ("c3", "lm_ok_11"))
+
+
+def test_myvec_is_defined_in_no_file_of_the_fragment(G):
+    """The 3 rows the RECORD put down to J0's wrapper include order (a3prime lnmean_promote_forward, c3 lm_ok_11 in
+    both stacks): the type MyVec is used in a method signature and defined nowhere in the fragment, so no include
+    order can load it (entry 20261212T101800Z). The fragment's bytes are the ones on record."""
+    import re
+    for set_, id_ in MYVEC_KEYS:
+        src = G.key_source(set_, id_)
+        files = dict(src["files"]) | dict(src["ext"])
+        text = "\n".join(files.values())
+        assert "x::MyVec" in text
+        assert not re.search(r"(struct|abstract type|primitive type|const)\s+MyVec\b|^\s*MyVec\s*=", text, re.M)
+        assert sorted(files) == ["src/flux.jl", "src/math.jl"]
+    jd = G.load_julia_side()
+    outs = {jd[k]["julia"]["error"] for k in jd if k[:2] in MYVEC_KEYS}
+    assert outs == {"UndefVarError: UndefVarError: `MyVec` not defined"}
+
+
+def test_myvec_fragment_fails_in_every_include_order_live(G, tmp_path):
+    if not _julia_ready(G):
+        pytest.skip("no Julia, or StaticArrays not loadable in the J0 depot")
+    import itertools
+    import subprocess
+    src = G.key_source(*MYVEC_KEYS[0])
+    for n, order in enumerate(itertools.permutations(sorted(src["files"]))):
+        d = tmp_path / str(n)
+        for rel, t in src["files"].items():
+            (d / rel).parent.mkdir(parents=True, exist_ok=True)
+            (d / rel).write_text(t)
+        (d / "src" / "ToyPkg.jl").write_text("module ToyPkg\nusing StaticArrays\n"
+                                             + "".join(f'include("{r[4:]}")\n' for r in order) + "end\n")
+        cp = subprocess.run([G.julia_bin(), "--startup-file=no", "-e", f'include("{d}/src/ToyPkg.jl"); print("ok")'],
+                            capture_output=True, text=True, env=G.julia_env(), timeout=600)
+        assert cp.stdout.strip() != "ok" and "`MyVec` not defined" in cp.stderr, order
 
 
 def test_rescoring_from_the_run_files_reproduces_the_report(G, tmp_path, monkeypatch):

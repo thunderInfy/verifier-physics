@@ -22,6 +22,13 @@ PHYSICAL = ("hypothesis excludes the nearly-equal-states region (the helper's se
 NOT_PROOF = ("J0 is a precondition, NOT a proof: it runs the flux at 28 fixed, published points P and compares with "
              "the reading there; behaviour off P, callee-level method choice, and anything Julia computes identically "
              "wrong in Float64 and BigFloat within the loose bound are not checked.")
+PIN_NOTE = ("Why J0 and the v5 reader are pinned to different Julia versions (entry 20261212T101700Z). J0 runs on "
+            "Julia 1.10.14 with StaticArrays 1.9.26 because it reuses the Julia binary, versions and harnesses on "
+            "which every earlier Julia label (f5, a7, blind1, ix, a2x) was produced (each of those records names "
+            "Julia 1.10.14 and StaticArrays 1.9.26; J0's depot is a copy of our own with the same StaticArrays), so "
+            "J0's outcomes are comparable with those labels. The v5 reader is pinned to Julia 1.13.4 because the "
+            "real Trixi.jl package loads only there on this machine (benchmark/ec_s4/v5/spike/REAL_VS_SLICE.md). "
+            "Whether J0's outcomes would be the same on Julia 1.13.4 is not measured: J0 has not been run on 1.13.4.")
 
 
 def _j(p):
@@ -113,6 +120,9 @@ def write(rows: list) -> dict:
               "false_yes_before": false_yes(s["set"], s["verdict"], lab),
               "false_yes_after": false_yes(s["set"], j["verdict"], lab),
               "c3_truth": c3.get(s["id"]) if s["set"] == "c3" else None}
+        env = s.get("julia_env") or {}
+        x |= {"julia_version": env.get("julia_version"), "staticarrays_version": env.get("staticarrays_version"),
+              "depot_manifest_sha256": env.get("depot_manifest_sha256"), "julia_env_source": env.get("source")}
         out.append(x)
     summary = summarise(out)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -154,6 +164,10 @@ def summarise(rows):
             c3[stack] = {"yes_on_not_correct_before": sum(r["c3_truth"] != "correct" for r in rr),
                          "yes_on_not_correct_after": sum(r["c3_truth"] != "correct" and r["j0_verdict"] in YES
                                                          for r in rr)}
+    envs = collections.Counter((r["julia_version"], r["staticarrays_version"], r["depot_manifest_sha256"],
+                                "no Julia process for the row; J0's pinned version"
+                                if r["julia_env_source"].startswith("no Julia process") else r["julia_env_source"])
+                               for r in rows)
     own_not_ec_kept = [f"{r['set']} {r['id']} ({r['stack']})" for r in ys
                        if r["j0_verdict"] in YES and r["own_julia_ec"] not in (None, "EC")]
     return {"rows_yes": len(ys), "keys_yes": len({(r["set"], r["id"]) for r in ys}),
@@ -166,11 +180,24 @@ def summarise(rows):
             "false_yes": fy, "c3": c3, "over_refusals": len(over),
             "over_refusal_rows": [f"{r['set']} {r['entry'] or ''} {r['id']} ({r['stack']}): {r['j0_reason']}"
                                   for r in over],
-            "kept_but_own_julia_not_ec": own_not_ec_kept}
+            "kept_but_own_julia_not_ec": own_not_ec_kept,
+            "julia_envs": [{"julia_version": k[0], "staticarrays_version": k[1], "depot_manifest_sha256": k[2],
+                            "source": k[3], "rows": n} for k, n in sorted(envs.items(), key=str)]}
+
+
+def _jv(r) -> str:
+    pin = (r["julia_env_source"] or "").startswith("no Julia process")
+    return f"{r['julia_version']}" + (" (pin)" if pin else "")
 
 
 def markdown(rows, s) -> str:
-    L = ["# J0 on every recorded reader yes (retroactive)", "", NOT_PROOF, "",
+    vers = sorted({(e["julia_version"], e["staticarrays_version"]) for e in s["julia_envs"]})
+    L = ["# J0 on every recorded reader yes (retroactive)", "",
+         "Versions: " +"; ".join(f"Julia {j}, StaticArrays {a}" for j, a in vers) + " (every verdict below; per row in "
+         "j0_results.json with the depot Manifest.toml sha256 and where the version comes from):", ""]
+    L += [f"- {e['rows']} rows: Julia {e['julia_version']}, StaticArrays {e['staticarrays_version']}, Manifest "
+          f"{(e['depot_manifest_sha256'] or 'none')[:12]}, {e['source']}" for e in s["julia_envs"]]
+    L += ["", PIN_NOTE, "", NOT_PROOF, "",
          f"VERIFIED-UNDER (every count and row below; reporting rule, amendment 20261211T134848Z part 5): {PHYSICAL}.",
          "", "Rule: `benchmark/ec_s4/v4/j0_gate.py` (docstring) under its prereg entry. Regenerate the report: "
          "`uv run python benchmark/ec_s4/v4/j0_report.py`; the run: `uv run python benchmark/ec_s4/v4/j0_gate.py run`.",
@@ -199,17 +226,19 @@ def markdown(rows, s) -> str:
     L += [f"- {x}" for x in s["over_refusal_rows"]]
     L += ["", "Kept by J0 although J0's own Julia Float64 run at P is not EC (context: J0 compares values with the "
           "reading, not entropy conservation): " + (", ".join(s["kept_but_own_julia_not_ec"]) or "none") + ".", "",
-          "## Every verdict J0 changed", "", "| set | entry | id | stack | group | recorded | J0 | detail |",
-          "|---|---|---|---|---|---|---|---|"]
-    r2 = collections.Counter((r["set"], r["stack"], r["j0_reason"]) for r in rows
+          "## Every verdict J0 changed", "", "Julia: the version the row's J0 verdict was decided under ('pin' = no "
+          "Julia process for the row, J0's pinned version).", "",
+          "| set | entry | id | stack | group | recorded | J0 | Julia | detail |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    r2 = collections.Counter((r["set"], r["stack"], r["j0_reason"], _jv(r)) for r in rows
                              if r["group"] == "yes" and r["set"].startswith("r2") and r["j0_verdict"] != r["verdict"])
-    for (st, stack, why), n in sorted(r2.items()):
-        L.append(f"| {st} | (all {n}) | (j0_results.json) | {stack} | yes | yes | {why} | round 2 is generated in "
-                 f"memory; no bytes on record |")
+    for (st, stack, why, jv), n in sorted(r2.items()):
+        L.append(f"| {st} | (all {n}) | (j0_results.json) | {stack} | yes | yes | {why} | {jv} | round 2 is "
+                 f"generated in memory; no bytes on record |")
     for r in rows:
         if r["group"] in ("yes", "blind1") and r["j0_verdict"] != r["verdict"] and not r["set"].startswith("r2"):
             L.append(f"| {r['set']} | {r['entry'] or ''} | {r['id']} | {r['stack']} | {r['group']} | {r['verdict']} | "
-                     f"{r['j0_reason']} | {(r['j0_detail'] or '')[:140]} |".replace("\n", " "))
+                     f"{r['j0_reason']} | {_jv(r)} | {(r['j0_detail'] or '')[:140]} |".replace("\n", " "))
     L.append("")
     return "\n".join(L) + "\n"
 

@@ -1,5 +1,8 @@
 """J0: no reader yes unless Julia loads and runs the flux, and agrees with the reader's exact value (a precondition,
 NOT a proof). The rule is fixed by the prereg entry that pins this file by sha256; this docstring restates it.
+Every Julia result J0 writes carries the environment it ran under (Julia version, StaticArrays version, the depot's
+Manifest.toml sha256, `julia --version`), and every row of the report names it (entry 20261212T101700Z). J0 is pinned
+to Julia 1.10.14; the v5 reader is pinned to 1.13.4; J0 on 1.13.4 is not measured.
 
 J0 wraps a recorded reader verdict VERIFIED / VERIFIED-UNDER on a key (package, flux, system, claim) in one stack. It
 never changes a reading rule; REFUTED and UNKNOWN pass through untouched. A yes stays a yes only if all of:
@@ -81,6 +84,12 @@ PREC = 256               # bits: transcendental functions, and every non-rationa
 TIMEOUT = 600            # s per Julia process
 MAX_JULIA = 3            # parallel Julia processes
 YES = ("VERIFIED", "VERIFIED-UNDER")
+# J0's pinned environment (entry 20261212T083100Z; depot correction 20261212T101500Z): Julia, StaticArrays, and the
+# depot's Manifest.toml sha256 before (run 1) and after the correction (MuladdMacro and Preferences added)
+JULIA_PIN = "1.10.14"
+STATICARRAYS_PIN = "1.9.26"
+MANIFEST_RUN1 = "900d940d5635f62353332e4378228384c712cfcea2f186355b741cb0e6b38e97"
+MANIFEST_CORRECTED = "9fffceab35a663f28a74714d67a772c5a3f9f8ee59004be89df8af2fbee0d8b8"
 SYSTEMS = {"euler1d": 3, "burgers": 1}
 REASONS = ("not materialisable", "no points", "threw", "different method", "no exact value", "too few points",
            "differential")
@@ -639,6 +648,54 @@ def julia_versions(jl) -> str | None:
     return cp.stdout.strip() if cp.returncode == 0 else None
 
 
+def parse_versions(ver: str) -> dict:
+    """'1.10.14 StaticArrays 1.9.26' (julia_versions' output) -> {'julia_version', 'staticarrays_version'}."""
+    parts = ver.split()
+    if len(parts) != 3 or parts[1] != "StaticArrays":
+        raise ValueError(f"not a J0 version string: {ver!r}")
+    return {"julia_version": parts[0], "staticarrays_version": parts[2]}
+
+
+def julia_env_record(jl) -> dict | None:
+    """The environment of this J0 run, measured with the binary and depot J0 uses: Julia and StaticArrays as loaded
+    (julia_versions), the depot's Manifest.toml sha256, and `julia --version`. None when StaticArrays does not load."""
+    ver = julia_versions(jl)
+    if not ver:
+        return None
+    cp = subprocess.run([jl, "--version"], capture_output=True, text=True, timeout=TIMEOUT, env=julia_env())
+    man = PROJECT / "Manifest.toml"
+    return parse_versions(ver) | {"depot_manifest_sha256": sha256_bytes(man.read_bytes()) if man.exists() else None,
+                                  "julia_version_output": cp.stdout.strip()}
+
+
+def julia_result_record(ver: str, env: dict, res: dict) -> dict:
+    """What run_julia_side writes per Julia process: the version string (as run 1 wrote it), the environment, the
+    result."""
+    return {"julia_version": ver, "env": env, "julia": res}
+
+
+def env_of_result(obj: dict, name: str) -> dict:
+    """The environment of one Julia result file, with where it comes from. Files written since entry
+    20261212T101700Z carry it ('env', recorded). Run 1 and its rerun recorded only the version string (Julia and
+    StaticArrays, measured in the run's process before its Julia jobs): those are recorded; the depot Manifest.toml
+    sha256 is stamped from the entries (the corrected depot for the results the depot correction reran, i.e. those
+    with a run-1 copy in julia_run1/, the run-1 depot for the rest)."""
+    if obj.get("env"):
+        return dict(obj["env"]) | {"source": "recorded by the run (env)"}
+    v = parse_versions(obj["julia_version"])
+    rerun = (RUN / "julia_run1" / f"{name}.json").exists()
+    return v | {"depot_manifest_sha256": MANIFEST_CORRECTED if rerun else MANIFEST_RUN1,
+                "source": "Julia and StaticArrays recorded by the run; Manifest sha256 stamped from entry "
+                          + ("20261212T101500Z (rerun after the depot correction)" if rerun
+                             else "20261212T083100Z (run 1)")}
+
+
+def pinned_env(why: str) -> dict:
+    """A row with no Julia process: J0's pinned environment, labelled as such."""
+    return {"julia_version": JULIA_PIN, "staticarrays_version": STATICARRAYS_PIN,
+            "depot_manifest_sha256": None, "source": f"no Julia process for this row ({why}); J0's pinned version"}
+
+
 def _strip(text: str, pkg: Path) -> str:
     sys.path.insert(0, str(HERE))
     import julia_f5 as JF  # noqa: PLC0415
@@ -944,9 +1001,10 @@ def run_julia_side(rows, only=None):
     jl = julia_bin()
     if not jl:
         raise SystemExit("no Julia")
-    ver = julia_versions(jl)
-    if not ver:
+    env = julia_env_record(jl)
+    if not env:
         raise SystemExit("StaticArrays not loadable in the J0 depot")
+    ver = f"{env['julia_version']} StaticArrays {env['staticarrays_version']}"
     jdir = RUN / "julia"
     jdir.mkdir(parents=True, exist_ok=True)
     readers = load_reader_side()
@@ -982,7 +1040,7 @@ def run_julia_side(rows, only=None):
         name, x = item
         with tempfile.TemporaryDirectory(prefix="j0-run-") as td:
             res = run_julia(jl, Path(x["_dir"]), x["system"], x["flux"], x["eq_type"], Path(td))
-        (jdir / f"{name}.json").write_text(json.dumps({"julia_version": ver, "julia": res}, separators=(",", ":"))
+        (jdir / f"{name}.json").write_text(json.dumps(julia_result_record(ver, env, res), separators=(",", ":"))
                                            + "\n")
         print("julia", x["k"][0], x["k"][1], res["outcome"], res.get("error", "")[:80], flush=True)
 
@@ -999,17 +1057,20 @@ def load_reader_side() -> dict:
 
 
 def load_julia_side() -> dict:
-    """{(set, id, record): {'package': ..., 'julia': run_julia result or None}}."""
+    """{(set, id, record): {'package': ..., 'julia': run_julia result or None, 'env': env_of_result or None}}."""
     pp = RUN / "packages.json"
     if not pp.exists():
         return {}
     out = {}
     for x in json.loads(pp.read_text()):
-        j = None
+        j = env = None
         if x["mat"] is None and x.get("system") in SYSTEMS:
-            p = RUN / "julia" / f"{x['content_sha256']}__{x['flux']}__{x['eq_type']}.json"
-            j = json.loads(p.read_text())["julia"] if p.exists() else None
-        out[tuple(x["k"])] = {"package": x, "julia": j}
+            name = f"{x['content_sha256']}__{x['flux']}__{x['eq_type']}"
+            p = RUN / "julia" / f"{name}.json"
+            if p.exists():
+                obj = json.loads(p.read_text())
+                j, env = obj["julia"], env_of_result(obj, name)
+        out[tuple(x["k"])] = {"package": x, "julia": j, "env": env}
     return out
 
 
@@ -1028,8 +1089,13 @@ def results(rows=None) -> list:
         else:
             mat, system, jr = j["package"]["mat"], j["package"].get("system"), j.get("julia")
         g = gate(s["verdict"], system, r, jr, mat)
+        if j is not None and j.get("env"):
+            env = j["env"]
+        else:
+            env = pinned_env("not materialisable" if mat else ("no points" if system not in SYSTEMS
+                                                               else "no Julia result"))
         out.append(s | {"j0": g, "verdict_now": r.get("verdict_now"), "method_loc": r.get("method_loc"),
-                        "julia_outcome": None if jr is None else jr.get("outcome")})
+                        "julia_outcome": None if jr is None else jr.get("outcome"), "julia_env": env})
     return out
 
 
