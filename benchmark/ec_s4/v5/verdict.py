@@ -17,6 +17,11 @@ In this order:
   UNKNOWN   [real claim not proved] otherwise.
 VERIFIED-UNDER is never VERIFIED: its record prints H verbatim, its call sites and hyp.VU_SENTENCE.
 
+S2c (prereg 20261212T141956Z; verdict_s2c below, on top of verdict(), which is unchanged): when every failing path
+of a key is a log-mean series path with a proved bound |r| <= B (series_bound.py), the key is VERIFIED-WITH-BOUND if
+the Float64 differential is within DIFF_BOUND at every point in the claim's domain; otherwise S2b's verdict stands
+with the bound outcomes beside it. VERIFIED-WITH-BOUND is never VERIFIED (series_bound.VWB_SENTENCE).
+
 verdict() takes the proof (prove.prove_key(..., keep_ctx=True)), the differential and the witness; the hypothesis is
 extracted inside it from the proof alone (decision a2: no table, argument or file can set or edit a hypothesis).
 `lines` (export_lines.py) only adds source stacks to the printed call sites. Every verdict carries the Julia version,
@@ -154,6 +159,38 @@ def verdict(proof: dict | None, diff: dict | None = None, witness: dict | None =
     if all(r["residual"] <= DIFF_BOUND for r in sp["counted"]):
         return dict(out, verdict="VERIFIED-UNDER", reason=None)
     return dict(out, verdict="UNKNOWN", reason="[float diverges from the proved real scheme under H]",
+                worst_point=out["differential"]["counted"]["worst"])
+
+
+def verdict_s2c(proof: dict | None, s2b: dict, bounds: dict | None, diff: dict | None) -> dict:
+    """S2c (prereg 20261212T141956Z part 4): S2b's verdict `s2b` (verdict() above, unchanged), raised to
+    VERIFIED-WITH-BOUND only when every failing path of the key is a log-mean series path with a proved bound
+    (series_bound.key_bounds) AND the Float64 differential is within DIFF_BOUND at every point in the claim's domain.
+    Otherwise S2b's verdict stands, the bound outcomes reported beside it. Never VERIFIED for a series path."""
+    out = dict(s2b, s2b_verdict=s2b["verdict"])
+    if bounds is not None:
+        out["series_bounds"] = {"all_bounded": bounds["all_bounded"],
+                                "paths": [{k: r[k] for k in ("direction", "check", "path", "status")} |
+                                          ({"reason": r["reason"]} if r["status"] != "proved" else {})
+                                          for r in bounds["paths"]]}
+    if (proof is None or bounds is None or proof["status"] != "translated" or proof["limits"] or proof["proof_holds"]
+            or not bounds["all_bounded"]):
+        return out
+    out.pop("hypothesis", None)
+    out.pop("extraction", None)
+    out.pop("witness_unconfirmed", None)
+    out.pop("worst_point", None)
+    if diff is None:
+        return dict(out, verdict="UNKNOWN", reason="[no differential]")
+    if diff["outcome"] != "ran":
+        return dict(out, verdict="UNKNOWN", reason=f"[differential threw] {diff.get('error')}")
+    sp = under(None, None, diff)
+    out["differential"] = {k: diff.get(k) for k in ("outcome", "error", "bound", "point_set", "versions",
+                                                     "method_loc")}
+    out["differential"].update(counted=_summary(sp["counted"]), outside_domain=len(sp["outside_domain"]))
+    if all(r["residual"] <= DIFF_BOUND for r in sp["counted"]):
+        return dict(out, verdict="VERIFIED-WITH-BOUND", reason=None)
+    return dict(out, verdict="UNKNOWN", reason="[float diverges from the proved real scheme]",
                 worst_point=out["differential"]["counted"]["worst"])
 
 
