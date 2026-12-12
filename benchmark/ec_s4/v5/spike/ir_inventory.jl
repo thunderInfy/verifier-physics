@@ -3,8 +3,9 @@
 #     julia --startup-file=no ir_inventory.jl JOB OUT
 #
 # JOB is a text file of `key<TAB>value` lines (written by ir_inventory.py):
-#     kind       toy | trixi
-#     path       toy: the toy package dir (src/ToyPkg.jl);  trixi: the Trixi.jl clone root
+#     kind       toy | trixi | trixi_real
+#     path       toy: the toy package dir (src/ToyPkg.jl);  trixi: the Trixi.jl clone root;  trixi_real: the root of
+#                the Trixi.jl source the active environment loads (pkgdir(Trixi) must equal it)
 #     name       the flux function's name (toy: flux_toy)
 #     system     euler1d | euler2d | euler3d | burgers
 #     direction  orientation | normal
@@ -27,6 +28,10 @@
 # the LinearAlgebra names Trixi.jl imports. Any other top-level name a file needs at load time is stubbed (an
 # abstract type for a capitalised name, a function that errors otherwise; macros pass their last argument through),
 # and the stub list is reported: an invoke into a stub in a key's IR would show up as such.
+#
+# trixi_real (S1b, REAL_VS_SLICE.md): `using Trixi` from the active environment (the full package with its
+# dependencies and extensions, preferences as that depot has them); everything after loading is the same code path.
+# Julia 1.12+ puts a CodeInstance (not a MethodInstance) in an `:invoke`; mi_of below takes either.
 
 using StaticArrays
 using SHA
@@ -153,11 +158,18 @@ try
     if job["kind"] == "toy"
         include(joinpath(job["path"], "src", "ToyPkg.jl"))
         local_mod = Main.ToyPkg
+    elseif job["kind"] == "trixi_real"
+        local_mod = Base.require(Main, :Trixi)
+        pd = pkgdir(local_mod)
+        normpath(pd) == normpath(job["path"]) || error("Trixi loads from " * pd * ", not the job's path")
+        out["trixi_version"] = string(pkgversion(local_mod))
+        out["trixi_preferences"] = Dict(string(n) => string(Base.invokelatest(getglobal, local_mod, n))
+                                        for n in (:_PREFERENCE_SQRT, :_PREFERENCE_LOG))
     else
         local_mod = load_trixi(job["path"])
         out["slice_stubs"] = copy(stubs)
     end
-    f = getglobal(local_mod, Symbol(job["name"]))
+    f = Base.invokelatest(getglobal, local_mod, Symbol(job["name"]))
     out["load"] = "ok"
 catch e
     out["load"] = "error"
@@ -168,9 +180,10 @@ if out["load"] == "ok"
     try
         global eq
         if SYS == "burgers"
-            eq = Base.invokelatest(getglobal(local_mod, :InviscidBurgersEquation1D))
+            eq = Base.invokelatest(Base.invokelatest(getglobal, local_mod, :InviscidBurgersEquation1D))
         else
-            eq = Base.invokelatest(getglobal(local_mod, Symbol("CompressibleEulerEquations$(DIM)D")), 1.4)
+            eq = Base.invokelatest(Base.invokelatest(getglobal, local_mod, Symbol("CompressibleEulerEquations$(DIM)D")),
+                                   1.4)
         end
         out["construct"] = "ok"
     catch e
@@ -203,6 +216,9 @@ operand(ci, a) = a isa QuoteNode ? repr(a.value) :
 hexf(x::Float64) = "0x" * string(reinterpret(UInt64, x), base=16, pad=16)
 hexf(x::Float32) = "0x" * string(reinterpret(UInt32, x), base=16, pad=8) * "f32"
 bump!(d, k) = (d[k] = get(d, k, 0) + 1)
+
+mi_of(x::Core.MethodInstance) = x
+mi_of(x::Core.CodeInstance) = isdefined(Base, :get_ci_mi) ? Base.get_ci_mi(x) : x.def
 
 function mi_key(mi::Core.MethodInstance)
     m = mi.def
@@ -264,7 +280,7 @@ function walk!(ci::Core.CodeInfo, key::String, depth::Int, inf)
                     bump!(rec["dynamic_calls"], string(fn) * "(" * ops * ")")
                 end
             elseif h === :invoke
-                mi = st.args[1]::Core.MethodInstance
+                mi = mi_of(st.args[1])
                 k = mi_key(mi)
                 if widen(t) === Union{}
                     bump!(rec["noreturn_invokes"], k)
@@ -371,7 +387,7 @@ if get(out, "construct", "") == "ok"
         mm = Base.invokelatest(which, f, sig)
         out["method"] = relpath_or(mm.file) * ":" * string(mm.line)
         out["method_module"] = string(mm.module)
-        if job["kind"] == "trixi"
+        if job["kind"] in ("trixi", "trixi_real")
             # the key's line is its `@inline function` line, which is the line Julia records for the method
             out["method_is_key"] = relpath_or(mm.file) == "<pkg>/" * job["file"] &&
                                    abs(mm.line - parse(Int, job["line"])) <= 1
