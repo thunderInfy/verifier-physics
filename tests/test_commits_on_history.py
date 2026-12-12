@@ -74,6 +74,10 @@ OFF_HISTORY = {
                 "is computed (paper_numbers.measured_twin)"),
     "7048634": ("benchmark/p2_baseline/O1_REPRODUCTION.md: the Paper 2 baseline's O1 scorer as committed on its work "
                 "branch before its first run; rebased to 86dee0c on main (the report names both)"),
+    "481a953": ("benchmark/prereg/20261211T212939Z (A2 index correction): the a2x toys' MANIFEST at the time of the "
+                "correction entry, on the rebased work branch; the entry names it by sha256 too"),
+    "aa02a8d": ("benchmark/prereg/20261211T213146Z (A2 more toys): the a2x toys' MANIFEST at the time of that entry, "
+                "on the rebased work branch; the entry names it by sha256 too"),
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a
