@@ -201,3 +201,34 @@ def test_julia_live_on_fixtures(B, JG):
     assert g["reason"] == "J0: differential" and "above the loose bound" in g["reason_detail"]
     g = B.j0b_dir(FIX0 / "ec_control", "a6", "VERIFIED")["gate"]
     assert g["verdict"] == "VERIFIED" and g["counted"] == 28 and g["which"] == "src/flux.jl:1"
+
+
+# ------------------------------------------------------------------------------------------------ the record
+
+RECORD = ROOT / "benchmark" / "prereg" / "20261212T140022Z-ec-s4-v4-j0b-record.md"
+OUTB = V4 / "out" / "j0b"
+
+
+def test_record_by_sha256():
+    r = RECORD.read_text()
+    for f in ("J0B_RESULTS.md", "j0b_results.json", "run/packages.json"):
+        assert sha(OUTB / f) in r, f
+    assert len(list((OUTB / "run" / "julia").glob("*.json"))) == 359
+    assert "NOT a proof" in r and "was NOT run" in r
+
+
+def test_record_counts_and_changes():
+    d = json.loads((OUTB / "j0b_results.json").read_text())
+    yes = [x for x in d["rows"] if x["verdict"] in ("VERIFIED", "VERIFIED-UNDER")]
+    kept = [x for x in yes if x["j0b"]["j0"] == "passed"]
+    assert (len(yes), len(kept), len({(x["set"], x["id"]) for x in kept})) == (2540, 372, 265)
+    ch = d["changed"]
+    assert len(ch) == 12 and {(c["j0"], c["j0b"]) for c in ch} == {("J0: no points", "kept")}
+    assert {c["set"] for c in ch} == {"frozen-toys"} and not any(x.get("false_yes_before") for x in kept)
+
+
+def test_rescoring_from_the_run_files_reproduces_the_report(B, tmp_path):
+    """The gate and the report rerun from out/j0b/run/ alone (no reader, no Julia) give the committed files."""
+    B.write(B.results(), tmp_path)
+    for f in ("J0B_RESULTS.md", "j0b_results.json"):
+        assert (tmp_path / f).read_bytes() == (OUTB / f).read_bytes(), f
