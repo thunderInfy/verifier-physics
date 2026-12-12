@@ -89,6 +89,9 @@ OFF_HISTORY = {
                 "commit the run started from (it changes no file under physverify/); RERUN.md and TABLES.md name the "
                 "code by physverify/ tree 7d0ca010 of main at 87ee4735 and mention this id only as that branch "
                 "commit (tests/test_p1_rerun.py ties the tree to 87ee4735)"),
+    "19cbaf9": ("benchmark/published/build_1b_fv.py SCOPE_COMMIT and claims_1b_FV.json scope_commit (both pinned in "
+                "SHA256SUMS_1B_FV): the commit that fixed the stage-1b FV scope and run cap, on its work branch; "
+                "carried onto main by cherry-pick (same message and author date; it adds ADDENDUM_1B_FV.md)"),
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a
