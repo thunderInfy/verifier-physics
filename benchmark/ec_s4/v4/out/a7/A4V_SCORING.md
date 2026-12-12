@@ -8,6 +8,8 @@ the amended code, 07fdab64) until A7 (code 7238732f). Julia 1.10.14 throws `Meth
 ln_mean(::Float64, ::Float64)` on all three (out/a7/julia_existing.json, 4f4ee7c7). These are false yeses of fault
 12's mechanism (a): dispatch types ignored at helper resolution, the shape of f5 toy F17.
 
+VERIFIED-UNDER (every mention below; reporting rule, amendment 20261211T134848Z part 5): hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error bound would be its own amendment).
+
 ## The answer
 
 Julia was never run on the claim of any a4v toy before A7's STEP 2. No throw was counted as agreement: there was no
