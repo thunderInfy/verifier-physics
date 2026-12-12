@@ -142,6 +142,16 @@ Generated from `benchmark/sign_cover/lean_gluing_results.json`. The step the lev
 | schemes/broken-burgers-nonconservative.json | u4_monotone | not run |  |
 | schemes/burgers-engquist-osher.json | u5_monotone | not run |  |
 | schemes/burgers-lax-friedrichs.json | u6_monotone | not run |  |
-| schemes/burgers-rusanov.json | u7_monotone | not run |  |
+| schemes/burgers-rusanov.json | u7_monotone | accepted | 1738.4 |
+
+Wall time: `lake env lean` on one file per unit (the generic lemmas, the leaf and whole-domain theorems again, and the gluing theorems), import included, on office worker VM (4 CPUs), not the host of the table above.
+
+Statements of the accepted theorems (`#print axioms`: propext, Classical.choice, Quot.sound only):
+
+schemes/burgers-rusanov.json:
+
+```lean
+theorem u7_monotone : ∀ lam : ℝ, 0 < lam → (∀ u0 up1 a b : ℝ, (∀ s ∈ Set.Icc a b, 0 ≤ ((-1 : ℝ) * lam * s + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * s + ((1 : ℝ) / 3)) ∧ 0 ≤ ((-1 : ℝ) * lam * u0 + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * u0 + ((1 : ℝ) / 3)) ∧ 0 ≤ ((-1 : ℝ) * lam * up1 + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * up1 + ((1 : ℝ) / 3))) → MonotoneOn (fun s : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (u0 ^ (2 : ℕ))) + (Real.sqrt (up1 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (u0 ^ (2 : ℕ))) - (Real.sqrt (up1 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (up1 - u0))) - ((((s ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (s ^ (2 : ℕ))) + (Real.sqrt (u0 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (s ^ (2 : ℕ))) - (Real.sqrt (u0 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (u0 - s))))))) (Set.Icc a b)) ∧ (∀ um1 up1 a b : ℝ, (∀ s ∈ Set.Icc a b, 0 ≤ ((-1 : ℝ) * lam * um1 + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * um1 + ((1 : ℝ) / 3)) ∧ 0 ≤ ((-1 : ℝ) * lam * s + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * s + ((1 : ℝ) / 3)) ∧ 0 ≤ ((-1 : ℝ) * lam * up1 + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * up1 + ((1 : ℝ) / 3))) → MonotoneOn (fun s : ℝ => (s - (lam * (((((s ^ (2 : ℕ)) + (up1 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (s ^ (2 : ℕ))) + (Real.sqrt (up1 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (s ^ (2 : ℕ))) - (Real.sqrt (up1 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (up1 - s))) - ((((um1 ^ (2 : ℕ)) + (s ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (um1 ^ (2 : ℕ))) + (Real.sqrt (s ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (um1 ^ (2 : ℕ))) - (Real.sqrt (s ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (s - um1))))))) (Set.Icc a b)) ∧ (∀ um1 u0 a b : ℝ, (∀ s ∈ Set.Icc a b, 0 ≤ ((-1 : ℝ) * lam * um1 + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * um1 + ((1 : ℝ) / 3)) ∧ 0 ≤ ((-1 : ℝ) * lam * u0 + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * u0 + ((1 : ℝ) / 3)) ∧ 0 ≤ ((-1 : ℝ) * lam * s + ((1 : ℝ) / 3)) ∧ 0 ≤ (lam * s + ((1 : ℝ) / 3))) → MonotoneOn (fun s : ℝ => (u0 - (lam * (((((u0 ^ (2 : ℕ)) + (s ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (u0 ^ (2 : ℕ))) + (Real.sqrt (s ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (u0 ^ (2 : ℕ))) - (Real.sqrt (s ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (s - u0))) - ((((um1 ^ (2 : ℕ)) + (u0 ^ (2 : ℕ))) / (4 : ℝ)) - (((((Real.sqrt (um1 ^ (2 : ℕ))) + (Real.sqrt (u0 ^ (2 : ℕ)))) + (Real.sqrt (((Real.sqrt (um1 ^ (2 : ℕ))) - (Real.sqrt (u0 ^ (2 : ℕ)))) ^ (2 : ℕ)))) / (4 : ℝ)) * (u0 - um1))))))) (Set.Icc a b))
+```
 
 Not covered: the per-cell label of `tvd_harten` (cells pruned when lower-dimensional, so the leaves are not a full split tree) and of `depth_positivity_exact` (square roots of g*h kept as variables, so H is not equal to the cell polynomial, only bounded through it) stays `Lean, per cell + cover in Python`.

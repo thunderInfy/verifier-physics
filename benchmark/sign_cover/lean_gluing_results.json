@@ -1,0 +1,18 @@
+{
+ "host": {
+  "cpus": 4,
+  "machine": "this VM (not lean-build)",
+  "name": "office worker VM"
+ },
+ "theorems": {
+  "6a442ac3ee40af4f1725": {
+   "exit": 0,
+   "log": "'u7_monotonicity_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf7' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf8' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf9' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf10' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf11' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf12' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf13' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf14' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf15' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf16' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf17' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf18' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf19' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf20' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf21' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf22' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf23' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf24' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf25' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf26' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf27' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf28' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf29' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf30' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf31' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotone_um1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotone_u0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotone_up1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "name": "u7_monotone",
+   "seconds": 1738.4,
+   "status": "accepted",
+   "theorems": 37,
+   "unit": "schemes/burgers-rusanov.json"
+  }
+ }
+}
