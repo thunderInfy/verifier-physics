@@ -117,8 +117,10 @@ def test_a4_toys_match_the_entry_except_the_reported_miss(a4):
             assert g["counted"] != "VERIFIED-UNDER", t["id"]          # never VERIFIED-UNDER for a wrong body
     # M6 (sqrt_ext_override_wrong): the counted verdict is UNKNOWN as expected, but the manifest also fixed the reader
     # alone (without the tripwire) as UNKNOWN; the reader reads src/ only and decides (VERIFIED). An expectation
-    # error, reported in out/STEP2_A4.md as a miss, not re-expected.
-    assert bad == {"M6": ("UNKNOWN", ["reader"])}
+    # error, reported in out/STEP2_A4.md as a miss, not re-expected. Since amendment A7 (entry 20261212T035122Z) the
+    # reader alone is UNKNOWN there too (A7c: the qualified sqrt in ext/ the A3' judgment does not accept; listed as a
+    # reader-only change in out/a7/STEP2_A7.md), so the manifest's expectation now holds and there is no miss.
+    assert bad == {}
 
 
 def test_the_load_bearing_pair(a4):
