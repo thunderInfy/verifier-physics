@@ -2837,7 +2837,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     assert ("the first wrong verdict the replay caught, and a wrong \\R{} where fault 1 is a wrong \\V") in appendix
     assert "No scheme check uses the interval library." in appendix
     trust = _section("sec:trust")
-    heads = re.findall(r"\\emph\{Fault (\d)", trust)
+    heads = re.findall(r"\\emph\{Fault (\d+)", trust)
     assert heads == [str(k) for k in range(1, int(t["told"]) + 1)], heads
     for gone in ("three faults", "Two faults in the checking itself", "First fault:", "Second fault:", "A related fault:",
                  "The second fault", "The first fault", "The related fault"):
@@ -4840,10 +4840,10 @@ def test_fault_10_rests_on_its_records():
                  "argument, skipped statements, a rebound index).",
                  "The design lesson: three times, all on 2026-12-11, a rule that listed the bad cases let unread code "
                  "through. So every step of the reader is to admit only what it models and refuse everything else (an "
-                 "allowlist by default); a reader-wide allowlist for the index rule is under way."):
+                 "allowlist by default); a reader-wide allowlist for the index rule is being built."):
         assert said in para, said
     # the three faults' FAULTS.md rows are all dated 2026-12-11 (the lesson's date)
-    assert [d for d, _, c in pn.FAULT_ROWS if c == "told: Julia reader"] == ["2026-12-11"] * 3
+    assert [d for d, _, c in _paper_numbers().FAULT_ROWS if c == "told: Julia reader"] == ["2026-12-11"] * 3
 
     def git(*args):
         return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout

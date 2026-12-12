@@ -1157,7 +1157,7 @@ evaluated claim was affected. It is fixed by refusing (the entry's commit \code{
 the reader certified code it had not read (a rebound argument, skipped statements, a rebound index). The design
 lesson: three times, all on 2026-12-11, a rule that listed the bad cases let unread code through. So every step
 of the reader is to admit only what it models and refuse everything else (an allowlist by default); a
-reader-wide allowlist for the index rule is under way.\repro{tests/test_ec_s4_v4_a2x.py::test_main_record_shows_the_false_verified}\repro{tests/test_ec_s4_v4_a2x.py::test_step2_no_change_on_existing_sets}
+reader-wide allowlist for the index rule is being built.\repro{tests/test_ec_s4_v4_a2x.py::test_main_record_shows_the_false_verified}\repro{tests/test_ec_s4_v4_a2x.py::test_step2_no_change_on_existing_sets}
 
 \paragraph{Our copy of SSPRK(5,4).} The 15-digit table of this method printed in our sources (two secondary
 sources, 2005 and 2009; we did not see the 2002 original) is off from the optimal method by about $10^{-14}$
@@ -1270,7 +1270,7 @@ and are counted as one: on the not-EC cases of our second round of generated cas
 are now \U{} ``series branch'' (\rn{eca4.loss.a}, \rn{eca4.loss.b} and \rn{eca4.loss.c} in its three batches), with no false verdict
 among them. This step gave a false \textsf{VERIFIED-UNDER} on two of our toys in its first version (fault 8
 above) and on five more until its helper body was read by an allowlist (fault 9), and the reader's step A2 gave
-a false \V{} on twelve (fault 10); our own toys found all three, and each is fixed by
+a false \V{} on twelve (fault 10); all three were found by our own toys and fixed by
 refusing.\repro{paper_numbers.py::ec_a4_record}\repro{tests/test_ec_s4_v4_a4v.py::test_step2_record_against_main}
 
 % ====================================================================================================
