@@ -1,0 +1,733 @@
+{
+ "julia": "/home/quetictech/office-persist/julia/bin/julia",
+ "version": "1.10.14 StaticArrays 1.9.26",
+ "probes": [
+  {
+   "id": "C1",
+   "expr": "SVector(1.0, 2.0, 3.0)[1]",
+   "outcome": "value 1.0"
+  },
+  {
+   "id": "C2",
+   "expr": "SVector(1.0, 2.0, 3.0)[2]",
+   "outcome": "value 2.0"
+  },
+  {
+   "id": "C3",
+   "expr": "SVector(1.0, 2.0, 3.0)[1.0]",
+   "outcome": "throws ArgumentError"
+  },
+  {
+   "id": "C4",
+   "expr": "SVector(1.0, 2.0, 3.0)[true]",
+   "outcome": "throws ArgumentError"
+  },
+  {
+   "id": "C5",
+   "expr": "SVector(1.0, 2.0, 3.0)[4]",
+   "outcome": "throws BoundsError"
+  },
+  {
+   "id": "C6",
+   "expr": "SVector(1.0, 2.0, 3.0)[0]",
+   "outcome": "throws BoundsError"
+  },
+  {
+   "id": "C7",
+   "expr": "SVector(1.0, 2.0, 3.0)[1//1]",
+   "outcome": "throws ArgumentError"
+  },
+  {
+   "id": "C8",
+   "expr": "(1.0, 2.0, 3.0)[1.0]",
+   "outcome": "value 1.0"
+  },
+  {
+   "id": "C9",
+   "expr": "[1.0, 2.0, 3.0][1.0]",
+   "outcome": "throws ArgumentError"
+  }
+ ],
+ "toys": [
+  {
+   "id": "ix_base",
+   "entry": "K1",
+   "svector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_passed_on",
+   "entry": "K2",
+   "svector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_read_in_rhs",
+   "entry": "K3",
+   "svector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_input_read",
+   "entry": "K4",
+   "svector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_key_input_index",
+   "entry": "K5",
+   "svector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_inbounds_read",
+   "entry": "K6",
+   "svector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_g3_callee_param",
+   "entry": "K7",
+   "svector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_tuple_rebound",
+   "entry": "T1",
+   "svector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_rebound_float",
+   "entry": "R1",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_rebound_input",
+   "entry": "R1i",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_key_rebound_float",
+   "entry": "R2",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_rebound_let",
+   "entry": "R3",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_rebound_opassign",
+   "entry": "R4",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_rebound_tuple",
+   "entry": "R5",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_rebound_local",
+   "entry": "R6",
+   "svector": {
+    "expected": "load error",
+    "got": "load error ErrorException",
+    "detail": "syntax: local variable name \"i\" conflicts with an argument",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "load error",
+    "got": "load error ErrorException",
+    "detail": "syntax: local variable name \"i\" conflicts with an argument",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_rebound_int",
+   "entry": "R7",
+   "svector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_rebound_after_use",
+   "entry": "R8",
+   "svector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_passed_on_rebound",
+   "entry": "R9",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_g3_callee_param_rebound",
+   "entry": "R10",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_bare_local",
+   "entry": "R11",
+   "svector": {
+    "expected": "load error",
+    "got": "load error ErrorException",
+    "detail": "syntax: local variable name \"i\" conflicts with an argument",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "load error",
+    "got": "load error ErrorException",
+    "detail": "syntax: local variable name \"i\" conflicts with an argument",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_rebound_typeassert",
+   "entry": "R13",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_rebound_paren",
+   "entry": "R14",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_rebound_namedtuple",
+   "entry": "R15",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_rebound_wrong",
+   "entry": "R16",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_rebound_inbounds",
+   "entry": "R17",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_for_in",
+   "entry": "F1",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_for_eq",
+   "entry": "F2",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_while_rebound",
+   "entry": "F3",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_closure",
+   "entry": "F4",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_anon_function",
+   "entry": "F5",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_comprehension",
+   "entry": "F6",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_generator",
+   "entry": "F7",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_do_block",
+   "entry": "F8",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_nested_function",
+   "entry": "F9",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_nested_short",
+   "entry": "F10",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_fastmath_rebound",
+   "entry": "F11",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_global",
+   "entry": "F12",
+   "svector": {
+    "expected": "load error",
+    "got": "throws UndefVarError",
+    "detail": "",
+    "as_expected": false
+   },
+   "vector": {
+    "expected": "load error",
+    "got": "throws UndefVarError",
+    "detail": "",
+    "as_expected": false
+   },
+   "as_expected": false
+  },
+  {
+   "id": "ix_try_rebound",
+   "entry": "F13",
+   "svector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "ArgumentError",
+    "got": "throws ArgumentError",
+    "detail": "",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_ntuple_field_name",
+   "entry": "U1",
+   "svector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ix_broadcast_arg",
+   "entry": "U2",
+   "svector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "vector": {
+    "expected": "reference",
+    "got": "reference",
+    "detail": "0.0\t(0.08227222421620616, 0.9490275596733585, 0.2484317960328447)",
+    "as_expected": true
+   },
+   "as_expected": true
+  }
+ ]
+}

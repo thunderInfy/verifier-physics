@@ -1,0 +1,1713 @@
+{
+ "entry": "20261212T012511Z",
+ "toys": [
+  {
+   "id": "ix_base",
+   "rule": "reader-wide index allowlist",
+   "entry": "K1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "inactive",
+    "ix": null,
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "reference",
+    "vector": "reference"
+   },
+   "why": "G4 without SVector: the index parameter only read (v[i]).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_passed_on",
+   "rule": "reader-wide index allowlist",
+   "entry": "K2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "inactive",
+    "ix": null,
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "reference",
+    "vector": "reference"
+   },
+   "why": "The index parameter passed unchanged to a callee, which reads it as an index.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_read_in_rhs",
+   "rule": "reader-wide index allowlist",
+   "entry": "K3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "inactive",
+    "ix": null,
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "reference",
+    "vector": "reference"
+   },
+   "why": "The index name read on the right of an assignment to another name.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_input_read",
+   "rule": "reader-wide index allowlist",
+   "entry": "K4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "inactive",
+    "ix": null,
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "reference",
+    "vector": "reference"
+   },
+   "why": "An input indexed through the parameter (rho from u_ll[orientation]).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_key_input_index",
+   "rule": "reader-wide index allowlist",
+   "entry": "K5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "inactive",
+    "ix": null,
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "reference",
+    "vector": "reference"
+   },
+   "why": "The key indexes an input with its own orientation.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_inbounds_read",
+   "rule": "reader-wide index allowlist",
+   "entry": "K6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "inactive",
+    "ix": null,
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "reference",
+    "vector": "reference"
+   },
+   "why": "The read under @inbounds (an annotation macro the reader reads through).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_g3_callee_param",
+   "rule": "reader-wide index allowlist",
+   "entry": "K7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "VERIFIED",
+    "counted_reason_code": null,
+    "reader": "VERIFIED",
+    "reader_reason_code": null,
+    "tags": [
+     "helper:math"
+    ],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": [
+     "ln_mean read as the exact log mean; the source's series differs by <= 1.43e-19 (relative)"
+    ],
+    "a2": "inactive",
+    "ix": null,
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "reference",
+    "vector": "reference"
+   },
+   "why": "G3 without SVector: a callee's [...] result indexed through a parameter.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_tuple_rebound",
+   "rule": "reader-wide index allowlist",
+   "entry": "T1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "reference",
+    "vector": "reference"
+   },
+   "why": "A rebound index into a tuple: Julia accepts t[1.0], main reads it correctly; refused by design (syntactic).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_rebound_float",
+   "rule": "reader-wide index allowlist",
+   "entry": "R1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "B1 without SVector: `i = i / 1` before v[i] on a [...] vector.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_rebound_input",
+   "rule": "reader-wide index allowlist",
+   "entry": "R1i",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "R1 on an input (u_ll[i] with i rebound).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_key_rebound_float",
+   "rule": "reader-wide index allowlist",
+   "entry": "R2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "B2 without SVector: the key rebinds orientation, then indexes.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_rebound_let",
+   "rule": "reader-wide index allowlist",
+   "entry": "R3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "scope",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "B3: a let binding of the index name.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_rebound_opassign",
+   "rule": "reader-wide index allowlist",
+   "entry": "R4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "B4: an op-assignment.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_rebound_tuple",
+   "rule": "reader-wide index allowlist",
+   "entry": "R5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "B5: a tuple target.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_rebound_local",
+   "rule": "reader-wide index allowlist",
+   "entry": "R6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "load error",
+    "vector": "load error"
+   },
+   "why": "B6: `local i = ...` (Julia refuses to load the method).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_rebound_int",
+   "rule": "reader-wide index allowlist",
+   "entry": "R7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "reference",
+    "vector": "reference"
+   },
+   "why": "B7: rebound to the same Int; Julia reads it; refused by design.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_rebound_after_use",
+   "rule": "reader-wide index allowlist",
+   "entry": "R8",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "reference",
+    "vector": "reference"
+   },
+   "why": "B8: rebound after the use; Julia reads it; refused by design.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_passed_on_rebound",
+   "rule": "reader-wide index allowlist",
+   "entry": "R9",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "B9: the rebinding two calls deep.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_g3_callee_param_rebound",
+   "rule": "reader-wide index allowlist",
+   "entry": "R10",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "B10: G3 without SVector, the callee's index parameter rebound.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_bare_local",
+   "rule": "reader-wide index allowlist",
+   "entry": "R11",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "load error",
+    "vector": "load error"
+   },
+   "why": "B11: a bare `local i` (Julia refuses to load the method).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_rebound_typeassert",
+   "rule": "reader-wide index allowlist",
+   "entry": "R13",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "B13: a typeassert target.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_rebound_paren",
+   "rule": "reader-wide index allowlist",
+   "entry": "R14",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "B14: a parenthesised target.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_rebound_namedtuple",
+   "rule": "reader-wide index allowlist",
+   "entry": "R15",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "B15: a named-tuple destructuring target.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_rebound_wrong",
+   "rule": "reader-wide index allowlist",
+   "entry": "R16",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "REFUTED"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "R1 with the density read as the velocity: main REFUTED, Julia throws.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_rebound_inbounds",
+   "rule": "reader-wide index allowlist",
+   "entry": "R17",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "The rebinding under @inbounds (an annotation macro the reader reads through).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_for_in",
+   "rule": "reader-wide index allowlist",
+   "entry": "F1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "loop",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "loop",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "scope",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "A `for i in ...` loop variable named like the index.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_for_eq",
+   "rule": "reader-wide index allowlist",
+   "entry": "F2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "parse",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "A `for i = ...` loop variable named like the index.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_while_rebound",
+   "rule": "reader-wide index allowlist",
+   "entry": "F3",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "loop",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "loop",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "scope",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "The index rebound inside a while body (same local).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_closure",
+   "rule": "reader-wide index allowlist",
+   "entry": "F4",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "scope",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "A closure whose parameter is named like the index.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_anon_function",
+   "rule": "reader-wide index allowlist",
+   "entry": "F5",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "token",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "An anonymous `function (i) ... end` (the parser keeps no tokens of it).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_comprehension",
+   "rule": "reader-wide index allowlist",
+   "entry": "F6",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "loop",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "loop",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "scope",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "A comprehension variable named like the index.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_generator",
+   "rule": "reader-wide index allowlist",
+   "entry": "F7",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "loop",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "loop",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "scope",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "A generator variable named like the index.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_do_block",
+   "rule": "reader-wide index allowlist",
+   "entry": "F8",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "parse",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "A do-block parameter named like the index.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_nested_function",
+   "rule": "reader-wide index allowlist",
+   "entry": "F9",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "token",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "A nested `function g(i)` (the parser keeps no tokens of it).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_nested_short",
+   "rule": "reader-wide index allowlist",
+   "entry": "F10",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "A nested short-form `g(i) = v[i]`.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_fastmath_rebound",
+   "rule": "reader-wide index allowlist",
+   "entry": "F11",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "arithmetic macro",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "arithmetic macro",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "macro",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "A macro the reader does not read through, binding the name.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_global",
+   "rule": "reader-wide index allowlist",
+   "entry": "F12",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "binding",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "load error",
+    "vector": "load error"
+   },
+   "why": "`global i` in a method whose argument is i.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_try_rebound",
+   "rule": "reader-wide index allowlist",
+   "entry": "F13",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "token",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "ArgumentError",
+    "vector": "ArgumentError"
+   },
+   "why": "The index rebound in a try block (the parser keeps no tokens of it).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_ntuple_field_name",
+   "rule": "reader-wide index allowlist",
+   "entry": "U1",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "unparsed",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "unparsed",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "token",
+    "main": "VERIFIED"
+   },
+   "julia": {
+    "svector": "reference",
+    "vector": "reference"
+   },
+   "why": "The index name spelled as a NamedTuple field name (tokens the AST keeps as strings): Julia reads it; refused by design.",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  },
+  {
+   "id": "ix_broadcast_arg",
+   "rule": "reader-wide index allowlist",
+   "entry": "U2",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "expected": {
+    "counted": "UNKNOWN",
+    "counted_reason_code": "external call",
+    "reader": "UNKNOWN",
+    "reader_reason_code": "external call",
+    "tags": [],
+    "tags_absent": [
+     "base:evalpoly",
+     "base:sum-static",
+     "ctor:SVector",
+     "ctor:SVector:fragment"
+    ],
+    "scope_line": false,
+    "scope_assumptions": null,
+    "a2": "inactive",
+    "ix": "unmodelled",
+    "main": "UNKNOWN"
+   },
+   "julia": {
+    "svector": "reference",
+    "vector": "reference"
+   },
+   "why": "The index name read inside a broadcast call (not a position the rule models).",
+   "files": [
+    "src/ToyPkg.jl",
+    "src/equations.jl",
+    "src/flux.jl",
+    "src/math.jl"
+   ]
+  }
+ ]
+}
