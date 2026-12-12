@@ -113,6 +113,26 @@ def rusanov_sharp_family() -> dict:
     return out
 
 
+SHARP_RECORD = ROOT / "parametric" / "burgers-rusanov-monotone-sharp.record.json"
+
+
+def rusanov_monotone_sharp() -> dict:
+    """The parametric check `monotonicity_sharp` (no bound c > 1/3 keeps Rusanov's Burgers update monotone), from
+    its record (written by tools/parametric_record.py) and from tests/test_monotone_sharp.py, which evaluates the
+    witness family at the rational values CS (tests only)."""
+    rec = json.loads(SHARP_RECORD.read_text(encoding="utf-8"))
+    row, thms = rec["row"], rec["theorems"]
+    assert row["check"] == "monotonicity_sharp" and row["status"] == "VERIFIED"
+    accepted = [t["name"] for t in thms if t["lean"]["accepted"]]
+    assert all(set(t["lean"]["axioms"]) <= {"propext", "Classical.choice", "Quot.sound"} for t in thms)
+    cs = _test_module("test_monotone_sharp").CS
+    assert len(set(cs)) == len(cs) and all(c > Fraction(1, 3) for c in cs)
+    return {"guarantee": row["guarantee"],
+            "facts decided exactly": len(row["witness"]["facts (each a polynomial in t of one sign on t > 0)"]),
+            "theorems": len(thms), "theorems accepted": len(accepted),
+            "rational c tested": len(cs), "smallest c tested": str(min(cs)), "largest c tested": str(max(cs))}
+
+
 RUSANOV_SHARP_TEX = HERE / "rusanov_sharp_figure.tex"
 
 
@@ -4530,6 +4550,9 @@ NUMBERS = {
     "rusanov.pair334.partial": ("rusanov_sharp_family", "dH/du_i at the checker pair", _m),
     "rusanov.family.third": ("rusanov_sharp_family", "dH/du_i at c=1/3"),
     "rusanov.family.334": ("rusanov_sharp_family", "dH/du_i at c=334/1000", _m),
+    "sharp.facts": ("rusanov_monotone_sharp", "facts decided exactly"),
+    "sharp.theorems": ("rusanov_monotone_sharp", "theorems accepted"),
+    "sharp.tested": ("rusanov_monotone_sharp", "rational c tested"),
     "table.claims": ("table_size", "named claims"),
     "table.rows": ("table_size", "rows"),
     "cert.lxf.coefficient": ("certificate_examples", "LxF wide offending value", _m),

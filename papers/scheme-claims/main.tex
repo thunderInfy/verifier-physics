@@ -257,10 +257,11 @@ $u_i \ge u_{i\pm1} \ge 0$, in the variables $w_j = \lambda u_j$, the stored cert
 is\repro{tests/test_paper_numbers.py::test_the_farkas_identity_of_the_worked_example_holds_exactly}
 \input{farkas_identity.tex}
 The last constraint is the CFL box. Asked about $c = 334/1000$ and $c = 1/2$ it
-returns \R, each with its own pair.\repro{paper_numbers.py::rusanov_bounds} It did not certify that \emph{every}
-bound above $1/3$ fails. That statement is a derivation of ours, which no checker ran: along the family
-$w_i = c$, $w_{i\pm1} = -c$ the middle partial is $1 - 3c$ (Appendix~\ref{app:example},
-Figure~\ref{fig:rusanovsharp}). Because the scheme is also certified conservative and consistent, the
+returns \R, each with its own pair.\repro{paper_numbers.py::rusanov_bounds} That \emph{every} bound above $1/3$
+fails is one statement about all bounds at once. A parametric check, \code{monotonicity\_sharp}, decides it exactly
+for every real $c > 1/3$ from a family of decreasing pairs written in closed form, and Lean accepts it
+(\rn{sharp.theorems} theorems, standard axioms only), so its label is ``proven (Lean)''
+(Appendix~\ref{app:example}).\repro{paper_numbers.py::rusanov_monotone_sharp} Because the scheme is also certified conservative and consistent, the
 Crandall--Majda row of the relation table turns the certificate at $1/3$ into the verdict \V{} for the claim that the fully
 discrete scheme selects the entropy solution. That verdict rests on the Crandall--Majda theorem, which we have not
 formalised and which is printed with it as a premise, and on a cover of the state space by cells that nothing
@@ -273,8 +274,8 @@ quantifies over every $\lambda > 0$ and every state in the CFL box, so the \R{} 
 What stays open is what the reading had to choose and what the checker did not certify. The reading takes ``CFL
 $\le 1$'' to mean $\lambda|u_j| \le 1$ at each cell of the stencil, and ``monotone'' to mean that the fully
 discrete update $H$ is non-decreasing in each argument; a source that meant something else needs another reading
-(Section~\ref{sec:readings}). Beyond the sentence, two things stay open: that $1/3$ is the largest bound (our
-derivation, not a verdict), and the entropy-solution verdict at $1/3$ beyond its premise and its uncertified cover.
+(Section~\ref{sec:readings}). Beyond the sentence, the entropy-solution verdict at $1/3$ stays open beyond its
+premise and its uncertified cover.
 
 % ====================================================================================================
 \section{Method}\label{sec:method}
@@ -1414,8 +1415,9 @@ $c = 1/2$ and $c = 334/1000$, the check returns \R, each time with an exact decr
 $u_i = 834833/2500000$, raised by $1/100000$).\repro{paper_numbers.py::rusanov_bounds}
 
 That is what the checker certified: the bound $1/3$ holds (\V, label ``exact''), and the bounds $334/1000$,
-$1/2$ and $1$ fail (\R, label ``exact'', each with its own pair). It did not certify that \emph{every} bound
-above $1/3$ fails. That statement is a derivation of ours, which no checker ran, and it goes as follows. On the
+$1/2$ and $1$ fail (\R, label ``exact'', each with its own pair). That \emph{every} bound above $1/3$ fails is a
+statement about all bounds at once, and a parametric check decides it (below). It is not one of the claim kinds:
+their list is preregistered and stays as it was. The check's witness family comes from a derivation of ours. On the
 cell $u_i \ge 0$, $u_{i\pm1} \le 0$, $|u_{i\pm1}| \le u_i$, both interface speeds $\alpha$ equal $u_i$, so
 \[
 \frac{\partial H}{\partial u_i} = 1 - 2w_i + \tfrac12 (w_{i-1} + w_{i+1}),
@@ -1427,13 +1429,30 @@ exactly along the family, finds \rn{rusanov.family.third} at $c = 1/3$ and
 \rn{rusanov.family.334} at $c = 334/1000$, equal to $1 - 3c$ at every
 $c$ tried, and finds that the checker's pair at $c = 334/1000$ lies in this cell, where the partial is
 \rn{rusanov.pair334.partial}.\repro{tests/test_paper_numbers.py::test_rusanov_family_partial_is_one_minus_three_c}
-So ``$1/3$ is the largest bound'' is our conclusion from the checker's two verdicts next to it and from this
-derivation, not a verdict.
+
+The parametric check \code{monotonicity\_sharp} (\code{parametric/burgers-rusanov-monotone-sharp.json}) turns
+this into one family of pairs for every $c$ at once: with $\lambda = 1$ and $a = (3c + 1)/6$, the states
+$(-a, a, -a) \le (-a, c, -a)$ lie in the CFL box of $c$, and $H$ drops by $(c - 1/3)^2$ between them. With
+$c = 1/3 + t$, the check decides \rn{sharp.facts} facts exactly as polynomials in $t$, each for every $t > 0$:
+$\lambda > 0$, the order of the two states, the six box conditions, and $H(\text{after}) - H(\text{before}) =
+-t^2 < 0$. Lean accepts the theorem
+\[
+  \forall c \in \mathbb{R},\ 1/3 < c \;\to\; \neg\,\bigl(\forall \lambda > 0,\ \code{MonotoneOn3}\
+  (\lambda|u| \le c)\ H\bigr),
+\]
+with $H$ the spec's own update; $\code{MonotoneOn3}\ C\ H$ says that $H$ is ordered on every ordered pair of
+states whose values all lie in $C$. A side theorem shows that every square-root argument of $H$ is non-negative;
+Lean accepts \rn{sharp.theorems} theorems in all, from its standard axioms
+only.\repro{paper_numbers.py::rusanov_monotone_sharp} The theorem is the negated claim at every bound above $1/3$,
+with no upper end, so the label is ``proven (Lean)''. The family is ours, and neither the check nor Lean trusts it.
+Tests evaluate it at \rn{sharp.tested} rational values of $c$ above $1/3$, in the spec's $H$ and in an update
+written independently of the spec; those are tests
+only.\repro{tests/test_monotone_sharp.py::test_the_family_violates_monotonicity_at_exact_values_of_c} With the \V{} at $c = 1/3$, $1/3$ is the largest bound under our reading.
 
 \begin{figure}[htbp]\centering
 \input{rusanov_sharp_figure.tex}
 \caption{The middle partial derivative along the family $w_i = c$, $w_{i\pm1} = -c$ is the line $1 - 3c$ (our
-derivation). The marks are the bounds the checker was asked about, with its verdicts.}\label{fig:rusanovsharp}
+derivation; the parametric check above decides every $c > 1/3$). The marks are the bounds the checker was asked about, with its verdicts.}\label{fig:rusanovsharp}
 \end{figure}
 
 \section{More readings, the verdicts, and the rows of the relation table}\label{app:judge}

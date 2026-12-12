@@ -171,9 +171,23 @@ constraint is the CFL box)
 \input{farkas_identity.tex}
 At $c = 334/1000$ and $c = 1/2$ it returns \R, each with its own pair.
 
-\paragraph{The bound $1/3$ is ours, not a verdict.} No check certified that \emph{every} bound above $1/3$ fails.
-At $w_i = c$, $w_{i\pm1} = -c$, approached from the cell $u_i > 0 > u_{i\pm1}$, the middle partial is $1 - 3c$ (a
-test checks this on the spec's own $H$ at the values it tries, and only there).
+\paragraph{Every bound above $1/3$ fails.} The checks above decide one bound each. That \emph{no} bound $c > 1/3$
+keeps $H$ monotone is one statement about all of them, and a parametric check, \code{monotonicity\_sharp}, decides
+it; the claim kinds are a preregistered list, and this check is outside it. One family serves every $c$: with
+$\lambda = 1$ and $a = (3c + 1)/6$, the states $(-a, a, -a) \le (-a, c, -a)$ lie in the CFL box of $c$, and $H$
+drops by $(c - 1/3)^2$ between them. With $t = c - 1/3$ the check decides \rn{sharp.facts} facts exactly as
+polynomials in $t$, each for every $t > 0$: $\lambda > 0$, the order, the six box conditions, and
+$H(\text{after}) - H(\text{before}) = -t^2 < 0$. Lean accepts the theorem
+\[
+  \forall c \in \mathbb{R},\ 1/3 < c \;\to\; \neg\,\bigl(\forall \lambda > 0,\ \code{MonotoneOn3}\
+  (\lambda|u| \le c)\ H\bigr),
+\]
+with $H$ the spec's own update and $\code{MonotoneOn3}\ C\ H$ saying that $H$ is ordered on every ordered pair of
+states with values in $C$ (\rn{sharp.theorems} theorems with a side condition, standard axioms only). This is the
+negated claim at every real bound above $1/3$, with no upper end, so the label is ``proven (Lean)''; with the \V{}
+at $c = 1/3$, $1/3$ is the largest bound under our reading. The family is ours (it comes from the partial $1 - 3c$
+at $w_i = c$, $w_{i\pm1} = -c$), and neither the check nor Lean trusts it. Tests evaluate it at
+\rn{sharp.tested} rational values of $c$ in the spec's $H$ and in an independent one; those are tests only.
 
 \subsection{Differential test against z3 and cvc5}\label{sec:differential}
 

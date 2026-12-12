@@ -1512,7 +1512,8 @@ def test_main_body_keeps_what_a_cut_may_not_remove():
             "By its own bar the policy failed", "\\label{tab:trust}", "Must be trusted?",
             # the labels of rigour
             "reported to us, not reproduced here", "tested, not proven",
-            "a derivation of ours, which no checker ran",
+            # review r1 N6: every bound above 1/3 fails, decided by a parametric check that Lean proves
+            "decides it exactly for every real $c > 1/3$",
             # pass 7: the range above the parabola's top went to the appendix with its label; the body keeps the label
             # of the curve itself
             "The curve is a derivation of ours: the checker certified the pair only.",
@@ -1876,16 +1877,25 @@ def test_no_decision_in_the_blind_sets_is_empirical():
         assert "REFUTED_EMPIRICALLY" not in text, rel
 
 
-def test_sharpness_of_one_third_is_printed_as_our_derivation_not_as_a_verdict():
-    """The worked example separates what the checker certified (1/3 VERIFIED; 334/1000, 1/2 and 1 REFUTED, each
-    exact) from the statement that every bound above 1/3 fails, which is a derivation no checker ran. The text
-    does not print "exactly" for the bound, and the figure's marks carry the checker's verdicts."""
+def test_sharpness_of_one_third_is_printed_as_the_parametric_check_proven_in_lean():
+    """The worked example separates the checker's verdicts at single bounds (1/3 VERIFIED; 334/1000, 1/2 and 1
+    REFUTED, each exact) from the statement that every bound above 1/3 fails, which the parametric check
+    monotonicity_sharp decides and Lean proves (its record says "proven (Lean)"). The text says the parametric
+    check is not a claim kind, keeps the family as our derivation that nothing trusts, calls the rational values
+    tests only, and no longer calls the bound a derivation no checker ran. The figure's marks carry the checker's
+    verdicts."""
     b = _out("rusanov_bounds")
     assert [b[f"c={c} status"] for c in ("1/3", "334/1000", "1/2", "1")] == ["VERIFIED", "REFUTED", "REFUTED", "REFUTED"]
+    s = _out("rusanov_monotone_sharp")
+    assert s["guarantee"] == "proven (Lean)" and s["theorems accepted"] == s["theorems"]
     tex = " ".join(_tex_sources()["main.tex"].split())
     assert "bound is exactly" not in tex and "The sharp bound" not in tex
-    assert "It did not certify that \\emph{every} bound above $1/3$ fails" in tex
-    assert "a derivation of ours, which no checker ran" in tex
+    assert "It did not certify that \\emph{every} bound above $1/3$ fails" not in tex
+    assert "a derivation of ours, which no checker ran" not in tex
+    assert "A parametric check, \\code{monotonicity\\_sharp}, decides it exactly for every real $c > 1/3$" in tex
+    assert "It is not one of the claim kinds" in tex
+    assert "so the label is ``proven (Lean)''. The family is ours, and neither the check nor Lean trusts it." in tex
+    assert "those are tests only" in tex
     fig = (PAPER / "rusanov_sharp_figure.tex").read_text()
     assert fig.count("\\V}") == 1 and fig.count("\\R}") == 3
 
