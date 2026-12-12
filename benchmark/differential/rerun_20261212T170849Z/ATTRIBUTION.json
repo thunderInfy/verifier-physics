@@ -1,0 +1,702 @@
+{
+ "about": "The verdict of each changed case with physverify/ at the commits named (p1.checker on a git archive of each tree), to find the commit where the change first appears. Written by a one-off script of the P1 rerun; CAUSES.json is read from it.",
+ "cases": {
+  "feasibility/fault-positive-cfl-reversed": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "feasibility/fault-tvd-cfl-reversed-update-tvd": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "feasibility/fault-tvd-cfl-reversed-update-max-principle": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "feasibility/fault-monotone-cfl-negative": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "feasibility/fault-entropy-cfl-negative": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "feasibility/fault-division-by-zero-flux": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "feasibility/fault-denominator-in-a-state": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "UNKNOWN",
+    "5b56ae03^": "UNKNOWN",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g067-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "REFUTED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "REFUTED",
+    "8cb0129a": "REFUTED",
+    "5b56ae03^": "REFUTED",
+    "5b56ae03": "REFUTED"
+   }
+  },
+  "full/g094-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "REFUTED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "REFUTED",
+    "8cb0129a": "REFUTED",
+    "5b56ae03^": "REFUTED",
+    "5b56ae03": "REFUTED"
+   }
+  },
+  "full/g426-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "VERIFIED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "VERIFIED",
+    "8cb0129a": "VERIFIED",
+    "5b56ae03^": "VERIFIED",
+    "5b56ae03": "VERIFIED"
+   }
+  },
+  "full/g433-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "VERIFIED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "VERIFIED",
+    "8cb0129a": "VERIFIED",
+    "5b56ae03^": "VERIFIED",
+    "5b56ae03": "VERIFIED"
+   }
+  },
+  "full/g437-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "VERIFIED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "VERIFIED",
+    "8cb0129a": "VERIFIED",
+    "5b56ae03^": "VERIFIED",
+    "5b56ae03": "VERIFIED"
+   }
+  },
+  "full/g439-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "VERIFIED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "VERIFIED",
+    "8cb0129a": "VERIFIED",
+    "5b56ae03^": "VERIFIED",
+    "5b56ae03": "VERIFIED"
+   }
+  },
+  "full/g441-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "VERIFIED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "VERIFIED",
+    "8cb0129a": "VERIFIED",
+    "5b56ae03^": "VERIFIED",
+    "5b56ae03": "VERIFIED"
+   }
+  },
+  "full/g442-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "VERIFIED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "VERIFIED",
+    "8cb0129a": "VERIFIED",
+    "5b56ae03^": "VERIFIED",
+    "5b56ae03": "VERIFIED"
+   }
+  },
+  "full/g450-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "VERIFIED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "VERIFIED",
+    "8cb0129a": "VERIFIED",
+    "5b56ae03^": "VERIFIED",
+    "5b56ae03": "VERIFIED"
+   }
+  },
+  "full/g464-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g465-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g471-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "REFUTED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "REFUTED",
+    "8cb0129a": "REFUTED",
+    "5b56ae03^": "REFUTED",
+    "5b56ae03": "REFUTED"
+   }
+  },
+  "full/g473-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g474-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g475-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g476-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g479-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g480-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "REFUTED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "REFUTED",
+    "8cb0129a": "REFUTED",
+    "5b56ae03^": "REFUTED",
+    "5b56ae03": "REFUTED"
+   }
+  },
+  "full/g482-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g484-entropy_stable_tadmor": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g486-monotone_under_cfl": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g487-von_neumann_stable_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g488-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "UNKNOWN",
+    "5b56ae03^": "UNKNOWN",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g489-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "UNKNOWN",
+    "5b56ae03^": "UNKNOWN",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g490-monotone_under_cfl": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g491-positive_under_cfl": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g492-positive_under_cfl": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g493-von_neumann_stable_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g494-von_neumann_stable_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g495-monotone_under_cfl": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g496-local_max_principle_under_cfl": {
+   "original": "raises ValueError: empty interval",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "raises ValueError: empty",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g497-positive_under_cfl": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g498-monotone_under_cfl": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g499-local_max_principle_under_cfl": {
+   "original": "raises ValueError: empty interval",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "raises ValueError: empty",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g500-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "UNKNOWN",
+    "5b56ae03^": "UNKNOWN",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g501-local_max_principle_under_cfl": {
+   "original": "raises ValueError: empty interval",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "raises ValueError: empty",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g502-monotone_under_cfl": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g503-von_neumann_stable_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g504-local_max_principle_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g505-local_max_principle_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g506-positive_under_cfl": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g507-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "UNKNOWN",
+    "5b56ae03^": "UNKNOWN",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g508-monotone_under_cfl": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g509-local_max_principle_under_cfl": {
+   "original": "raises ValueError: empty interval",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "raises ValueError: empty",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g510-positive_under_cfl": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g511-von_neumann_stable_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g512-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "UNKNOWN",
+    "5b56ae03^": "UNKNOWN",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g513-positive_under_cfl": {
+   "original": "VERIFIED",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "VERIFIED",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g514-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "UNKNOWN",
+    "5b56ae03^": "UNKNOWN",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "full/g515-von_neumann_stable_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "MALFORMED",
+    "5b56ae03^": "MALFORMED",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "fix1/g487-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "UNKNOWN",
+    "5b56ae03^": "UNKNOWN",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "fix1/g490-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "UNKNOWN",
+    "5b56ae03^": "UNKNOWN",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "fix1/g498-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "UNKNOWN",
+    "5b56ae03^": "UNKNOWN",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "fix1/g504-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "UNKNOWN",
+    "5b56ae03^": "UNKNOWN",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "fix1/g509-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "UNKNOWN",
+    "5b56ae03^": "UNKNOWN",
+    "5b56ae03": "MALFORMED"
+   }
+  },
+  "fix1/g512-positive_under_cfl": {
+   "original": "UNKNOWN",
+   "head": "MALFORMED",
+   "checker_at": {
+    "1d0690a2^": "UNKNOWN",
+    "1d0690a2": "UNKNOWN",
+    "8cb0129a": "UNKNOWN",
+    "5b56ae03^": "UNKNOWN",
+    "5b56ae03": "MALFORMED"
+   }
+  }
+ },
+ "same_verdict_reason_changes": {
+  "full/g157-local_max_principle_under_cfl": "REFUTED at both; the supporting row max_principle_linear went from UNKNOWN (witness not confirmed by replay: no value at the point) to REFUTED (c_0 = -9/16 < 0 at nu = 101/100). First at 1d0690a2 (fix 1, item 3: the witness search skips points where a denominator vanishes). attribute_reasons.py.",
+  "full/g168-local_max_principle_under_cfl": "REFUTED at both; the supporting row max_principle_linear gives another witness (nu = 0 before, nu = 11/25 now; c_-1 = -5/18 < 0 at both). First at 1d0690a2 (same item). attribute_reasons.py."
+ }
+}

@@ -1,0 +1,3190 @@
+{
+ "about": "p1.py render (never edited by hand): the rerun of the P1 benchmark sets on head, beside the stored original verdicts",
+ "meta": {
+  "prereg": "benchmark/prereg/20261212T170451Z-p1-rerun-on-head.md",
+  "commit": "7cdfd903",
+  "physverify_tree": "7d0ca010",
+  "machine": {
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "cpus": 4,
+   "memory": "16369224 kB",
+   "kernel": "7.0.0-1018-gcp",
+   "python": "3.12.15"
+  },
+  "versions": {
+   "z3": "5.4.1",
+   "cvc5": "1.4.2-modified"
+  },
+  "limits": {
+   "seconds": 60,
+   "address_space_gb": 2
+  },
+  "phases": {
+   "checker": [
+    {
+     "started": "2026-12-12T17:08:52Z",
+     "wall_seconds": 1517.9
+    }
+   ],
+   "solvers": [
+    {
+     "started": "2026-12-12T17:34:10Z",
+     "wall_seconds": 4608.7
+    }
+   ]
+  }
+ },
+ "sets": {
+  "feasibility": {
+   "cases": 44,
+   "original": "main column of cases.json (physverify/ tree 8c5a3dd)",
+   "orig_tree": "8c5a3dd",
+   "verdicts_original": {
+    "VERIFIED": 28,
+    "REFUTED": 13,
+    "UNKNOWN": 3
+   },
+   "verdicts_head": {
+    "VERIFIED": 23,
+    "REFUTED": 13,
+    "MALFORMED": 7,
+    "UNKNOWN": 1
+   },
+   "verdict_changed": [
+    {
+     "id": "fault-positive-cfl-reversed",
+     "kind": "positive_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || positivity VERIFIED: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients of each c_k on the interval >= 0 (for affine c_k these are the endpoint values)",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.positive_cfl = [1, 0] has lo > hi, so the claim is about no nu || positivity MALFORMED: ill-posed: empty CFL range: claims.positive_cfl = [1, 0] has lo > hi, so the claim is about no nu",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "fault-tvd-cfl-reversed-update-tvd",
+     "kind": "tvd_under_cfl (grid)",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || tvd_harten VERIFIED: Harten's conditions certified on every one of 2 closed half-cells (1 sign cells, each split by the sign of the upwind difference) for every nu in [1, 0] || tv_increase UNKNOWN: no TV increase among 511 (state, nu) pairs; a failed search proves nothing || tvd_linear UNKNOWN: empty CFL range",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.tvd_cfl = [1, 0] has lo > hi, so the claim is about no nu; ill-posed: empty CFL range: claims.tvd_cfl = [1, 0] has lo > hi, so the claim is about no nu (the other rows ran on this input and are no verdict on it: tv_increase UNKNOWN) || tvd_harten MALFORMED: ill-posed: empty CFL range: claims.tvd_cfl = [1, 0] ",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "fault-tvd-cfl-reversed-update-max-principle",
+     "kind": "local_max_principle_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || tvd_harten VERIFIED: Harten's conditions certified on every one of 2 closed half-cells (1 sign cells, each split by the sign of the upwind difference) for every nu in [1, 0] || max_principle_violation UNKNOWN: no violation found; a failed search proves nothing || max_principle_linear UNKNOWN: empty CFL range",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.tvd_cfl = [1, 0] has lo > hi, so the claim is about no nu; ill-posed: empty CFL range: claims.tvd_cfl = [1, 0] has lo > hi, so the claim is about no nu (the other rows ran on this input and are no verdict on it: max_principle_violation UNKNOWN) || tvd_harten MALFORMED: ill-posed: empty CFL range: claims.tvd_c",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "fault-monotone-cfl-negative",
+     "kind": "monotone_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || monotonicity VERIFIED: every partial of H is >= 0 on each of 1 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty set of states: claims.monotone_cfl = -1 < 0, and lam*|x| <= -1 holds for no state || monotonicity MALFORMED: ill-posed: empty set of states: claims.monotone_cfl = -1 < 0, and lam*|x| <= -1 holds for no state",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "fault-entropy-cfl-negative",
+     "kind": "entropy_stable_tadmor",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || entropy_stability VERIFIED: Q = (uR - uL)^2 * D with D >= 0 (certificate below)",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty set of states: claims.entropy_stability.cfl = -1 < 0, and lam*|x| <= -1 holds for no state || entropy_stability MALFORMED: ill-posed: empty set of states: claims.entropy_stability.cfl = -1 < 0, and lam*|x| <= -1 holds for no state",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "fault-division-by-zero-flux",
+     "kind": "tvd_under_cfl (harten_upwind)",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "not judged: scheme.numerical_flux: division by 0: ((uL - uL))^(-1) divides by an expression that is identically zero",
+     "head_reason": "not judged: input violates the contract; not a verdict on physics: ill-posed: scheme.numerical_flux: division by 0: ((uL - uL))^(-1) divides by an expression that is identically zero",
+     "cause": "a fault fix: the flux divides by an identically zero expression: ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "fault-denominator-in-a-state",
+     "kind": "monotone_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: this claim (by monotonicity: see the row below), on the states where uR is non-zero || monotonicity UNKNOWN: the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: every partial of H is >= 0 on each of 32 closed sign cells within",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by uR, which is 0 at uR = 0 (exact: those values put in, uR is identically 0 in what is left); the check's VERIFIED would be about the states where uR is non-zero only. What it found there: every partial of H is >= 0 on each of 32 closed sign cells",
+     "cause": "a fault fix: the spec is undefined at a state of the claim's domain (a denominator vanishes there): ill-posed. First at 5b56ae03 (partial domain: a for-all claim on a spec whose denominator is 0 at a rational state is MALFORMED, with that state)"
+    }
+   ],
+   "original_not_reproduced": [],
+   "reason_changed_same_verdict": [],
+   "certificate_changed": [
+    {
+     "id": "fault-positive-cfl-reversed",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      1
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "fault-tvd-cfl-reversed-update-tvd",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      4
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "fault-tvd-cfl-reversed-update-max-principle",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      4
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "fault-monotone-cfl-negative",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      3
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "fault-division-by-zero-flux",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "fault-denominator-in-a-state",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    }
+   ],
+   "solver_outcome_changed": [],
+   "comparison_head": {
+    "agreement": 30,
+    "not compared": 12,
+    "not defined": 2
+   },
+   "disagreements_head": [],
+   "checker_seconds_total": 39.9,
+   "solver_wall_seconds_total": 799.6,
+   "load1": {
+    "n": 88,
+    "median": 6.43,
+    "max": 7.63
+   },
+   "per_kind": [
+    {
+     "kind": "positive_under_cfl",
+     "claims": 5,
+     "original": {
+      "V": 4,
+      "R": 1,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 3,
+      "R": 1,
+      "U": 0,
+      "other": 1
+     },
+     "changed": 1,
+     "checker_seconds": {
+      "n": 5,
+      "median": 0.21,
+      "max": 0.337
+     },
+     "checker_process_seconds": {
+      "n": 5,
+      "median": 0.47,
+      "max": 0.73
+     },
+     "z3": {
+      "asked": 5,
+      "timeout": 0,
+      "decided": 5,
+      "solve_seconds": {
+       "n": 5,
+       "median": 0.252,
+       "max": 0.905
+      },
+      "process_seconds": {
+       "n": 5,
+       "median": 0.6,
+       "max": 1.37
+      }
+     },
+     "cvc5": {
+      "asked": 5,
+      "timeout": 0,
+      "decided": 5,
+      "solve_seconds": {
+       "n": 5,
+       "median": 0.166,
+       "max": 0.252
+      },
+      "process_seconds": {
+       "n": 5,
+       "median": 0.55,
+       "max": 0.59
+      }
+     }
+    },
+    {
+     "kind": "von_neumann_stable_under_cfl",
+     "claims": 4,
+     "original": {
+      "V": 2,
+      "R": 2,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 2,
+      "R": 2,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 4,
+      "median": 0.402,
+      "max": 0.535
+     },
+     "checker_process_seconds": {
+      "n": 4,
+      "median": 0.76,
+      "max": 0.86
+     },
+     "z3": {
+      "asked": 4,
+      "timeout": 0,
+      "decided": 4,
+      "solve_seconds": {
+       "n": 4,
+       "median": 0.178,
+       "max": 0.289
+      },
+      "process_seconds": {
+       "n": 4,
+       "median": 0.505,
+       "max": 0.72
+      }
+     },
+     "cvc5": {
+      "asked": 4,
+      "timeout": 0,
+      "decided": 4,
+      "solve_seconds": {
+       "n": 4,
+       "median": 0.203,
+       "max": 0.302
+      },
+      "process_seconds": {
+       "n": 4,
+       "median": 0.5,
+       "max": 0.7
+      }
+     }
+    },
+    {
+     "kind": "monotone_under_cfl",
+     "claims": 11,
+     "original": {
+      "V": 7,
+      "R": 3,
+      "U": 1,
+      "other": 0
+     },
+     "head": {
+      "V": 6,
+      "R": 3,
+      "U": 0,
+      "other": 2
+     },
+     "changed": 2,
+     "checker_seconds": {
+      "n": 11,
+      "median": 0.408,
+      "max": 1.865
+     },
+     "checker_process_seconds": {
+      "n": 11,
+      "median": 0.84,
+      "max": 2.28
+     },
+     "z3": {
+      "asked": 10,
+      "timeout": 2,
+      "decided": 8,
+      "solve_seconds": {
+       "n": 8,
+       "median": 0.085,
+       "max": 0.884
+      },
+      "process_seconds": {
+       "n": 8,
+       "median": 0.23,
+       "max": 1.65
+      }
+     },
+     "cvc5": {
+      "asked": 10,
+      "timeout": 2,
+      "decided": 8,
+      "solve_seconds": {
+       "n": 8,
+       "median": 0.271,
+       "max": 0.63
+      },
+      "process_seconds": {
+       "n": 8,
+       "median": 0.39,
+       "max": 1.09
+      }
+     }
+    },
+    {
+     "kind": "local_max_principle_under_cfl",
+     "claims": 5,
+     "original": {
+      "V": 4,
+      "R": 1,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 3,
+      "R": 1,
+      "U": 0,
+      "other": 1
+     },
+     "changed": 1,
+     "checker_seconds": {
+      "n": 5,
+      "median": 1.517,
+      "max": 4.356
+     },
+     "checker_process_seconds": {
+      "n": 5,
+      "median": 1.93,
+      "max": 5.68
+     },
+     "z3": {
+      "asked": 5,
+      "timeout": 0,
+      "decided": 5,
+      "solve_seconds": {
+       "n": 5,
+       "median": 0.533,
+       "max": 0.739
+      },
+      "process_seconds": {
+       "n": 5,
+       "median": 1.04,
+       "max": 1.75
+      }
+     },
+     "cvc5": {
+      "asked": 5,
+      "timeout": 0,
+      "decided": 5,
+      "solve_seconds": {
+       "n": 5,
+       "median": 0.357,
+       "max": 33.537
+      },
+      "process_seconds": {
+       "n": 5,
+       "median": 0.97,
+       "max": 33.82
+      }
+     }
+    },
+    {
+     "kind": "tvd_under_cfl (grid)",
+     "claims": 5,
+     "original": {
+      "V": 3,
+      "R": 2,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 2,
+      "R": 2,
+      "U": 0,
+      "other": 1
+     },
+     "changed": 1,
+     "checker_seconds": {
+      "n": 5,
+      "median": 2.13,
+      "max": 3.218
+     },
+     "checker_process_seconds": {
+      "n": 5,
+      "median": 2.65,
+      "max": 4.52
+     },
+     "z3": {
+      "asked": 5,
+      "timeout": 3,
+      "decided": 2,
+      "solve_seconds": {
+       "n": 2,
+       "median": 25.611,
+       "max": 51.148
+      },
+      "process_seconds": {
+       "n": 2,
+       "median": 25.74,
+       "max": 51.27
+      }
+     },
+     "cvc5": {
+      "asked": 5,
+      "timeout": 3,
+      "decided": 2,
+      "solve_seconds": {
+       "n": 2,
+       "median": 0.083,
+       "max": 0.107
+      },
+      "process_seconds": {
+       "n": 2,
+       "median": 0.23,
+       "max": 0.24
+      }
+     }
+    },
+    {
+     "kind": "tvd_under_cfl (harten_upwind)",
+     "claims": 4,
+     "original": {
+      "V": 2,
+      "R": 1,
+      "U": 1,
+      "other": 0
+     },
+     "head": {
+      "V": 2,
+      "R": 1,
+      "U": 0,
+      "other": 1
+     },
+     "changed": 1,
+     "checker_seconds": {
+      "n": 4,
+      "median": 2.643,
+      "max": 4.381
+     },
+     "checker_process_seconds": {
+      "n": 4,
+      "median": 3.695,
+      "max": 6.08
+     },
+     "z3": {
+      "asked": 3,
+      "timeout": 0,
+      "decided": 3,
+      "solve_seconds": {
+       "n": 3,
+       "median": 0.109,
+       "max": 0.153
+      },
+      "process_seconds": {
+       "n": 3,
+       "median": 0.25,
+       "max": 0.34
+      }
+     },
+     "cvc5": {
+      "asked": 3,
+      "timeout": 1,
+      "decided": 2,
+      "solve_seconds": {
+       "n": 2,
+       "median": 7.784,
+       "max": 13.46
+      },
+      "process_seconds": {
+       "n": 2,
+       "median": 7.945,
+       "max": 13.62
+      }
+     }
+    },
+    {
+     "kind": "consistent_order_p",
+     "claims": 2,
+     "original": {
+      "V": 1,
+      "R": 1,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 1,
+      "R": 1,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 2,
+      "median": 0.248,
+      "max": 0.336
+     },
+     "checker_process_seconds": {
+      "n": 2,
+      "median": 0.655,
+      "max": 0.72
+     },
+     "z3": {
+      "asked": 2,
+      "timeout": 0,
+      "decided": 2,
+      "solve_seconds": {
+       "n": 2,
+       "median": 0.061,
+       "max": 0.062
+      },
+      "process_seconds": {
+       "n": 2,
+       "median": 0.195,
+       "max": 0.21
+      }
+     },
+     "cvc5": {
+      "asked": 2,
+      "timeout": 0,
+      "decided": 2,
+      "solve_seconds": {
+       "n": 2,
+       "median": 0.032,
+       "max": 0.033
+      },
+      "process_seconds": {
+       "n": 2,
+       "median": 0.14,
+       "max": 0.14
+      }
+     }
+    },
+    {
+     "kind": "consistent",
+     "claims": 1,
+     "original": {
+      "V": 1,
+      "R": 0,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 1,
+      "R": 0,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 1,
+      "median": 0.33,
+      "max": 0.33
+     },
+     "checker_process_seconds": {
+      "n": 1,
+      "median": 0.58,
+      "max": 0.58
+     },
+     "z3": {
+      "asked": 1,
+      "timeout": 0,
+      "decided": 1,
+      "solve_seconds": {
+       "n": 1,
+       "median": 0.059,
+       "max": 0.059
+      },
+      "process_seconds": {
+       "n": 1,
+       "median": 0.2,
+       "max": 0.2
+      }
+     },
+     "cvc5": {
+      "asked": 1,
+      "timeout": 0,
+      "decided": 1,
+      "solve_seconds": {
+       "n": 1,
+       "median": 0.048,
+       "max": 0.048
+      },
+      "process_seconds": {
+       "n": 1,
+       "median": 0.17,
+       "max": 0.17
+      }
+     }
+    },
+    {
+     "kind": "entropy_stable_tadmor",
+     "claims": 4,
+     "original": {
+      "V": 3,
+      "R": 1,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 2,
+      "R": 1,
+      "U": 0,
+      "other": 1
+     },
+     "changed": 1,
+     "checker_seconds": {
+      "n": 4,
+      "median": 0.362,
+      "max": 0.452
+     },
+     "checker_process_seconds": {
+      "n": 4,
+      "median": 0.75,
+      "max": 0.82
+     },
+     "z3": {
+      "asked": 4,
+      "timeout": 0,
+      "decided": 4,
+      "solve_seconds": {
+       "n": 4,
+       "median": 0.071,
+       "max": 0.082
+      },
+      "process_seconds": {
+       "n": 4,
+       "median": 0.21,
+       "max": 0.23
+      }
+     },
+     "cvc5": {
+      "asked": 4,
+      "timeout": 0,
+      "decided": 4,
+      "solve_seconds": {
+       "n": 4,
+       "median": 0.05,
+       "max": 0.182
+      },
+      "process_seconds": {
+       "n": 4,
+       "median": 0.175,
+       "max": 0.32
+      }
+     }
+    },
+    {
+     "kind": "cell_average_max_principle",
+     "claims": 3,
+     "original": {
+      "V": 1,
+      "R": 1,
+      "U": 1,
+      "other": 0
+     },
+     "head": {
+      "V": 1,
+      "R": 1,
+      "U": 1,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 3,
+      "median": 0.325,
+      "max": 0.376
+     },
+     "checker_process_seconds": {
+      "n": 3,
+      "median": 0.76,
+      "max": 0.8
+     },
+     "z3": {
+      "asked": 3,
+      "timeout": 0,
+      "decided": 3,
+      "solve_seconds": {
+       "n": 3,
+       "median": 0.073,
+       "max": 0.077
+      },
+      "process_seconds": {
+       "n": 3,
+       "median": 0.22,
+       "max": 0.23
+      }
+     },
+     "cvc5": {
+      "asked": 3,
+      "timeout": 0,
+      "decided": 3,
+      "solve_seconds": {
+       "n": 3,
+       "median": 0.057,
+       "max": 0.058
+      },
+      "process_seconds": {
+       "n": 3,
+       "median": 0.19,
+       "max": 0.19
+      }
+     }
+    }
+   ]
+  },
+  "full": {
+   "cases": 516,
+   "original": "full_rows.jsonl (dda51a7, physverify/ tree 8c5a3dd)",
+   "orig_tree": "8c5a3dd",
+   "verdicts_original": {
+    "VERIFIED": 192,
+    "REFUTED": 286,
+    "UNKNOWN": 34,
+    "raises ValueError: empty interval": 4
+   },
+   "verdicts_head": {
+    "VERIFIED": 187,
+    "REFUTED": 290,
+    "MALFORMED": 39
+   },
+   "verdict_changed": [
+    {
+     "id": "g067-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "REFUTED",
+     "orig_reason": " || positivity UNKNOWN: witness not confirmed by replay: no value at the point: a division by zero or an irrational square root",
+     "head_reason": " || positivity REFUTED: coefficient of u0 = -9/16 is -9/16 < 0 at nu = 101/100",
+     "cause": "a fault fix: the witness search skips points where a denominator vanishes (fix 1, item 3): the counterexample is now found. First at 1d0690a2 (fix 1, the key-path batch preregistered in fix1/PREREG_FIX1.md)"
+    },
+    {
+     "id": "g094-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "REFUTED",
+     "orig_reason": " || positivity UNKNOWN: witness not confirmed by replay: no value at the point: a division by zero or an irrational square root",
+     "head_reason": " || positivity REFUTED: coefficient of um1 = 1/2*nu - 25/32 is -9/32 < 0 at nu = 1",
+     "cause": "a fault fix: the witness search skips points where a denominator vanishes (fix 1, item 3): the counterexample is now found. First at 1d0690a2 (fix 1, the key-path batch preregistered in fix1/PREREG_FIX1.md)"
+    },
+    {
+     "id": "g426-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "VERIFIED",
+     "orig_reason": " || entropy_stability UNKNOWN: division by a sum is outside the polynomial fragment",
+     "head_reason": " || entropy_stability VERIFIED: Q >= 0 certified on each of 4 sign cells (they cover the plane)",
+     "cause": "a coverage gain (no fault): Tadmor's check now works on Q = [psi] - [v] F instead of dividing by [v] (fix 1, item 1): a missing procedure closed. First at 1d0690a2 (fix 1, the key-path batch preregistered in fix1/PREREG_FIX1.md)"
+    },
+    {
+     "id": "g433-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "VERIFIED",
+     "orig_reason": " || entropy_stability UNKNOWN: division by a sum is outside the polynomial fragment",
+     "head_reason": " || entropy_stability VERIFIED: Q >= 0 certified on each of 8 sign cells (they cover the plane)",
+     "cause": "a coverage gain (no fault): Tadmor's check now works on Q = [psi] - [v] F instead of dividing by [v] (fix 1, item 1): a missing procedure closed. First at 1d0690a2 (fix 1, the key-path batch preregistered in fix1/PREREG_FIX1.md)"
+    },
+    {
+     "id": "g437-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "VERIFIED",
+     "orig_reason": " || entropy_stability UNKNOWN: division by a sum is outside the polynomial fragment",
+     "head_reason": " || entropy_stability VERIFIED: Q >= 0 certified on each of 8 sign cells (they cover the plane)",
+     "cause": "a coverage gain (no fault): Tadmor's check now works on Q = [psi] - [v] F instead of dividing by [v] (fix 1, item 1): a missing procedure closed. First at 1d0690a2 (fix 1, the key-path batch preregistered in fix1/PREREG_FIX1.md)"
+    },
+    {
+     "id": "g439-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "VERIFIED",
+     "orig_reason": " || entropy_stability UNKNOWN: division by a sum is outside the polynomial fragment",
+     "head_reason": " || entropy_stability VERIFIED: Q >= 0 certified on each of 4 sign cells (they cover the plane)",
+     "cause": "a coverage gain (no fault): Tadmor's check now works on Q = [psi] - [v] F instead of dividing by [v] (fix 1, item 1): a missing procedure closed. First at 1d0690a2 (fix 1, the key-path batch preregistered in fix1/PREREG_FIX1.md)"
+    },
+    {
+     "id": "g441-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "VERIFIED",
+     "orig_reason": " || entropy_stability UNKNOWN: division by a sum is outside the polynomial fragment",
+     "head_reason": " || entropy_stability VERIFIED: Q >= 0 certified on each of 1 sign cells (they cover the plane)",
+     "cause": "a coverage gain (no fault): Tadmor's check now works on Q = [psi] - [v] F instead of dividing by [v] (fix 1, item 1): a missing procedure closed. First at 1d0690a2 (fix 1, the key-path batch preregistered in fix1/PREREG_FIX1.md)"
+    },
+    {
+     "id": "g442-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "VERIFIED",
+     "orig_reason": " || entropy_stability UNKNOWN: division by a sum is outside the polynomial fragment",
+     "head_reason": " || entropy_stability VERIFIED: Q >= 0 certified on each of 8 sign cells (they cover the plane)",
+     "cause": "a coverage gain (no fault): Tadmor's check now works on Q = [psi] - [v] F instead of dividing by [v] (fix 1, item 1): a missing procedure closed. First at 1d0690a2 (fix 1, the key-path batch preregistered in fix1/PREREG_FIX1.md)"
+    },
+    {
+     "id": "g450-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "VERIFIED",
+     "orig_reason": " || entropy_stability UNKNOWN: division by a sum is outside the polynomial fragment",
+     "head_reason": " || entropy_stability VERIFIED: Q >= 0 certified on each of 1 sign cells (they cover the plane)",
+     "cause": "a coverage gain (no fault): Tadmor's check now works on Q = [psi] - [v] F instead of dividing by [v] (fix 1, item 1): a missing procedure closed. First at 1d0690a2 (fix 1, the key-path batch preregistered in fix1/PREREG_FIX1.md)"
+    },
+    {
+     "id": "g464-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || entropy_stability UNKNOWN: eta'' >= 0 not shown by form",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: entropy pair: eta = (-((u)^(2)) / 2) is not convex; witness u = 0: eta''(u) = -1 < 0 (exact substitution) || entropy_stability MALFORMED: ill-posed: entropy pair: eta = (-((u)^(2)) / 2) is not convex; witness u = 0: eta''(u) = -1 < 0 (exact substitution)",
+     "cause": "a fault fix: the declared entropy pair is invalid (q' != eta' f', or eta not convex): ill-posed, with an exact witness. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g465-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || entropy_stability UNKNOWN: eta'' >= 0 not shown by form",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: entropy pair: eta = (-((u)^(2)) / 2) is not convex; witness u = 0: eta''(u) = -1 < 0 (exact substitution) || entropy_stability MALFORMED: ill-posed: entropy pair: eta = (-((u)^(2)) / 2) is not convex; witness u = 0: eta''(u) = -1 < 0 (exact substitution)",
+     "cause": "a fault fix: the declared entropy pair is invalid (q' != eta' f', or eta not convex): ill-posed, with an exact witness. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g471-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "REFUTED",
+     "orig_reason": " || entropy_stability UNKNOWN: division by a sum is outside the polynomial fragment",
+     "head_reason": " || entropy_stability REFUTED: Q = -1803/327680 < 0 at {'uL': '7/8', 'uR': '1'}: this interface produces entropy [v]F - [psi] = 1803/327680 > 0",
+     "cause": "a coverage gain (no fault): Tadmor's check now works on Q = [psi] - [v] F instead of dividing by [v] (fix 1, item 1): a missing procedure closed. First at 1d0690a2 (fix 1, the key-path batch preregistered in fix1/PREREG_FIX1.md)"
+    },
+    {
+     "id": "g473-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || entropy_stability UNKNOWN: q' - eta' f' = -4*u != 0: not an entropy pair",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: entropy pair (eta, q) = (((u)^(2) / 2), ((-(2) * (u)^(2)) / 2)): q' - eta' f' = -4*u != 0; witness u = 1: q' = -2, eta' f' = 2 (exact substitution), so q is no entropy flux for eta: not an entropy pair || entropy_stability MALFORMED: ill-posed: entropy pair (eta, q) = (((u)^(2) / 2), ((-(2) * (u)^(2)) / 2)): q' - eta' f' = -4*u != 0",
+     "cause": "a fault fix: the declared entropy pair is invalid (q' != eta' f', or eta not convex): ill-posed, with an exact witness. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g474-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || entropy_stability UNKNOWN: eta'' >= 0 not shown by form",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: entropy pair: eta = ((u)^(3) / 3) is not convex; witness u = -1/2: eta''(u) = -1 < 0 (exact substitution) || entropy_stability MALFORMED: ill-posed: entropy pair: eta = ((u)^(3) / 3) is not convex; witness u = -1/2: eta''(u) = -1 < 0 (exact substitution)",
+     "cause": "a fault fix: the declared entropy pair is invalid (q' != eta' f', or eta not convex): ill-posed, with an exact witness. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g475-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || entropy_stability UNKNOWN: q' - eta' f' = -4*u != 0: not an entropy pair",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: entropy pair (eta, q) = (((u)^(2) / 2), ((-(2) * (u)^(2)) / 2)): q' - eta' f' = -4*u != 0; witness u = 1: q' = -2, eta' f' = 2 (exact substitution), so q is no entropy flux for eta: not an entropy pair || entropy_stability MALFORMED: ill-posed: entropy pair (eta, q) = (((u)^(2) / 2), ((-(2) * (u)^(2)) / 2)): q' - eta' f' = -4*u != 0",
+     "cause": "a fault fix: the declared entropy pair is invalid (q' != eta' f', or eta not convex): ill-posed, with an exact witness. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g476-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || entropy_stability UNKNOWN: q' - eta' f' = -2/3*u != 0: not an entropy pair",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: entropy pair (eta, q) = (((u)^(2) / 2), (((-(1) / 3) * (u)^(2)) / 2)): q' - eta' f' = -2/3*u != 0; witness u = 1: q' = -1/3, eta' f' = 1/3 (exact substitution), so q is no entropy flux for eta: not an entropy pair || entropy_stability MALFORMED: ill-posed: entropy pair (eta, q) = (((u)^(2) / 2), (((-(1) / 3) * (u)^(2)) / 2)): q' - e",
+     "cause": "a fault fix: the declared entropy pair is invalid (q' != eta' f', or eta not convex): ill-posed, with an exact witness. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g479-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || entropy_stability UNKNOWN: q' - eta' f' = -2/3*u != 0: not an entropy pair",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: entropy pair (eta, q) = (((u)^(2) / 2), (((-(1) / 3) * (u)^(2)) / 2)): q' - eta' f' = -2/3*u != 0; witness u = 1: q' = -1/3, eta' f' = 1/3 (exact substitution), so q is no entropy flux for eta: not an entropy pair || entropy_stability MALFORMED: ill-posed: entropy pair (eta, q) = (((u)^(2) / 2), (((-(1) / 3) * (u)^(2)) / 2)): q' - e",
+     "cause": "a fault fix: the declared entropy pair is invalid (q' != eta' f', or eta not convex): ill-posed, with an exact witness. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g480-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "REFUTED",
+     "orig_reason": " || entropy_stability UNKNOWN: division by a sum is outside the polynomial fragment",
+     "head_reason": " || entropy_stability REFUTED: Q = -4/5 < 0 at {'uL': '0', 'uR': '-1'}: this interface produces entropy [v]F - [psi] = 4/5 > 0",
+     "cause": "a coverage gain (no fault): Tadmor's check now works on Q = [psi] - [v] F instead of dividing by [v] (fix 1, item 1): a missing procedure closed. First at 1d0690a2 (fix 1, the key-path batch preregistered in fix1/PREREG_FIX1.md)"
+    },
+    {
+     "id": "g482-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || entropy_stability UNKNOWN: q' - eta' f' = -2*u^2 != 0: not an entropy pair",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: entropy pair (eta, q) = (((u)^(2) / 2), (-((u)^(3)) / 3)): q' - eta' f' = -2*u^2 != 0; witness u = 1: q' = -1, eta' f' = 1 (exact substitution), so q is no entropy flux for eta: not an entropy pair || entropy_stability MALFORMED: ill-posed: entropy pair (eta, q) = (((u)^(2) / 2), (-((u)^(3)) / 3)): q' - eta' f' = -2*u^2 != 0; witnes",
+     "cause": "a fault fix: the declared entropy pair is invalid (q' != eta' f', or eta not convex): ill-posed, with an exact witness. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g484-entropy_stable_tadmor",
+     "kind": "entropy_stable_tadmor",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || entropy_stability UNKNOWN: q' - eta' f' = -2/3*u != 0: not an entropy pair",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: entropy pair (eta, q) = (((u)^(2) / 2), (((-(1) / 3) * (u)^(2)) / 2)): q' - eta' f' = -2/3*u != 0; witness u = 1: q' = -1/3, eta' f' = 1/3 (exact substitution), so q is no entropy flux for eta: not an entropy pair || entropy_stability MALFORMED: ill-posed: entropy pair (eta, q) = (((u)^(2) / 2), (((-(1) / 3) * (u)^(2)) / 2)): q' - e",
+     "cause": "a fault fix: the declared entropy pair is invalid (q' != eta' f', or eta not convex): ill-posed, with an exact witness. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g486-monotone_under_cfl",
+     "kind": "monotone_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || monotonicity VERIFIED: every partial of H is >= 0 on each of 1 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty set of states: claims.monotone_cfl = -1/2 < 0, and lam*|x| <= -1/2 holds for no state || monotonicity MALFORMED: ill-posed: empty set of states: claims.monotone_cfl = -1/2 < 0, and lam*|x| <= -1/2 holds for no state",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g487-von_neumann_stable_under_cfl",
+     "kind": "von_neumann_stable_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || von_neumann UNKNOWN: empty CFL range",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.von_neumann_cfl = [1/2, 0] has lo > hi, so the claim is about no nu || von_neumann MALFORMED: ill-posed: empty CFL range: claims.von_neumann_cfl = [1/2, 0] has lo > hi, so the claim is about no nu",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g488-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: this claim (by positivity: see the row below), on the states where uR is non-zero || positivity UNKNOWN: the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients o",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by uR, which is 0 at uR = 0 (exact: those values put in, uR is identically 0 in what is left); the check's VERIFIED would be about the states where uR is non-zero only. What it found there: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coe",
+     "cause": "a fault fix: the spec is undefined at a state of the claim's domain (a denominator vanishes there): ill-posed. First at 5b56ae03 (partial domain: a for-all claim on a spec whose denominator is 0 at a rational state is MALFORMED, with that state)"
+    },
+    {
+     "id": "g489-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: this claim (by positivity: see the row below), on the states where uR is non-zero || positivity UNKNOWN: the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients o",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by uR, which is 0 at uR = 0 (exact: those values put in, uR is identically 0 in what is left); the check's VERIFIED would be about the states where uR is non-zero only. What it found there: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coe",
+     "cause": "a fault fix: the spec is undefined at a state of the claim's domain (a denominator vanishes there): ill-posed. First at 5b56ae03 (partial domain: a for-all claim on a spec whose denominator is 0 at a rational state is MALFORMED, with that state)"
+    },
+    {
+     "id": "g490-monotone_under_cfl",
+     "kind": "monotone_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || monotonicity VERIFIED: every partial of H is >= 0 on each of 1 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty set of states: claims.monotone_cfl = -1/2 < 0, and lam*|x| <= -1/2 holds for no state || monotonicity MALFORMED: ill-posed: empty set of states: claims.monotone_cfl = -1/2 < 0, and lam*|x| <= -1/2 holds for no state",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g491-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || positivity VERIFIED: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients of each c_k on the interval >= 0 (for affine c_k these are the endpoint values)",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.positive_cfl = [1/2, -1/2] has lo > hi, so the claim is about no nu || positivity MALFORMED: ill-posed: empty CFL range: claims.positive_cfl = [1/2, -1/2] has lo > hi, so the claim is about no nu",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g492-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || positivity VERIFIED: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients of each c_k on the interval >= 0 (for affine c_k these are the endpoint values)",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.positive_cfl = [1, 0] has lo > hi, so the claim is about no nu || positivity MALFORMED: ill-posed: empty CFL range: claims.positive_cfl = [1, 0] has lo > hi, so the claim is about no nu",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g493-von_neumann_stable_under_cfl",
+     "kind": "von_neumann_stable_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || von_neumann UNKNOWN: empty CFL range",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.von_neumann_cfl = [1, -1] has lo > hi, so the claim is about no nu || von_neumann MALFORMED: ill-posed: empty CFL range: claims.von_neumann_cfl = [1, -1] has lo > hi, so the claim is about no nu",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g494-von_neumann_stable_under_cfl",
+     "kind": "von_neumann_stable_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || von_neumann UNKNOWN: empty CFL range",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.von_neumann_cfl = [1, 0] has lo > hi, so the claim is about no nu || von_neumann MALFORMED: ill-posed: empty CFL range: claims.von_neumann_cfl = [1, 0] has lo > hi, so the claim is about no nu",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g495-monotone_under_cfl",
+     "kind": "monotone_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || monotonicity VERIFIED: every partial of H is >= 0 on each of 1 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty set of states: claims.monotone_cfl = -1/2 < 0, and lam*|x| <= -1/2 holds for no state || monotonicity MALFORMED: ill-posed: empty set of states: claims.monotone_cfl = -1/2 < 0, and lam*|x| <= -1/2 holds for no state",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g496-local_max_principle_under_cfl",
+     "kind": "local_max_principle_under_cfl",
+     "original": "raises ValueError: empty interval",
+     "head": "MALFORMED",
+     "orig_reason": "",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.tvd_cfl = [1, 0] has lo > hi, so the claim is about no nu; ill-posed: empty CFL range: claims.tvd_cfl = [1, 0] has lo > hi, so the claim is about no nu (the other rows ran on this input and are no verdict on it: max_principle_violation UNKNOWN) || tvd_harten MALFORMED: ill-posed: empty CFL range: claims.tvd_c",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went raises ValueError: empty -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g497-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || positivity VERIFIED: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients of each c_k on the interval >= 0 (for affine c_k these are the endpoint values)",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.positive_cfl = [1/2, 0] has lo > hi, so the claim is about no nu || positivity MALFORMED: ill-posed: empty CFL range: claims.positive_cfl = [1/2, 0] has lo > hi, so the claim is about no nu",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g498-monotone_under_cfl",
+     "kind": "monotone_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || monotonicity VERIFIED: every partial of H is >= 0 on each of 1 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty set of states: claims.monotone_cfl = -1/2 < 0, and lam*|x| <= -1/2 holds for no state || monotonicity MALFORMED: ill-posed: empty set of states: claims.monotone_cfl = -1/2 < 0, and lam*|x| <= -1/2 holds for no state",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g499-local_max_principle_under_cfl",
+     "kind": "local_max_principle_under_cfl",
+     "original": "raises ValueError: empty interval",
+     "head": "MALFORMED",
+     "orig_reason": "",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.tvd_cfl = [1/2, 0] has lo > hi, so the claim is about no nu; ill-posed: empty CFL range: claims.tvd_cfl = [1/2, 0] has lo > hi, so the claim is about no nu (the other rows ran on this input and are no verdict on it: max_principle_violation UNKNOWN) || tvd_harten MALFORMED: ill-posed: empty CFL range: claims.t",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went raises ValueError: empty -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g500-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: this claim (by positivity: see the row below), on the states where uR is non-zero || positivity UNKNOWN: the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients o",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by uR, which is 0 at uR = 0 (exact: those values put in, uR is identically 0 in what is left); the check's VERIFIED would be about the states where uR is non-zero only. What it found there: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coe",
+     "cause": "a fault fix: the spec is undefined at a state of the claim's domain (a denominator vanishes there): ill-posed. First at 5b56ae03 (partial domain: a for-all claim on a spec whose denominator is 0 at a rational state is MALFORMED, with that state)"
+    },
+    {
+     "id": "g501-local_max_principle_under_cfl",
+     "kind": "local_max_principle_under_cfl",
+     "original": "raises ValueError: empty interval",
+     "head": "MALFORMED",
+     "orig_reason": "",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.tvd_cfl = [1/2, 0] has lo > hi, so the claim is about no nu; ill-posed: empty CFL range: claims.tvd_cfl = [1/2, 0] has lo > hi, so the claim is about no nu (the other rows ran on this input and are no verdict on it: max_principle_violation UNKNOWN) || tvd_harten MALFORMED: ill-posed: empty CFL range: claims.t",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went raises ValueError: empty -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g502-monotone_under_cfl",
+     "kind": "monotone_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || monotonicity VERIFIED: every partial of H is >= 0 on each of 1 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty set of states: claims.monotone_cfl = -1/2 < 0, and lam*|x| <= -1/2 holds for no state || monotonicity MALFORMED: ill-posed: empty set of states: claims.monotone_cfl = -1/2 < 0, and lam*|x| <= -1/2 holds for no state",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g503-von_neumann_stable_under_cfl",
+     "kind": "von_neumann_stable_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || von_neumann UNKNOWN: empty CFL range",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.von_neumann_cfl = [1/2, -1/2] has lo > hi, so the claim is about no nu || von_neumann MALFORMED: ill-posed: empty CFL range: claims.von_neumann_cfl = [1/2, -1/2] has lo > hi, so the claim is about no nu",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g504-local_max_principle_under_cfl",
+     "kind": "local_max_principle_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || tvd_harten UNKNOWN: no certificate for 4 of the conditions (first: cell 0, -u0 + up1 >= 0, D >= 0); Harten's form is sufficient only, so this decides nothing; Harten's form with general C, D: a < 0: the mirror image of this form is not implemented || max_principle_violation UNKNOWN: no violation found; a failed search proves nothing || max_principle_linear UNKNOWN: empty CFL range",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.tvd_cfl = [1, -1] has lo > hi, so the claim is about no nu; ill-posed: empty CFL range: claims.tvd_cfl = [1, -1] has lo > hi, so the claim is about no nu (the other rows ran on this input and are no verdict on it: max_principle_violation UNKNOWN) || tvd_harten MALFORMED: ill-posed: empty CFL range: claims.tvd",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g505-local_max_principle_under_cfl",
+     "kind": "local_max_principle_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || tvd_harten UNKNOWN: no certificate for 4 of the conditions (first: cell 0, -u0 + up1 >= 0, D >= 0); Harten's form is sufficient only, so this decides nothing; Harten's form with general C, D: a < 0: the mirror image of this form is not implemented || max_principle_violation UNKNOWN: no violation found; a failed search proves nothing || max_principle_linear UNKNOWN: empty CFL range",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.tvd_cfl = [1/2, -1/2] has lo > hi, so the claim is about no nu; ill-posed: empty CFL range: claims.tvd_cfl = [1/2, -1/2] has lo > hi, so the claim is about no nu (the other rows ran on this input and are no verdict on it: max_principle_violation UNKNOWN) || tvd_harten MALFORMED: ill-posed: empty CFL range: cl",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g506-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || positivity VERIFIED: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients of each c_k on the interval >= 0 (for affine c_k these are the endpoint values)",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.positive_cfl = [1, 0] has lo > hi, so the claim is about no nu || positivity MALFORMED: ill-posed: empty CFL range: claims.positive_cfl = [1, 0] has lo > hi, so the claim is about no nu",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g507-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: this claim (by positivity: see the row below), on the states where uR is non-zero || positivity UNKNOWN: the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients o",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by uR, which is 0 at uR = 0 (exact: those values put in, uR is identically 0 in what is left); the check's VERIFIED would be about the states where uR is non-zero only. What it found there: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coe",
+     "cause": "a fault fix: the spec is undefined at a state of the claim's domain (a denominator vanishes there): ill-posed. First at 5b56ae03 (partial domain: a for-all claim on a spec whose denominator is 0 at a rational state is MALFORMED, with that state)"
+    },
+    {
+     "id": "g508-monotone_under_cfl",
+     "kind": "monotone_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || monotonicity VERIFIED: every partial of H is >= 0 on each of 1 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty set of states: claims.monotone_cfl = -1/2 < 0, and lam*|x| <= -1/2 holds for no state || monotonicity MALFORMED: ill-posed: empty set of states: claims.monotone_cfl = -1/2 < 0, and lam*|x| <= -1/2 holds for no state",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g509-local_max_principle_under_cfl",
+     "kind": "local_max_principle_under_cfl",
+     "original": "raises ValueError: empty interval",
+     "head": "MALFORMED",
+     "orig_reason": "",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.tvd_cfl = [1, 0] has lo > hi, so the claim is about no nu; ill-posed: empty CFL range: claims.tvd_cfl = [1, 0] has lo > hi, so the claim is about no nu (the other rows ran on this input and are no verdict on it: max_principle_violation UNKNOWN) || tvd_harten MALFORMED: ill-posed: empty CFL range: claims.tvd_c",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went raises ValueError: empty -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g510-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || positivity VERIFIED: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients of each c_k on the interval >= 0 (for affine c_k these are the endpoint values)",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.positive_cfl = [1, -1] has lo > hi, so the claim is about no nu || positivity MALFORMED: ill-posed: empty CFL range: claims.positive_cfl = [1, -1] has lo > hi, so the claim is about no nu",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g511-von_neumann_stable_under_cfl",
+     "kind": "von_neumann_stable_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || von_neumann UNKNOWN: empty CFL range",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.von_neumann_cfl = [1, 0] has lo > hi, so the claim is about no nu || von_neumann MALFORMED: ill-posed: empty CFL range: claims.von_neumann_cfl = [1, 0] has lo > hi, so the claim is about no nu",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    },
+    {
+     "id": "g512-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: this claim (by positivity: see the row below), on the states where uR is non-zero || positivity UNKNOWN: the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients o",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by uR, which is 0 at uR = 0 (exact: those values put in, uR is identically 0 in what is left); the check's VERIFIED would be about the states where uR is non-zero only. What it found there: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coe",
+     "cause": "a fault fix: the spec is undefined at a state of the claim's domain (a denominator vanishes there): ill-posed. First at 5b56ae03 (partial domain: a for-all claim on a spec whose denominator is 0 at a rational state is MALFORMED, with that state)"
+    },
+    {
+     "id": "g513-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "VERIFIED",
+     "head": "MALFORMED",
+     "orig_reason": " || positivity VERIFIED: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients of each c_k on the interval >= 0 (for affine c_k these are the endpoint values)",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.positive_cfl = [1/2, 0] has lo > hi, so the claim is about no nu || positivity MALFORMED: ill-posed: empty CFL range: claims.positive_cfl = [1/2, 0] has lo > hi, so the claim is about no nu",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN); the verdict went VERIFIED -> UNKNOWN -> MALFORMED"
+    },
+    {
+     "id": "g514-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: this claim (by positivity: see the row below), on the states where uR is non-zero || positivity UNKNOWN: the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients o",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by uR, which is 0 at uR = 0 (exact: those values put in, uR is identically 0 in what is left); the check's VERIFIED would be about the states where uR is non-zero only. What it found there: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coe",
+     "cause": "a fault fix: the spec is undefined at a state of the claim's domain (a denominator vanishes there): ill-posed. First at 5b56ae03 (partial domain: a for-all claim on a spec whose denominator is 0 at a rational state is MALFORMED, with that state)"
+    },
+    {
+     "id": "g515-von_neumann_stable_under_cfl",
+     "kind": "von_neumann_stable_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": " || von_neumann UNKNOWN: empty CFL range",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: empty CFL range: claims.von_neumann_cfl = [1/2, 0] has lo > hi, so the claim is about no nu || von_neumann MALFORMED: ill-posed: empty CFL range: claims.von_neumann_cfl = [1/2, 0] has lo > hi, so the claim is about no nu",
+     "cause": "a fault fix: the claim's domain is empty (a reversed CFL range or a negative bound; fault 6 of the paper): ill-posed. First at 8cb0129a (ill-posed input answered MALFORMED, the verdict of physverify/core.py, instead of UNKNOWN)"
+    }
+   ],
+   "original_not_reproduced": [],
+   "reason_changed_same_verdict": [
+    {
+     "id": "g157-local_max_principle_under_cfl",
+     "verdict": "REFUTED",
+     "orig": " || tvd_harten UNKNOWN: no certificate for 4 of the conditions (first: cell 0, u0 - um1 >= 0, C >= 0); Harten's form is sufficient only, so this decides nothing; Harten's form with general C, D: upwind split: needs alpha = 0, here A(nu) = -25/32 + (1/2)*nu; flux split: C_j + D_j <= 1 (Delta_(j+1/2) ",
+     "head": " || tvd_harten UNKNOWN: no certificate for 4 of the conditions (first: cell 0, u0 - um1 >= 0, C >= 0); Harten's form is sufficient only, so this decides nothing; Harten's form with general C, D: upwind split: needs alpha = 0, here A(nu) = -25/32 + (1/2)*nu; flux split: C_j + D_j <= 1 (Delta_(j+1/2) "
+    },
+    {
+     "id": "g168-local_max_principle_under_cfl",
+     "verdict": "REFUTED",
+     "orig": " || tvd_harten UNKNOWN: no certificate for 4 of the conditions (first: cell 0, -u0 + up1 >= 0, D >= 0); Harten's form is sufficient only, so this decides nothing; Harten's form with general C, D: a < 0: the mirror image of this form is not implemented || max_principle_violation REFUTED: u_0^{n+1} = ",
+     "head": " || tvd_harten UNKNOWN: no certificate for 4 of the conditions (first: cell 0, -u0 + up1 >= 0, D >= 0); Harten's form is sufficient only, so this decides nothing; Harten's form with general C, D: a < 0: the mirror image of this form is not implemented || max_principle_violation REFUTED: u_0^{n+1} = "
+    }
+   ],
+   "certificate_changed": [
+    {
+     "id": "g067-positive_under_cfl",
+     "verdict": "UNKNOWN -> REFUTED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      1
+     ]
+    },
+    {
+     "id": "g094-positive_under_cfl",
+     "verdict": "UNKNOWN -> REFUTED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      1
+     ]
+    },
+    {
+     "id": "g426-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> VERIFIED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g433-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> VERIFIED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g437-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> VERIFIED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g439-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> VERIFIED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g441-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> VERIFIED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g442-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> VERIFIED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g450-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> VERIFIED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g464-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g465-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g471-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> REFUTED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      2
+     ]
+    },
+    {
+     "id": "g473-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g474-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g475-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g476-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g479-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g480-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> REFUTED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      2
+     ]
+    },
+    {
+     "id": "g482-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g484-entropy_stable_tadmor",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g486-monotone_under_cfl",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      3
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g487-von_neumann_stable_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g488-positive_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g489-positive_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g490-monotone_under_cfl",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      3
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g491-positive_under_cfl",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      1
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g492-positive_under_cfl",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      1
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g493-von_neumann_stable_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g494-von_neumann_stable_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g495-monotone_under_cfl",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      3
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g496-local_max_principle_under_cfl",
+     "verdict": "raises ValueError: empty interval -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g497-positive_under_cfl",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      1
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g498-monotone_under_cfl",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      3
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g499-local_max_principle_under_cfl",
+     "verdict": "raises ValueError: empty interval -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g500-positive_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g501-local_max_principle_under_cfl",
+     "verdict": "raises ValueError: empty interval -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g502-monotone_under_cfl",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      3
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g503-von_neumann_stable_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g504-local_max_principle_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g505-local_max_principle_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g506-positive_under_cfl",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      1
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g507-positive_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g508-monotone_under_cfl",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      3
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g509-local_max_principle_under_cfl",
+     "verdict": "raises ValueError: empty interval -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g510-positive_under_cfl",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      1
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g511-von_neumann_stable_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g512-positive_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g513-positive_under_cfl",
+     "verdict": "VERIFIED -> MALFORMED",
+     "orig": [
+      true,
+      1
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g514-positive_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g515-von_neumann_stable_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    }
+   ],
+   "solver_outcome_changed": [],
+   "comparison_head": {
+    "agreement": 439,
+    "not compared": 70,
+    "consistent (weaker sentence)": 1,
+    "not defined": 6
+   },
+   "disagreements_head": [],
+   "checker_seconds_total": 215.9,
+   "solver_wall_seconds_total": 1852.8,
+   "load1": {
+    "n": 1032,
+    "median": 5.26,
+    "max": 8.5
+   },
+   "per_kind": [
+    {
+     "kind": "consistent",
+     "claims": 40,
+     "original": {
+      "V": 35,
+      "R": 5,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 35,
+      "R": 5,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 40,
+      "median": 0.262,
+      "max": 0.769
+     },
+     "checker_process_seconds": {
+      "n": 40,
+      "median": 0.6,
+      "max": 1.61
+     },
+     "z3": {
+      "asked": 40,
+      "timeout": 0,
+      "decided": 40,
+      "solve_seconds": {
+       "n": 40,
+       "median": 0.058,
+       "max": 0.105
+      },
+      "process_seconds": {
+       "n": 40,
+       "median": 0.18,
+       "max": 0.29
+      }
+     },
+     "cvc5": {
+      "asked": 40,
+      "timeout": 0,
+      "decided": 40,
+      "solve_seconds": {
+       "n": 40,
+       "median": 0.033,
+       "max": 0.049
+      },
+      "process_seconds": {
+       "n": 40,
+       "median": 0.15,
+       "max": 0.21
+      }
+     }
+    },
+    {
+     "kind": "positive_under_cfl",
+     "claims": 80,
+     "original": {
+      "V": 18,
+      "R": 60,
+      "U": 2,
+      "other": 0
+     },
+     "head": {
+      "V": 18,
+      "R": 62,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 2,
+     "checker_seconds": {
+      "n": 80,
+      "median": 0.303,
+      "max": 1.243
+     },
+     "checker_process_seconds": {
+      "n": 80,
+      "median": 0.7,
+      "max": 2.49
+     },
+     "z3": {
+      "asked": 80,
+      "timeout": 0,
+      "decided": 80,
+      "solve_seconds": {
+       "n": 80,
+       "median": 0.084,
+       "max": 0.175
+      },
+      "process_seconds": {
+       "n": 80,
+       "median": 0.225,
+       "max": 0.55
+      }
+     },
+     "cvc5": {
+      "asked": 80,
+      "timeout": 0,
+      "decided": 80,
+      "solve_seconds": {
+       "n": 80,
+       "median": 0.046,
+       "max": 0.117
+      },
+      "process_seconds": {
+       "n": 80,
+       "median": 0.18,
+       "max": 0.41
+      }
+     }
+    },
+    {
+     "kind": "local_max_principle_under_cfl",
+     "claims": 70,
+     "original": {
+      "V": 18,
+      "R": 52,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 18,
+      "R": 52,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 70,
+      "median": 0.365,
+      "max": 5.047
+     },
+     "checker_process_seconds": {
+      "n": 70,
+      "median": 0.72,
+      "max": 6.65
+     },
+     "z3": {
+      "asked": 70,
+      "timeout": 0,
+      "decided": 70,
+      "solve_seconds": {
+       "n": 70,
+       "median": 0.087,
+       "max": 0.186
+      },
+      "process_seconds": {
+       "n": 70,
+       "median": 0.26,
+       "max": 0.35
+      }
+     },
+     "cvc5": {
+      "asked": 70,
+      "timeout": 2,
+      "decided": 67,
+      "solve_seconds": {
+       "n": 67,
+       "median": 0.057,
+       "max": 35.046
+      },
+      "process_seconds": {
+       "n": 67,
+       "median": 0.21,
+       "max": 35.22
+      }
+     }
+    },
+    {
+     "kind": "tvd_under_cfl (harten_upwind)",
+     "claims": 40,
+     "original": {
+      "V": 13,
+      "R": 27,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 13,
+      "R": 27,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 40,
+      "median": 0.375,
+      "max": 2.283
+     },
+     "checker_process_seconds": {
+      "n": 40,
+      "median": 0.835,
+      "max": 3.84
+     },
+     "z3": {
+      "asked": 40,
+      "timeout": 0,
+      "decided": 40,
+      "solve_seconds": {
+       "n": 40,
+       "median": 0.091,
+       "max": 0.218
+      },
+      "process_seconds": {
+       "n": 40,
+       "median": 0.27,
+       "max": 0.39
+      }
+     },
+     "cvc5": {
+      "asked": 40,
+      "timeout": 2,
+      "decided": 38,
+      "solve_seconds": {
+       "n": 38,
+       "median": 0.127,
+       "max": 3.538
+      },
+      "process_seconds": {
+       "n": 38,
+       "median": 0.295,
+       "max": 3.72
+      }
+     }
+    },
+    {
+     "kind": "tvd_under_cfl (grid)",
+     "claims": 16,
+     "original": {
+      "V": 6,
+      "R": 10,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 6,
+      "R": 10,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 16,
+      "median": 0.288,
+      "max": 0.954
+     },
+     "checker_process_seconds": {
+      "n": 16,
+      "median": 0.66,
+      "max": 1.31
+     },
+     "z3": {
+      "asked": 16,
+      "timeout": 5,
+      "decided": 11,
+      "solve_seconds": {
+       "n": 11,
+       "median": 0.197,
+       "max": 15.295
+      },
+      "process_seconds": {
+       "n": 11,
+       "median": 0.4,
+       "max": 15.55
+      }
+     },
+     "cvc5": {
+      "asked": 16,
+      "timeout": 6,
+      "decided": 10,
+      "solve_seconds": {
+       "n": 10,
+       "median": 0.139,
+       "max": 1.36
+      },
+      "process_seconds": {
+       "n": 10,
+       "median": 0.315,
+       "max": 1.72
+      }
+     }
+    },
+    {
+     "kind": "von_neumann_stable_under_cfl",
+     "claims": 70,
+     "original": {
+      "V": 31,
+      "R": 39,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 31,
+      "R": 39,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 70,
+      "median": 0.382,
+      "max": 1.009
+     },
+     "checker_process_seconds": {
+      "n": 70,
+      "median": 0.755,
+      "max": 1.55
+     },
+     "z3": {
+      "asked": 70,
+      "timeout": 0,
+      "decided": 70,
+      "solve_seconds": {
+       "n": 70,
+       "median": 0.096,
+       "max": 0.436
+      },
+      "process_seconds": {
+       "n": 70,
+       "median": 0.28,
+       "max": 1.01
+      }
+     },
+     "cvc5": {
+      "asked": 70,
+      "timeout": 8,
+      "decided": 62,
+      "solve_seconds": {
+       "n": 62,
+       "median": 0.121,
+       "max": 1.393
+      },
+      "process_seconds": {
+       "n": 62,
+       "median": 0.29,
+       "max": 1.56
+      }
+     }
+    },
+    {
+     "kind": "consistent_order_p",
+     "claims": 40,
+     "original": {
+      "V": 11,
+      "R": 29,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 11,
+      "R": 29,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 40,
+      "median": 0.259,
+      "max": 0.318
+     },
+     "checker_process_seconds": {
+      "n": 40,
+      "median": 0.6,
+      "max": 0.77
+     },
+     "z3": {
+      "asked": 40,
+      "timeout": 0,
+      "decided": 40,
+      "solve_seconds": {
+       "n": 40,
+       "median": 0.09,
+       "max": 0.214
+      },
+      "process_seconds": {
+       "n": 40,
+       "median": 0.275,
+       "max": 0.54
+      }
+     },
+     "cvc5": {
+      "asked": 40,
+      "timeout": 0,
+      "decided": 40,
+      "solve_seconds": {
+       "n": 40,
+       "median": 0.051,
+       "max": 0.118
+      },
+      "process_seconds": {
+       "n": 40,
+       "median": 0.21,
+       "max": 0.38
+      }
+     }
+    },
+    {
+     "kind": "monotone_under_cfl",
+     "claims": 70,
+     "original": {
+      "V": 22,
+      "R": 48,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 22,
+      "R": 48,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 70,
+      "median": 0.228,
+      "max": 0.785
+     },
+     "checker_process_seconds": {
+      "n": 70,
+      "median": 0.44,
+      "max": 0.99
+     },
+     "z3": {
+      "asked": 70,
+      "timeout": 1,
+      "decided": 69,
+      "solve_seconds": {
+       "n": 69,
+       "median": 0.091,
+       "max": 0.18
+      },
+      "process_seconds": {
+       "n": 69,
+       "median": 0.27,
+       "max": 0.43
+      }
+     },
+     "cvc5": {
+      "asked": 70,
+      "timeout": 0,
+      "decided": 70,
+      "solve_seconds": {
+       "n": 70,
+       "median": 0.072,
+       "max": 2.246
+      },
+      "process_seconds": {
+       "n": 70,
+       "median": 0.23,
+       "max": 2.44
+      }
+     }
+    },
+    {
+     "kind": "entropy_stable_tadmor",
+     "claims": 60,
+     "original": {
+      "V": 26,
+      "R": 16,
+      "U": 18,
+      "other": 0
+     },
+     "head": {
+      "V": 33,
+      "R": 18,
+      "U": 0,
+      "other": 9
+     },
+     "changed": 18,
+     "checker_seconds": {
+      "n": 60,
+      "median": 0.325,
+      "max": 1.054
+     },
+     "checker_process_seconds": {
+      "n": 60,
+      "median": 0.54,
+      "max": 1.86
+     },
+     "z3": {
+      "asked": 60,
+      "timeout": 0,
+      "decided": 60,
+      "solve_seconds": {
+       "n": 60,
+       "median": 0.091,
+       "max": 0.687
+      },
+      "process_seconds": {
+       "n": 60,
+       "median": 0.27,
+       "max": 1.48
+      }
+     },
+     "cvc5": {
+      "asked": 60,
+      "timeout": 0,
+      "decided": 60,
+      "solve_seconds": {
+       "n": 60,
+       "median": 0.129,
+       "max": 11.149
+      },
+      "process_seconds": {
+       "n": 60,
+       "median": 0.38,
+       "max": 11.32
+      }
+     }
+    },
+    {
+     "kind": "emptying spellings (well-formedness only)",
+     "claims": 30,
+     "original": {
+      "V": 12,
+      "R": 0,
+      "U": 14,
+      "other": 4
+     },
+     "head": {
+      "V": 0,
+      "R": 0,
+      "U": 0,
+      "other": 30
+     },
+     "changed": 30,
+     "checker_seconds": {
+      "n": 30,
+      "median": 0.217,
+      "max": 0.806
+     },
+     "checker_process_seconds": {
+      "n": 30,
+      "median": 0.43,
+      "max": 1.01
+     },
+     "z3": {
+      "asked": 24,
+      "timeout": 0,
+      "decided": 24,
+      "solve_seconds": {
+       "n": 24,
+       "median": 0.234,
+       "max": 0.61
+      },
+      "process_seconds": {
+       "n": 24,
+       "median": 0.565,
+       "max": 1.41
+      }
+     },
+     "cvc5": {
+      "asked": 24,
+      "timeout": 0,
+      "decided": 24,
+      "solve_seconds": {
+       "n": 24,
+       "median": 0.111,
+       "max": 0.377
+      },
+      "process_seconds": {
+       "n": 24,
+       "median": 0.45,
+       "max": 1.11
+      }
+     }
+    }
+   ]
+  },
+  "fix1": {
+   "cases": 516,
+   "original": "after_fix1.jsonl (8cb0129a, physverify/ tree b277795d)",
+   "orig_tree": "b277795",
+   "verdicts_original": {
+    "VERIFIED": 164,
+    "REFUTED": 306,
+    "UNKNOWN": 8,
+    "MALFORMED": 38
+   },
+   "verdicts_head": {
+    "VERIFIED": 164,
+    "REFUTED": 306,
+    "UNKNOWN": 2,
+    "MALFORMED": 44
+   },
+   "verdict_changed": [
+    {
+     "id": "g487-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: this claim (by positivity: see the row below), on the states where uR is non-zero || positivity UNKNOWN: the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients o",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by uR, which is 0 at uR = 0 (exact: those values put in, uR is identically 0 in what is left); the check's VERIFIED would be about the states where uR is non-zero only. What it found there: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coe",
+     "cause": "a fault fix: the spec is undefined at a state of the claim's domain (a denominator vanishes there): ill-posed. First at 5b56ae03 (partial domain: a for-all claim on a spec whose denominator is 0 at a rational state is MALFORMED, with that state)"
+    },
+    {
+     "id": "g490-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: this claim (by positivity: see the row below), on the states where uR is non-zero || positivity UNKNOWN: the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients o",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by uR, which is 0 at uR = 0 (exact: those values put in, uR is identically 0 in what is left); the check's VERIFIED would be about the states where uR is non-zero only. What it found there: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coe",
+     "cause": "a fault fix: the spec is undefined at a state of the claim's domain (a denominator vanishes there): ill-posed. First at 5b56ae03 (partial domain: a for-all claim on a spec whose denominator is 0 at a rational state is MALFORMED, with that state)"
+    },
+    {
+     "id": "g498-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: this claim (by positivity: see the row below), on the states where uR is non-zero || positivity UNKNOWN: the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients o",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by uR, which is 0 at uR = 0 (exact: those values put in, uR is identically 0 in what is left); the check's VERIFIED would be about the states where uR is non-zero only. What it found there: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coe",
+     "cause": "a fault fix: the spec is undefined at a state of the claim's domain (a denominator vanishes there): ill-posed. First at 5b56ae03 (partial domain: a for-all claim on a spec whose denominator is 0 at a rational state is MALFORMED, with that state)"
+    },
+    {
+     "id": "g504-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: this claim (by positivity: see the row below), on the states where uR is non-zero || positivity UNKNOWN: the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients o",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by uR, which is 0 at uR = 0 (exact: those values put in, uR is identically 0 in what is left); the check's VERIFIED would be about the states where uR is non-zero only. What it found there: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coe",
+     "cause": "a fault fix: the spec is undefined at a state of the claim's domain (a denominator vanishes there): ill-posed. First at 5b56ae03 (partial domain: a for-all claim on a spec whose denominator is 0 at a rational state is MALFORMED, with that state)"
+    },
+    {
+     "id": "g509-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: this claim (by positivity: see the row below), on the states where uR is non-zero || positivity UNKNOWN: the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients o",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by uR, which is 0 at uR = 0 (exact: those values put in, uR is identically 0 in what is left); the check's VERIFIED would be about the states where uR is non-zero only. What it found there: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coe",
+     "cause": "a fault fix: the spec is undefined at a state of the claim's domain (a denominator vanishes there): ill-posed. First at 5b56ae03 (partial domain: a for-all claim on a spec whose denominator is 0 at a rational state is MALFORMED, with that state)"
+    },
+    {
+     "id": "g512-positive_under_cfl",
+     "kind": "positive_under_cfl",
+     "original": "UNKNOWN",
+     "head": "MALFORMED",
+     "orig_reason": "the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: this claim (by positivity: see the row below), on the states where uR is non-zero || positivity UNKNOWN: the spec divides by uR, a state variable the claim's data reach; the claim as stated is not decided. What holds: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coefficients o",
+     "head_reason": "input violates the contract; not a verdict on physics: ill-posed: the claim is about every state, and the spec is undefined at some of them: it divides by uR, which is 0 at uR = 0 (exact: those values put in, uR is identically 0 in what is left); the check's VERIFIED would be about the states where uR is non-zero only. What it found there: u_i^{n+1} = sum_k c_k(nu) u_{i+k}^n with all Bernstein coe",
+     "cause": "a fault fix: the spec is undefined at a state of the claim's domain (a denominator vanishes there): ill-posed. First at 5b56ae03 (partial domain: a for-all claim on a spec whose denominator is 0 at a rational state is MALFORMED, with that state)"
+    }
+   ],
+   "original_not_reproduced": [],
+   "reason_changed_same_verdict": [],
+   "certificate_changed": [
+    {
+     "id": "g487-positive_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g490-positive_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g498-positive_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g504-positive_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g509-positive_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    },
+    {
+     "id": "g512-positive_under_cfl",
+     "verdict": "UNKNOWN -> MALFORMED",
+     "orig": [
+      false,
+      0
+     ],
+     "head": [
+      true,
+      0
+     ]
+    }
+   ],
+   "solver_outcome_changed": [],
+   "comparison_head": {
+    "agreement": 435,
+    "not compared": 74,
+    "consistent (weaker sentence)": 1,
+    "not defined": 6
+   },
+   "disagreements_head": [],
+   "checker_seconds_total": 170.3,
+   "solver_wall_seconds_total": 1950.6,
+   "load1": {
+    "n": 1032,
+    "median": 5.58,
+    "max": 10.96
+   },
+   "per_kind": [
+    {
+     "kind": "consistent",
+     "claims": 40,
+     "original": {
+      "V": 33,
+      "R": 7,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 33,
+      "R": 7,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 40,
+      "median": 0.215,
+      "max": 0.305
+     },
+     "checker_process_seconds": {
+      "n": 40,
+      "median": 0.42,
+      "max": 0.71
+     },
+     "z3": {
+      "asked": 40,
+      "timeout": 0,
+      "decided": 40,
+      "solve_seconds": {
+       "n": 40,
+       "median": 0.086,
+       "max": 0.149
+      },
+      "process_seconds": {
+       "n": 40,
+       "median": 0.26,
+       "max": 0.38
+      }
+     },
+     "cvc5": {
+      "asked": 40,
+      "timeout": 0,
+      "decided": 40,
+      "solve_seconds": {
+       "n": 40,
+       "median": 0.049,
+       "max": 0.06
+      },
+      "process_seconds": {
+       "n": 40,
+       "median": 0.21,
+       "max": 0.26
+      }
+     }
+    },
+    {
+     "kind": "positive_under_cfl",
+     "claims": 80,
+     "original": {
+      "V": 17,
+      "R": 63,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 17,
+      "R": 63,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 80,
+      "median": 0.255,
+      "max": 0.481
+     },
+     "checker_process_seconds": {
+      "n": 80,
+      "median": 0.565,
+      "max": 0.94
+     },
+     "z3": {
+      "asked": 80,
+      "timeout": 0,
+      "decided": 80,
+      "solve_seconds": {
+       "n": 80,
+       "median": 0.093,
+       "max": 0.184
+      },
+      "process_seconds": {
+       "n": 80,
+       "median": 0.28,
+       "max": 0.38
+      }
+     },
+     "cvc5": {
+      "asked": 80,
+      "timeout": 0,
+      "decided": 80,
+      "solve_seconds": {
+       "n": 80,
+       "median": 0.058,
+       "max": 0.139
+      },
+      "process_seconds": {
+       "n": 80,
+       "median": 0.23,
+       "max": 0.29
+      }
+     }
+    },
+    {
+     "kind": "local_max_principle_under_cfl",
+     "claims": 70,
+     "original": {
+      "V": 14,
+      "R": 56,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 14,
+      "R": 56,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 70,
+      "median": 0.283,
+      "max": 1.621
+     },
+     "checker_process_seconds": {
+      "n": 70,
+      "median": 0.605,
+      "max": 1.9
+     },
+     "z3": {
+      "asked": 70,
+      "timeout": 0,
+      "decided": 70,
+      "solve_seconds": {
+       "n": 70,
+       "median": 0.095,
+       "max": 0.165
+      },
+      "process_seconds": {
+       "n": 70,
+       "median": 0.28,
+       "max": 0.36
+      }
+     },
+     "cvc5": {
+      "asked": 70,
+      "timeout": 2,
+      "decided": 68,
+      "solve_seconds": {
+       "n": 68,
+       "median": 0.066,
+       "max": 1.647
+      },
+      "process_seconds": {
+       "n": 68,
+       "median": 0.24,
+       "max": 1.82
+      }
+     }
+    },
+    {
+     "kind": "tvd_under_cfl (harten_upwind)",
+     "claims": 40,
+     "original": {
+      "V": 17,
+      "R": 22,
+      "U": 1,
+      "other": 0
+     },
+     "head": {
+      "V": 17,
+      "R": 22,
+      "U": 1,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 40,
+      "median": 0.282,
+      "max": 2.775
+     },
+     "checker_process_seconds": {
+      "n": 40,
+      "median": 0.51,
+      "max": 3.0
+     },
+     "z3": {
+      "asked": 40,
+      "timeout": 0,
+      "decided": 40,
+      "solve_seconds": {
+       "n": 40,
+       "median": 0.095,
+       "max": 0.16
+      },
+      "process_seconds": {
+       "n": 40,
+       "median": 0.28,
+       "max": 0.38
+      }
+     },
+     "cvc5": {
+      "asked": 40,
+      "timeout": 0,
+      "decided": 40,
+      "solve_seconds": {
+       "n": 40,
+       "median": 0.128,
+       "max": 12.935
+      },
+      "process_seconds": {
+       "n": 40,
+       "median": 0.31,
+       "max": 13.11
+      }
+     }
+    },
+    {
+     "kind": "tvd_under_cfl (grid)",
+     "claims": 16,
+     "original": {
+      "V": 6,
+      "R": 10,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 6,
+      "R": 10,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 16,
+      "median": 0.264,
+      "max": 0.734
+     },
+     "checker_process_seconds": {
+      "n": 16,
+      "median": 0.575,
+      "max": 0.97
+     },
+     "z3": {
+      "asked": 16,
+      "timeout": 5,
+      "decided": 11,
+      "solve_seconds": {
+       "n": 11,
+       "median": 0.127,
+       "max": 10.704
+      },
+      "process_seconds": {
+       "n": 11,
+       "median": 0.32,
+       "max": 10.87
+      }
+     },
+     "cvc5": {
+      "asked": 16,
+      "timeout": 6,
+      "decided": 10,
+      "solve_seconds": {
+       "n": 10,
+       "median": 0.214,
+       "max": 0.816
+      },
+      "process_seconds": {
+       "n": 10,
+       "median": 0.425,
+       "max": 0.99
+      }
+     }
+    },
+    {
+     "kind": "von_neumann_stable_under_cfl",
+     "claims": 70,
+     "original": {
+      "V": 26,
+      "R": 44,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 26,
+      "R": 44,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 70,
+      "median": 0.274,
+      "max": 0.662
+     },
+     "checker_process_seconds": {
+      "n": 70,
+      "median": 0.475,
+      "max": 0.88
+     },
+     "z3": {
+      "asked": 70,
+      "timeout": 0,
+      "decided": 70,
+      "solve_seconds": {
+       "n": 70,
+       "median": 0.098,
+       "max": 0.586
+      },
+      "process_seconds": {
+       "n": 70,
+       "median": 0.29,
+       "max": 1.47
+      }
+     },
+     "cvc5": {
+      "asked": 70,
+      "timeout": 6,
+      "decided": 64,
+      "solve_seconds": {
+       "n": 64,
+       "median": 0.122,
+       "max": 1.943
+      },
+      "process_seconds": {
+       "n": 64,
+       "median": 0.3,
+       "max": 2.9
+      }
+     }
+    },
+    {
+     "kind": "consistent_order_p",
+     "claims": 40,
+     "original": {
+      "V": 5,
+      "R": 35,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 5,
+      "R": 35,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 40,
+      "median": 0.223,
+      "max": 0.271
+     },
+     "checker_process_seconds": {
+      "n": 40,
+      "median": 0.435,
+      "max": 0.64
+     },
+     "z3": {
+      "asked": 40,
+      "timeout": 0,
+      "decided": 40,
+      "solve_seconds": {
+       "n": 40,
+       "median": 0.11,
+       "max": 0.361
+      },
+      "process_seconds": {
+       "n": 40,
+       "median": 0.365,
+       "max": 0.83
+      }
+     },
+     "cvc5": {
+      "asked": 40,
+      "timeout": 0,
+      "decided": 40,
+      "solve_seconds": {
+       "n": 40,
+       "median": 0.06,
+       "max": 0.187
+      },
+      "process_seconds": {
+       "n": 40,
+       "median": 0.275,
+       "max": 0.67
+      }
+     }
+    },
+    {
+     "kind": "monotone_under_cfl",
+     "claims": 70,
+     "original": {
+      "V": 19,
+      "R": 51,
+      "U": 0,
+      "other": 0
+     },
+     "head": {
+      "V": 19,
+      "R": 51,
+      "U": 0,
+      "other": 0
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 70,
+      "median": 0.22,
+      "max": 4.684
+     },
+     "checker_process_seconds": {
+      "n": 70,
+      "median": 0.42,
+      "max": 4.88
+     },
+     "z3": {
+      "asked": 70,
+      "timeout": 2,
+      "decided": 68,
+      "solve_seconds": {
+       "n": 68,
+       "median": 0.135,
+       "max": 20.836
+      },
+      "process_seconds": {
+       "n": 68,
+       "median": 0.41,
+       "max": 21.35
+      }
+     },
+     "cvc5": {
+      "asked": 70,
+      "timeout": 3,
+      "decided": 67,
+      "solve_seconds": {
+       "n": 67,
+       "median": 0.126,
+       "max": 4.318
+      },
+      "process_seconds": {
+       "n": 67,
+       "median": 0.43,
+       "max": 4.56
+      }
+     }
+    },
+    {
+     "kind": "entropy_stable_tadmor",
+     "claims": 60,
+     "original": {
+      "V": 27,
+      "R": 18,
+      "U": 1,
+      "other": 14
+     },
+     "head": {
+      "V": 27,
+      "R": 18,
+      "U": 1,
+      "other": 14
+     },
+     "changed": 0,
+     "checker_seconds": {
+      "n": 60,
+      "median": 0.208,
+      "max": 0.899
+     },
+     "checker_process_seconds": {
+      "n": 60,
+      "median": 0.395,
+      "max": 1.07
+     },
+     "z3": {
+      "asked": 60,
+      "timeout": 0,
+      "decided": 60,
+      "solve_seconds": {
+       "n": 60,
+       "median": 0.207,
+       "max": 0.352
+      },
+      "process_seconds": {
+       "n": 60,
+       "median": 0.63,
+       "max": 0.88
+      }
+     },
+     "cvc5": {
+      "asked": 60,
+      "timeout": 0,
+      "decided": 60,
+      "solve_seconds": {
+       "n": 60,
+       "median": 0.169,
+       "max": 1.251
+      },
+      "process_seconds": {
+       "n": 60,
+       "median": 0.575,
+       "max": 1.67
+      }
+     }
+    },
+    {
+     "kind": "emptying spellings (well-formedness only)",
+     "claims": 30,
+     "original": {
+      "V": 0,
+      "R": 0,
+      "U": 6,
+      "other": 24
+     },
+     "head": {
+      "V": 0,
+      "R": 0,
+      "U": 0,
+      "other": 30
+     },
+     "changed": 6,
+     "checker_seconds": {
+      "n": 30,
+      "median": 0.223,
+      "max": 2.88
+     },
+     "checker_process_seconds": {
+      "n": 30,
+      "median": 0.445,
+      "max": 3.3
+     },
+     "z3": {
+      "asked": 24,
+      "timeout": 0,
+      "decided": 24,
+      "solve_seconds": {
+       "n": 24,
+       "median": 0.178,
+       "max": 1.086
+      },
+      "process_seconds": {
+       "n": 24,
+       "median": 0.46,
+       "max": 2.77
+      }
+     },
+     "cvc5": {
+      "asked": 24,
+      "timeout": 0,
+      "decided": 24,
+      "solve_seconds": {
+       "n": 24,
+       "median": 0.094,
+       "max": 0.525
+      },
+      "process_seconds": {
+       "n": 24,
+       "median": 0.41,
+       "max": 2.66
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "prereg": "benchmark/prereg/20261212T170451Z-p1-rerun-on-head.md",
+ "commit": "7cdfd903",
+ "physverify_tree": "7d0ca010",
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "cpus": 4,
+  "memory": "16369224 kB",
+  "kernel": "7.0.0-1018-gcp",
+  "python": "3.12.15"
+ },
+ "versions": {
+  "z3": "5.4.1",
+  "cvc5": "1.4.2-modified"
+ },
+ "limits": {
+  "seconds": 60,
+  "address_space_gb": 2
+ },
+ "phases": {
+  "checker": [
+   {
+    "started": "2026-12-12T17:08:52Z",
+    "wall_seconds": 1517.9
+   }
+  ],
+  "solvers": [
+   {
+    "started": "2026-12-12T17:34:10Z",
+    "wall_seconds": 4608.7
+   }
+  ]
+ }
+}
