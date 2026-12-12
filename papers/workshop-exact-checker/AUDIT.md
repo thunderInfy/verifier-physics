@@ -72,7 +72,7 @@ the pinned blind-spot sentence.
 | c = 334/1000 and c = 1/2 give REFUTED | main.tex:172 | `tests/test_schemes.py` (lines ~607, ~638), `rusanov_bounds` | matches |
 | every bound c > 1/3 fails: parametric check `monotonicity_sharp`, proven (Lean), standard axioms; family ours, untrusted; rational values tests only | the paragraph "Every bound above 1/3 fails" (review r1, N6) | `parametric/burgers-rusanov-monotone-sharp.record.json`, `tests/test_monotone_sharp.py`, `paper_numbers.py::rusanov_monotone_sharp` (keys `sharp.facts`, `sharp.theorems`, `sharp.tested`); `test_sharpness_of_one_third_is_printed_as_the_parametric_check_proven_in_lean` | matches (replaces the old row "the bound 1/3 is our derivation, not a verdict") |
 | relation table says the c = 1 check is EQUIVALENT to the claim | main.tex:163-164 | relation table in `physverify/schemes/claims.py` (as in the long paper) | matches (not re-read row by row here) |
-| fault list (1)-(11) and their status | main.tex:242-253 | `docs/FAULTS.md` rows classified by `FAULT_ROWS`; the long paper's fault paragraphs | matches; "fault 1 below is a known breach" (Scope) said "is" while the list says fault 1 is fixed (now UNKNOWN): **fixed** to "was" |
+| fault list (1)-(12) and their status | main.tex:242-253 | `docs/FAULTS.md` rows classified by `FAULT_ROWS`; the long paper's fault paragraphs | matches; "fault 1 below is a known breach" (Scope) said "is" while the list says fault 1 is fixed (now UNKNOWN): **fixed** to "was" |
 | fault 6 fixed; the fixed checker calls such input ill-posed | abstract; blind-spot paragraph ("fixed before the commit Section 3 describes") | long paper, fault 6 paragraph (fixed in the key-path batch); `tests/test_differential_fix1.py::test_no_emptying_spelling_reads_verified_or_raises_after_the_fix` | matches (review r1, N5: no status "now") |
 | Harten's lemma proved in Lean | main.tex:265 | `lean/PhysVerify/Harten.lean` | matches |
 | four unformalised theorems printed as premises | main.tex:263-265 | long paper, trust section (Lax-Richtmyer, Lax-Wendroff, Crandall-Majda, Tadmor) | matches |
@@ -114,8 +114,8 @@ reads.
 | `lean.pin.notaccepted` = 2 | main.tex:222 | `lean_current`: papers/scheme-claims/lean_measured_b2cafbe.json (pin), lean_measured_fee9d14.json (fixed run) | matches |
 | `trust.size.percent` = 74 | main.tex:262 | `trust_size`: docs/TRUST.md, Size table, total row | matches |
 | `replay.lines` = 149 | main.tex:134 | `replay_module`: physverify/schemes/replay.py, counted by docs/TRUST.md's rule | matches |
-| `faults.rows` = 40 | main.tex:242 | `known_faults`: docs/FAULTS.md table, classified by FAULT_ROWS | matches |
-| `faults.told` = 11 | main.tex:242 | `known_faults`: docs/FAULTS.md table, classified by FAULT_ROWS | matches |
+| `faults.rows` = 41 | main.tex:242 | `known_faults`: docs/FAULTS.md table, classified by FAULT_ROWS | matches |
+| `faults.told` = 12 | main.tex:242 | `known_faults`: docs/FAULTS.md table, classified by FAULT_ROWS | matches |
 | `emptyset.wrong.main` = 18 | main.tex:247 | `empty_set_fault`: the committed empty-set sweep table (fault of 2026-11-30) | matches |
 | `judge.lines` = 86 | main.tex:127 | `judge_size`: physverify/schemes/claims.py, functions listed in docs/TRUST.md | matches |
 | `judge.functions` = 11 | main.tex:127 | `judge_size`: physverify/schemes/claims.py, functions listed in docs/TRUST.md | matches |

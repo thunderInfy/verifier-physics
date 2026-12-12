@@ -3649,6 +3649,11 @@ FAULT_ROWS = (
     # method for the claim's types (toys K1, S1, S2), found by our own toys, fixed by refusing (A6 single_method,
     # amendment 20261211T223154Z): fault 11 of the trust section
     ("2026-12-11", "A fourth fault of the Julia source reader under development", "told: Julia reader"),
+    # false VERIFIED / VERIFIED-UNDER of the same reader where Julia dispatches, types or loads code differently from
+    # what it read (dispatch types at helper / constructor / key resolution, skipped type annotations, package code
+    # never read), found by our fifth-fault sweep (17 of 53 toys in each stack) and by A7's STEP 2 on three a4v
+    # toys, fixed by refusing by default (amendment A7, entry 20261212T035122Z): fault 12 of the trust section
+    ("2026-12-12", "A fifth fault of the Julia source reader under development", "told: Julia reader"),
 )
 
 

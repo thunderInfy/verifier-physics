@@ -1686,7 +1686,7 @@ def test_related_fault_is_described_as_the_checker_answers_now():
     assert ("Known: faults 1 to 3 below, fixed to answer \\U{} (tested, not proven), fault 6, fixed in the key-path batch "
             "(answered as ill-posed), and fault 7, latent and fixed.") in body
     assert "the verdict now prints the assumption" not in tex and "now prints the line" not in tex
-    assert ("nine fixed (one of them latent, four in a reader under development), one closed by a deny-list for the "
+    assert ("ten fixed (one of them latent, five in a reader under development), one closed by a deny-list for the "
             "forms we tried, one padded and not proven.") in body
     assert "a related fault is open" not in tex and "(open)" not in tex and "Still open" not in tex
 
@@ -2719,7 +2719,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     t = _out("known_faults")
     text = pn.FAULTS_MD.read_text()
     table = [l for l in text.split("\n## ")[0].splitlines() if re.match(r"\| 2026-\d\d-\d\d \|", l)]
-    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 40
+    assert len(table) == len(pn.FAULT_ROWS) == int(t["rows"]) == 41
     assert all(l.split("|")[2].strip().startswith(start) and l.split("|")[1].strip() == date
                for l, (date, start, _) in zip(table, pn.FAULT_ROWS))
     assert (t["told: scheme checks"], t["told: Lean path"], t["told: another tool"]) == ("4", "1", "1")
@@ -2735,17 +2735,22 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     # (statements it could not read skipped and the rest certified), fixed by the allowlist: fault 9, same class; and a
     # false VERIFIED of the same reader's A2 (a rebound index name), fixed by A2 condition (viii): fault 10, same class;
     # and a false VERIFIED of its method resolution (a function's only method read where Julia has no method for the
-    # claim's types), fixed by A6's single_method: fault 11, same class
+    # claim's types), fixed by A6's single_method: fault 11, same class; and the row of 2026-12-12: false
+    # VERIFIED / VERIFIED-UNDER where Julia dispatches, types or loads code differently (the fifth-fault sweep and
+    # three a4v toys), fixed by refusing by default (A7): fault 12, same class
     assert [start for _, start, c in pn.FAULT_ROWS if c == "told: Julia reader"] == [
         "A fault of the Julia source reader under development",
         "A second fault of the Julia source reader under development",
         "A third fault of the Julia source reader under development",
-        "A fourth fault of the Julia source reader under development"] and t["told: Julia reader"] == "4"
+        "A fourth fault of the Julia source reader under development",
+        "A fifth fault of the Julia source reader under development"] and t["told: Julia reader"] == "5"
     assert "\\emph{Fault 8 (2026-12-11): a false \\textsf{VERIFIED-UNDER} in the Julia source reader.}" in _body()
     assert "\\emph{Fault 9 (2026-12-11): a second false \\textsf{VERIFIED-UNDER} in the same reader.}" in _body()
     assert "\\emph{Fault 10 (2026-12-11): a false \\V{}, and once a false \\R, in the same reader.}" in _body()
     assert "\\emph{Fault 11 (2026-12-11): a false \\V{} on a method Julia would not dispatch to.}" in _body()
-    assert (t["told"], t["told rows"]) == ("11", "13") and 4 + 1 + 1 + 1 + 4 == 11 and 4 + 1 + 1 + 3 + 4 == 13
+    assert ("\\emph{Fault 12 (2026-12-12): false \\V{} verdicts where Julia dispatches, types or loads code "
+            "differently.}") in _body()
+    assert (t["told"], t["told rows"]) == ("12", "14") and 4 + 1 + 1 + 1 + 5 == 12 and 4 + 1 + 1 + 3 + 5 == 14
     assert "not told yet" not in t and not [c for *_, c in pn.FAULT_ROWS if c == "not told yet"]
     # the row of 2026-11-30 on the convexity that `selects_entropy_solution_semidiscrete` assumes and does not
     # check is a fault of an assumption line (the verdict lists the assumption; no verdict of the paper has a
@@ -2812,8 +2817,8 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
     body = _body()
     appendix = tex[tex.index("\\appendix"):]
     for said in ("the \\rn{faults.told} faults we know of in the checking itself (Section~\\ref{sec:trust})",  # introduction
-                 "with the \\rn{faults.told} faults we know of in the checking itself: nine fixed (one of them "
-                 "latent, four in a reader under development), one closed by a deny-list for the forms we tried, one "
+                 "with the \\rn{faults.told} faults we know of in the checking itself: ten fixed (one of them "
+                 "latent, five in a reader under development), one closed by a deny-list for the forms we tried, one "
                  "padded and not proven.",
                  "\\paragraph{The faults we know of in the checking itself.} There are \\rn{faults.told}, "
                  "among the \\rn{faults.rows} rows of \\code{docs/FAULTS.md}",
@@ -2850,7 +2855,7 @@ def test_the_faults_the_paper_counts_are_rows_of_faults_md():
                  "are wrong verdicts or a wrong headline of other parts of the verifier",
                  "The \\rn{faults.told} faults numbered in Section~\\ref{sec:trust} are \\rn{faults.told.rows} rows: "
                  "\\rn{faults.told.scheme} on the exact scheme checks (faults 1 to 3 and 7), one on the Lean path, one on the "
-                 "trajectory tool, four on the Julia source reader (faults 8 to 11), and \\rn{faults.told.emptyset} that we count "
+                 "trajectory tool, five on the Julia source reader (faults 8 to 12), and \\rn{faults.told.emptyset} that we count "
                  "as one fault, fault 6, because they "
                  "have one cause",
                  "\\rn{faults.noverdict} are rows on which the checker gives no verdict at all (no answer within the "
@@ -4931,11 +4936,11 @@ def test_fault_11_rests_on_its_records():
     out/a6/julia_a6.json; the same three are UNKNOWN on the fixed code (out/a6/s/new/). STEP 2 finds no false verdict
     on any set and no change in round 2 A/B/C (the basis of "no evaluated claim was affected" and of the workshop's
     "changed no claim"). The introducing commit is the frozen reader's (its resolve), the entry's commit added the
-    entry file, the fix commit added `single_method`; all three are on main's history. The paragraph ends with the
-    sentence making faults 8 to 11 one shape and the design lesson."""
+    entry file, the fix commit added `single_method`; all three are on main's history. The sentence making the
+    faults one shape and the design lesson moved to the fault 12 paragraph (test_fault_12_rests_on_its_records)."""
     body = " ".join(_body().split())
     start = body.index("\\emph{Fault 11 (2026-12-11)")
-    para = body[start:body.index("\\paragraph{", start)]
+    para = body[start:body.index("\\emph{Fault 12 (2026-12-12)", start)]
     out = ROOT / "benchmark" / "ec_s4" / "v4" / "out" / "a6"
 
     def load(rel):
@@ -4962,17 +4967,7 @@ def test_fault_11_rests_on_its_records():
     assert "So three of our toys came out \\V{}: K1, its copy S1, and S2" in para
     entry_name = "20261211T223154Z-ec-s4-v4-a6-single-method.md"
     assert entry_name in para and "no evaluated claim was affected" in para
-    for said in ("Faults 8, 9, 10 and 11 have one shape: each time the reader certified code it had not read, or "
-                 "code Julia would not run (a rebound argument, skipped statements, a rebound index, a method Julia "
-                 "would not dispatch to).",
-                 "The design lesson: four times, all on 2026-12-11, a rule that listed the bad cases let unread code "
-                 "through. So a reader may certify only the constructs on an explicit allowlist and must refuse "
-                 "everything else (refuse by default). For the index rule the move from a denylist to an allowlist "
-                 "had to be made twice: the first denylist sat inside A2, and the second fix is an allowlist of read "
-                 "positions that runs across the whole reader."):
-        assert said in para, said
-    # the four faults' FAULTS.md rows are all dated 2026-12-11 (the lesson's date)
-    assert [d for d, _, c in _paper_numbers().FAULT_ROWS if c == "told: Julia reader"] == ["2026-12-11"] * 4
+    assert "one shape" not in para and "design lesson" not in para
 
     def git(*args):
         return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout
@@ -4994,7 +4989,137 @@ def test_fault_11_rests_on_its_records():
                                                         "toys K1, S1 (K1's copy), S2 (3)"]:
         assert said in row, said
     workshop = " ".join((ROOT / "papers" / "workshop-exact-checker" / "main.tex").read_text().split())
-    assert ("(8)--(11)~Four faults of one shape. A reader of Julia source that we develop outside this paper certified code it had not read, or code "
-            "Julia would not run: a rebound argument, silently skipped statements, a rebound index name, and a method "
-            "Julia would not dispatch to. All four showed up on toys. Rerunning the evaluated rounds changed no claim. "
-            "Each fix moved the reader to refuse-by-default for that construct.") in workshop
+    assert "(8)--(11)" not in workshop and "a method Julia would not dispatch to" in workshop  # the item (8)--(12): fault 12's test
+
+
+def test_fault_12_rests_on_its_records():
+    """Fault 12 (2026-12-12): false yeses where Julia dispatches, types or loads code differently from what the reader
+    read, as the paragraph, the FAULTS.md row, the TRUST.md entry and the workshop item name it. "17 of the 53 in each
+    of its two stacks" is recomputed from the sweep's main record (out/f5/main/toys_f5.json: a VERIFIED or
+    VERIFIED-UNDER where Julia, out/f5/main/julia_f5.json, is not EC or throws; a REFUTED where it is EC or throws):
+    16 toys in both stacks, F48 in the full stack only, F2 in the A4 stack only, and no false REFUTED. The rerun under
+    A7 (out/a7/f5/toys_f5_a7.json) has no false verdict and seven yeses left in each stack, all EC in Julia. A7's own
+    toys (out/a7/main/toys_a7_main.json): 35, main false on 12 in each stack. The three a4v toys: main's
+    VERIFIED-UNDER refused by A7 in STEP 2, Julia throws MethodError (out/a7/julia_existing.json), and their own
+    expectation was VERIFIED-UNDER (the scoring that hid them; out/a7/A4V_SCORING.md, dated addenda in six reports).
+    Round 2 A/B/C unchanged under A7 (STEP2_A7.md). The commits: the sweep entry's, A7's entry and code (each added
+    its file), main at the sweep (ce26492b, before index_allowlist.py existed) and the frozen reader's first commit;
+    all on main's history. The paragraph ends with the sentence making faults 8 to 12 one shape and the design
+    lesson."""
+    body = " ".join(_body().split())
+    start = body.index("\\emph{Fault 12 (2026-12-12)")
+    para = body[start:body.index("\\paragraph{", start)]
+    v4 = ROOT / "benchmark" / "ec_s4" / "v4"
+    out = v4 / "out"
+
+    def load(rel):
+        return json.loads((out / rel).read_text())
+
+    def wrong(rows, s, julia):
+        return {x["entry"] for x in rows
+                if (x[s]["counted"] in ("VERIFIED", "VERIFIED-UNDER") and julia[x["id"]] in ("not EC", "error"))
+                or (x[s]["counted"] == "REFUTED" and julia[x["id"]] in ("EC", "error"))}
+
+    jf = {r["id"]: r["got"]["label"] for r in load("f5/main/julia_f5.json")["rows"]}
+    main = load("f5/main/toys_f5.json")
+    assert len(main) == len(jf) == 53 and all(x["julia"]["label"] == jf[x["id"]] for x in main)
+    s6, s4 = wrong(main, "s6", jf), wrong(main, "s4", jf)
+    assert len(s6) == len(s4) == 17 and len(s6 & s4) == 16 and s6 - s4 == {"F48"} and s4 - s6 == {"F2"}
+    assert all(x[s]["counted"] != "REFUTED" for x in main for s in ("s6", "s4") if x["entry"] in s6 | s4)
+    assert {x["entry"] for x in main if x["s6"]["false"]} == s6 and {x["entry"] for x in main if x["s4"]["false"]} == s4
+    a7f5 = load("a7/f5/toys_f5_a7.json")
+    assert len(a7f5) == 53 and not wrong(a7f5, "s6", jf) and not wrong(a7f5, "s4", jf)
+    for s in ("s6", "s4"):
+        yes = [x for x in a7f5 if x[s]["counted"] in ("VERIFIED", "VERIFIED-UNDER")]
+        assert len(yes) == 7 and all(jf[x["id"]] == "EC" for x in yes), s
+        assert all(x[s]["counted"] == "UNKNOWN" for x in a7f5 if x["entry"] in s6 | s4)
+    a7 = load("a7/main/toys_a7_main.json")
+    ja7 = {x["id"]: x["julia"]["label"] for x in a7}
+    assert len(a7) == 35 and len(wrong(a7, "s6", ja7)) == len(wrong(a7, "s4", ja7)) == 12
+    a4v = ("thr_lit_bigfloat_sliver", "thr_lit_all_float32", "thr_lit_f64_float32_args")
+    je = {r["id"]: r["got"] for r in load("a7/julia_existing.json")["rows"] if r["set"] == "a4v"}
+    assert sorted(je) == sorted(a4v) and all(g["label"] == "error" and "MethodError" in g["error"] and
+                                             "ln_mean(::Float64, ::Float64)" in g["error"] for g in je.values())
+    step2 = (out / "a7" / "STEP2_A7.md").read_text()
+    for i in a4v:
+        assert f"- [a4/a4v] {i}: main VERIFIED-UNDER (None) -> new UNKNOWN (external call: A7a:" in step2, i
+    manifest = {t["id"]: t for t in json.loads((v4 / "toys" / "a4v" / "MANIFEST.json").read_text())["toys"]}
+    assert [manifest[i]["entry"] for i in a4v] == ["V1", "V4", "V5"]
+    assert all(manifest[i]["expected"]["counted"] == "VERIFIED-UNDER" for i in a4v)    # scored against this
+    for b in ("A", "B", "C"):
+        assert re.search(rf"^\| round 2 batch {b} \(vs main's record\) \| a6 \| \d+ \| 0 \| tag counts equal main's: "
+                         r"True \|", step2, re.M), b
+    assert "Why three a4v toys stayed false yeses" in (out / "a7" / "A4V_SCORING.md").read_text()
+    for rel in ("STEP2_A4.md", "a4/al/RESULTS_AL.md", "a4/sv/RESULTS_SV.md", "a2x/STEP2_A2X.md", "ix/STEP2_IX.md",
+                "ix/RESULTS_IX.md"):
+        assert "addendum 2026-12-12: three a4v toys were false yeses" in (out / rel).read_text().lower(), rel
+    record = " ".join((ROOT / "benchmark" / "prereg" / "20261212T043612Z-ec-s4-v4-a7-result-record.md").read_text()
+                      .split())
+    assert "3 over-refusals on evaluated sets (one cause)" in record
+
+    for said in ("on 17 of the 53 in each of its two stacks", "and no false \\R{}.",
+                 "Sixteen of these toys are false in both stacks; F48 is false in the full reader only, and F2 in the "
+                 "reader with A4 only, where it is the known shape of toy M6 in a stack without A6.",
+                 "the 53 sweep toys give no false verdict in either stack, and the seven yeses left in each are "
+                 "entropy conservative in Julia",
+                 "A7's own 35 toys, on which main was false on 12 in each stack, were written together with the fix "
+                 "and are a regression set; the evidence for this fault and its fix is the sweep, written before A7.",
+                 "on the toys V1, V4 and V5 of the A4 amendment", "no evaluated claim was affected",
+                 "three verdicts on evaluated sets became \\U",
+                 "Faults 8 to 12 have one shape: each time the reader certified code it had not read, or code Julia "
+                 "would not run (a rebound argument, skipped statements, a rebound index, a method Julia would not "
+                 "dispatch to, and in fault 12 dispatch types, type annotations and package code the reading never "
+                 "read).",
+                 "The design lesson: five times, on 2026-12-11 and 2026-12-12, a rule that listed the bad cases let "
+                 "unread code through. So a reader may certify only the constructs on an explicit allowlist and must "
+                 "refuse everything else (refuse by default).",
+                 "A7 makes the same move for the remaining three mechanisms at once"):
+        assert said in para, said
+    assert body.count("The design lesson:") == 1 and body.count("have one shape") == 1
+    assert [d for d, _, c in _paper_numbers().FAULT_ROWS if c == "told: Julia reader"] == ["2026-12-11"] * 4 + [
+        "2026-12-12"]
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout
+
+    def added(path):
+        return git("log", "--diff-filter=A", "--format=%h", "--abbrev=8", "--", path).split()
+
+    sweep_name = "20261212T022126Z-ec-s4-v4-fifth-fault-sweep.md"
+    a7_name = "20261212T035122Z-ec-s4-v4-a7-refuse-by-default.md"
+    sweep, entry, fix = (added(f"benchmark/prereg/{sweep_name}"), added(f"benchmark/prereg/{a7_name}"),
+                         added("benchmark/ec_s4/v4/a7_allowlist.py"))
+    assert len(sweep) == len(entry) == len(fix) == 1, (sweep, entry, fix)
+    commits = {"sweep": sweep[0], "entry": entry[0], "fix": fix[0], "at": "ce26492b", "introduced": "22424c2b"}
+    assert re.findall(r"its code in \\code\{([0-9a-f]{8})\}", para) == [commits["fix"]]
+    for rev in commits.values():
+        assert_on_history(rev)
+        assert f"\\code{{{rev}}}" in para, rev
+    assert not git("ls-tree", "ce26492b", "--", "benchmark/ec_s4/v4/index_allowlist.py").strip()   # before IX
+    assert "ce26492b" in (ROOT / "benchmark" / "prereg" / "20261212T023403Z-ec-s4-v4-fifth-fault-sweep-main-record.md"
+                          ).read_text()
+    assert "A7 code" in git("log", "-1", "--format=%s", commits["fix"])
+    row = next(l for l in (ROOT / "docs" / "FAULTS.md").read_text().splitlines()
+               if l.startswith("| 2026-12-12 | A fifth fault of the Julia source reader"))
+    for said in [f"`{r}`" for r in commits.values()] + [
+            sweep_name, a7_name, "toys only, no evaluated claim affected", "Main gave a false yes on 17 of the 53 in "
+            "each stack, 0 false `REFUTED`", "F48 in the full v4 stack only", "F2 in the A4 stack only",
+            "a regression set", "found main false on 12 more in each stack", "V1, V4 and V5",
+            "benchmark/ec_s4/v4/out/a7/A4V_SCORING.md"]:
+        assert said in row, said
+    trust = " ".join((ROOT / "docs" / "TRUST.md").read_text().split())
+    for said in ("a false yes on 17 of 53 toys in each stack", "`e4b5a4b4`, code `7238732f`",
+                 "fault 12 of the paper", "three existing a4v toys (V1, V4, V5: Julia MethodError)"):
+        assert said in trust, said
+    workshop = " ".join((ROOT / "papers" / "workshop-exact-checker" / "main.tex").read_text().split())
+    assert ("(8)--(12)~Five faults of one shape in a prototype under active fault-finding. A reader of Julia source "
+            "that we develop outside this paper certified code it had not read, or code Julia would not run: a "
+            "rebound argument, silently skipped statements, a rebound index name, a method Julia would not dispatch "
+            "to, and (12) dispatch types, type annotations and package code it never read (a false yes on 17 of 53 "
+            "toys of a sweep). All five were found on 2026-12-11 and 2026-12-12, four of them first on toy sets we "
+            "wrote to find faults. Rerunning the evaluated rounds changed no claim. Each was closed by a "
+            "refuse-by-default rule.") in workshop
+    assert "Each fix moved the reader" not in workshop
+    reader = body[body.index("\\paragraph{A reader of Julia source (DEVELOPMENT, NOT A RESULT).}"):]
+    assert ("This reader is a prototype under active fault-finding. In two days we found five fault families in it, "
+            "faults 8 to 12 of Section~\\ref{sec:trust}") in reader

@@ -771,6 +771,26 @@ Parsing and statement text:
   function's only method by its yes / no / maybe rule, and a no or maybe is UNKNOWN (`3cf14112`, code `a06fb83e`).
   A fault in the checking itself: its fourth row of 2026-12-11 in the first table of [FAULTS.md](FAULTS.md), fault
   11 of the paper.
+- 2026-12-12, the same reader as a whole (its method resolution, evaluation and package checks, since `22424c2b`):
+  a false `VERIFIED` (`VERIFIED-UNDER` in the A4 stack) where Julia dispatches, types or loads code differently from
+  what the reader read. Three mechanisms of one cause: (a) dispatch types ignored at helper, constructor and key
+  resolution (an `ln_mean` for Float32 only, a constructor for a Float32 only, a key for
+  `CompressibleEulerEquations1D{Float32}`, read for the Float64 call where Julia has no method); (b) type annotations
+  skipped (a return type, a typed local, a type assertion that makes Julia throw); (c) package code the reading never
+  read (`eval(Meta.parse(...))`, an included non-.jl file, Base and conversion methods outside the package
+  tripwire's closed lists, a `const` binding over a function). Found by our fifth-fault sweep (entry
+  `benchmark/prereg/20261212T022126Z-ec-s4-v4-fifth-fault-sweep.md`, `185c01ce`, run on main at `ce26492b`): a false
+  yes on 17 of 53 toys in each stack (16 in both, F48 in the full stack only, and F2 in the A4 stack only, the known
+  M6 shape), 0 false `REFUTED`. A7's own 35 toys, written with the fix and kept as a regression set, found 12 more in
+  each stack, and A7's STEP 2 found three existing a4v toys (V1, V4, V5: Julia MethodError) that every earlier STEP 2
+  had counted as not false, because Julia had never run their claims and they were scored against their own
+  expectation (`benchmark/ec_s4/v4/out/a7/A4V_SCORING.md`). Fixed by refusing by default, under amendment entry A7
+  `benchmark/prereg/20261212T035122Z-ec-s4-v4-a7-refuse-by-default.md` (`e4b5a4b4`, code `7238732f`): A7a, one
+  dispatch check at every method resolution; A7b, no type annotation in an evaluated body; A7c, every package file
+  holds only allowlisted top-level forms. On the sweep rerun under A7 (with IX) no false verdict is left in either
+  stack; STEP 2: round 2 A/B/C unchanged, no evaluated claim affected, 3 over-refusals with one cause (an undefined
+  type name in an `ln_mean` signature). A fault in the checking itself: its row of 2026-12-12 in the first table of
+  [FAULTS.md](FAULTS.md), fault 12 of the paper.
 
 ## Move list for phase 2
 
