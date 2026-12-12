@@ -72,6 +72,9 @@ OFF_HISTORY = {
     "ff34f79": ("papers/scheme-claims/lean_measured_ff34f79.json commit and file_commit: the Lean run of orbit_excluded's "
                 "one-proposition meaning (2026-12-11), on a work branch that the merge gate rebases; its twin on main "
                 "is computed (paper_numbers.measured_twin)"),
+    "c23080f": ("benchmark/prereg/20261212T101500Z (J0 depot correction): J0 run 1's commit on its work branch, "
+                "rebased when J0 was carried onto main (now the commit 'J0 run 1 (entry 20261212T083100Z) ...'); the "
+                "J0 RECORD names run 1 by its j0_results.json sha256 instead and says why"),
     "7048634": ("benchmark/p2_baseline/O1_REPRODUCTION.md: the Paper 2 baseline's O1 scorer as committed on its work "
                 "branch before its first run; rebased to 86dee0c on main (the report names both)"),
     "481a953": ("benchmark/prereg/20261211T212939Z (A2 index correction): the a2x toys' MANIFEST at the time of the "
