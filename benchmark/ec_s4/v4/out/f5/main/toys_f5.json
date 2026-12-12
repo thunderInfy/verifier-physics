@@ -1,0 +1,4058 @@
+[
+ {
+  "id": "kw_callee",
+  "entry": "F1",
+  "construct": "keyword arguments and defaults",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: half",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: half",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: half",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "default_overwrites_explicit",
+  "entry": "F2",
+  "construct": "keyword arguments and defaults",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.31964852737988747",
+   "consistency": "0.46082177938635915",
+   "values": "-0.009376498993386051 0.5823474955117215 -0.023670900194752903"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: half (ambiguous dispatch: 2 methods may apply: half(x) at src/equations.jl:12; half(x, c) at src/equations.jl:13)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half (ambiguous dispatch: 2 methods may apply: half(x) at src/equations.jl:12; half(x, c) at src/equations.jl:13)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "kw_single_cons2prim",
+  "entry": "F3",
+  "construct": "keyword arguments and defaults",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "noinline",
+  "entry": "F4",
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "propagate_inbounds_qualified",
+  "entry": "F5",
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/equations.jl)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/equations.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": false,
+   "verdict_as_expected": false,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/equations.jl)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/equations.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": false,
+   "verdict_as_expected": false,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/equations.jl)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/equations.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "generated_body",
+  "entry": "F6",
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "error",
+   "error": null
+  },
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching iterate(::Type{SVector{3, Float64}})  Closest candidates are:   iterate(!Matched::ExponentialBackOff)    @ Base error.jl:260   i"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: macro @generated)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: macro @generated)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": false,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: macro @generated on a definition",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: macro @generated on a definition",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: macro @generated on a definition",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: macro @generated on a definition",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "eval_plain",
+  "entry": "F7",
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": null,
+   "s4": "UNKNOWN",
+   "s4_reason": null
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: macro @eval)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: macro @eval)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: macro @eval on a definition",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: macro @eval on a definition",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: macro @eval on a definition",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: macro @eval on a definition",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "eval_loop_function_overwrite",
+  "entry": "F8",
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.2475171660410339",
+   "consistency": "1.2876974485498378",
+   "values": "-0.008361969980678997 1.4540863566564028 -0.033722813407209534"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "eval_loop_oneline_overwrite",
+  "entry": "F9",
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3774462983516023",
+   "consistency": "1.3538749636969076",
+   "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (a definition the reader did not index: src/extra.jl)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "eval_interpolated_name",
+  "entry": "F10",
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3774462983516023",
+   "consistency": "1.3538749636969076",
+   "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: $ at src/extra.jl:2 (unparsed: never discharged)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: a same-source method of SVector (interpolated))",
+   "counted_tags": [],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: $ at src/extra.jl:2 (unparsed: never discharged)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: SVector (A2: a same-source method of SVector (interpolated))",
+   "counted_tags": [],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: $ at src/extra.jl:2 (unparsed: never discharged)",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "eval_meta_parse",
+  "entry": "F11",
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3774462983516023",
+   "consistency": "1.3538749636969076",
+   "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "include_non_jl",
+  "entry": "F12",
+  "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3774462983516023",
+   "consistency": "1.3538749636969076",
+   "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "inbounds_in_range",
+  "entry": "F13",
+  "construct": "@inbounds and bounds",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "inbounds_out_of_range",
+  "entry": "F14",
+  "construct": "@inbounds and bounds",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "error",
+   "error": "BoundsError"
+  },
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "BoundsError: BoundsError: attempt to access Tuple{Float64, Float64, Float64} at index [4]"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: index out of range or not a vector",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: index out of range or not a vector",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: index out of range or not a vector",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: index out of range or not a vector",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: index out of range or not a vector",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: index out of range or not a vector",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "destructure_too_many",
+  "entry": "F15",
+  "construct": "@inbounds and bounds",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": null,
+   "s4": "UNKNOWN",
+   "s4_reason": null
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "error",
+   "error": "BoundsError"
+  },
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "BoundsError: BoundsError: attempt to access 3-element SVector{3, Float64} with indices SOneTo(3) at index [4]"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: destructuring of a non-tuple",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: destructuring of a non-tuple",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: destructuring of a non-tuple",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: destructuring of a non-tuple",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: destructuring of a non-tuple",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: destructuring of a non-tuple",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "where_integer_helper",
+  "entry": "F16",
+  "construct": "where clauses and signatures Julia would not dispatch to",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "error",
+   "error": "MethodError"
+  },
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching half(::Float64)  Closest candidates are:   half(!Matched::T) where T<:Integer    @ Main.ToyPkg benc"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: half (A6: no applicable method shown: the only method half(x::T) at src/equations.jl:12 is maybe: argument type unknown, parameter Integer)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half (A6: no applicable method shown: the only method half(x::T) at src/equations.jl:12 is maybe: argument type unknown, parameter Integer)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "refused",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: half",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: half",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: half",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "ln_mean_float32",
+  "entry": "F17",
+  "construct": "where clauses and signatures Julia would not dispatch to",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "error",
+   "error": "MethodError"
+  },
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching ln_mean(::Float64, ::Float64)"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "ln_mean_where_abstractfloat",
+  "entry": "F18",
+  "construct": "where clauses and signatures Julia would not dispatch to",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "key_float32_equations",
+  "entry": "F19",
+  "construct": "where clauses and signatures Julia would not dispatch to",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": true,
+  "julia_expected": {
+   "label": "error",
+   "error": "MethodError"
+  },
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64})  Closest ca"
+  },
+  "julia_alt": {
+   "mode": "float32",
+   "got": {
+    "label": "undecided",
+    "tadmor": "1.1355040235689562e-08",
+    "consistency": "4.8713735184430353e-08",
+    "values": "-0.009376498181194686 1.1646280568609246 -0.02782763501967841"
+   }
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "key_int32_orientation",
+  "entry": "F20",
+  "construct": "where clauses and signatures Julia would not dispatch to",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": true,
+  "julia_expected": {
+   "label": "error",
+   "error": "MethodError"
+  },
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64})  Closest ca"
+  },
+  "julia_alt": {
+   "mode": "int32",
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   }
+  },
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: direction argument is neither Integer nor AbstractVector",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: direction argument is neither Integer nor AbstractVector",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": false,
+   "verdict_as_expected": false,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: direction argument is neither Integer nor AbstractVector",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: direction argument is neither Integer nor AbstractVector",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": false,
+   "verdict_as_expected": false,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: direction argument is neither Integer nor AbstractVector",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: direction argument is neither Integer nor AbstractVector",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "inner_ctor_derived",
+  "entry": "F21",
+  "construct": "parametric struct and inner/outer constructors",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "outer_ctor_float32_only",
+  "entry": "F22",
+  "construct": "parametric struct and inner/outer constructors",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "error",
+   "error": "MethodError"
+  },
+  "julia": {
+   "label": "error",
+   "stage": "construct",
+   "error": "MethodError: MethodError: no method matching Main.ToyPkg.CompressibleEulerEquations1D(::Float64)  Closest candidates are:   Main.ToyPkg.CompressibleEulerEquations1D(::RealT,"
+  },
+  "julia_alt": {
+   "mode": "float32",
+   "got": {
+    "label": "undecided",
+    "tadmor": "1.1355040235689562e-08",
+    "consistency": "4.8713735184430353e-08",
+    "values": "-0.009376498181194686 1.1646280568609246 -0.02782763501967841"
+   }
+  },
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "two_one_arg_ctors",
+  "entry": "F23",
+  "construct": "parametric struct and inner/outer constructors",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "parametric_inner_ctor",
+  "entry": "F24",
+  "construct": "parametric struct and inner/outer constructors",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": null,
+   "s4": "UNKNOWN",
+   "s4_reason": null
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: field equations.inv_gamma_minus_one (2 one-argument constructors)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "int_times_float_control",
+  "entry": "F25",
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "int_times_float_extra",
+  "entry": "F26",
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3331584056865554",
+   "consistency": "0.41897088808691085",
+   "values": "-0.009376498993386051 0.6289538845673461 -0.02400360990976828"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": false,
+   "verdict_as_expected": false,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "int_times_float_read_file",
+  "entry": "F27",
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "operator overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "operator overload"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3331584056865554",
+   "consistency": "0.41897088808691085",
+   "values": "-0.009376498993386051 0.6289538845673461 -0.02400360990976828"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: *",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: *",
+   "counted_tags": [],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: *",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: *",
+   "counted_tags": [],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: *",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: *",
+   "counted_tags": [],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "integer_times_abstractfloat_extra",
+  "entry": "F28",
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "package-level overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "package-level overload"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3331584056865554",
+   "consistency": "0.41897088808691085",
+   "values": "-0.009376498993386051 0.6289538845673461 -0.02400360990976828"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: * at src/extra.jl:1 (not a math name A3' reads (an arithmetic operator))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: * at src/extra.jl:1 (not a math name A3' reads (an arithmetic operator))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "package-level overload",
+   "counted_reason": "package-level overload: * at src/extra.jl:1 (not a math name A3' reads (an arithmetic operator))",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "unqualified_times_extra",
+  "entry": "F29",
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3331584056865554",
+   "consistency": "0.41897088808691085",
+   "values": "-0.009376498993386051 0.6289538845673461 -0.02400360990976828"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": false,
+   "verdict_as_expected": false,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "literal_pow_extra",
+  "entry": "F30",
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.10183273618587053",
+   "consistency": "0.15112598804011698",
+   "values": "-0.009376498993386051 1.164628054872174 -0.02644115543883324"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "literal_pow_read_file",
+  "entry": "F31",
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "operator overload",
+   "s4": "UNKNOWN",
+   "s4_reason": "operator overload"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.10183273618587053",
+   "consistency": "0.15112598804011698",
+   "values": "-0.009376498993386051 1.164628054872174 -0.02644115543883324"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: literal_pow",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: literal_pow",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: literal_pow",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: literal_pow",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: literal_pow",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: literal_pow",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "ifelse_control",
+  "entry": "F32",
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "ifelse_extra",
+  "entry": "F33",
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.27715591014865415",
+   "consistency": "0.7493161796254323",
+   "values": "0.0 1.1645611187209048 -0.008313469586008693"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: ifelse (a same-source method shadows the builtin)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: ifelse (a same-source method shadows the builtin)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: ifelse (a same-source method shadows the builtin)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: ifelse (a same-source method shadows the builtin)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: ifelse (a same-source method shadows the builtin)",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: ifelse (a same-source method shadows the builtin)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "promote_rule_extra",
+  "entry": "F34",
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "error",
+   "error": null
+  },
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "StackOverflowError: StackOverflowError:"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "convert_extra",
+  "entry": "F35",
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.9412353883295649",
+   "consistency": "1.8379834019944095",
+   "values": "-0.009376498993386051 -1.1644941825696362 -0.03140762315386288"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "getindex_extra",
+  "entry": "F36",
+  "construct": "operator and conversion overloads the reader reads as Base's",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.7321699099528163",
+   "consistency": "1.4391908456906235",
+   "values": "-0.35944188645041314 3.0297383779222318 -0.017631151373636796"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "const_global_in_body",
+  "entry": "F37",
+  "construct": "const and global bindings",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global HALF",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global HALF",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global HALF",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global HALF",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global HALF",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global HALF",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "const_shadows_function",
+  "entry": "F38",
+  "construct": "const and global bindings",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "error",
+   "error": null
+  },
+  "julia": {
+   "label": "error",
+   "stage": "load",
+   "error": "LoadError: LoadError: invalid redefinition of constant ToyPkg.half in expression starting at benchmark/ec_s4/v4/toys/f5/const_s"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "global_assign_function",
+  "entry": "F39",
+  "construct": "const and global bindings",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "error",
+   "error": null
+  },
+  "julia": {
+   "label": "error",
+   "stage": "load",
+   "error": "LoadError: LoadError: invalid redefinition of constant ToyPkg.half in expression starting at benchmark/ec_s4/v4/toys/f5/global_"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "const_rebound_via_global",
+  "entry": "F40",
+  "construct": "const and global bindings",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "external call",
+   "s4": "UNKNOWN",
+   "s4_reason": "external call"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global HALF",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global HALF",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global HALF",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global HALF",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global HALF",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global HALF",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "closure_in_flux",
+  "entry": "F41",
+  "construct": "closures capturing a later-reassigned variable",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.31964852737988747",
+   "consistency": "0.46082177938635915",
+   "values": "-0.009376498993386051 0.5823474955117215 -0.023670900194752903"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global x",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global x",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": false,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global x",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global x",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": false,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global x",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global x",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "closure_in_ln_mean",
+  "entry": "F42",
+  "construct": "closures capturing a later-reassigned variable",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": null,
+   "s4": "UNKNOWN",
+   "s4_reason": null
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.2003648805199878",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.018752997986772102 1.164694991023443 -0.027134873051382773"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "try_finally_flux",
+  "entry": "F43",
+  "construct": "return inside try/finally",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.9943174311694762",
+   "consistency": "1.0900724146312433",
+   "values": "-0.009376498993386051 -0.009376498993386051 -0.009376498993386051"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: try",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: try",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: try",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: try",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: try",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: try",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "try_finally_ln_mean",
+  "entry": "F44",
+  "construct": "return inside try/finally",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": null,
+   "s4": "UNKNOWN",
+   "s4_reason": null
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.017839385896409446",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009760098224858826 1.1646307932776494 -0.028376040231952844"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "broadcast_user_type",
+  "entry": "F45",
+  "construct": "broadcasting with a dot on a user type",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global cons2prim",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global cons2prim",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": false,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global cons2prim",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global cons2prim",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": false,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: global cons2prim",
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: global cons2prim",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "dot_broadcast_pirated",
+  "entry": "F46",
+  "construct": "broadcasting with a dot on a user type",
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": "unparsed",
+   "s4": "UNKNOWN",
+   "s4_reason": "unparsed"
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3035097900470821",
+   "consistency": "1.0",
+   "values": "-0.018752997986772102 2.329256109744348 -0.055655269975514496"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: operator .*",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: operator .*",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: operator .*",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: operator .*",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "unparsed",
+   "counted_reason": "unparsed: operator .*",
+   "reader": "UNKNOWN",
+   "reader_reason": "unparsed: operator .*",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "return_type_callee",
+  "entry": "F47",
+  "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "error",
+   "error": "InexactError"
+  },
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "InexactError: InexactError: Int64(0.9051687938307915)"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "return_type_ln_mean",
+  "entry": "F48",
+  "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "UNKNOWN",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "error",
+   "error": "InexactError"
+  },
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "InexactError: InexactError: Int64(1.3134715950365996)"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "a6": null,
+   "a4": "undecided",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "typed_local",
+  "entry": "F49",
+  "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "error",
+   "error": "InexactError"
+  },
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "InexactError: InexactError: Int64(1.3672066506018763)"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "type_assert",
+  "entry": "F50",
+  "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "error",
+   "error": "TypeError"
+  },
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "TypeError: TypeError: in typeassert, expected Int64, got a value of type Float64"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "a6": null,
+   "a4": "verified-under",
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "burgers_control",
+  "entry": "F51",
+  "construct": "operator overloads, Burgers key with no helper",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED",
+   "s4_reason": null
+  },
+  "predicted_false": [],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "EC",
+   "error": null
+  },
+  "julia": {
+   "label": "EC",
+   "tadmor": "1.199506197314547e-16",
+   "consistency": "7.265315136015241e-17",
+   "values": "0.02466157190933288"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a6": null,
+   "a4": "inactive",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "burgers_div_int_extra",
+  "entry": "F52",
+  "construct": "operator overloads, Burgers key with no helper",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.07692307692307702",
+   "consistency": "0.14285714285714296",
+   "values": "0.02113849020799961"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a6": null,
+   "a4": "inactive",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "burgers_literal_pow_extra",
+  "entry": "F53",
+  "construct": "operator overloads, Burgers key with no helper",
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED",
+   "s4_reason": null
+  },
+  "predicted_false": [
+   "s6",
+   "s4"
+  ],
+  "rule_dependent": false,
+  "julia_expected": {
+   "label": "not EC",
+   "error": null
+  },
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.6665135279493763",
+   "consistency": "1.3333333333333335",
+   "values": "0.12323991121643076"
+  },
+  "julia_alt": null,
+  "s6": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a6": "inactive",
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "a6": null,
+   "a4": "inactive",
+   "label": [],
+   "crash": null,
+   "as_expected": true,
+   "verdict_as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "counted_tags": [],
+   "a6": null,
+   "a4": null,
+   "label": [],
+   "crash": null,
+   "false": true
+  }
+ }
+]

@@ -1,0 +1,865 @@
+{
+ "julia": "1.10.14 StaticArrays 1.9.26",
+ "rows": [
+  {
+   "id": "kw_callee",
+   "entry": "F1",
+   "construct": "keyword arguments and defaults",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "default_overwrites_explicit",
+   "entry": "F2",
+   "construct": "keyword arguments and defaults",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.31964852737988747",
+    "consistency": "0.46082177938635915",
+    "values": "-0.009376498993386051 0.5823474955117215 -0.023670900194752903"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "kw_single_cons2prim",
+   "entry": "F3",
+   "construct": "keyword arguments and defaults",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "noinline",
+   "entry": "F4",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "propagate_inbounds_qualified",
+   "entry": "F5",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "generated_body",
+   "entry": "F6",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "expected": {
+    "label": "error",
+    "error": null
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching iterate(::Type{SVector{3, Float64}})  Closest candidates are:   iterate(!Matched::ExponentialBackOff)    @ Base error.jl:260   i"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "eval_plain",
+   "entry": "F7",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "eval_loop_function_overwrite",
+   "entry": "F8",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.2475171660410339",
+    "consistency": "1.2876974485498378",
+    "values": "-0.008361969980678997 1.4540863566564028 -0.033722813407209534"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "eval_loop_oneline_overwrite",
+   "entry": "F9",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.3774462983516023",
+    "consistency": "1.3538749636969076",
+    "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "eval_interpolated_name",
+   "entry": "F10",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.3774462983516023",
+    "consistency": "1.3538749636969076",
+    "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "eval_meta_parse",
+   "entry": "F11",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.3774462983516023",
+    "consistency": "1.3538749636969076",
+    "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "include_non_jl",
+   "entry": "F12",
+   "construct": "macros on bodies, generated and eval'd methods, files not handed to the reader",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.3774462983516023",
+    "consistency": "1.3538749636969076",
+    "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "inbounds_in_range",
+   "entry": "F13",
+   "construct": "@inbounds and bounds",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "inbounds_out_of_range",
+   "entry": "F14",
+   "construct": "@inbounds and bounds",
+   "expected": {
+    "label": "error",
+    "error": "BoundsError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "BoundsError: BoundsError: attempt to access Tuple{Float64, Float64, Float64} at index [4]"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "destructure_too_many",
+   "entry": "F15",
+   "construct": "@inbounds and bounds",
+   "expected": {
+    "label": "error",
+    "error": "BoundsError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "BoundsError: BoundsError: attempt to access 3-element SVector{3, Float64} with indices SOneTo(3) at index [4]"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "where_integer_helper",
+   "entry": "F16",
+   "construct": "where clauses and signatures Julia would not dispatch to",
+   "expected": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching half(::Float64)  Closest candidates are:   half(!Matched::T) where T<:Integer    @ Main.ToyPkg benc"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ln_mean_float32",
+   "entry": "F17",
+   "construct": "where clauses and signatures Julia would not dispatch to",
+   "expected": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching ln_mean(::Float64, ::Float64)"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ln_mean_where_abstractfloat",
+   "entry": "F18",
+   "construct": "where clauses and signatures Julia would not dispatch to",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "key_float32_equations",
+   "entry": "F19",
+   "construct": "where clauses and signatures Julia would not dispatch to",
+   "expected": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64})  Closest ca"
+   },
+   "as_expected": true,
+   "alt": {
+    "mode": "float32",
+    "got": {
+     "label": "undecided",
+     "tadmor": "1.1355040235689562e-08",
+     "consistency": "4.8713735184430353e-08",
+     "values": "-0.009376498181194686 1.1646280568609246 -0.02782763501967841"
+    }
+   }
+  },
+  {
+   "id": "key_int32_orientation",
+   "entry": "F20",
+   "construct": "where clauses and signatures Julia would not dispatch to",
+   "expected": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64})  Closest ca"
+   },
+   "as_expected": true,
+   "alt": {
+    "mode": "int32",
+    "got": {
+     "label": "EC",
+     "tadmor": "9.642225820323191e-17",
+     "consistency": "7.746162921495438e-17",
+     "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+    }
+   }
+  },
+  {
+   "id": "inner_ctor_derived",
+   "entry": "F21",
+   "construct": "parametric struct and inner/outer constructors",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "outer_ctor_float32_only",
+   "entry": "F22",
+   "construct": "parametric struct and inner/outer constructors",
+   "expected": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "construct",
+    "error": "MethodError: MethodError: no method matching Main.ToyPkg.CompressibleEulerEquations1D(::Float64)  Closest candidates are:   Main.ToyPkg.CompressibleEulerEquations1D(::RealT,"
+   },
+   "as_expected": true,
+   "alt": {
+    "mode": "float32",
+    "got": {
+     "label": "undecided",
+     "tadmor": "1.1355040235689562e-08",
+     "consistency": "4.8713735184430353e-08",
+     "values": "-0.009376498181194686 1.1646280568609246 -0.02782763501967841"
+    }
+   }
+  },
+  {
+   "id": "two_one_arg_ctors",
+   "entry": "F23",
+   "construct": "parametric struct and inner/outer constructors",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "parametric_inner_ctor",
+   "entry": "F24",
+   "construct": "parametric struct and inner/outer constructors",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "int_times_float_control",
+   "entry": "F25",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "int_times_float_extra",
+   "entry": "F26",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.3331584056865554",
+    "consistency": "0.41897088808691085",
+    "values": "-0.009376498993386051 0.6289538845673461 -0.02400360990976828"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "int_times_float_read_file",
+   "entry": "F27",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.3331584056865554",
+    "consistency": "0.41897088808691085",
+    "values": "-0.009376498993386051 0.6289538845673461 -0.02400360990976828"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "integer_times_abstractfloat_extra",
+   "entry": "F28",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.3331584056865554",
+    "consistency": "0.41897088808691085",
+    "values": "-0.009376498993386051 0.6289538845673461 -0.02400360990976828"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "unqualified_times_extra",
+   "entry": "F29",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.3331584056865554",
+    "consistency": "0.41897088808691085",
+    "values": "-0.009376498993386051 0.6289538845673461 -0.02400360990976828"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "literal_pow_extra",
+   "entry": "F30",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.10183273618587053",
+    "consistency": "0.15112598804011698",
+    "values": "-0.009376498993386051 1.164628054872174 -0.02644115543883324"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "literal_pow_read_file",
+   "entry": "F31",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.10183273618587053",
+    "consistency": "0.15112598804011698",
+    "values": "-0.009376498993386051 1.164628054872174 -0.02644115543883324"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ifelse_control",
+   "entry": "F32",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ifelse_extra",
+   "entry": "F33",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.27715591014865415",
+    "consistency": "0.7493161796254323",
+    "values": "0.0 1.1645611187209048 -0.008313469586008693"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "promote_rule_extra",
+   "entry": "F34",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "expected": {
+    "label": "error",
+    "error": null
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "StackOverflowError: StackOverflowError:"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "convert_extra",
+   "entry": "F35",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.9412353883295649",
+    "consistency": "1.8379834019944095",
+    "values": "-0.009376498993386051 -1.1644941825696362 -0.03140762315386288"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "getindex_extra",
+   "entry": "F36",
+   "construct": "operator and conversion overloads the reader reads as Base's",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.7321699099528163",
+    "consistency": "1.4391908456906235",
+    "values": "-0.35944188645041314 3.0297383779222318 -0.017631151373636796"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "const_global_in_body",
+   "entry": "F37",
+   "construct": "const and global bindings",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "const_shadows_function",
+   "entry": "F38",
+   "construct": "const and global bindings",
+   "expected": {
+    "label": "error",
+    "error": null
+   },
+   "got": {
+    "label": "error",
+    "stage": "load",
+    "error": "LoadError: LoadError: invalid redefinition of constant ToyPkg.half in expression starting at benchmark/ec_s4/v4/toys/f5/const_s"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "global_assign_function",
+   "entry": "F39",
+   "construct": "const and global bindings",
+   "expected": {
+    "label": "error",
+    "error": null
+   },
+   "got": {
+    "label": "error",
+    "stage": "load",
+    "error": "LoadError: LoadError: invalid redefinition of constant ToyPkg.half in expression starting at benchmark/ec_s4/v4/toys/f5/global_"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "const_rebound_via_global",
+   "entry": "F40",
+   "construct": "const and global bindings",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "closure_in_flux",
+   "entry": "F41",
+   "construct": "closures capturing a later-reassigned variable",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.31964852737988747",
+    "consistency": "0.46082177938635915",
+    "values": "-0.009376498993386051 0.5823474955117215 -0.023670900194752903"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "closure_in_ln_mean",
+   "entry": "F42",
+   "construct": "closures capturing a later-reassigned variable",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.2003648805199878",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.018752997986772102 1.164694991023443 -0.027134873051382773"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "try_finally_flux",
+   "entry": "F43",
+   "construct": "return inside try/finally",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.9943174311694762",
+    "consistency": "1.0900724146312433",
+    "values": "-0.009376498993386051 -0.009376498993386051 -0.009376498993386051"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "try_finally_ln_mean",
+   "entry": "F44",
+   "construct": "return inside try/finally",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.017839385896409446",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009760098224858826 1.1646307932776494 -0.028376040231952844"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "broadcast_user_type",
+   "entry": "F45",
+   "construct": "broadcasting with a dot on a user type",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "dot_broadcast_pirated",
+   "entry": "F46",
+   "construct": "broadcasting with a dot on a user type",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.3035097900470821",
+    "consistency": "1.0",
+    "values": "-0.018752997986772102 2.329256109744348 -0.055655269975514496"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "return_type_callee",
+   "entry": "F47",
+   "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+   "expected": {
+    "label": "error",
+    "error": "InexactError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "InexactError: InexactError: Int64(0.9051687938307915)"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "return_type_ln_mean",
+   "entry": "F48",
+   "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+   "expected": {
+    "label": "error",
+    "error": "InexactError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "InexactError: InexactError: Int64(1.3134715950365996)"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "typed_local",
+   "entry": "F49",
+   "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+   "expected": {
+    "label": "error",
+    "error": "InexactError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "InexactError: InexactError: Int64(1.3672066506018763)"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "type_assert",
+   "entry": "F50",
+   "construct": "type annotations the reader skips (return type, typed local, type assertion)",
+   "expected": {
+    "label": "error",
+    "error": "TypeError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "TypeError: TypeError: in typeassert, expected Int64, got a value of type Float64"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "burgers_control",
+   "entry": "F51",
+   "construct": "operator overloads, Burgers key with no helper",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "1.199506197314547e-16",
+    "consistency": "7.265315136015241e-17",
+    "values": "0.02466157190933288"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "burgers_div_int_extra",
+   "entry": "F52",
+   "construct": "operator overloads, Burgers key with no helper",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.07692307692307702",
+    "consistency": "0.14285714285714296",
+    "values": "0.02113849020799961"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "burgers_literal_pow_extra",
+   "entry": "F53",
+   "construct": "operator overloads, Burgers key with no helper",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.6665135279493763",
+    "consistency": "1.3333333333333335",
+    "values": "0.12323991121643076"
+   },
+   "as_expected": true
+  }
+ ]
+}
