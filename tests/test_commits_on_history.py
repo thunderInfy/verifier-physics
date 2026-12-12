@@ -78,6 +78,10 @@ OFF_HISTORY = {
                 "correction entry, on the rebased work branch; the entry names it by sha256 too"),
     "aa02a8d": ("benchmark/prereg/20261211T213146Z (A2 more toys): the a2x toys' MANIFEST at the time of that entry, "
                 "on the rebased work branch; the entry names it by sha256 too"),
+    "8089121": ("benchmark/prereg/20261211T224058Z (RECORD, A6 single-method): the S toys' main run as committed on "
+                "the rebased work branch; the entry names TOYS_A6S.md and JULIA_A6S.md by sha256 too"),
+    "eb74240": ("benchmark/prereg/20261211T224058Z (RECORD, A6 single-method): the harness commit on the rebased work "
+                "branch (run_toys_a6s.py, julia_a6s.py); the scripts are in main's tree unchanged"),
 }
 
 # Upstream commit ids written as "commit <hex>" in files we may not edit: each is hashed by a PIN line, a manifest, a
