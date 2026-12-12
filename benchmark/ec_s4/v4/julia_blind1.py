@@ -58,6 +58,7 @@ EC_BELOW = 1e-10          # Float64: EC below this, else the exact recheck
 EXACT_VANISH = 1e-40      # recheck: ROUNDING-ONLY below this
 EXACT_NOT_EC = 1e-12      # recheck: not EC above this
 NOT_EC_F64 = 1e-6         # no admissible recheck: the Float64 label (the f5 rule's not-EC bound)
+ERR_CHARS = 200          # exception text kept, after local paths are stripped
 TIMEOUT = 600
 SYSTEMS = ("burgers", "euler1d")
 KEY_FIELDS = ("path", "name", "system", "direction", "reading", "claim")
@@ -106,7 +107,7 @@ function errtext(e)
     e = e isa LoadError ? e.error : e
     e = e isa CompositeException && !isempty(e.exceptions) ? e.exceptions[1] : e
     m = try
-        first(replace(sprint(showerror, e), "\n" => " ", "\t" => " "), 200)
+        first(replace(sprint(showerror, e), "\n" => " ", "\t" => " "), 4000)
     catch
         ""
     end
@@ -229,7 +230,7 @@ def _hexpair(p):
 def local_paths_out(text: str) -> str:
     sys.path.insert(0, str(HERE))
     import julia_f5 as JF  # noqa: PLC0415
-    return JF.local_paths_out(text)
+    return JF.local_paths_out(text)[:ERR_CHARS]
 
 
 def run_process(jl, toy_dir: Path, mode: str, system: str, sets: dict, tmp: Path) -> dict:
