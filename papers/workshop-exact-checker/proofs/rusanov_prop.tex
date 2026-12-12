@@ -2,8 +2,8 @@
 % The single source of the proposition: main.tex \input's this file in its preamble and prints the parts where
 % they belong (Section "One claim: Rusanov's scheme" prints \RusanovSetting, \RusanovProposition and
 % \RusanovExample; the appendix "Proof of the Rusanov proposition" prints \RusanovProof).
-% Needs only amsmath/amssymb (no amsthm). Every algebraic step marked [S1]-[S6] is checked exactly by
-% proofs/rusanov_check.py.
+% Needs only amsmath/amssymb (no amsthm). Every algebraic step marked [S1]-[S4] is checked exactly by
+% proofs/rusanov_check.py; its S5 is \RusanovExample (untagged, since the body prints it), S6 a grid test.
 
 \newcommand{\RusanovSetting}{%
 \noindent\textbf{Setting.} $f(u) = u^2/2$, $F(u_L,u_R) = \tfrac12(f(u_L)+f(u_R)) - \tfrac12 M(u_L,u_R)(u_R-u_L)$
@@ -18,7 +18,7 @@ $\lambda > 0$. (ii) If $c > 1/3$, then for every $\lambda > 0$ there are $u \le 
 $H(v) < H(u)$. Hence $1/3$ is the largest $c$ for which $H$ is monotone on the CFL box for all $\lambda$.}
 
 \newcommand{\RusanovExample}{%
-\noindent\textbf{Simplest counterexample at CFL 1} [S5]. At $\lambda = 1$, $H(0,y,0) = y - y|y|$, so
+\noindent\textbf{Simplest counterexample at CFL 1.} At $\lambda = 1$, $H(0,y,0) = y - y|y|$, so
 $H(0,\tfrac12,0) = \tfrac14 > H(0,1,0) = 0$, both states in $B_{1,1}$. For every $c > 1/2$ the pair
 $(0,\tfrac12,0) \le (0,c,0)$ works the same way, since $y - y^2$ decreases for $y > 1/2$. For $c \le 1/2$ no pair of the form
 $(0,y,0) \le (0,y',0)$ works ($y - y|y|$ is non-decreasing on $[-\tfrac12,\tfrac12]$); the family in the proof

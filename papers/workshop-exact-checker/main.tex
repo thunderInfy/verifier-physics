@@ -113,7 +113,44 @@ finite-difference code has been verified against its specification \cite{hueckel
 formula and returns an exact counterexample, a Farkas certificate that Lean replays, or \U{} when it has neither.
 SMT solvers \cite{dreal2013,z3,cvc5} and quantifier elimination decide the same sentences once they are written,
 and z3 and cvc5 decided \rn{diff.nc.unknown.coverage} cases our checker left at \U{}
-(Section~\ref{sec:differential}). We contribute no new decision procedure.
+(Section~\ref{sec:differential}). We contribute no new decision procedure. Table~\ref{tab:related} compares the
+tools on what each cited paper states; ``?'' marks a cell the paper (or, where noted, its abstract) does not settle.
+
+\begin{table}[t]\footnotesize
+\caption{Related tools, as their cited papers describe them. Input: a \emph{given} scheme or update formula, one
+built in the tool's own \emph{DSL}, or other. Exact: results computed in exact arithmetic. Witness: a concrete
+counterexample when the property fails. Certificate: output a third party can check without trusting the
+tool.}\label{tab:related}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}lll>{\raggedright\arraybackslash}X@{}}
+\toprule
+tool & input & output & exact & witness & certificate & claims covered \\ \midrule
+Phocus \cite{laurel2025phocus} & partial$^a$ & sound bound & no$^b$ & no & no & solution range, CFL, total variation \\
+DSL pipeline \cite{shockconfidence2025} & DSL & proof & partial$^c$ & no & partial$^d$ & hyperbolicity, CFL, Lipschitz, Roe conservation, limiter conditions \\
+Coq, one scheme \cite{boldo2010,tekriwal2021} & given, by hand & proof & --$^e$ & no & yes$^f$ & convergence of that scheme; Lax theorem (one direction) \\
+computer algebra \cite{wirth1980,ganzha1999} & partial$^g$ & condition / ?$^g$ & partial$^g$ & ? & ? & Fourier stability \\
+CAD, QE \cite{martin2012,hongliskasteinberg1997} & partial$^h$ & condition & yes$^h$ & no / ?$^h$ & no / ?$^h$ & von Neumann stability \\
+SMT, $\delta$-decision \cite{z3,cvc5,dreal2013} & formula & decision & partial$^i$ & yes$^i$ & partial$^j$ & first-order theories, incl.\ nonlinear real arithmetic \\
+NodePy \cite{nodepy2020} & other$^k$ & values, plots & partial$^k$ & ? & ? & stability, accuracy of ODE solvers \\
+this checker & given & \V, \R, \U & yes$^l$ & yes & partial$^m$ & \rv{families.kinds} claim kinds \\
+\bottomrule
+\end{tabularx}
+\smallskip
+
+\noindent$^a$~Three fixed finite-difference schemes; the user supplies the flux. $^b$~Assumes real arithmetic, not
+floating-point sound. $^c$~Symbolic rewriting; constants are floating-point literals. $^d$~The proof is Racket code
+re-run on the same rewriting system, not a proof-assistant kernel. $^e$~Proofs over Coq's reals; nothing is
+computed. $^f$~Checked by Coq, with a few stated axioms or hypotheses. $^g$~Abstracts only: Wirth's FSTAB derives
+amplification matrices and eigenvalues of schemes built in its own algebra; Ganzha--Vorozhtsov analyse given Euler
+schemes with rational arithmetic in the numeric stages, output not stated. $^h$~Levandovskyy--Martin: linear
+constant-coefficient schemes typed as polynomials in shift operators, exact rationals and CAD (Mathematica), the
+stable region and no certificate; Hong--Liska--Steinberg read in abstract only. $^i$~cvc5 uses exact rationals; the
+z3 paper does not say; dReal decides a $\delta$-weakened formula with intervals and its models witness only that.
+$^j$~cvc5 emits unsat proofs (Alethe, Lean~4, LFSC); dReal has its own proof checker; the z3 paper describes none.
+$^k$~Runge--Kutta and multistep coefficients; exact for SymPy input, floating point for NumPy. $^l$~Exact checks
+use rationals; float64 checks never give \V. $^m$~Rational counterexamples, and Farkas certificates Lean
+replays for many \V{}s; the cell cover is not certified.
+\end{table}
 
 % ====================================================================================================
 \section{The checker}\label{sec:method}
@@ -205,12 +242,14 @@ the kinks. Part (ii) uses one family for all $c > 1/3$: at $\lambda = 1$, $a = (
 \code{parametric/\allowbreak{}burgers-\allowbreak{}rusanov-\allowbreak{}monotone-\allowbreak{}sharp.record.json};
 \code{MonotoneOn3} in \code{lean/\allowbreak{}PhysVerify/\allowbreak{}Scheme.lean}) says that for every real $c >
 1/3$, $H$ (the spec's update) is not monotone on $B_{\lambda,c}$ for some $\lambda > 0$; Lean accepts it and a side
-condition (\rn{sharp.theorems} theorems, standard axioms only), and a parametric check outside the preregistered
+theorem on $H$'s square-root arguments (\rn{sharp.theorems} theorems, standard axioms only), and a parametric check outside the preregistered
 claim kinds decides the same \rn{sharp.facts} facts exactly as polynomials in $c - 1/3$. Tests at
 \rn{sharp.tested} rational $c$ are tests only. Lean does not cover part~(i) or the scaling to every $\lambda$: the
 per-cell bounds of (i) are exact computations (the Farkas identities above, and the script
 \code{proofs/\allowbreak{}rusanov\_check.py}), and the Lemma and the covering of the box by cells are proved by hand
-in the appendix and checked mechanically nowhere. We found no source that states this constant for the
+in the appendix and checked mechanically nowhere.
+
+We found no source that states this constant for the
 local-speed flux. That search (December 2026) was narrow: the lecture notes \cite{mishranotes2023} assert that the
 Rusanov scheme is monotone, without a constant (Sec.~4.4.4, p.~50; Sec.~4.5.1, p.~51 lists it among schemes
 monotone ``under a CFL condition like (4.10)'', and their (4.10) bounds $\max_j|f'(U_j)|\,\Delta t/\Delta x$ by
@@ -366,7 +405,7 @@ every \code{lean.pin.*} and \code{lean.fixed.*} key, \code{lean.all.limit} &
 
 \section{Proof of the Rusanov proposition}\label{app:rusanov}
 
-The setting and the proposition are those of Section~\ref{sec:rusanov}. Steps tagged [S1]--[S5] are checked
+The setting and the proposition are those of Section~\ref{sec:rusanov}. Steps tagged [S1]--[S4] here, and the counterexample of Section~\ref{sec:rusanov} ([S5]), are checked
 exactly (rational and symbolic arithmetic) by \code{papers/\allowbreak{}workshop-exact-checker/\allowbreak{}proofs/\allowbreak{}rusanov\_check.py};
 the Lemma, the reduction to one coordinate, the covering and the inequality chains are checked by hand
 (\code{proofs/\allowbreak{}README.md} lists which is which).
