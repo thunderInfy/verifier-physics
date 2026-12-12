@@ -1,0 +1,10 @@
+{
+ "key": {
+  "path": "src/case.jl",
+  "name": "flux_case",
+  "system": "swe2d",
+  "direction": null,
+  "reading": "PRIMARY",
+  "claim": "reals"
+ }
+}
