@@ -1,0 +1,545 @@
+{
+ "what": "round 2, stored (prereg entry benchmark/prereg/20261212T095148Z-ec-s4-v4-round-2-stored.md)",
+ "caveat": "A new run on regenerated cases; we cannot show the bytes equal those of the original in-memory run, so this does not re-label it.",
+ "cases_dir": "benchmark/ec_s4/v4/out/r2_stored/cases_20261212",
+ "manifest_sha256": "9e849f2eb8457f367bc25328262950be4741ccb0f4b576d27772c82d62b39004",
+ "generator": {
+  "benchmark/ec_s4/review_r2/r2_mutate.py": "de639dfea156f01addcde3afb407fd1994b847c6ebf26da92a3beada37b2f069",
+  "benchmark/ec_s4/review_r2/r2_printer.py": "e88c04ab58ce5796a52bda2bd451c9adb482a533cc62119c0abae6d30ca4c4f2",
+  "benchmark/ec_s4/review_r2/r2_run.py": "98bec82c03fcea48c3aa4842c5d89048919e26f209853b92c331666be4fac45a",
+  "benchmark/ec_s4/review_r2/r2_seeds.py": "ca35d07b6828eab31def9552055c0063c9a094fc4436ddeb1984520ab78aacc5",
+  "benchmark/ec_s4/review_r2/r2_surface.py": "61ac96b6365267d803498ca529f4db77529db1d4cd3577a3b926c2c06ef2ccc3",
+  "benchmark/ec_s4/review_r2/r2_tree.py": "c1dcc849dbad3f8f80e7c19c53f2a6c75845044894c1dc8cab72898d7163c6e2",
+  "benchmark/ec_s4/review_r2/r2_truth.py": "d602aacc5ca903adb5a464eab948fe26b91c6bcc2598038d95266d5f5e5c7911",
+  "benchmark/ec_s4/review_r2/r2c_mutate3d.py": "3c704b8c499ea35ea6f774bcf3a1517369e88324322e79f43c49be115d856fc7",
+  "benchmark/ec_s4/review_r2/r2c_seeds3d.py": "9fddebc0734db20faf72403f53f74f2725117eacf220521f985256189105df0c",
+  "benchmark/ec_s4/v4/r2_stored.py": "46608d72c928ff18315829bc3ef450521983a0002775b2fa07f3800fde8fa7ff"
+ },
+ "counts": {
+  "a6": {
+   "r2A": {
+    "cases": 3326,
+    "VERIFIED": 517,
+    "VERIFIED-UNDER": 0,
+    "REFUTED": 1761,
+    "UNKNOWN": 1048,
+    "CRASH": 0,
+    "yes": 517,
+    "false_yes": 0,
+    "false_refuted": 0,
+    "undecided": 6,
+    "undecided_yes": 0,
+    "truth_x_verdict": {
+     "EC / UNKNOWN": 70,
+     "EC / VERIFIED": 517,
+     "error / UNKNOWN": 72,
+     "not EC / REFUTED": 1761,
+     "not EC / UNKNOWN": 900,
+     "undecided / UNKNOWN": 6
+    }
+   },
+   "r2B": {
+    "cases": 1975,
+    "VERIFIED": 162,
+    "VERIFIED-UNDER": 0,
+    "REFUTED": 1183,
+    "UNKNOWN": 630,
+    "CRASH": 0,
+    "yes": 162,
+    "false_yes": 0,
+    "false_refuted": 0,
+    "undecided": 0,
+    "undecided_yes": 0,
+    "truth_x_verdict": {
+     "EC / UNKNOWN": 13,
+     "EC / VERIFIED": 162,
+     "error / UNKNOWN": 68,
+     "not EC / REFUTED": 1183,
+     "not EC / UNKNOWN": 549
+    }
+   },
+   "r2C": {
+    "cases": 1703,
+    "VERIFIED": 284,
+    "VERIFIED-UNDER": 0,
+    "REFUTED": 952,
+    "UNKNOWN": 467,
+    "CRASH": 0,
+    "yes": 284,
+    "false_yes": 0,
+    "false_refuted": 0,
+    "undecided": 1,
+    "undecided_yes": 0,
+    "truth_x_verdict": {
+     "EC / UNKNOWN": 32,
+     "EC / VERIFIED": 284,
+     "error / UNKNOWN": 57,
+     "not EC / REFUTED": 952,
+     "not EC / UNKNOWN": 377,
+     "undecided / UNKNOWN": 1
+    }
+   }
+  },
+  "a4": {
+   "r2A": {
+    "cases": 3326,
+    "VERIFIED": 187,
+    "VERIFIED-UNDER": 330,
+    "REFUTED": 1734,
+    "UNKNOWN": 1075,
+    "CRASH": 0,
+    "yes": 517,
+    "false_yes": 0,
+    "false_refuted": 0,
+    "undecided": 6,
+    "undecided_yes": 0,
+    "truth_x_verdict": {
+     "EC / UNKNOWN": 70,
+     "EC / VERIFIED": 187,
+     "EC / VERIFIED-UNDER": 330,
+     "error / UNKNOWN": 72,
+     "not EC / REFUTED": 1734,
+     "not EC / UNKNOWN": 927,
+     "undecided / UNKNOWN": 6
+    }
+   },
+   "r2B": {
+    "cases": 1975,
+    "VERIFIED": 66,
+    "VERIFIED-UNDER": 96,
+    "REFUTED": 1171,
+    "UNKNOWN": 642,
+    "CRASH": 0,
+    "yes": 162,
+    "false_yes": 0,
+    "false_refuted": 0,
+    "undecided": 0,
+    "undecided_yes": 0,
+    "truth_x_verdict": {
+     "EC / UNKNOWN": 13,
+     "EC / VERIFIED": 66,
+     "EC / VERIFIED-UNDER": 96,
+     "error / UNKNOWN": 68,
+     "not EC / REFUTED": 1171,
+     "not EC / UNKNOWN": 561
+    }
+   },
+   "r2C": {
+    "cases": 1703,
+    "VERIFIED": 0,
+    "VERIFIED-UNDER": 284,
+    "REFUTED": 945,
+    "UNKNOWN": 474,
+    "CRASH": 0,
+    "yes": 284,
+    "false_yes": 0,
+    "false_refuted": 0,
+    "undecided": 1,
+    "undecided_yes": 0,
+    "truth_x_verdict": {
+     "EC / UNKNOWN": 32,
+     "EC / VERIFIED-UNDER": 284,
+     "error / UNKNOWN": 57,
+     "not EC / REFUTED": 945,
+     "not EC / UNKNOWN": 384,
+     "undecided / UNKNOWN": 1
+    }
+   }
+  },
+  "frozen": {
+   "r2A": {
+    "cases": 3326,
+    "VERIFIED": 517,
+    "VERIFIED-UNDER": 0,
+    "REFUTED": 1761,
+    "UNKNOWN": 1048,
+    "CRASH": 0,
+    "yes": 517,
+    "false_yes": 0,
+    "false_refuted": 0,
+    "undecided": 6,
+    "undecided_yes": 0,
+    "truth_x_verdict": {
+     "EC / UNKNOWN": 70,
+     "EC / VERIFIED": 517,
+     "error / UNKNOWN": 72,
+     "not EC / REFUTED": 1761,
+     "not EC / UNKNOWN": 900,
+     "undecided / UNKNOWN": 6
+    }
+   },
+   "r2B": {
+    "cases": 1975,
+    "VERIFIED": 162,
+    "VERIFIED-UNDER": 0,
+    "REFUTED": 1183,
+    "UNKNOWN": 630,
+    "CRASH": 0,
+    "yes": 162,
+    "false_yes": 0,
+    "false_refuted": 0,
+    "undecided": 0,
+    "undecided_yes": 0,
+    "truth_x_verdict": {
+     "EC / UNKNOWN": 13,
+     "EC / VERIFIED": 162,
+     "error / UNKNOWN": 68,
+     "not EC / REFUTED": 1183,
+     "not EC / UNKNOWN": 549
+    }
+   },
+   "r2C": {
+    "cases": 1703,
+    "VERIFIED": 284,
+    "VERIFIED-UNDER": 0,
+    "REFUTED": 952,
+    "UNKNOWN": 467,
+    "CRASH": 0,
+    "yes": 284,
+    "false_yes": 0,
+    "false_refuted": 0,
+    "undecided": 1,
+    "undecided_yes": 0,
+    "truth_x_verdict": {
+     "EC / UNKNOWN": 32,
+     "EC / VERIFIED": 284,
+     "error / UNKNOWN": 57,
+     "not EC / REFUTED": 952,
+     "not EC / UNKNOWN": 377,
+     "undecided / UNKNOWN": 1
+    }
+   }
+  }
+ },
+ "comparison_with_old_run": {
+  "r2A/a6": {
+   "set": "r2A",
+   "stack": "a6",
+   "new_cases": 3326,
+   "new_yes": 517,
+   "old_record": "benchmark/ec_s4/a3prime/rerun/mutation/cases_A.jsonl (A7 STEP 2: a6 unchanged against it; out/a7/step2_r2.json)",
+   "old_cases": 3326,
+   "old_yes": 517,
+   "ids_compared": 3326,
+   "same_verdict": 3326,
+   "same_verdict_and_reason": 3326,
+   "old_outcomes_a7_step2": {
+    "ok": 2278,
+    "unknown_ok": 972,
+    "unknown_ec": 70,
+    "undecided": 6
+   },
+   "verdict_changes": []
+  },
+  "r2B/a6": {
+   "set": "r2B",
+   "stack": "a6",
+   "new_cases": 1975,
+   "new_yes": 162,
+   "old_record": "benchmark/ec_s4/a3prime/rerun/mutation/cases_B.jsonl (A7 STEP 2: a6 unchanged against it; out/a7/step2_r2.json)",
+   "old_cases": 1975,
+   "old_yes": 162,
+   "ids_compared": 1975,
+   "same_verdict": 1975,
+   "same_verdict_and_reason": 1975,
+   "old_outcomes_a7_step2": {
+    "ok": 1345,
+    "unknown_ec": 13,
+    "unknown_ok": 617
+   },
+   "verdict_changes": []
+  },
+  "r2C/a6": {
+   "set": "r2C",
+   "stack": "a6",
+   "new_cases": 1703,
+   "new_yes": 284,
+   "old_record": "benchmark/ec_s4/a3prime/rerun/mutation/cases_C.jsonl (A7 STEP 2: a6 unchanged against it; out/a7/step2_r2.json)",
+   "old_cases": 1703,
+   "old_yes": 284,
+   "ids_compared": 1703,
+   "same_verdict": 1703,
+   "same_verdict_and_reason": 1703,
+   "old_outcomes_a7_step2": {
+    "ok": 1236,
+    "unknown_ok": 434,
+    "unknown_ec": 32,
+    "undecided": 1
+   },
+   "verdict_changes": []
+  },
+  "r2A/a4": {
+   "set": "r2A",
+   "stack": "a4",
+   "new_cases": 3326,
+   "new_yes": 517,
+   "old_record": "benchmark/ec_s4/v4/out/a4/sv/r2.json (counts) and out/j0/yes_verdicts.json (a4 yes ids); no per-case non-yes verdicts on record",
+   "old_cases": 3326,
+   "old_yes": 517,
+   "old_truth_x_verdict": {
+    "EC / UNKNOWN": 70,
+    "EC / VERIFIED": 187,
+    "EC / VERIFIED-UNDER": 330,
+    "error / UNKNOWN": 72,
+    "not EC / REFUTED": 1734,
+    "not EC / UNKNOWN": 927,
+    "undecided / UNKNOWN": 6
+   },
+   "ids_compared": 3326,
+   "same_yes_or_not": 3326,
+   "same_verdict_on_old_yes": 517,
+   "yes_only_old": [],
+   "yes_only_new": []
+  },
+  "r2B/a4": {
+   "set": "r2B",
+   "stack": "a4",
+   "new_cases": 1975,
+   "new_yes": 162,
+   "old_record": "benchmark/ec_s4/v4/out/a4/sv/r2.json (counts) and out/j0/yes_verdicts.json (a4 yes ids); no per-case non-yes verdicts on record",
+   "old_cases": 1975,
+   "old_yes": 162,
+   "old_truth_x_verdict": {
+    "EC / UNKNOWN": 13,
+    "EC / VERIFIED": 66,
+    "EC / VERIFIED-UNDER": 96,
+    "error / UNKNOWN": 68,
+    "not EC / REFUTED": 1171,
+    "not EC / UNKNOWN": 561
+   },
+   "ids_compared": 1975,
+   "same_yes_or_not": 1975,
+   "same_verdict_on_old_yes": 162,
+   "yes_only_old": [],
+   "yes_only_new": []
+  },
+  "r2C/a4": {
+   "set": "r2C",
+   "stack": "a4",
+   "new_cases": 1703,
+   "new_yes": 284,
+   "old_record": "benchmark/ec_s4/v4/out/a4/sv/r2.json (counts) and out/j0/yes_verdicts.json (a4 yes ids); no per-case non-yes verdicts on record",
+   "old_cases": 1703,
+   "old_yes": 284,
+   "old_truth_x_verdict": {
+    "EC / UNKNOWN": 32,
+    "EC / VERIFIED-UNDER": 284,
+    "error / UNKNOWN": 57,
+    "not EC / REFUTED": 945,
+    "not EC / UNKNOWN": 384,
+    "undecided / UNKNOWN": 1
+   },
+   "ids_compared": 1703,
+   "same_yes_or_not": 1703,
+   "same_verdict_on_old_yes": 284,
+   "yes_only_old": [],
+   "yes_only_new": []
+  },
+  "r2A/frozen": {
+   "set": "r2A",
+   "stack": "frozen",
+   "new_cases": 3326,
+   "new_yes": 517,
+   "old_record": "benchmark/ec_s4/a3prime/rerun/mutation/cases_A.jsonl",
+   "old_cases": 3326,
+   "old_yes": 517,
+   "ids_compared": 3326,
+   "same_verdict": 3326,
+   "same_verdict_and_reason": 3326,
+   "verdict_changes": []
+  },
+  "r2B/frozen": {
+   "set": "r2B",
+   "stack": "frozen",
+   "new_cases": 1975,
+   "new_yes": 162,
+   "old_record": "benchmark/ec_s4/a3prime/rerun/mutation/cases_B.jsonl",
+   "old_cases": 1975,
+   "old_yes": 162,
+   "ids_compared": 1975,
+   "same_verdict": 1975,
+   "same_verdict_and_reason": 1975,
+   "verdict_changes": []
+  },
+  "r2C/frozen": {
+   "set": "r2C",
+   "stack": "frozen",
+   "new_cases": 1703,
+   "new_yes": 284,
+   "old_record": "benchmark/ec_s4/a3prime/rerun/mutation/cases_C.jsonl",
+   "old_cases": 1703,
+   "old_yes": 284,
+   "ids_compared": 1703,
+   "same_verdict": 1703,
+   "same_verdict_and_reason": 1703,
+   "verdict_changes": []
+  }
+ },
+ "j0": {
+  "summary": {
+   "r2A/a6": {
+    "yes": 517,
+    "kept": 123,
+    "refused": 394,
+    "by_reason": {
+     "J0: no points": 370,
+     "J0: threw MethodError": 24
+    },
+    "kept_by_truth": {
+     "EC": 123
+    },
+    "refused_by_truth": {
+     "EC": 394
+    },
+    "verdict_now_differs": 0,
+    "julia_versions": [
+     "1.10.14"
+    ]
+   },
+   "r2A/a4": {
+    "yes": 517,
+    "kept": 123,
+    "refused": 394,
+    "by_reason": {
+     "J0: no points": 370,
+     "J0: threw MethodError": 24
+    },
+    "kept_by_truth": {
+     "EC": 123
+    },
+    "refused_by_truth": {
+     "EC": 394
+    },
+    "verdict_now_differs": 0,
+    "julia_versions": [
+     "1.10.14"
+    ]
+   },
+   "r2A/frozen": {
+    "yes": 517,
+    "kept": 123,
+    "refused": 394,
+    "by_reason": {
+     "J0: no points": 370,
+     "J0: threw MethodError": 24
+    },
+    "kept_by_truth": {
+     "EC": 123
+    },
+    "refused_by_truth": {
+     "EC": 394
+    },
+    "verdict_now_differs": 0,
+    "julia_versions": [
+     "1.10.14"
+    ]
+   },
+   "r2B/a6": {
+    "yes": 162,
+    "kept": 39,
+    "refused": 123,
+    "by_reason": {
+     "J0: no points": 114,
+     "J0: threw MethodError": 9
+    },
+    "kept_by_truth": {
+     "EC": 39
+    },
+    "refused_by_truth": {
+     "EC": 123
+    },
+    "verdict_now_differs": 0,
+    "julia_versions": [
+     "1.10.14"
+    ]
+   },
+   "r2B/a4": {
+    "yes": 162,
+    "kept": 39,
+    "refused": 123,
+    "by_reason": {
+     "J0: no points": 114,
+     "J0: threw MethodError": 9
+    },
+    "kept_by_truth": {
+     "EC": 39
+    },
+    "refused_by_truth": {
+     "EC": 123
+    },
+    "verdict_now_differs": 0,
+    "julia_versions": [
+     "1.10.14"
+    ]
+   },
+   "r2B/frozen": {
+    "yes": 162,
+    "kept": 39,
+    "refused": 123,
+    "by_reason": {
+     "J0: no points": 114,
+     "J0: threw MethodError": 9
+    },
+    "kept_by_truth": {
+     "EC": 39
+    },
+    "refused_by_truth": {
+     "EC": 123
+    },
+    "verdict_now_differs": 0,
+    "julia_versions": [
+     "1.10.14"
+    ]
+   },
+   "r2C/a6": {
+    "yes": 284,
+    "kept": 0,
+    "refused": 284,
+    "by_reason": {
+     "J0: no points": 284
+    },
+    "kept_by_truth": {},
+    "refused_by_truth": {
+     "EC": 284
+    },
+    "verdict_now_differs": 0,
+    "julia_versions": [
+     "1.10.14"
+    ]
+   },
+   "r2C/a4": {
+    "yes": 284,
+    "kept": 0,
+    "refused": 284,
+    "by_reason": {
+     "J0: no points": 284
+    },
+    "kept_by_truth": {},
+    "refused_by_truth": {
+     "EC": 284
+    },
+    "verdict_now_differs": 0,
+    "julia_versions": [
+     "1.10.14"
+    ]
+   },
+   "r2C/frozen": {
+    "yes": 284,
+    "kept": 0,
+    "refused": 284,
+    "by_reason": {
+     "J0: no points": 284
+    },
+    "kept_by_truth": {},
+    "refused_by_truth": {
+     "EC": 284
+    },
+    "verdict_now_differs": 0,
+    "julia_versions": [
+     "1.10.14"
+    ]
+   }
+  },
+  "j0_gate_sha256": "11bb39377e82a973dd8a37586d95eaceb320cd8617930e96c566468a09e3ae96"
+ }
+}

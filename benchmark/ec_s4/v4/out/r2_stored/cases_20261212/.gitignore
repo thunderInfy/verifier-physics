@@ -1,0 +1,5 @@
+# The case files are not committed: write them with r2_stored_materialise.py (see README.md).
+*
+!.gitignore
+!MANIFEST.json
+!README.md
