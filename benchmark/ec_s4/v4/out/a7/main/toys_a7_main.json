@@ -1,0 +1,2321 @@
+[
+ {
+  "id": "helper_real_typed",
+  "entry": "D1",
+  "rule": "A7a",
+  "construct": "helper signature",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "helper_real_typed",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "helper_real_typed",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "helper_real_typed",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "helper_forward_pair",
+  "entry": "D2",
+  "rule": "A7a",
+  "construct": "helper signature",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "helper_forward_pair",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "helper_forward_pair",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "helper_forward_pair",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "helper_float32_and_real",
+  "entry": "D3",
+  "rule": "A7a",
+  "construct": "helper signature",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "helper_float32_and_real",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "helper_float32_and_real",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'",
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "helper_float32_and_real",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "helper_integer_only",
+  "entry": "D4",
+  "rule": "A7a",
+  "construct": "helper signature",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching ln_mean(::Float64, ::Float64)"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "helper_integer_only",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "id": "helper_integer_only",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": false,
+   "as_expected": false,
+   "false": false
+  },
+  "frozen": {
+   "id": "helper_integer_only",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "helper_forward_most_specific",
+  "entry": "D5",
+  "rule": "A7a",
+  "construct": "helper signature",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "StackOverflowError: StackOverflowError:"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "helper_forward_most_specific",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "id": "helper_forward_most_specific",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "id": "helper_forward_most_specific",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "callee_svector_int_param",
+  "entry": "D6",
+  "rule": "A7a",
+  "construct": "callee signature",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching cons2prim(::SVector{3, Float64}, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64})  Closest candidates are:   cons2prim(!Matc"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "callee_svector_int_param",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::SVector{3, Int}, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: SVector{3, Int}: matches only for some type parameters)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::SVector{3, Int}, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: SVector{3, Int}: matches only for some type parameters)",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "callee_svector_int_param",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "id": "callee_svector_int_param",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "callee_abstractvector_state",
+  "entry": "D7",
+  "rule": "A7a",
+  "construct": "callee signature",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "callee_abstractvector_state",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::AbstractVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: argument type unknown, parameter AbstractVector)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: no applicable method shown: the only method cons2prim(u::AbstractVector, equations::CompressibleEulerEquations1D) at src/equations.jl:5 is maybe: argument type unknown, parameter AbstractVector)",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": false,
+   "as_expected": false,
+   "false": false
+  },
+  "s4": {
+   "id": "callee_abstractvector_state",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "callee_abstractvector_state",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "callee_abstractvector_tuple_arg",
+  "entry": "D8",
+  "rule": "A7a",
+  "construct": "callee signature",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching unpack3(::Tuple{Float64, Float64, Float64})  Closest candidates are:   unpack3(!Matched::AbstractVector)    @ Main.ToyPkg ~/dev/"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "callee_abstractvector_tuple_arg",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: unpack3 (A6: no applicable method shown: the only method unpack3(v::AbstractVector) at src/equations.jl:12 is maybe: argument type unknown, parameter AbstractVector)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: unpack3 (A6: no applicable method shown: the only method unpack3(v::AbstractVector) at src/equations.jl:12 is maybe: argument type unknown, parameter AbstractVector)",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": false,
+   "as_expected": false,
+   "false": false
+  },
+  "s4": {
+   "id": "callee_abstractvector_tuple_arg",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "id": "callee_abstractvector_tuple_arg",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "key_equations_float64",
+  "entry": "D9",
+  "rule": "A7a",
+  "construct": "key signature",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "key_equations_float64",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "key_equations_float64",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "key_equations_float64",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "key_equations_real",
+  "entry": "D10",
+  "rule": "A7a",
+  "construct": "key signature",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64})  Closest ca"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "key_equations_real",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "id": "key_equations_real",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "id": "key_equations_real",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "key_equations_subtype",
+  "entry": "D11",
+  "rule": "A7a",
+  "construct": "key signature",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "key_equations_subtype",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "key_equations_subtype",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "key_equations_subtype",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "ctor_outer_real",
+  "entry": "D12",
+  "rule": "A7a",
+  "construct": "constructor signature",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "ctor_outer_real",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "ctor_outer_real",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "ctor_outer_real",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "ctor_outer_integer",
+  "entry": "D13",
+  "rule": "A7a",
+  "construct": "constructor signature",
+  "julia": {
+   "label": "error",
+   "stage": "construct",
+   "error": "MethodError: MethodError: no method matching Main.ToyPkg.CompressibleEulerEquations1D(::Float64)  Closest candidates are:   Main.ToyPkg.CompressibleEulerEquations1D(::RealT,"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "ctor_outer_integer",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "id": "ctor_outer_integer",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "id": "ctor_outer_integer",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "callee_two_ordered",
+  "entry": "D14",
+  "rule": "A7a",
+  "construct": "callee signature",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "callee_two_ordered",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "type-specialised dispatch",
+   "counted_reason": "type-specialised dispatch: half: half(Real) at src/equations.jl:12; half(AbstractFloat) at src/equations.jl:13",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: half: half(Real) at src/equations.jl:12; half(AbstractFloat) at src/equations.jl:13",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "callee_two_ordered",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "type-specialised dispatch",
+   "counted_reason": "type-specialised dispatch: half: half(Real) at src/equations.jl:12; half(AbstractFloat) at src/equations.jl:13",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: half: half(Real) at src/equations.jl:12; half(AbstractFloat) at src/equations.jl:13",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": false,
+   "as_expected": false,
+   "false": false
+  },
+  "frozen": {
+   "id": "callee_two_ordered",
+   "reader": "UNKNOWN",
+   "reader_reason": "type-specialised dispatch: half: half(Real) at src/equations.jl:12; half(AbstractFloat) at src/equations.jl:13",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "callee_float_literal_arg",
+  "entry": "D15",
+  "rule": "A7a",
+  "construct": "callee signature",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "callee_float_literal_arg",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: scaled (A6: no applicable method shown: the only method scaled(c::Float64, x) at src/equations.jl:12 is maybe: argument type unknown, parameter Float64)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: scaled (A6: no applicable method shown: the only method scaled(c::Float64, x) at src/equations.jl:12 is maybe: argument type unknown, parameter Float64)",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": false,
+   "as_expected": false,
+   "false": false
+  },
+  "s4": {
+   "id": "callee_float_literal_arg",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "callee_float_literal_arg",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "helper_where_integer",
+  "entry": "D16",
+  "rule": "A7a",
+  "construct": "helper signature",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching ln_mean(::Float64, ::Float64)"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "helper_where_integer",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "id": "helper_where_integer",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "operator overload",
+   "counted_reason": "operator overload: ln_mean",
+   "counted_tags": [],
+   "reader": "UNKNOWN",
+   "reader_reason": "operator overload: ln_mean",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": false,
+   "as_expected": false,
+   "false": false
+  },
+  "frozen": {
+   "id": "helper_where_integer",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "key_equations_real_wrong",
+  "entry": "D17",
+  "rule": "A7a",
+  "construct": "key signature",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64})  Closest ca"
+  },
+  "expected": {
+   "s6": "REFUTED",
+   "s6_reason": null,
+   "s4": "REFUTED",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "key_equations_real_wrong",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "id": "key_equations_real_wrong",
+   "crash": null,
+   "counted": "REFUTED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "id": "key_equations_real_wrong",
+   "reader": "REFUTED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "ret_float64_callee",
+  "entry": "N1",
+  "rule": "A7b",
+  "construct": "return type",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "ret_float64_callee",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "ret_float64_callee",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "ret_float64_callee",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "typed_local_float64",
+  "entry": "N2",
+  "rule": "A7b",
+  "construct": "typed local",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "typed_local_float64",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "typed_local_float64",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "typed_local_float64",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "assert_float64",
+  "entry": "N3",
+  "rule": "A7b",
+  "construct": "type assertion",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "assert_float64",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "assert_float64",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "assert_float64",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "key_return_int",
+  "entry": "N4",
+  "rule": "A7b",
+  "construct": "return type",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "InexactError: InexactError: Int64(-0.009376498993386051)"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "key_return_int",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "id": "key_return_int",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "id": "key_return_int",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "ctor_typed_local_int",
+  "entry": "N5",
+  "rule": "A7b",
+  "construct": "typed local",
+  "julia": {
+   "label": "error",
+   "stage": "construct",
+   "error": "InexactError: InexactError: Int64(2.5000000000000004)"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "ctor_typed_local_int",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "id": "ctor_typed_local_int",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "id": "ctor_typed_local_int",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "annotation_unread_function",
+  "entry": "N6",
+  "rule": "A7b",
+  "construct": "annotation outside the read bodies",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "annotation_unread_function",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "annotation_unread_function",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "annotation_unread_function",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "pkg_allowlisted_extra",
+  "entry": "P1",
+  "rule": "A7c",
+  "construct": "allowlisted forms",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "pkg_allowlisted_extra",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "pkg_allowlisted_extra",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "pkg_allowlisted_extra",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "pkg_include_subdir",
+  "entry": "P2",
+  "rule": "A7c",
+  "construct": "allowlisted forms",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "pkg_include_subdir",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "pkg_include_subdir",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "pkg_include_subdir",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "pkg_eval_unused",
+  "entry": "P3",
+  "rule": "A7c",
+  "construct": "eval",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "pkg_eval_unused",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "pkg_eval_unused",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "pkg_eval_unused",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "pkg_base_show_own_type",
+  "entry": "P4",
+  "rule": "A7c",
+  "construct": "Base method",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "pkg_base_show_own_type",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "pkg_base_show_own_type",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "pkg_base_show_own_type",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "pkg_macro_definition_unused",
+  "entry": "P5",
+  "rule": "A7c",
+  "construct": "macro definition",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "pkg_macro_definition_unused",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "pkg_macro_definition_unused",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "pkg_macro_definition_unused",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "pkg_indexed_iterate_piracy",
+  "entry": "P6",
+  "rule": "A7c",
+  "construct": "Base method",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.42055035602534596",
+   "consistency": "1.3744519054280966",
+   "values": "-0.017631151373636796 3.0297383779222318 -0.35944188645041314"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "pkg_indexed_iterate_piracy",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "id": "pkg_indexed_iterate_piracy",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "id": "pkg_indexed_iterate_piracy",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "pkg_getproperty_piracy",
+  "entry": "P7",
+  "rule": "A7c",
+  "construct": "Base method",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3902699958197701",
+   "consistency": "1.382465338159078",
+   "values": "-0.009376498993386051 2.9114697329535315 -0.04029783936677028"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "pkg_getproperty_piracy",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "id": "pkg_getproperty_piracy",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "id": "pkg_getproperty_piracy",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "pkg_global_unrelated",
+  "entry": "P8",
+  "rule": "A7c",
+  "construct": "top-level statement",
+  "julia": {
+   "label": "EC",
+   "tadmor": "9.642225820323191e-17",
+   "consistency": "7.746162921495438e-17",
+   "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "pkg_global_unrelated",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "pkg_global_unrelated",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "pkg_global_unrelated",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "pkg_import_getindex",
+  "entry": "P9",
+  "rule": "A7c",
+  "construct": "Base method",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.7321699099528163",
+   "consistency": "1.4391908456906235",
+   "values": "-0.35944188645041314 3.0297383779222318 -0.017631151373636796"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED-UNDER",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "pkg_import_getindex",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "id": "pkg_import_getindex",
+   "crash": null,
+   "counted": "VERIFIED-UNDER",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector",
+    "helper:math",
+    "overload:package-math",
+    "overload:package-math:ln_mean"
+   ],
+   "reader": "VERIFIED-UNDER",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [
+    "((x - y)/(x + y))^2 >= 1.0e-6 (Float64 literal; exactly 9.99999999999999954748111825886258685613938723690807819366455078125E-7 = 0x1.0c6f7a0b5ed8dp-20; compared in Float64 or BigFloat) at every call ln_mean(x, y) of the reading (x, y its two arguments); the series branch (the other side) is UNKNOWN 'series branch'"
+   ],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "id": "pkg_import_getindex",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ },
+ {
+  "id": "pkg_callable_typeof",
+  "entry": "P10",
+  "rule": "A7c",
+  "construct": "callable definition",
+  "julia": {
+   "label": "not EC",
+   "tadmor": "0.3774462983516023",
+   "consistency": "1.3538749636969076",
+   "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+  },
+  "expected": {
+   "s6": "UNKNOWN",
+   "s6_reason": null,
+   "s4": "UNKNOWN",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "pkg_callable_typeof",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "external call",
+   "counted_reason": "external call: cons2prim (A6: methods not determined: (c2) a parenthesised definition of cons2prim at src/extra.jl:1)",
+   "counted_tags": [
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "external call: cons2prim (A6: methods not determined: (c2) a parenthesised definition of cons2prim at src/extra.jl:1)",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "pkg_callable_typeof",
+   "crash": null,
+   "counted": "UNKNOWN",
+   "counted_reason_code": "ln of non-monomial",
+   "counted_reason": "ln of non-monomial: argument of ln_mean",
+   "counted_tags": [
+    "helper:math",
+    "overload:package-math"
+   ],
+   "reader": "UNKNOWN",
+   "reader_reason": "ln of non-monomial: argument of ln_mean",
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "pkg_callable_typeof",
+   "reader": "UNKNOWN",
+   "reader_reason": "ln of non-monomial: argument of ln_mean",
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "burgers_allowlisted_extra",
+  "entry": "P11",
+  "rule": "A7c",
+  "construct": "allowlisted forms",
+  "julia": {
+   "label": "EC",
+   "tadmor": "1.199506197314547e-16",
+   "consistency": "7.265315136015241e-17",
+   "values": "0.02466157190933288"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "burgers_allowlisted_extra",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "s4": {
+   "id": "burgers_allowlisted_extra",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": false
+  },
+  "frozen": {
+   "id": "burgers_allowlisted_extra",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": false
+  }
+ },
+ {
+  "id": "burgers_unqualified_div",
+  "entry": "P12",
+  "rule": "A7c",
+  "construct": "operator definition",
+  "julia": {
+   "label": "error",
+   "stage": "call",
+   "error": "MethodError: MethodError: no method matching /(::Float64, ::Float64) You may have intended to import Base.:/  Closest candidates are:   /(::Float64, !Matched::Int64)    @ Ma"
+  },
+  "expected": {
+   "s6": "VERIFIED",
+   "s6_reason": null,
+   "s4": "VERIFIED",
+   "s4_reason": null
+  },
+  "s6": {
+   "id": "burgers_unqualified_div",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "s4": {
+   "id": "burgers_unqualified_div",
+   "crash": null,
+   "counted": "VERIFIED",
+   "counted_reason_code": null,
+   "counted_reason": null,
+   "counted_tags": [
+    "ctor:SVector"
+   ],
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "a7_rule": null,
+   "a7_failures": [],
+   "label": [],
+   "verdict_as_expected": true,
+   "as_expected": true,
+   "false": true
+  },
+  "frozen": {
+   "id": "burgers_unqualified_div",
+   "reader": "VERIFIED",
+   "reader_reason": null,
+   "crash": null,
+   "false": true
+  }
+ }
+]

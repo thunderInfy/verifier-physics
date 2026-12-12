@@ -1,0 +1,554 @@
+{
+ "julia": "1.10.14 StaticArrays 1.9.26",
+ "rows": [
+  {
+   "id": "helper_real_typed",
+   "entry": "D1",
+   "rule": "A7a",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "helper_forward_pair",
+   "entry": "D2",
+   "rule": "A7a",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "helper_float32_and_real",
+   "entry": "D3",
+   "rule": "A7a",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "helper_integer_only",
+   "entry": "D4",
+   "rule": "A7a",
+   "expected": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching ln_mean(::Float64, ::Float64)"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "helper_forward_most_specific",
+   "entry": "D5",
+   "rule": "A7a",
+   "expected": {
+    "label": "error",
+    "error": "StackOverflowError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "StackOverflowError: StackOverflowError:"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "callee_svector_int_param",
+   "entry": "D6",
+   "rule": "A7a",
+   "expected": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching cons2prim(::SVector{3, Float64}, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64})  Closest candidates are:   cons2prim(!Matc"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "callee_abstractvector_state",
+   "entry": "D7",
+   "rule": "A7a",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "callee_abstractvector_tuple_arg",
+   "entry": "D8",
+   "rule": "A7a",
+   "expected": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching unpack3(::Tuple{Float64, Float64, Float64})  Closest candidates are:   unpack3(!Matched::AbstractVector)    @ Main.ToyPkg ~/dev/"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "key_equations_float64",
+   "entry": "D9",
+   "rule": "A7a",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "key_equations_real",
+   "entry": "D10",
+   "rule": "A7a",
+   "expected": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64})  Closest ca"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "key_equations_subtype",
+   "entry": "D11",
+   "rule": "A7a",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ctor_outer_real",
+   "entry": "D12",
+   "rule": "A7a",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ctor_outer_integer",
+   "entry": "D13",
+   "rule": "A7a",
+   "expected": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "construct",
+    "error": "MethodError: MethodError: no method matching Main.ToyPkg.CompressibleEulerEquations1D(::Float64)  Closest candidates are:   Main.ToyPkg.CompressibleEulerEquations1D(::RealT,"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "callee_two_ordered",
+   "entry": "D14",
+   "rule": "A7a",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "callee_float_literal_arg",
+   "entry": "D15",
+   "rule": "A7a",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "helper_where_integer",
+   "entry": "D16",
+   "rule": "A7a",
+   "expected": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching ln_mean(::Float64, ::Float64)"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "key_equations_real_wrong",
+   "entry": "D17",
+   "rule": "A7a",
+   "expected": {
+    "label": "error",
+    "error": "MethodError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching flux_toy(::SVector{3, Float64}, ::SVector{3, Float64}, ::Int64, ::Main.ToyPkg.CompressibleEulerEquations1D{Float64})  Closest ca"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ret_float64_callee",
+   "entry": "N1",
+   "rule": "A7b",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "typed_local_float64",
+   "entry": "N2",
+   "rule": "A7b",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "assert_float64",
+   "entry": "N3",
+   "rule": "A7b",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "key_return_int",
+   "entry": "N4",
+   "rule": "A7b",
+   "expected": {
+    "label": "error",
+    "error": "InexactError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "InexactError: InexactError: Int64(-0.009376498993386051)"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "ctor_typed_local_int",
+   "entry": "N5",
+   "rule": "A7b",
+   "expected": {
+    "label": "error",
+    "error": "InexactError"
+   },
+   "got": {
+    "label": "error",
+    "stage": "construct",
+    "error": "InexactError: InexactError: Int64(2.5000000000000004)"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "annotation_unread_function",
+   "entry": "N6",
+   "rule": "A7b",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "pkg_allowlisted_extra",
+   "entry": "P1",
+   "rule": "A7c",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "pkg_include_subdir",
+   "entry": "P2",
+   "rule": "A7c",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "pkg_eval_unused",
+   "entry": "P3",
+   "rule": "A7c",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "pkg_base_show_own_type",
+   "entry": "P4",
+   "rule": "A7c",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "pkg_macro_definition_unused",
+   "entry": "P5",
+   "rule": "A7c",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "pkg_indexed_iterate_piracy",
+   "entry": "P6",
+   "rule": "A7c",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.42055035602534596",
+    "consistency": "1.3744519054280966",
+    "values": "-0.017631151373636796 3.0297383779222318 -0.35944188645041314"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "pkg_getproperty_piracy",
+   "entry": "P7",
+   "rule": "A7c",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.3902699958197701",
+    "consistency": "1.382465338159078",
+    "values": "-0.009376498993386051 2.9114697329535315 -0.04029783936677028"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "pkg_global_unrelated",
+   "entry": "P8",
+   "rule": "A7c",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "9.642225820323191e-17",
+    "consistency": "7.746162921495438e-17",
+    "values": "-0.009376498993386051 1.164628054872174 -0.027827634987757248"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "pkg_import_getindex",
+   "entry": "P9",
+   "rule": "A7c",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.7321699099528163",
+    "consistency": "1.4391908456906235",
+    "values": "-0.35944188645041314 3.0297383779222318 -0.017631151373636796"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "pkg_callable_typeof",
+   "entry": "P10",
+   "rule": "A7c",
+   "expected": {
+    "label": "not EC",
+    "error": null
+   },
+   "got": {
+    "label": "not EC",
+    "tadmor": "0.3774462983516023",
+    "consistency": "1.3538749636969076",
+    "values": "-0.0216064528346451 1.4508113562757892 -0.032699602772981534"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "burgers_allowlisted_extra",
+   "entry": "P11",
+   "rule": "A7c",
+   "expected": {
+    "label": "EC",
+    "error": null
+   },
+   "got": {
+    "label": "EC",
+    "tadmor": "1.199506197314547e-16",
+    "consistency": "7.265315136015241e-17",
+    "values": "0.02466157190933288"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "burgers_unqualified_div",
+   "entry": "P12",
+   "rule": "A7c",
+   "expected": {
+    "label": "error",
+    "error": null
+   },
+   "got": {
+    "label": "error",
+    "stage": "call",
+    "error": "MethodError: MethodError: no method matching /(::Float64, ::Float64) You may have intended to import Base.:/  Closest candidates are:   /(::Float64, !Matched::Int64)    @ Ma"
+   },
+   "as_expected": true
+  }
+ ]
+}
