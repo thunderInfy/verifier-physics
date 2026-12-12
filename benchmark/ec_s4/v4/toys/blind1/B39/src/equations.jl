@@ -1,0 +1,1 @@
+struct InviscidBurgersEquation1D end

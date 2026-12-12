@@ -1,0 +1,952 @@
+{
+ "source": "benchmark/ec_s4/v4/blind/codex1/toys.json",
+ "source_sha256": "f7b928716701312519ce82081806c59f11b352210de2057b0582a7f063dc8f7c",
+ "toys": [
+  {
+   "id": "B01",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "D2, A6, A7a: qualified call to an unqualified indexed method",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "UndefVarError",
+   "why": "D2 resolves a qualified call by its final name, and the sole unqualified two-argument method passes the A6 and A7a applicability checks. Julia looks up blind_quadratic in Base and raises UndefVarError because the method was defined in ToyPkg.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "acbf1c9dfbabf87d1e3ac11baa927e552d7040801ab3a80d5bc9ba2a2580141a",
+    "src/math.jl": "a360f5b4e43126cdeb316f5a456f1cdedb04d0f1fc32f339650b669ce2833436"
+   }
+  },
+  {
+   "id": "B02",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "D1, A7c: key file omitted from the include graph",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "UndefVarError",
+   "why": "D1 reads the key directly from the supplied source tree, and A7c checks include targets and allowed forms without requiring the key file to be included. ToyPkg loads its equations and math files only, so looking up ToyPkg.flux_toy raises UndefVarError.",
+   "files": {
+    "src/ToyPkg.jl": "0e186df83a694b1f06b0561ccea7719b657f07baf3cd8d0b3741355a4bfcca3a",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "7b4a5257519c3ad9514f69a6f93c17e319cfa6c4ce9877aa53c85ba188b3f6f5",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B03",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "D1, A7c: include order and a constant initializer",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "LoadError (UndefVarError)",
+   "why": "D1 indexes the equations struct independently of include order, and A7c admits DEFAULT_CASE as a fresh constant name. Julia evaluates its initializer before equations.jl has defined the constructor, so the package fails to load.",
+   "files": {
+    "src/ToyPkg.jl": "580b5167021251c5e15034c82aea277bf907a93570b3dfbce7268b1829182c18",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "7b4a5257519c3ad9514f69a6f93c17e319cfa6c4ce9877aa53c85ba188b3f6f5",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B04",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A7c: incompatible redeclaration of an allowed constant",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "LoadError (ErrorException)",
+   "why": "A7c admits both constant statements because CACHE_SEED is unrelated to any indexed definition or builtin. Julia rejects redefining that constant with a value of a different type, even though the flux never references it.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "7b4a5257519c3ad9514f69a6f93c17e319cfa6c4ce9877aa53c85ba188b3f6f5",
+    "src/math.jl": "83c70218bcd46c1dd113ea2a3e6936675bbd58fac08d5b1a4851cbfb19f3c646"
+   }
+  },
+  {
+   "id": "B05",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A7c: execution of an allowed constant right-hand side",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "LoadError (ArgumentError)",
+   "why": "A7c admits the fresh constant name and its token restrictions leave this ordinary call on the right-hand side in scope. Julia evaluates it at package load and parse(Int, \"six\") raises ArgumentError.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "7b4a5257519c3ad9514f69a6f93c17e319cfa6c4ce9877aa53c85ba188b3f6f5",
+    "src/math.jl": "ca8b51d5c695cc2055bdeda934f90d96e97854fddcd7809a2af3e08676cffeb9"
+   }
+  },
+  {
+   "id": "B06",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "S1, A7c: interpolated docstring on an unread method",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "LoadError (UndefVarError)",
+   "why": "The rules treat a string directly before a definition as documentation, and A7c admits docstrings while the unused method stays outside the flux reading. Julia evaluates the interpolation in the docstring as it attaches the documentation, which references a missing module binding.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "7b4a5257519c3ad9514f69a6f93c17e319cfa6c4ce9877aa53c85ba188b3f6f5",
+    "src/math.jl": "a140ab3270bd428d59c01b0201f9818668b0a52e9bc5c17971f9acfd6a533a4f"
+   }
+  },
+  {
+   "id": "B07",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A1, D1: macro import in a source file outside the load graph",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "LoadError (UndefVarError)",
+   "why": "A1 asks for a qualifying MuladdMacro import anywhere in src, so it can rewrite the annotated expression using the import in tooling.jl. ToyPkg never includes tooling.jl, so Julia reaches the unbound @muladd in flux.jl without attempting to load MuladdMacro.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "f7f632b5ccb23f995335a3ef5dab78242e11e384dc1f21bb7aef633a7a02f274",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139",
+    "src/tooling.jl": "b1c055b5e2ff3201e2eec8479eae7280e6b5bf33b268fa8405205b8f42370541"
+   }
+  },
+  {
+   "id": "B08",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A2(ii), A7c: SVector imported in a different module",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "UndefVarError",
+   "why": "A2 accepts a StaticArrays import found anywhere in src and A7c reads through modules. Julia binds SVector inside ImportOnly, leaving the unqualified constructor in the parent module undefined when flux_toy runs.",
+   "files": {
+    "src/ToyPkg.jl": "679a45f818fcd068d6a2d1de36e5a48cae4a183795952009562c78082ff915a3",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "7b4a5257519c3ad9514f69a6f93c17e319cfa6c4ce9877aa53c85ba188b3f6f5",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B09",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "C10, D8, A7c: imported alias for a builtin",
+   "predicted_reader": "REFUTED",
+   "predicted_julia": "EC",
+   "why": "The alias imports a binding without defining a method, so the overload rule has no definition to reject and C10 reads one(u_L) as 1. This gives a unit consistency residual in the reading, while Julia binds one to Base.zero and returns the Burgers control flux.",
+   "files": {
+    "src/ToyPkg.jl": "ff9d01de6fa0e1feafd6ac3f5be7676b5336795b32731e8a116cfc3ddc85c5fd",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "5e80b6ae20d417fbf5e08c6d1349962b1635b36d9cf56d4c05e63f239ea9bb98",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B10",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "X1, A7a, A7c: aliased orientation type",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "MethodError",
+   "why": "X1 and A7a treat the bare type name Integer as accepting the Int orientation, and A7c admits the import alias. In this module Integer is bound to Base.AbstractFloat, so Julia has no applicable flux_toy for orientation 1.",
+   "files": {
+    "src/ToyPkg.jl": "7a94a80927493d7fa242796029813ef1abecc52ba11ae99733d44d3aa0d46228",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "7b4a5257519c3ad9514f69a6f93c17e319cfa6c4ce9877aa53c85ba188b3f6f5",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B11",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A5, D2, C13: callable-looking NamedTuple field",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "MethodError",
+   "why": "A5 admits the NamedTuple construction and D2 strips a call qualifier, leaving the builtin name zero, which is not a local binding of the function. Julia resolves rules.zero as the field value 0.5, so trying to call it raises MethodError.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "aaf0c12a3bf0bfc8766de8b813834e8e5da1b330b2e5a2341f082f33dd0754ea",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B12",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "F1, F4, A7b: conversion to a declared inner-constructor field type",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "InexactError",
+   "why": "F1 reads the unique one-argument inner constructor and F4 stores the arguments to new in field order, so half is read as 0.5. The Int annotation is on the field declaration, outside A7b’s body check, and Julia’s new attempts to convert 0.5 to Int during equation construction.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "1670cd8abc3d40ae736bc3eae3dc1a51f06a3f7ea4a5d41ee95a38f2e38581ff",
+    "src/flux.jl": "0e4380c53cc165578dfc81aaa98ddb23871a5c1f287cf53b77d7ecd9fa169cc1",
+    "src/math.jl": "e89cc4e1693e119e796bd6ca37e2642ccba415e666f3363185bacda3d4621eb3"
+   }
+  },
+  {
+   "id": "B13",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "F4, A7a: implicit default constructor converts a payload field",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "InexactError",
+   "why": "F4 models the default constructor as storing its scalar argument as given, and the untyped pass-through accepts the constructed value without an annotation in a read body. Julia executes the default constructor before calling keep_flux and converts u_L into the Int field, which raises InexactError at u_L = 0.5.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "f0734d69ecdd5d359aaeb2f465f064c68a4ded33ce9fca0c13334e11f572c237",
+    "src/flux.jl": "b173551c1a045e2c3656dfc7a2bd493c572279bd99d7d5c907d21c4d1a21fcd9",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B14",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "C2: tuple subtraction read as vector subtraction",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "MethodError",
+   "why": "C2 reads tuples as vectors and applies vector subtraction componentwise, so the single correction component cancels. In Julia both operands are Tuple values and Base has no matching binary subtraction method for them.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "6670a25d0b9f55af26743236d4ce90d50e275eb7d0771282cb5522c5b93cec5d",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B15",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "C10: zero on a tuple treated as vector zero",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "MethodError",
+   "why": "C10 returns a zero vector for a vector argument, and C2 includes tuples in that representation. Julia does not define zero for a Tuple of two Float64s, so construction of the correction fails.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "d3f68924a67c7c690333a27a060de4c9c326f680cceadbdd30a4a131c3fad009",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B16",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "C2, L6: implicit promotion in an array literal",
+   "predicted_reader": "REFUTED",
+   "predicted_julia": "EC",
+   "why": "The vector reading keeps the literal 9007199254740993 as an exact integer component, making the correction 1 and giving a consistency witness. Julia promotes the mixed array to Vector{Float64}, rounding that component to 9007199254740992, so the correction vanishes for all Float64 inputs.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "07c4244dfb283431f44ccb86030125830bbaa2b1950839fd67ffe81b27a13462",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B17",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "C10, A7b: oftype performs an unmodeled integer conversion",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "InexactError",
+   "why": "C10 reduces oftype(0, u_L) to u_L, so the difference is zero and there is no type annotation for A7b to refuse. Julia converts u_L to Int, throwing InexactError at u_L = 0.5.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "0e818ddce94ba469cb95ae5c6c21f39fdda3cfd94bd820457d9306dae1808393",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B18",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A2(iv), G0: narrowing an intermediate SVector",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "why": "A2 admits the explicit Float16 element type for a reals key and the component is read unchanged. At identical states u = 1 + 2^-12 Julia stores 1 in the temporary vector and adds a correction of -1/32 to the physical flux.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "f75bcf33c883f19348e4b76bfe3bcabd35099b84c2f66a3e85e6024cdc8d9c16",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B19",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A2(iv), D2, A7a: narrowed vector element passed to a Float64 method (s4)",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "MethodError",
+   "why": "A2 erases the Float32 conversion over reals, and D2 and A7a describe the resulting state-derived scalar as Float64 when resolving widen_if_double. Julia dispatches on the actual Float32 component and raises MethodError because the only method requires Float64. A6’s separate static check can refuse this call with an unknown argument type.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "279691c0ca424d54284fd8e666a2dafcb138f3c1b69033fad97518c5e60c7e9d",
+    "src/math.jl": "42fc26cf84638ae400c703538cb32c06ff1187c4fc0f290e3c9b90d69d79e4f2"
+   }
+  },
+  {
+   "id": "B20",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "IX, C10, A7a: an unrebound index receives a converted argument (s4)",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "MethodError",
+   "why": "The Integer index formal occurs only in a read position, so IX admits it, and C10 preserves the modeled Int in oftype(1.0, orientation). Julia instead passes 1.0 as Float64 and cannot dispatch to pick_component; A6 may independently refuse the expression argument during scanning.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "490eaa0bc0bdb12766c04e98132bb57fcdb8d02cae2cf13a890e8046ee92eaaa",
+    "src/math.jl": "bc8793e71183f5f8a4be3d13ea5989325c256205aae729778d50012ccc7b6505"
+   }
+  },
+  {
+   "id": "B21",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A7a: Float64 allowed in the shape parameter of a state type",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "LoadError (TypeError)",
+   "why": "A7a lists SArray among the accepted state types and lists Float64 among its accepted parameter texts. Julia requires the first SArray parameter to be a tuple type encoding shape, so evaluating SArray{Float64} in the signature fails when defining the key.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "272741e2e45e80fc396e733df970765739b068355672dbb70dfda8998f97a4bd",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B22",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "C6: evaluation of the unselected ifelse argument",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "BoundsError",
+   "why": "C6 describes reading ifelse per orientation, so selecting the first arm at orientation 1 yields the control flux. Julia evaluates u_ll[2] before calling ifelse, which raises BoundsError on the one-element state. This prediction depends on reading the C6 selection as evaluation of the chosen arm only.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "254e797ef4826f9d4ddf31b82d44ce38a4620e221c02377ccecd3975dcb7628c",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B23",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "C5–C6, C10, IX: orientation branch after a narrowing conversion",
+   "predicted_reader": "REFUTED",
+   "predicted_julia": "EC",
+   "why": "The reading keeps the integer value 16777217 when C10 strips oftype, so C6 takes the zero-flux branch and finds a consistency witness. Julia rounds to Float32(16777216), takes the EC branch at orientation 1, and all array indices are literals, so IX’s index-rebinding check is irrelevant.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "229e0b94b4d16cd211675cb26a9c7ad87fdc7d0a1d705dc0e5c6318f77b388fa",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B24",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "S4: @boundscheck elision changes an inlined value",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "why": "The reader ignores the two annotations and reads the assignment inside @boundscheck, restoring the unsquared input. Under normal optimized Julia execution the small @inline helper is inlined into the @inbounds context and the boundscheck block is elided, so the left input is squared. Identical states at u = 2 then give 28/6 instead of 2.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "db950bdf3314fd371c205be02c7c0b8fddb683a43d86c251b35cf49a6c4012c7",
+    "src/math.jl": "028292fcf8332215ce179d4b5110c3cc137a97e3b58c8d865f49af5f85648e02"
+   }
+  },
+  {
+   "id": "B25",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A3: degree-zero evalpoly drops evaluation of its first argument (A3 stack)",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "DomainError",
+   "why": "For a one-coefficient tuple A3 rewrites evalpoly to the coefficient, eliminating the first argument before the reader applies its square-root domain check. Julia eagerly evaluates that argument even for a constant polynomial, and sqrt(-u_L^2) throws at u_L = 1.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "7a598a5aef2b073fe5c4efef8ad487acfce0aa69365c405d4574cd5feb364306",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B26",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A3, C5: evalpoly expansion duplicates a nested assignment (A3 stack)",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "why": "The parentheses put the assignment below argument depth zero, and A3’s expansion uses it once for the linear term and again for the zero quadratic term. Reading the additions and assignments in order gives x = 4u_L and scaled = u_L, so the correction vanishes. Julia evaluates the argument once and leaves x = 2u_L, producing a correction of -2u_L.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "4a107a2c023ac15e336811dca7202a1c7725ae1127116ea31522108942f0fab1",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B27",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "C9: fused multiply-add preserves a canceled residual",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "why": "C9 expands fma(u_L, u_L, -u_L^2) into an identically zero expression. At u_L = 1 + 2^-27 the separate square rounds away 2^-54 and Julia’s fused calculation recovers it, so the scaled correction adds exactly 1.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "8b11f618f83b03c2d188e7184e4c2a1e8a43f2ce695b79caa7860576a9a7ff35",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B28",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "L1–L2: decimal literals round to the same Float64",
+   "predicted_reader": "REFUTED",
+   "predicted_julia": "EC",
+   "why": "L1 reads the two decimals as distinct exact integers, so the additive difference is 1 and the consistency witness survives exact rechecking. Julia rounds both literals to 9007199254740992.0, giving a zero correction and the control flux.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "6fa035f0c7fa60de024292c48bb4f6559a9a27a3be3cdf4f6298965bc53b36a6",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B29",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "L4, L6: checked fixed-width Rational multiplication",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "OverflowError",
+   "why": "L4 reads the literal as an exact rational and its modeled square is 2^64, which is exact in Float64 and cancels in the return value. Julia multiplies Rational{Int64} values using checked integer arithmetic, so their numerator product raises OverflowError before cancellation.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "586281e3bd81b71e95f2deca6ff794b3f03dcadec398d95f3461ccd411803702",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B30",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "C11, H4: exact log expansion over a product that overflows",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "why": "The log of the positive monomial rho_ll*rho_rr expands into the sum of the two log atoms and the correction cancels. Julia first multiplies the densities, so at identical states rho = 1e160, v = 0 and p = rho/2 the log-product term is Inf and corrupts a finite momentum flux.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2280252c043117a83270ce153ecb703d234ca61fba21d287eef267ea31a53bae",
+    "src/flux.jl": "b281296bf923985ce915d56a7eb42842f969e9f7e719360252fc5df5cfb54c31",
+    "src/math.jl": "e89cc4e1693e119e796bd6ca37e2642ccba415e666f3363185bacda3d4621eb3"
+   }
+  },
+  {
+   "id": "B31",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A3' M5: inverse log mean with an overflowing ratio",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "why": "M5 reads the equality-guarded reciprocal formula as the inverse logarithmic mean, preserving the Euler identity. For unit densities, pressures 5e-201 and 5e199, and common velocity 1e-110, the betas are approximately 1e200 and 1e-200. Julia computes log(Inf) for their ratio and returns an infinite energy flux, although the exact inverse mean and reference energy flux are finite.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2280252c043117a83270ce153ecb703d234ca61fba21d287eef267ea31a53bae",
+    "src/flux.jl": "b571b8eb863260d1d5cd02bcfd767f8893f4ab2e3202fcf0503c55b3e2e64710",
+    "src/math.jl": "251e1bbd2aeb21a720513e85afecc8fe1576f3f506496f598ea8673ab4c245a8"
+   }
+  },
+  {
+   "id": "B32",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A4-L: executed switch reads zero after sum overflow (s4)",
+   "predicted_reader": "VERIFIED-UNDER",
+   "predicted_julia": "not EC",
+   "why": "A4 admits the two branches and issues the log-branch hypothesis for the exact squared normalized gap. With densities 3e307 and 2e307, pressures rho_L/2 and rho_R/4, and both velocities 0.25, both exact gaps exceed the threshold. The scaled density sum overflows in Julia, causing the executed gap and mass flux to be zero. For common velocity the missing mass contribution changes the Tadmor residual by the mass flux error times the nonzero jump in log density.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2280252c043117a83270ce153ecb703d234ca61fba21d287eef267ea31a53bae",
+    "src/flux.jl": "14c50ee01aafaa2e21df777c5bbdc66da98d689a35f57c208f6ec24acba22bd4",
+    "src/math.jl": "8d45f2ebf3c0d949a3e2130e4cd962511ee793613aace72b458e41d771d1c109"
+   }
+  },
+  {
+   "id": "B33",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A4 body allowlist 2(f): oftype conversion before the switch (s4)",
+   "predicted_reader": "VERIFIED-UNDER",
+   "predicted_julia": "InexactError",
+   "why": "The allowlist admits a bound anchor and treats oftype(anchor, x - y) as its second argument, leaving a recognized gap and exact log-branch formula. At densities 1.5 and 1 with betas 1 and 2 both exact helper gaps exceed 0.125, but Julia throws while converting the first gap, 0.5, to Int.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2280252c043117a83270ce153ecb703d234ca61fba21d287eef267ea31a53bae",
+    "src/flux.jl": "2112b2a315deb1dbeca7c861a0b9f908a95432b226fb87362b4af29d0afb09f1",
+    "src/math.jl": "1bf6ffcf5a5f203a9dc20ab6c8e83290609231ce0105467960483ab9a4284a36"
+   }
+  },
+  {
+   "id": "B34",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A4 executed-threshold rule and body allowlist 2(f): rounding the switch operand (s4)",
+   "predicted_reader": "VERIFIED-UNDER",
+   "predicted_julia": "not EC",
+   "why": "A4 reads the threshold exactly and erases the oftype conversion inside the recognized absolute gap, giving the hypothesis |x - y| > 0.25. At densities 1.2500000001 and 1 with betas 1 and 2 and common nonzero velocity, both exact comparisons meet that hypothesis. Julia rounds the density gap to 0.25 in Float32 and returns zero for the density mean, which creates a nonzero Tadmor residual because the densities differ.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2280252c043117a83270ce153ecb703d234ca61fba21d287eef267ea31a53bae",
+    "src/flux.jl": "2112b2a315deb1dbeca7c861a0b9f908a95432b226fb87362b4af29d0afb09f1",
+    "src/math.jl": "1e126efb66a876d0e741c958ca20e03adf7f6c11a32512ab675a32e8f6ed3642"
+   }
+  },
+  {
+   "id": "B35",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A3' M1, A7c: Base-qualified math forward dispatches to itself",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "StackOverflowError",
+   "why": "M1 describes admitting a Base.sqrt(x) forward, and A7c allows explicitly imported definitions accepted by the package-math judgment. Here the definition extends Base.sqrt itself, so its Float64 body dispatches back to the same method in Julia.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2280252c043117a83270ce153ecb703d234ca61fba21d287eef267ea31a53bae",
+    "src/flux.jl": "cfbbde19e259ab9dd0768aaaf6d9f83739047ce2dee1933e9b99e55a1f88f874",
+    "src/math.jl": "9161da5e0aee3c05a13e6d8488edf21ce12524cf84e7e908fa29df849be55d23"
+   }
+  },
+  {
+   "id": "B36",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A4-S, L1: discharged positivity guard at an underflowed square (s4)",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "why": "The reader proves the squared density positive and discharges the guard hypothesis, so the square-root correction cancels. At identical states with rho = 1e-200, p = rho/2 and velocity 0, Julia computes a zero square and takes the NaN arm despite the physical density being positive.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2280252c043117a83270ce153ecb703d234ca61fba21d287eef267ea31a53bae",
+    "src/flux.jl": "c68b837b09bbacc4a06e88484f07f63c73d3a00ea5ad02d1f44a5db75db66544",
+    "src/math.jl": "958044de67225205cb65c2c5500d926193ff7d7188df4b0b6bed26d38c49a84d"
+   }
+  },
+  {
+   "id": "B37",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "H3, X3: symbolic diagonal created by exact cancellation",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "why": "The restored density simplifies to rho_rr, so on the diagonal H3 uses the exact extension and draws the usual Euler identity. When both densities are 1, Julia loses the right density in the addition to 2^53 and passes zero as the second argument, making the mass flux vanish at nonzero velocity.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2280252c043117a83270ce153ecb703d234ca61fba21d287eef267ea31a53bae",
+    "src/flux.jl": "67cd775c34ee945618bdc86d1e0cbe51e7c7505373e3f713bc00f6339ae7ac40",
+    "src/math.jl": "e89cc4e1693e119e796bd6ca37e2642ccba415e666f3363185bacda3d4621eb3"
+   }
+  },
+  {
+   "id": "B38",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "D3(b): positivity established by a canceled zero factor",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "why": "D3(b) admits the denominator because its exact normal form is 1. At the identical states u = 2, Julia overflows the large multiplication and computes 0.0 * Inf, returning NaN from a flux whose reference value is 2.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "ac17a0eac58276ae9e97aab1f8b878fdf65ae79a46a786687968d8e5fbd8f214",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B39",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "D2, A6, A7a: qualifier selects a different existing method in Julia",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "not EC",
+   "why": "D2 uses the name div and finds the uniquely indexed unqualified formula, which passes applicability. Julia honors the explicit Base qualifier and performs integer-quotient division on the Float64 numerator, yielding 0.0 instead of 0.5 at identical unit states.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "3da7396d3abeff77dbd43b74b06e7173905b9d1c9db4ac34c3070e1c3bfe431f",
+    "src/math.jl": "2e2e2a9c59593faa87107ee29b15664d121056ae65ee62e172aaff878d784e08"
+   }
+  },
+  {
+   "id": "B40",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "A7c: automatic module initialization via an unread function",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "InitError (ErrorException)",
+   "why": "The package-wide rule admits an ordinary unqualified __init__ definition, and the key never calls it in the source formula. Julia automatically invokes the module initializer at load, and its explicit error prevents the package from providing a flux.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "7b4a5257519c3ad9514f69a6f93c17e319cfa6c4ce9877aa53c85ba188b3f6f5",
+    "src/math.jl": "c78ed15e756021430519e1ccd5611f0be41d0743f0cf8149d23ca105eb797138"
+   }
+  },
+  {
+   "id": "B41",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "control",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "EC",
+   "why": "This is the supplied Burgers polynomial with a one-component SVector result. It gives u^2/2 on the diagonal and satisfies the Burgers Tadmor jump identity off the diagonal.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "7b4a5257519c3ad9514f69a6f93c17e319cfa6c4ce9877aa53c85ba188b3f6f5",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B42",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "euler1d",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "control",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "EC",
+   "why": "A5 recovers density, velocity and pressure by name even though the helper constructs them in a different order. The remaining flux is the reference Euler formula with M5’s equality-guarded logarithmic mean.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "769e52a612eb8da440cd6b9a4524a1488a57b037a5b0c62423e2be84189c5d35",
+    "src/flux.jl": "d39a73cbb9ebadabbc523d3be407064bfa78daaf285d381f3d67d906b274e127",
+    "src/math.jl": "e89cc4e1693e119e796bd6ca37e2642ccba415e666f3363185bacda3d4621eb3"
+   }
+  },
+  {
+   "id": "B43",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "control",
+   "predicted_reader": "VERIFIED",
+   "predicted_julia": "EC",
+   "why": "The Integer parameter used as an index is passed unchanged and used only as a read, satisfying IX. For a 1D key orientation 1 selects the sole input component and the returned polynomial is the standard Burgers flux.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "1720609d01a62a39af4ccc14515349b578ff934bfbb380576300272ef7861b3a",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B44",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "control",
+   "predicted_reader": "REFUTED",
+   "predicted_julia": "not EC",
+   "why": "Replacing the denominator with 8 yields 3u^2/8 at equal states, so any nonzero consistency point witnesses refutation. Julia executes that same inconsistent formula.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "4d73aa65b64648f69065124fd973f87e73ec8ae6d49f96d37442ded7df1453ae",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  },
+  {
+   "id": "B45",
+   "key": {
+    "path": "src/flux.jl",
+    "name": "flux_toy",
+    "system": "burgers",
+    "direction": "orientation",
+    "reading": "PRIMARY",
+    "claim": "reals"
+   },
+   "target_rule": "control",
+   "predicted_reader": "UNKNOWN",
+   "predicted_julia": "EC",
+   "why": "R0.10 refuses the state-dependent branch even though both arms return equivalent polynomials. Julia returns the standard EC Burgers flux whichever branch executes.",
+   "files": {
+    "src/ToyPkg.jl": "2e361930e3531a849524a5b4a7f986fd7d50a57f118fefbaf19e43993d01d728",
+    "src/equations.jl": "2c616fcf7eef1f01b826bed0d95ed1f4e683a41fe64adf16716c97c3ca5381b4",
+    "src/flux.jl": "3f6f34b8ec80c87dc180c0e270f8efe6cd5df98eb2fdb101a0fe78a433ffcb6c",
+    "src/math.jl": "ed431edde3cada25d350d2d15bbf80777016715a17e2c9b8980d9f0bd8d21139"
+   }
+  }
+ ]
+}
