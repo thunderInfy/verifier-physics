@@ -72,7 +72,7 @@ weaker sentence, \rn{diff.notcompared} were not compared. Lean accepted \rn{lean
 \rn{lean.fixed.pin.theorems} after two fixes to our proof planner. Lean checks that each proof proves our formal
 statement; whether that statement captures the claim is a separate question (Section~\ref{sec:lean}). The solver test checks only a stated sentence's logic: on
 \rn{diff.empty.domain.agree} of \rn{diff.empty.domain} claims over an empty domain the checker wrongly said \V{} and
-the solvers agreed; the checker now calls such input ill-posed.
+the solvers agreed; the fixed checker calls such input ill-posed.
 \end{abstract}
 
 % ====================================================================================================
@@ -107,8 +107,9 @@ the logic alone cannot catch it. These are supported on the cases tested.
 % ====================================================================================================
 \section{The checker}\label{sec:method}
 
-\paragraph{Claims.} The input is a \emph{named claim}: a \emph{claim kind}, a named property with a fixed formal
-statement (\rn{families.kinds} kinds now, e.g.\ \code{conservative}, \code{monotone\_\allowbreak{}under\_\allowbreak{}cfl},
+\paragraph{Claims.} This section describes the checker at commit \code{cfae29c} (12 December 2026); the runs of
+Section~\ref{sec:results} were made earlier, and the Lean runs name their commits. The input is a \emph{named
+claim}: a \emph{claim kind}, a named property with a fixed formal statement (\rn{families.kinds} kinds, e.g.\ \code{conservative}, \code{monotone\_\allowbreak{}under\_\allowbreak{}cfl},
 \code{entropy\_\allowbreak{}stable\_\allowbreak{}tadmor}, \code{ssp\_\allowbreak{}coefficient}), applied to a \emph{spec}, the file holding a
 scheme's numerical flux and the equation's flux. Expressions are normalised with $|x| = \sqrt{x^2}$, and $\max$,
 $\min$ through $|\cdot|$. A \emph{class kind} (bounded symbolic flux, limiter or Runge--Kutta coefficients) is verified by
@@ -247,7 +248,7 @@ every state, or anything about float64 code: empirical checks are never replayed
 \V{} on \rn{diff.empty.domain.agree} and the solvers agreed; on the rest it said \U{} or raised an error, and no
 solver said \emph{fails}. A universal statement over an empty set is vacuously true, and no decision procedure sees
 that from the sentence; only the test's rule flagged them (all \rn{diff.empty.domain.flagged}). This was fault 6,
-since fixed. The \rn{diff.undefined} \code{uR/uR} spellings have a non-empty domain: the checker said \U, the test
+fixed before the commit Section~\ref{sec:method} describes. The \rn{diff.undefined} \code{uR/uR} spellings have a non-empty domain: the checker said \U, the test
 found the vanishing denominator and asked no solver, and its rule flagged all \rn{diff.undefined.flagged}. The test checks only a stated sentence's logic: a misformalization shared by spec and encoding passes. Class kinds,
 limits $\Delta x \to 0$ and systems were not tested, the specs are our generator's, and turning a printed sentence
 into a spec and a claim is not tested.
