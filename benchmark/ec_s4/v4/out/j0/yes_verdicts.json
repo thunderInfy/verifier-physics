@@ -51758,6 +51758,687 @@
     "source": "benchmark/ec_s4/v4/toys/a6/default_argument",
     "package": true
    }
+  ],
+  "fault12a": [
+   {
+    "set": "f5",
+    "entry": "F11",
+    "id": "eval_meta_parse",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/eval_meta_parse",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F12",
+    "id": "include_non_jl",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/include_non_jl",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F17",
+    "id": "ln_mean_float32",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/ln_mean_float32",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F19",
+    "id": "key_float32_equations",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/key_float32_equations",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F22",
+    "id": "outer_ctor_float32_only",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/outer_ctor_float32_only",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F30",
+    "id": "literal_pow_extra",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/literal_pow_extra",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F34",
+    "id": "promote_rule_extra",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/promote_rule_extra",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F35",
+    "id": "convert_extra",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/convert_extra",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F36",
+    "id": "getindex_extra",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/getindex_extra",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F38",
+    "id": "const_shadows_function",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/const_shadows_function",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F39",
+    "id": "global_assign_function",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/global_assign_function",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F47",
+    "id": "return_type_callee",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/return_type_callee",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F48",
+    "id": "return_type_ln_mean",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/return_type_ln_mean",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F49",
+    "id": "typed_local",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/typed_local",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F50",
+    "id": "type_assert",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/type_assert",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F52",
+    "id": "burgers_div_int_extra",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/burgers_div_int_extra",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F53",
+    "id": "burgers_literal_pow_extra",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/burgers_literal_pow_extra",
+    "package": true
+   }
+  ],
+  "fault12b": [
+   {
+    "set": "f5",
+    "entry": "F2",
+    "id": "default_overwrites_explicit",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/default_overwrites_explicit",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F11",
+    "id": "eval_meta_parse",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/eval_meta_parse",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F12",
+    "id": "include_non_jl",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/include_non_jl",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F17",
+    "id": "ln_mean_float32",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/ln_mean_float32",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F19",
+    "id": "key_float32_equations",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/key_float32_equations",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F22",
+    "id": "outer_ctor_float32_only",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/outer_ctor_float32_only",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F30",
+    "id": "literal_pow_extra",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/literal_pow_extra",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F34",
+    "id": "promote_rule_extra",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/promote_rule_extra",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F35",
+    "id": "convert_extra",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/convert_extra",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F36",
+    "id": "getindex_extra",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/getindex_extra",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F38",
+    "id": "const_shadows_function",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/const_shadows_function",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F39",
+    "id": "global_assign_function",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/global_assign_function",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F47",
+    "id": "return_type_callee",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/return_type_callee",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F49",
+    "id": "typed_local",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/typed_local",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F50",
+    "id": "type_assert",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/type_assert",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F52",
+    "id": "burgers_div_int_extra",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/burgers_div_int_extra",
+    "package": true
+   },
+   {
+    "set": "f5",
+    "entry": "F53",
+    "id": "burgers_literal_pow_extra",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/f5/main/toys_f5.json",
+    "record_sha256": "1f7b2c9a84732da9e6a06163e7a695b43de5377928742bbae25f9ddf12b184ed",
+    "source": "benchmark/ec_s4/v4/toys/f5/burgers_literal_pow_extra",
+    "package": true
+   }
+  ],
+  "fault12c": [
+   {
+    "set": "a7",
+    "entry": "D4",
+    "id": "helper_integer_only",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/helper_integer_only",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "D5",
+    "id": "helper_forward_most_specific",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/helper_forward_most_specific",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "D10",
+    "id": "key_equations_real",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/key_equations_real",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "D13",
+    "id": "ctor_outer_integer",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/ctor_outer_integer",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "D16",
+    "id": "helper_where_integer",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/helper_where_integer",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "D17",
+    "id": "key_equations_real_wrong",
+    "stack": "a6 (main before A7)",
+    "verdict": "REFUTED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/key_equations_real_wrong",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "N4",
+    "id": "key_return_int",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/key_return_int",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "N5",
+    "id": "ctor_typed_local_int",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/ctor_typed_local_int",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "P6",
+    "id": "pkg_indexed_iterate_piracy",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/pkg_indexed_iterate_piracy",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "P7",
+    "id": "pkg_getproperty_piracy",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/pkg_getproperty_piracy",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "P9",
+    "id": "pkg_import_getindex",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/pkg_import_getindex",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "P12",
+    "id": "burgers_unqualified_div",
+    "stack": "a6 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/burgers_unqualified_div",
+    "package": true
+   }
+  ],
+  "fault12d": [
+   {
+    "set": "a7",
+    "entry": "D5",
+    "id": "helper_forward_most_specific",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/helper_forward_most_specific",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "D6",
+    "id": "callee_svector_int_param",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/callee_svector_int_param",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "D8",
+    "id": "callee_abstractvector_tuple_arg",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/callee_abstractvector_tuple_arg",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "D10",
+    "id": "key_equations_real",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/key_equations_real",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "D13",
+    "id": "ctor_outer_integer",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/ctor_outer_integer",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "D17",
+    "id": "key_equations_real_wrong",
+    "stack": "a4 (main before A7)",
+    "verdict": "REFUTED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/key_equations_real_wrong",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "N4",
+    "id": "key_return_int",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/key_return_int",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "N5",
+    "id": "ctor_typed_local_int",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/ctor_typed_local_int",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "P6",
+    "id": "pkg_indexed_iterate_piracy",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/pkg_indexed_iterate_piracy",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "P7",
+    "id": "pkg_getproperty_piracy",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/pkg_getproperty_piracy",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "P9",
+    "id": "pkg_import_getindex",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/pkg_import_getindex",
+    "package": true
+   },
+   {
+    "set": "a7",
+    "entry": "P12",
+    "id": "burgers_unqualified_div",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED",
+    "record": "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json",
+    "record_sha256": "065aae449c8641988e2ed027432ee91ef12a03f8e1db92ceaca95f73cf9b193d",
+    "source": "benchmark/ec_s4/v4/toys/a7/burgers_unqualified_div",
+    "package": true
+   }
+  ],
+  "fault12e": [
+   {
+    "set": "a4v",
+    "entry": "V1",
+    "id": "thr_lit_bigfloat_sliver",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/a7/step2_toys.json",
+    "record_sha256": "e466cb66ad4ffbe7507220fc46108bc9d400611943e902510f810c4cf848ca04",
+    "source": "benchmark/ec_s4/v4/toys/a4v/thr_lit_bigfloat_sliver",
+    "package": true
+   },
+   {
+    "set": "a4v",
+    "entry": "V4",
+    "id": "thr_lit_all_float32",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/a7/step2_toys.json",
+    "record_sha256": "e466cb66ad4ffbe7507220fc46108bc9d400611943e902510f810c4cf848ca04",
+    "source": "benchmark/ec_s4/v4/toys/a4v/thr_lit_all_float32",
+    "package": true
+   },
+   {
+    "set": "a4v",
+    "entry": "V5",
+    "id": "thr_lit_f64_float32_args",
+    "stack": "a4 (main before A7)",
+    "verdict": "VERIFIED-UNDER",
+    "record": "benchmark/ec_s4/v4/out/a7/step2_toys.json",
+    "record_sha256": "e466cb66ad4ffbe7507220fc46108bc9d400611943e902510f810c4cf848ca04",
+    "source": "benchmark/ec_s4/v4/toys/a4v/thr_lit_f64_float32_args",
+    "package": true
+   }
   ]
  }
 }

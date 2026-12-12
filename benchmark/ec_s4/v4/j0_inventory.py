@@ -34,6 +34,11 @@ J0 = OUT / "j0"
 YES = ("VERIFIED", "VERIFIED-UNDER")
 SC = "papers/scheme-claims/main.tex"
 WS = "papers/workshop-exact-checker/main.tex"
+# The reporting rule for VERIFIED-UNDER (amendment 20261211T134848Z part 5): every report naming that verdict carries
+# this sentence verbatim (tests/test_ec_s4_v4_a4n.py, PHYSICAL).
+PHYSICAL = ("hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common "
+            "case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error "
+            "bound would be its own amendment)")
 
 # ---------------------------------------------------------------------------------------------- hand-traced locations
 # kind: "yes-true"  = the text is true only if the yes verdicts it rests on are right (J0 reruns them);
@@ -47,12 +52,13 @@ PAPER_ITEMS = [
     dict(file=SC, anchor=r"in a reader under development two false \\textsf\{VERIFIED-UNDER\} verdicts", kind="yes-false",
          section="Abstract",
          text="We know of \\rn{faults.told} faults ..., and in a reader under development two false VERIFIED-UNDER "
-              "verdicts and two false V verdicts (all five fixed).",
-         macros=["faults.told"], rests=["fault8", "fault9", "fault10", "fault11"],
+              "verdicts and three false V verdicts (all six fixed).",
+         macros=["faults.told"], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
          records=["docs/FAULTS.md"],
-         note="The words 'two ... two ... (all five fixed)' are literals, not macros: they count fault rows, not "
-              "toys (two VERIFIED-UNDER faults, 8 and 9; two VERIFIED faults, 10 and 11); 'five' adds the checker's "
-              "'one a false V' of the same sentence. Fault 10's false REFUTED (R16) is not mentioned there."),
+         note="The words 'two ... three ... (all six fixed)' are literals, not macros: they count fault rows, not "
+              "toys (two VERIFIED-UNDER faults, 8 and 9; three VERIFIED faults, 10, 11 and 12, fault 12 being "
+              "VERIFIED-UNDER in the A4 stack); 'six' adds the checker's 'one a false V' of the same sentence. The "
+              "false REFUTED verdicts (fault 10's R16, the a7 toy D17 of fault 12) are not mentioned there."),
     dict(file=SC, anchor=r"\\emph\{Fault 8 \(2026-12-11\): a false", kind="yes-false", section="Trust: fault 8",
          text="Fault 8: A4 as merged gave VERIFIED-UNDER on W7, W8 (false); labels not true over their region on W1, "
               "W2 and at V1's sliver point; Julia's BigFloat point x=101/99, y=1 takes the series branch, "
@@ -113,10 +119,52 @@ PAPER_ITEMS = [
               "affected. ... Four of the new toys, whose method Julia does call, are refused too.",
          macros=[], rests=["sets@a6s", "r2"], records=["benchmark/ec_s4/v4/out/a6/s/STEP2_A6S.md"],
          note="'Four ... refused too' is no-only (UNKNOWN on toys whose Julia pick is the read method)."),
-    dict(file=SC, anchor=r"Faults 8,\s*$", kind="yes-false", section="Trust: faults 8-11 summary",
-         text="Faults 8, 9, 10 and 11 have one shape: each time the reader certified code it had not read, or code "
-              "Julia would not run ...",
-         macros=[], rests=["fault8", "fault9", "fault10", "fault11"], records=[]),
+    dict(file=SC, anchor=r"\\emph\{Fault 12 \(2026-12-12\): false \\V\{\} verdicts where Julia", kind="yes-false",
+         section="Trust: fault 12",
+         text="Fault 12: the fifth-fault sweep (53 toys F1-F53, on main at ce26492b): a false yes on 17 of the 53 in "
+              "each stack (16 in both, F48 full stack only, F2 A4 stack only), no false R; A7's own 35 toys: main "
+              "false on 12 in each stack.",
+         macros=[], rests=["fault12"],
+         records=["benchmark/ec_s4/v4/out/f5/main/toys_f5.json", "benchmark/ec_s4/v4/out/f5/main/julia_f5.json",
+                  "benchmark/ec_s4/v4/out/a7/main/toys_a7_main.json", "benchmark/ec_s4/v4/out/a7/julia_a7.json"],
+         note="Literals: '53', '17', 'Sixteen', 'F48', 'F2', '35', '12'. Of the 12 a7 toys per stack, 11 are false "
+              "yeses and D17 is a false REFUTED (section 3d)."),
+    dict(file=SC, anchor=r"give no false verdict in either stack, and the seven yeses left in each are entropy",
+         kind="yes-true", section="Trust: fault 12",
+         text="Rerun under A7, with the index allowlist of fault 10, the 53 sweep toys give no false verdict in either "
+              "stack, and the seven yeses left in each are entropy conservative in Julia.",
+         macros=[], rests=["sets@a7"],
+         records=["benchmark/ec_s4/v4/out/a7/f5/toys_f5_a7.json", "benchmark/ec_s4/v4/out/f5/main/julia_f5.json"],
+         note="The seven yeses per stack are the f5 keys still yes in 'main now (A7)' (section 3b)."),
+    dict(file=SC, anchor=r"more: on the toys V1, V4 and V5 of the A4 amendment", kind="yes-false",
+         section="Trust: fault 12",
+         text="A7's rerun of the existing sets found three more: on the toys V1, V4 and V5 of the A4 amendment, "
+              "main's VERIFIED-UNDER certified a flux whose only ln_mean takes BigFloat or Float32 arguments "
+              "(MethodError).",
+         macros=[], rests=["fault12"],
+         records=["benchmark/ec_s4/v4/out/a7/STEP2_A7.md", "benchmark/ec_s4/v4/out/a7/julia_existing.json",
+                  "benchmark/ec_s4/v4/out/a7/A4V_SCORING.md"]),
+    dict(file=SC, anchor=r"unchanged under A7, so no evaluated claim was affected", kind="yes-true",
+         section="Trust: fault 12",
+         text="Round 2 is unchanged under A7, so no evaluated claim was affected; three verdicts on evaluated sets "
+              "became U ...",
+         macros=[], rests=["sets@a7", "r2"], records=["benchmark/ec_s4/v4/out/a7/STEP2_A7.md"],
+         note="'three verdicts ... became U' is no-only."),
+    dict(file=SC, anchor=r"Faults 8 to 12 have one shape", kind="yes-false", section="Trust: faults 8-12 summary",
+         text="Faults 8 to 12 have one shape: each time the reader certified code it had not read, or code Julia "
+              "would not run ... five times, on 2026-12-11 and 2026-12-12, a rule that listed the bad cases let "
+              "unread code through.",
+         macros=[], rests=["fault8", "fault9", "fault10", "fault11", "fault12"], records=[]),
+    dict(file=SC, anchor=r"on scratch sources; none changed an evaluated claim", kind="yes-true",
+         section="Development: A reader of Julia source",
+         text="This reader is a prototype under active fault-finding. In two days we found five fault families in "
+              "it, faults 8 to 12 ...; none changed an evaluated claim.",
+         macros=[], rests=["fault8", "fault9", "fault10", "fault11", "fault12", "sets@a4-executed-threshold",
+                           "sets@a4-allowlist", "sets@ix", "sets@a6s", "sets@a7", "r2"],
+         records=[A4REC, "benchmark/ec_s4/v4/out/ix/STEP2_IX.md", "benchmark/ec_s4/v4/out/a6/s/STEP2_A6S.md",
+                  "benchmark/ec_s4/v4/out/a7/STEP2_A7.md"],
+         note="'five fault families' counts fault rows (yes-false); 'none changed an evaluated claim' is yes-true on "
+              "every set at each amendment's STEP 2."),
     dict(file=SC, anchor=r"the frozen reader says \\V\{\} of a method Julia", kind="yes-false",
          section="Development: A reader of Julia source",
          text="on our toy M6 ... the frozen reader says V of a method Julia never calls. The newer reader (v4 with "
@@ -145,32 +193,42 @@ PAPER_ITEMS = [
     dict(file=SC, anchor=r"This step gave a false \\textsf\{VERIFIED-UNDER\} on two of our toys", kind="yes-false",
          section="Development: A reader of Julia source",
          text="This step gave a false VERIFIED-UNDER on two of our toys in its first version (fault 8) and on five "
-              "more ... (fault 9), and the reader's index rule gave a wrong verdict on 27 (fault 10), and its method "
-              "resolution on three (fault 11); all four were found by our own toys and fixed by refusing.",
-         macros=[], rests=["fault8", "fault9", "fault10", "fault11"], records=[A4REC]),
-    dict(file=SC, anchor=r"one on the Lean path, one on the trajectory tool, four on the Julia source reader", kind="count",
-         section="Appendix: the rows of docs/FAULTS.md",
-         text="The \\rn{faults.told} faults ... are \\rn{faults.told.rows} rows: ..., four on the Julia source reader "
-              "(faults 8 to 11) ...",
-         macros=["faults.told", "faults.told.rows", "faults.rows"], rests=["fault8", "fault9", "fault10", "fault11"],
+              "more ... (fault 9), and the reader's index rule gave a wrong verdict on 27 (fault 10), its method "
+              "resolution on three (fault 11), and its reading of dispatch types, type annotations and package code "
+              "on 17 of the 53 toys of a sweep in each stack and on three of this step's own toys (fault 12); all "
+              "five were found by our own toys and fixed by refusing.",
+         macros=[], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
+         records=[A4REC, "benchmark/ec_s4/v4/out/a7/STEP2_A7.md"]),
+    dict(file=SC, anchor=r"in the checking itself: ten fixed \(one of them latent, five in a reader under development\)",
+         kind="count", section="Conclusions",
+         text="... the \\rn{faults.told} faults we know of in the checking itself: ten fixed (one of them latent, five "
+              "in a reader under development), one closed by a deny-list ...",
+         macros=["faults.told"], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
+         records=["docs/FAULTS.md"], note="Literals: 'ten', 'five'."),
+    dict(file=SC, anchor=r"one on the Lean path, one on the trajectory tool, five on the Julia source reader \(faults 8 to 12\)",
+         kind="count", section="Appendix: the rows of docs/FAULTS.md",
+         text="The \\rn{faults.told} faults ... are \\rn{faults.told.rows} rows: ..., five on the Julia source reader "
+              "(faults 8 to 12) ...",
+         macros=["faults.told", "faults.told.rows", "faults.rows"],
+         rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
          records=["docs/FAULTS.md"]),
     dict(file=WS, anchor=r"We know of \\rn\{faults\.told\} in the checking itself", kind="count",
          section="Known faults",
          text="We know of \\rn{faults.told} in the checking itself (of \\rn{faults.rows} fault-log rows): ... "
-              "(8)--(11) Four faults of one shape. A reader of Julia source ... certified code it had not read, or "
-              "code Julia would not run ... All four showed up on toys.",
-         macros=["faults.told", "faults.rows"], rests=["fault8", "fault9", "fault10", "fault11"],
+              "(8)--(12) Five faults of one shape in a prototype Julia-source reader ... that certified code it had "
+              "not read or Julia would not run ... Found 2026-12-11/12, four by our toy sweeps.",
+         macros=["faults.told", "faults.rows"], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
          records=["docs/FAULTS.md"]),
-    dict(file=WS, anchor=r"four showed up on toys\. Rerunning the evaluated rounds changed no claim", kind="yes-true",
-         section="Known faults",
-         text="Rerunning the evaluated rounds changed no claim. Each fix moved the reader to refuse-by-default for "
-              "that construct.",
-         macros=[], rests=["sets@a4-executed-threshold", "sets@a4-allowlist", "sets@ix", "sets@a6s", "r2"],
-         records=[A4REC, "benchmark/ec_s4/v4/out/ix/STEP2_IX.md", "benchmark/ec_s4/v4/out/a6/s/STEP2_A6S.md"]),
+    dict(file=WS, anchor=r"sweeps; no evaluated claim changed\. Each was closed by a refuse-by-default rule",
+         kind="yes-true", section="Known faults",
+         text="no evaluated claim changed. Each was closed by a refuse-by-default rule.",
+         macros=[], rests=["sets@a4-executed-threshold", "sets@a4-allowlist", "sets@ix", "sets@a6s", "sets@a7", "r2"],
+         records=[A4REC, "benchmark/ec_s4/v4/out/ix/STEP2_IX.md", "benchmark/ec_s4/v4/out/a6/s/STEP2_A6S.md",
+                  "benchmark/ec_s4/v4/out/a7/STEP2_A7.md"]),
     dict(file=WS, anchor=r"\\code\{faults\.rows\}, \\code\{faults\.told\} & the table of", kind="count",
          section="Appendix: sources of numbers",
          text="faults.rows, faults.told: the table of docs/FAULTS.md (known_faults).",
-         macros=["faults.rows", "faults.told"], rests=["fault8", "fault9", "fault10", "fault11"],
+         macros=["faults.rows", "faults.told"], rests=["fault8", "fault9", "fault10", "fault11", "fault12"],
          records=["docs/FAULTS.md"]),
 ]
 
@@ -183,11 +241,15 @@ DOC_ITEMS = [
          text="Row: fault 10 (false VERIFIED on B and R toys, false REFUTED on R16).", rests=["fault10"]),
     dict(file="docs/FAULTS.md", anchor=r"\| 2026-12-11 \| A fourth fault of the Julia source reader", kind="yes-false",
          text="Row: fault 11 (false VERIFIED on K1, S1, S2).", rests=["fault11"]),
+    dict(file="docs/FAULTS.md", anchor=r"\| 2026-12-12 \| A fifth fault of the Julia source reader", kind="yes-false",
+         text="Row: fault 12 (false VERIFIED / VERIFIED-UNDER on 17 of the 53 f5 toys per stack, 12 a7 toys per "
+              "stack, a4v V1, V4, V5); also 'no evaluated claim affected', yes-true on every set at A7's STEP 2.",
+         rests=["fault12", "sets@a7", "r2"]),
     dict(file="docs/TRUST.md", anchor=r"^### Known failures of the checking outside the package", kind="yes-false",
-         text="Four bullets (faults 8-11), each also saying 'on no eval-set target (STEP 2: no verdict ... change on "
+         text="Five bullets (faults 8-12), each also saying 'on no eval-set target (STEP 2: no verdict ... change on "
               "any set; no evaluated claim affected)', which is yes-true on every set.",
-         rests=["fault8", "fault9", "fault10", "fault11", "sets@a4-executed-threshold", "sets@a4-allowlist",
-                "sets@ix", "sets@a6s", "r2"]),
+         rests=["fault8", "fault9", "fault10", "fault11", "fault12", "sets@a4-executed-threshold",
+                "sets@a4-allowlist", "sets@ix", "sets@a6s", "sets@a7", "r2"]),
 ]
 
 # The toys the papers cite as false yeses (hand-traced from the paper text): group -> (toy set, record on main,
@@ -202,6 +264,17 @@ CITED_FALSE = {
     "fault11a": ("a6s", "a6/s/main/toys_a6s.json", "v4a6", ["S1", "S2"]),
     "fault11b": ("a6", "a6/toys_a6.json", "frozen", ["K1"]),
     "a6-M6": ("a6", "a6/toys_a6.json", "frozen", ["M6"]),
+    # fault 12: the fifth-fault sweep on main at ce26492b (17 per stack), A7's own toys on main (12 per stack, D17 a
+    # false REFUTED), and the a4v toys A7's STEP 2 found (its 'main before A7' rows)
+    "fault12a": ("f5", "f5/main/toys_f5.json", "s6", ["F11", "F12", "F17", "F19", "F22", "F30", "F34", "F35", "F36",
+                                                      "F38", "F39", "F47", "F48", "F49", "F50", "F52", "F53"]),
+    "fault12b": ("f5", "f5/main/toys_f5.json", "s4", ["F2", "F11", "F12", "F17", "F19", "F22", "F30", "F34", "F35",
+                                                      "F36", "F38", "F39", "F47", "F49", "F50", "F52", "F53"]),
+    "fault12c": ("a7", "a7/main/toys_a7_main.json", "s6", ["D4", "D5", "D10", "D13", "D16", "D17", "N4", "N5", "P6",
+                                                           "P7", "P9", "P12"]),
+    "fault12d": ("a7", "a7/main/toys_a7_main.json", "s4", ["D5", "D6", "D8", "D10", "D13", "D17", "N4", "N5", "P6",
+                                                           "P7", "P9", "P12"]),
+    "fault12e": ("a4v", "a7/step2_toys.json", "step2:a4/a4v", ["V1", "V4", "V5"]),
 }
 
 # ------------------------------------------------------------------------------------------------------- helpers
@@ -388,7 +461,10 @@ def yes_rows():
     for g, (s, recp, stack_key, entries) in CITED_FALSE.items():
         p = OUT / recp
         d = jload(p)
-        rr = d["rows"] if isinstance(d, dict) and "rows" in d else (d if isinstance(d, list) else d[s])
+        if stack_key and stack_key.startswith("step2:"):
+            rr = d[stack_key.split(":", 1)[1]]["rows_main"]
+        else:
+            rr = d["rows"] if isinstance(d, dict) and "rows" in d else (d if isinstance(d, list) else d[s])
         if isinstance(rr, dict):
             rr = rr[s]
         by_entry = {man[s].get(r["id"]): r for r in rr}
@@ -397,6 +473,12 @@ def yes_rows():
             if stack_key == "frozen":
                 v = r["expected"].get("frozen")
                 stack = "frozen"
+            elif stack_key and stack_key.startswith("step2:"):
+                v = r["counted"]
+                stack = "a4 (main before A7)"
+            elif stack_key in ("s6", "s4"):
+                v = r[stack_key]["counted"]
+                stack = {"s6": "a6 (main before A7)", "s4": "a4 (main before A7)"}[stack_key]
             elif stack_key:
                 v = r[stack_key]["counted"]
                 stack = {"a2": "v4 (a2 and a6 stacks)", "v4a6": "a6"}[stack_key]
@@ -435,6 +517,8 @@ def build():
     w("")
     w("Generated by `benchmark/ec_s4/v4/j0_inventory.py` (rerun it; `--check` compares). Read-only: no paper, doc, "
       "reader, prereg entry or record was edited. Records are cited by path and sha256, and paper lines by number, as they are on the tree it was generated on (the test checks the anchors and the yes list, not these line numbers).")
+    w("")
+    w("VERIFIED-UNDER (every mention below; reporting rule, amendment 20261211T134848Z part 5): " + PHYSICAL + ".")
     w("")
     w("Reader verdict words: V = VERIFIED, VU = VERIFIED-UNDER, R = REFUTED, U = UNKNOWN. A 'yes' is V or VU. "
       "Stacks: frozen = the frozen reader (tree 9f067313 for round 2 / C3); a6 = v4 + tripwire + dispatch step A6 "
@@ -512,7 +596,8 @@ def build():
       "the same set (the toy sets added by an amendment join its own STEP 2 and later ones). The list below is that "
       "superset, plus 'main now (A7)'.")
     w("- `which` (yes-true): the frozen reader's yes verdicts on the which.json cases (section 3c).")
-    w("- `fault8` ... `fault11`, `a6-M6` (yes-false): section 3d.")
+    w("- `fault8` ... `fault12`, `a6-M6` (yes-false): section 3d.")
+    w("- `sets@a7`: A7's STEP 2; its 'main now (A7)' column below is the latest record of the a6 and a4 stacks.")
     w("- `a4v-V1`: V1 (`thr_lit_bigfloat_sliver`), VU at merge, now U under A7; its sliver number is a Julia helper "
       "evaluation, not a reader yes.")
     w("- `r2-loss` (no-only): section 4.")
@@ -597,7 +682,7 @@ def build():
     w(f"Yes verdicts among them: {nfalse} of {sum(len(x) for x in cited.values())}. Not yes on record: "
       f"{', '.join(notyes)}. Of Z1-Z12 the paper calls only Z2, Z4-Z7 false; the other VU (Z1, Z3, Z8, Z9, Z11, Z12) "
       "were yes-true at the time, none with a live Julia label, and are refused since 0c1a5a29 except where 3b lists "
-      "them. For K1 and M6 the yes is the frozen reader's "
+      "them. D17 (a7 toys, both stacks) is fault 12's false REFUTED among A7's own toys. For K1 and M6 the yes is the frozen reader's "
       "(`expected.frozen` in out/a6/toys_a6.json, as the paper's 'frozen reader says V' / A6's disclosed gap); K1's "
       "false V on the v4 a6 stack before 3cf14112 is in `out/a6/s/main/` only as S1/S2 (fault 11 names K1 as the "
       "same case).")
@@ -656,7 +741,7 @@ def build():
                              if kinds[(paper, k)]) + f"); {len(ms)} macros: "
                  + ", ".join(f"`{m}` = {nums[paper].get(m, '?')}" for m in ms) + ". No table, figure or "
                  "generated \\input rests on a reader verdict.")
-    c.append(f"- Docs: {len(DOC_ITEMS)} locations (4 rows of docs/FAULTS.md, 1 section of 4 bullets in "
+    c.append(f"- Docs: {len(DOC_ITEMS)} locations (5 rows of docs/FAULTS.md, 1 section of 5 bullets in "
              "docs/TRUST.md); README.md and other docs/: none.")
     now_keys = {(k[0], k[1]) for k in keys if is_now(rows[k])}
     now_never = {x for x in now_keys if best(jl(*x)) != "E2E"}
@@ -667,7 +752,7 @@ def build():
     c.append(f"- Still yes on the latest record ('main now'): {len(now_keys)} distinct keys, {len(now_keys) - len(now_never)} "
              f"with a live E2E label (all EC / reference), {len(now_never)} without. Yes with a non-EC E2E label still "
              f"yes now: {len(bad_now)}.")
-    c.append(f"- Yes verdicts the papers cite as false: {nfalse} (section 3d); they are what faults 8-11 and M6 "
+    c.append(f"- Yes verdicts the papers cite as false: {nfalse} (section 3d); they are what faults 8-12 and M6 "
              "describe, and Julia (E2E or which()/helper) already shows them false where a label exists.")
     c.append("")
     c.append("Top level, by paper section (details in section 1):")
