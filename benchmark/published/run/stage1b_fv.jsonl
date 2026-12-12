@@ -1,0 +1,3706 @@
+{
+ "scheme": "Hesthaven (6.9) Engquist-Osher flux, f = u^2: monotone for lam*max|f'(u)| <= 1",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "u^2",
+    "f(u)": "u^2",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": []
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "1/2*sqrt(uL^2)*uL - 1/2*sqrt(uR^2)*uR + 1/2*uL^2 + 1/2*uR^2",
+    "flux_potential_Phi(_x,_y)": "-1/2*sqrt(_x^2)*_x*lam + 1/2*sqrt(_y^2)*_y*lam - 1/2*_x^2*lam - 1/2*_y^2*lam",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  },
+  {
+   "check": "monotonicity",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "monotone: H(um1, u0, up1) is non-decreasing in each argument for lam > 0 and states with lam*|f'(u)| <= 1",
+   "detail": "every partial of H is >= 0 on each of 8 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+   "witness": {
+    "H": "-sqrt(u0^2)*lam*u0 + 1/2*sqrt(um1^2)*lam*um1 + 1/2*sqrt(up1^2)*lam*up1 + 1/2*lam*um1^2 - 1/2*lam*up1^2 + u0",
+    "region": [
+     "-2*lam*um1 + 1 >= 0",
+     "2*lam*um1 + 1 >= 0",
+     "-2*lam*u0 + 1 >= 0",
+     "2*lam*u0 + 1 >= 0",
+     "-2*lam*up1 + 1 >= 0",
+     "2*lam*up1 + 1 >= 0",
+     "lam > 0"
+    ],
+    "scaling": "w_m1 = lam*um1, w_0 = lam*u0, w_p1 = lam*up1",
+    "cells": [
+     {
+      "cell": [
+       "u0 >= 0",
+       "up1 >= 0",
+       "um1 >= 0"
+      ],
+      "H": "-lam*u0^2 + lam*um1^2 + u0",
+      "partials": {
+       "um1": {
+        "dH/dum1": "2*lam*um1",
+        "lam^0*dH/dum1 in w": "2*w_m1",
+        "certificate": {
+         "farkas": "2*w_m1 = 0 + 2*(w_m1)",
+         "multipliers": {
+          "w_m1": "2"
+         },
+         "remainder": "0"
+        }
+       },
+       "u0": {
+        "dH/du0": "-2*lam*u0 + 1",
+        "lam^0*dH/du0 in w": "-2*w_0 + 1",
+        "certificate": {
+         "farkas": "-2*w_0 + 1 = 0 + 1*(-2*w_0 + 1)",
+         "multipliers": {
+          "-2*w_0 + 1": "1"
+         },
+         "remainder": "0"
+        }
+       },
+       "up1": {
+        "dH/dup1": "0",
+        "lam^0*dH/dup1 in w": "0",
+        "certificate": {
+         "coordinates": "uL, uR",
+         "in_coordinates": "0"
+        }
+       }
+      }
+     },
+     {
+      "cell": [
+       "u0 >= 0",
+       "up1 >= 0",
+       "-um1 >= 0"
+      ],
+      "H": "-lam*u0^2 + u0",
+      "partials": {
+       "um1": {
+        "dH/dum1": "0",
+        "lam^0*dH/dum1 in w": "0",
+        "certificate": {
+         "coordinates": "uL, uR",
+         "in_coordinates": "0"
+        }
+       },
+       "u0": {
+        "dH/du0": "-2*lam*u0 + 1",
+        "lam^0*dH/du0 in w": "-2*w_0 + 1",
+        "certificate": {
+         "farkas": "-2*w_0 + 1 = 0 + 1*(-2*w_0 + 1)",
+         "multipliers": {
+          "-2*w_0 + 1": "1"
+         },
+         "remainder": "0"
+        }
+       },
+       "up1": {
+        "dH/dup1": "0",
+        "lam^0*dH/dup1 in w": "0",
+        "certificate": {
+         "coordinates": "uL, uR",
+         "in_coordinates": "0"
+        }
+       }
+      }
+     },
+     {
+      "cell": [
+       "u0 >= 0",
+       "-up1 >= 0",
+       "um1 >= 0"
+      ],
+      "H": "-lam*u0^2 + lam*um1^2 - lam*up1^2 + u0",
+      "partials": {
+       "um1": {
+        "dH/dum1": "2*lam*um1",
+        "lam^0*dH/dum1 in w": "2*w_m1",
+        "certificate": {
+         "farkas": "2*w_m1 = 0 + 2*(w_m1)",
+         "multipliers": {
+          "w_m1": "2"
+         },
+         "remainder": "0"
+        }
+       },
+       "u0": {
+        "dH/du0": "-2*lam*u0 + 1",
+        "lam^0*dH/du0 in w": "-2*w_0 + 1",
+        "certificate": {
+         "farkas": "-2*w_0 + 1 = 0 + 1*(-2*w_0 + 1)",
+         "multipliers": {
+          "-2*w_0 + 1": "1"
+         },
+         "remainder": "0"
+        }
+       },
+       "up1": {
+        "dH/dup1": "-2*lam*up1",
+        "lam^0*dH/dup1 in w": "-2*w_p1",
+        "certificate": {
+         "farkas": "-2*w_p1 = 0 + 2*(-w_p1)",
+         "multipliers": {
+          "-w_p1": "2"
+         },
+         "remainder": "0"
+        }
+       }
+      }
+     },
+     {
+      "cell": [
+       "u0 >= 0",
+       "-up1 >= 0",
+       "-um1 >= 0"
+      ],
+      "H": "-lam*u0^2 - lam*up1^2 + u0",
+      "partials": {
+       "um1": {
+        "dH/dum1": "0",
+        "lam^0*dH/dum1 in w": "0",
+        "certificate": {
+         "coordinates": "uL, uR",
+         "in_coordinates": "0"
+        }
+       },
+       "u0": {
+        "dH/du0": "-2*lam*u0 + 1",
+        "lam^0*dH/du0 in w": "-2*w_0 + 1",
+        "certificate": {
+         "farkas": "-2*w_0 + 1 = 0 + 1*(-2*w_0 + 1)",
+         "multipliers": {
+          "-2*w_0 + 1": "1"
+         },
+         "remainder": "0"
+        }
+       },
+       "up1": {
+        "dH/dup1": "-2*lam*up1",
+        "lam^0*dH/dup1 in w": "-2*w_p1",
+        "certificate": {
+         "farkas": "-2*w_p1 = 0 + 2*(-w_p1)",
+         "multipliers": {
+          "-w_p1": "2"
+         },
+         "remainder": "0"
+        }
+       }
+      }
+     },
+     {
+      "cell": [
+       "-u0 >= 0",
+       "up1 >= 0",
+       "um1 >= 0"
+      ],
+      "H": "lam*u0^2 + lam*um1^2 + u0",
+      "partials": {
+       "um1": {
+        "dH/dum1": "2*lam*um1",
+        "lam^0*dH/dum1 in w": "2*w_m1",
+        "certificate": {
+         "farkas": "2*w_m1 = 0 + 2*(w_m1)",
+         "multipliers": {
+          "w_m1": "2"
+         },
+         "remainder": "0"
+        }
+       },
+       "u0": {
+        "dH/du0": "2*lam*u0 + 1",
+        "lam^0*dH/du0 in w": "2*w_0 + 1",
+        "certificate": {
+         "farkas": "2*w_0 + 1 = 0 + 1*(2*w_0 + 1)",
+         "multipliers": {
+          "2*w_0 + 1": "1"
+         },
+         "remainder": "0"
+        }
+       },
+       "up1": {
+        "dH/dup1": "0",
+        "lam^0*dH/dup1 in w": "0",
+        "certificate": {
+         "coordinates": "uL, uR",
+         "in_coordinates": "0"
+        }
+       }
+      }
+     },
+     {
+      "cell": [
+       "-u0 >= 0",
+       "up1 >= 0",
+       "-um1 >= 0"
+      ],
+      "H": "lam*u0^2 + u0",
+      "partials": {
+       "um1": {
+        "dH/dum1": "0",
+        "lam^0*dH/dum1 in w": "0",
+        "certificate": {
+         "coordinates": "uL, uR",
+         "in_coordinates": "0"
+        }
+       },
+       "u0": {
+        "dH/du0": "2*lam*u0 + 1",
+        "lam^0*dH/du0 in w": "2*w_0 + 1",
+        "certificate": {
+         "farkas": "2*w_0 + 1 = 0 + 1*(2*w_0 + 1)",
+         "multipliers": {
+          "2*w_0 + 1": "1"
+         },
+         "remainder": "0"
+        }
+       },
+       "up1": {
+        "dH/dup1": "0",
+        "lam^0*dH/dup1 in w": "0",
+        "certificate": {
+         "coordinates": "uL, uR",
+         "in_coordinates": "0"
+        }
+       }
+      }
+     },
+     {
+      "cell": [
+       "-u0 >= 0",
+       "-up1 >= 0",
+       "um1 >= 0"
+      ],
+      "H": "lam*u0^2 + lam*um1^2 - lam*up1^2 + u0",
+      "partials": {
+       "um1": {
+        "dH/dum1": "2*lam*um1",
+        "lam^0*dH/dum1 in w": "2*w_m1",
+        "certificate": {
+         "farkas": "2*w_m1 = 0 + 2*(w_m1)",
+         "multipliers": {
+          "w_m1": "2"
+         },
+         "remainder": "0"
+        }
+       },
+       "u0": {
+        "dH/du0": "2*lam*u0 + 1",
+        "lam^0*dH/du0 in w": "2*w_0 + 1",
+        "certificate": {
+         "farkas": "2*w_0 + 1 = 0 + 1*(2*w_0 + 1)",
+         "multipliers": {
+          "2*w_0 + 1": "1"
+         },
+         "remainder": "0"
+        }
+       },
+       "up1": {
+        "dH/dup1": "-2*lam*up1",
+        "lam^0*dH/dup1 in w": "-2*w_p1",
+        "certificate": {
+         "farkas": "-2*w_p1 = 0 + 2*(-w_p1)",
+         "multipliers": {
+          "-w_p1": "2"
+         },
+         "remainder": "0"
+        }
+       }
+      }
+     },
+     {
+      "cell": [
+       "-u0 >= 0",
+       "-up1 >= 0",
+       "-um1 >= 0"
+      ],
+      "H": "lam*u0^2 - lam*up1^2 + u0",
+      "partials": {
+       "um1": {
+        "dH/dum1": "0",
+        "lam^0*dH/dum1 in w": "0",
+        "certificate": {
+         "coordinates": "uL, uR",
+         "in_coordinates": "0"
+        }
+       },
+       "u0": {
+        "dH/du0": "2*lam*u0 + 1",
+        "lam^0*dH/du0 in w": "2*w_0 + 1",
+        "certificate": {
+         "farkas": "2*w_0 + 1 = 0 + 1*(2*w_0 + 1)",
+         "multipliers": {
+          "2*w_0 + 1": "1"
+         },
+         "remainder": "0"
+        }
+       },
+       "up1": {
+        "dH/dup1": "-2*lam*up1",
+        "lam^0*dH/dup1 in w": "-2*w_p1",
+        "certificate": {
+         "farkas": "-2*w_p1 = 0 + 2*(-w_p1)",
+         "multipliers": {
+          "-w_p1": "2"
+         },
+         "remainder": "0"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "assumptions": [
+    "lam = dt/dx > 0",
+    "every state u in the stencil has lam*|f'(u)| <= 1",
+    "|x| = sqrt(x^2) is split into the cases x >= 0 and x <= 0"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "monotone_under_cfl",
+   "statement": "H is non-decreasing in each argument for states with lam*|f'(u)| <= c",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": [
+    {
+     "check": "monotonicity",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "lam = dt/dx > 0",
+    "every state u in the stencil has lam*|f'(u)| <= 1",
+    "|x| = sqrt(x^2) is split into the cases x >= 0 and x <= 0"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "Hesthaven Theorem 8.4 (Harten): C_{j+1/2}, D_{j+1/2} >= 0 and C_{j+1/2} + D_{j+1/2} <= 1 give TVD",
+ "checks": [
+  {
+   "check": "incremental_form_tvd",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "every scheme v_j = u_j + C_{j+1/2} (u_j+1 - u_j) - D_{j-1/2} (u_j - u_j-1) on the periodic grid with C_{j+1/2} = d, D_{j+1/2} = c at quantities meeting c >= 0, d >= 0, c + d <= 1 at each interface, is TVD (TV(v) <= TV(u))",
+   "detail": "the conditions imply every hypothesis of PhysVerify.Harten.tvd_incremental_form_meaning (3 targets: C >= 0, D >= 0, C + D <= 1; each certified exactly: C >= 0 by Farkas, D >= 0 by Farkas, C + D <= 1 by Farkas), so Harten's lemma: TV(v) <= TV(u); a point of the class: c = 1, d = 0",
+   "witness": {
+    "certificates": {
+     "C >= 0": {
+      "method": "Farkas",
+      "remainder": "0",
+      "multipliers": {
+       "d >= 0": "1"
+      }
+     },
+     "D >= 0": {
+      "method": "Farkas",
+      "remainder": "0",
+      "multipliers": {
+       "c >= 0": "1"
+      }
+     },
+     "C + D <= 1": {
+      "method": "Farkas",
+      "remainder": "0",
+      "multipliers": {
+       "-c - d + 1 >= 0": "1"
+      }
+     }
+    },
+    "member": {
+     "c": "1",
+     "d": "0"
+    }
+   },
+   "assumptions": [
+    "one explicit step on the periodic grid (Harten's lemma holds as well for data of compact support, by embedding them in a periodic grid larger than their support plus the stencil); at each interface the quantities are any point of the stated conditions, chosen in any way (they may depend on the data)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "tvd_incremental_form",
+   "statement": "every scheme in incremental form whose coefficients C, D (or viscosity Q, nu) meet the stated conditions at each interface is TVD (Harten's lemma)",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "incremental_form_tvd"
+   ],
+   "evidence": [
+    {
+     "check": "incremental_form_tvd",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "decided both ways for the class: VERIFIED when the conditions imply every hypothesis of PhysVerify.Harten.tvd_incremental_form_meaning (each target certified exactly: a Farkas certificate over the conditions and products of up to three affine ones, replayed, or Sturm sequences in one variable) and a point of the class is found; REFUTED only with a member of the class (constant coefficients at a violating point, or two points alternating) and periodic rational data whose TV rises in one step (Fractions, replayed); anything else is UNKNOWN. The lemma is sufficient: a scheme outside the class may still have the property, and 'only if' readings are not this kind",
+    "one explicit step on the periodic grid (Harten's lemma holds as well for data of compact support, by embedding them in a periodic grid larger than their support plus the stencil); at each interface the quantities are any point of the stated conditions, chosen in any way (they may depend on the data)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "Hesthaven Example 4.4: Lax-Friedrichs flux for f = u^2 with alpha = 1/lam: consistent",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "u^2",
+    "f(u)": "u^2",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": [
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ]
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "1/2*lam^-1*uL - 1/2*lam^-1*uR + 1/2*uL^2 + 1/2*uR^2",
+    "flux_potential_Phi(_x,_y)": "-1/2*_x - 1/2*_x^2*lam + 1/2*_y - 1/2*_y^2*lam",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0",
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  }
+ ],
+ "claims": [
+  {
+   "claim": "consistent",
+   "statement": "the numerical flux is consistent: F(u, u) = f(u)",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "consistency"
+   ],
+   "evidence": [
+    {
+     "check": "consistency",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "Hesthaven Example 4.4: Lax-Wendroff flux for f = u^2: consistent",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "u^2",
+    "f(u)": "u^2",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": []
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "-1/2*lam*uL*uR^2 + 1/2*lam*uL^2*uR + 1/2*lam*uL^3 - 1/2*lam*uR^3 + 1/2*uL^2 + 1/2*uR^2",
+    "flux_potential_Phi(_x,_y)": "1/2*_x*_y^2*lam^2 - 1/2*_x^2*_y*lam^2 - 1/2*_x^2*lam - 1/2*_x^3*lam^2 - 1/2*_y^2*lam + 1/2*_y^3*lam^2",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  }
+ ],
+ "claims": [
+  {
+   "claim": "consistent",
+   "statement": "the numerical flux is consistent: F(u, u) = f(u)",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "consistency"
+   ],
+   "evidence": [
+    {
+     "check": "consistency",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "Hesthaven (6.2) with piecewise-constant states (the Roe flux (4.4)), f = u^2: entropy-solution selection",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "u^2",
+    "f(u)": "u^2",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": []
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "1/2*sqrt(2*uL*uR + uL^2 + uR^2)*uL - 1/2*sqrt(2*uL*uR + uL^2 + uR^2)*uR + 1/2*uL^2 + 1/2*uR^2",
+    "flux_potential_Phi(_x,_y)": "-1/2*sqrt(2*_x*_y + _x^2 + _y^2)*_x*lam + 1/2*sqrt(2*_x*_y + _x^2 + _y^2)*_y*lam - 1/2*_x^2*lam - 1/2*_y^2*lam",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  },
+  {
+   "check": "steady_nonentropy_step",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "no steady non-entropy step: no Riemann data uL < uR with f'(uL) < f'(uR) is an exact fixed point of the update at every lam = dt/dx > 0 (necessary for selecting the entropy solution)",
+   "detail": "the step uL = -1 | uR = 1 is an exact fixed point of the update at every dt/dx (candidate pair); f'(uL) = -2 < f'(uR) = 2, so the entropy solution is the rarefaction fan, not this step",
+   "witness": {
+    "uL": "-1",
+    "uR": "1",
+    "found_by": "candidate pair",
+    "identities": {
+     "H(uL, uL, uL)": "H(-1, -1, -1) - -1 = 0 in lam",
+     "H(uR, uR, uR)": "H(1, 1, 1) - 1 = 0 in lam",
+     "H(uL, uL, uR)": "H(-1, -1, 1) - -1 = 0 in lam",
+     "H(uL, uR, uR)": "H(-1, 1, 1) - 1 = 0 in lam"
+    },
+    "f''(u)": "2",
+    "f'(uL)": "-2",
+    "f'(uR)": "2",
+    "f(uL)": "1",
+    "f(uR)": "1"
+   },
+   "assumptions": [
+    "f is convex (f'' = 2 >= 0 by form) and f'(uL) < f'(uR): for this data the entropy solution is the rarefaction fan, not the stationary step",
+    "the jump sits at a cell interface (x0 = 0) on every grid, so the step is represented exactly for every dx; the grid is infinite or its boundaries are transmissive",
+    "information: f(uL) = f(uR) = 1 and conservation is verified, so the frozen step is an expansion-shock weak solution"
+   ]
+  },
+  {
+   "check": "stationary_rh_violation",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "no stationary jump violates Rankine-Hugoniot: no Riemann data uL | uR with f(uL) != f(uR) is an exact fixed point of the update at every dt/dx (necessary for every bounded limit being a weak solution, and for the limit being the entropy solution)",
+   "detail": "no fixed-point step among 18 rational pairs with f(uL) != f(uR) (the shock-study pairs, then a small grid); a failed search proves nothing, so this decides nothing",
+   "witness": {},
+   "assumptions": []
+  }
+ ],
+ "claims": [
+  {
+   "claim": "selects_entropy_solution",
+   "statement": "the limit of the scheme is the entropy solution, not another weak solution",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "steady_nonentropy_step"
+   ],
+   "evidence": [
+    {
+     "check": "steady_nonentropy_step",
+     "relation": "NECESSARY",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    },
+    {
+     "check": "stationary_rh_violation",
+     "relation": "NECESSARY",
+     "status": "NOT_APPLICABLE",
+     "polarity": "unknown",
+     "guarantee": "empirical",
+     "gives": "UNKNOWN"
+    }
+   ],
+   "assumes": [
+    "a scheme with a steady non-entropy step converges, trivially, to that step on its Riemann data (a non-entropy weak solution if the scheme is conservative and f(uL) = f(uR), otherwise not even a weak solution); for convex f with f'(uL) < f'(uR) the entropy solution is the rarefaction fan, so the limit is not the entropy solution",
+    "f is convex (f'' = 2 >= 0 by form) and f'(uL) < f'(uR): for this data the entropy solution is the rarefaction fan, not the stationary step",
+    "the jump sits at a cell interface (x0 = 0) on every grid, so the step is represented exactly for every dx; the grid is infinite or its boundaries are transmissive",
+    "information: f(uL) = f(uR) = 1 and conservation is verified, so the frozen step is an expansion-shock weak solution"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "Lax-Friedrichs, linear advection a = 1: von Neumann stable for 1 <= nu <= 2 (read negated: unstable above nu = 1)",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "u",
+    "f(u)": "u",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": [
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ]
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "1/2*lam^-1*uL - 1/2*lam^-1*uR + 1/2*uL + 1/2*uR",
+    "flux_potential_Phi(_x,_y)": "-1/2*_x*lam - 1/2*_x - 1/2*_y*lam + 1/2*_y",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0",
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  },
+  {
+   "check": "von_neumann",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "von Neumann stable: |g(theta)|^2 <= 1 for every theta and every nu = a*dt/dx in [1, 2]",
+   "detail": "|g|^2 = 4 > 1 at nu = 2 (lam = 2), cos(theta) = 0",
+   "witness": {
+    "nu": "1*lam (a = 1)",
+    "coefficients": {
+     "um1": "1/2*nu + 1/2",
+     "u0": "0",
+     "up1": "-1/2*nu + 1/2"
+    },
+    "z": "cos(theta)",
+    "|g|^2": "-nu^2*z^2 + nu^2 + z^2",
+    "1 - |g|^2": "nu^2*z^2 - nu^2 - z^2 + 1",
+    "factored": "(1 - z)^1 * (1 + z)^1 * Q",
+    "Q": "-nu^2 + 1",
+    "counterexample": {
+     "nu": "2",
+     "lam": "2",
+     "z = cos(theta)": "0",
+     "|g|^2": "4",
+     "1 - |g|^2": "-3"
+    }
+   },
+   "assumptions": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself",
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "von_neumann_stable_under_cfl",
+   "statement": "|g(theta)| <= 1 for every theta and every nu = a*dt/dx in the claimed range",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": [
+    {
+     "check": "von_neumann",
+     "relation": "EQUIVALENT",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    }
+   ],
+   "assumes": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself",
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "Lax-Friedrichs, linear advection a = 1: von Neumann stable for 0 <= nu <= 1",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "u",
+    "f(u)": "u",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": [
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ]
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "1/2*lam^-1*uL - 1/2*lam^-1*uR + 1/2*uL + 1/2*uR",
+    "flux_potential_Phi(_x,_y)": "-1/2*_x*lam - 1/2*_x - 1/2*_y*lam + 1/2*_y",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0",
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  },
+  {
+   "check": "von_neumann",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "von Neumann stable: |g(theta)|^2 <= 1 for every theta and every nu = a*dt/dx in [0, 1]",
+   "detail": "1 - |g|^2 = (1 - z)^1 * (1 + z)^1 * Q with Q >= 0 certified on 1 box(es)",
+   "witness": {
+    "nu": "1*lam (a = 1)",
+    "coefficients": {
+     "um1": "1/2*nu + 1/2",
+     "u0": "0",
+     "up1": "-1/2*nu + 1/2"
+    },
+    "z": "cos(theta)",
+    "|g|^2": "-nu^2*z^2 + nu^2 + z^2",
+    "1 - |g|^2": "nu^2*z^2 - nu^2 - z^2 + 1",
+    "factored": "(1 - z)^1 * (1 + z)^1 * Q",
+    "Q": "-nu^2 + 1",
+    "certificate": {
+     "boxes": [
+      {
+       "nu": [
+        "0",
+        "1"
+       ],
+       "z": [
+        "-1",
+        "1"
+       ],
+       "bernstein": [
+        [
+         "1",
+         "1",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "rule": "every tensor Bernstein coefficient of Q on each box is >= 0, and the boxes cover [lo, hi] x [-1, 1]; the stripped factors are >= 0 for z in [-1, 1]"
+    }
+   },
+   "assumptions": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself",
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "von_neumann_stable_under_cfl",
+   "statement": "|g(theta)| <= 1 for every theta and every nu = a*dt/dx in the claimed range",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": [
+    {
+     "check": "von_neumann",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself",
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "LeVeque 2002: the one-limiter class phi = minmod(1, theta), phi = 0 for theta <= 0: TVD for 0 <= nu <= 1",
+ "checks": [
+  {
+   "check": "limiter_class",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "every flux-limited scheme with a limiter meeting r <= phi(r) <= r on (0, 1]; 1 <= phi(r) <= 1 on [1, inf); phi(r) = 0 for r <= 0 is TVD for 0 <= nu <= 1",
+   "detail": "the bounds imply every hypothesis of PhysVerify.Harten.tvd_limiter_class_meaning with nu_max = 1 (8 piece-target pairs, each a polynomial >= 0 certified by Sturm sequences)",
+   "witness": {
+    "sturm": {
+     "r <= 0: phi(r) >= 0 on (-inf, 0]": {
+      "polynomial >= 0": "0",
+      "certificate": {
+       "method": "p = 0"
+      }
+     },
+     "r <= 0: phi(r) <= 0 on (-inf, 0]": {
+      "polynomial >= 0": "0",
+      "certificate": {
+       "method": "p = 0"
+      }
+     },
+     "r > 0: phi(r) >= 0 on (0, 1]": {
+      "polynomial >= 0": "r",
+      "certificate": {
+       "method": "square-free decomposition + Sturm",
+       "leading": "1",
+       "factors": [
+        {
+         "multiplicity": 1,
+         "factor": "nu"
+        }
+       ],
+       "odd_part": "nu",
+       "sturm_odd_part": {
+        "V(lo)": 0,
+        "V(hi)": 0,
+        "odd_part(hi)": "1",
+        "roots in (lo, hi)": 0
+       },
+       "sample": "1/3",
+       "p(sample)": "1/3",
+       "p(lo)": "0",
+       "p(hi)": "1"
+      }
+     },
+     "r > 0: phi(r) >= 0 on [1, inf)": {
+      "polynomial >= 0": "1",
+      "certificate": {
+       "method": "Sturm on [a, B] with B above the Cauchy root bound, leading sign beyond",
+       "B": "2",
+       "on [a, B]": {
+        "method": "square-free decomposition + Sturm",
+        "leading": "1",
+        "factors": [],
+        "odd_part": "1",
+        "sturm_odd_part": {
+         "V(lo)": 0,
+         "V(hi)": 0,
+         "odd_part(hi)": "1",
+         "roots in (lo, hi)": 0
+        },
+        "sample": "3/2",
+        "p(sample)": "1",
+        "p(lo)": "1",
+        "p(hi)": "1"
+       },
+       "leading coefficient": "1"
+      }
+     },
+     "r > 0: phi(r) <= 2 on (0, 1]": {
+      "polynomial >= 0": "2 + -r",
+      "certificate": {
+       "method": "square-free decomposition + Sturm",
+       "leading": "-1",
+       "factors": [
+        {
+         "multiplicity": 1,
+         "factor": "-2 + nu"
+        }
+       ],
+       "odd_part": "-2 + nu",
+       "sturm_odd_part": {
+        "V(lo)": 1,
+        "V(hi)": 1,
+        "odd_part(hi)": "-1",
+        "roots in (lo, hi)": 0
+       },
+       "sample": "1/3",
+       "p(sample)": "5/3",
+       "p(lo)": "2",
+       "p(hi)": "1"
+      }
+     },
+     "r > 0: phi(r) <= 2 on [1, inf)": {
+      "polynomial >= 0": "1",
+      "certificate": {
+       "method": "Sturm on [a, B] with B above the Cauchy root bound, leading sign beyond",
+       "B": "2",
+       "on [a, B]": {
+        "method": "square-free decomposition + Sturm",
+        "leading": "1",
+        "factors": [],
+        "odd_part": "1",
+        "sturm_odd_part": {
+         "V(lo)": 0,
+         "V(hi)": 0,
+         "odd_part(hi)": "1",
+         "roots in (lo, hi)": 0
+        },
+        "sample": "3/2",
+        "p(sample)": "1",
+        "p(lo)": "1",
+        "p(hi)": "1"
+       },
+       "leading coefficient": "1"
+      }
+     },
+     "r > 0: 1 * phi(r) <= 2r on (0, 1]": {
+      "polynomial >= 0": "r",
+      "certificate": {
+       "method": "square-free decomposition + Sturm",
+       "leading": "1",
+       "factors": [
+        {
+         "multiplicity": 1,
+         "factor": "nu"
+        }
+       ],
+       "odd_part": "nu",
+       "sturm_odd_part": {
+        "V(lo)": 0,
+        "V(hi)": 0,
+        "odd_part(hi)": "1",
+        "roots in (lo, hi)": 0
+       },
+       "sample": "1/3",
+       "p(sample)": "1/3",
+       "p(lo)": "0",
+       "p(hi)": "1"
+      }
+     },
+     "r > 0: 1 * phi(r) <= 2r on [1, inf)": {
+      "polynomial >= 0": "-1 + (2)*r",
+      "certificate": {
+       "method": "Sturm on [a, B] with B above the Cauchy root bound, leading sign beyond",
+       "B": "5/2",
+       "on [a, B]": {
+        "method": "square-free decomposition + Sturm",
+        "leading": "2",
+        "factors": [
+         {
+          "multiplicity": 1,
+          "factor": "-1/2 + nu"
+         }
+        ],
+        "odd_part": "-1/2 + nu",
+        "sturm_odd_part": {
+         "V(lo)": 0,
+         "V(hi)": 0,
+         "odd_part(hi)": "2",
+         "roots in (lo, hi)": 0
+        },
+        "sample": "3/2",
+        "p(sample)": "2",
+        "p(lo)": "1",
+        "p(hi)": "4"
+       },
+       "leading coefficient": "2"
+      }
+     }
+    }
+   },
+   "assumptions": [
+    "linear advection u_t + a u_x = 0, a > 0, on the periodic grid, nu = a dt/dx; the flux-limited (Sweby) form G_j = nu u_j + nu(1 - nu)/2 phi(r_j) Delta_j, r_j = Delta_j-1 / Delta_j; phi is any function meeting the stated bounds"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "tvd_limiter_class",
+   "statement": "every flux-limited (Sweby) scheme for linear advection whose limiter meets the stated bounds is TVD for 0 <= nu <= nu_max",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "limiter_class"
+   ],
+   "evidence": [
+    {
+     "check": "limiter_class",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "VERIFIED when the bounds imply every hypothesis of PhysVerify.Harten.tvd_limiter_class_meaning (Sweby's region at nu_max = 1) on every piece, by Sturm sequences; Sweby's region is sufficient only, so a class outside it is UNKNOWN unless a limiter of the class and periodic rational data raise TV in one step (REFUTED, Fractions)",
+    "linear advection u_t + a u_x = 0, a > 0, on the periodic grid, nu = a dt/dx; the flux-limited (Sweby) form G_j = nu u_j + nu(1 - nu)/2 phi(r_j) Delta_j, r_j = Delta_j-1 / Delta_j; phi is any function meeting the stated bounds"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "LeVeque 2002 (6.40) with the minmod limiter (6.39b), linear advection a = 1: TVD for 0 <= nu <= 1",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "u",
+    "f(u)": "u",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": []
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F_{i+1/2} - F_{i-1/2}) with F_{i+1/2} = F(uLL, uL, uR, uRR) at (u_{i-1}, u_i, u_{i+1}, u_{i+2})",
+   "witness": {
+    "recovered_flux": "1/4*sqrt(-1/2*sqrt(-4*uL*uLL - 4*uL*uR + 4*uL^2 + 2*uLL*uR + uLL^2 + uR^2)*uLL + 1/2*sqrt(-4*uL*uLL - 4*uL*uR + 4*uL^2 + 2*uLL*uR + uLL^2 + uR^2)*uR - uL*uLL - uL*uR + uL^2 + 1/2*uLL^2 + 1/2*uR^2)*lam - 1/4*sqrt(-1/2*sqrt(-4*uL*uLL - 4*uL*uR + 4*uL^2 + 2*uLL*uR + uLL^2 + uR^2)*uLL + 1/2*sqrt(-4*uL*uLL - 4*uL*uR + 4*uL^2 + 2*uLL*uR + uLL^2 + uR^2)*uR - uL*uLL - uL*uR + uL^2 + 1/2*uLL^2 + 1/2*uR^2) - 1/4*sqrt(1/2*sqrt(-4*uL*uLL - 4*uL*uR + 4*uL^2 + 2*uLL*uR + uLL^2 + uR^2)*uLL - 1/2*sqrt(-4*uL*uLL - 4*uL*uR + 4*uL^2 + 2*uLL*uR + uLL^2 + uR^2)*uR - uL*uLL - uL*uR + uL^2 + 1/2*uLL^2 + 1/2*uR^2)*lam + 1/4*sqrt(1/2*sqrt(-4*uL*uLL - 4*uL*uR + 4*uL^2 + 2*uLL*uR + uLL^2 + uR^2)*uLL - 1/2*sqrt(-4*uL*uLL - 4*uL*uR + 4*uL^2 + 2*uLL*uR + uLL^2 + uR^2)*uR - uL*uLL - uL*uR + uL^2 + 1/2*uLL^2 + 1/2*uR^2) + 1/4*lam*uLL - 1/4*lam*uR + uL - 1/4*uLL + 1/4*uR",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11",
+      "1",
+      "18/7"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  },
+  {
+   "check": "tvd_harten",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "TVD: sum_i |u_{i+1}^{n+1} - u_i^{n+1}| <= sum_i |u_{i+1}^n - u_i^n| for every periodic (or compactly supported) state and every nu = a*dt/dx in [0, 1]",
+   "detail": "Harten's conditions certified on every one of 18 closed half-cells (18 sign cells, each split by the sign of the upwind difference) for every nu in [0, 1]; also Harten's form with general C, D read off the flux (upwind split, A(nu) = 0, B(nu) = nu + -nu^2): every condition decided exactly on [0, 1]",
+   "witness": {
+    "nu": "1*lam (a = 1)",
+    "decomposition": "D = 0, C_{i-1/2} = -(H - u_i)/(u_i - u_{i-1})",
+    "cell_counts": {
+     "retained (full-dimensional)": 18,
+     "pruned (lower-dimensional, certified)": 8,
+     "explored (split-tree nodes)": 43,
+     "pairs checked to agree on their overlap": 153,
+     "pairs whose overlap check was undecided": 0,
+     "halves certified (cell x sign of the difference)": 18,
+     "halves pruned (lower-dimensional)": 18
+    },
+    "cover": "cover by construction: every |x| is split into the closed cells x >= 0 and x <= 0, which cover their parent; a cell is dropped only with a Farkas certificate that it lies in a hyperplane, and the retained closed cells still cover the state space (their union is closed and its complement is an open subset of finitely many hyperplanes, hence empty)",
+    "cells": [
+     {
+      "cell": [
+       "u0 - 1/2*um1 - 1/2*up1 >= 0",
+       "-u0 + up1 >= 0",
+       "u0 - um1 >= 0",
+       "-u0 + 2*um1 - um2 >= 0",
+       "um1 - um2 >= 0"
+      ],
+      "H - u_i (in nu)": "1/2*nu*um1 - 1/2*nu*up1 - nu^2*u0 + 1/2*nu^2*um1 + 1/2*nu^2*up1",
+      "halves": [
+       {
+        "sign": "u0 - um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-1/2*nu*um1 + 1/2*nu*up1 + nu^2*u0 - 1/2*nu^2*um1 - 1/2*nu^2*up1 = (nu + nu^2)*(u0 - 1/2*um1 - 1/2*up1) + (nu)*(-u0 + up1)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "1/2*nu*um1 - 1/2*nu*up1 - nu^2*u0 + 1/2*nu^2*um1 + 1/2*nu^2*up1 + u0 - um1 = (-nu - nu^2 + 2)*(u0 - 1/2*um1 - 1/2*up1) + (-nu + 1)*(-u0 + up1)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "u0 - 1/2*um1 - 1/2*up1 >= 0",
+       "-u0 + up1 >= 0",
+       "u0 - um1 >= 0",
+       "u0 - 2*um1 + um2 >= 0",
+       "um1 - um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-1/2*nu*u0 + 3/2*nu*um1 - 1/2*nu*um2 - 1/2*nu*up1 - 1/2*nu^2*u0 - 1/2*nu^2*um1 + 1/2*nu^2*um2 + 1/2*nu^2*up1",
+      "halves": [
+       {
+        "sign": "u0 - um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "1/2*nu*u0 - 3/2*nu*um1 + 1/2*nu*um2 + 1/2*nu*up1 + 1/2*nu^2*u0 + 1/2*nu^2*um1 - 1/2*nu^2*um2 - 1/2*nu^2*up1 = (nu + nu^2)*(u0 - 1/2*um1 - 1/2*up1) + (nu)*(-u0 + up1) + (1/2*nu - 1/2*nu^2)*(u0 - 2*um1 + um2)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-1/2*nu*u0 + 3/2*nu*um1 - 1/2*nu*um2 - 1/2*nu*up1 - 1/2*nu^2*u0 - 1/2*nu^2*um1 + 1/2*nu^2*um2 + 1/2*nu^2*up1 + u0 - um1 = (-2*nu + 2)*(u0 - 1/2*um1 - 1/2*up1) + (-3/2*nu + 1/2*nu^2 + 1)*(-u0 + up1) + (1/2*nu - 1/2*nu^2)*(um1 - um2)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "u0 - 1/2*um1 - 1/2*up1 >= 0",
+       "-u0 + up1 >= 0",
+       "u0 - um1 >= 0",
+       "u0 - 2*um1 + um2 >= 0",
+       "-um1 + um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-1/2*nu*u0 + nu*um1 - 1/2*nu*up1 - 1/2*nu^2*u0 + 1/2*nu^2*up1",
+      "halves": [
+       {
+        "sign": "u0 - um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "1/2*nu*u0 - nu*um1 + 1/2*nu*up1 + 1/2*nu^2*u0 - 1/2*nu^2*up1 = (2*nu)*(u0 - 1/2*um1 - 1/2*up1) + (3/2*nu - 1/2*nu^2)*(-u0 + up1)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-1/2*nu*u0 + nu*um1 - 1/2*nu*up1 - 1/2*nu^2*u0 + 1/2*nu^2*up1 + u0 - um1 = (-2*nu + 2)*(u0 - 1/2*um1 - 1/2*up1) + (-3/2*nu + 1/2*nu^2 + 1)*(-u0 + up1)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "u0 - 1/2*um1 - 1/2*up1 >= 0",
+       "u0 - up1 >= 0",
+       "u0 - um1 >= 0",
+       "-u0 + 2*um1 - um2 >= 0",
+       "um1 - um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-1/2*nu*u0 + 1/2*nu*um1 - 1/2*nu^2*u0 + 1/2*nu^2*um1",
+      "halves": [
+       {
+        "sign": "u0 - um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "1/2*nu*u0 - 1/2*nu*um1 + 1/2*nu^2*u0 - 1/2*nu^2*um1 = (1/2*nu + 1/2*nu^2)*(u0 - um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-1/2*nu*u0 + 1/2*nu*um1 - 1/2*nu^2*u0 + 1/2*nu^2*um1 + u0 - um1 = (-1/2*nu - 1/2*nu^2 + 1)*(u0 - um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "u0 - 1/2*um1 - 1/2*up1 >= 0",
+       "u0 - up1 >= 0",
+       "u0 - um1 >= 0",
+       "u0 - 2*um1 + um2 >= 0",
+       "um1 - um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-nu*u0 + 3/2*nu*um1 - 1/2*nu*um2 - 1/2*nu^2*um1 + 1/2*nu^2*um2",
+      "halves": [
+       {
+        "sign": "u0 - um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "nu*u0 - 3/2*nu*um1 + 1/2*nu*um2 + 1/2*nu^2*um1 - 1/2*nu^2*um2 = (1/2*nu + 1/2*nu^2)*(u0 - um1) + (1/2*nu - 1/2*nu^2)*(u0 - 2*um1 + um2)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-nu*u0 + 3/2*nu*um1 - 1/2*nu*um2 - 1/2*nu^2*um1 + 1/2*nu^2*um2 + u0 - um1 = (-nu + 1)*(u0 - um1) + (1/2*nu - 1/2*nu^2)*(um1 - um2)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "u0 - 1/2*um1 - 1/2*up1 >= 0",
+       "u0 - up1 >= 0",
+       "u0 - um1 >= 0",
+       "u0 - 2*um1 + um2 >= 0",
+       "-um1 + um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-nu*u0 + nu*um1",
+      "halves": [
+       {
+        "sign": "u0 - um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "nu*u0 - nu*um1 = (nu)*(u0 - um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-nu*u0 + nu*um1 + u0 - um1 = (-nu + 1)*(u0 - um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "u0 - 1/2*um1 - 1/2*up1 >= 0",
+       "u0 - up1 >= 0",
+       "-u0 + um1 >= 0",
+       "-u0 + 2*um1 - um2 >= 0",
+       "um1 - um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-3/2*nu*u0 + 3/2*nu*um1 + 1/2*nu^2*u0 - 1/2*nu^2*um1",
+      "halves": [
+       {
+        "sign": "-u0 + um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-3/2*nu*u0 + 3/2*nu*um1 + 1/2*nu^2*u0 - 1/2*nu^2*um1 = (3/2*nu - 1/2*nu^2)*(-u0 + um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "3/2*nu*u0 - 3/2*nu*um1 - 1/2*nu^2*u0 + 1/2*nu^2*um1 - u0 + um1 = (-3/2*nu + 1/2*nu^2 + 1)*(-u0 + um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "u0 - 1/2*um1 - 1/2*up1 >= 0",
+       "u0 - up1 >= 0",
+       "-u0 + um1 >= 0",
+       "-u0 + 2*um1 - um2 >= 0",
+       "-um1 + um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-3/2*nu*u0 + 2*nu*um1 - 1/2*nu*um2 + 1/2*nu^2*u0 - nu^2*um1 + 1/2*nu^2*um2",
+      "halves": [
+       {
+        "sign": "-u0 + um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-3/2*nu*u0 + 2*nu*um1 - 1/2*nu*um2 + 1/2*nu^2*u0 - nu^2*um1 + 1/2*nu^2*um2 = (nu)*(-u0 + um1) + (1/2*nu - 1/2*nu^2)*(-u0 + 2*um1 - um2)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "3/2*nu*u0 - 2*nu*um1 + 1/2*nu*um2 - 1/2*nu^2*u0 + nu^2*um1 - 1/2*nu^2*um2 - u0 + um1 = (-3/2*nu + 1/2*nu^2 + 1)*(-u0 + um1) + (1/2*nu - 1/2*nu^2)*(-um1 + um2)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "u0 - 1/2*um1 - 1/2*up1 >= 0",
+       "u0 - up1 >= 0",
+       "-u0 + um1 >= 0",
+       "u0 - 2*um1 + um2 >= 0",
+       "-um1 + um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-nu*u0 + nu*um1",
+      "halves": [
+       {
+        "sign": "-u0 + um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-nu*u0 + nu*um1 = (nu)*(-u0 + um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "nu*u0 - nu*um1 - u0 + um1 = (-nu + 1)*(-u0 + um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "-u0 + 1/2*um1 + 1/2*up1 >= 0",
+       "u0 - um1 >= 0",
+       "-u0 + up1 >= 0",
+       "-u0 + 2*um1 - um2 >= 0",
+       "um1 - um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-nu*u0 + nu*um1",
+      "halves": [
+       {
+        "sign": "u0 - um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "nu*u0 - nu*um1 = (nu)*(u0 - um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-nu*u0 + nu*um1 + u0 - um1 = (-nu + 1)*(u0 - um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "-u0 + 1/2*um1 + 1/2*up1 >= 0",
+       "u0 - um1 >= 0",
+       "-u0 + up1 >= 0",
+       "u0 - 2*um1 + um2 >= 0",
+       "um1 - um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-3/2*nu*u0 + 2*nu*um1 - 1/2*nu*um2 + 1/2*nu^2*u0 - nu^2*um1 + 1/2*nu^2*um2",
+      "halves": [
+       {
+        "sign": "u0 - um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "3/2*nu*u0 - 2*nu*um1 + 1/2*nu*um2 - 1/2*nu^2*u0 + nu^2*um1 - 1/2*nu^2*um2 = (nu)*(u0 - um1) + (1/2*nu - 1/2*nu^2)*(u0 - 2*um1 + um2)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-3/2*nu*u0 + 2*nu*um1 - 1/2*nu*um2 + 1/2*nu^2*u0 - nu^2*um1 + 1/2*nu^2*um2 + u0 - um1 = (-3/2*nu + 1/2*nu^2 + 1)*(u0 - um1) + (1/2*nu - 1/2*nu^2)*(um1 - um2)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "-u0 + 1/2*um1 + 1/2*up1 >= 0",
+       "u0 - um1 >= 0",
+       "-u0 + up1 >= 0",
+       "u0 - 2*um1 + um2 >= 0",
+       "-um1 + um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-3/2*nu*u0 + 3/2*nu*um1 + 1/2*nu^2*u0 - 1/2*nu^2*um1",
+      "halves": [
+       {
+        "sign": "u0 - um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "3/2*nu*u0 - 3/2*nu*um1 - 1/2*nu^2*u0 + 1/2*nu^2*um1 = (3/2*nu - 1/2*nu^2)*(u0 - um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-3/2*nu*u0 + 3/2*nu*um1 + 1/2*nu^2*u0 - 1/2*nu^2*um1 + u0 - um1 = (-3/2*nu + 1/2*nu^2 + 1)*(u0 - um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "-u0 + 1/2*um1 + 1/2*up1 >= 0",
+       "-u0 + um1 >= 0",
+       "-u0 + up1 >= 0",
+       "-u0 + 2*um1 - um2 >= 0",
+       "um1 - um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-nu*u0 + nu*um1",
+      "halves": [
+       {
+        "sign": "-u0 + um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-nu*u0 + nu*um1 = (nu)*(-u0 + um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "nu*u0 - nu*um1 - u0 + um1 = (-nu + 1)*(-u0 + um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "-u0 + 1/2*um1 + 1/2*up1 >= 0",
+       "-u0 + um1 >= 0",
+       "-u0 + up1 >= 0",
+       "-u0 + 2*um1 - um2 >= 0",
+       "-um1 + um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-nu*u0 + 3/2*nu*um1 - 1/2*nu*um2 - 1/2*nu^2*um1 + 1/2*nu^2*um2",
+      "halves": [
+       {
+        "sign": "-u0 + um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-nu*u0 + 3/2*nu*um1 - 1/2*nu*um2 - 1/2*nu^2*um1 + 1/2*nu^2*um2 = (1/2*nu + 1/2*nu^2)*(-u0 + um1) + (1/2*nu - 1/2*nu^2)*(-u0 + 2*um1 - um2)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "nu*u0 - 3/2*nu*um1 + 1/2*nu*um2 + 1/2*nu^2*um1 - 1/2*nu^2*um2 - u0 + um1 = (-nu + 1)*(-u0 + um1) + (1/2*nu - 1/2*nu^2)*(-um1 + um2)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "-u0 + 1/2*um1 + 1/2*up1 >= 0",
+       "-u0 + um1 >= 0",
+       "-u0 + up1 >= 0",
+       "u0 - 2*um1 + um2 >= 0",
+       "-um1 + um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-1/2*nu*u0 + 1/2*nu*um1 - 1/2*nu^2*u0 + 1/2*nu^2*um1",
+      "halves": [
+       {
+        "sign": "-u0 + um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-1/2*nu*u0 + 1/2*nu*um1 - 1/2*nu^2*u0 + 1/2*nu^2*um1 = (1/2*nu + 1/2*nu^2)*(-u0 + um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "1/2*nu*u0 - 1/2*nu*um1 + 1/2*nu^2*u0 - 1/2*nu^2*um1 - u0 + um1 = (-1/2*nu - 1/2*nu^2 + 1)*(-u0 + um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "-u0 + 1/2*um1 + 1/2*up1 >= 0",
+       "-u0 + um1 >= 0",
+       "u0 - up1 >= 0",
+       "-u0 + 2*um1 - um2 >= 0",
+       "um1 - um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-1/2*nu*u0 + nu*um1 - 1/2*nu*up1 - 1/2*nu^2*u0 + 1/2*nu^2*up1",
+      "halves": [
+       {
+        "sign": "-u0 + um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-1/2*nu*u0 + nu*um1 - 1/2*nu*up1 - 1/2*nu^2*u0 + 1/2*nu^2*up1 = (nu)*(-u0 + um1) + (1/2*nu - 1/2*nu^2)*(u0 - up1)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "1/2*nu*u0 - nu*um1 + 1/2*nu*up1 + 1/2*nu^2*u0 - 1/2*nu^2*up1 - u0 + um1 = (nu - nu^2)*(-u0 + 1/2*um1 + 1/2*up1) + (-3/2*nu + 1/2*nu^2 + 1)*(-u0 + um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "-u0 + 1/2*um1 + 1/2*up1 >= 0",
+       "-u0 + um1 >= 0",
+       "u0 - up1 >= 0",
+       "-u0 + 2*um1 - um2 >= 0",
+       "-um1 + um2 >= 0"
+      ],
+      "H - u_i (in nu)": "-1/2*nu*u0 + 3/2*nu*um1 - 1/2*nu*um2 - 1/2*nu*up1 - 1/2*nu^2*u0 - 1/2*nu^2*um1 + 1/2*nu^2*um2 + 1/2*nu^2*up1",
+      "halves": [
+       {
+        "sign": "-u0 + um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-1/2*nu*u0 + 3/2*nu*um1 - 1/2*nu*um2 - 1/2*nu*up1 - 1/2*nu^2*u0 - 1/2*nu^2*um1 + 1/2*nu^2*um2 + 1/2*nu^2*up1 = (1/2*nu + 1/2*nu^2)*(-u0 + um1) + (1/2*nu - 1/2*nu^2)*(u0 - up1) + (1/2*nu - 1/2*nu^2)*(-u0 + 2*um1 - um2)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "1/2*nu*u0 - 3/2*nu*um1 + 1/2*nu*um2 + 1/2*nu*up1 + 1/2*nu^2*u0 + 1/2*nu^2*um1 - 1/2*nu^2*um2 - 1/2*nu^2*up1 - u0 + um1 = (nu - nu^2)*(-u0 + 1/2*um1 + 1/2*up1) + (-3/2*nu + 1/2*nu^2 + 1)*(-u0 + um1) + (1/2*nu - 1/2*nu^2)*(-um1 + um2)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "cell": [
+       "-u0 + 1/2*um1 + 1/2*up1 >= 0",
+       "-u0 + um1 >= 0",
+       "u0 - up1 >= 0",
+       "u0 - 2*um1 + um2 >= 0",
+       "-um1 + um2 >= 0"
+      ],
+      "H - u_i (in nu)": "1/2*nu*um1 - 1/2*nu*up1 - nu^2*u0 + 1/2*nu^2*um1 + 1/2*nu^2*up1",
+      "halves": [
+       {
+        "sign": "-u0 + um1 >= 0",
+        "C >= 0": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "1/2*nu*um1 - 1/2*nu*up1 - nu^2*u0 + 1/2*nu^2*um1 + 1/2*nu^2*up1 = (1/2*nu + 1/2*nu^2)*(-u0 + um1) + (1/2*nu - 1/2*nu^2)*(u0 - up1)",
+           "bernstein_min": "0"
+          }
+         ]
+        },
+        "C <= 1": {
+         "pieces": [
+          {
+           "nu": [
+            "0",
+            "1"
+           ],
+           "identity": "-1/2*nu*um1 + 1/2*nu*up1 + nu^2*u0 - 1/2*nu^2*um1 - 1/2*nu^2*up1 - u0 + um1 = (nu - nu^2)*(-u0 + 1/2*um1 + 1/2*up1) + (-nu + 1)*(-u0 + um1)",
+           "bernstein_min": "0"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "incremental_form": {
+     "verified": true,
+     "reason": "",
+     "a": "1",
+     "interface cells": {
+      "retained": 6,
+      "explored": 13,
+      "pruned (lower-dimensional, certified)": 2
+     },
+     "flux": "F = a*uL + alpha(lam)*(uR - uL) + beta(lam)*L(uLL, uL, uR), L free of lam",
+     "alpha": {},
+     "beta": {
+      "0": "1",
+      "1": "-1"
+     },
+     "A(nu) = lam*alpha": "0",
+     "B(nu) = lam*beta": "nu + -nu^2",
+     "ranges": {
+      "phi+": [
+       "0",
+       "1/2"
+      ],
+      "phi-": [
+       "0",
+       "1/2"
+      ],
+      "xi+": [
+       "0",
+       "1/2"
+      ],
+      "xi-": [
+       "0",
+       "1/2"
+      ]
+     },
+     "G(p, 0) = 0": true,
+     "G(0, q) = 0": true,
+     "tried": {},
+     "form": "upwind",
+     "conditions": {
+      "D >= 0 (Delta_(i-1/2) +)": {
+       "coefficient signs": {},
+       "corners": [
+        {
+         "at": [
+          "0",
+          "0"
+         ],
+         "polynomial": "nu",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "1",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "nu"
+           }
+          ],
+          "odd_part": "nu",
+          "sturm_odd_part": {
+           "V(lo)": 0,
+           "V(hi)": 0,
+           "odd_part(hi)": "1",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/3",
+          "p(sample)": "1/3",
+          "p(lo)": "0",
+          "p(hi)": "1"
+         }
+        },
+        {
+         "at": [
+          "0",
+          "1/2"
+         ],
+         "polynomial": "(1/2)*nu + (1/2)*nu^2",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "1/2",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "nu + nu^2"
+           }
+          ],
+          "odd_part": "nu + nu^2",
+          "sturm_odd_part": {
+           "V(lo)": 0,
+           "V(hi)": 0,
+           "odd_part(hi)": "2",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/4",
+          "p(sample)": "5/32",
+          "p(lo)": "0",
+          "p(hi)": "1"
+         }
+        },
+        {
+         "at": [
+          "1/2",
+          "0"
+         ],
+         "polynomial": "(3/2)*nu + (-1/2)*nu^2",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "-1/2",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "(-3)*nu + nu^2"
+           }
+          ],
+          "odd_part": "(-3)*nu + nu^2",
+          "sturm_odd_part": {
+           "V(lo)": 1,
+           "V(hi)": 1,
+           "odd_part(hi)": "-2",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/4",
+          "p(sample)": "11/32",
+          "p(lo)": "0",
+          "p(hi)": "1"
+         }
+        },
+        {
+         "at": [
+          "1/2",
+          "1/2"
+         ],
+         "polynomial": "nu",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "1",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "nu"
+           }
+          ],
+          "odd_part": "nu",
+          "sturm_odd_part": {
+           "V(lo)": 0,
+           "V(hi)": 0,
+           "odd_part(hi)": "1",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/3",
+          "p(sample)": "1/3",
+          "p(lo)": "0",
+          "p(hi)": "1"
+         }
+        }
+       ]
+      },
+      "D <= 1 (Delta_(i-1/2) +)": {
+       "coefficient signs": {},
+       "corners": [
+        {
+         "at": [
+          "0",
+          "0"
+         ],
+         "polynomial": "1 + -nu",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "-1",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "-1 + nu"
+           }
+          ],
+          "odd_part": "-1 + nu",
+          "sturm_odd_part": {
+           "V(lo)": 1,
+           "V(hi)": 0,
+           "odd_part(hi)": "0",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/3",
+          "p(sample)": "2/3",
+          "p(lo)": "1",
+          "p(hi)": "0"
+         }
+        },
+        {
+         "at": [
+          "0",
+          "1/2"
+         ],
+         "polynomial": "1 + (-1/2)*nu + (-1/2)*nu^2",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "-1/2",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "-2 + nu + nu^2"
+           }
+          ],
+          "odd_part": "-2 + nu + nu^2",
+          "sturm_odd_part": {
+           "V(lo)": 1,
+           "V(hi)": 0,
+           "odd_part(hi)": "0",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/4",
+          "p(sample)": "27/32",
+          "p(lo)": "1",
+          "p(hi)": "0"
+         }
+        },
+        {
+         "at": [
+          "1/2",
+          "0"
+         ],
+         "polynomial": "1 + (-3/2)*nu + (1/2)*nu^2",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "1/2",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "2 + (-3)*nu + nu^2"
+           }
+          ],
+          "odd_part": "2 + (-3)*nu + nu^2",
+          "sturm_odd_part": {
+           "V(lo)": 2,
+           "V(hi)": 1,
+           "odd_part(hi)": "0",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/4",
+          "p(sample)": "21/32",
+          "p(lo)": "1",
+          "p(hi)": "0"
+         }
+        },
+        {
+         "at": [
+          "1/2",
+          "1/2"
+         ],
+         "polynomial": "1 + -nu",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "-1",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "-1 + nu"
+           }
+          ],
+          "odd_part": "-1 + nu",
+          "sturm_odd_part": {
+           "V(lo)": 1,
+           "V(hi)": 0,
+           "odd_part(hi)": "0",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/3",
+          "p(sample)": "2/3",
+          "p(lo)": "1",
+          "p(hi)": "0"
+         }
+        }
+       ]
+      },
+      "D >= 0 (Delta_(i-1/2) -)": {
+       "coefficient signs": {},
+       "corners": [
+        {
+         "at": [
+          "0",
+          "0"
+         ],
+         "polynomial": "nu",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "1",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "nu"
+           }
+          ],
+          "odd_part": "nu",
+          "sturm_odd_part": {
+           "V(lo)": 0,
+           "V(hi)": 0,
+           "odd_part(hi)": "1",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/3",
+          "p(sample)": "1/3",
+          "p(lo)": "0",
+          "p(hi)": "1"
+         }
+        },
+        {
+         "at": [
+          "0",
+          "1/2"
+         ],
+         "polynomial": "(1/2)*nu + (1/2)*nu^2",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "1/2",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "nu + nu^2"
+           }
+          ],
+          "odd_part": "nu + nu^2",
+          "sturm_odd_part": {
+           "V(lo)": 0,
+           "V(hi)": 0,
+           "odd_part(hi)": "2",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/4",
+          "p(sample)": "5/32",
+          "p(lo)": "0",
+          "p(hi)": "1"
+         }
+        },
+        {
+         "at": [
+          "1/2",
+          "0"
+         ],
+         "polynomial": "(3/2)*nu + (-1/2)*nu^2",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "-1/2",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "(-3)*nu + nu^2"
+           }
+          ],
+          "odd_part": "(-3)*nu + nu^2",
+          "sturm_odd_part": {
+           "V(lo)": 1,
+           "V(hi)": 1,
+           "odd_part(hi)": "-2",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/4",
+          "p(sample)": "11/32",
+          "p(lo)": "0",
+          "p(hi)": "1"
+         }
+        },
+        {
+         "at": [
+          "1/2",
+          "1/2"
+         ],
+         "polynomial": "nu",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "1",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "nu"
+           }
+          ],
+          "odd_part": "nu",
+          "sturm_odd_part": {
+           "V(lo)": 0,
+           "V(hi)": 0,
+           "odd_part(hi)": "1",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/3",
+          "p(sample)": "1/3",
+          "p(lo)": "0",
+          "p(hi)": "1"
+         }
+        }
+       ]
+      },
+      "D <= 1 (Delta_(i-1/2) -)": {
+       "coefficient signs": {},
+       "corners": [
+        {
+         "at": [
+          "0",
+          "0"
+         ],
+         "polynomial": "1 + -nu",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "-1",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "-1 + nu"
+           }
+          ],
+          "odd_part": "-1 + nu",
+          "sturm_odd_part": {
+           "V(lo)": 1,
+           "V(hi)": 0,
+           "odd_part(hi)": "0",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/3",
+          "p(sample)": "2/3",
+          "p(lo)": "1",
+          "p(hi)": "0"
+         }
+        },
+        {
+         "at": [
+          "0",
+          "1/2"
+         ],
+         "polynomial": "1 + (-1/2)*nu + (-1/2)*nu^2",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "-1/2",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "-2 + nu + nu^2"
+           }
+          ],
+          "odd_part": "-2 + nu + nu^2",
+          "sturm_odd_part": {
+           "V(lo)": 1,
+           "V(hi)": 0,
+           "odd_part(hi)": "0",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/4",
+          "p(sample)": "27/32",
+          "p(lo)": "1",
+          "p(hi)": "0"
+         }
+        },
+        {
+         "at": [
+          "1/2",
+          "0"
+         ],
+         "polynomial": "1 + (-3/2)*nu + (1/2)*nu^2",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "1/2",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "2 + (-3)*nu + nu^2"
+           }
+          ],
+          "odd_part": "2 + (-3)*nu + nu^2",
+          "sturm_odd_part": {
+           "V(lo)": 2,
+           "V(hi)": 1,
+           "odd_part(hi)": "0",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/4",
+          "p(sample)": "21/32",
+          "p(lo)": "1",
+          "p(hi)": "0"
+         }
+        },
+        {
+         "at": [
+          "1/2",
+          "1/2"
+         ],
+         "polynomial": "1 + -nu",
+         "certificate": {
+          "method": "square-free decomposition + Sturm",
+          "leading": "-1",
+          "factors": [
+           {
+            "multiplicity": 1,
+            "factor": "-1 + nu"
+           }
+          ],
+          "odd_part": "-1 + nu",
+          "sturm_odd_part": {
+           "V(lo)": 1,
+           "V(hi)": 0,
+           "odd_part(hi)": "0",
+           "roots in (lo, hi)": 0
+          },
+          "sample": "1/3",
+          "p(sample)": "2/3",
+          "p(lo)": "1",
+          "p(hi)": "0"
+         }
+        }
+       ]
+      }
+     },
+     "lam1": "1/2"
+    }
+   },
+   "assumptions": [
+    "Harten's lemma (1983): if u_i^{n+1} = u_i - C_{i-1/2} Delta_{i-1/2} + D_{i+1/2} Delta_{i+1/2} with C, D >= 0 and C_{i+1/2} + D_{i+1/2} <= 1 for every state, then TV(u^{n+1}) <= TV(u^n) (Delta_{i+1/2} = u_{i+1} - u_i)",
+    "the cells cover the state space (by construction, see cover)",
+    "nu = a*dt/dx in [0, 1]"
+   ]
+  },
+  {
+   "check": "tv_increase",
+   "status": "UNKNOWN",
+   "guarantee": "",
+   "claim": "TVD: sum_i |u_{i+1}^{n+1} - u_i^{n+1}| <= sum_i |u_{i+1}^n - u_i^n| for every periodic (or compactly supported) state and every nu = a*dt/dx in [0, 1]",
+   "detail": "no TV increase among 584 (state, nu) pairs; a failed search proves nothing",
+   "witness": {},
+   "assumptions": []
+  },
+  {
+   "check": "tvd_linear",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "TVD: sum_i |u_{i+1}^{n+1} - u_i^{n+1}| <= sum_i |u_{i+1}^n - u_i^n| for every periodic (or compactly supported) state and every nu = a*dt/dx in [0, 1]",
+   "detail": "update is not linear in (um2, um1, u0, up1, up2): this check covers linear schemes only",
+   "witness": {},
+   "assumptions": []
+  }
+ ],
+ "claims": [
+  {
+   "claim": "tvd_under_cfl",
+   "statement": "TVD: the total variation sum_i |u_{i+1} - u_i| does not increase in one step, for every state and every nu = a*dt/dx in the claimed range",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "tvd_harten"
+   ],
+   "evidence": [
+    {
+     "check": "tvd_harten",
+     "relation": "SUFFICIENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    },
+    {
+     "check": "tv_increase",
+     "relation": "NECESSARY",
+     "status": "UNKNOWN",
+     "polarity": "unknown",
+     "guarantee": "empirical",
+     "gives": "UNKNOWN"
+    },
+    {
+     "check": "tvd_linear",
+     "relation": "EQUIVALENT",
+     "status": "NOT_APPLICABLE",
+     "polarity": "unknown",
+     "guarantee": "empirical",
+     "gives": "UNKNOWN"
+    }
+   ],
+   "assumes": [
+    "Harten's lemma (1983): an update u_i - C_{i-1/2} Delta_{i-1/2} + D_{i+1/2} Delta_{i+1/2} with C, D >= 0 and C_{i+1/2} + D_{i+1/2} <= 1 for every state is TVD; certified either with the upwind split (D = 0 for a > 0) on sign cells that cover the state space, or with general C, D read off the numerical flux of a flux-limited scheme (harten.py). The form is not unique, so a failure says nothing",
+    "Harten's lemma (1983): if u_i^{n+1} = u_i - C_{i-1/2} Delta_{i-1/2} + D_{i+1/2} Delta_{i+1/2} with C, D >= 0 and C_{i+1/2} + D_{i+1/2} <= 1 for every state, then TV(u^{n+1}) <= TV(u^n) (Delta_{i+1/2} = u_{i+1} - u_i)",
+    "the cells cover the state space (by construction, see cover)",
+    "nu = a*dt/dx in [0, 1]"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "LeVeque 2002 (10.16), the midpoint Runge-Kutta method: SSP coefficient 0 ('not one of these special methods')",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) = 0",
+   "detail": "C = 0 (exact root isolation; the method: no Shu-Osher form, a class witness above C)",
+   "witness": {
+    "C": "0",
+    "binding entries": [
+     "P_20"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "Toro Theorem 13.51: no monotone linear scheme for u_t + a u_x = 0 is second order (any stencil, non-integer nu)",
+ "checks": [
+  {
+   "check": "godunov_barrier",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "every linear scheme v_i = sum_j c_j u_(i+j) on any finite stencil with c_j >= 0, sum_j c_j = 1 and sum_j j c_j = -nu is at most first order (sum_j j^2 c_j != nu^2), for every nu that is not an integer",
+   "detail": "for nu not an integer, sum_j j^2 c_j - nu^2 = sum_j c_j (j + nu)^2 >= dist(nu, Z)^2 > 0 on the class (PhysVerify.ClassKinds.second_moment_identity, PhysVerify.ClassKinds.godunov_order_barrier_meaning; the identity replayed exactly, the LP minimum checked at 6 values of nu): no monotone consistent linear scheme there is second order. The sentence 'such schemes are second order' is this claim negated, so it is REFUTED for this reason. Excluded by the statement (the degenerate case): every integer nu with -nu on the stencil, where the shift is exact.",
+   "witness": {
+    "identity": "sum_j j^2 c_j - nu^2 - sum_j c_j (j + nu)^2 = -2 nu (sum_j j c_j + nu) - nu^2 (sum_j c_j - 1)",
+    "identity replayed for offsets": [
+     -1,
+     0,
+     1
+    ],
+    "lower bound": "sum_j c_j (j + nu)^2 >= dist(nu, Z)^2 sum_j c_j = dist(nu, Z)^2 > 0",
+    "cross-check at": {
+     "-5/2": {
+      "dist(nu, Z)^2": "1/4"
+     },
+     "-3/2": {
+      "dist(nu, Z)^2": "1/4"
+     },
+     "-1/2": {
+      "dist(nu, Z)^2": "1/4"
+     },
+     "1/2": {
+      "dist(nu, Z)^2": "1/4"
+     },
+     "3/2": {
+      "dist(nu, Z)^2": "1/4"
+     },
+     "5/2": {
+      "dist(nu, Z)^2": "1/4"
+     }
+    }
+   },
+   "assumptions": [
+    "linear constant-coefficient schemes for u_t + a u_x = 0; order measured by the Taylor moments of the weights (second order needs sum_j j^2 c_j = nu^2)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "godunov_order_barrier",
+   "statement": "every monotone linear scheme consistent with linear advection, on the stated stencil, is at most first order for every non-integer nu in the stated range",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "godunov_barrier"
+   ],
+   "evidence": [
+    {
+     "check": "godunov_barrier",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "a theorem for the whole class: VERIFIED by the second-moment identity (replayed exactly for the stated stencil) and the bound dist(nu, Z)^2 > 0 at every non-integer nu (PhysVerify.ClassKinds.godunov_order_barrier_meaning), with an exact LP cross-check at a few nu; no REFUTED of its own: the sentence that such schemes are second order is this kind negated; a vacuous range is MALFORMED",
+    "linear constant-coefficient schemes for u_t + a u_x = 0; order measured by the Taylor moments of the weights (second order needs sum_j j^2 c_j = nu^2)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "Toro (5.69): Lax-Friedrichs written as its update, linear advection a = 1: conservative",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "u",
+    "f(u)": "u",
+    "residual_normal_form": "0",
+    "flux": "flux recovered from the update (fixed up to a constant by F(0,0) = f(0))"
+   },
+   "assumptions": []
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "1/2*lam^-1*uL - 1/2*lam^-1*uR + 1/2*uL + 1/2*uR",
+    "flux_potential_Phi(_x,_y)": "-1/2*_x*lam - 1/2*_x - 1/2*_y*lam + 1/2*_y",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  }
+ ],
+ "claims": [
+  {
+   "claim": "conservative",
+   "statement": "the update is in flux form, so the total of u (of each component, for a system) is conserved on periodic grids",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": [
+    {
+     "check": "conservation",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "lam = dt/dx != 0"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "Toro Theorem 13.36 on the class of 3-point conservative schemes with 0 <= dF/da <= L1, -L2 <= dF/db <= 0, lam (L1 + L2) <= 1: local maximum principle",
+ "checks": [
+  {
+   "check": "max_principle_class",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "every 3-point conservative scheme whose flux has difference quotients in [a_lo, a_hi] x [b_lo, b_hi], with a_lo >= 0, a_hi <= L1, b_lo >= -L2, b_hi <= 0, lam >= 0, lam*(L1 + L2) <= 1, keeps the local maximum principle min(u_i-1, u_i, u_i+1) <= v_i <= max(u_i-1, u_i, u_i+1)",
+   "detail": "the conditions imply every hypothesis of PhysVerify.Harten.local_max_principle_monotone_class_meaning (4 targets, each with a Farkas certificate over the conditions and their pairwise products, replayed exactly): every scheme of the class is monotone, and a monotone scheme with H(k, k, k) = k keeps v_i between the smallest and the largest value of its stencil",
+   "witness": {
+    "farkas": {
+     "lam >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "lam >= 0": "1"
+      }
+     },
+     "lam * a_lo >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "(a_lo) * (lam) >= 0": "1"
+      }
+     },
+     "lam * b_hi <= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "(-b_hi) * (lam) >= 0": "1"
+      }
+     },
+     "lam * (a_hi - b_lo) <= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "-L1*lam - L2*lam + 1 >= 0": "1",
+       "(L1 - a_hi) * (lam) >= 0": "1",
+       "(L2 + b_lo) * (lam) >= 0": "1"
+      }
+     }
+    }
+   },
+   "assumptions": [
+    "three-point conservative schemes on the periodic grid; the flux is any function F of two arguments with (F(a', b) - F(a, b))/(a' - a) in [a_lo, a_hi] and (F(a, b') - F(a, b))/(b' - b) in [b_lo, b_hi]"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "local_max_principle_monotone_class",
+   "statement": "every three-point conservative scheme whose flux has difference quotients within the stated bounds, under the stated conditions on the bounds and lam, keeps the local maximum principle",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "max_principle_class"
+   ],
+   "evidence": [
+    {
+     "check": "max_principle_class",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "decided both ways: VERIFIED when the conditions imply every hypothesis of PhysVerify.Harten.local_max_principle_monotone_class_meaning (the four targets of tvd_monotone_class, a Farkas certificate each, replayed exactly); REFUTED only with a linear flux of the class and periodic rational data with one new value outside the range of its stencil (Fractions); anything else is UNKNOWN",
+    "three-point conservative schemes on the periodic grid; the flux is any function F of two arguments with (F(a', b) - F(a, b))/(a' - a) in [a_lo, a_hi] and (F(a, b') - F(a, b))/(b' - b) in [b_lo, b_hi]"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "Upwind flux a*uL, linear advection a = 1: von Neumann stable for 1 <= nu <= 2 (read negated: unstable above nu = 1)",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "u",
+    "f(u)": "u",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": []
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "uL",
+    "flux_potential_Phi(_x,_y)": "-_x*lam",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  },
+  {
+   "check": "von_neumann",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "von Neumann stable: |g(theta)|^2 <= 1 for every theta and every nu = a*dt/dx in [1, 2]",
+   "detail": "|g|^2 = 5 > 1 at nu = 2 (lam = 2), cos(theta) = 0",
+   "witness": {
+    "nu": "1*lam (a = 1)",
+    "coefficients": {
+     "um1": "nu",
+     "u0": "-nu + 1",
+     "up1": "0"
+    },
+    "z": "cos(theta)",
+    "|g|^2": "2*nu*z - 2*nu - 2*nu^2*z + 2*nu^2 + 1",
+    "1 - |g|^2": "-2*nu*z + 2*nu + 2*nu^2*z - 2*nu^2",
+    "factored": "(1 - z)^1 * Q",
+    "Q": "2*nu - 2*nu^2",
+    "counterexample": {
+     "nu": "2",
+     "lam": "2",
+     "z = cos(theta)": "0",
+     "|g|^2": "5",
+     "1 - |g|^2": "-4"
+    }
+   },
+   "assumptions": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "von_neumann_stable_under_cfl",
+   "statement": "|g(theta)| <= 1 for every theta and every nu = a*dt/dx in the claimed range",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": [
+    {
+     "check": "von_neumann",
+     "relation": "EQUIVALENT",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    }
+   ],
+   "assumes": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "Upwind flux a*uL, linear advection a = 1: von Neumann stable for 0 <= nu <= 1; conservative",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "u",
+    "f(u)": "u",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": []
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "uL",
+    "flux_potential_Phi(_x,_y)": "-_x*lam",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  },
+  {
+   "check": "von_neumann",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "von Neumann stable: |g(theta)|^2 <= 1 for every theta and every nu = a*dt/dx in [0, 1]",
+   "detail": "1 - |g|^2 = (1 - z)^1 * Q with Q >= 0 certified on 1 box(es)",
+   "witness": {
+    "nu": "1*lam (a = 1)",
+    "coefficients": {
+     "um1": "nu",
+     "u0": "-nu + 1",
+     "up1": "0"
+    },
+    "z": "cos(theta)",
+    "|g|^2": "2*nu*z - 2*nu - 2*nu^2*z + 2*nu^2 + 1",
+    "1 - |g|^2": "-2*nu*z + 2*nu + 2*nu^2*z - 2*nu^2",
+    "factored": "(1 - z)^1 * Q",
+    "Q": "2*nu - 2*nu^2",
+    "certificate": {
+     "boxes": [
+      {
+       "nu": [
+        "0",
+        "1"
+       ],
+       "z": [
+        "-1",
+        "1"
+       ],
+       "bernstein": [
+        [
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "rule": "every tensor Bernstein coefficient of Q on each box is >= 0, and the boxes cover [lo, hi] x [-1, 1]; the stripped factors are >= 0 for z in [-1, 1]"
+    }
+   },
+   "assumptions": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "von_neumann_stable_under_cfl",
+   "statement": "|g(theta)| <= 1 for every theta and every nu = a*dt/dx in the claimed range",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": [
+    {
+     "check": "von_neumann",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself"
+   ],
+   "detail": ""
+  },
+  {
+   "claim": "conservative",
+   "statement": "the update is in flux form, so the total of u (of each component, for a system) is conserved on periodic grids",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": [
+    {
+     "check": "conservation",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "lam = dt/dx != 0"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "Upwind formula a*uL used with a = -1 (wind from the right): von Neumann stable for -1 <= nu <= 0 (read negated)",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "-u",
+    "f(u)": "-u",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": []
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "-uL",
+    "flux_potential_Phi(_x,_y)": "_x*lam",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  },
+  {
+   "check": "von_neumann",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "von Neumann stable: |g(theta)|^2 <= 1 for every theta and every nu = a*dt/dx in [-1, 0]",
+   "detail": "|g|^2 = 5 > 1 at nu = -1 (lam = 1), cos(theta) = 0",
+   "witness": {
+    "nu": "-1*lam (a = -1)",
+    "coefficients": {
+     "um1": "nu",
+     "u0": "-nu + 1",
+     "up1": "0"
+    },
+    "z": "cos(theta)",
+    "|g|^2": "2*nu*z - 2*nu - 2*nu^2*z + 2*nu^2 + 1",
+    "1 - |g|^2": "-2*nu*z + 2*nu + 2*nu^2*z - 2*nu^2",
+    "factored": "(1 - z)^1 * Q",
+    "Q": "2*nu - 2*nu^2",
+    "counterexample": {
+     "nu": "-1",
+     "lam": "1",
+     "z = cos(theta)": "0",
+     "|g|^2": "5",
+     "1 - |g|^2": "-4"
+    }
+   },
+   "assumptions": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "von_neumann_stable_under_cfl",
+   "statement": "|g(theta)| <= 1 for every theta and every nu = a*dt/dx in the claimed range",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": [
+    {
+     "check": "von_neumann",
+     "relation": "EQUIVALENT",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    }
+   ],
+   "assumes": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GS98 (2.4): a TVD Runge-Kutta method (SSP coefficient > 0)",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) > 0",
+   "detail": "C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "1",
+    "binding entries": [
+     "P_20",
+     "v_1"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "MFA notes Theorem 4.5, the 'if' direction: every scheme in finite volume form (4.14) is conservative (4.40)",
+ "checks": [
+  {
+   "check": "conservation_class",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "every scheme in conservation form v_i = u_i - lam (F_(i+1/2) - F_(i-1/2)), with any numerical flux on any stencil, conserves sum_i u_i on every periodic grid",
+   "detail": "the sum telescopes for every flux, whatever its stencil or formula (PhysVerify.ClassKinds.conservation_class_meaning); replayed exactly as a polynomial identity in lam, u_i and the fluxes G_i on N = 1..6 periodic cells",
+   "witness": {
+    "identity": "sum_i (u_i - lam (G_i - G_(i-1))) = sum_i u_i, G_(-1) = G_(N-1)",
+    "replayed on N": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "assumptions": [
+    "periodic grids; conservation form: one flux value per interface, used by both neighbouring cells"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "conservation_class",
+   "statement": "every scheme in conservation form, with any numerical flux on the stated stencil, conserves the total on every periodic grid",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "conservation_class"
+   ],
+   "evidence": [
+    {
+     "check": "conservation_class",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "a theorem for the whole class (PhysVerify.ClassKinds.conservation_class_meaning: the sum telescopes for every flux); the telescoping replayed exactly on N = 1..6 periodic cells with the fluxes as free variables; no REFUTED of its own",
+    "periodic grids; conservation form: one flux value per interface, used by both neighbouring cells"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "MFA notes (4.15) godunov flux, Burgers: consistency and conservation",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "UNKNOWN",
+   "guarantee": "",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "residual 1/2*sqrt(1/4*u^4) - 1/4*u^2 not decided",
+   "witness": {
+    "F(u,u)": "1/2*sqrt(1/4*u^4) + 1/4*u^2",
+    "f(u)": "1/2*u^2",
+    "residual_normal_form": "1/2*sqrt(1/4*u^4) - 1/4*u^2",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": []
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "1/2*sqrt(1/8*sqrt(uL^2)*sqrt(uR^2)*uL*uR - 1/8*sqrt(uL^2)*uL*uR^2 + 1/8*sqrt(uL^2)*uL^3 + 1/8*sqrt(uR^2)*uL^2*uR - 1/8*sqrt(uR^2)*uR^3 - 1/8*uL^2*uR^2 + 1/8*uL^4 + 1/8*uR^4) + 1/8*sqrt(uL^2)*uL - 1/8*sqrt(uR^2)*uR + 1/8*uL^2 + 1/8*uR^2",
+    "flux_potential_Phi(_x,_y)": "-1/2*sqrt(1/8*sqrt(_x^2)*sqrt(_y^2)*_x*_y - 1/8*sqrt(_x^2)*_x*_y^2 + 1/8*sqrt(_x^2)*_x^3 + 1/8*sqrt(_y^2)*_x^2*_y - 1/8*sqrt(_y^2)*_y^3 - 1/8*_x^2*_y^2 + 1/8*_x^4 + 1/8*_y^4)*lam - 1/8*sqrt(_x^2)*_x*lam + 1/8*sqrt(_y^2)*_y*lam - 1/8*_x^2*lam - 1/8*_y^2*lam",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  }
+ ],
+ "claims": [
+  {
+   "claim": "consistent",
+   "statement": "the numerical flux is consistent: F(u, u) = f(u)",
+   "verdict": "UNKNOWN",
+   "guarantee": "",
+   "decided_by": [],
+   "evidence": [
+    {
+     "check": "consistency",
+     "relation": "EQUIVALENT",
+     "status": "UNKNOWN",
+     "polarity": "unknown",
+     "guarantee": "empirical",
+     "gives": "UNKNOWN"
+    }
+   ],
+   "assumes": [],
+   "detail": ""
+  },
+  {
+   "claim": "conservative",
+   "statement": "the update is in flux form, so the total of u (of each component, for a system) is conserved on periodic grids",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": [
+    {
+     "check": "conservation",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "lam = dt/dx != 0"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "MFA notes (4.30) lax-friedrichs flux, Burgers: monotone for lam*max|f'(u)| <= 1",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "1/2*u^2",
+    "f(u)": "1/2*u^2",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": [
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ]
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "1/2*lam^-1*uL - 1/2*lam^-1*uR + 1/4*uL^2 + 1/4*uR^2",
+    "flux_potential_Phi(_x,_y)": "-1/2*_x - 1/4*_x^2*lam + 1/2*_y - 1/4*_y^2*lam",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0",
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  },
+  {
+   "check": "monotonicity",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "monotone: H(um1, u0, up1) is non-decreasing in each argument for lam > 0 and states with lam*|f'(u)| <= 1",
+   "detail": "every partial of H is >= 0 on each of 1 closed sign cells within the CFL region (certificates below); H is continuous, so it is non-decreasing",
+   "witness": {
+    "H": "1/4*lam*um1^2 - 1/4*lam*up1^2 + 1/2*um1 + 1/2*up1",
+    "region": [
+     "-lam*um1 + 1 >= 0",
+     "lam*um1 + 1 >= 0",
+     "-lam*u0 + 1 >= 0",
+     "lam*u0 + 1 >= 0",
+     "-lam*up1 + 1 >= 0",
+     "lam*up1 + 1 >= 0",
+     "lam > 0"
+    ],
+    "scaling": "w_m1 = lam*um1, w_0 = lam*u0, w_p1 = lam*up1",
+    "cells": [
+     {
+      "cell": [],
+      "H": "1/4*lam*um1^2 - 1/4*lam*up1^2 + 1/2*um1 + 1/2*up1",
+      "partials": {
+       "um1": {
+        "dH/dum1": "1/2*lam*um1 + 1/2",
+        "lam^0*dH/dum1 in w": "1/2*w_m1 + 1/2",
+        "certificate": {
+         "farkas": "1/2*w_m1 + 1/2 = 0 + 1/2*(w_m1 + 1)",
+         "multipliers": {
+          "w_m1 + 1": "1/2"
+         },
+         "remainder": "0"
+        }
+       },
+       "u0": {
+        "dH/du0": "0",
+        "lam^0*dH/du0 in w": "0",
+        "certificate": {
+         "coordinates": "uL, uR",
+         "in_coordinates": "0"
+        }
+       },
+       "up1": {
+        "dH/dup1": "-1/2*lam*up1 + 1/2",
+        "lam^0*dH/dup1 in w": "-1/2*w_p1 + 1/2",
+        "certificate": {
+         "farkas": "-1/2*w_p1 + 1/2 = 0 + 1/2*(-w_p1 + 1)",
+         "multipliers": {
+          "-w_p1 + 1": "1/2"
+         },
+         "remainder": "0"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "assumptions": [
+    "lam = dt/dx > 0",
+    "every state u in the stencil has lam*|f'(u)| <= 1",
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "monotone_under_cfl",
+   "statement": "H is non-decreasing in each argument for states with lam*|f'(u)| <= c",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "monotonicity"
+   ],
+   "evidence": [
+    {
+     "check": "monotonicity",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "lam = dt/dx > 0",
+    "every state u in the stencil has lam*|f'(u)| <= 1",
+    "every denominator the spec writes is non-zero: 2 * lam"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "MFA notes (4.38) one-sided flux, Burgers: consistency and conservation",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "1/2*u^2",
+    "f(u)": "1/2*u^2",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": []
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "1/2*uL^2",
+    "flux_potential_Phi(_x,_y)": "-1/2*_x^2*lam",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  }
+ ],
+ "claims": [
+  {
+   "claim": "consistent",
+   "statement": "the numerical flux is consistent: F(u, u) = f(u)",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "consistency"
+   ],
+   "evidence": [
+    {
+     "check": "consistency",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [],
+   "detail": ""
+  },
+  {
+   "claim": "conservative",
+   "statement": "the update is in flux form, so the total of u (of each component, for a system) is conserved on periodic grids",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "conservation"
+   ],
+   "evidence": [
+    {
+     "check": "conservation",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "lam = dt/dx != 0"
+   ],
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,3167 @@
+{
+ "scheme": "GKS09 Theorem 1.1 as its hypotheses read (instance s = 3, c = 1): alpha, beta >= 0, c beta <= alpha, no row-sum condition",
+ "checks": [
+  {
+   "check": "ssp_class",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "every explicit 3-stage method in Shu-Osher form with coefficients satisfying alpha_nonneg, beta_nonneg, ratio_c keeps every convex property forward Euler keeps, for dt <= 1 * dt_FE",
+   "detail": "a method in the class violates sum_k alpha_1k >= 1, and one step at dt = 1 dt_FE leaves a convex set forward Euler keeps: u_1 = 0 != 1 (row 1 of alpha sums to 0)",
+   "witness": {
+    "counterexample": {
+     "alpha": [
+      [
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0",
+       "0"
+      ]
+     ],
+     "beta": [
+      [
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0",
+       "0"
+      ]
+     ],
+     "S": "{1} (a point; convex)",
+     "F": "F = 0 (forward Euler keeps S for every step)",
+     "u0": "1",
+     "dt/dt_FE": "1",
+     "stages": [
+      "1",
+      "0",
+      "0",
+      "0"
+     ],
+     "leaves S": "u_1 = 0 != 1 (row 1 of alpha sums to 0)"
+    }
+   },
+   "assumptions": [
+    "scalar counterexample; F is a function on the real line, defined pointwise"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_class_preserves",
+   "statement": "every explicit Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated linear conditions keeps every convex property forward Euler keeps, for dt <= c dt_FE",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_class",
+     "relation": "EQUIVALENT",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    }
+   ],
+   "assumes": [
+    "decided both ways: VERIFIED when the linear conditions imply every hypothesis of PhysVerify.SSP.ssp_preserves_meaning for every method of the class (a Farkas certificate per hypothesis, replayed exactly); REFUTED only with one method of the class and an exact scalar counterexample (a convex set S, F with forward Euler keeping S, a stage leaving S at dt = c dt_FE); anything else is UNKNOWN",
+    "scalar counterexample; F is a function on the real line, defined pointwise"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 73, C <= s (instance s = 2, c = 21/10, first order b_1 + b_2 = 1): every 2-stage first order method keeps it under dt <= 2.1 dt_FE (the source says no)",
+ "checks": [
+  {
+   "check": "ssp_class",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "every explicit 2-stage method in Shu-Osher form with coefficients satisfying alpha_10 = 1, alpha_20 = 1, alpha_21 = 0, beta_20 + beta_21 = 1 keeps every convex property forward Euler keeps, for dt <= 21/10 * dt_FE",
+   "detail": "a method in the class violates beta_10 >= 0, and one step at dt = 21/10 dt_FE leaves a convex set forward Euler keeps: u_2 = -11/10 < 0",
+   "witness": {
+    "counterexample": {
+     "alpha": [
+      [
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "beta": [
+      [
+       "-1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "S": "[0, inf)",
+     "F": {
+      "1": "-1",
+      "31/10": "-31/10",
+      "elsewhere": "F(x) = -x"
+     },
+     "forward Euler": "x + tF(x) >= 0 for every x >= 0 and t in [0, 1] (checked at the stage points; elsewhere it is (1 - t) x)",
+     "u0": "1",
+     "dt/dt_FE": "21/10",
+     "stages": [
+      "1",
+      "31/10",
+      "-11/10"
+     ],
+     "leaves S": "u_2 = -11/10 < 0",
+     "entry": "v_2"
+    }
+   },
+   "assumptions": [
+    "scalar counterexample; F is a function on the real line, defined pointwise"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_class_preserves",
+   "statement": "every explicit Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated linear conditions keeps every convex property forward Euler keeps, for dt <= c dt_FE",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_class",
+     "relation": "EQUIVALENT",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    }
+   ],
+   "assumes": [
+    "decided both ways: VERIFIED when the linear conditions imply every hypothesis of PhysVerify.SSP.ssp_preserves_meaning for every method of the class (a Farkas certificate per hypothesis, replayed exactly); REFUTED only with one method of the class and an exact scalar counterexample (a convex set S, F with forward Euler keeping S, a stage leaving S at dt = c dt_FE); anything else is UNKNOWN",
+    "scalar counterexample; F is a function on the real line, defined pointwise"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 73, C <= s (instance s = 2, c = 21/10, first order b_1 + b_2 = 1): some 2-stage first order method keeps it under dt <= 2.1 dt_FE (the source says none)",
+ "checks": [
+  {
+   "check": "ssp_class_exists",
+   "status": "UNKNOWN",
+   "guarantee": "",
+   "claim": "some explicit 2-stage method in Shu-Osher form with coefficients satisfying alpha_10 = 1, alpha_20 = 1, alpha_21 = 0, beta_20 + beta_21 = 1 keeps every convex property forward Euler keeps, for dt <= 21/10 * dt_FE",
+   "detail": "no member found that has the property, and the existential is never refuted here (that needs every member to fail): {'coefficients': {'alpha_10': '1', 'beta_10': '1', 'alpha_20': '1', 'beta_20': '1', 'alpha_21': '0', 'beta_21': '0'}}: REFUTED (this member fails; that refutes nothing here); {'coefficients': {'alpha_10': '1', 'beta_10': '0', 'alpha_20': '1', 'beta_20': '1', 'alpha_21': '0', 'beta_21': '0'}}: REFUTED (this member fails; that refutes nothing here)",
+   "witness": {},
+   "assumptions": []
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_class_preserves_exists",
+   "statement": "some explicit Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated linear conditions keeps every convex property forward Euler keeps, for dt <= c dt_FE",
+   "verdict": "UNKNOWN",
+   "guarantee": "",
+   "decided_by": [],
+   "evidence": [
+    {
+     "check": "ssp_class_exists",
+     "relation": "SUFFICIENT",
+     "status": "UNKNOWN",
+     "polarity": "unknown",
+     "guarantee": "empirical",
+     "gives": "UNKNOWN"
+    }
+   ],
+   "assumes": [],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 Example 3.2: the reducible method (3.5), as printed, has C = 1 (the C of the forward Euler method it reduces to)",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) = 1",
+   "detail": "C = 0 (exact root isolation; the method: no Shu-Osher form, a class witness above C)",
+   "witness": {
+    "C": "0",
+    "binding entries": [
+     "P_10"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 Example 3.2: forward Euler, the reduced form of (3.5), has C = 1",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) = 1",
+   "detail": "C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "1",
+    "binding entries": [
+     "v_1"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 Example 2.2 'the optimal value of C(alpha, beta) for this method': C of (2.13) = 1",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) = 1",
+   "detail": "C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "1",
+    "binding entries": [
+     "P_20",
+     "v_1"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 Example 2.2 'still not optimal': C of the method (2.13) > 1/2",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) > 1/2",
+   "detail": "C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "1",
+    "binding entries": [
+     "P_20",
+     "v_1"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 (2.14): the one-member class of this Shu-Osher form keeps what forward Euler keeps under dt <= dt_FE/2",
+ "checks": [
+  {
+   "check": "ssp_class",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "every explicit 2-stage method in Shu-Osher form with coefficients satisfying alpha_10 = 1, beta_10 = 1, alpha_20 = 3/4, alpha_21 = 1/4, beta_20 = 1/4, beta_21 = 1/2 keeps every convex property forward Euler keeps, for dt <= 1/2 * dt_FE",
+   "detail": "the conditions imply every hypothesis of the class theorem for s = 2, c = 1/2 (13 targets, each with a Farkas certificate); with c > 0, beta_ik >= 0 and c beta_ik <= alpha_ik force beta_ik = 0 where alpha_ik = 0 (ssp_preserves_meaning; the class form PhysVerify.SSP.ssp_class_preserves_meaning is not yet Lean-checked)",
+   "witness": {
+    "farkas": {
+     "sum_k alpha_1k >= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "1"
+      }
+     },
+     "sum_k alpha_1k <= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "-1"
+      }
+     },
+     "sum_k alpha_2k >= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_20 + -3/4 = 0": "1",
+       "1*alpha_21 + -1/4 = 0": "1"
+      }
+     },
+     "sum_k alpha_2k <= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_20 + -3/4 = 0": "-1",
+       "1*alpha_21 + -1/4 = 0": "-1"
+      }
+     },
+     "alpha_10 >= 0": {
+      "remainder": "1",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "1"
+      }
+     },
+     "beta_10 >= 0": {
+      "remainder": "1",
+      "multipliers": {
+       "1*beta_10 + -1 = 0": "1"
+      }
+     },
+     "1/2 * beta_10 <= alpha_10": {
+      "remainder": "1/2",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "1",
+       "1*beta_10 + -1 = 0": "-1/2"
+      }
+     },
+     "alpha_20 >= 0": {
+      "remainder": "3/4",
+      "multipliers": {
+       "1*alpha_20 + -3/4 = 0": "1"
+      }
+     },
+     "beta_20 >= 0": {
+      "remainder": "1/4",
+      "multipliers": {
+       "1*beta_20 + -1/4 = 0": "1"
+      }
+     },
+     "1/2 * beta_20 <= alpha_20": {
+      "remainder": "5/8",
+      "multipliers": {
+       "1*alpha_20 + -3/4 = 0": "1",
+       "1*beta_20 + -1/4 = 0": "-1/2"
+      }
+     },
+     "alpha_21 >= 0": {
+      "remainder": "1/4",
+      "multipliers": {
+       "1*alpha_21 + -1/4 = 0": "1"
+      }
+     },
+     "beta_21 >= 0": {
+      "remainder": "1/2",
+      "multipliers": {
+       "1*beta_21 + -1/2 = 0": "1"
+      }
+     },
+     "1/2 * beta_21 <= alpha_21": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_21 + -1/4 = 0": "1",
+       "1*beta_21 + -1/2 = 0": "-1/2"
+      }
+     }
+    }
+   },
+   "assumptions": [
+    "explicit Runge-Kutta methods in Shu-Osher form with s stages; every convex set S and F with forward Euler keeping S on [0, dt_FE]"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_class_preserves",
+   "statement": "every explicit Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated linear conditions keeps every convex property forward Euler keeps, for dt <= c dt_FE",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_class",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "decided both ways: VERIFIED when the linear conditions imply every hypothesis of PhysVerify.SSP.ssp_preserves_meaning for every method of the class (a Farkas certificate per hypothesis, replayed exactly); REFUTED only with one method of the class and an exact scalar counterexample (a convex set S, F with forward Euler keeping S, a stage leaving S at dt = c dt_FE); anything else is UNKNOWN",
+    "explicit Runge-Kutta methods in Shu-Osher form with s stages; every convex set S and F with forward Euler keeping S on [0, dt_FE]"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 (2.14) yields C(alpha, beta) = 1/2: the method's C >= 1/2",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) >= 1/2",
+   "detail": "C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "1",
+    "binding entries": [
+     "P_20",
+     "v_1"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 Observation 5.2, A >= 0 (instance s = 2, a_21 = -1, c = 1/10): every method with a_21 = -1 keeps it (the observation says no)",
+ "checks": [
+  {
+   "check": "ssp_class",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "every explicit 2-stage method in Shu-Osher form with coefficients satisfying alpha_10 = 1, alpha_20 = 1, alpha_21 = 0, beta_10 = -1 keeps every convex property forward Euler keeps, for dt <= 1/10 * dt_FE",
+   "detail": "a method in the class violates beta_10 >= 0, and one step at dt = 1/10 dt_FE leaves a convex set forward Euler keeps: u_1 = -31/10 < 0",
+   "witness": {
+    "counterexample": {
+     "alpha": [
+      [
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "beta": [
+      [
+       "-1"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "S": "[0, inf)",
+     "F": {
+      "1": "41",
+      "-31/10": "31/10",
+      "elsewhere": "F(x) = -x"
+     },
+     "forward Euler": "x + tF(x) >= 0 for every x >= 0 and t in [0, 1] (checked at the stage points; elsewhere it is (1 - t) x)",
+     "u0": "1",
+     "dt/dt_FE": "1/10",
+     "stages": [
+      "1",
+      "-31/10",
+      "1"
+     ],
+     "leaves S": "u_1 = -31/10 < 0",
+     "entry": "P_10"
+    }
+   },
+   "assumptions": [
+    "scalar counterexample; F is a function on the real line, defined pointwise"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_class_preserves",
+   "statement": "every explicit Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated linear conditions keeps every convex property forward Euler keeps, for dt <= c dt_FE",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_class",
+     "relation": "EQUIVALENT",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    }
+   ],
+   "assumes": [
+    "decided both ways: VERIFIED when the linear conditions imply every hypothesis of PhysVerify.SSP.ssp_preserves_meaning for every method of the class (a Farkas certificate per hypothesis, replayed exactly); REFUTED only with one method of the class and an exact scalar counterexample (a convex set S, F with forward Euler keeping S, a stage leaving S at dt = c dt_FE); anything else is UNKNOWN",
+    "scalar counterexample; F is a function on the real line, defined pointwise"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 Observation 5.2, A >= 0 (instance s = 2, a_21 = -1, c = 1/10): some method with a_21 = -1 keeps it (the observation says none)",
+ "checks": [
+  {
+   "check": "ssp_class_exists",
+   "status": "UNKNOWN",
+   "guarantee": "",
+   "claim": "some explicit 2-stage method in Shu-Osher form with coefficients satisfying alpha_10 = 1, alpha_20 = 1, alpha_21 = 0, beta_10 = -1 keeps every convex property forward Euler keeps, for dt <= 1/10 * dt_FE",
+   "detail": "no member found that has the property, and the existential is never refuted here (that needs every member to fail): {'coefficients': {'alpha_10': '1', 'beta_10': '-1', 'alpha_20': '1', 'beta_20': '1', 'alpha_21': '0', 'beta_21': '0'}}: REFUTED (this member fails; that refutes nothing here); {'coefficients': {'alpha_10': '1', 'beta_10': '-1', 'alpha_20': '1', 'beta_20': '0', 'alpha_21': '0', 'beta_21': '0'}}: REFUTED (this member fails; that refutes nothing here)",
+   "witness": {},
+   "assumptions": []
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_class_preserves_exists",
+   "statement": "some explicit Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated linear conditions keeps every convex property forward Euler keeps, for dt <= c dt_FE",
+   "verdict": "UNKNOWN",
+   "guarantee": "",
+   "decided_by": [],
+   "evidence": [
+    {
+     "check": "ssp_class_exists",
+     "relation": "SUFFICIENT",
+     "status": "UNKNOWN",
+     "polarity": "unknown",
+     "guarantee": "empirical",
+     "gives": "UNKNOWN"
+    }
+   ],
+   "assumes": [],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 Observation 5.2, b >= 0 (instance s = 2, b_2 = -1, c = 1/10): every method with b_2 = -1 keeps it (the observation says no)",
+ "checks": [
+  {
+   "check": "ssp_class",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "every explicit 2-stage method in Shu-Osher form with coefficients satisfying alpha_10 = 1, alpha_20 = 1, alpha_21 = 0, beta_21 = -1 keeps every convex property forward Euler keeps, for dt <= 1/10 * dt_FE",
+   "detail": "a method in the class violates beta_10 >= 0, and one step at dt = 1/10 dt_FE leaves a convex set forward Euler keeps: u_2 = -311/100 < 0",
+   "witness": {
+    "counterexample": {
+     "alpha": [
+      [
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "beta": [
+      [
+       "-1"
+      ],
+      [
+       "0",
+       "-1"
+      ]
+     ],
+     "S": "[0, inf)",
+     "F": {
+      "1": "421",
+      "-411/10": "411/10",
+      "elsewhere": "F(x) = -x"
+     },
+     "forward Euler": "x + tF(x) >= 0 for every x >= 0 and t in [0, 1] (checked at the stage points; elsewhere it is (1 - t) x)",
+     "u0": "1",
+     "dt/dt_FE": "1/10",
+     "stages": [
+      "1",
+      "-411/10",
+      "-311/100"
+     ],
+     "leaves S": "u_2 = -311/100 < 0",
+     "entry": "P_20"
+    }
+   },
+   "assumptions": [
+    "scalar counterexample; F is a function on the real line, defined pointwise"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_class_preserves",
+   "statement": "every explicit Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated linear conditions keeps every convex property forward Euler keeps, for dt <= c dt_FE",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_class",
+     "relation": "EQUIVALENT",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    }
+   ],
+   "assumes": [
+    "decided both ways: VERIFIED when the linear conditions imply every hypothesis of PhysVerify.SSP.ssp_preserves_meaning for every method of the class (a Farkas certificate per hypothesis, replayed exactly); REFUTED only with one method of the class and an exact scalar counterexample (a convex set S, F with forward Euler keeping S, a stage leaving S at dt = c dt_FE); anything else is UNKNOWN",
+    "scalar counterexample; F is a function on the real line, defined pointwise"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 Observation 5.2, b >= 0 (instance s = 2, b_2 = -1, c = 1/10): some method with b_2 = -1 keeps it (the observation says none)",
+ "checks": [
+  {
+   "check": "ssp_class_exists",
+   "status": "UNKNOWN",
+   "guarantee": "",
+   "claim": "some explicit 2-stage method in Shu-Osher form with coefficients satisfying alpha_10 = 1, alpha_20 = 1, alpha_21 = 0, beta_21 = -1 keeps every convex property forward Euler keeps, for dt <= 1/10 * dt_FE",
+   "detail": "no member found that has the property, and the existential is never refuted here (that needs every member to fail): {'coefficients': {'alpha_10': '1', 'beta_10': '1', 'alpha_20': '1', 'beta_20': '0', 'alpha_21': '0', 'beta_21': '-1'}}: REFUTED (this member fails; that refutes nothing here); {'coefficients': {'alpha_10': '1', 'beta_10': '0', 'alpha_20': '1', 'beta_20': '0', 'alpha_21': '0', 'beta_21': '-1'}}: UNKNOWN",
+   "witness": {},
+   "assumptions": []
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_class_preserves_exists",
+   "statement": "some explicit Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated linear conditions keeps every convex property forward Euler keeps, for dt <= c dt_FE",
+   "verdict": "UNKNOWN",
+   "guarantee": "",
+   "decided_by": [],
+   "evidence": [
+    {
+     "check": "ssp_class_exists",
+     "relation": "SUFFICIENT",
+     "status": "UNKNOWN",
+     "polarity": "unknown",
+     "guarantee": "empirical",
+     "gives": "UNKNOWN"
+    }
+   ],
+   "assumes": [],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 22 (and Example 3.7): the classical fourth order method has SSP coefficient 0",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) = 0",
+   "detail": "C = 0 (exact root isolation; the method: no Shu-Osher form, a class witness above C)",
+   "witness": {
+    "C": "0",
+    "binding entries": [
+     "P_20",
+     "P_31"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 84 low-storage SSPRK(m,2), m = 10: C = m - 1 = 9",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) = 9",
+   "detail": "C = 9 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "9",
+    "binding entries": [
+     "P_100",
+     "P_102",
+     "P_104",
+     "P_106",
+     "P_108",
+     "P_20",
+     "P_31",
+     "P_40",
+     "P_42",
+     "P_51",
+     "P_53",
+     "P_60",
+     "P_62",
+     "P_64",
+     "P_71",
+     "P_73",
+     "P_75",
+     "P_80",
+     "P_82",
+     "P_84",
+     "P_86",
+     "P_91",
+     "P_93",
+     "P_95",
+     "P_97",
+     "v_1",
+     "v_3",
+     "v_5",
+     "v_7",
+     "v_9"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 84 low-storage SSPRK(m,2), m = 3: C = m - 1 = 2",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) = 2",
+   "detail": "C = 2 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "2",
+    "binding entries": [
+     "P_20",
+     "P_31",
+     "v_1"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 pp. 85-86 low-storage SSPRK(n^2,3), n = 3 (m = 9): C = n^2 - n = 6",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) = 6",
+   "detail": "C = 6 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "6",
+    "binding entries": [
+     "P_20",
+     "P_31",
+     "P_40",
+     "P_42",
+     "P_51",
+     "P_53",
+     "P_62",
+     "P_64",
+     "P_70",
+     "P_71",
+     "P_73",
+     "P_75",
+     "P_82",
+     "P_84",
+     "P_86",
+     "P_90",
+     "P_91",
+     "P_93",
+     "P_95",
+     "P_97",
+     "v_1",
+     "v_3",
+     "v_5",
+     "v_6",
+     "v_8"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 pp. 85-86 low-storage SSPRK(n^2,3), n = 4 (m = 16): C = n^2 - n = 12",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) = 12",
+   "detail": "C = 12 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "12",
+    "binding entries": [
+     "P_101",
+     "P_104",
+     "P_106",
+     "P_108",
+     "P_110",
+     "P_112",
+     "P_113",
+     "P_115",
+     "P_117",
+     "P_119",
+     "P_121",
+     "P_1210",
+     "P_124",
+     "P_126",
+     "P_128",
+     "P_130",
+     "P_1311",
+     "P_132",
+     "P_133",
+     "P_135",
+     "P_137",
+     "P_139",
+     "P_141",
+     "P_1410",
+     "P_1412",
+     "P_144",
+     "P_146",
+     "P_148",
+     "P_150",
+     "P_1511",
+     "P_1513",
+     "P_152",
+     "P_153",
+     "P_155",
+     "P_157",
+     "P_159",
+     "P_161",
+     "P_1610",
+     "P_1612",
+     "P_1614",
+     "P_164",
+     "P_166",
+     "P_168",
+     "P_20",
+     "P_31",
+     "P_40",
+     "P_42",
+     "P_51",
+     "P_53",
+     "P_60",
+     "P_62",
+     "P_64",
+     "P_71",
+     "P_73",
+     "P_75",
+     "P_80",
+     "P_82",
+     "P_84",
+     "P_86",
+     "P_91",
+     "P_93",
+     "P_95",
+     "P_97",
+     "v_1",
+     "v_10",
+     "v_12",
+     "v_14",
+     "v_16",
+     "v_3",
+     "v_5",
+     "v_7",
+     "v_9"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 24 SSPRK(10,4): C = 6",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) = 6",
+   "detail": "C = 6 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "6",
+    "binding entries": [
+     "P_101",
+     "P_103",
+     "P_106",
+     "P_108",
+     "P_20",
+     "P_31",
+     "P_40",
+     "P_42",
+     "P_51",
+     "P_53",
+     "P_60",
+     "P_62",
+     "P_64",
+     "P_71",
+     "P_73",
+     "P_75",
+     "P_80",
+     "P_82",
+     "P_84",
+     "P_86",
+     "P_91",
+     "P_93",
+     "P_95",
+     "P_97",
+     "v_1",
+     "v_3",
+     "v_6",
+     "v_8"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 23 'twice as large a value of C_eff' (literal, at least twice): C(SSPRK(10,4))/10 >= 2 x 1.508/5, i.e. C >= 6.032",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) >= 6.032",
+   "detail": "C = 6 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "6",
+    "binding entries": [
+     "P_101",
+     "P_103",
+     "P_106",
+     "P_108",
+     "P_20",
+     "P_31",
+     "P_40",
+     "P_42",
+     "P_51",
+     "P_53",
+     "P_60",
+     "P_62",
+     "P_64",
+     "P_71",
+     "P_73",
+     "P_75",
+     "P_80",
+     "P_82",
+     "P_84",
+     "P_86",
+     "P_91",
+     "P_93",
+     "P_95",
+     "P_97",
+     "v_1",
+     "v_3",
+     "v_6",
+     "v_8"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 24: C_eff(SSPRK(10,4)) > C_eff(SSPRK(3,3)) = 1/3, i.e. C > 10/3",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) > 10/3",
+   "detail": "C = 6 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "6",
+    "binding entries": [
+     "P_101",
+     "P_103",
+     "P_106",
+     "P_108",
+     "P_20",
+     "P_31",
+     "P_40",
+     "P_42",
+     "P_51",
+     "P_53",
+     "P_60",
+     "P_62",
+     "P_64",
+     "P_71",
+     "P_73",
+     "P_75",
+     "P_80",
+     "P_82",
+     "P_84",
+     "P_86",
+     "P_91",
+     "P_93",
+     "P_95",
+     "P_97",
+     "v_1",
+     "v_3",
+     "v_6",
+     "v_8"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 pp. 23-24: C_eff(SSPRK(10,4)) > C_eff(SSPRK(5,4)) = 1.508/5, i.e. C > 3.016",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) > 3.016",
+   "detail": "C = 6 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "6",
+    "binding entries": [
+     "P_101",
+     "P_103",
+     "P_106",
+     "P_108",
+     "P_20",
+     "P_31",
+     "P_40",
+     "P_42",
+     "P_51",
+     "P_53",
+     "P_60",
+     "P_62",
+     "P_64",
+     "P_71",
+     "P_73",
+     "P_75",
+     "P_80",
+     "P_82",
+     "P_84",
+     "P_86",
+     "P_91",
+     "P_93",
+     "P_95",
+     "P_97",
+     "v_1",
+     "v_3",
+     "v_6",
+     "v_8"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 85 Program 6.3, low-storage SSPRK(4,3): C = 2 (printed 'three-stage fourth order')",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) = 2",
+   "detail": "C = 2 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "2",
+    "binding entries": [
+     "P_20",
+     "P_31",
+     "P_40",
+     "P_42",
+     "v_1",
+     "v_4"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 85 'the four-stage method is 50% more efficient' (weak reading): C(SSPRK(4,3)) > C(SSPRK(3,3))",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) > C(the stated method)",
+   "detail": "C = 2, C(other) = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "2",
+    "binding entries": [
+     "P_20",
+     "P_31",
+     "P_40",
+     "P_42",
+     "v_1",
+     "v_4"
+    ],
+    "C(other)": "1"
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 (2.20) SSPRK(5,3), as printed (last term on F(u^(1))): C_eff ~ 0.53, lower end C >= 2.625",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) >= 2.625",
+   "detail": "C = in [501393144883988080704627299984381076367711210837903247404474367791719573/515092329992575414188102752121993356893719735534080939802383023276556288, 191532181345683446835832920651388645221872359578536898953261909891353353477/196765270057163808219855251310601462333400938974018919004510314891644502016) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [501393144883988080704627299984381076367711210837903247404474367791719573/515092329992575414188102752121993356893719735534080939802383023276556288, 191532181345683446835832920651388645221872359578536898953261909891353353477/196765270057163808219855251310601462333400938974018919004510314891644502016)",
+    "binding entries": [
+     "P_50"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 (2.20) SSPRK(5,3), as printed (last term on F(u^(1))): C/5 > C(SSPRK(3,3))/3 = 1/3, i.e. C > 5/3",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) > 5/3",
+   "detail": "C = in [501393144883988080704627299984381076367711210837903247404474367791719573/515092329992575414188102752121993356893719735534080939802383023276556288, 191532181345683446835832920651388645221872359578536898953261909891353353477/196765270057163808219855251310601462333400938974018919004510314891644502016) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [501393144883988080704627299984381076367711210837903247404474367791719573/515092329992575414188102752121993356893719735534080939802383023276556288, 191532181345683446835832920651388645221872359578536898953261909891353353477/196765270057163808219855251310601462333400938974018919004510314891644502016)",
+    "binding entries": [
+     "P_50"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 (2.20) SSPRK(5,3), as printed (last term on F(u^(1))): C_eff ~ 0.53, upper end C < 2.675",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) < 2.675",
+   "detail": "C = in [501393144883988080704627299984381076367711210837903247404474367791719573/515092329992575414188102752121993356893719735534080939802383023276556288, 191532181345683446835832920651388645221872359578536898953261909891353353477/196765270057163808219855251310601462333400938974018919004510314891644502016) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [501393144883988080704627299984381076367711210837903247404474367791719573/515092329992575414188102752121993356893719735534080939802383023276556288, 191532181345683446835832920651388645221872359578536898953261909891353353477/196765270057163808219855251310601462333400938974018919004510314891644502016)",
+    "binding entries": [
+     "P_50"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 (2.20) SSPRK(5,3), last term on F(u^(4)): C_eff ~ 0.53, lower end C >= 2.625",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) >= 2.625",
+   "detail": "C = in [30930591652995484730796194152030193328964449896314370969419442826178281306840853402757/11669150756855643149776992132405247464748487669224072990545801536958917642540340477952, 2209327975213963195094161643209059386565385092001149789089648177682737644721274045567/833510768346831653555499438028946247482034833516005213610414395497065545895738605568) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [30930591652995484730796194152030193328964449896314370969419442826178281306840853402757/11669150756855643149776992132405247464748487669224072990545801536958917642540340477952, 2209327975213963195094161643209059386565385092001149789089648177682737644721274045567/833510768346831653555499438028946247482034833516005213610414395497065545895738605568)",
+    "binding entries": [
+     "v_5"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 (2.20) SSPRK(5,3), last term on F(u^(4)): C/5 > C(SSPRK(3,3))/3 = 1/3, i.e. C > 5/3",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) > 5/3",
+   "detail": "C = in [30930591652995484730796194152030193328964449896314370969419442826178281306840853402757/11669150756855643149776992132405247464748487669224072990545801536958917642540340477952, 2209327975213963195094161643209059386565385092001149789089648177682737644721274045567/833510768346831653555499438028946247482034833516005213610414395497065545895738605568) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [30930591652995484730796194152030193328964449896314370969419442826178281306840853402757/11669150756855643149776992132405247464748487669224072990545801536958917642540340477952, 2209327975213963195094161643209059386565385092001149789089648177682737644721274045567/833510768346831653555499438028946247482034833516005213610414395497065545895738605568)",
+    "binding entries": [
+     "v_5"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 (2.20) SSPRK(5,3), last term on F(u^(4)): C_eff ~ 0.53, upper end C < 2.675",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) < 2.675",
+   "detail": "C = in [30930591652995484730796194152030193328964449896314370969419442826178281306840853402757/11669150756855643149776992132405247464748487669224072990545801536958917642540340477952, 2209327975213963195094161643209059386565385092001149789089648177682737644721274045567/833510768346831653555499438028946247482034833516005213610414395497065545895738605568) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [30930591652995484730796194152030193328964449896314370969419442826178281306840853402757/11669150756855643149776992132405247464748487669224072990545801536958917642540340477952, 2209327975213963195094161643209059386565385092001149789089648177682737644721274045567/833510768346831653555499438028946247482034833516005213610414395497065545895738605568)",
+    "binding entries": [
+     "v_5"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 23 SSPRK(5,4) (last alpha lowered by 1e-15): C = 1.508, lower end C >= 1.5075",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) >= 1.5075",
+   "detail": "C = in [15276479155009490048931719458470601141791155039571/10129081844847217518661850253203703983563222286336, 30552958310018980098414783370904308497403864916145/20258163689694435037323700506407407967126444572672) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [15276479155009490048931719458470601141791155039571/10129081844847217518661850253203703983563222286336, 30552958310018980098414783370904308497403864916145/20258163689694435037323700506407407967126444572672)",
+    "binding entries": [
+     "P_30",
+     "P_31",
+     "P_40",
+     "P_41"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 Table 6.1: SSPRK(5,4) C_eff = 0.377, lower end C/5 >= 0.3765, i.e. C >= 1.8825",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) >= 1.8825",
+   "detail": "C = in [15276479155009490048931719458470601141791155039571/10129081844847217518661850253203703983563222286336, 30552958310018980098414783370904308497403864916145/20258163689694435037323700506407407967126444572672) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [15276479155009490048931719458470601141791155039571/10129081844847217518661850253203703983563222286336, 30552958310018980098414783370904308497403864916145/20258163689694435037323700506407407967126444572672)",
+    "binding entries": [
+     "P_30",
+     "P_31",
+     "P_40",
+     "P_41"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 23 SSPRK(5,4) (last alpha lowered by 1e-15): C = 1.508, upper end C < 1.5085",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) < 1.5085",
+   "detail": "C = in [15276479155009490048931719458470601141791155039571/10129081844847217518661850253203703983563222286336, 30552958310018980098414783370904308497403864916145/20258163689694435037323700506407407967126444572672) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [15276479155009490048931719458470601141791155039571/10129081844847217518661850253203703983563222286336, 30552958310018980098414783370904308497403864916145/20258163689694435037323700506407407967126444572672)",
+    "binding entries": [
+     "P_30",
+     "P_31",
+     "P_40",
+     "P_41"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 Table 6.1: SSPRK(5,4) C_eff = 0.377, upper end C/5 < 0.3775, i.e. C < 1.8875",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) < 1.8875",
+   "detail": "C = in [15276479155009490048931719458470601141791155039571/10129081844847217518661850253203703983563222286336, 30552958310018980098414783370904308497403864916145/20258163689694435037323700506407407967126444572672) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [15276479155009490048931719458470601141791155039571/10129081844847217518661850253203703983563222286336, 30552958310018980098414783370904308497403864916145/20258163689694435037323700506407407967126444572672)",
+    "binding entries": [
+     "P_30",
+     "P_31",
+     "P_40",
+     "P_41"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 23 SSPRK(5,4): 'slightly less efficient than SSPRK(3,3)', C/5 < 1/3, i.e. C < 5/3",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) < 5/3",
+   "detail": "C = in [15276479155009490048931719458470601141791155039571/10129081844847217518661850253203703983563222286336, 30552958310018980098414783370904308497403864916145/20258163689694435037323700506407407967126444572672) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [15276479155009490048931719458470601141791155039571/10129081844847217518661850253203703983563222286336, 30552958310018980098414783370904308497403864916145/20258163689694435037323700506407407967126444572672)",
+    "binding entries": [
+     "P_30",
+     "P_31",
+     "P_40",
+     "P_41"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 p. 23 SSPRK(5,4) as printed (last row of alpha sums to 1 + 1e-15): C = 1.508, lower end",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "UNKNOWN",
+   "guarantee": "",
+   "claim": "C(the stated method) >= 1.5075",
+   "detail": "row 5 of alpha sums to 1000000000000001/1000000000000000, not 1 (the form needs consistency)",
+   "witness": {},
+   "assumptions": []
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "UNKNOWN",
+   "guarantee": "",
+   "decided_by": [],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "UNKNOWN",
+     "polarity": "unknown",
+     "guarantee": "empirical",
+     "gives": "UNKNOWN"
+    }
+   ],
+   "assumes": [],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 Theorem 2.1 (instance s = 3, c = 1): alpha, beta >= 0, rows of alpha sum to 1, c beta <= alpha",
+ "checks": [
+  {
+   "check": "ssp_class",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "every explicit 3-stage method in Shu-Osher form with coefficients satisfying alpha_nonneg, beta_nonneg, alpha_row_sums_1, ratio_c keeps every convex property forward Euler keeps, for dt <= 1 * dt_FE",
+   "detail": "the conditions imply every hypothesis of the class theorem for s = 3, c = 1 (24 targets, each with a Farkas certificate); with c > 0, beta_ik >= 0 and c beta_ik <= alpha_ik force beta_ik = 0 where alpha_ik = 0 (ssp_preserves_meaning; the class form PhysVerify.SSP.ssp_class_preserves_meaning is not yet Lean-checked)",
+   "witness": {
+    "farkas": {
+     "sum_k alpha_1k >= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "1"
+      }
+     },
+     "sum_k alpha_1k <= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "-1"
+      }
+     },
+     "sum_k alpha_2k >= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_20 + 1*alpha_21 + -1 = 0": "1"
+      }
+     },
+     "sum_k alpha_2k <= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_20 + 1*alpha_21 + -1 = 0": "-1"
+      }
+     },
+     "sum_k alpha_3k >= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_30 + 1*alpha_31 + 1*alpha_32 + -1 = 0": "1"
+      }
+     },
+     "sum_k alpha_3k <= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_30 + 1*alpha_31 + 1*alpha_32 + -1 = 0": "-1"
+      }
+     },
+     "alpha_10 >= 0": {
+      "remainder": "1",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "1"
+      }
+     },
+     "beta_10 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*beta_10 >= 0": "1"
+      }
+     },
+     "1 * beta_10 <= alpha_10": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_10 + -1*beta_10 >= 0": "1"
+      }
+     },
+     "alpha_20 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_20 >= 0": "1"
+      }
+     },
+     "beta_20 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*beta_20 >= 0": "1"
+      }
+     },
+     "1 * beta_20 <= alpha_20": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_20 + -1*beta_20 >= 0": "1"
+      }
+     },
+     "alpha_21 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_21 >= 0": "1"
+      }
+     },
+     "beta_21 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*beta_21 >= 0": "1"
+      }
+     },
+     "1 * beta_21 <= alpha_21": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_21 + -1*beta_21 >= 0": "1"
+      }
+     },
+     "alpha_30 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_30 >= 0": "1"
+      }
+     },
+     "beta_30 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*beta_30 >= 0": "1"
+      }
+     },
+     "1 * beta_30 <= alpha_30": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_30 + -1*beta_30 >= 0": "1"
+      }
+     },
+     "alpha_31 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_31 >= 0": "1"
+      }
+     },
+     "beta_31 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*beta_31 >= 0": "1"
+      }
+     },
+     "1 * beta_31 <= alpha_31": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_31 + -1*beta_31 >= 0": "1"
+      }
+     },
+     "alpha_32 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_32 >= 0": "1"
+      }
+     },
+     "beta_32 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*beta_32 >= 0": "1"
+      }
+     },
+     "1 * beta_32 <= alpha_32": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_32 + -1*beta_32 >= 0": "1"
+      }
+     }
+    }
+   },
+   "assumptions": [
+    "explicit Runge-Kutta methods in Shu-Osher form with s stages; every convex set S and F with forward Euler keeping S on [0, dt_FE]"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_class_preserves",
+   "statement": "every explicit Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated linear conditions keeps every convex property forward Euler keeps, for dt <= c dt_FE",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_class",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "decided both ways: VERIFIED when the linear conditions imply every hypothesis of PhysVerify.SSP.ssp_preserves_meaning for every method of the class (a Farkas certificate per hypothesis, replayed exactly); REFUTED only with one method of the class and an exact scalar counterexample (a convex set S, F with forward Euler keeping S, a stage leaving S at dt = c dt_FE); anything else is UNKNOWN",
+    "explicit Runge-Kutta methods in Shu-Osher form with s stages; every convex set S and F with forward Euler keeping S on [0, dt_FE]"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 Example 2.1, (2.5): forward Euler with the backward difference, u_t + u_x = 0: von Neumann stable for dt/dx <= 1",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "u",
+    "f(u)": "u",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": []
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "uL",
+    "flux_potential_Phi(_x,_y)": "-_x*lam",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  },
+  {
+   "check": "von_neumann",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "von Neumann stable: |g(theta)|^2 <= 1 for every theta and every nu = a*dt/dx in [0, 1]",
+   "detail": "1 - |g|^2 = (1 - z)^1 * Q with Q >= 0 certified on 1 box(es)",
+   "witness": {
+    "nu": "1*lam (a = 1)",
+    "coefficients": {
+     "um1": "nu",
+     "u0": "-nu + 1",
+     "up1": "0"
+    },
+    "z": "cos(theta)",
+    "|g|^2": "2*nu*z - 2*nu - 2*nu^2*z + 2*nu^2 + 1",
+    "1 - |g|^2": "-2*nu*z + 2*nu + 2*nu^2*z - 2*nu^2",
+    "factored": "(1 - z)^1 * Q",
+    "Q": "2*nu - 2*nu^2",
+    "certificate": {
+     "boxes": [
+      {
+       "nu": [
+        "0",
+        "1"
+       ],
+       "z": [
+        "-1",
+        "1"
+       ],
+       "bernstein": [
+        [
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      }
+     ],
+     "rule": "every tensor Bernstein coefficient of Q on each box is >= 0, and the boxes cover [lo, hi] x [-1, 1]; the stripped factors are >= 0 for z in [-1, 1]"
+    }
+   },
+   "assumptions": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "von_neumann_stable_under_cfl",
+   "statement": "|g(theta)| <= 1 for every theta and every nu = a*dt/dx in the claimed range",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": [
+    {
+     "check": "von_neumann",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GKS11 Example 2.1, sharp reading: von Neumann stable on [0, 11/10] (the sharp reading says no)",
+ "checks": [
+  {
+   "check": "consistency",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "consistency: F(u, u) = f(u)",
+   "detail": "F(u,u) - f(u) normalizes to 0",
+   "witness": {
+    "F(u,u)": "u",
+    "f(u)": "u",
+    "residual_normal_form": "0",
+    "flux": "declared numerical flux"
+   },
+   "assumptions": []
+  },
+  {
+   "check": "conservation",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "discrete conservation on a periodic grid: sum_i (u_i^{n+1} - u_i^n) = 0",
+   "detail": "update telescopes: u_i^{n+1} - u_i^n = -lam*(F(u_i, u_{i+1}) - F(u_{i-1}, u_i))",
+   "witness": {
+    "recovered_flux": "uL",
+    "flux_potential_Phi(_x,_y)": "-_x*lam",
+    "residual_normal_form": "0",
+    "spot_check": {
+     "state": [
+      "-12/5",
+      "-16/3",
+      "-13/4",
+      "2",
+      "4/7",
+      "-7",
+      "11"
+     ],
+     "lam": "1/3",
+     "sum_change": "0"
+    }
+   },
+   "assumptions": [
+    "lam = dt/dx != 0"
+   ]
+  },
+  {
+   "check": "positivity",
+   "status": "NOT_APPLICABLE",
+   "guarantee": "",
+   "claim": "positivity",
+   "detail": "no CFL range claimed",
+   "witness": {},
+   "assumptions": []
+  },
+  {
+   "check": "von_neumann",
+   "status": "REFUTED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "von Neumann stable: |g(theta)|^2 <= 1 for every theta and every nu = a*dt/dx in [0, 11/10]",
+   "detail": "|g|^2 = 61/50 > 1 at nu = 11/10 (lam = 11/10), cos(theta) = 0",
+   "witness": {
+    "nu": "1*lam (a = 1)",
+    "coefficients": {
+     "um1": "nu",
+     "u0": "-nu + 1",
+     "up1": "0"
+    },
+    "z": "cos(theta)",
+    "|g|^2": "2*nu*z - 2*nu - 2*nu^2*z + 2*nu^2 + 1",
+    "1 - |g|^2": "-2*nu*z + 2*nu + 2*nu^2*z - 2*nu^2",
+    "factored": "(1 - z)^1 * Q",
+    "Q": "2*nu - 2*nu^2",
+    "counterexample": {
+     "nu": "11/10",
+     "lam": "11/10",
+     "z = cos(theta)": "0",
+     "|g|^2": "61/50",
+     "1 - |g|^2": "-11/50"
+    }
+   },
+   "assumptions": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "von_neumann_stable_under_cfl",
+   "statement": "|g(theta)| <= 1 for every theta and every nu = a*dt/dx in the claimed range",
+   "verdict": "REFUTED",
+   "guarantee": "exact",
+   "decided_by": [
+    "von_neumann"
+   ],
+   "evidence": [
+    {
+     "check": "von_neumann",
+     "relation": "EQUIVALENT",
+     "status": "REFUTED",
+     "polarity": "refuted",
+     "guarantee": "exact",
+     "gives": "REFUTED"
+    }
+   ],
+   "assumes": [
+    "periodic grid, constant coefficients: Fourier modes decouple, so |g| <= 1 is l2 stability",
+    "g depends on theta and nu only (not on dt), so |g| <= 1 is the von Neumann condition itself"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GST01 pp. 101-102: the 3-stage low-storage method, 'CFL coefficient c = 0.32', lower end C >= 0.315",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) >= 0.315",
+   "detail": "C = in [790892300478403134183256615544923810897585862408487099/2453527805363084660269546133780307739041998115379871744, 197723075119600783567799199681287148359773409068867379/613381951340771165067386533445076934760499528844967936) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [790892300478403134183256615544923810897585862408487099/2453527805363084660269546133780307739041998115379871744, 197723075119600783567799199681287148359773409068867379/613381951340771165067386533445076934760499528844967936)",
+    "binding entries": [
+     "P_20"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GST01 pp. 101-102: the 3-stage low-storage method, C >= 0.32 (the coefficient as a certified lower bound)",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) >= 0.32",
+   "detail": "C = in [790892300478403134183256615544923810897585862408487099/2453527805363084660269546133780307739041998115379871744, 197723075119600783567799199681287148359773409068867379/613381951340771165067386533445076934760499528844967936) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [790892300478403134183256615544923810897585862408487099/2453527805363084660269546133780307739041998115379871744, 197723075119600783567799199681287148359773409068867379/613381951340771165067386533445076934760499528844967936)",
+    "binding entries": [
+     "P_20"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GST01 pp. 101-102: the 3-stage low-storage method, 'CFL coefficient c = 0.32', upper end C < 0.325",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) < 0.325",
+   "detail": "C = in [790892300478403134183256615544923810897585862408487099/2453527805363084660269546133780307739041998115379871744, 197723075119600783567799199681287148359773409068867379/613381951340771165067386533445076934760499528844967936) (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [790892300478403134183256615544923810897585862408487099/2453527805363084660269546133780307739041998115379871744, 197723075119600783567799199681287148359773409068867379/613381951340771165067386533445076934760499528844967936)",
+    "binding entries": [
+     "P_20"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GST01 p. 102: the low-storage method is 'less optimal than (4.2) in terms of CFL coefficient': C(it) < C((4.2))",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) < C(the stated method)",
+   "detail": "C = in [790892300478403134183256615544923810897585862408487099/2453527805363084660269546133780307739041998115379871744, 197723075119600783567799199681287148359773409068867379/613381951340771165067386533445076934760499528844967936), C(other) = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "in [790892300478403134183256615544923810897585862408487099/2453527805363084660269546133780307739041998115379871744, 197723075119600783567799199681287148359773409068867379/613381951340771165067386533445076934760499528844967936)",
+    "binding entries": [
+     "P_20"
+    ],
+    "C(other)": "1"
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GS98 Proposition 3.1: (3.2) has CFL coefficient c = 1",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) = 1",
+   "detail": "C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "1",
+    "binding entries": [
+     "P_20",
+     "v_1"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GS98 Proposition 3.2: (3.3) has CFL coefficient c = 1",
+ "checks": [
+  {
+   "check": "ssp_coefficient",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "C(the stated method) = 1",
+   "detail": "C = 1 (exact: an admissible Shu-Osher form with ratio C, and a class witness above C)",
+   "witness": {
+    "C": "1",
+    "binding entries": [
+     "P_20",
+     "P_31",
+     "v_1"
+    ]
+   },
+   "assumptions": [
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_coefficient",
+   "statement": "the SSP coefficient of the stated method stands in the stated relation to a value or to another method's",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_coefficient"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_coefficient",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "C is the radius of absolute monotonicity of the Butcher tableau, isolated exactly (ssp.coefficient); an irrational C is known in a rational enclosure, and a comparison it does not settle is UNKNOWN",
+    "C is the radius of absolute monotonicity of the Butcher tableau (ssp.py)"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GS98 Proposition 3.1 with Lemma 1.1: (3.2) is TVD under dt <= 1*dt_FE",
+ "checks": [
+  {
+   "check": "ssp_class",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "every explicit 2-stage method in Shu-Osher form with coefficients satisfying alpha_10 = 1, beta_10 = 1, alpha_20 = 1/2, alpha_21 = 1/2, beta_20 = 0, beta_21 = 1/2 keeps every convex property forward Euler keeps, for dt <= 1 * dt_FE",
+   "detail": "the conditions imply every hypothesis of the class theorem for s = 2, c = 1 (13 targets, each with a Farkas certificate); with c > 0, beta_ik >= 0 and c beta_ik <= alpha_ik force beta_ik = 0 where alpha_ik = 0 (ssp_preserves_meaning; the class form PhysVerify.SSP.ssp_class_preserves_meaning is not yet Lean-checked)",
+   "witness": {
+    "farkas": {
+     "sum_k alpha_1k >= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "1"
+      }
+     },
+     "sum_k alpha_1k <= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "-1"
+      }
+     },
+     "sum_k alpha_2k >= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_20 + -1/2 = 0": "1",
+       "1*alpha_21 + -1/2 = 0": "1"
+      }
+     },
+     "sum_k alpha_2k <= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_20 + -1/2 = 0": "-1",
+       "1*alpha_21 + -1/2 = 0": "-1"
+      }
+     },
+     "alpha_10 >= 0": {
+      "remainder": "1",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "1"
+      }
+     },
+     "beta_10 >= 0": {
+      "remainder": "1",
+      "multipliers": {
+       "1*beta_10 + -1 = 0": "1"
+      }
+     },
+     "1 * beta_10 <= alpha_10": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "1",
+       "1*beta_10 + -1 = 0": "-1"
+      }
+     },
+     "alpha_20 >= 0": {
+      "remainder": "1/2",
+      "multipliers": {
+       "1*alpha_20 + -1/2 = 0": "1"
+      }
+     },
+     "beta_20 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*beta_20 = 0": "1"
+      }
+     },
+     "1 * beta_20 <= alpha_20": {
+      "remainder": "1/2",
+      "multipliers": {
+       "1*alpha_20 + -1/2 = 0": "1",
+       "1*beta_20 = 0": "-1"
+      }
+     },
+     "alpha_21 >= 0": {
+      "remainder": "1/2",
+      "multipliers": {
+       "1*alpha_21 + -1/2 = 0": "1"
+      }
+     },
+     "beta_21 >= 0": {
+      "remainder": "1/2",
+      "multipliers": {
+       "1*beta_21 + -1/2 = 0": "1"
+      }
+     },
+     "1 * beta_21 <= alpha_21": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_21 + -1/2 = 0": "1",
+       "1*beta_21 + -1/2 = 0": "-1"
+      }
+     }
+    }
+   },
+   "assumptions": [
+    "explicit Runge-Kutta methods in Shu-Osher form with s stages; every convex set S and F with forward Euler keeping S on [0, dt_FE]"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_class_preserves",
+   "statement": "every explicit Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated linear conditions keeps every convex property forward Euler keeps, for dt <= c dt_FE",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_class",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "decided both ways: VERIFIED when the linear conditions imply every hypothesis of PhysVerify.SSP.ssp_preserves_meaning for every method of the class (a Farkas certificate per hypothesis, replayed exactly); REFUTED only with one method of the class and an exact scalar counterexample (a convex set S, F with forward Euler keeping S, a stage leaving S at dt = c dt_FE); anything else is UNKNOWN",
+    "explicit Runge-Kutta methods in Shu-Osher form with s stages; every convex set S and F with forward Euler keeping S on [0, dt_FE]"
+   ],
+   "detail": ""
+  }
+ ]
+}
+{
+ "scheme": "GS98 Proposition 3.2 with Lemma 1.1: (3.3) is TVD under dt <= 1*dt_FE",
+ "checks": [
+  {
+   "check": "ssp_class",
+   "status": "VERIFIED",
+   "guarantee": "exact (Python Fraction arithmetic; not replayed in Lean)",
+   "claim": "every explicit 3-stage method in Shu-Osher form with coefficients satisfying alpha_10 = 1, beta_10 = 1, alpha_20 = 3/4, alpha_21 = 1/4, beta_20 = 0, beta_21 = 1/4, alpha_30 = 1/3, alpha_31 = 0, alpha_32 = 2/3, beta_30 = 0, beta_31 = 0, beta_32 = 2/3 keeps every convex property forward Euler keeps, for dt <= 1 * dt_FE",
+   "detail": "the conditions imply every hypothesis of the class theorem for s = 3, c = 1 (24 targets, each with a Farkas certificate); with c > 0, beta_ik >= 0 and c beta_ik <= alpha_ik force beta_ik = 0 where alpha_ik = 0 (ssp_preserves_meaning; the class form PhysVerify.SSP.ssp_class_preserves_meaning is not yet Lean-checked)",
+   "witness": {
+    "farkas": {
+     "sum_k alpha_1k >= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "1"
+      }
+     },
+     "sum_k alpha_1k <= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "-1"
+      }
+     },
+     "sum_k alpha_2k >= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_20 + -3/4 = 0": "1",
+       "1*alpha_21 + -1/4 = 0": "1"
+      }
+     },
+     "sum_k alpha_2k <= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_20 + -3/4 = 0": "-1",
+       "1*alpha_21 + -1/4 = 0": "-1"
+      }
+     },
+     "sum_k alpha_3k >= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_30 + -1/3 = 0": "1",
+       "1*alpha_31 = 0": "1",
+       "1*alpha_32 + -2/3 = 0": "1"
+      }
+     },
+     "sum_k alpha_3k <= 1": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_30 + -1/3 = 0": "-1",
+       "1*alpha_31 = 0": "-1",
+       "1*alpha_32 + -2/3 = 0": "-1"
+      }
+     },
+     "alpha_10 >= 0": {
+      "remainder": "1",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "1"
+      }
+     },
+     "beta_10 >= 0": {
+      "remainder": "1",
+      "multipliers": {
+       "1*beta_10 + -1 = 0": "1"
+      }
+     },
+     "1 * beta_10 <= alpha_10": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_10 + -1 = 0": "1",
+       "1*beta_10 + -1 = 0": "-1"
+      }
+     },
+     "alpha_20 >= 0": {
+      "remainder": "3/4",
+      "multipliers": {
+       "1*alpha_20 + -3/4 = 0": "1"
+      }
+     },
+     "beta_20 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*beta_20 = 0": "1"
+      }
+     },
+     "1 * beta_20 <= alpha_20": {
+      "remainder": "3/4",
+      "multipliers": {
+       "1*alpha_20 + -3/4 = 0": "1",
+       "1*beta_20 = 0": "-1"
+      }
+     },
+     "alpha_21 >= 0": {
+      "remainder": "1/4",
+      "multipliers": {
+       "1*alpha_21 + -1/4 = 0": "1"
+      }
+     },
+     "beta_21 >= 0": {
+      "remainder": "1/4",
+      "multipliers": {
+       "1*beta_21 + -1/4 = 0": "1"
+      }
+     },
+     "1 * beta_21 <= alpha_21": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_21 + -1/4 = 0": "1",
+       "1*beta_21 + -1/4 = 0": "-1"
+      }
+     },
+     "alpha_30 >= 0": {
+      "remainder": "1/3",
+      "multipliers": {
+       "1*alpha_30 + -1/3 = 0": "1"
+      }
+     },
+     "beta_30 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*beta_30 = 0": "1"
+      }
+     },
+     "1 * beta_30 <= alpha_30": {
+      "remainder": "1/3",
+      "multipliers": {
+       "1*alpha_30 + -1/3 = 0": "1",
+       "1*beta_30 = 0": "-1"
+      }
+     },
+     "alpha_31 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_31 = 0": "1"
+      }
+     },
+     "beta_31 >= 0": {
+      "remainder": "0",
+      "multipliers": {
+       "1*beta_31 = 0": "1"
+      }
+     },
+     "1 * beta_31 <= alpha_31": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_31 = 0": "1",
+       "1*beta_31 = 0": "-1"
+      }
+     },
+     "alpha_32 >= 0": {
+      "remainder": "2/3",
+      "multipliers": {
+       "1*alpha_32 + -2/3 = 0": "1"
+      }
+     },
+     "beta_32 >= 0": {
+      "remainder": "2/3",
+      "multipliers": {
+       "1*beta_32 + -2/3 = 0": "1"
+      }
+     },
+     "1 * beta_32 <= alpha_32": {
+      "remainder": "0",
+      "multipliers": {
+       "1*alpha_32 + -2/3 = 0": "1",
+       "1*beta_32 + -2/3 = 0": "-1"
+      }
+     }
+    }
+   },
+   "assumptions": [
+    "explicit Runge-Kutta methods in Shu-Osher form with s stages; every convex set S and F with forward Euler keeping S on [0, dt_FE]"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "claim": "ssp_class_preserves",
+   "statement": "every explicit Runge-Kutta method in Shu-Osher form whose coefficients satisfy the stated linear conditions keeps every convex property forward Euler keeps, for dt <= c dt_FE",
+   "verdict": "VERIFIED",
+   "guarantee": "exact",
+   "decided_by": [
+    "ssp_class"
+   ],
+   "evidence": [
+    {
+     "check": "ssp_class",
+     "relation": "EQUIVALENT",
+     "status": "VERIFIED",
+     "polarity": "verified",
+     "guarantee": "exact",
+     "gives": "VERIFIED"
+    }
+   ],
+   "assumes": [
+    "decided both ways: VERIFIED when the linear conditions imply every hypothesis of PhysVerify.SSP.ssp_preserves_meaning for every method of the class (a Farkas certificate per hypothesis, replayed exactly); REFUTED only with one method of the class and an exact scalar counterexample (a convex set S, F with forward Euler keeping S, a stage leaving S at dt = c dt_FE); anything else is UNKNOWN",
+    "explicit Runge-Kutta methods in Shu-Osher form with s stages; every convex set S and F with forward Euler keeping S on [0, dt_FE]"
+   ],
+   "detail": ""
+  }
+ ]
+}

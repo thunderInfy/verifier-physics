@@ -1,0 +1,30 @@
+[block fv] start 2026-12-12T23:54:27.177947339Z HEAD=43ce83c78446959a16076234b19b12ce5ca9b9b6
+[line 1] sha256sum -c benchmark/published/SHA256SUMS_1B_FV  start 2026-12-12T23:54:27.205572290Z
+benchmark/published/build_1b_fv.py: OK
+benchmark/published/claims_1b_FV.json: OK
+benchmark/published/CANDIDATES_1B_FV.md: FAILED
+benchmark/published/specs/1b_fv/hes-engquist-osher-u2-monotone-1.json: OK
+benchmark/published/specs/1b_fv/hes-harten-incremental-form.json: OK
+benchmark/published/specs/1b_fv/hes-lax-friedrichs-u2.json: OK
+benchmark/published/specs/1b_fv/hes-lax-wendroff-u2.json: OK
+benchmark/published/specs/1b_fv/hes-roe-u2-entropy.json: OK
+benchmark/published/specs/1b_fv/lax-friedrichs-linear-vn-1-2.json: OK
+benchmark/published/specs/1b_fv/lax-friedrichs-linear.json: OK
+benchmark/published/specs/1b_fv/lv02-minmod-limiter-class.json: OK
+benchmark/published/specs/1b_fv/lv02-minmod-limiter-linear-tvd.json: OK
+benchmark/published/specs/1b_fv/lv02-rk-midpoint-coefficient.json: OK
+benchmark/published/specs/1b_fv/toro-godunov-order-barrier.json: OK
+benchmark/published/specs/1b_fv/toro-lax-friedrichs-update-linear.json: OK
+benchmark/published/specs/1b_fv/toro-monotone-flux-class-max-principle.json: OK
+benchmark/published/specs/1b_fv/upwind-linear-vn-1-2.json: OK
+benchmark/published/specs/1b_fv/upwind-linear.json: OK
+benchmark/published/specs/1b_fv/upwind-wrong-sign-linear.json: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+[line 1] exit 1  end 2026-12-12T23:54:27.231879394Z
+[line 2] uv run python benchmark/published/build_1b_fv.py --check  start 2026-12-12T23:54:27.237607001Z
+ok
+[line 2] exit 0  end 2026-12-12T23:54:30.555385092Z
+[line 3] checker start 2026-12-12T23:54:30.559341404Z
+exit 1
+[line 3] end 2026-12-12T23:54:37.775275551Z
+[office detach] exit 0

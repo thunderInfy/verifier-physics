@@ -1,0 +1,48 @@
+[c1]
+[c1] exit 0
+[c2]
+[c2] exit 0
+[c3]
+[c3] exit 0
+[c4]
+[c4] exit 0
+[s1-in-dir] (cd benchmark/published && sha256sum -c SHA256SUMS)
+claims.json: OK
+build.py: OK
+CANDIDATES.md: FAILED
+specs/gs98-fe-muscl-minmod-godunov-burgers.json: OK
+specs/gs98-rk24-coefficient-positive.json: OK
+specs/gs98-rk24-stages-class.json: OK
+specs/gs98-rk25-coefficient.json: OK
+specs/gs98-rk32-class.json: OK
+specs/gs98-rk32-coefficient.json: OK
+specs/gs98-rk33-class.json: OK
+specs/gs98-rk33-coefficient.json: OK
+specs/mfa-central-burgers-cc.json: OK
+specs/mfa-central-burgers-monotone-1_2.json: OK
+specs/mfa-central-linear.json: OK
+specs/mfa-conservation-class.json: OK
+specs/mfa-engquist-osher-burgers-cc.json: OK
+specs/mfa-engquist-osher-burgers-monotone-1.json: OK
+specs/mfa-engquist-osher-burgers-monotone-1_2.json: OK
+specs/mfa-godunov-burgers-cc.json: OK
+specs/mfa-godunov-burgers-monotone-1.json: OK
+specs/mfa-godunov-burgers-monotone-1_2.json: OK
+specs/mfa-lax-friedrichs-burgers-cc.json: OK
+specs/mfa-lax-friedrichs-burgers-monotone-1.json: OK
+specs/mfa-lax-friedrichs-burgers-monotone-1_2.json: OK
+specs/mfa-one-sided-burgers-cc.json: OK
+specs/mfa-one-sided-burgers-entropy.json: OK
+specs/mfa-one-sided-burgers-monotone-1_2.json: OK
+specs/mfa-roe-burgers-cc.json: OK
+specs/mfa-roe-burgers-entropy.json: OK
+specs/mfa-roe-burgers-monotone-1_2.json: OK
+specs/mfa-rusanov-burgers-cc.json: OK
+specs/mfa-rusanov-burgers-monotone-1.json: OK
+specs/mfa-rusanov-burgers-monotone-1_2.json: OK
+specs/mfa-rusanov-linear-monotone-1_2.json: OK
+specs/t84-cir-burgers-entropy.json: OK
+specs/t84-max-principle-viscosity-class.json: OK
+specs/t84-tvd-viscosity-class.json: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+[s1-in-dir] exit 1

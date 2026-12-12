@@ -1,0 +1,58 @@
+[block ssp] start 2026-12-12T23:54:27.795889076Z HEAD=43ce83c78446959a16076234b19b12ce5ca9b9b6
+[line 1] (cd benchmark/published && sha256sum -c SHA256SUMS_1B_SSP)  start 2026-12-12T23:54:27.827463483Z
+ADDENDUM_1B_SSP.md: FAILED
+claims_1b_SSP.json: OK
+CANDIDATES_1B_SSP.md: FAILED
+build_1b_ssp.py: OK
+specs/1b_ssp/gks09-thm11-class-s3-c1-no-rowsum.json: OK
+specs/1b_ssp/gks11-c-le-s-s2-all.json: OK
+specs/1b_ssp/gks11-c-le-s-s2-exists.json: OK
+specs/1b_ssp/gks11-ex32-eq-1.json: OK
+specs/1b_ssp/gks11-forward-euler-eq-1.json: OK
+specs/1b_ssp/gks11-heun-213-coefficient-eq-1.json: OK
+specs/1b_ssp/gks11-heun-213-coefficient-gt-1_2.json: OK
+specs/1b_ssp/gks11-heun-214-class-c1_2.json: OK
+specs/1b_ssp/gks11-heun-214-coefficient-ge-1_2.json: OK
+specs/1b_ssp/gks11-obs52-a21-neg-all.json: OK
+specs/1b_ssp/gks11-obs52-a21-neg-exists.json: OK
+specs/1b_ssp/gks11-obs52-b2-neg-all.json: OK
+specs/1b_ssp/gks11-obs52-b2-neg-exists.json: OK
+specs/1b_ssp/gks11-rk4-eq-0.json: OK
+specs/1b_ssp/gks11-ssprk-m2-m10-eq-9.json: OK
+specs/1b_ssp/gks11-ssprk-m2-m3-eq-2.json: OK
+specs/1b_ssp/gks11-ssprk-n2-3-n3-eq-6.json: OK
+specs/1b_ssp/gks11-ssprk-n2-3-n4-eq-12.json: OK
+specs/1b_ssp/gks11-ssprk104-eq-6.json: OK
+specs/1b_ssp/gks11-ssprk104-ge-6_032.json: OK
+specs/1b_ssp/gks11-ssprk104-gt-10_3.json: OK
+specs/1b_ssp/gks11-ssprk104-gt-3_016.json: OK
+specs/1b_ssp/gks11-ssprk43-eq-2.json: OK
+specs/1b_ssp/gks11-ssprk43-gt-ssprk33.json: OK
+specs/1b_ssp/gks11-ssprk53-t1-ge-2_625.json: OK
+specs/1b_ssp/gks11-ssprk53-t1-gt-5_3.json: OK
+specs/1b_ssp/gks11-ssprk53-t1-lt-2_675.json: OK
+specs/1b_ssp/gks11-ssprk53-t2-ge-2_625.json: OK
+specs/1b_ssp/gks11-ssprk53-t2-gt-5_3.json: OK
+specs/1b_ssp/gks11-ssprk53-t2-lt-2_675.json: OK
+specs/1b_ssp/gks11-ssprk54-ge-1_5075.json: OK
+specs/1b_ssp/gks11-ssprk54-ge-1_8825.json: OK
+specs/1b_ssp/gks11-ssprk54-lt-1_5085.json: OK
+specs/1b_ssp/gks11-ssprk54-lt-1_8875.json: OK
+specs/1b_ssp/gks11-ssprk54-lt-5_3.json: OK
+specs/1b_ssp/gks11-ssprk54-printed-ge-1_5075.json: OK
+specs/1b_ssp/gks11-thm21-class-s3-c1.json: OK
+specs/1b_ssp/gks11-upwind-fe-linear-1.json: OK
+specs/1b_ssp/gks11-upwind-fe-linear-11_10.json: OK
+specs/1b_ssp/gst01-low-storage-ge-0_315.json: OK
+specs/1b_ssp/gst01-low-storage-ge-0_32.json: OK
+specs/1b_ssp/gst01-low-storage-lt-0_325.json: OK
+specs/1b_ssp/gst01-low-storage-lt-rk33.json: OK
+sha256sum: WARNING: 2 computed checksums did NOT match
+[line 1] exit 1  end 2026-12-12T23:54:27.876991804Z
+[line 2] uv run python benchmark/published/build_1b_ssp.py --check  start 2026-12-12T23:54:27.896961759Z
+ok
+[line 2] exit 0  end 2026-12-12T23:54:30.595092288Z
+[line 3] checker start 2026-12-12T23:54:30.601417249Z
+exit 1
+[line 3] end 2026-12-12T23:54:59.133617215Z
+[office detach] exit 0

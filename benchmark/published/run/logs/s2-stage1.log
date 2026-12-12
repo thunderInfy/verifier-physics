@@ -1,0 +1,90 @@
+[block s1] start 2026-12-12T23:54:26.523504170Z HEAD=43ce83c78446959a16076234b19b12ce5ca9b9b6
+[line 1] sha256sum -c benchmark/published/SHA256SUMS  start 2026-12-12T23:54:26.544212550Z
+sha256sum: claims.json: No such file or directory
+claims.json: FAILED open or read
+sha256sum: build.py: No such file or directory
+build.py: FAILED open or read
+sha256sum: CANDIDATES.md: No such file or directory
+CANDIDATES.md: FAILED open or read
+sha256sum: specs/gs98-fe-muscl-minmod-godunov-burgers.json: No such file or directory
+specs/gs98-fe-muscl-minmod-godunov-burgers.json: FAILED open or read
+sha256sum: specs/gs98-rk24-coefficient-positive.json: No such file or directory
+specs/gs98-rk24-coefficient-positive.json: FAILED open or read
+sha256sum: specs/gs98-rk24-stages-class.json: No such file or directory
+specs/gs98-rk24-stages-class.json: FAILED open or read
+sha256sum: specs/gs98-rk25-coefficient.json: No such file or directory
+specs/gs98-rk25-coefficient.json: FAILED open or read
+sha256sum: specs/gs98-rk32-class.json: No such file or directory
+specs/gs98-rk32-class.json: FAILED open or read
+sha256sum: specs/gs98-rk32-coefficient.json: No such file or directory
+specs/gs98-rk32-coefficient.json: FAILED open or read
+sha256sum: specs/gs98-rk33-class.json: No such file or directory
+specs/gs98-rk33-class.json: FAILED open or read
+sha256sum: specs/gs98-rk33-coefficient.json: No such file or directory
+specs/gs98-rk33-coefficient.json: FAILED open or read
+sha256sum: specs/mfa-central-burgers-cc.json: No such file or directory
+specs/mfa-central-burgers-cc.json: FAILED open or read
+sha256sum: specs/mfa-central-burgers-monotone-1_2.json: No such file or directory
+specs/mfa-central-burgers-monotone-1_2.json: FAILED open or read
+sha256sum: specs/mfa-central-linear.json: No such file or directory
+specs/mfa-central-linear.json: FAILED open or read
+sha256sum: specs/mfa-conservation-class.json: No such file or directory
+specs/mfa-conservation-class.json: FAILED open or read
+sha256sum: specs/mfa-engquist-osher-burgers-cc.json: No such file or directory
+specs/mfa-engquist-osher-burgers-cc.json: FAILED open or read
+sha256sum: specs/mfa-engquist-osher-burgers-monotone-1.json: No such file or directory
+specs/mfa-engquist-osher-burgers-monotone-1.json: FAILED open or read
+sha256sum: specs/mfa-engquist-osher-burgers-monotone-1_2.json: No such file or directory
+specs/mfa-engquist-osher-burgers-monotone-1_2.json: FAILED open or read
+sha256sum: specs/mfa-godunov-burgers-cc.json: No such file or directory
+specs/mfa-godunov-burgers-cc.json: FAILED open or read
+sha256sum: specs/mfa-godunov-burgers-monotone-1.json: No such file or directory
+specs/mfa-godunov-burgers-monotone-1.json: FAILED open or read
+sha256sum: specs/mfa-godunov-burgers-monotone-1_2.json: No such file or directory
+specs/mfa-godunov-burgers-monotone-1_2.json: FAILED open or read
+sha256sum: specs/mfa-lax-friedrichs-burgers-cc.json: No such file or directory
+specs/mfa-lax-friedrichs-burgers-cc.json: FAILED open or read
+sha256sum: specs/mfa-lax-friedrichs-burgers-monotone-1.json: No such file or directory
+specs/mfa-lax-friedrichs-burgers-monotone-1.json: FAILED open or read
+sha256sum: specs/mfa-lax-friedrichs-burgers-monotone-1_2.json: No such file or directory
+specs/mfa-lax-friedrichs-burgers-monotone-1_2.json: FAILED open or read
+sha256sum: specs/mfa-one-sided-burgers-cc.json: No such file or directory
+specs/mfa-one-sided-burgers-cc.json: FAILED open or read
+sha256sum: specs/mfa-one-sided-burgers-entropy.json: No such file or directory
+specs/mfa-one-sided-burgers-entropy.json: FAILED open or read
+sha256sum: specs/mfa-one-sided-burgers-monotone-1_2.json: No such file or directory
+specs/mfa-one-sided-burgers-monotone-1_2.json: FAILED open or read
+sha256sum: specs/mfa-roe-burgers-cc.json: No such file or directory
+specs/mfa-roe-burgers-cc.json: FAILED open or read
+sha256sum: specs/mfa-roe-burgers-entropy.json: No such file or directory
+specs/mfa-roe-burgers-entropy.json: FAILED open or read
+sha256sum: specs/mfa-roe-burgers-monotone-1_2.json: No such file or directory
+specs/mfa-roe-burgers-monotone-1_2.json: FAILED open or read
+sha256sum: specs/mfa-rusanov-burgers-cc.json: No such file or directory
+specs/mfa-rusanov-burgers-cc.json: FAILED open or read
+sha256sum: specs/mfa-rusanov-burgers-monotone-1.json: No such file or directory
+specs/mfa-rusanov-burgers-monotone-1.json: FAILED open or read
+sha256sum: specs/mfa-rusanov-burgers-monotone-1_2.json: No such file or directory
+specs/mfa-rusanov-burgers-monotone-1_2.json: FAILED open or read
+sha256sum: specs/mfa-rusanov-linear-monotone-1_2.json: No such file or directory
+specs/mfa-rusanov-linear-monotone-1_2.json: FAILED open or read
+sha256sum: specs/t84-cir-burgers-entropy.json: No such file or directory
+specs/t84-cir-burgers-entropy.json: FAILED open or read
+sha256sum: specs/t84-max-principle-viscosity-class.json: No such file or directory
+specs/t84-max-principle-viscosity-class.json: FAILED open or read
+sha256sum: specs/t84-tvd-viscosity-class.json: No such file or directory
+specs/t84-tvd-viscosity-class.json: FAILED open or read
+sha256sum: WARNING: 37 listed files could not be read
+[line 1] exit 1  end 2026-12-12T23:54:26.560791780Z
+[line 2] uv run python benchmark/published/build.py --check  start 2026-12-12T23:54:26.566318716Z
+Using CPython 3.12.15
+Creating virtual environment at: .venv
+   Building physverify @ file:///home/quetictech/dev/office/worktrees/w1315
+      Built physverify @ file:///home/quetictech/dev/office/worktrees/w1315
+Installed 10 packages in 261ms
+ok
+[line 2] exit 0  end 2026-12-12T23:54:30.569745741Z
+[line 3] checker start 2026-12-12T23:54:30.573041395Z
+exit 1
+[line 3] end 2026-12-12T23:54:43.546887346Z
+[office detach] exit 0
