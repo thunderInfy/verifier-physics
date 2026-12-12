@@ -1,1 +1,1 @@
-{"julia_version":"1.10.14 StaticArrays 1.9.26","julia":{"outcome":"failed to load","error":"UndefVarError: UndefVarError: `@load_preference` not defined"}}
+{"julia_version":"1.10.14 StaticArrays 1.9.26","env":{"julia_version":"1.10.14","staticarrays_version":"1.9.26","depot_manifest_sha256":"9fffceab35a663f28a74714d67a772c5a3f9f8ee59004be89df8af2fbee0d8b8","julia_version_output":"julia version 1.10.14"},"julia":{"outcome":"failed to load","error":"UndefVarError: UndefVarError: `@load_preference` not defined"}}

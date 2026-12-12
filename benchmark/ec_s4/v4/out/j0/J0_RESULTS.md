@@ -2,8 +2,9 @@
 
 Versions: Julia 1.10.14, StaticArrays 1.9.26 (every verdict below; per row in j0_results.json with the depot Manifest.toml sha256 and where the version comes from):
 
-- 559 rows: Julia 1.10.14, StaticArrays 1.9.26, Manifest 900d940d5635, Julia and StaticArrays recorded by the run; Manifest sha256 stamped from entry 20261212T083100Z (run 1)
+- 545 rows: Julia 1.10.14, StaticArrays 1.9.26, Manifest 900d940d5635, Julia and StaticArrays recorded by the run; Manifest sha256 stamped from entry 20261212T083100Z (run 1)
 - 34 rows: Julia 1.10.14, StaticArrays 1.9.26, Manifest 9fffceab35a6, Julia and StaticArrays recorded by the run; Manifest sha256 stamped from entry 20261212T101500Z (rerun after the depot correction)
+- 14 rows: Julia 1.10.14, StaticArrays 1.9.26, Manifest 9fffceab35a6, recorded by the run (env)
 - 1951 rows: Julia 1.10.14, StaticArrays 1.9.26, Manifest none, no Julia process for the row; J0's pinned version
 
 Why J0 and the v5 reader are pinned to different Julia versions (entry 20261212T101700Z). J0 runs on Julia 1.10.14 with StaticArrays 1.9.26 because it reuses the Julia binary, versions and harnesses on which every earlier Julia label (f5, a7, blind1, ix, a2x) was produced (each of those records names Julia 1.10.14 and StaticArrays 1.9.26; J0's depot is a copy of our own with the same StaticArrays), so J0's outcomes are comparable with those labels. The v5 reader is pinned to Julia 1.13.4 because the real Trixi.jl package loads only there on this machine (benchmark/ec_s4/v5/spike/REAL_VS_SLICE.md). Whether J0's outcomes would be the same on Julia 1.13.4 is not measured: J0 has not been run on 1.13.4.
