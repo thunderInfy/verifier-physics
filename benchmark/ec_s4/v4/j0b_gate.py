@@ -699,6 +699,11 @@ def markdown(cmp: dict, b_rows: list, title: str, intro: list) -> str:
     return "\n".join(L) + "\n"
 
 
+def _report_physical() -> str:
+    import j0_report as RP  # noqa: PLC0415
+    return RP.PHYSICAL
+
+
 def write(b_rows: list, out: Path = OUT) -> dict:
     j0 = json.loads((JG.OUT / "j0_results.json").read_text())["rows"]
     cmp = compare(j0, b_rows)
@@ -710,7 +715,9 @@ def write(b_rows: list, out: Path = OUT) -> dict:
              "checked.", "",
              "Before = J0 as recorded (`out/j0/j0_results.json`); after = J0b on the same rows (same scope, same "
              "record per row). Kept rows (distinct case ids in brackets). Round 2 (r2A / r2B / r2C) here is the old "
-             "in-memory run (no bytes on record): not materialisable for both; the stored round 2 is reported apart."]
+             "in-memory run (no bytes on record): not materialisable for both; the stored round 2 is reported apart.",
+             "", "VERIFIED-UNDER (every count and row below; reporting rule, amendment 20261211T134848Z part 5): "
+             + _report_physical()]
     text = markdown(cmp, b_rows, "J0b on every set J0 covers", intro)
     out.mkdir(parents=True, exist_ok=True)
     (out / "J0B_RESULTS.md").write_text(text)

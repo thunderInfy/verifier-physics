@@ -4,6 +4,8 @@ J0b = J0 (`j0_gate.py`, unchanged) extended to euler2d, euler3d, swe1d, swe2d an
 
 Before = J0 as recorded (`out/j0/j0_results.json`); after = J0b on the same rows (same scope, same record per row). Kept rows (distinct case ids in brackets). Round 2 (r2A / r2B / r2C) here is the old in-memory run (no bytes on record): not materialisable for both; the stored round 2 is reported apart.
 
+VERIFIED-UNDER (every count and row below; reporting rule, amendment 20261211T134848Z part 5): hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error bound would be its own amendment)
+
 | set / stack | yes rows | cases | J0 kept rows (cases) | J0b kept rows (cases) | J0 refused by reason | J0b refused by reason |
 |---|---|---|---|---|---|---|
 | a1 / a6 | 31 | 31 | 31 (31) | 31 (31) | - | - |

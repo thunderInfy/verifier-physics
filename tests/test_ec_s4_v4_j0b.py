@@ -17,6 +17,7 @@ V4 = ROOT / "benchmark" / "ec_s4" / "v4"
 FIX = ROOT / "tests" / "fixtures" / "j0b"
 FIX0 = ROOT / "tests" / "fixtures" / "j0"
 ENTRY = ROOT / "benchmark" / "prereg" / "20261212T124723Z-ec-s4-v4-j0b-amendment.md"
+CORRECTION = ROOT / "benchmark" / "prereg" / "20261212T135945Z-ec-s4-v4-j0b-report-sentence.md"
 
 
 def sha(p: Path) -> str:
@@ -71,8 +72,11 @@ def julia_from_exact(row, scale=None, which=None, form=None):
 
 def test_entry_pins_the_harness(JG):
     e = ENTRY.read_text()
-    for f in ("j0b_gate.py", "j0_gate.py", "j0_report.py", "julia_blind1.py", "julia_f5.py"):
+    for f in ("j0_gate.py", "j0_report.py", "julia_blind1.py", "julia_f5.py"):
         assert sha(V4 / f) in e, f
+    # j0b_gate.py as run is pinned by the amendment; its report sentence was added after (correction, report only)
+    c = CORRECTION.read_text()
+    assert "6109b69c38c57d4b68e5f5a51b4759deb0fbdcdcd20dc1f62084607b9871676e" in e and sha(V4 / "j0b_gate.py") in c
     assert sha(FIX / "make_fixtures.py") in e
     assert "NOT a proof" in e and JG.MANIFEST_CORRECTED in e and "99 rows (33 cases x 3 stacks" in e
 
