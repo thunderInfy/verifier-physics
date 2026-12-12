@@ -1,0 +1,9 @@
+{
+ "name": "Toro Theorem 13.51: no monotone linear scheme for u_t + a u_x = 0 is second order (any stencil, non-integer nu)",
+ "named_claims": [
+  "godunov_order_barrier"
+ ],
+ "claims": {
+  "godunov_order_barrier": {}
+ }
+}

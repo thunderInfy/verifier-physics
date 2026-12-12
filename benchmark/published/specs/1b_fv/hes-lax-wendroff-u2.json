@@ -1,0 +1,13 @@
+{
+ "name": "Hesthaven Example 4.4: Lax-Wendroff flux for f = u^2: consistent",
+ "pde": {
+  "flux": "u^2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/2 - lam*(uL + uR)*(uR^2 - uL^2)/2"
+ },
+ "named_claims": [
+  "consistent"
+ ],
+ "claims": {}
+}

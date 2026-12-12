@@ -1,0 +1,17 @@
+{
+ "name": "Hesthaven Theorem 8.4 (Harten): C_{j+1/2}, D_{j+1/2} >= 0 and C_{j+1/2} + D_{j+1/2} <= 1 give TVD",
+ "named_claims": [
+  "tvd_incremental_form"
+ ],
+ "claims": {
+  "tvd_incremental_form": {
+   "C": "d",
+   "D": "c",
+   "conditions": [
+    "c >= 0",
+    "d >= 0",
+    "c + d <= 1"
+   ]
+  }
+ }
+}

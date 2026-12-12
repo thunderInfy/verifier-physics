@@ -1,0 +1,24 @@
+{
+ "name": "LeVeque 2002: the one-limiter class phi = minmod(1, theta), phi = 0 for theta <= 0: TVD for 0 <= nu <= 1",
+ "named_claims": [
+  "tvd_limiter_class"
+ ],
+ "claims": {
+  "tvd_limiter_class": {
+   "nu_max": "1",
+   "zero_for_nonpositive_r": true,
+   "pieces": [
+    {
+     "on": "(0, 1]",
+     "lo": "r",
+     "hi": "r"
+    },
+    {
+     "on": "[1, inf)",
+     "lo": "1",
+     "hi": "1"
+    }
+   ]
+  }
+ }
+}

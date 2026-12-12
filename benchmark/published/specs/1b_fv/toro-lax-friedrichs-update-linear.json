@@ -1,0 +1,16 @@
+{
+ "name": "Toro (5.69): Lax-Friedrichs written as its update, linear advection a = 1: conservative",
+ "pde": {
+  "flux": "a*u"
+ },
+ "params": {
+  "a": "1"
+ },
+ "scheme": {
+  "update": "(1 + a*lam)/2*um1 + (1 - a*lam)/2*up1"
+ },
+ "named_claims": [
+  "conservative"
+ ],
+ "claims": {}
+}

@@ -1,0 +1,34 @@
+{
+ "name": "LeVeque 2002 (10.16), the midpoint Runge-Kutta method: SSP coefficient 0 ('not one of these special methods')",
+ "named_claims": [
+  "ssp_coefficient"
+ ],
+ "claims": {
+  "ssp_coefficient": {
+   "method": {
+    "shu_osher": {
+     "alpha": [
+      [
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "beta": [
+      [
+       "1/2"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    }
+   },
+   "relation": "=",
+   "value": "0"
+  }
+ }
+}

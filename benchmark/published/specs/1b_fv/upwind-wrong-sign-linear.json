@@ -1,0 +1,21 @@
+{
+ "name": "Upwind formula a*uL used with a = -1 (wind from the right): von Neumann stable for -1 <= nu <= 0 (read negated)",
+ "pde": {
+  "flux": "a*u"
+ },
+ "params": {
+  "a": "-1"
+ },
+ "scheme": {
+  "numerical_flux": "a*uL"
+ },
+ "named_claims": [
+  "von_neumann_stable_under_cfl"
+ ],
+ "claims": {
+  "von_neumann_cfl": [
+   "-1",
+   "0"
+  ]
+ }
+}

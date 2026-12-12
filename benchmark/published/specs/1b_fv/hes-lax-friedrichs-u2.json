@@ -1,0 +1,13 @@
+{
+ "name": "Hesthaven Example 4.4: Lax-Friedrichs flux for f = u^2 with alpha = 1/lam: consistent",
+ "pde": {
+  "flux": "u^2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/2 - (uR - uL)/(2*lam)"
+ },
+ "named_claims": [
+  "consistent"
+ ],
+ "claims": {}
+}

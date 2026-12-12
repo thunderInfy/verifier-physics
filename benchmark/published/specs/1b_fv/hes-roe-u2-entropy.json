@@ -1,0 +1,13 @@
+{
+ "name": "Hesthaven (6.2) with piecewise-constant states (the Roe flux (4.4)), f = u^2: entropy-solution selection",
+ "pde": {
+  "flux": "u^2"
+ },
+ "scheme": {
+  "numerical_flux": "(uL^2 + uR^2)/2 - abs(uL + uR)*(uR - uL)/2"
+ },
+ "named_claims": [
+  "selects_entropy_solution"
+ ],
+ "claims": {}
+}
