@@ -1,0 +1,1 @@
+{"julia_version":"1.10.14 StaticArrays 1.9.26","julia":{"outcome":"failed to load","error":"ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add(\"MuladdMacro\")` to install the MuladdMacro package."}}

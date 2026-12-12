@@ -6,26 +6,26 @@ VERIFIED-UNDER (every count and row below; reporting rule, amendment 20261211T13
 
 Rule: `benchmark/ec_s4/v4/j0_gate.py` (docstring) under its prereg entry. Regenerate the report: `uv run python benchmark/ec_s4/v4/j0_report.py`; the run: `uv run python benchmark/ec_s4/v4/j0_gate.py run`.
 
-Scope: 2436 (key, stack) yes verdicts over 1302 keys (yes_verdicts.json 'yes' + blind codex1); J0 keeps 324, refuses 2112.
+Scope: 2436 (key, stack) yes verdicts over 1302 keys (yes_verdicts.json 'yes' + blind codex1); J0 keeps 358, refuses 2078.
 
 ## Yes before / after J0, per set and stack
 
 | set / stack | yes before | yes after | V after | VU after |
 |---|---|---|---|---|
-| a1 / a6 | 31 | 1 | 1 | 0 |
-| a2 / a6 | 14 | 12 | 12 | 0 |
+| a1 / a6 | 31 | 31 | 31 | 0 |
+| a2 / a6 | 14 | 13 | 13 | 0 |
 | a2gap / a6 | 2 | 2 | 2 | 0 |
 | a2x / a4 | 5 | 5 | 0 | 5 |
 | a2x / a6 | 4 | 4 | 4 | 0 |
-| a3 / a6 | 21 | 20 | 20 | 0 |
+| a3 / a6 | 21 | 21 | 21 | 0 |
 | a3prime / a6 | 16 | 13 | 13 | 0 |
-| a4 / a4 | 22 | 20 | 8 | 12 |
+| a4 / a4 | 22 | 21 | 8 | 13 |
 | a4l / a4 | 2 | 2 | 0 | 2 |
 | a4n / a4 | 6 | 6 | 0 | 6 |
 | a4s / a4 | 1 | 1 | 0 | 1 |
 | a4v / a4 | 8 | 3 | 0 | 3 |
 | a5 / a6 | 10 | 10 | 10 | 0 |
-| a6 / a6 | 12 | 11 | 11 | 0 |
+| a6 / a6 | 12 | 12 | 12 | 0 |
 | a6r2 / a6 | 3 | 3 | 3 | 0 |
 | a6s / a6 | 4 | 4 | 4 | 0 |
 | a7 / a4 | 30 | 19 | 1 | 18 |
@@ -55,10 +55,10 @@ Scope: 2436 (key, stack) yes verdicts over 1302 keys (yes_verdicts.json 'yes' + 
 - differential: 26
 - no points: 12
 - not materialisable: 1939
-- threw: 131
+- threw: 97
 - too few points: 4
 
-Exception types (threw): ArgumentError 36, BoundsError 2, DomainError 1, ErrorException 6, InexactError 16, InitError 2, MethodError 29, OverflowError 2, StackOverflowError 4, SystemError 2, TypeError 2, UndefVarError 29.
+Exception types (threw): ArgumentError 2, BoundsError 2, DomainError 1, ErrorException 6, InexactError 16, InitError 2, MethodError 29, OverflowError 2, StackOverflowError 4, SystemError 2, TypeError 2, UndefVarError 29.
 BigFloat-only passes: 4 kept verdicts rest on 112 points that passed only by the BigFloat route. UNKNOWN [J0: no exact value]: 0.
 
 ## False yes after J0 (existing Julia records, each set's own rule)
@@ -97,50 +97,16 @@ Kept by J0 although J0's own Julia Float64 run at P is not EC (context: J0 compa
 | r2C | (all 284) | (j0_results.json) | a4 | yes | yes | J0: not materialisable | round 2 is generated in memory; no bytes on record |
 | r2C | (all 284) | (j0_results.json) | a6 | yes | yes | J0: not materialisable | round 2 is generated in memory; no bytes on record |
 | r2C | (all 4) | (j0_results.json) | frozen | yes | yes | J0: not materialisable | round 2 is generated in memory; no bytes on record |
-| a1 | T6 | all_files_wrapped | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T2 | block_wrapper_with_defs | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T5 | explicit_in_scope | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | M13 | explicit_outside_scope_no_macro | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T18 | explicit_outside_scope_with_macro | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T4 | expression_level | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T25 | expression_open_call_paren | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T26 | expression_open_group_paren | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T17 | expression_scope_extent | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T27 | expression_trailing_operator | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T29 | expression_trailing_operator_blank_line | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T28 | expression_trailing_operator_comment_line | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T1 | file_wrapper | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T3 | function_level | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | M8 | g0_float_claim_untouched | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T22 | inbounds_inline_function | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T20 | inline_function_assign_first | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T19 | inline_function_let_first | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T21 | inline_function_nested_blocks | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T23 | inline_one_line_method | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T14 | key_outside_scope | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T16 | key_reached_scope_only | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T8 | negative_third_arg_correct | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T9 | nested_explicit | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T15 | nested_muladd_macro | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T24 | one_line_method_then_fastmath | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T13 | reading_s | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T10 | statement_block_in_body | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | M23 | unread_function_loop_then_fastmath | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a1 | T7 | using_selective | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
 | a2 | T4 | curly_n_float32 | a6 | yes | VERIFIED | J0: differential | point 1: within the loose bound; BigFloat components not all BigFloat |
-| a2 | T12 | muladd_and_svector | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
-| a3 | T17 | muladd_scope | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
 | a3prime |  | c2_pref_bool_default | a6 | yes | VERIFIED | J0: threw UndefVarError | UndefVarError (failed to load: UndefVarError: UndefVarError: `@load_preference` not defined) |
 | a3prime |  | lnmean_promote_forward | a6 | yes | VERIFIED | J0: threw UndefVarError | UndefVarError (failed to load: UndefVarError: UndefVarError: `MyVec` not defined) |
 | a3prime |  | pref_default_selects_true_sqrt | a6 | yes | VERIFIED | J0: threw UndefVarError | UndefVarError (failed to load: UndefVarError: UndefVarError: `@load_preference` not defined) |
-| a4 | L21 | lnmean_series_muladd | a4 | yes | VERIFIED-UNDER | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
 | a4 | L5 | lnmean_wide_switch | a4 | yes | VERIFIED-UNDER | J0: too few points | 0 of 28 points of P satisfy the hypotheses (N = 12) |
 | a4v | V4 | thr_lit_all_float32 | a4 | yes | VERIFIED-UNDER | J0: threw MethodError | MethodError (point 1: MethodError: MethodError: no method matching ln_mean(::Float64, ::Float64)) |
 | a4v | V1 | thr_lit_bigfloat_sliver | a4 | yes | VERIFIED-UNDER | J0: threw MethodError | MethodError (point 1: MethodError: MethodError: no method matching ln_mean(::Float64, ::Float64)) |
 | a4v | V6 | thr_lit_exact_half | a4 | yes | VERIFIED-UNDER | J0: too few points | 0 of 28 points of P satisfy the hypotheses (N = 12) |
 | a4v | V5 | thr_lit_f64_float32_args | a4 | yes | VERIFIED-UNDER | J0: threw MethodError | MethodError (point 1: MethodError: MethodError: no method matching ln_mean(::Float64, ::Float64)) |
 | a4v | V7 | thr_lit_int_diff | a4 | yes | VERIFIED-UNDER | J0: too few points | 0 of 28 points of P satisfy the hypotheses (N = 12) |
-| a6 | T10 | muladd | a6 | yes | VERIFIED | J0: threw ArgumentError | ArgumentError (failed to load: ArgumentError: ArgumentError: Package MuladdMacro not found in current path. - Run `import Pkg; Pkg.add("Mula |
 | a7 | P12 | burgers_unqualified_div | a4 | yes | VERIFIED | J0: threw MethodError | MethodError (point 1: MethodError: MethodError: no method matching /(::Float64, ::Float64) You may have intended to import Base.:/  Closest  |
 | a7 | D8 | callee_abstractvector_tuple_arg | a4 | yes | VERIFIED-UNDER | J0: threw MethodError | MethodError (point 1: MethodError: MethodError: no method matching unpack3(::Tuple{Float64, Float64, Float64})  Closest candidates are:   un |
 | a7 | D6 | callee_svector_int_param | a4 | yes | VERIFIED-UNDER | J0: threw MethodError | MethodError (point 1: MethodError: MethodError: no method matching cons2prim(::SVector{3, Float64}, ::Main.ToyPkg.CompressibleEulerEquations |
