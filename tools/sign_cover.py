@@ -288,21 +288,27 @@ def _up(k: int, h: str) -> str:
             f"| nlinarith [{h}, pow_pos hlam {-k}]")
 
 
-def _leaf_proof(M: dict, i: int, path: list) -> str:
-    """The tactic proof of the leaf's goal `∀ v, ctx v → Q v` (ctx = lam > 0, CFL, the path's atoms)."""
+def _leaf_name(tag: str, i: int) -> str:
+    return f"{tag}_monotonicity_leaf{i}"
+
+
+def leaf_statement(M: dict, i: int) -> str:
+    """On cell i (lam > 0, the CFL region and the cell's atoms): cell i's disjunct of the whole-domain statement."""
     names = {x: x for x in ORDER}
     cell = M["cells"][i]
-    ctx = "⟨hlam, " + ", ".join(f"hc{j}" for j in range(len(M["cfl"]))) + "⟩" if M["cfl"] else "hlam"
-    for j in range(len(path)):
-        ctx = f"⟨{ctx}, ha{j}⟩"
-    lines = [f"rintro ⟨lam, um1, u0, up1⟩ {ctx}", "try dsimp only at *",
-             "have hl0 : lam ≠ 0 := ne_of_gt hlam"]
-    # the cell's atoms (the path's, in the statement's form), each from its path hypothesis
-    for j, a in enumerate(cell["atoms"]):
-        lines.append(f"have b{j} : 0 ≤ {poly_lean(a, names)} := by linarith [ha{j}]")
+    hyps = "".join(f"0 ≤ {poly_lean(a, names)} → " for a in [*M["cfl"], *cell["atoms"]])
+    return f"∀ {' '.join(ORDER)} : ℝ, 0 < lam → {hyps}{_disjunct(cell, M['e'], names)}"
+
+
+def leaf_proof(M: dict, i: int) -> str:
+    """Proof of `leaf_statement`: the check's per-cell facts moved from w = lam*u back to u, and the rewrite of H."""
+    names = {x: x for x in ORDER}
+    cell = M["cells"][i]
+    intro = (["lam", "um1", "u0", "up1", "hlam"] + [f"hc{j}" for j in range(len(M["cfl"]))]
+             + [f"b{j}" for j in range(len(cell["atoms"]))])
+    lines = ["intro " + " ".join(intro), "have hl0 : lam ≠ 0 := ne_of_gt hlam"]
     src = {checks._key(a): f"b{j}" for j, a in enumerate(cell["atoms"])}
     src.update({checks._key(a): f"hc{j}" for j, a in enumerate(M["cfl"])})
-    # the per-cell facts of the check, at w = lam*u
     facts = []
     for g, (p, reg, hint) in enumerate(cell["goals"]):
         vs = sorted(P.variables(p).union(*(P.variables(a) for a in reg)))
@@ -318,8 +324,7 @@ def _leaf_proof(M: dict, i: int, path: list) -> str:
             if not hits:
                 raise Unsupported(f"atom {P.show(a)} of a per-cell fact has no unscaled source")
             u, kk = hits[0]
-            h = src[checks._key(u)]
-            args.append(f"(by {_up(kk, h)})")
+            args.append(f"(by {_up(kk, src[checks._key(u)])})")
         lines.append(f"have g{g} := f{g} {_scaled_args(vs, names)} {' '.join(args)}")
         facts.append(p)
     if cell["empty"]:
@@ -348,30 +353,43 @@ def _leaf_proof(M: dict, i: int, path: list) -> str:
         lines.append(f"  rw [{', '.join(eqs)}]")
     lines.append("  first | ring1 | (field_simp; ring1)")
     for g, x in enumerate(checks.STENCIL):
-        s, kk = checks._scaled(P.derivative(cell["poly"], x))
-        if s != facts[g]:
+        scaled, kk = checks._scaled(P.derivative(cell["poly"], x))
+        if scaled != facts[g]:
             raise Unsupported("a per-cell fact is not the scaled partial")
         D = poly_lean(P.derivative(cell["poly"], x), names)
         lines.append(f"have d{g} : 0 ≤ {D} := by {_up(-kk, f'g{g}')}")
-    pos = M["listed"].index(i) if i in M["listed"] else 0
-    n = len(M["listed"])
-    body = "⟨" + ", ".join([f"b{j}" for j in range(len(cell["atoms"]))] + ["heq", "d0", "d1", "d2"]) + "⟩"
-    term = body if pos == n - 1 else f"Or.inl {body}"
-    for _ in range(pos):
-        term = f"Or.inr ({term})"
-    lines.append(f"exact {term}")
+    lines.append("exact ⟨" + ", ".join([f"b{j}" for j in range(len(cell["atoms"]))] + ["heq", "d0", "d1", "d2"]) + "⟩")
     return "\n".join(lines)
 
 
-def _under_proof(M: dict, tree, path=()) -> str:
+def _leaf_use(M: dict, i: int, path: list, tag: str) -> str:
+    """The leaf's goal `∀ v, ctx v → Q v` of `whole`, from the leaf theorem (or, for a cell left out of the
+    statement, an attempt that cannot succeed: the negative test)."""
+    ctx = "⟨hlam, " + ", ".join(f"hc{j}" for j in range(len(M["cfl"]))) + "⟩" if M["cfl"] else "hlam"
+    for j in range(len(path)):
+        ctx = f"⟨{ctx}, ha{j}⟩"
+    lines = [f"rintro ⟨lam, um1, u0, up1⟩ {ctx}", "try dsimp only at *"]
+    if i not in M["listed"]:
+        return "\n".join(lines + ["exfalso", "linarith"])
+    args = " ".join(["lam um1 u0 up1 hlam"] + [f"hc{j}" for j in range(len(M["cfl"]))]
+                    + [f"(by linarith [ha{j}])" for j in range(len(path))])
+    pos, n = M["listed"].index(i), len(M["listed"])
+    term = f"({_leaf_name(tag, i)} {args})"
+    term = term if pos == n - 1 else f"Or.inl {term}"
+    for _ in range(pos):
+        term = f"Or.inr ({term})"
+    return "\n".join(lines + [f"exact {term}"])
+
+
+def _under_proof(M: dict, tree, tag: str, path=()) -> str:
     if tree[0] == "leaf":
-        return _leaf_proof(M, tree[1], list(path))
+        return _leaf_use(M, tree[1], list(path), tag)
     _, x, pos, neg = tree
-    return ("refine ⟨?_, ?_⟩\n· " + _indent(_under_proof(M, pos, (*path, x)), 2)[2:]
-            + "\n· " + _indent(_under_proof(M, neg, (*path, P.scale(x, -1))), 2)[2:])
+    return ("refine ⟨?_, ?_⟩\n· " + _indent(_under_proof(M, pos, tag, (*path, x)), 2)[2:]
+            + "\n· " + _indent(_under_proof(M, neg, tag, (*path, P.scale(x, -1))), 2)[2:])
 
 
-def whole_proof(M: dict) -> str:
+def whole_proof(M: dict, tag: str) -> str:
     pnames = {x: PROJ[x] for x in ORDER}
     hs = " ".join(f"hc{j}" for j in range(len(M["cfl"])))
     ctx = " ∧ ".join(["0 < p.1"] + [f"0 ≤ {poly_lean(a, pnames)}" for a in M["cfl"]])
@@ -380,19 +398,21 @@ def whole_proof(M: dict) -> str:
             f"refine SignCover.whole (V := {POINT}) {_tree_term(M['tree'], pnames)}\n"
             f"  (fun p : {POINT} => {_disjunction(M, pnames)})\n"
             f"  (fun p : {POINT} => {ctx}) ?_ (lam, um1, u0, up1) {pack}\n"
-            + _under_proof(M, M["tree"]))
+            + _under_proof(M, M["tree"], tag))
 
 
-def whole_obligation(spec: dict, r: dict, tag: str, drop: int | None = None) -> tuple[str, str, str]:
-    """(name, statement, proof) of the whole-domain theorem for a monotonicity VERIFIED."""
+def whole_obligation(spec: dict, r: dict, tag: str, drop: int | None = None) -> list:
+    """[(name, statement, proof)] for a monotonicity VERIFIED: one theorem per listed cell (its disjunct on its
+    cell; separate declarations, since one proof of all of them exceeds the heartbeat cap on Rusanov's 32 cells),
+    then the whole-domain theorem, last, whose proof cites them. The verdict's upgrade needs every one accepted."""
     M = monotone_parts(spec, r, drop)
-    return f"{tag}_monotonicity_whole", whole_statement(M), whole_proof(M)
+    items = [(_leaf_name(tag, i), leaf_statement(M, i), leaf_proof(M, i)) for i in M["listed"]]
+    return items + [(f"{tag}_monotonicity_whole", whole_statement(M), whole_proof(M, tag))]
 
 
-def source(item: tuple[str, str, str]) -> str:
-    """The file `check_batch` writes for one theorem (the text that is hashed and run)."""
-    n, s, p = item
-    return f"import {MODULE}\nopen {OPENS}\n\n{PREAMBLE}\n" + lean_backend._theorem(n, s, p) + "\n"
+def source(items: list) -> str:
+    """The file `check_batch` writes for these theorems (the text that is hashed and run)."""
+    return f"import {MODULE}\nopen {OPENS}\n\n{PREAMBLE}\n" + "".join(lean_backend._theorem(*it) + "\n" for it in items)
 
 
 def sha(src: str) -> str:
@@ -497,17 +517,19 @@ def emit(dest: Path) -> None:
         src = source(ob)
         h = sha(src)
         (dest / f"{h}.lean").write_text(src)
-        jobs[h] = {"unit": uid, "name": ob[0]}
-        print(f"{uid}: {ob[0]} -> {h}.lean ({len(src)} chars)")
+        jobs[h] = {"unit": uid, "name": ob[-1][0]}
+        print(f"{uid}: {ob[-1][0]} -> {h}.lean ({len(src)} chars, {len(ob)} theorems)")
     (dest / "jobs.json").write_text(json.dumps(jobs, indent=1, ensure_ascii=False))
 
 
-def judge(item: tuple, rec: dict) -> bool:
-    """Acceptance by `lean_backend.check_batch` itself, its `_run` answered from the record."""
+def judge(items: list, rec: dict) -> bool:
+    """Acceptance by `lean_backend.check_batch` itself, its `_run` answered from the record: every theorem of
+    the file accepted."""
     saved = lean_backend._run
     lean_backend._run = lambda src, timeout: (rec["exit"] == 0, rec["log"])
     try:
-        return lean_backend.check_batch([item], preamble=PREAMBLE, module=MODULE, opens=OPENS)[item[0]].ok
+        out = lean_backend.check_batch(items, preamble=PREAMBLE, module=MODULE, opens=OPENS)
+        return all(out[n].ok for n, _, _ in items)
     finally:
         lean_backend._run = saved
 
@@ -530,9 +552,12 @@ def ingest(results: Path) -> None:
                "seconds": round(float((results / f"{h}.time").read_text().strip()), 1)}
         ok = judge(ob, rec)
         errors = [ln for ln in rec["log"].splitlines() if ": error" in ln][:5]
-        out["theorems"][h] = {"unit": uid, "name": ob[0], "status": "accepted" if ok else "rejected",
+        out["theorems"][h] = {"unit": uid, "name": ob[-1][0], "theorems": len(ob), "status": "accepted" if ok else "rejected",
                               "exit": rec["exit"], "seconds": rec["seconds"],
-                              "log": rec["log"][-2000:] if not ok else rec["log"].strip()[-400:],
+                              # accepted: Lean printed only the axiom lines; rejected: errors and axiom lines (a
+                              # rejected record need only stay rejected when judged again)
+                              "log": rec["log"] if ok else "\n".join(
+                                  ln for ln in rec["log"].splitlines() if ": error" in ln or "depends on axioms" in ln),
                               **({"errors": errors} if errors else {})}
     RESULTS.parent.mkdir(parents=True, exist_ok=True)
     RESULTS.write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n")

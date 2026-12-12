@@ -1261,8 +1261,8 @@ def test_whole_domain_monotonicity_accepted_and_a_dropped_cell_rejected():
     from physverify import schemes
     S = _sign_cover()
     spec, r = S._checked(schemes.load(ROOT / "schemes" / "broken-burgers-nonconservative.json"))
-    good = S.whole_obligation(spec, r, "live_whole")
-    bad = S.whole_obligation(spec, r, "live_dropped", drop=1)
-    out = lean_backend.check_batch([good, bad], preamble=S.PREAMBLE, module=S.MODULE, opens=S.OPENS, timeout=1200)
-    assert out["live_whole"].ok, out["live_whole"].log[-3000:]
-    assert not out["live_dropped"].ok
+    good = S.whole_obligation(spec, r, "live")
+    bad = S.whole_obligation(spec, r, "dropped", drop=1)
+    out = lean_backend.check_batch(good + bad, preamble=S.PREAMBLE, module=S.MODULE, opens=S.OPENS, timeout=1200)
+    assert all(out[n].ok for n, _, _ in good), [out[n].log[-3000:] for n, _, _ in good if not out[n].ok]
+    assert out["dropped_monotonicity_leaf0"].ok and not out["dropped_monotonicity_whole"].ok

@@ -143,7 +143,7 @@ def test_the_generic_lemmas_are_in_every_file(obligations):
     for ob in obligations.values():
         src = S.source(ob)
         assert "theorem cover {V : Type} (t : SplitTree V) (v : V) : ∃ c ∈ t.paths, ∀ a ∈ c.2, 0 ≤ a v" in src
-        assert "SignCover.whole" in ob[2]
+        assert "SignCover.whole" in ob[-1][2]
 
 
 def test_assurance_table_is_generated():

@@ -1,0 +1,105 @@
+{
+ "host": {
+  "cpus": 8,
+  "machine": "GCP e2-standard-8",
+  "name": "lean-build"
+ },
+ "theorems": {
+  "08696da8baaaf72661e8": {
+   "exit": 0,
+   "log": "'u7_monotonicity_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf7' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf8' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf9' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf10' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf11' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf12' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf13' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf14' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf15' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf16' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf17' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf18' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf19' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf20' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf21' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf22' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf23' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf24' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf25' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf26' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf27' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf28' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf29' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf30' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_leaf31' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u7_monotonicity_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "name": "u7_monotonicity_whole",
+   "seconds": 675.5,
+   "status": "accepted",
+   "theorems": 33,
+   "unit": "schemes/burgers-rusanov.json"
+  },
+  "2c2738101a19a26b5af2": {
+   "errors": [
+    "./Job_2c2738101a19a26b5af2.lean:111:4: error: linarith failed to find a contradiction"
+   ],
+   "exit": 1,
+   "log": "'n0_monotonicity_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n./Job_2c2738101a19a26b5af2.lean:111:4: error: linarith failed to find a contradiction\n'n0_monotonicity_whole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+   "name": "n0_monotonicity_whole",
+   "seconds": 11.6,
+   "status": "rejected",
+   "theorems": 2,
+   "unit": "schemes/broken-burgers-nonconservative.json without cell 1"
+  },
+  "3fe0cf0445ea725f1b55": {
+   "exit": 0,
+   "log": "'u0_monotonicity_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u0_monotonicity_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u0_monotonicity_leaf2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u0_monotonicity_leaf3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u0_monotonicity_leaf4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u0_monotonicity_leaf5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u0_monotonicity_leaf6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u0_monotonicity_leaf7' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u0_monotonicity_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "name": "u0_monotonicity_whole",
+   "seconds": 24.1,
+   "status": "accepted",
+   "theorems": 9,
+   "unit": "benchmark/scheme-claims [\"../../schemes/burgers-engquist-osher.json\", {}]"
+  },
+  "5b939af789bfaf4e14b1": {
+   "exit": 0,
+   "log": "'u6_monotonicity_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u6_monotonicity_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "name": "u6_monotonicity_whole",
+   "seconds": 5.8,
+   "status": "accepted",
+   "theorems": 2,
+   "unit": "schemes/burgers-lax-friedrichs.json"
+  },
+  "698ec903a623d58b3ed8": {
+   "exit": 0,
+   "log": "'u3_monotonicity_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u3_monotonicity_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "name": "u3_monotonicity_whole",
+   "seconds": 3.7,
+   "status": "accepted",
+   "theorems": 2,
+   "unit": "schemes/advection-upwind.json"
+  },
+  "83b70733f3d14834822e": {
+   "exit": 0,
+   "log": "'u1_monotonicity_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf7' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf8' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf9' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf10' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf11' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf12' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf13' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf14' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf15' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf16' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf17' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf18' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf19' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf20' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf21' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf22' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf23' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf24' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf25' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf26' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf27' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf28' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf29' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf30' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_leaf31' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u1_monotonicity_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "name": "u1_monotonicity_whole",
+   "seconds": 709.3,
+   "status": "accepted",
+   "theorems": 33,
+   "unit": "benchmark/scheme-claims [\"../../schemes/burgers-rusanov.json\", {}]"
+  },
+  "aecf731cd53e9409804d": {
+   "exit": 0,
+   "log": "'u5_monotonicity_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u5_monotonicity_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u5_monotonicity_leaf2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u5_monotonicity_leaf3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u5_monotonicity_leaf4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u5_monotonicity_leaf5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u5_monotonicity_leaf6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u5_monotonicity_leaf7' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u5_monotonicity_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "name": "u5_monotonicity_whole",
+   "seconds": 23.9,
+   "status": "accepted",
+   "theorems": 9,
+   "unit": "schemes/burgers-engquist-osher.json"
+  },
+  "b280d0731bacdca5cac9": {
+   "exit": 0,
+   "log": "'u4_monotonicity_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u4_monotonicity_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u4_monotonicity_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "name": "u4_monotonicity_whole",
+   "seconds": 19.2,
+   "status": "accepted",
+   "theorems": 3,
+   "unit": "schemes/broken-burgers-nonconservative.json"
+  },
+  "d8a2fffadffc7622c389": {
+   "errors": [
+    "./Job_d8a2fffadffc7622c389.lean:338:8: error: linarith failed to find a contradiction"
+   ],
+   "exit": 1,
+   "log": "'n1_monotonicity_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'n1_monotonicity_leaf1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'n1_monotonicity_leaf2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'n1_monotonicity_leaf3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'n1_monotonicity_leaf4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'n1_monotonicity_leaf6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'n1_monotonicity_leaf7' depends on axioms: [propext, Classical.choice, Quot.sound]\n./Job_d8a2fffadffc7622c389.lean:338:8: error: linarith failed to find a contradiction\n'n1_monotonicity_whole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+   "name": "n1_monotonicity_whole",
+   "seconds": 21.3,
+   "status": "rejected",
+   "theorems": 8,
+   "unit": "schemes/burgers-engquist-osher.json without cell 5"
+  },
+  "fb7baa5133f8913687b2": {
+   "exit": 0,
+   "log": "'u2_monotonicity_leaf0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'u2_monotonicity_whole' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "name": "u2_monotonicity_whole",
+   "seconds": 5.2,
+   "status": "accepted",
+   "theorems": 2,
+   "unit": "schemes/advection-lax-friedrichs.json"
+  }
+ }
+}
