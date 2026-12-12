@@ -14,7 +14,7 @@ Inventory only: no translator was written, no v5 verdict exists, the reader is u
 - The "58-key set" is `heldout/HELDOUT_KEYS.json`: all 58 are out of stage 4 (36 nonconservative / bathymetry, 22
   other system), in AeroTrixi.jl, TrixiAtmo.jl and TrixiShallowWater.jl. Not run: none is a stage-4 key, and each
   package needs Trixi.jl, which does not load on Julia 1.10.14 here.
-- **Caveat on the 13 Trixi keys.** They are run on a *slice* of the clone at the KEYS.md commit (bf8b8f74...), not on
+- **Caveat on the 13 Trixi keys.** They are run on a *slice* of the clone at the upstream id KEYS.md records (as run14.py checks), not on
   the loaded Trixi.jl package: the clone's own `auxiliary/math.jl` and `equations/equations.jl` (includes limited
   to the Euler 1D/2D/3D and Burgers files), preferences at their defaults, four load-time names stubbed (`@unpack`,
   `AbstractSIMD`, `BoundaryConditionDoNothing`, `DissipationMatrixWintersEtal`). None of the stubs occurs in any
