@@ -1189,8 +1189,8 @@ rule.\repro{tests/test_ec_s4_v4_a6s.py::test_main_record}\repro{tests/test_ec_s4
 for the next fault before it found us, we wrote a sweep of 53 toys over the Julia constructs the reader had not been
 tested on (keyword and default arguments, body macros and generated methods, bounds, \code{where} clauses,
 constructors, operator and conversion methods, \code{const} bindings, closures, \code{try}/\code{finally},
-broadcasting, type annotations), each with Julia's own answer (amendment entry
-\code{benchmark/prereg/20261212T022126Z-ec-s4-v4-fifth-fault-sweep.md}, commit \code{185c01ce}). On main at
+broadcasting, type annotations), each with Julia's own answer. The sweep's entry is
+\code{benchmark/prereg/20261212T022126Z-ec-s4-v4-fifth-fault-sweep.md} (commit \code{185c01ce}). On main at
 \code{ce26492b} the reader gave a false yes on 17 of the 53 in each of its two stacks (\V, or
 \textsf{VERIFIED-UNDER} in the reader with A4, where Julia's flux is not entropy conservative or throws), and no
 false \R{}. Sixteen of these toys are false in both stacks; F48 is false in the full reader only, and F2 in the

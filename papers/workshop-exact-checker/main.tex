@@ -269,11 +269,10 @@ at every state); (3)~a true amplification factor got \R, caught by the replay (f
 Lean accept a later, false statement (a deny-list refuses forms we tried); (5)~another tool's interval exp/log could
 round the wrong way (fixed: padded outward; tested, not proven); (6)~claims over an empty set were vacuously \V{} (a
 separate sweep, of our keys only, found \rn{emptyset.wrong.main} such inputs on main before the fix; fixed: ill-posed); (7)~latent: a JSON decimal read as a binary float (no recorded verdict used it); (8)--(12)~Five
-faults of one shape in a prototype under active fault-finding. A reader of Julia source that we develop outside this paper certified code it had not read, or code Julia would not run: a
-rebound argument, silently skipped statements, a rebound index name, a method Julia would not dispatch to, and
-(12) dispatch types, type annotations and package code it never read (a false yes on 17 of 53 toys of a sweep).
-All five were found on 2026-12-11 and 2026-12-12, four of them first on toy sets we wrote to find faults.
-Rerunning the evaluated rounds changed no claim. Each was closed by a refuse-by-default rule. Beyond the wrong
+faults of one shape in a prototype Julia-source reader (outside this paper; under active fault-finding) that
+certified code it had not read or Julia would not run (a rebound argument, skipped statements, a rebound index name,
+a method Julia would not dispatch to; types and package code it never read). Found 2026-12-11/12, four by our toy
+sweeps; no evaluated claim changed. Each was closed by a refuse-by-default rule. Beyond the wrong
 empty-domain \V{}s above, we know of no verdict in this paper that they change.
 
 \paragraph{Scope.} One space dimension; scalar laws (plus $2\times2$ systems for a few kinds); three-point stencils

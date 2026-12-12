@@ -5112,12 +5112,10 @@ def test_fault_12_rests_on_its_records():
                  "fault 12 of the paper", "three existing a4v toys (V1, V4, V5: Julia MethodError)"):
         assert said in trust, said
     workshop = " ".join((ROOT / "papers" / "workshop-exact-checker" / "main.tex").read_text().split())
-    assert ("(8)--(12)~Five faults of one shape in a prototype under active fault-finding. A reader of Julia source "
-            "that we develop outside this paper certified code it had not read, or code Julia would not run: a "
-            "rebound argument, silently skipped statements, a rebound index name, a method Julia would not dispatch "
-            "to, and (12) dispatch types, type annotations and package code it never read (a false yes on 17 of 53 "
-            "toys of a sweep). All five were found on 2026-12-11 and 2026-12-12, four of them first on toy sets we "
-            "wrote to find faults. Rerunning the evaluated rounds changed no claim. Each was closed by a "
+    assert ("(8)--(12)~Five faults of one shape in a prototype Julia-source reader (outside this paper; under active "
+            "fault-finding) that certified code it had not read or Julia would not run (a rebound argument, skipped "
+            "statements, a rebound index name, a method Julia would not dispatch to; types and package code it never "
+            "read). Found 2026-12-11/12, four by our toy sweeps; no evaluated claim changed. Each was closed by a "
             "refuse-by-default rule.") in workshop
     assert "Each fix moved the reader" not in workshop
     reader = body[body.index("\\paragraph{A reader of Julia source (DEVELOPMENT, NOT A RESULT).}"):]
