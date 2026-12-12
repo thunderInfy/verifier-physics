@@ -5164,13 +5164,87 @@ NUMBERS = {
     "xfam.c2.cp.correct": ("crossfamily_p2", "final c' correct"),
     "xfam.c2.cp.wrong": ("crossfamily_p2", "final c' wrong"),
 }
+
+
+# ---------------------------------------------------------------- P1: the rerun of the differential sets on head
+# benchmark/differential/p1.py reran the workshop paper's three preregistered differential sets on head
+# (benchmark/prereg/20261212T170451Z-p1-rerun-on-head.md); its rerun.json holds per-kind verdicts beside the stored
+# original ones, and the seconds. The keys below print the full run's per-kind table (p1_eval_table.tex in the
+# workshop paper's directory, written by p1_tables.py with the same kind ids; a test compares the two maps).
+P1_RERUN = DIFFERENTIAL / "rerun_20261212T170849Z"
+P1_KIND_IDS = {"consistent": "cons", "positive_under_cfl": "pos", "local_max_principle_under_cfl": "lmp",
+               "tvd_under_cfl (harten_upwind)": "tvdh", "tvd_under_cfl (grid)": "tvdg",
+               "von_neumann_stable_under_cfl": "vn", "consistent_order_p": "ord", "monotone_under_cfl": "mono",
+               "entropy_stable_tadmor": "ent", "emptying spellings (well-formedness only)": "empty"}
+P1_SETS = ("feasibility", "full", "fix1")
+
+
+def _p1_seconds(s) -> str:
+    """A median or max in seconds as printed: two significant digits below 10 s, whole seconds above; -- if none."""
+    if s is None:
+        return "--"
+    return f"{s:.0f}" if s >= 10 else f"{s:.2g}"
+
+
+def p1_eval() -> dict:
+    """The P1 rerun (benchmark/differential/rerun_*/rerun.json, written by p1.py render from its row files; a test
+    recomputes it from them): the machine, the solvers, per set the cases, changed verdicts (and how many have no
+    cause found) and disagreements, and per kind of the full run the claims, V / R / U / other in the stored original
+    run and on head, the median and max seconds of check() and of each solver on the queries it decided. No checker
+    or solver runs here."""
+    res = json.loads((P1_RERUN / "rerun.json").read_text())
+    m = res["meta"]
+    out = {"tree": m["physverify_tree"], "cpu": m["machine"]["cpu"], "cpus": str(m["machine"]["cpus"]),
+           "z3": m["versions"]["z3"], "cvc5": m["versions"]["cvc5"], "limit": str(m["limits"]["seconds"]),
+           "minutes": str(round(sum(x["wall_seconds"] for xs in m["phases"].values() for x in xs) / 60)),
+           "full orig tree": res["sets"]["full"]["orig_tree"]}
+    for name in P1_SETS:
+        s = res["sets"][name]
+        out[f"{name} cases"] = str(s["cases"])
+        out[f"{name} changed"] = str(len(s["verdict_changed"]))
+        out[f"{name} unexplained"] = str(sum(c["cause"] == "unexplained" for c in s["verdict_changed"]))
+        out[f"{name} disagreements"] = str(len(s["disagreements_head"]))
+    kinds = res["sets"]["full"]["per_kind"]
+    assert [k["kind"] for k in kinds] == list(P1_KIND_IDS), [k["kind"] for k in kinds]
+    for k in kinds:
+        i = P1_KIND_IDS[k["kind"]]
+        out[f"{i} claims"] = str(k["claims"])
+        for col, src in (("orig", "original"), ("head", "head")):
+            for b in ("V", "R", "U"):
+                out[f"{i} {col} {b}"] = str(k[src][b])
+            out[f"{i} {col} O"] = str(k[src]["other"])
+        out[f"{i} ck med"], out[f"{i} ck max"] = (_p1_seconds(k["checker_seconds"][x]) for x in ("median", "max"))
+        for n in ("z3", "cvc5"):
+            out[f"{i} {n} med"], out[f"{i} {n} max"] = (_p1_seconds(k[n]["solve_seconds"][x]) for x in ("median", "max"))
+            out[f"{i} {n} decided"], out[f"{i} {n} asked"] = str(k[n]["decided"]), str(k[n]["asked"])
+    return out
+
+
+def _p1_keys() -> dict:
+    keys = {"p1.rerun.tree": ("p1_eval", "tree"), "p1.cpu": ("p1_eval", "cpu"), "p1.cpus": ("p1_eval", "cpus"),
+            "p1.z3.version": ("p1_eval", "z3"), "p1.cvc5.version": ("p1_eval", "cvc5"),
+            "p1.solver.limit": ("p1_eval", "limit"), "p1.rerun.minutes": ("p1_eval", "minutes"),
+            "p1.full.orig.tree": ("p1_eval", "full orig tree")}
+    for name in P1_SETS:
+        for f in ("cases", "changed", "unexplained", "disagreements"):
+            keys[f"p1.{name}.{f}"] = ("p1_eval", f"{name} {f}")
+    for i in P1_KIND_IDS.values():
+        fields = ["claims"] + [f"{c}.{b}" for c in ("orig", "head") for b in ("V", "R", "U", "O")] + ["ck.med", "ck.max"]
+        fields += [f"{n}.{x}" for n in ("z3", "cvc5") for x in ("med", "max", "decided", "asked")]
+        for f in fields:
+            keys[f"p1.full.{i}.{f}"] = ("p1_eval", f"{i} {f.replace('.', ' ')}")
+    return keys
+
+
+NUMBERS.update(_p1_keys())
 NUMBERS_TEX = HERE / "numbers.tex"
 
 
 # Keys generated for a sentence the paper does not have yet: defined in numbers.tex, used by no \rn. The test that
-# every key is printed excepts exactly these, so the list has to shrink when the sentence is written. Empty now:
-# the two keys of a carried MAIN_STORE (lean.main.measured.commit, lean.main.carried.from) are printed.
-NOT_YET_PRINTED = ()
+# every key is printed excepts exactly these, so the list has to shrink when the sentence is written. Now: the keys of
+# the P1 evaluation table (p1_eval), which the workshop paper's p1_eval_table.tex prints through \rv and which no
+# main.tex inputs yet (the workshop paper is being restructured; the long paper does not print them).
+NOT_YET_PRINTED = tuple(_p1_keys())
 
 
 def _value(key: str, output: dict) -> str:
