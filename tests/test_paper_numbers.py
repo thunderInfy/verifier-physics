@@ -5234,6 +5234,13 @@ def test_j0b_counts_next_to_j0_alone():
     assert (o["kept"], o["kept rows"], o["changed"], o["changed rows"], o["no points"], o["false kept"]) == (
         "265", "370", "6", "12", "0", "0")
     assert o["moved"] == "frozen-toys 10$\\to$9" and (o["untested"], o["untested rows"]) == ("963", "1939")
+    # the set's name is printed once ("So frozen-toys moves 10->9"), so the paper prints the move alone
+    assert o["moved counts"] == "10$\\to$9" and o["moved"] == "frozen-toys " + o["moved counts"]
+    # the RECORD (20261212T140022Z) says 372 rows (J0: 360) over every yes row; the paper's population leaves out
+    # the 2 kept rows of the cited toys Z8 and Z9 (370 and 358); the cases (265, 259) agree
+    assert (o["record kept rows"], o["record j0 kept rows"], o["record cited rows"]) == ("372", "360", "2")
+    assert int(o["kept rows"]) + int(o["record cited rows"]) == int(o["record kept rows"])
+    assert int(j["rest kept rows"]) + int(o["record cited rows"]) == int(o["record j0 kept rows"])
     assert (o["r2s yes"], o["r2s yes rows"], o["r2s kept"], o["r2s kept rows"], o["r2s refused"], o["r2s untested"],
             o["r2s ec"], o["r2s fixed"], o["r2s fixed rows"], o["r2s normal form"]) == (
         "963", "2889", "963", "2889", "0", "0", "963", "33", "99", "374")
@@ -5243,7 +5250,11 @@ def test_j0b_counts_next_to_j0_alone():
     para = para[:para.index("\\section{")]
     assert tex.count(ROUND2_STORED_J0B) == 1 and ROUND2_STORED_J0B in para
     for said in ("RECORD \\code{20261212T140022Z}", "RECORD \\code{20261212T172939Z}",
-                 "where J0 alone kept \\rn{ecj0.kept}", "\\code{flux\\_chandrashekar}", "\\code{flux\\_central\\_adv}",
+                 "where J0 alone kept \\rn{ecj0.kept} (the RECORD's \\rn{ecj0b.record.kept.rows} and "
+                 "\\rn{ecj0b.record.jzero.kept.rows} rows also count the \\rn{ecj0b.record.cited.rows} rows of the "
+                 "cited toys Z8 and Z9, which both keep and these counts leave out; the cases agree)",
+                 "So frozen-toys moves \\rn{ecj0b.moved.counts}, and no other set moves.",
+                 "\\code{flux\\_chandrashekar}", "\\code{flux\\_central\\_adv}",
                  "\\code{flux\\_fjordholm\\_toy}", "\\code{tests/test\\_ec\\_s4\\_v4\\_j0b.py}",
                  "J0b checks 28 fixed points per system, the listed orientations or normals, $\\gamma = 1.4$, "
                  "gravity $9.81$", "nor the series branch that a \\textsf{VERIFIED-UNDER} excludes",

@@ -1437,10 +1437,13 @@ builders for 2D and 3D Euler, 1D and 2D shallow water and linear advection, 28 f
 and a second call path for a flux written with the normal-direction signature, called at a fixed list of normals
 (\code{benchmark/ec\_s4/v4/j0b\_gate.py}, with its preregistration entry; J0's own gate is unchanged and decides
 each call). On the sets J0 covers (RECORD \code{20261212T140022Z}), J0b keeps \rn{ecj0b.kept} of the
-\rn{ecj0.rest} cases (\rn{ecj0b.kept.rows} rows), where J0 alone kept \rn{ecj0.kept}. The \rn{ecj0b.changed} it
+\rn{ecj0.rest} cases (\rn{ecj0b.kept.rows} rows), where J0 alone kept \rn{ecj0.kept} (the RECORD's
+\rn{ecj0b.record.kept.rows} and \rn{ecj0b.record.jzero.kept.rows} rows also count the
+\rn{ecj0b.record.cited.rows} rows of the cited toys Z8 and Z9, which both keep and these counts leave out; the cases
+agree). The \rn{ecj0b.changed} it
 adds (\rn{ecj0b.changed.rows} rows) are frozen-toys keys that J0 had no point builder for: a primary and an S key
 each of \code{flux\_chandrashekar} (2D Euler, normal form), \code{flux\_central\_adv} (advection, normal form) and
-\code{flux\_fjordholm\_toy} (1D shallow water, orientation form). So frozen-toys moves \rn{ecj0b.moved}, and no
+\code{flux\_fjordholm\_toy} (1D shallow water, orientation form). So frozen-toys moves \rn{ecj0b.moved.counts}, and no
 other set moves. Every other case keeps J0's verdict and reason; the \rn{ecj0.differential} cases refused on the
 differential are J0's; J0b refuses no case J0 kept, and it keeps \rn{ecj0b.false.kept} cases with a false yes on
 record. On round 2, stored (RECORD \code{20261212T172939Z}), J0b keeps all \rn{ecj0b.rtwos.kept} of the

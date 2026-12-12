@@ -2510,10 +2510,29 @@ def ec_j0b() -> dict:
     r2first = [r for r in yes if r["set"].startswith("r2")]
     assert all(r["j0b"]["reason"] == "J0: not materialisable" for r in r2first)
     assert (len(cases(r2first)), len(r2first)) == c["r2"]
+    # The RECORD (20261212T140022Z) counts kept rows over every yes row of the results file, every group: besides
+    # J0's population above ("rest") that adds round 2's first run (kept by neither) and the rows of the toys faults
+    # 8 to 12 cite (groups cited_false:*), of which J0 and J0b keep the same rows. The paper prints its own
+    # population's rows, says how many cited rows the RECORD adds, and that the cases agree.
+    rec_rows = [r for r in rows if r["verdict"] in yes_v]
+    rec = {"j0b": [r for r in rec_rows if kept(r)], "j0": [r for r in rec_rows if old(r)["j0_verdict"] in yes_v]}
+    rest_j0 = [r for r in rest if old(r)["j0_verdict"] in yes_v]
+    cited_kept = {"j0b": [r for r in rec_rows if r["group"].startswith("cited_false") and kept(r)],
+                  "j0": [r for r in rec_rows if r["group"].startswith("cited_false") and old(r)["j0_verdict"] in yes_v]}
+    assert not any(kept(r) or old(r)["j0_verdict"] in yes_v for r in rec_rows if r["set"].startswith("r2"))
+    assert len(rest_kept) + len(cited_kept["j0b"]) == len(rec["j0b"])
+    assert len(rest_j0) + len(cited_kept["j0"]) == len(rec["j0"])
+    assert cases(rest_kept) == cases(rec["j0b"]) and cases(rest_j0) == cases(rec["j0"])
+    assert cited_kept["j0b"] == cited_kept["j0"] and len(cited_kept["j0"]) == c["cited kept"][1]
+    assert sorted(f"{r['set']} {r['id']} ({r['stack']})" for r in cited_kept["j0"]) == c["cited kept names"]
+    assert len(moved) == 1
     out = {"kept": str(len(cases(rest_kept))), "kept rows": str(len(rest_kept)),
            "changed": str(len(cases(changed))), "changed rows": str(len(changed)),
            "no points": str(len(cases(nopoints))), "false kept": str(len(cases(false_kept))),
            "moved": "; ".join(f"{s} {b}$\\to${a}" for s, b, a in moved),
+           "moved counts": f"{moved[0][1]}$\\to${moved[0][2]}",
+           "record kept rows": str(len(rec["j0b"])), "record j0 kept rows": str(len(rec["j0"])),
+           "record cited rows": str(len(cited_kept["j0b"])),
            "untested": str(len(cases(r2first) | cases(nopoints))),
            "untested rows": str(len(r2first) + len(nopoints))}
     # round 2, stored: every yes of the three stacks
@@ -5139,7 +5158,9 @@ NUMBERS = {
     # from out/j0b/j0b_results.json and out/r2_stored/j0b/j0b_r2.json. The ecj0.* keys stay J0 alone.
     **{f"ecj0b.{k}": ("ec_j0b", v) for k, v in (
         ("kept", "kept"), ("kept.rows", "kept rows"), ("changed", "changed"), ("changed.rows", "changed rows"),
-        ("false.kept", "false kept"), ("moved", "moved"),
+        ("false.kept", "false kept"), ("moved.counts", "moved counts"),
+        ("record.kept.rows", "record kept rows"), ("record.jzero.kept.rows", "record j0 kept rows"),
+        ("record.cited.rows", "record cited rows"),
         ("rtwos.refused", "r2s refused"), ("rtwos.untested", "r2s untested"), ("rtwos.ec", "r2s ec"),
         ("rtwos.fixed", "r2s fixed"), ("rtwos.fixed.rows", "r2s fixed rows"),
         ("rtwos.normalform", "r2s normal form"))},
